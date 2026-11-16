@@ -108,6 +108,7 @@ private:
 	void exportToSQLite(const QString& path) const;
 	void exportToMCAP(const QString& path, int compression_mode, int compression_level) const;
 	int maxRowToExport() const;
+	void generateDummyVariables(const QVector<Column*>&) const;
 	bool hasValues(const QVector<Column*>);
 
 	void insertColumnsLeft(int);
@@ -200,6 +201,7 @@ private:
 	QAction* action_sample_values{nullptr};
 	QAction* action_replicate_values{nullptr};
 	QAction* action_flatten_columns{nullptr};
+	QAction* action_dummy_variables{nullptr};
 	QAction* action_join_columns{nullptr};
 	QActionGroup* normalizeColumnActionGroup{nullptr};
 	QActionGroup* ladderOfPowersActionGroup{nullptr};
@@ -331,6 +333,7 @@ private Q_SLOTS:
 	void sampleColumnValues();
 	void replicateColumnValues();
 	void flattenColumns();
+	void createDummyVariables();
 	void transpose();
 	void normalizeSelectedColumns(QAction*);
 	void powerTransformSelectedColumns(QAction*);

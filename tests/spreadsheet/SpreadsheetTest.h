@@ -76,6 +76,11 @@ private Q_SLOTS:
 	void testFlatten02();
 	void testFlatten03();
 
+	// dummy variables
+	void testDummyVariables00();
+	void testDummyVariables01();
+	void testDummyVariables02();
+
 	// transposing
 	void testTranspose00();
 	void testTranspose01();

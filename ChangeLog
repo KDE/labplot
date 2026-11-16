@@ -56,6 +56,7 @@ New features:
 		* DateTime functions (today, now, date, datedif, year, month, day, hour, minute, second, etc.) for column formulas (BUG: 497924)
 		* More advanced tooltip texts for column functions including details description of the syntax and examples how to use
 		* Automatically bind error columns to curves when plotting (BUG: 496806)
+		* Create dummy variables (indicator columns with the values 0 and 1) for categorical data (#1038)
 	* [worksheet]
 		* Inset plot areas - plot areas added as child of another plot area
 		* Improved axis ticks location. They don't need to be always placed at the edges of the axis if does not look nicely (!700)

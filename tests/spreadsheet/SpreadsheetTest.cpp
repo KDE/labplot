@@ -1848,6 +1848,167 @@ void SpreadsheetTest::testFlatten03() {
 }
 
 // **********************************************************
+// ******************** dummy variables *********************
+// **********************************************************
+/*!
+ * create dummy variables for two text columns with categorical data
+ * and check the undo/redo of this operation.
+ */
+void SpreadsheetTest::testDummyVariables00() {
+	Project project;
+	auto* sheet = new Spreadsheet(QStringLiteral("test"), false);
+	project.addChild(sheet);
+	sheet->setColumnCount(2);
+	sheet->setRowCount(5);
+
+	auto* col1 = sheet->column(0);
+	col1->setName(QStringLiteral("Sex"));
+	col1->setColumnMode(AbstractColumn::ColumnMode::Text);
+	col1->setTextAt(0, QStringLiteral("man"));
+	col1->setTextAt(1, QStringLiteral("man"));
+	col1->setTextAt(2, QStringLiteral("woman"));
+	col1->setTextAt(3, QStringLiteral("woman"));
+	col1->setTextAt(4, QStringLiteral("woman"));
+
+	auto* col2 = sheet->column(1);
+	col2->setName(QStringLiteral("Marital Status"));
+	col2->setColumnMode(AbstractColumn::ColumnMode::Text);
+	col2->setTextAt(0, QStringLiteral("married"));
+	col2->setTextAt(1, QStringLiteral("divorced"));
+	col2->setTextAt(2, QStringLiteral("single"));
+	col2->setTextAt(3, QStringLiteral("single"));
+	col2->setTextAt(4, QStringLiteral("divorced"));
+
+	auto* view = sheet->view();
+	view->selectColumn(0);
+	view->selectColumn(1);
+	view->createDummyVariables();
+
+	// checks
+	// make sure a new target spreadsheet with the dummy variables was created
+	auto sheets = project.children<Spreadsheet>();
+	QCOMPARE(sheets.count(), 2);
+	auto* targetSheet = sheets.at(1);
+	QCOMPARE(targetSheet->name(), QStringLiteral("Dummy Variables of test"));
+	QCOMPARE(targetSheet->columnCount(), 5);
+	QCOMPARE(targetSheet->rowCount(), 5);
+
+	// the categories are sorted in the order of their first appearance
+	const QStringList names{QStringLiteral("Sex_man"),
+							QStringLiteral("Sex_woman"),
+							QStringLiteral("Marital Status_married"),
+							QStringLiteral("Marital Status_divorced"),
+							QStringLiteral("Marital Status_single")};
+	const QVector<QVector<int>> values{{1, 1, 0, 0, 0}, {0, 0, 1, 1, 1}, {1, 0, 0, 0, 0}, {0, 1, 0, 0, 1}, {0, 0, 1, 1, 0}};
+	for (int i = 0; i < 5; ++i) {
+		const auto* column = targetSheet->column(i);
+		QCOMPARE(column->name(), names.at(i));
+		QCOMPARE(column->columnMode(), AbstractColumn::ColumnMode::Integer);
+		for (int row = 0; row < 5; ++row) {
+			QVERIFY(column->isValid(row));
+			QCOMPARE(column->integerAt(row), values.at(i).at(row));
+		}
+	}
+
+	// undo and redo
+	project.undoStack()->undo();
+	QCOMPARE(project.children<Spreadsheet>().count(), 1);
+
+	project.undoStack()->redo();
+	sheets = project.children<Spreadsheet>();
+	QCOMPARE(sheets.count(), 2);
+	QCOMPARE(sheets.at(1)->columnCount(), 5);
+	QCOMPARE(sheets.at(1)->column(4)->integerAt(3), 1);
+}
+
+/*!
+ * create dummy variables for numeric columns with missing values,
+ * the dummy variables need to be empty in the rows with missing values.
+ */
+void SpreadsheetTest::testDummyVariables01() {
+	Project project;
+	auto* sheet = new Spreadsheet(QStringLiteral("test"), false);
+	project.addChild(sheet);
+	sheet->setColumnCount(3);
+	sheet->setRowCount(4);
+
+	// integer column with an empty value in the second row
+	auto* col1 = sheet->column(0);
+	col1->setName(QStringLiteral("Group"));
+	col1->setColumnMode(AbstractColumn::ColumnMode::Integer);
+	col1->setIntegerAt(0, 2);
+	col1->setIntegerAt(1, 0);
+	col1->setValid(1, false);
+	col1->setIntegerAt(2, 1);
+	col1->setIntegerAt(3, 2);
+
+	// double column with NaN in the last row
+	auto* col2 = sheet->column(1);
+	col2->setName(QStringLiteral("Dose"));
+	col2->setColumnMode(AbstractColumn::ColumnMode::Double);
+	col2->setValueAt(0, 5.);
+	col2->setValueAt(1, 10.);
+	col2->setValueAt(2, 5.);
+	col2->setValueAt(3, NAN);
+
+	// text column with an empty value in the first row
+	auto* col3 = sheet->column(2);
+	col3->setName(QStringLiteral("Answer"));
+	col3->setColumnMode(AbstractColumn::ColumnMode::Text);
+	col3->setTextAt(1, QStringLiteral("yes"));
+	col3->setTextAt(2, QStringLiteral("no"));
+	col3->setTextAt(3, QStringLiteral("yes"));
+
+	sheet->view()->generateDummyVariables(QVector<Column*>{col1, col2, col3});
+
+	// checks
+	const auto& sheets = project.children<Spreadsheet>();
+	QCOMPARE(sheets.count(), 2);
+	auto* targetSheet = sheets.at(1);
+	QCOMPARE(targetSheet->columnCount(), 6);
+	QCOMPARE(targetSheet->rowCount(), 4);
+
+	const QStringList names{QStringLiteral("Group_2"),
+							QStringLiteral("Group_1"),
+							QStringLiteral("Dose_5"),
+							QStringLiteral("Dose_10"),
+							QStringLiteral("Answer_yes"),
+							QStringLiteral("Answer_no")};
+	const QVector<QVector<int>> values{{1, -1, 0, 1}, {0, -1, 1, 0}, {1, 0, 1, -1}, {0, 1, 0, -1}, {-1, 1, 0, 1}, {-1, 0, 1, 0}}; // -1 for empty values
+	for (int i = 0; i < 6; ++i) {
+		const auto* column = targetSheet->column(i);
+		QCOMPARE(column->name(), names.at(i));
+		QCOMPARE(column->columnMode(), AbstractColumn::ColumnMode::Integer);
+		for (int row = 0; row < 4; ++row) {
+			const int value = values.at(i).at(row);
+			if (value == -1) {
+				QVERIFY(!column->isValid(row));
+			} else {
+				QVERIFY(column->isValid(row));
+				QCOMPARE(column->integerAt(row), value);
+			}
+		}
+	}
+}
+
+/*!
+ * no new spreadsheet is created if the source column has no values.
+ */
+void SpreadsheetTest::testDummyVariables02() {
+	Project project;
+	auto* sheet = new Spreadsheet(QStringLiteral("test"), false);
+	project.addChild(sheet);
+	sheet->setColumnCount(1);
+	sheet->setRowCount(3);
+
+	auto* col = sheet->column(0);
+	col->setColumnMode(AbstractColumn::ColumnMode::Text);
+	sheet->view()->generateDummyVariables(QVector<Column*>{col});
+
+	QCOMPARE(project.children<Spreadsheet>().count(), 1);
+}
+
+// **********************************************************
 // ********************* transposing  ***********************
 // **********************************************************
 /*!

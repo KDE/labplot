@@ -376,6 +376,7 @@ void SpreadsheetView::initActions() {
 	action_sample_values = new QAction(QIcon::fromTheme(QStringLiteral("view-list-details")), i18n("Sample Values"), this);
 	action_replicate_values = new QAction(QIcon::fromTheme(QString()), i18n("Replicate Values"), this);
 	action_flatten_columns = new QAction(QIcon::fromTheme(QStringLiteral("gnumeric-object-list")), i18n("Flatten Columns"), this);
+	action_dummy_variables = new QAction(QIcon::fromTheme(QString()), i18n("Dummy Variables"), this);
 
 	// spreadsheet related actions
 	action_toggle_comments = new QAction(QIcon::fromTheme(QStringLiteral("document-properties")), i18n("Show Comments"), this);
@@ -676,6 +677,7 @@ void SpreadsheetView::initMenus() {
 		m_columnGenerateDataMenu->addAction(action_sample_values);
 		m_columnGenerateDataMenu->addAction(action_replicate_values);
 		m_columnGenerateDataMenu->addAction(action_flatten_columns);
+		m_columnGenerateDataMenu->addAction(action_dummy_variables);
 
 		m_columnMenu->addSeparator();
 		m_columnMenu->addMenu(m_columnGenerateDataMenu);
@@ -868,6 +870,7 @@ void SpreadsheetView::connectActions() {
 	connect(action_sample_values, &QAction::triggered, this, &SpreadsheetView::sampleColumnValues);
 	connect(action_replicate_values, &QAction::triggered, this, &SpreadsheetView::replicateColumnValues);
 	connect(action_flatten_columns, &QAction::triggered, this, &SpreadsheetView::flattenColumns);
+	connect(action_dummy_variables, &QAction::triggered, this, &SpreadsheetView::createDummyVariables);
 
 	// algorithms
 	connect(action_subtract_baseline, &QAction::triggered, this, &SpreadsheetView::modifyValues);
@@ -1716,6 +1719,7 @@ void SpreadsheetView::checkColumnMenus(const QVector<Column*>& columns) {
 	action_sample_values->setEnabled(hasValues);
 	action_replicate_values->setEnabled(hasValues);
 	action_flatten_columns->setEnabled(hasValues);
+	action_dummy_variables->setEnabled(hasValues);
 
 	// manipulate data is only possible for numeric and datetime and if there values.
 	// datetime has only "add/subtract value", everything else is deactivated
@@ -3024,6 +3028,120 @@ void SpreadsheetView::flattenColumns() {
 	auto* dlg = new FlattenColumnsDialog(m_spreadsheet, this);
 	dlg->setColumns(columns);
 	dlg->exec();
+}
+
+/*!
+ * returns the distinct non-empty values in \c column in the order of their first appearance.
+ * \c indices is filled with the index of the category for every row, -1 for missing values.
+ */
+static QStringList dummyVariableCategories(const Column* column, int rowCount, QVector<int>& indices) {
+	QStringList categories;
+	QHash<QString, int> categoryIndex;
+	indices = QVector<int>(rowCount, -1);
+	for (int row = 0; row < rowCount; ++row) {
+		if (!column->isValid(row))
+			continue;
+
+		const auto& value = column->asStringColumn()->textAt(row);
+		if (value.isEmpty())
+			continue;
+
+		auto it = categoryIndex.constFind(value);
+		if (it == categoryIndex.constEnd()) {
+			it = categoryIndex.insert(value, categories.size());
+			categories << value;
+		}
+		indices[row] = it.value();
+	}
+
+	return categories;
+}
+
+/*!
+ * creates dummy variables (indicator columns) for the categorical data in the selected columns,
+ * one new column with the values 0 and 1 for every distinct value in every selected column.
+ */
+void SpreadsheetView::createDummyVariables() {
+	const auto& columns = selectedColumns();
+	if (columns.isEmpty())
+		return;
+
+	// ask for confirmation if many columns are going to be created,
+	// as it is the case when the selected columns contain continuous instead of categorical data
+	int count = 0;
+	QVector<int> indices;
+	for (const auto* column : columns)
+		count += dummyVariableCategories(column, m_spreadsheet->rowCount(), indices).size();
+
+	if (count > 100) {
+		auto status =
+			KMessageBox::warningTwoActions(this,
+										   i18np("%1 dummy variable is going to be created for the selected columns. Do you really want to continue?",
+												 "%1 dummy variables are going to be created for the selected columns. Do you really want to continue?",
+												 count),
+										   i18n("Dummy Variables"),
+										   KStandardGuiItem::cont(),
+										   KStandardGuiItem::cancel());
+		if (status == KMessageBox::SecondaryAction)
+			return;
+	}
+
+	WAIT_CURSOR_AUTO_RESET;
+	m_spreadsheet->beginMacro(i18n("%1: create dummy variables", m_spreadsheet->name()));
+	generateDummyVariables(columns);
+	m_spreadsheet->endMacro();
+}
+
+/*!
+ * unit-testable helper function creating the new spreadsheet with the dummy variables for \c columns.
+ * The categories are taken in the order of their first appearance in the source column,
+ * the dummy variables are left empty in the rows with missing values in the source column.
+ */
+void SpreadsheetView::generateDummyVariables(const QVector<Column*>& columns) const {
+	const int rowCount = m_spreadsheet->rowCount();
+
+	// determine the categories for every source column and the index of the category for every row
+	QVector<QStringList> categories;
+	QVector<QVector<int>> categoryIndices;
+	int dummyCount = 0;
+	for (const auto* column : columns) {
+		QVector<int> indices;
+		categories << dummyVariableCategories(column, rowCount, indices);
+		categoryIndices << indices;
+		dummyCount += categories.constLast().size();
+	}
+
+	if (dummyCount == 0)
+		return;
+
+	// create the target spreadsheet with one integer column per category
+	auto* targetSpreadsheet = new Spreadsheet(i18n("Dummy Variables of %1", m_spreadsheet->name()));
+	targetSpreadsheet->setColumnCount(dummyCount);
+	targetSpreadsheet->setRowCount(rowCount);
+
+	int targetIndex = 0;
+	for (int i = 0; i < columns.size(); ++i) {
+		const auto& indices = categoryIndices.at(i);
+		for (int category = 0; category < categories.at(i).size(); ++category) {
+			auto* targetColumn = targetSpreadsheet->column(targetIndex++);
+			targetColumn->setName(QStringLiteral("%1_%2").arg(columns.at(i)->name(), categories.at(i).at(category)));
+			targetColumn->setColumnMode(AbstractColumn::ColumnMode::Integer);
+			targetColumn->setPlotDesignation(AbstractColumn::PlotDesignation::Y);
+
+			QVector<int> values(rowCount);
+			for (int row = 0; row < rowCount; ++row)
+				values[row] = (indices.at(row) == category) ? 1 : 0;
+			targetColumn->setIntegers(values);
+
+			// leave the dummy variables empty in the rows with missing values in the source column
+			for (int row = 0; row < rowCount; ++row) {
+				if (indices.at(row) == -1)
+					targetColumn->setValid(row, false);
+			}
+		}
+	}
+
+	m_spreadsheet->parentAspect()->addChild(targetSpreadsheet);
 }
 
 void SpreadsheetView::transpose() {
