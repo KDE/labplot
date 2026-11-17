@@ -12,6 +12,7 @@ SPDX-License-Identifier: GPL-2.0-or-later
 #define SPREADSHEETGENERATEDATATEST_H
 
 #include "../CommonMetaTest.h"
+#include "frontend/spreadsheet/RankValuesDialog.h"
 
 class SpreadsheetGenerateDataTest : public CommonMetaTest {
 	Q_OBJECT
@@ -55,6 +56,21 @@ private Q_SLOTS:
 	void testReplicateValues();
 	void testReplicateValuesMultipleColumns();
 	void testReplicateValuesUndoRedo();
+
+	// rank values
+	void testRankAverage();
+	void testRankMinimum();
+	void testRankMaximum();
+	void testRankDense();
+	void testRankFirst();
+	void testRankDescending();
+	void testRankText();
+	void testRankDateTime();
+	void testRankMasked();
+	void testRankMultipleColumns();
+
+private:
+	static Column* rankValues(Spreadsheet&, Column*, RankValuesDialog::Ties);
 };
 
 #endif

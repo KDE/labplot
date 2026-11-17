@@ -35,6 +35,7 @@
 #include "frontend/spreadsheet/FlattenColumnsDialog.h"
 #include "frontend/spreadsheet/FormattingHeatmapDialog.h"
 #include "frontend/spreadsheet/RandomValuesDialog.h"
+#include "frontend/spreadsheet/RankValuesDialog.h"
 #include "frontend/spreadsheet/ReplicateValuesDialog.h"
 #include "frontend/spreadsheet/RescaleDialog.h"
 #include "frontend/spreadsheet/SampleValuesDialog.h"
@@ -373,6 +374,7 @@ void SpreadsheetView::initActions() {
 	action_fill_equidistant_datetime = new QAction(QIcon::fromTheme(QString()), i18n("Equidistant Date&Time Values"), this);
 	action_fill_const = new QAction(QIcon::fromTheme(QString()), i18n("Const Values"), this);
 
+	action_rank_values = new QAction(QIcon::fromTheme(QString()), i18n("Rank Values"), this);
 	action_sample_values = new QAction(QIcon::fromTheme(QStringLiteral("view-list-details")), i18n("Sample Values"), this);
 	action_replicate_values = new QAction(QIcon::fromTheme(QString()), i18n("Replicate Values"), this);
 	action_flatten_columns = new QAction(QIcon::fromTheme(QStringLiteral("gnumeric-object-list")), i18n("Flatten Columns"), this);
@@ -674,6 +676,7 @@ void SpreadsheetView::initMenus() {
 		m_columnGenerateDataMenu->addAction(action_fill_equidistant_datetime);
 		m_columnGenerateDataMenu->addAction(action_fill_random_nonuniform);
 		m_columnGenerateDataMenu->addSeparator();
+		m_columnGenerateDataMenu->addAction(action_rank_values);
 		m_columnGenerateDataMenu->addAction(action_sample_values);
 		m_columnGenerateDataMenu->addAction(action_replicate_values);
 		m_columnGenerateDataMenu->addAction(action_flatten_columns);
@@ -867,6 +870,7 @@ void SpreadsheetView::connectActions() {
 	connect(action_reverse_columns, &QAction::triggered, this, &SpreadsheetView::reverseColumns);
 	connect(action_drop_values, &QAction::triggered, this, &SpreadsheetView::dropColumnValues);
 	connect(action_mask_values, &QAction::triggered, this, &SpreadsheetView::maskColumnValues);
+	connect(action_rank_values, &QAction::triggered, this, &SpreadsheetView::rankColumnValues);
 	connect(action_sample_values, &QAction::triggered, this, &SpreadsheetView::sampleColumnValues);
 	connect(action_replicate_values, &QAction::triggered, this, &SpreadsheetView::replicateColumnValues);
 	connect(action_flatten_columns, &QAction::triggered, this, &SpreadsheetView::flattenColumns);
@@ -1716,6 +1720,7 @@ void SpreadsheetView::checkColumnMenus(const QVector<Column*>& columns) {
 	action_fill_equidistant->setEnabled(numeric || datetime);
 	// TODO
 	action_fill_random_nonuniform->setEnabled(numeric);
+	action_rank_values->setEnabled(hasValues);
 	action_sample_values->setEnabled(hasValues);
 	action_replicate_values->setEnabled(hasValues);
 	action_flatten_columns->setEnabled(hasValues);
@@ -2987,6 +2992,16 @@ void SpreadsheetView::maskColumnValues() {
 		return;
 
 	auto* dlg = new DropValuesDialog(m_spreadsheet, true);
+	dlg->setColumns(columns);
+	dlg->exec();
+}
+
+void SpreadsheetView::rankColumnValues() {
+	const auto& columns = selectedColumns();
+	if (columns.isEmpty())
+		return;
+
+	auto* dlg = new RankValuesDialog(m_spreadsheet, this);
 	dlg->setColumns(columns);
 	dlg->exec();
 }

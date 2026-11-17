@@ -198,6 +198,7 @@ private:
 	QAction* action_divide_value{nullptr};
 	QAction* action_drop_values{nullptr};
 	QAction* action_mask_values{nullptr};
+	QAction* action_rank_values{nullptr};
 	QAction* action_sample_values{nullptr};
 	QAction* action_replicate_values{nullptr};
 	QAction* action_flatten_columns{nullptr};
@@ -330,6 +331,7 @@ private Q_SLOTS:
 	void reverseColumns();
 	void dropColumnValues();
 	void maskColumnValues();
+	void rankColumnValues();
 	void sampleColumnValues();
 	void replicateColumnValues();
 	void flattenColumns();

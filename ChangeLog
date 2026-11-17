@@ -1,6 +1,7 @@
 -----3.0.1 (tba) -----
 	* [spreadsheet]
 		* Replicate the values in columns ("Generate Data" -> "Replicate Values") by repeating every value and the whole sequence of values (!956)
+		* Rank the values in columns ("Generate Data" -> "Rank Values") with different methods for ties (#651)
 	* [worksheet]
 		* Add symbol clipping option at plot area boundaries (!963)
 		* Support custom legend text (rich-text and LaTeX) for XY curves (!957)
