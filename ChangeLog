@@ -77,6 +77,7 @@ Bug fixes:
 	* Fix StatisticsSpreadsheet updates on project load (BUG 525066)
 	* Fix the import of time values (without date) from XLSX files (BUG 523820)
 	* Fix the axis scale and offset label for scaling factors larger than 1 and for non-integer offsets (#1159)
+	* Show the last axis tick at the end of the range also if its position is affected by rounding errors (#1090)
 
 -----2.12.1 (2025-08-15) -----
 Bug fixes:

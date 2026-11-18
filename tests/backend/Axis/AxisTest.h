@@ -56,6 +56,7 @@ private Q_SLOTS:
 	void numericSpacing();
 	void numericSpacingOffsetNonZero();
 	void numericSpacingStartValueNonZero();
+	void numericSpacingLastTickAtRangeEnd();
 
 	void customColumnNumeric();
 	void customColumnNumericMaxValues();

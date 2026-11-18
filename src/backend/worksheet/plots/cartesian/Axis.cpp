@@ -1863,6 +1863,11 @@ void AxisPrivate::retransformTicks() {
 			nextMajorTickPos = nextMajorTickPosDateTime.toMSecsSinceEpoch();
 		}
 
+		// because of rounding errors, the position of a tick that is supposed to be at the end of the range
+		// can slightly exceed it (e.g. 0.1 * 7 > 0.7). use the end of the range for it to not lose this tick.
+		if (!dateTimeSpacing && std::abs(majorTickPos - end) < 1.e-6 * std::abs(nextMajorTickPos - majorTickPos))
+			majorTickPos = end;
+
 		// finish here when out of range
 		if (iMajor > maxNumberMajorTicks)
 			break;
