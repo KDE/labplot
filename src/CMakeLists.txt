@@ -134,6 +134,7 @@ set(GUI_SOURCES
     ${FRONTEND_DIR}/spreadsheet/FormattingHeatmapDialog.cpp
     ${FRONTEND_DIR}/spreadsheet/GoToDialog.cpp
     ${FRONTEND_DIR}/spreadsheet/RandomValuesDialog.cpp
+    ${FRONTEND_DIR}/spreadsheet/ReplicateValuesDialog.cpp
     ${FRONTEND_DIR}/spreadsheet/RescaleDialog.cpp
     ${FRONTEND_DIR}/spreadsheet/SampleValuesDialog.cpp
     ${FRONTEND_DIR}/spreadsheet/SearchReplaceWidget.cpp
@@ -315,6 +316,7 @@ set(UI_SOURCES
     ${FRONTEND_DIR}/ui/spreadsheet/formattingheatmapwidget.ui
     ${FRONTEND_DIR}/ui/spreadsheet/functionvalueswidget.ui
     ${FRONTEND_DIR}/ui/spreadsheet/randomvalueswidget.ui
+    ${FRONTEND_DIR}/ui/spreadsheet/replicatevalueswidget.ui
     ${FRONTEND_DIR}/ui/spreadsheet/rescalewidget.ui
     ${FRONTEND_DIR}/ui/spreadsheet/samplevalueswidget.ui
     ${FRONTEND_DIR}/ui/spreadsheet/searchwidget.ui

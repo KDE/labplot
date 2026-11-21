@@ -50,6 +50,11 @@ private Q_SLOTS:
 	void testFixedNumberIntToDouble();
 	void testFixedNumberBigIntToDouble();
 	void testFixedNumberNegativeFractional();
+
+	// replicate values
+	void testReplicateValues();
+	void testReplicateValuesMultipleColumns();
+	void testReplicateValuesUndoRedo();
 };
 
 #endif

@@ -43,6 +43,7 @@ New features:
 		* show the average 2-period moving range in the column statistics
 		* in the plot data dialog allow to create plot areas on separate worksheets, one worksheet with plot area per column
 		* transposition of columns and rows
+		* Replicate the values in columns ("Generate Data" -> "Replicate Values") by repeating every value and the whole sequence of values (#652)
 		* move the definition of the column formula directly to the dock widget
 		* support empty values in integers columns (BUG: 502706)
 		* when entering new values, automatically convert to the requried column mode if the column is still empty

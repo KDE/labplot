@@ -9,9 +9,13 @@
 */
 
 #include "SpreadsheetGenerateDataTest.h"
+#include "backend/core/Project.h"
 #include "backend/core/column/Column.h"
+#include "backend/core/datatypes/DateTime2StringFilter.h"
+#include "backend/lib/UndoStack.h"
 #include "backend/spreadsheet/Spreadsheet.h"
 #include "frontend/spreadsheet/EquidistantValuesDialog.h"
+#include "frontend/spreadsheet/ReplicateValuesDialog.h"
 
 #include <cmath>
 
@@ -745,6 +749,191 @@ void SpreadsheetGenerateDataTest::testFixedNumberNegativeFractional() {
 	QCOMPARE(column->valueAt(0), -2.5);
 	QCOMPARE(column->valueAt(1), -2.0);
 	QCOMPARE(column->valueAt(2), -1.5);
+}
+
+// **********************************************************
+// ******************* Replicate values *********************
+// **********************************************************
+
+/*!
+ * replicate every value and the whole sequence of values, the example from #652.
+ */
+void SpreadsheetGenerateDataTest::testReplicateValues() {
+	Project project;
+	auto* sheet = new Spreadsheet(QStringLiteral("test"), false);
+	project.addChild(sheet);
+	sheet->setColumnCount(1);
+	sheet->setRowCount(3);
+	auto* column = sheet->column(0);
+	column->setName(QStringLiteral("Category"));
+	column->setColumnMode(AbstractColumn::ColumnMode::Text);
+	column->setPlotDesignation(AbstractColumn::PlotDesignation::X);
+	column->setText({QStringLiteral("a"), QStringLiteral("b"), QStringLiteral("c")});
+
+	ReplicateValuesDialog dlg(sheet);
+	dlg.setColumns(QVector<Column*>{column});
+	dlg.setEachValueCount(2);
+	dlg.setSequenceCount(3);
+	dlg.replicateValues();
+
+	// checks
+	// the source data is not modified
+	QCOMPARE(sheet->rowCount(), 3);
+	QCOMPARE(column->textAt(0), QStringLiteral("a"));
+	QCOMPARE(column->textAt(1), QStringLiteral("b"));
+	QCOMPARE(column->textAt(2), QStringLiteral("c"));
+
+	// a new spreadsheet with the replicated values was created
+	const auto& sheets = project.children<Spreadsheet>();
+	QCOMPARE(sheets.count(), 2);
+	auto* targetSheet = sheets.at(1);
+	QCOMPARE(targetSheet->name(), QStringLiteral("Replicate of test"));
+	QCOMPARE(targetSheet->columnCount(), 1);
+	QCOMPARE(targetSheet->rowCount(), 18);
+
+	auto* targetColumn = targetSheet->column(0);
+	QCOMPARE(targetColumn->name(), QStringLiteral("Category"));
+	QCOMPARE(targetColumn->columnMode(), AbstractColumn::ColumnMode::Text);
+	QCOMPARE(targetColumn->plotDesignation(), AbstractColumn::PlotDesignation::X);
+
+	const QStringList expected{QStringLiteral("a"),
+							   QStringLiteral("a"),
+							   QStringLiteral("b"),
+							   QStringLiteral("b"),
+							   QStringLiteral("c"),
+							   QStringLiteral("c"),
+							   QStringLiteral("a"),
+							   QStringLiteral("a"),
+							   QStringLiteral("b"),
+							   QStringLiteral("b"),
+							   QStringLiteral("c"),
+							   QStringLiteral("c"),
+							   QStringLiteral("a"),
+							   QStringLiteral("a"),
+							   QStringLiteral("b"),
+							   QStringLiteral("b"),
+							   QStringLiteral("c"),
+							   QStringLiteral("c")};
+	for (int i = 0; i < expected.size(); ++i)
+		QCOMPARE(targetColumn->textAt(i), expected.at(i));
+}
+
+/*!
+ * replicate several columns of different types and lengths. The rows stay aligned across the columns,
+ * empty values are replicated as empty values and the empty rows at the end of the columns are not replicated.
+ */
+void SpreadsheetGenerateDataTest::testReplicateValuesMultipleColumns() {
+	Project project;
+	auto* sheet = new Spreadsheet(QStringLiteral("test"), false);
+	project.addChild(sheet);
+	sheet->setColumnCount(4);
+	sheet->setRowCount(10);
+
+	auto* doubleColumn = sheet->column(0);
+	doubleColumn->setColumnMode(AbstractColumn::ColumnMode::Double);
+	doubleColumn->setValueAt(0, 1.5);
+	doubleColumn->setValueAt(2, 3.5);
+
+	auto* integerColumn = sheet->column(1);
+	integerColumn->setColumnMode(AbstractColumn::ColumnMode::Integer);
+	integerColumn->setIntegerAt(0, 1);
+	integerColumn->setIntegerAt(1, 2);
+	integerColumn->setValid(1, false); // empty value in the second row
+
+	auto* textColumn = sheet->column(2);
+	textColumn->setColumnMode(AbstractColumn::ColumnMode::Text);
+	textColumn->setTextAt(1, QStringLiteral("b"));
+
+	auto* dateTimeColumn = sheet->column(3);
+	dateTimeColumn->setColumnMode(AbstractColumn::ColumnMode::DateTime);
+	static_cast<DateTime2StringFilter*>(dateTimeColumn->outputFilter())->setFormat(QStringLiteral("yyyy-MM-dd hh:mm"));
+	const auto dateTime = QDateTime(QDate(2026, 1, 1), QTime(12, 0), QTimeZone::UTC);
+	dateTimeColumn->setDateTimeAt(0, dateTime);
+
+	ReplicateValuesDialog dlg(sheet);
+	dlg.setColumns(QVector<Column*>{doubleColumn, integerColumn, textColumn, dateTimeColumn});
+	dlg.setEachValueCount(1);
+	dlg.setSequenceCount(2);
+	dlg.replicateValues();
+
+	// checks
+	const auto& sheets = project.children<Spreadsheet>();
+	QCOMPARE(sheets.count(), 2);
+	auto* targetSheet = sheets.at(1);
+	QCOMPARE(targetSheet->columnCount(), 4);
+	QCOMPARE(targetSheet->rowCount(), 6); // three rows with values replicated two times
+
+	// double
+	auto* targetColumn = targetSheet->column(0);
+	QCOMPARE(targetColumn->columnMode(), AbstractColumn::ColumnMode::Double);
+	for (int sequence = 0; sequence < 2; ++sequence) {
+		QCOMPARE(targetColumn->valueAt(3 * sequence), 1.5);
+		QVERIFY(std::isnan(targetColumn->valueAt(3 * sequence + 1)));
+		QCOMPARE(targetColumn->valueAt(3 * sequence + 2), 3.5);
+	}
+
+	// integer
+	targetColumn = targetSheet->column(1);
+	QCOMPARE(targetColumn->columnMode(), AbstractColumn::ColumnMode::Integer);
+	for (int sequence = 0; sequence < 2; ++sequence) {
+		QCOMPARE(targetColumn->integerAt(3 * sequence), 1);
+		QVERIFY(targetColumn->isValid(3 * sequence));
+		QVERIFY(!targetColumn->isValid(3 * sequence + 1));
+		QVERIFY(!targetColumn->isValid(3 * sequence + 2));
+	}
+
+	// text
+	targetColumn = targetSheet->column(2);
+	QCOMPARE(targetColumn->columnMode(), AbstractColumn::ColumnMode::Text);
+	for (int sequence = 0; sequence < 2; ++sequence) {
+		QVERIFY(targetColumn->textAt(3 * sequence).isEmpty());
+		QCOMPARE(targetColumn->textAt(3 * sequence + 1), QStringLiteral("b"));
+		QVERIFY(targetColumn->textAt(3 * sequence + 2).isEmpty());
+	}
+
+	// date-time
+	targetColumn = targetSheet->column(3);
+	QCOMPARE(targetColumn->columnMode(), AbstractColumn::ColumnMode::DateTime);
+	QCOMPARE(static_cast<DateTime2StringFilter*>(targetColumn->outputFilter())->format(), QStringLiteral("yyyy-MM-dd hh:mm"));
+	for (int sequence = 0; sequence < 2; ++sequence) {
+		QCOMPARE(targetColumn->dateTimeAt(3 * sequence), dateTime);
+		QVERIFY(!targetColumn->dateTimeAt(3 * sequence + 1).isValid());
+		QVERIFY(!targetColumn->dateTimeAt(3 * sequence + 2).isValid());
+	}
+}
+
+/*!
+ * the creation of the spreadsheet with the replicated values can be undone and redone.
+ */
+void SpreadsheetGenerateDataTest::testReplicateValuesUndoRedo() {
+	Project project;
+	auto* sheet = new Spreadsheet(QStringLiteral("test"), false);
+	project.addChild(sheet);
+	sheet->setColumnCount(1);
+	sheet->setRowCount(2);
+	auto* column = sheet->column(0);
+	column->setColumnMode(AbstractColumn::ColumnMode::Integer);
+	column->setIntegers({1, 2});
+
+	ReplicateValuesDialog dlg(sheet);
+	dlg.setColumns(QVector<Column*>{column});
+	dlg.setEachValueCount(3);
+	dlg.setSequenceCount(1);
+	dlg.replicateValues();
+
+	QCOMPARE(project.children<Spreadsheet>().count(), 2);
+
+	project.undoStack()->undo();
+	QCOMPARE(project.children<Spreadsheet>().count(), 1);
+
+	project.undoStack()->redo();
+	const auto& sheets = project.children<Spreadsheet>();
+	QCOMPARE(sheets.count(), 2);
+	auto* targetColumn = sheets.at(1)->column(0);
+	QCOMPARE(targetColumn->rowCount(), 6);
+	const QVector<int> expected{1, 1, 1, 2, 2, 2};
+	for (int i = 0; i < expected.size(); ++i)
+		QCOMPARE(targetColumn->integerAt(i), expected.at(i));
 }
 
 QTEST_MAIN(SpreadsheetGenerateDataTest)

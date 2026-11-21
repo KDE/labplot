@@ -198,6 +198,7 @@ private:
 	QAction* action_drop_values{nullptr};
 	QAction* action_mask_values{nullptr};
 	QAction* action_sample_values{nullptr};
+	QAction* action_replicate_values{nullptr};
 	QAction* action_flatten_columns{nullptr};
 	QAction* action_join_columns{nullptr};
 	QActionGroup* normalizeColumnActionGroup{nullptr};
@@ -328,6 +329,7 @@ private Q_SLOTS:
 	void dropColumnValues();
 	void maskColumnValues();
 	void sampleColumnValues();
+	void replicateColumnValues();
 	void flattenColumns();
 	void transpose();
 	void normalizeSelectedColumns(QAction*);
