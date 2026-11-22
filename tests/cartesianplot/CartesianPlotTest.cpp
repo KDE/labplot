@@ -1822,6 +1822,61 @@ void CartesianPlotTest::legendSingleInstance() {
 	delete project;
 }
 
+void CartesianPlotTest::legendCustomPlotText() {
+	QString savePath;
+	{
+		Project project;
+		auto* worksheet = new Worksheet(QStringLiteral("ws"));
+		project.addChild(worksheet);
+
+		auto* plot = new CartesianPlot(QStringLiteral("plot"));
+		worksheet->addChild(plot);
+		plot->addLegend();
+
+		auto* curve = new XYCurve(QStringLiteral("Curve 1"));
+		plot->addChild(curve);
+
+		// Initially, legend text must be non-null and empty
+		QVERIFY(curve->legendText() != nullptr);
+		QVERIFY(curve->legendText()->text().text.isEmpty());
+
+		// Empty HTML wrapper (e.g., after changing font on an empty editor) must fall back to curve name
+		auto* legend = plot->child<CartesianPlotLegend>(0);
+		QVERIFY(legend);
+		QTextEdit emptyTe;
+		emptyTe.setFontPointSize(14);
+		curve->legendText()->setText(TextLabel::TextWrapper(emptyTe.toHtml(), TextLabel::Mode::Text, true));
+		legend->retransform();
+		const qreal fallbackWidth = legend->graphicsItem()->boundingRect().width();
+
+		// Set custom rich text (HTML subscript)
+		QTextEdit te;
+		te.setHtml(QStringLiteral("H<sub>2</sub>O"));
+		curve->legendText()->setText(TextLabel::TextWrapper(te.toHtml(), TextLabel::Mode::Text, true));
+		QCOMPARE(curve->legendText()->text().mode, TextLabel::Mode::Text);
+		QVERIFY(curve->legendText()->text().text.contains(QStringLiteral("vertical-align:sub;")));
+		QVERIFY(fallbackWidth > 0);
+
+		SAVE_PROJECT("legendCustomPlotText.lml");
+	}
+
+	// Load and verify persistence
+	{
+		Project project;
+		project.load(savePath);
+
+		auto* ws = project.child<Worksheet>(0);
+		QVERIFY(ws);
+		auto* plot = ws->child<CartesianPlot>(0);
+		QVERIFY(plot);
+		auto* curve = plot->child<XYCurve>(0);
+		QVERIFY(curve);
+		QVERIFY(curve->legendText() != nullptr);
+		QVERIFY(curve->legendText()->text().text.contains(QStringLiteral("vertical-align:sub;")));
+		QCOMPARE(curve->name(), QLatin1String("Curve 1"));
+	}
+}
+
 void CartesianPlotTest::testPlotDataWithErrorColumns() {
 	Project project;
 	auto* spreadsheet = new Spreadsheet(QStringLiteral("Spreadsheet"));

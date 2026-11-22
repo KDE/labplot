@@ -2967,6 +2967,9 @@ void XYCurve::save(QXmlStreamWriter* writer) const {
 	writer->writeAttribute(QStringLiteral("rugOffset"), QString::number(d->rugOffset));
 	writer->writeEndElement();
 
+	// legend text
+	Plot::save(writer);
+
 	writer->writeEndElement(); // close "xyCurve" section
 }
 
@@ -3030,6 +3033,8 @@ bool XYCurve::load(XmlStreamReader* reader, bool preview) {
 			READ_DOUBLE_VALUE("rugLength", rugLength);
 			READ_DOUBLE_VALUE("rugWidth", rugWidth);
 			READ_DOUBLE_VALUE("rugOffset", rugOffset);
+		} else if (reader->name() == QLatin1String("textLabel")) {
+			Plot::load(reader, preview);
 		} else { // unknown element
 			reader->raiseUnknownElementWarning();
 			if (!reader->skipToEndElement())

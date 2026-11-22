@@ -18,6 +18,7 @@ class AbstractColumn;
 class Column;
 class PlotPrivate;
 class QPointF;
+class TextLabel;
 
 #ifdef SDK
 #include "labplot_export.h"
@@ -62,6 +63,9 @@ public:
 	};
 
 	BASIC_D_ACCESSOR_DECL(bool, legendVisible, LegendVisible)
+	TextLabel* legendText() const;
+	void save(QXmlStreamWriter*) const override;
+	bool load(XmlStreamReader*, bool preview) override;
 	using Dimension = CartesianCoordinateSystem::Dimension;
 	virtual bool minMax(Dimension, const Range<int>& indexRange, Range<double>& rOut, bool includeErrorBars = true) const = 0;
 	virtual double minimum(Dimension) const = 0;

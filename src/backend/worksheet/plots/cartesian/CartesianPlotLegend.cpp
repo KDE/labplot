@@ -24,6 +24,7 @@
 #include <QMenu>
 #include <QPainter>
 #include <QPainterPath>
+#include <QTextDocument>
 
 #include <KConfig>
 #include <KConfigGroup>
@@ -320,6 +321,23 @@ void CartesianPlotLegendPrivate::recalcShapeAndBoundingRect() {
 	retransform();
 }
 
+static bool hasCustomLegendText(const TextLabel* legendText) {
+	if (!legendText)
+		return false;
+
+	const auto& wrapper = legendText->text();
+	if (wrapper.text.trimmed().isEmpty())
+		return false;
+
+	if (wrapper.mode == TextLabel::Mode::Text) {
+		QTextDocument doc;
+		doc.setHtml(wrapper.text);
+		return !doc.toPlainText().trimmed().isEmpty();
+	}
+
+	return true;
+}
+
 /*!
   recalculates the rectangular of the legend.
 */
@@ -338,18 +356,28 @@ void CartesianPlotLegendPrivate::retransform() {
 	m_plots.clear();
 	m_names.clear();
 
+	QFontMetrics fm(labelFont);
+	QVector<int> textWidths;
+	QVector<int> textHeights;
+
 	const auto& plots = this->plot->children<Plot>();
 	for (auto* childPlot : plots) {
 		if (!childPlot->isVisible() || !childPlot->legendVisible())
 			continue;
+
+		const auto* legendText = childPlot->legendText();
+		const bool hasLegendText = hasCustomLegendText(legendText);
 
 		// add the names for plot types which can show multiple datasets
 		auto* boxPlot = dynamic_cast<BoxPlot*>(childPlot);
 		if (boxPlot) {
 			m_plots << boxPlot;
 			const auto& columns = boxPlot->dataColumns();
-			for (auto* column : columns)
+			for (auto* column : columns) {
 				m_names << column->name();
+				textWidths << fm.boundingRect(column->name()).width();
+				textHeights << fm.ascent();
+			}
 
 			continue;
 		}
@@ -358,9 +386,13 @@ void CartesianPlotLegendPrivate::retransform() {
 		if (barPlot) {
 			m_plots << barPlot;
 			const auto& columns = barPlot->dataColumns();
-			for (auto* column : columns)
-				if (column)
+			for (auto* column : columns) {
+				if (column) {
 					m_names << column->name();
+					textWidths << fm.boundingRect(column->name()).width();
+					textHeights << fm.ascent();
+				}
+			}
 
 			continue;
 		}
@@ -369,14 +401,24 @@ void CartesianPlotLegendPrivate::retransform() {
 		if (lollipopPlot) {
 			m_plots << lollipopPlot;
 			const auto& columns = lollipopPlot->dataColumns();
-			for (auto* column : columns)
+			for (auto* column : columns) {
 				m_names << column->name();
+				textWidths << fm.boundingRect(column->name()).width();
+				textHeights << fm.ascent();
+			}
 
 			continue;
 		}
 
 		m_plots << childPlot;
 		m_names << childPlot->name();
+		if (hasLegendText) {
+			textWidths << legendText->size().width();
+			textHeights << legendText->size().height();
+		} else {
+			textWidths << fm.boundingRect(childPlot->name()).width();
+			textHeights << fm.ascent();
+		}
 		continue;
 	}
 
@@ -390,8 +432,6 @@ void CartesianPlotLegendPrivate::retransform() {
 	maxColumnTextWidths.clear();
 
 	// determine the width of the legend
-	QFontMetrics fm(labelFont);
-
 	qreal legendWidth = 0;
 	for (int c = 0; c < columnCount; ++c) {
 		int maxTextWidth = 0, index;
@@ -404,7 +444,7 @@ void CartesianPlotLegendPrivate::retransform() {
 			if (index >= namesCount)
 				break;
 
-			int w = fm.boundingRect(m_names.at(index)).width();
+			int w = textWidths.at(index);
 			if (w > maxTextWidth)
 				maxTextWidth = w;
 		}
@@ -427,6 +467,10 @@ void CartesianPlotLegendPrivate::retransform() {
 
 	// determine the height of the legend
 	int h = fm.ascent();
+	for (int height : textHeights) {
+		if (height > h)
+			h = height;
+	}
 	qreal legendHeight = layoutTopMargin + layoutBottomMargin; // margins
 	legendHeight += rowCount * h; // height of the rows
 	legendHeight += (rowCount - 1) * layoutVerticalSpacing; // spacing between the rows
@@ -574,9 +618,7 @@ void CartesianPlotLegendPrivate::paint(QPainter* painter, const QStyleOptionGrap
 			}
 
 			// curve's name
-			usePlotColor ? painter->setPen(QPen(curve->color())) : painter->setPen(QPen(labelColor));
-			painter->setOpacity(1.0);
-			painter->drawText(QPoint(lineSymbolWidth + layoutHorizontalSpacing, h), curve->name());
+			drawPlotName(painter, curve, curve->name(), lineSymbolWidth + layoutHorizontalSpacing, h, curve->color());
 
 			if (!translatePainter(painter, row, col, h))
 				break;
@@ -600,9 +642,7 @@ void CartesianPlotLegendPrivate::paint(QPainter* painter, const QStyleOptionGrap
 			painter->translate(-QPointF(lineSymbolWidth / 2, h / 2));
 
 			// curve's name
-			usePlotColor ? painter->setPen(QPen(hist->color())) : painter->setPen(QPen(labelColor));
-			painter->setOpacity(1.0);
-			painter->drawText(QPoint(lineSymbolWidth + layoutHorizontalSpacing, h), hist->name());
+			drawPlotName(painter, hist, hist->name(), lineSymbolWidth + layoutHorizontalSpacing, h, hist->color());
 
 			if (!translatePainter(painter, row, col, h))
 				break;
@@ -709,9 +749,7 @@ void CartesianPlotLegendPrivate::paint(QPainter* painter, const QStyleOptionGrap
 			painter->drawLine(0, h / 2, lineSymbolWidth, h / 2);
 
 			// name
-			usePlotColor ? painter->setPen(QPen(kdePlot->color())) : painter->setPen(QPen(labelColor));
-			painter->setOpacity(1.0);
-			painter->drawText(QPoint(lineSymbolWidth + layoutHorizontalSpacing, h), kdePlot->name());
+			drawPlotName(painter, kdePlot, kdePlot->name(), lineSymbolWidth + layoutHorizontalSpacing, h, kdePlot->color());
 
 			if (!translatePainter(painter, row, col, h))
 				break;
@@ -731,9 +769,7 @@ void CartesianPlotLegendPrivate::paint(QPainter* painter, const QStyleOptionGrap
 			}
 
 			// name
-			usePlotColor ? painter->setPen(QPen(qqPlot->color())) : painter->setPen(QPen(labelColor));
-			painter->setOpacity(1.0);
-			painter->drawText(QPoint(lineSymbolWidth + layoutHorizontalSpacing, h), qqPlot->name());
+			drawPlotName(painter, qqPlot, qqPlot->name(), lineSymbolWidth + layoutHorizontalSpacing, h, qqPlot->color());
 
 			if (!translatePainter(painter, row, col, h))
 				break;
@@ -795,6 +831,24 @@ bool CartesianPlotLegendPrivate::translatePainter(QPainter* painter, int& row, i
 	}
 
 	return true;
+}
+
+void CartesianPlotLegendPrivate::drawPlotName(QPainter* painter,
+											  const Plot* targetPlot,
+											  const QString& fallbackName,
+											  int x,
+											  int h,
+											  const QColor& defaultColor) {
+	const auto* legendText = targetPlot ? targetPlot->legendText() : nullptr;
+	if (hasCustomLegendText(legendText)) {
+		qreal textH = legendText->size().height();
+		qreal y = (h - textH) / 2.0;
+		legendText->render(painter, QPointF(x, y));
+	} else {
+		usePlotColor ? painter->setPen(QPen(defaultColor)) : painter->setPen(QPen(labelColor));
+		painter->setOpacity(1.0);
+		painter->drawText(QPoint(x, h), fallbackName);
+	}
 }
 
 // ##############################################################################

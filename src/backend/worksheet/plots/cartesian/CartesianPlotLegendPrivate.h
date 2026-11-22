@@ -64,6 +64,7 @@ private:
 	QStringList m_names;
 
 	bool translatePainter(QPainter*, int& row, int& col, int height);
+	void drawPlotName(QPainter*, const Plot*, const QString& fallbackName, int x, int h, const QColor& defaultColor);
 };
 
 #endif
