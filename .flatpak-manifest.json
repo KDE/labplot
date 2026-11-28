@@ -82,6 +82,7 @@
         {
             "name": "arrow",
             "config-opts": [
+		"-DARROW_PARQUET=ON",
                 "-DARROW_MIMALLOC=OFF"
             ],
             "buildsystem": "cmake-ninja",
