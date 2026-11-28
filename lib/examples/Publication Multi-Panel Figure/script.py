@@ -1,17 +1,14 @@
 """
 Publication-Ready Multi-Panel Figure Generator
 
-This script demonstrates how to create a publication-quality figure with
-multiple panels (A, B, C, D) suitable for scientific journals.
+This script demonstrates basic usage of LabPlot's API and shows
+how to create a publication-quality figure with multiple panels.
 
 Features:
 - Automatic panel layout (2×2 grid)
 - Consistent styling across all panels
 - Panel labels (a), (b), (c), (d) in proper position
 - High-DPI export (300 DPI) for publication
-- Professional appearance following journal standards
-
-Use case: Creating "Figure 1" for your paper with multiple related plots
 """
 
 import numpy as np
