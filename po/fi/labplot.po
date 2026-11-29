@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-28 01:04+0000\n"
+"POT-Creation-Date: 2026-11-29 01:01+0000\n"
 "PO-Revision-Date: 2024-11-15 10:08+0200\n"
 "Last-Translator: Tommi Nieminen <translator@legisign.org>\n"
 "Language-Team: Finnish <kde-i18n-doc@kde.org>\n"
@@ -1350,10 +1350,10 @@ msgstr "Avaaminen epäonnistui"
 #: src/backend/datasources/filters/FITSFilter.cpp:358
 #: src/backend/datasources/filters/FITSFilter.cpp:368
 #: src/backend/datasources/filters/FITSFilter.cpp:563
-#: src/backend/datasources/filters/HDF5Filter.cpp:1644
-#: src/backend/datasources/filters/HDF5Filter.cpp:1761
-#: src/backend/datasources/filters/HDF5Filter.cpp:1811
-#: src/backend/datasources/filters/HDF5Filter.cpp:1967
+#: src/backend/datasources/filters/HDF5Filter.cpp:1658
+#: src/backend/datasources/filters/HDF5Filter.cpp:1775
+#: src/backend/datasources/filters/HDF5Filter.cpp:1825
+#: src/backend/datasources/filters/HDF5Filter.cpp:1985
 #: src/backend/datasources/filters/ImageFilter.cpp:167
 #: src/backend/datasources/filters/JsonFilter.cpp:522
 #: src/backend/datasources/filters/MatioFilter.cpp:893
@@ -1700,95 +1700,95 @@ msgstr "Tiedoston tiedot"
 msgid "Reading from file %1 failed."
 msgstr "Luku tiedostosta %1 epäonnistui."
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1313
+#: src/backend/datasources/filters/HDF5Filter.cpp:1323
 #, fuzzy, kde-format
 #| msgid "Data:"
 msgid "data type"
 msgstr "Data:"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1364
+#: src/backend/datasources/filters/HDF5Filter.cpp:1374
 #, fuzzy, kde-format
 #| msgid "Not yet implemented."
 msgid "rank %1 not supported yet"
 msgstr "Ei vielä toteutettu."
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1371
+#: src/backend/datasources/filters/HDF5Filter.cpp:1381
 #: src/frontend/datasources/HDF5OptionsWidget.cpp:75
 #, fuzzy, kde-format
 #| msgid "Dataset"
 msgid "data set"
 msgstr "Datajoukko"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1389
+#: src/backend/datasources/filters/HDF5Filter.cpp:1399
 #, fuzzy, kde-format
 #| msgid "solid line"
 msgid "symbolic link"
 msgstr "yhtenäinen viiva"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1389
+#: src/backend/datasources/filters/HDF5Filter.cpp:1399
 #, fuzzy, kde-format
 #| msgid "Drawing &order"
 msgid "link to %1"
 msgstr "Piirto&järjestys"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1402
+#: src/backend/datasources/filters/HDF5Filter.cpp:1412
 #, fuzzy, kde-format
 #| msgid "horiz. lines"
 msgid "hard link"
 msgstr "vaakaviivat"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1466
+#: src/backend/datasources/filters/HDF5Filter.cpp:1476
 #, kde-format
 msgid "unknown"
 msgstr "tuntematon"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1526
-#: src/backend/datasources/filters/HDF5Filter.cpp:2153
+#: src/backend/datasources/filters/HDF5Filter.cpp:1536
+#: src/backend/datasources/filters/HDF5Filter.cpp:2175
 #, fuzzy, kde-format
 #| msgid "&Normalize Selection"
 msgid "No data set selected."
 msgstr "N&ormalisoi valinta"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1595
+#: src/backend/datasources/filters/HDF5Filter.cpp:1609
 #, fuzzy, kde-format
 #| msgid "Not yet implemented."
 msgid "rank 0 not implemented yet for type %1"
 msgstr "Ei vielä toteutettu."
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1734
-#: src/backend/datasources/filters/HDF5Filter.cpp:1883
+#: src/backend/datasources/filters/HDF5Filter.cpp:1748
+#: src/backend/datasources/filters/HDF5Filter.cpp:1897
 #, kde-format
 msgid "unsupported integer type for rank 1"
 msgstr ""
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1747
+#: src/backend/datasources/filters/HDF5Filter.cpp:1761
 #, kde-format
 msgid "unsupported float type for rank 1"
 msgstr ""
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1898
+#: src/backend/datasources/filters/HDF5Filter.cpp:1916
 #, fuzzy, kde-format
 #| msgid "Not yet implemented."
 msgid "rank 1 not implemented yet for type %1"
 msgstr "Ei vielä toteutettu."
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:2031
+#: src/backend/datasources/filters/HDF5Filter.cpp:2049
 #, kde-format
 msgid "unsupported integer type for rank 2"
 msgstr ""
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:2044
+#: src/backend/datasources/filters/HDF5Filter.cpp:2062
 #, kde-format
 msgid "unsupported float type for rank 2"
 msgstr ""
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:2107
+#: src/backend/datasources/filters/HDF5Filter.cpp:2129
 #, fuzzy, kde-format
 #| msgid "Not yet implemented."
 msgid "rank 2 not implemented yet for type %1"
 msgstr "Ei vielä toteutettu."
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:2116
+#: src/backend/datasources/filters/HDF5Filter.cpp:2138
 #, fuzzy, kde-format
 #| msgid "Not yet implemented."
 msgid "rank %1 not implemented yet for type %2"
@@ -8094,14 +8094,14 @@ msgstr "Korkeus"
 msgid "Tricube"
 msgstr ""
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:121
+#: src/backend/script/python/PythonScriptRuntime.cpp:122
 #, kde-format
 msgid ""
 "Failed to initialize Python. Check the Python interpreter in the scripting "
 "settings."
 msgstr ""
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:129
+#: src/backend/script/python/PythonScriptRuntime.cpp:130
 #, kde-format
 msgid ""
 "\n"
@@ -8109,7 +8109,7 @@ msgid ""
 "Restart LabPlot after correcting the Python configuration."
 msgstr ""
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:187
+#: src/backend/script/python/PythonScriptRuntime.cpp:164
 #, kde-format
 msgid ""
 "The configured Python interpreter '%1' links to '%2', which no longer "
@@ -8117,183 +8117,171 @@ msgid ""
 "Python %3 interpreter in the scripting settings."
 msgstr ""
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:193
+#: src/backend/script/python/PythonScriptRuntime.cpp:170
 #, kde-format
 msgid ""
 "The configured Python interpreter '%1' does not exist or is not executable. "
 "Select a valid interpreter in the scripting settings."
 msgstr ""
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:204
-#: src/backend/script/python/PythonScriptRuntime.cpp:207
+#: src/backend/script/python/PythonScriptRuntime.cpp:181
+#: src/backend/script/python/PythonScriptRuntime.cpp:184
 #, kde-format
 msgid "Could not determine the Python version of '%1': %2"
 msgstr ""
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:212
+#: src/backend/script/python/PythonScriptRuntime.cpp:189
 #, kde-format
 msgid ""
 "The configured interpreter '%1' uses Python %2, but LabPlot requires Python "
 "%3. Select a compatible interpreter in the scripting settings."
 msgstr ""
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:242
+#: src/backend/script/python/PythonScriptRuntime.cpp:219
 #, fuzzy, kde-format
 #| msgid "Failed to open"
 msgid "Failed to register the pylabplot module."
 msgstr "Avaaminen epäonnistui"
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:299
-#: src/backend/script/python/PythonScriptRuntime.cpp:307
+#: src/backend/script/python/PythonScriptRuntime.cpp:276
+#: src/backend/script/python/PythonScriptRuntime.cpp:284
 #, kde-format
 msgid "Failed to read the embedded Python interpreter path."
 msgstr ""
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:315
+#: src/backend/script/python/PythonScriptRuntime.cpp:292
 #, kde-format
 msgid ""
 "The embedded Python interpreter does not match the configured interpreter "
 "'%1'."
 msgstr ""
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:329
+#: src/backend/script/python/PythonScriptRuntime.cpp:306
 #, fuzzy, kde-format
 #| msgid "Failed to initialize %1."
 msgid "Failed to initialize the Python interpreter."
 msgstr "%1 – alustaminen epäonnistui."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:418
+#: src/backend/script/python/PythonScriptRuntime.cpp:395
 #, kde-format
 msgid ""
 "Failed to initialize the pylabplot module. Check the Python interpreter and "
 "PySide6 installation in the scripting settings."
 msgstr ""
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:483
-#, fuzzy, kde-format
-#| msgid "Failed to open"
-msgid "Failed to get Python %1 stream."
-msgstr "Avaaminen epäonnistui"
-
-#: src/backend/script/python/PythonScriptRuntime.cpp:491
+#: src/backend/script/python/PythonScriptRuntime.cpp:461
 #, fuzzy, kde-format
 #| msgid "Failed to initialize %1."
 msgid "Failed to create Python logger object for output redirection."
 msgstr "%1 – alustaminen epäonnistui."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:499
+#: src/backend/script/python/PythonScriptRuntime.cpp:470
 #, fuzzy, kde-format
 #| msgid "Failed to initialize %1."
-msgid "Failed to get write method from Python logger."
+msgid "Failed to redirect Python %1."
 msgstr "%1 – alustaminen epäonnistui."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:507
-#, fuzzy, kde-format
-#| msgid "Failed to initialize %1."
-msgid "Failed to set write method on Python %1."
-msgstr "%1 – alustaminen epäonnistui."
-
-#: src/backend/script/python/PythonScriptRuntime.cpp:528
+#: src/backend/script/python/PythonScriptRuntime.cpp:503
 #, fuzzy, kde-format
 #| msgid "Failed to initialize %1."
 msgid "Cannot redirect output: Python interpreter is not initialized."
 msgstr "%1 – alustaminen epäonnistui."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:530
+#: src/backend/script/python/PythonScriptRuntime.cpp:505
 #, kde-format
 msgid ""
 "Cannot redirect output: Python scripting module (pylabplot) is not ready."
 msgstr ""
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:625
+#: src/backend/script/python/PythonScriptRuntime.cpp:561
 #, fuzzy, kde-format
 #| msgid "Failed to initialize %1."
 msgid "Python interpreter is not initialized."
 msgstr "%1 – alustaminen epäonnistui."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:627
+#: src/backend/script/python/PythonScriptRuntime.cpp:563
 #, kde-format
 msgid "Python scripting module (pylabplot) failed to initialize."
 msgstr ""
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:635
+#: src/backend/script/python/PythonScriptRuntime.cpp:571
 #, fuzzy, kde-format
 #| msgid "Failed to open"
 msgid "Failed to create execution context for Python script."
 msgstr "Avaaminen epäonnistui"
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:642
+#: src/backend/script/python/PythonScriptRuntime.cpp:578
 #, fuzzy, kde-format
 #| msgid "Failed to open"
 msgid "Failed to create local dictionary for Python script."
 msgstr "Avaaminen epäonnistui"
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:651
+#: src/backend/script/python/PythonScriptRuntime.cpp:587
 #, fuzzy, kde-format
 #| msgid "Failed to initialize %1."
 msgid "Failed to redirect Python output."
 msgstr "%1 – alustaminen epäonnistui."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:668
+#: src/backend/script/python/PythonScriptRuntime.cpp:604
 #, fuzzy, kde-format
 #| msgid "Failed to open"
 msgid "Failed to compile Python script."
 msgstr "Avaaminen epäonnistui"
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:687
+#: src/backend/script/python/PythonScriptRuntime.cpp:623
 #, fuzzy, kde-format
 #| msgid "Failed to open"
 msgid "Failed to execute Python script."
 msgstr "Avaaminen epäonnistui"
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:698
+#: src/backend/script/python/PythonScriptRuntime.cpp:634
 #, fuzzy, kde-format
 #| msgid "Failed to initialize %1."
 msgid "Failed to restore Python output."
 msgstr "%1 – alustaminen epäonnistui."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:706
+#: src/backend/script/python/PythonScriptRuntime.cpp:642
 #, fuzzy, kde-format
 #| msgid "Failed to open"
 msgid "Failed to fetch Python variables."
 msgstr "Avaaminen epäonnistui"
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:731
+#: src/backend/script/python/PythonScriptRuntime.cpp:667
 #, fuzzy, kde-format
 #| msgid "Failed to open"
 msgid "Failed to import pylabplot module: %1"
 msgstr "Avaaminen epäonnistui"
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:740
+#: src/backend/script/python/PythonScriptRuntime.cpp:676
 #, fuzzy, kde-format
 #| msgid "Failed to open"
 msgid "Failed to import pylabplot module (no Python error available)."
 msgstr "Avaaminen epäonnistui"
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:749
+#: src/backend/script/python/PythonScriptRuntime.cpp:685
 #, fuzzy, kde-format
 #| msgid "Failed to open"
 msgid "Failed to get shiboken type for PythonLogger."
 msgstr "Avaaminen epäonnistui"
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:761
+#: src/backend/script/python/PythonScriptRuntime.cpp:697
 #, fuzzy, kde-format
 #| msgid "Failed to initialize %1."
 msgid "Cannot convert to Python object: interpreter not initialized."
 msgstr "%1 – alustaminen epäonnistui."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:763
+#: src/backend/script/python/PythonScriptRuntime.cpp:699
 #, kde-format
 msgid "Cannot convert to Python object: pylabplot module not ready."
 msgstr ""
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:771
+#: src/backend/script/python/PythonScriptRuntime.cpp:707
 #, fuzzy, kde-format
 #| msgid "Failed to initialize %1."
 msgid "Failed to get Python type for logger object."
 msgstr "%1 – alustaminen epäonnistui."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:778
+#: src/backend/script/python/PythonScriptRuntime.cpp:715
 #, fuzzy, kde-format
 #| msgid "Failed to open"
 msgid "Failed to create Python wrapper for logger object."
@@ -8310,7 +8298,7 @@ msgstr ""
 msgid "Python file (*.py)"
 msgstr "LaTeX-tiedostot (*.tex)"
 
-#: src/backend/script/Script.cpp:187 src/backend/script/Script.cpp:391
+#: src/backend/script/Script.cpp:187 src/backend/script/Script.cpp:393
 #, fuzzy, kde-format
 #| msgid "no folder element found"
 msgid "no script element found"
@@ -8327,37 +8315,37 @@ msgstr "%1 – alustaminen epäonnistui."
 msgid "%1: run %2 script"
 msgstr ""
 
-#: src/backend/script/Script.cpp:355
+#: src/backend/script/Script.cpp:357
 #, fuzzy, kde-format
 #| msgid "Failed to initialize %1."
 msgid "Failed to initialize the %1 script runtime."
 msgstr "%1 – alustaminen epäonnistui."
 
-#: src/backend/script/Script.cpp:370
+#: src/backend/script/Script.cpp:372
 #, fuzzy, kde-format
 #| msgid "Failed to open"
 msgid "Failed to run the script."
 msgstr "Avaaminen epäonnistui"
 
-#: src/backend/script/Script.cpp:371 src/backend/script/Script.cpp:376
+#: src/backend/script/Script.cpp:373 src/backend/script/Script.cpp:378
 #: src/frontend/MainWin.cpp:583 src/frontend/MainWin.cpp:1256
 #, fuzzy, kde-format
 #| msgid "&Script"
 msgid "Script"
 msgstr "&Skripti"
 
-#: src/backend/script/Script.cpp:376
+#: src/backend/script/Script.cpp:378
 #, kde-format
 msgid "A script is already running."
 msgstr ""
 
-#: src/backend/script/Script.cpp:399
+#: src/backend/script/Script.cpp:401
 #, fuzzy, kde-format
 #| msgid "Attribute 'name' is missing or empty."
 msgid "attribute 'runtime' is missing or empty"
 msgstr "Määrite ”nimi” puuttuu tai on tyhjä."
 
-#: src/backend/script/Script.cpp:404
+#: src/backend/script/Script.cpp:406
 #, kde-format
 msgid "unsupported script runtime '%1'"
 msgstr ""
@@ -29694,6 +29682,21 @@ msgstr ""
 #, kde-format
 msgid "Unable to open file:"
 msgstr "Tiedostoa ei voi avata:"
+
+#, fuzzy
+#~| msgid "Failed to open"
+#~ msgid "Failed to get Python %1 stream."
+#~ msgstr "Avaaminen epäonnistui"
+
+#, fuzzy
+#~| msgid "Failed to initialize %1."
+#~ msgid "Failed to get write method from Python logger."
+#~ msgstr "%1 – alustaminen epäonnistui."
+
+#, fuzzy
+#~| msgid "Failed to initialize %1."
+#~ msgid "Failed to set write method on Python %1."
+#~ msgstr "%1 – alustaminen epäonnistui."
 
 #, fuzzy
 #~| msgid " Select the image file"

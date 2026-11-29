@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: labplot\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-28 01:04+0000\n"
+"POT-Creation-Date: 2026-11-29 01:01+0000\n"
 "PO-Revision-Date: 2024-12-15 19:44+0530\n"
 "Last-Translator: Kali <EMAIL@ADDRESS>\n"
 "Language-Team: Hindi <fedora-trans-hi@redhat.com>\n"
@@ -1295,10 +1295,10 @@ msgstr "डिवाइस/फ़ाइल खोलने में विफ�
 #: src/backend/datasources/filters/FITSFilter.cpp:358
 #: src/backend/datasources/filters/FITSFilter.cpp:368
 #: src/backend/datasources/filters/FITSFilter.cpp:563
-#: src/backend/datasources/filters/HDF5Filter.cpp:1644
-#: src/backend/datasources/filters/HDF5Filter.cpp:1761
-#: src/backend/datasources/filters/HDF5Filter.cpp:1811
-#: src/backend/datasources/filters/HDF5Filter.cpp:1967
+#: src/backend/datasources/filters/HDF5Filter.cpp:1658
+#: src/backend/datasources/filters/HDF5Filter.cpp:1775
+#: src/backend/datasources/filters/HDF5Filter.cpp:1825
+#: src/backend/datasources/filters/HDF5Filter.cpp:1985
 #: src/backend/datasources/filters/ImageFilter.cpp:167
 #: src/backend/datasources/filters/JsonFilter.cpp:522
 #: src/backend/datasources/filters/MatioFilter.cpp:893
@@ -1628,85 +1628,85 @@ msgstr "h5dump नहीं मिला."
 msgid "Reading from file %1 failed."
 msgstr "फ़ाइल %1 से पढ़ना विफल."
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1313
+#: src/backend/datasources/filters/HDF5Filter.cpp:1323
 #, kde-format
 msgid "data type"
 msgstr "डेटा प्रकार"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1364
+#: src/backend/datasources/filters/HDF5Filter.cpp:1374
 #, kde-format
 msgid "rank %1 not supported yet"
 msgstr "रैंक %1 अभी समर्थित नहीं है"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1371
+#: src/backend/datasources/filters/HDF5Filter.cpp:1381
 #: src/frontend/datasources/HDF5OptionsWidget.cpp:75
 #, kde-format
 msgid "data set"
 msgstr "डेटा सेट"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1389
+#: src/backend/datasources/filters/HDF5Filter.cpp:1399
 #, kde-format
 msgid "symbolic link"
 msgstr "प्रतीकात्मक लिंक"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1389
+#: src/backend/datasources/filters/HDF5Filter.cpp:1399
 #, kde-format
 msgid "link to %1"
 msgstr "%1 से लिंक करें"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1402
+#: src/backend/datasources/filters/HDF5Filter.cpp:1412
 #, kde-format
 msgid "hard link"
 msgstr "हार्ड लिंक"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1466
+#: src/backend/datasources/filters/HDF5Filter.cpp:1476
 #, kde-format
 msgid "unknown"
 msgstr "अज्ञात"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1526
-#: src/backend/datasources/filters/HDF5Filter.cpp:2153
+#: src/backend/datasources/filters/HDF5Filter.cpp:1536
+#: src/backend/datasources/filters/HDF5Filter.cpp:2175
 #, kde-format
 msgid "No data set selected."
 msgstr "कोई डेटा सेट चयनित नहीं."
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1595
+#: src/backend/datasources/filters/HDF5Filter.cpp:1609
 #, kde-format
 msgid "rank 0 not implemented yet for type %1"
 msgstr "प्रकार %1 के लिए रैंक 0 अभी तक लागू नहीं किया गया है"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1734
-#: src/backend/datasources/filters/HDF5Filter.cpp:1883
+#: src/backend/datasources/filters/HDF5Filter.cpp:1748
+#: src/backend/datasources/filters/HDF5Filter.cpp:1897
 #, kde-format
 msgid "unsupported integer type for rank 1"
 msgstr "रैंक 1 के लिए असमर्थित पूर्णांक प्रकार"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1747
+#: src/backend/datasources/filters/HDF5Filter.cpp:1761
 #, kde-format
 msgid "unsupported float type for rank 1"
 msgstr "रैंक 1 के लिए असमर्थित फ़्लोट प्रकार"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1898
+#: src/backend/datasources/filters/HDF5Filter.cpp:1916
 #, kde-format
 msgid "rank 1 not implemented yet for type %1"
 msgstr "प्रकार %1 के लिए रैंक 1 अभी तक लागू नहीं किया गया है"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:2031
+#: src/backend/datasources/filters/HDF5Filter.cpp:2049
 #, kde-format
 msgid "unsupported integer type for rank 2"
 msgstr "रैंक 2 के लिए असमर्थित पूर्णांक प्रकार"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:2044
+#: src/backend/datasources/filters/HDF5Filter.cpp:2062
 #, kde-format
 msgid "unsupported float type for rank 2"
 msgstr "रैंक 2 के लिए असमर्थित फ़्लोट प्रकार"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:2107
+#: src/backend/datasources/filters/HDF5Filter.cpp:2129
 #, kde-format
 msgid "rank 2 not implemented yet for type %1"
 msgstr "रैंक 2 अभी तक प्रकार %1 के लिए लागू नहीं किया गया है"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:2116
+#: src/backend/datasources/filters/HDF5Filter.cpp:2138
 #, kde-format
 msgid "rank %1 not implemented yet for type %2"
 msgstr "रैंक %1 अभी तक प्रकार %2 के लिए लागू नहीं किया गया है"
@@ -7633,14 +7633,14 @@ msgstr "ट्राइवेट"
 msgid "Tricube"
 msgstr "ट्राइक्यूब"
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:121
+#: src/backend/script/python/PythonScriptRuntime.cpp:122
 #, kde-format
 msgid ""
 "Failed to initialize Python. Check the Python interpreter in the scripting "
 "settings."
 msgstr ""
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:129
+#: src/backend/script/python/PythonScriptRuntime.cpp:130
 #, kde-format
 msgid ""
 "\n"
@@ -7648,7 +7648,7 @@ msgid ""
 "Restart LabPlot after correcting the Python configuration."
 msgstr ""
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:187
+#: src/backend/script/python/PythonScriptRuntime.cpp:164
 #, kde-format
 msgid ""
 "The configured Python interpreter '%1' links to '%2', which no longer "
@@ -7656,183 +7656,171 @@ msgid ""
 "Python %3 interpreter in the scripting settings."
 msgstr ""
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:193
+#: src/backend/script/python/PythonScriptRuntime.cpp:170
 #, kde-format
 msgid ""
 "The configured Python interpreter '%1' does not exist or is not executable. "
 "Select a valid interpreter in the scripting settings."
 msgstr ""
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:204
-#: src/backend/script/python/PythonScriptRuntime.cpp:207
+#: src/backend/script/python/PythonScriptRuntime.cpp:181
+#: src/backend/script/python/PythonScriptRuntime.cpp:184
 #, kde-format
 msgid "Could not determine the Python version of '%1': %2"
 msgstr ""
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:212
+#: src/backend/script/python/PythonScriptRuntime.cpp:189
 #, kde-format
 msgid ""
 "The configured interpreter '%1' uses Python %2, but LabPlot requires Python "
 "%3. Select a compatible interpreter in the scripting settings."
 msgstr ""
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:242
+#: src/backend/script/python/PythonScriptRuntime.cpp:219
 #, fuzzy, kde-format
 #| msgid "Failed to parse the file."
 msgid "Failed to register the pylabplot module."
 msgstr "फ़ाइल पार्स करने में विफल."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:299
-#: src/backend/script/python/PythonScriptRuntime.cpp:307
+#: src/backend/script/python/PythonScriptRuntime.cpp:276
+#: src/backend/script/python/PythonScriptRuntime.cpp:284
 #, kde-format
 msgid "Failed to read the embedded Python interpreter path."
 msgstr ""
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:315
+#: src/backend/script/python/PythonScriptRuntime.cpp:292
 #, kde-format
 msgid ""
 "The embedded Python interpreter does not match the configured interpreter "
 "'%1'."
 msgstr ""
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:329
+#: src/backend/script/python/PythonScriptRuntime.cpp:306
 #, fuzzy, kde-format
 #| msgid "Failed to initialize %1."
 msgid "Failed to initialize the Python interpreter."
 msgstr "%1 आरंभ करने में विफल."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:418
+#: src/backend/script/python/PythonScriptRuntime.cpp:395
 #, kde-format
 msgid ""
 "Failed to initialize the pylabplot module. Check the Python interpreter and "
 "PySide6 installation in the scripting settings."
 msgstr ""
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:483
-#, fuzzy, kde-format
-#| msgid "Failed to open the file."
-msgid "Failed to get Python %1 stream."
-msgstr "फ़ाइल खोलने में विफल."
-
-#: src/backend/script/python/PythonScriptRuntime.cpp:491
+#: src/backend/script/python/PythonScriptRuntime.cpp:461
 #, fuzzy, kde-format
 #| msgid "Failed to initialize %1."
 msgid "Failed to create Python logger object for output redirection."
 msgstr "%1 आरंभ करने में विफल."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:499
+#: src/backend/script/python/PythonScriptRuntime.cpp:470
 #, fuzzy, kde-format
 #| msgid "Failed to initialize %1."
-msgid "Failed to get write method from Python logger."
+msgid "Failed to redirect Python %1."
 msgstr "%1 आरंभ करने में विफल."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:507
-#, fuzzy, kde-format
-#| msgid "Failed to initialize %1."
-msgid "Failed to set write method on Python %1."
-msgstr "%1 आरंभ करने में विफल."
-
-#: src/backend/script/python/PythonScriptRuntime.cpp:528
+#: src/backend/script/python/PythonScriptRuntime.cpp:503
 #, fuzzy, kde-format
 #| msgid "Filter not initialized"
 msgid "Cannot redirect output: Python interpreter is not initialized."
 msgstr "फ़िल्टर आरंभ नहीं हुआ"
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:530
+#: src/backend/script/python/PythonScriptRuntime.cpp:505
 #, kde-format
 msgid ""
 "Cannot redirect output: Python scripting module (pylabplot) is not ready."
 msgstr ""
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:625
+#: src/backend/script/python/PythonScriptRuntime.cpp:561
 #, fuzzy, kde-format
 #| msgid "Filter not initialized"
 msgid "Python interpreter is not initialized."
 msgstr "फ़िल्टर आरंभ नहीं हुआ"
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:627
+#: src/backend/script/python/PythonScriptRuntime.cpp:563
 #, kde-format
 msgid "Python scripting module (pylabplot) failed to initialize."
 msgstr ""
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:635
+#: src/backend/script/python/PythonScriptRuntime.cpp:571
 #, fuzzy, kde-format
 #| msgid "Failed to open the file."
 msgid "Failed to create execution context for Python script."
 msgstr "फ़ाइल खोलने में विफल."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:642
+#: src/backend/script/python/PythonScriptRuntime.cpp:578
 #, fuzzy, kde-format
 #| msgid "Failed to create the directory %1 to save the dataset."
 msgid "Failed to create local dictionary for Python script."
 msgstr "डेटासेट सहेजने के लिए निर्देशिका %1 बनाने में विफल."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:651
+#: src/backend/script/python/PythonScriptRuntime.cpp:587
 #, fuzzy, kde-format
 #| msgid "Failed to initialize %1."
 msgid "Failed to redirect Python output."
 msgstr "%1 आरंभ करने में विफल."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:668
+#: src/backend/script/python/PythonScriptRuntime.cpp:604
 #, fuzzy, kde-format
 #| msgid "Failed to open the file."
 msgid "Failed to compile Python script."
 msgstr "फ़ाइल खोलने में विफल."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:687
+#: src/backend/script/python/PythonScriptRuntime.cpp:623
 #, fuzzy, kde-format
 #| msgid "Failed to open the file."
 msgid "Failed to execute Python script."
 msgstr "फ़ाइल खोलने में विफल."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:698
+#: src/backend/script/python/PythonScriptRuntime.cpp:634
 #, fuzzy, kde-format
 #| msgid "Failed to initialize %1."
 msgid "Failed to restore Python output."
 msgstr "%1 आरंभ करने में विफल."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:706
+#: src/backend/script/python/PythonScriptRuntime.cpp:642
 #, fuzzy, kde-format
 #| msgid "Failed to open the file."
 msgid "Failed to fetch Python variables."
 msgstr "फ़ाइल खोलने में विफल."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:731
+#: src/backend/script/python/PythonScriptRuntime.cpp:667
 #, fuzzy, kde-format
 #| msgid "Failed to parse the file."
 msgid "Failed to import pylabplot module: %1"
 msgstr "फ़ाइल पार्स करने में विफल."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:740
+#: src/backend/script/python/PythonScriptRuntime.cpp:676
 #, fuzzy, kde-format
 #| msgid "Failed to insert values into the table."
 msgid "Failed to import pylabplot module (no Python error available)."
 msgstr "तालिका में मान सम्मिलित करने में विफल."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:749
+#: src/backend/script/python/PythonScriptRuntime.cpp:685
 #, fuzzy, kde-format
 #| msgid "Failed to open the file."
 msgid "Failed to get shiboken type for PythonLogger."
 msgstr "फ़ाइल खोलने में विफल."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:761
+#: src/backend/script/python/PythonScriptRuntime.cpp:697
 #, fuzzy, kde-format
 #| msgid "Filter not initialized"
 msgid "Cannot convert to Python object: interpreter not initialized."
 msgstr "फ़िल्टर आरंभ नहीं हुआ"
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:763
+#: src/backend/script/python/PythonScriptRuntime.cpp:699
 #, kde-format
 msgid "Cannot convert to Python object: pylabplot module not ready."
 msgstr ""
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:771
+#: src/backend/script/python/PythonScriptRuntime.cpp:707
 #, fuzzy, kde-format
 #| msgid "Failed to initialize %1."
 msgid "Failed to get Python type for logger object."
 msgstr "%1 आरंभ करने में विफल."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:778
+#: src/backend/script/python/PythonScriptRuntime.cpp:715
 #, fuzzy, kde-format
 #| msgid "Failed to create the directory %1 to save the dataset."
 msgid "Failed to create Python wrapper for logger object."
@@ -7849,7 +7837,7 @@ msgstr ""
 msgid "Python file (*.py)"
 msgstr "पाठ फ़ाइल (*.txt)"
 
-#: src/backend/script/Script.cpp:187 src/backend/script/Script.cpp:391
+#: src/backend/script/Script.cpp:187 src/backend/script/Script.cpp:393
 #, fuzzy, kde-format
 #| msgid "no note element found"
 msgid "no script element found"
@@ -7866,37 +7854,37 @@ msgstr "%1 आरंभ करने में विफल."
 msgid "%1: run %2 script"
 msgstr ""
 
-#: src/backend/script/Script.cpp:355
+#: src/backend/script/Script.cpp:357
 #, fuzzy, kde-format
 #| msgid "Failed to initialize %1."
 msgid "Failed to initialize the %1 script runtime."
 msgstr "%1 आरंभ करने में विफल."
 
-#: src/backend/script/Script.cpp:370
+#: src/backend/script/Script.cpp:372
 #, fuzzy, kde-format
 #| msgid "Failed to open the file."
 msgid "Failed to run the script."
 msgstr "फ़ाइल खोलने में विफल."
 
-#: src/backend/script/Script.cpp:371 src/backend/script/Script.cpp:376
+#: src/backend/script/Script.cpp:373 src/backend/script/Script.cpp:378
 #: src/frontend/MainWin.cpp:583 src/frontend/MainWin.cpp:1256
 #, fuzzy, kde-format
 #| msgid "&Script"
 msgid "Script"
 msgstr "&लिखी हुई कहानी"
 
-#: src/backend/script/Script.cpp:376
+#: src/backend/script/Script.cpp:378
 #, kde-format
 msgid "A script is already running."
 msgstr ""
 
-#: src/backend/script/Script.cpp:399
+#: src/backend/script/Script.cpp:401
 #, fuzzy, kde-format
 #| msgid "Attribute 'name' is missing or empty."
 msgid "attribute 'runtime' is missing or empty"
 msgstr "विशेषता 'नाम' गायब या रिक्त है."
 
-#: src/backend/script/Script.cpp:404
+#: src/backend/script/Script.cpp:406
 #, kde-format
 msgid "unsupported script runtime '%1'"
 msgstr ""
@@ -28651,6 +28639,21 @@ msgstr "रूपांतरण प्रक्रिया विफल, न�
 #, kde-format
 msgid "Unable to open file:"
 msgstr "फाइल खोलने में असमर्थ:"
+
+#, fuzzy
+#~| msgid "Failed to open the file."
+#~ msgid "Failed to get Python %1 stream."
+#~ msgstr "फ़ाइल खोलने में विफल."
+
+#, fuzzy
+#~| msgid "Failed to initialize %1."
+#~ msgid "Failed to get write method from Python logger."
+#~ msgstr "%1 आरंभ करने में विफल."
+
+#, fuzzy
+#~| msgid "Failed to initialize %1."
+#~ msgid "Failed to set write method on Python %1."
+#~ msgstr "%1 आरंभ करने में विफल."
 
 #, fuzzy
 #~| msgid " Select the image file"

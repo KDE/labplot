@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-28 01:04+0000\n"
-"PO-Revision-Date: 2026-11-19 03:38+0100\n"
+"POT-Creation-Date: 2026-11-29 01:01+0000\n"
+"PO-Revision-Date: 2026-11-28 00:55+0100\n"
 "Last-Translator: Libor Filípek <libor.filipek@gmail.com>\n"
 "Language-Team: Czech <kde-i18n-doc@kde.org>\n"
 "Language: cs\n"
@@ -1297,10 +1297,10 @@ msgstr "Nepodařilo se otevřít zařízení/soubor nebo je prázdné."
 #: src/backend/datasources/filters/FITSFilter.cpp:358
 #: src/backend/datasources/filters/FITSFilter.cpp:368
 #: src/backend/datasources/filters/FITSFilter.cpp:563
-#: src/backend/datasources/filters/HDF5Filter.cpp:1644
-#: src/backend/datasources/filters/HDF5Filter.cpp:1761
-#: src/backend/datasources/filters/HDF5Filter.cpp:1811
-#: src/backend/datasources/filters/HDF5Filter.cpp:1967
+#: src/backend/datasources/filters/HDF5Filter.cpp:1658
+#: src/backend/datasources/filters/HDF5Filter.cpp:1775
+#: src/backend/datasources/filters/HDF5Filter.cpp:1825
+#: src/backend/datasources/filters/HDF5Filter.cpp:1985
 #: src/backend/datasources/filters/ImageFilter.cpp:167
 #: src/backend/datasources/filters/JsonFilter.cpp:522
 #: src/backend/datasources/filters/MatioFilter.cpp:893
@@ -1636,85 +1636,85 @@ msgstr "h5dump nenalezen."
 msgid "Reading from file %1 failed."
 msgstr "Čtení ze souboru %1 se nezdařilo."
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1313
+#: src/backend/datasources/filters/HDF5Filter.cpp:1323
 #, kde-format
 msgid "data type"
 msgstr "datový typ"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1364
+#: src/backend/datasources/filters/HDF5Filter.cpp:1374
 #, kde-format
 msgid "rank %1 not supported yet"
 msgstr "řád %1 zatím není podporován"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1371
+#: src/backend/datasources/filters/HDF5Filter.cpp:1381
 #: src/frontend/datasources/HDF5OptionsWidget.cpp:75
 #, kde-format
 msgid "data set"
 msgstr "soubor dat"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1389
+#: src/backend/datasources/filters/HDF5Filter.cpp:1399
 #, kde-format
 msgid "symbolic link"
 msgstr "symbolický odkaz"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1389
+#: src/backend/datasources/filters/HDF5Filter.cpp:1399
 #, kde-format
 msgid "link to %1"
 msgstr "odkaz na %1"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1402
+#: src/backend/datasources/filters/HDF5Filter.cpp:1412
 #, kde-format
 msgid "hard link"
 msgstr "pevný odkaz"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1466
+#: src/backend/datasources/filters/HDF5Filter.cpp:1476
 #, kde-format
 msgid "unknown"
 msgstr "neznámý"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1526
-#: src/backend/datasources/filters/HDF5Filter.cpp:2153
+#: src/backend/datasources/filters/HDF5Filter.cpp:1536
+#: src/backend/datasources/filters/HDF5Filter.cpp:2175
 #, kde-format
 msgid "No data set selected."
 msgstr "Není vybrán žádný datový soubor."
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1595
+#: src/backend/datasources/filters/HDF5Filter.cpp:1609
 #, kde-format
 msgid "rank 0 not implemented yet for type %1"
 msgstr "řád 0 pro typ %1 zatím není implementován"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1734
-#: src/backend/datasources/filters/HDF5Filter.cpp:1883
+#: src/backend/datasources/filters/HDF5Filter.cpp:1748
+#: src/backend/datasources/filters/HDF5Filter.cpp:1897
 #, kde-format
 msgid "unsupported integer type for rank 1"
 msgstr "nepodporovaný typ celého čísla pro řád 1"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1747
+#: src/backend/datasources/filters/HDF5Filter.cpp:1761
 #, kde-format
 msgid "unsupported float type for rank 1"
 msgstr "nepodporovaný plovoucí typ pro řád 1"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1898
+#: src/backend/datasources/filters/HDF5Filter.cpp:1916
 #, kde-format
 msgid "rank 1 not implemented yet for type %1"
 msgstr "řád 1 pro typ %1 zatím není implementován"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:2031
+#: src/backend/datasources/filters/HDF5Filter.cpp:2049
 #, kde-format
 msgid "unsupported integer type for rank 2"
 msgstr "nepodporovaný typ celého čísla pro řád 2"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:2044
+#: src/backend/datasources/filters/HDF5Filter.cpp:2062
 #, kde-format
 msgid "unsupported float type for rank 2"
 msgstr "nepodporovaný plovoucí typ pro řád 2"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:2107
+#: src/backend/datasources/filters/HDF5Filter.cpp:2129
 #, kde-format
 msgid "rank 2 not implemented yet for type %1"
 msgstr "řád 2 pro typ %1 zatím není implementován"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:2116
+#: src/backend/datasources/filters/HDF5Filter.cpp:2138
 #, kde-format
 msgid "rank %1 not implemented yet for type %2"
 msgstr "řád %1 zatím není pro typ %2 implementován"
@@ -7656,7 +7656,7 @@ msgstr "Tříváhové"
 msgid "Tricube"
 msgstr "Trikubické"
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:121
+#: src/backend/script/python/PythonScriptRuntime.cpp:122
 #, kde-format
 msgid ""
 "Failed to initialize Python. Check the Python interpreter in the scripting "
@@ -7665,7 +7665,7 @@ msgstr ""
 "Nepodařilo se inicializovat Python. Zkontrolujte interpret jazyka Python v "
 "nastavení skriptování."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:129
+#: src/backend/script/python/PythonScriptRuntime.cpp:130
 #, kde-format
 msgid ""
 "\n"
@@ -7676,7 +7676,7 @@ msgstr ""
 "\n"
 "Po opravě konfigurace Pythonu restartujte LabPlot."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:187
+#: src/backend/script/python/PythonScriptRuntime.cpp:164
 #, kde-format
 msgid ""
 "The configured Python interpreter '%1' links to '%2', which no longer "
@@ -7687,7 +7687,7 @@ msgstr ""
 "neexistuje. Vytvořte virtuální prostředí znovu pomocí Pythonu %3 nebo v "
 "nastavení skriptování vyberte platný interpret jazyka Python %3."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:193
+#: src/backend/script/python/PythonScriptRuntime.cpp:170
 #, kde-format
 msgid ""
 "The configured Python interpreter '%1' does not exist or is not executable. "
@@ -7696,13 +7696,13 @@ msgstr ""
 "Nakonfigurovaný interpret jazyka Python '%1' neexistuje nebo není "
 "spustitelný. Vyberte platný interpret v nastavení skriptování."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:204
-#: src/backend/script/python/PythonScriptRuntime.cpp:207
+#: src/backend/script/python/PythonScriptRuntime.cpp:181
+#: src/backend/script/python/PythonScriptRuntime.cpp:184
 #, kde-format
 msgid "Could not determine the Python version of '%1': %2"
 msgstr "Nelze určit verzi jazyka Python pro '%1': %2"
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:212
+#: src/backend/script/python/PythonScriptRuntime.cpp:189
 #, kde-format
 msgid ""
 "The configured interpreter '%1' uses Python %2, but LabPlot requires Python "
@@ -7711,18 +7711,18 @@ msgstr ""
 "Nakonfigurovaný interpret '%1' používá Python %2, ale LabPlot vyžaduje "
 "Python %3. V nastaveních skriptování vyberte kompatibilní interpret."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:242
+#: src/backend/script/python/PythonScriptRuntime.cpp:219
 #, kde-format
 msgid "Failed to register the pylabplot module."
 msgstr "Nepodařilo se zaregistrovat modul pylabplot."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:299
-#: src/backend/script/python/PythonScriptRuntime.cpp:307
+#: src/backend/script/python/PythonScriptRuntime.cpp:276
+#: src/backend/script/python/PythonScriptRuntime.cpp:284
 #, kde-format
 msgid "Failed to read the embedded Python interpreter path."
 msgstr "Nepodařilo se načíst cestu k zabudovanému interpretu jazyka Python."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:315
+#: src/backend/script/python/PythonScriptRuntime.cpp:292
 #, kde-format
 msgid ""
 "The embedded Python interpreter does not match the configured interpreter "
@@ -7731,13 +7731,12 @@ msgstr ""
 "Integrovaný interpret jazyka Python neodpovídá nakonfigurovanému interpretu "
 "'%1'."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:329
-#, fuzzy, kde-format
-#| msgid "Failed to initialize the %1 script runtime."
+#: src/backend/script/python/PythonScriptRuntime.cpp:306
+#, kde-format
 msgid "Failed to initialize the Python interpreter."
-msgstr "Nepodařilo se inicializovat prostředí pro spouštění skriptu %1."
+msgstr "Nepodařilo se inicializovat interpret Python."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:418
+#: src/backend/script/python/PythonScriptRuntime.cpp:395
 #, kde-format
 msgid ""
 "Failed to initialize the pylabplot module. Check the Python interpreter and "
@@ -7746,124 +7745,108 @@ msgstr ""
 "Nepodařilo se inicializovat modul pylabplot. Zkontrolujte nastavení "
 "skriptování, zejména interpret Pythonu a instalaci PySide6."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:483
-#, fuzzy, kde-format
-#| msgid "Failed to connect within %1 seconds"
-msgid "Failed to get Python %1 stream."
-msgstr "Nepodařilo se navázat spojení během %1 sekund"
-
-#: src/backend/script/python/PythonScriptRuntime.cpp:491
+#: src/backend/script/python/PythonScriptRuntime.cpp:461
 #, kde-format
 msgid "Failed to create Python logger object for output redirection."
 msgstr ""
+"Nepodařilo se vytvořit objekt loggeru v jazyce Python pro přesměrování "
+"výstupu."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:499
-#, kde-format
-msgid "Failed to get write method from Python logger."
-msgstr ""
+#: src/backend/script/python/PythonScriptRuntime.cpp:470
+#, fuzzy, kde-format
+#| msgid "Failed to redirect Python output."
+msgid "Failed to redirect Python %1."
+msgstr "Nepodařilo se přesměrovat výstup Python."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:507
-#, kde-format
-msgid "Failed to set write method on Python %1."
-msgstr ""
-
-#: src/backend/script/python/PythonScriptRuntime.cpp:528
+#: src/backend/script/python/PythonScriptRuntime.cpp:503
 #, kde-format
 msgid "Cannot redirect output: Python interpreter is not initialized."
 msgstr ""
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:530
+#: src/backend/script/python/PythonScriptRuntime.cpp:505
 #, kde-format
 msgid ""
 "Cannot redirect output: Python scripting module (pylabplot) is not ready."
 msgstr ""
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:625
+#: src/backend/script/python/PythonScriptRuntime.cpp:561
 #, kde-format
 msgid "Python interpreter is not initialized."
-msgstr ""
+msgstr "Interpret Python nebyl inicializován."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:627
+#: src/backend/script/python/PythonScriptRuntime.cpp:563
 #, kde-format
 msgid "Python scripting module (pylabplot) failed to initialize."
-msgstr ""
+msgstr "Nepodařilo se inicializovat skriptovací modul pro Python (pylabplot)."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:635
-#, fuzzy, kde-format
-#| msgid "Failed to run the script."
+#: src/backend/script/python/PythonScriptRuntime.cpp:571
+#, kde-format
 msgid "Failed to create execution context for Python script."
-msgstr "Spuštění skriptu selhalo."
+msgstr "Nepodařilo se vytvořit kontext spuštění pro skript Python."
+
+#: src/backend/script/python/PythonScriptRuntime.cpp:578
+#, kde-format
+msgid "Failed to create local dictionary for Python script."
+msgstr "Nepodařilo se vytvořit lokální slovník pro skript Python."
+
+#: src/backend/script/python/PythonScriptRuntime.cpp:587
+#, kde-format
+msgid "Failed to redirect Python output."
+msgstr "Nepodařilo se přesměrovat výstup Python."
+
+#: src/backend/script/python/PythonScriptRuntime.cpp:604
+#, kde-format
+msgid "Failed to compile Python script."
+msgstr "Kompilace skriptu Python se nezdařila."
+
+#: src/backend/script/python/PythonScriptRuntime.cpp:623
+#, kde-format
+msgid "Failed to execute Python script."
+msgstr "Nepodařilo se spustit skript Python."
+
+#: src/backend/script/python/PythonScriptRuntime.cpp:634
+#, kde-format
+msgid "Failed to restore Python output."
+msgstr "Nepodařilo se obnovit výstup Python."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:642
-#, fuzzy, kde-format
-#| msgid "Failed to create the directory %1 to save the dataset."
-msgid "Failed to create local dictionary for Python script."
-msgstr "Nepodařilo se vytvořit adresář %1 pro uložení datového souboru."
-
-#: src/backend/script/python/PythonScriptRuntime.cpp:651
-#, fuzzy, kde-format
-#| msgid "Failed to execute the query"
-msgid "Failed to redirect Python output."
-msgstr "Provedení dotazu se nezdařilo"
-
-#: src/backend/script/python/PythonScriptRuntime.cpp:668
-#, fuzzy, kde-format
-#| msgid "Failed to run the script."
-msgid "Failed to compile Python script."
-msgstr "Spuštění skriptu selhalo."
-
-#: src/backend/script/python/PythonScriptRuntime.cpp:687
-#, fuzzy, kde-format
-#| msgid "Failed to run the script."
-msgid "Failed to execute Python script."
-msgstr "Spuštění skriptu selhalo."
-
-#: src/backend/script/python/PythonScriptRuntime.cpp:698
-#, fuzzy, kde-format
-#| msgid "Failed to register the pylabplot module."
-msgid "Failed to restore Python output."
-msgstr "Nepodařilo se zaregistrovat modul pylabplot."
-
-#: src/backend/script/python/PythonScriptRuntime.cpp:706
-#, fuzzy, kde-format
-#| msgid "Failed to open the file."
+#, kde-format
 msgid "Failed to fetch Python variables."
-msgstr "Soubor se nepodařilo otevřít."
+msgstr "Nepodařilo se načíst proměnné Python."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:731
-#, fuzzy, kde-format
-#| msgid "Failed to register the pylabplot module."
+#: src/backend/script/python/PythonScriptRuntime.cpp:667
+#, kde-format
 msgid "Failed to import pylabplot module: %1"
-msgstr "Nepodařilo se zaregistrovat modul pylabplot."
+msgstr "Nepodařilo se importovat modul pylabplot: %1"
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:740
+#: src/backend/script/python/PythonScriptRuntime.cpp:676
 #, fuzzy, kde-format
 #| msgid "Failed to insert values into the table."
 msgid "Failed to import pylabplot module (no Python error available)."
 msgstr "Nepodařilo se vložit hodnoty do tabulky."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:749
+#: src/backend/script/python/PythonScriptRuntime.cpp:685
 #, kde-format
 msgid "Failed to get shiboken type for PythonLogger."
 msgstr ""
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:761
+#: src/backend/script/python/PythonScriptRuntime.cpp:697
 #, kde-format
 msgid "Cannot convert to Python object: interpreter not initialized."
 msgstr ""
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:763
+#: src/backend/script/python/PythonScriptRuntime.cpp:699
 #, kde-format
 msgid "Cannot convert to Python object: pylabplot module not ready."
 msgstr ""
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:771
+#: src/backend/script/python/PythonScriptRuntime.cpp:707
 #, fuzzy, kde-format
 #| msgid "Failed to open project"
 msgid "Failed to get Python type for logger object."
 msgstr "Nepodařilo se otevřít projekt"
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:778
+#: src/backend/script/python/PythonScriptRuntime.cpp:715
 #, fuzzy, kde-format
 #| msgid "Failed to read the embedded Python interpreter path."
 msgid "Failed to create Python wrapper for logger object."
@@ -7879,7 +7862,7 @@ msgstr "Nepodporovaný skriptovací jazyk: %1"
 msgid "Python file (*.py)"
 msgstr "Soubor Pythonu (*.py)"
 
-#: src/backend/script/Script.cpp:187 src/backend/script/Script.cpp:391
+#: src/backend/script/Script.cpp:187 src/backend/script/Script.cpp:393
 #, kde-format
 msgid "no script element found"
 msgstr "skriptový element nenalezen"
@@ -7894,33 +7877,33 @@ msgstr "Nepodařilo se inicializovat prostředí pro spouštění skriptů '%1':
 msgid "%1: run %2 script"
 msgstr "%1: spustit skript %2"
 
-#: src/backend/script/Script.cpp:355
+#: src/backend/script/Script.cpp:357
 #, kde-format
 msgid "Failed to initialize the %1 script runtime."
 msgstr "Nepodařilo se inicializovat prostředí pro spouštění skriptu %1."
 
-#: src/backend/script/Script.cpp:370
+#: src/backend/script/Script.cpp:372
 #, kde-format
 msgid "Failed to run the script."
 msgstr "Spuštění skriptu selhalo."
 
-#: src/backend/script/Script.cpp:371 src/backend/script/Script.cpp:376
+#: src/backend/script/Script.cpp:373 src/backend/script/Script.cpp:378
 #: src/frontend/MainWin.cpp:583 src/frontend/MainWin.cpp:1256
 #, kde-format
 msgid "Script"
 msgstr "Skript"
 
-#: src/backend/script/Script.cpp:376
+#: src/backend/script/Script.cpp:378
 #, kde-format
 msgid "A script is already running."
 msgstr "Skript již běží."
 
-#: src/backend/script/Script.cpp:399
+#: src/backend/script/Script.cpp:401
 #, kde-format
 msgid "attribute 'runtime' is missing or empty"
 msgstr "chybí atribut 'runtime' nebo je prázdný"
 
-#: src/backend/script/Script.cpp:404
+#: src/backend/script/Script.cpp:406
 #, kde-format
 msgid "unsupported script runtime '%1'"
 msgstr "nepodporované prostředí pro spouštění skriptů '%1'"
@@ -28603,6 +28586,15 @@ msgstr "proces convert selhal, kód ukončení ="
 #, kde-format
 msgid "Unable to open file:"
 msgstr "Nelze otevřít soubor:"
+
+#~ msgid "Failed to get Python %1 stream."
+#~ msgstr "Nepodařilo se získat proud Python %1."
+
+#~ msgid "Failed to get write method from Python logger."
+#~ msgstr "Nepodařilo se načíst metodu zápisu z loggeru v Pythonu."
+
+#~ msgid "Failed to set write method on Python %1."
+#~ msgstr "Nepodařilo se nastavit metodu zápisu v Pythonu %1."
 
 #~ msgid "Select the path to a Python virtual environment."
 #~ msgstr "Vyberte cestu k virtuálnímu prostředí jazyka Python."

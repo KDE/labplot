@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-28 01:04+0000\n"
-"PO-Revision-Date: 2026-11-26 14:37+0100\n"
+"POT-Creation-Date: 2026-11-29 01:01+0000\n"
+"PO-Revision-Date: 2026-11-28 15:15+0100\n"
 "Last-Translator: freek <freekdekruijf@kde.nl>\n"
 "Language-Team: \n"
 "Language: nl\n"
@@ -1291,10 +1291,10 @@ msgstr "Openen van het apparaat/bestand is mislukt of het is leeg."
 #: src/backend/datasources/filters/FITSFilter.cpp:358
 #: src/backend/datasources/filters/FITSFilter.cpp:368
 #: src/backend/datasources/filters/FITSFilter.cpp:563
-#: src/backend/datasources/filters/HDF5Filter.cpp:1644
-#: src/backend/datasources/filters/HDF5Filter.cpp:1761
-#: src/backend/datasources/filters/HDF5Filter.cpp:1811
-#: src/backend/datasources/filters/HDF5Filter.cpp:1967
+#: src/backend/datasources/filters/HDF5Filter.cpp:1658
+#: src/backend/datasources/filters/HDF5Filter.cpp:1775
+#: src/backend/datasources/filters/HDF5Filter.cpp:1825
+#: src/backend/datasources/filters/HDF5Filter.cpp:1985
 #: src/backend/datasources/filters/ImageFilter.cpp:167
 #: src/backend/datasources/filters/JsonFilter.cpp:522
 #: src/backend/datasources/filters/MatioFilter.cpp:893
@@ -1627,85 +1627,85 @@ msgstr "h5dump niet gevonden."
 msgid "Reading from file %1 failed."
 msgstr "Lezen uit bestand %1 is mislukt."
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1313
+#: src/backend/datasources/filters/HDF5Filter.cpp:1323
 #, kde-format
 msgid "data type"
 msgstr "Gegevenstype (data type)"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1364
+#: src/backend/datasources/filters/HDF5Filter.cpp:1374
 #, kde-format
 msgid "rank %1 not supported yet"
 msgstr "rank %1 nog niet ondersteund"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1371
+#: src/backend/datasources/filters/HDF5Filter.cpp:1381
 #: src/frontend/datasources/HDF5OptionsWidget.cpp:75
 #, kde-format
 msgid "data set"
 msgstr "Gegevensverzameling"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1389
+#: src/backend/datasources/filters/HDF5Filter.cpp:1399
 #, kde-format
 msgid "symbolic link"
 msgstr "Symbolische link"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1389
+#: src/backend/datasources/filters/HDF5Filter.cpp:1399
 #, kde-format
 msgid "link to %1"
 msgstr "linken naar %1"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1402
+#: src/backend/datasources/filters/HDF5Filter.cpp:1412
 #, kde-format
 msgid "hard link"
 msgstr "hard link"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1466
+#: src/backend/datasources/filters/HDF5Filter.cpp:1476
 #, kde-format
 msgid "unknown"
 msgstr "onbekend"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1526
-#: src/backend/datasources/filters/HDF5Filter.cpp:2153
+#: src/backend/datasources/filters/HDF5Filter.cpp:1536
+#: src/backend/datasources/filters/HDF5Filter.cpp:2175
 #, kde-format
 msgid "No data set selected."
 msgstr "Geen gegevensverzameling geselecteerd."
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1595
+#: src/backend/datasources/filters/HDF5Filter.cpp:1609
 #, kde-format
 msgid "rank 0 not implemented yet for type %1"
 msgstr "rank 0 nog niet geïmplementeerd voor type %1"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1734
-#: src/backend/datasources/filters/HDF5Filter.cpp:1883
+#: src/backend/datasources/filters/HDF5Filter.cpp:1748
+#: src/backend/datasources/filters/HDF5Filter.cpp:1897
 #, kde-format
 msgid "unsupported integer type for rank 1"
 msgstr "Niet ondersteund type integer voor rank 1"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1747
+#: src/backend/datasources/filters/HDF5Filter.cpp:1761
 #, kde-format
 msgid "unsupported float type for rank 1"
 msgstr "Niet ondersteund type drijvende komma voor rank 1"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1898
+#: src/backend/datasources/filters/HDF5Filter.cpp:1916
 #, kde-format
 msgid "rank 1 not implemented yet for type %1"
 msgstr "rank  1 nog niet geïmplementeerd voor type %1"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:2031
+#: src/backend/datasources/filters/HDF5Filter.cpp:2049
 #, kde-format
 msgid "unsupported integer type for rank 2"
 msgstr "Niet ondersteund type integer voor rank 2"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:2044
+#: src/backend/datasources/filters/HDF5Filter.cpp:2062
 #, kde-format
 msgid "unsupported float type for rank 2"
 msgstr "Niet ondersteund type drijvende komma voor rank 2"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:2107
+#: src/backend/datasources/filters/HDF5Filter.cpp:2129
 #, kde-format
 msgid "rank 2 not implemented yet for type %1"
 msgstr "rank 0 nog niet geïmplementeerd voor type %1"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:2116
+#: src/backend/datasources/filters/HDF5Filter.cpp:2138
 #, kde-format
 msgid "rank %1 not implemented yet for type %2"
 msgstr "rank  %1 nog niet geïmplementeerd voor type %2"
@@ -7639,7 +7639,7 @@ msgstr "Triweight"
 msgid "Tricube"
 msgstr "Tricube"
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:121
+#: src/backend/script/python/PythonScriptRuntime.cpp:122
 #, kde-format
 msgid ""
 "Failed to initialize Python. Check the Python interpreter in the scripting "
@@ -7648,7 +7648,7 @@ msgstr ""
 "Initialisatie van Python mislukt. Controleer de Python-interpreter in de "
 "scriptinstellingen."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:129
+#: src/backend/script/python/PythonScriptRuntime.cpp:130
 #, kde-format
 msgid ""
 "\n"
@@ -7659,7 +7659,7 @@ msgstr ""
 "\n"
 "Start LabPlot opnieuw nadat u de Python-configuratie hebt gecorrigeerd."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:187
+#: src/backend/script/python/PythonScriptRuntime.cpp:164
 #, kde-format
 msgid ""
 "The configured Python interpreter '%1' links to '%2', which no longer "
@@ -7670,7 +7670,7 @@ msgstr ""
 "langer bestaat. Maak de virtuele omgeving opnieuw aan met Python %3, of "
 "selecteer een geldige Python %3-interpreter in de scriptinstellingen."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:193
+#: src/backend/script/python/PythonScriptRuntime.cpp:170
 #, kde-format
 msgid ""
 "The configured Python interpreter '%1' does not exist or is not executable. "
@@ -7680,13 +7680,13 @@ msgstr ""
 "uitvoerbaar. Selecteer een geldige interpreter in de instellingen voor "
 "scripting."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:204
-#: src/backend/script/python/PythonScriptRuntime.cpp:207
+#: src/backend/script/python/PythonScriptRuntime.cpp:181
+#: src/backend/script/python/PythonScriptRuntime.cpp:184
 #, kde-format
 msgid "Could not determine the Python version of '%1': %2"
 msgstr "Kon de Python-versie van '%1' niet bepalen: %2"
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:212
+#: src/backend/script/python/PythonScriptRuntime.cpp:189
 #, kde-format
 msgid ""
 "The configured interpreter '%1' uses Python %2, but LabPlot requires Python "
@@ -7696,18 +7696,18 @@ msgstr ""
 "Python %3. Selecteer een compatibele interpreter in de instellingen voor "
 "scripting."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:242
+#: src/backend/script/python/PythonScriptRuntime.cpp:219
 #, kde-format
 msgid "Failed to register the pylabplot module."
 msgstr "Het registreren van de pylabplot-module is mislukt."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:299
-#: src/backend/script/python/PythonScriptRuntime.cpp:307
+#: src/backend/script/python/PythonScriptRuntime.cpp:276
+#: src/backend/script/python/PythonScriptRuntime.cpp:284
 #, kde-format
 msgid "Failed to read the embedded Python interpreter path."
 msgstr "Het pad naar de ingebedde Python-interpreter kon niet worden gelezen."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:315
+#: src/backend/script/python/PythonScriptRuntime.cpp:292
 #, kde-format
 msgid ""
 "The embedded Python interpreter does not match the configured interpreter "
@@ -7716,12 +7716,12 @@ msgstr ""
 "De ingebouwde Python-interpreter komt niet overeen met de geconfigureerde "
 "interpreter '%1'."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:329
+#: src/backend/script/python/PythonScriptRuntime.cpp:306
 #, kde-format
 msgid "Failed to initialize the Python interpreter."
 msgstr "Initialisatie van de Python-interpretator is mislukt."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:418
+#: src/backend/script/python/PythonScriptRuntime.cpp:395
 #, kde-format
 msgid ""
 "Failed to initialize the pylabplot module. Check the Python interpreter and "
@@ -7730,130 +7730,115 @@ msgstr ""
 "Het initialiseren van de module pylabplot is mislukt. Controleer de Python-"
 "interpreter en de installatie van PySide6 in de scriptinstellingen."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:483
-#, fuzzy, kde-format
-#| msgid "Failed to execute Python script."
-msgid "Failed to get Python %1 stream."
-msgstr "Het Python-script uitvoeren is mislukt."
-
-#: src/backend/script/python/PythonScriptRuntime.cpp:491
-#, fuzzy, kde-format
-#| msgid "Failed to restore Python output."
+#: src/backend/script/python/PythonScriptRuntime.cpp:461
+#, kde-format
 msgid "Failed to create Python logger object for output redirection."
-msgstr "Herstellen van de Python-uitvoer is mislukt."
+msgstr ""
+"Het aanmaken van een Python-loggerobject voor uitvoeromleiding is mislukt."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:499
+#: src/backend/script/python/PythonScriptRuntime.cpp:470
 #, fuzzy, kde-format
-#| msgid "Failed to restore Python output."
-msgid "Failed to get write method from Python logger."
-msgstr "Herstellen van de Python-uitvoer is mislukt."
+#| msgid "Failed to redirect Python output."
+msgid "Failed to redirect Python %1."
+msgstr "Het omleiden van de Python-uitvoer is mislukt."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:507
-#, fuzzy, kde-format
-#| msgid "Failed to restore Python output."
-msgid "Failed to set write method on Python %1."
-msgstr "Herstellen van de Python-uitvoer is mislukt."
-
-#: src/backend/script/python/PythonScriptRuntime.cpp:528
-#, fuzzy, kde-format
-#| msgid "Python interpreter is not initialized."
+#: src/backend/script/python/PythonScriptRuntime.cpp:503
+#, kde-format
 msgid "Cannot redirect output: Python interpreter is not initialized."
-msgstr "Python-interpretator is nier geïnitialiseerd."
+msgstr "Kan uitvoer niet omleiden: Python-interpreter is niet geïnitialiseerd."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:530
-#, fuzzy, kde-format
-#| msgid "Python scripting module (pylabplot) failed to initialize."
+#: src/backend/script/python/PythonScriptRuntime.cpp:505
+#, kde-format
 msgid ""
 "Cannot redirect output: Python scripting module (pylabplot) is not ready."
-msgstr "Python scripting-module (pylabplot) initialiseren is mislukt."
+msgstr ""
+"Kan uitvoer niet omleiden: Python-scriptmodule (pylabplot) is niet gereed."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:625
+#: src/backend/script/python/PythonScriptRuntime.cpp:561
 #, kde-format
 msgid "Python interpreter is not initialized."
 msgstr "Python-interpretator is nier geïnitialiseerd."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:627
+#: src/backend/script/python/PythonScriptRuntime.cpp:563
 #, kde-format
 msgid "Python scripting module (pylabplot) failed to initialize."
 msgstr "Python scripting-module (pylabplot) initialiseren is mislukt."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:635
+#: src/backend/script/python/PythonScriptRuntime.cpp:571
 #, kde-format
 msgid "Failed to create execution context for Python script."
 msgstr ""
 "Het aanmaken van een uitvoeringscontext voor het Python-script is mislukt."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:642
+#: src/backend/script/python/PythonScriptRuntime.cpp:578
 #, kde-format
 msgid "Failed to create local dictionary for Python script."
 msgstr "Lokale map aanmaken voor Python-script is mislukt."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:651
+#: src/backend/script/python/PythonScriptRuntime.cpp:587
 #, kde-format
 msgid "Failed to redirect Python output."
 msgstr "Het omleiden van de Python-uitvoer is mislukt."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:668
+#: src/backend/script/python/PythonScriptRuntime.cpp:604
 #, kde-format
 msgid "Failed to compile Python script."
 msgstr "Het Python-script compileren is mislukt."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:687
+#: src/backend/script/python/PythonScriptRuntime.cpp:623
 #, kde-format
 msgid "Failed to execute Python script."
 msgstr "Het Python-script uitvoeren is mislukt."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:698
+#: src/backend/script/python/PythonScriptRuntime.cpp:634
 #, kde-format
 msgid "Failed to restore Python output."
 msgstr "Herstellen van de Python-uitvoer is mislukt."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:706
+#: src/backend/script/python/PythonScriptRuntime.cpp:642
 #, kde-format
 msgid "Failed to fetch Python variables."
 msgstr "Python-variabelen ophalen is mislukt."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:731
-#, fuzzy, kde-format
-#| msgid "Failed to register the pylabplot module."
+#: src/backend/script/python/PythonScriptRuntime.cpp:667
+#, kde-format
 msgid "Failed to import pylabplot module: %1"
-msgstr "Het registreren van de pylabplot-module is mislukt."
+msgstr "Het importeren van de pylabplot-module is mislukt: %1"
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:740
-#, fuzzy, kde-format
-#| msgid "Failed to insert values into the table."
+#: src/backend/script/python/PythonScriptRuntime.cpp:676
+#, kde-format
 msgid "Failed to import pylabplot module (no Python error available)."
-msgstr "Waarden invoeren in de tabel is mislukt."
-
-#: src/backend/script/python/PythonScriptRuntime.cpp:749
-#, fuzzy, kde-format
-#| msgid "Failed to create execution context for Python script."
-msgid "Failed to get shiboken type for PythonLogger."
 msgstr ""
-"Het aanmaken van een uitvoeringscontext voor het Python-script is mislukt."
+"Het importeren van de module pylabplot is mislukt (er is geen Python-"
+"foutmelding beschikbaar)."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:761
-#, fuzzy, kde-format
-#| msgid "Python interpreter is not initialized."
+#: src/backend/script/python/PythonScriptRuntime.cpp:685
+#, kde-format
+msgid "Failed to get shiboken type for PythonLogger."
+msgstr "Kon het shiboken-type voor PythonLogger niet verkrijgen."
+
+#: src/backend/script/python/PythonScriptRuntime.cpp:697
+#, kde-format
 msgid "Cannot convert to Python object: interpreter not initialized."
-msgstr "Python-interpretator is nier geïnitialiseerd."
+msgstr ""
+"Kan niet naar Python-object converteren: interpreter is niet geïnitialiseerd."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:763
+#: src/backend/script/python/PythonScriptRuntime.cpp:699
 #, kde-format
 msgid "Cannot convert to Python object: pylabplot module not ready."
 msgstr ""
+"Kan niet naar Python-object converteren: module pylabplot is niet gereed."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:771
-#, fuzzy, kde-format
-#| msgid "Failed to restore Python output."
+#: src/backend/script/python/PythonScriptRuntime.cpp:707
+#, kde-format
 msgid "Failed to get Python type for logger object."
-msgstr "Herstellen van de Python-uitvoer is mislukt."
+msgstr ""
+"Het is niet gelukt om het Python-type voor het logger-object te achterhalen."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:778
-#, fuzzy, kde-format
-#| msgid "Failed to create local dictionary for Python script."
+#: src/backend/script/python/PythonScriptRuntime.cpp:715
+#, kde-format
 msgid "Failed to create Python wrapper for logger object."
-msgstr "Lokale map aanmaken voor Python-script is mislukt."
+msgstr "Het aanmaken van een Python-wrapper voor het logger-object is mislukt."
 
 #: src/backend/script/Script.cpp:81
 #, kde-format
@@ -7865,7 +7850,7 @@ msgstr "Niet ondersteunde scripttaal: %1"
 msgid "Python file (*.py)"
 msgstr "Python-bestand (*.py)"
 
-#: src/backend/script/Script.cpp:187 src/backend/script/Script.cpp:391
+#: src/backend/script/Script.cpp:187 src/backend/script/Script.cpp:393
 #, kde-format
 msgid "no script element found"
 msgstr "geen scriptelement gevonden"
@@ -7880,33 +7865,33 @@ msgstr "Initialisatie van de script-runtime '%1' is mislukt: %2"
 msgid "%1: run %2 script"
 msgstr "%1: script %2 uitvoeren"
 
-#: src/backend/script/Script.cpp:355
+#: src/backend/script/Script.cpp:357
 #, kde-format
 msgid "Failed to initialize the %1 script runtime."
 msgstr "Initialisatie van de script-runtime %1 is mislukt"
 
-#: src/backend/script/Script.cpp:370
+#: src/backend/script/Script.cpp:372
 #, kde-format
 msgid "Failed to run the script."
 msgstr "Het script uitvoeren is mislukt."
 
-#: src/backend/script/Script.cpp:371 src/backend/script/Script.cpp:376
+#: src/backend/script/Script.cpp:373 src/backend/script/Script.cpp:378
 #: src/frontend/MainWin.cpp:583 src/frontend/MainWin.cpp:1256
 #, kde-format
 msgid "Script"
 msgstr "Script"
 
-#: src/backend/script/Script.cpp:376
+#: src/backend/script/Script.cpp:378
 #, kde-format
 msgid "A script is already running."
 msgstr "Er wordt al een script uitgevoerd."
 
-#: src/backend/script/Script.cpp:399
+#: src/backend/script/Script.cpp:401
 #, kde-format
 msgid "attribute 'runtime' is missing or empty"
 msgstr "attribuut 'runtime' ontbreekt of is leeg"
 
-#: src/backend/script/Script.cpp:404
+#: src/backend/script/Script.cpp:406
 #, kde-format
 msgid "unsupported script runtime '%1'"
 msgstr "niet ondersteunde script-runtime '%1'"
@@ -28687,6 +28672,20 @@ msgstr "conversie is mislukt, exitcode ="
 #, kde-format
 msgid "Unable to open file:"
 msgstr "Kon bestand niet openen:"
+
+#~| msgid "Failed to execute Python script."
+#~ msgid "Failed to get Python %1 stream."
+#~ msgstr "Kan de Python %1-stroom niet verkrijgen."
+
+#~| msgid "Failed to restore Python output."
+#~ msgid "Failed to get write method from Python logger."
+#~ msgstr ""
+#~ "Het is niet gelukt om de schrijfmethode van de Python-logger te "
+#~ "verkrijgen."
+
+#~| msgid "Failed to restore Python output."
+#~ msgid "Failed to set write method on Python %1."
+#~ msgstr "Het instellen van de schrijfmethode op Python %1 is mislukt."
 
 #~ msgid "Select the path to a Python virtual environment."
 #~ msgstr "Selecteer het pad naar de Python virtuele omgeving."

@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: labplot\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-28 01:04+0000\n"
+"POT-Creation-Date: 2026-11-29 01:01+0000\n"
 "PO-Revision-Date: 2026-11-25 10:50+0100\n"
 "Last-Translator: Josep M. Ferrer <txemaq@gmail.com>\n"
 "Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
@@ -1306,10 +1306,10 @@ msgstr "Ha fallat mentre s'obria el dispositiu o fitxer o està buit."
 #: src/backend/datasources/filters/FITSFilter.cpp:358
 #: src/backend/datasources/filters/FITSFilter.cpp:368
 #: src/backend/datasources/filters/FITSFilter.cpp:563
-#: src/backend/datasources/filters/HDF5Filter.cpp:1644
-#: src/backend/datasources/filters/HDF5Filter.cpp:1761
-#: src/backend/datasources/filters/HDF5Filter.cpp:1811
-#: src/backend/datasources/filters/HDF5Filter.cpp:1967
+#: src/backend/datasources/filters/HDF5Filter.cpp:1658
+#: src/backend/datasources/filters/HDF5Filter.cpp:1775
+#: src/backend/datasources/filters/HDF5Filter.cpp:1825
+#: src/backend/datasources/filters/HDF5Filter.cpp:1985
 #: src/backend/datasources/filters/ImageFilter.cpp:167
 #: src/backend/datasources/filters/JsonFilter.cpp:522
 #: src/backend/datasources/filters/MatioFilter.cpp:893
@@ -1654,87 +1654,87 @@ msgstr "No s'ha trobat «h5dump»."
 msgid "Reading from file %1 failed."
 msgstr "Ha fallat mentre es llegia des del fitxer %1."
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1313
+#: src/backend/datasources/filters/HDF5Filter.cpp:1323
 #, kde-format
 msgid "data type"
 msgstr "tipus de dades"
 
 # NdT: rank = rang (DIEC: accepció 2a: rang d’una matriu En mat., ordre del
 # més gran dels menors no nuls d’una matriu.)
-#: src/backend/datasources/filters/HDF5Filter.cpp:1364
+#: src/backend/datasources/filters/HDF5Filter.cpp:1374
 #, kde-format
 msgid "rank %1 not supported yet"
 msgstr "el rang %1 encara no s'admet"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1371
+#: src/backend/datasources/filters/HDF5Filter.cpp:1381
 #: src/frontend/datasources/HDF5OptionsWidget.cpp:75
 #, kde-format
 msgid "data set"
 msgstr "conjunt de dades"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1389
+#: src/backend/datasources/filters/HDF5Filter.cpp:1399
 #, kde-format
 msgid "symbolic link"
 msgstr "enllaç simbòlic"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1389
+#: src/backend/datasources/filters/HDF5Filter.cpp:1399
 #, kde-format
 msgid "link to %1"
 msgstr "enllaç cap a %1"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1402
+#: src/backend/datasources/filters/HDF5Filter.cpp:1412
 #, kde-format
 msgid "hard link"
 msgstr "enllaç dur"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1466
+#: src/backend/datasources/filters/HDF5Filter.cpp:1476
 #, kde-format
 msgid "unknown"
 msgstr "desconegut"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1526
-#: src/backend/datasources/filters/HDF5Filter.cpp:2153
+#: src/backend/datasources/filters/HDF5Filter.cpp:1536
+#: src/backend/datasources/filters/HDF5Filter.cpp:2175
 #, kde-format
 msgid "No data set selected."
 msgstr "No s'ha seleccionat cap conjunt de dades."
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1595
+#: src/backend/datasources/filters/HDF5Filter.cpp:1609
 #, kde-format
 msgid "rank 0 not implemented yet for type %1"
 msgstr "el rang 0 encara no està implementat per al tipus %1"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1734
-#: src/backend/datasources/filters/HDF5Filter.cpp:1883
+#: src/backend/datasources/filters/HDF5Filter.cpp:1748
+#: src/backend/datasources/filters/HDF5Filter.cpp:1897
 #, kde-format
 msgid "unsupported integer type for rank 1"
 msgstr "tipus d'enter no admés per al rang 1"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1747
+#: src/backend/datasources/filters/HDF5Filter.cpp:1761
 #, kde-format
 msgid "unsupported float type for rank 1"
 msgstr "tipus de flotant no admés per al rang 1"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1898
+#: src/backend/datasources/filters/HDF5Filter.cpp:1916
 #, kde-format
 msgid "rank 1 not implemented yet for type %1"
 msgstr "el rang 1 encara no està implementat per al tipus %1"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:2031
+#: src/backend/datasources/filters/HDF5Filter.cpp:2049
 #, kde-format
 msgid "unsupported integer type for rank 2"
 msgstr "tipus d'enter no admés per al rang 2"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:2044
+#: src/backend/datasources/filters/HDF5Filter.cpp:2062
 #, kde-format
 msgid "unsupported float type for rank 2"
 msgstr "tipus de flotant no admés per al rang 2"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:2107
+#: src/backend/datasources/filters/HDF5Filter.cpp:2129
 #, kde-format
 msgid "rank 2 not implemented yet for type %1"
 msgstr "el rang 2 encara no està implementat per al tipus %1"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:2116
+#: src/backend/datasources/filters/HDF5Filter.cpp:2138
 #, kde-format
 msgid "rank %1 not implemented yet for type %2"
 msgstr "el rang %1 encara no està implementat per al tipus %2"
@@ -7728,7 +7728,7 @@ msgstr "Tri-ponderada"
 msgid "Tricube"
 msgstr "Tri-cúbica"
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:121
+#: src/backend/script/python/PythonScriptRuntime.cpp:122
 #, kde-format
 msgid ""
 "Failed to initialize Python. Check the Python interpreter in the scripting "
@@ -7737,7 +7737,7 @@ msgstr ""
 "No s'ha pogut restablir Python. Comproveu l'intèrpret de Python a la "
 "configuració de creació de scripts."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:129
+#: src/backend/script/python/PythonScriptRuntime.cpp:130
 #, kde-format
 msgid ""
 "\n"
@@ -7748,7 +7748,7 @@ msgstr ""
 "\n"
 "Reinicieu LabPlot després de corregir la configuració de Python."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:187
+#: src/backend/script/python/PythonScriptRuntime.cpp:164
 #, kde-format
 msgid ""
 "The configured Python interpreter '%1' links to '%2', which no longer "
@@ -7759,7 +7759,7 @@ msgstr ""
 "Torneu a crear l'entorn virtual utilitzant Python %3, o trieu un intèrpret "
 "vàlid de Python %3 a la configuració de creació de scripts."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:193
+#: src/backend/script/python/PythonScriptRuntime.cpp:170
 #, kde-format
 msgid ""
 "The configured Python interpreter '%1' does not exist or is not executable. "
@@ -7768,13 +7768,13 @@ msgstr ""
 "L'intèrpret configurat de Python «%1» no existix o no és executable. Trieu "
 "un intèrpret vàlid a la configuració de creació de scripts."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:204
-#: src/backend/script/python/PythonScriptRuntime.cpp:207
+#: src/backend/script/python/PythonScriptRuntime.cpp:181
+#: src/backend/script/python/PythonScriptRuntime.cpp:184
 #, kde-format
 msgid "Could not determine the Python version of '%1': %2"
 msgstr "No s'ha pogut determinar la versió de Python de «%1»: %2"
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:212
+#: src/backend/script/python/PythonScriptRuntime.cpp:189
 #, kde-format
 msgid ""
 "The configured interpreter '%1' uses Python %2, but LabPlot requires Python "
@@ -7783,18 +7783,18 @@ msgstr ""
 "L'intèrpret configurat «%1» utilitza Python %2, però LabPlot requerix Python "
 "%3. Trieu un intèrpret compatible a la configuració de creació de scripts."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:242
+#: src/backend/script/python/PythonScriptRuntime.cpp:219
 #, kde-format
 msgid "Failed to register the pylabplot module."
 msgstr "No s'ha pogut registrar el mòdul «pylabplot»."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:299
-#: src/backend/script/python/PythonScriptRuntime.cpp:307
+#: src/backend/script/python/PythonScriptRuntime.cpp:276
+#: src/backend/script/python/PythonScriptRuntime.cpp:284
 #, kde-format
 msgid "Failed to read the embedded Python interpreter path."
 msgstr "No s'ha pogut llegir el camí de l'intèrpret de Python incrustat."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:315
+#: src/backend/script/python/PythonScriptRuntime.cpp:292
 #, kde-format
 msgid ""
 "The embedded Python interpreter does not match the configured interpreter "
@@ -7802,12 +7802,12 @@ msgid ""
 msgstr ""
 "L'intèrpret Python incrustat no coincidix amb l'intèrpret configurat «%1»."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:329
+#: src/backend/script/python/PythonScriptRuntime.cpp:306
 #, kde-format
 msgid "Failed to initialize the Python interpreter."
 msgstr "Ha fallat mentre es restablia l'intèrpret de Python."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:418
+#: src/backend/script/python/PythonScriptRuntime.cpp:395
 #, kde-format
 msgid ""
 "Failed to initialize the pylabplot module. Check the Python interpreter and "
@@ -7816,37 +7816,25 @@ msgstr ""
 "No s'ha pogut restablir el mòdul «pylabplot». Comproveu l'intèrpret de "
 "Python i la instal·lació del PySide6 a la configuració de creació de scripts."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:483
-#, fuzzy, kde-format
-#| msgid "Failed to run the script."
-msgid "Failed to get Python %1 stream."
-msgstr "Ha fallat mentre s'executava l'script."
-
-#: src/backend/script/python/PythonScriptRuntime.cpp:491
+#: src/backend/script/python/PythonScriptRuntime.cpp:461
 #, fuzzy, kde-format
 #| msgid "Failed to initialize the Python interpreter."
 msgid "Failed to create Python logger object for output redirection."
 msgstr "Ha fallat mentre es restablia l'intèrpret de Python."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:499
+#: src/backend/script/python/PythonScriptRuntime.cpp:470
 #, fuzzy, kde-format
 #| msgid "Failed to initialize the Python interpreter."
-msgid "Failed to get write method from Python logger."
+msgid "Failed to redirect Python %1."
 msgstr "Ha fallat mentre es restablia l'intèrpret de Python."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:507
-#, fuzzy, kde-format
-#| msgid "Failed to initialize the Python interpreter."
-msgid "Failed to set write method on Python %1."
-msgstr "Ha fallat mentre es restablia l'intèrpret de Python."
-
-#: src/backend/script/python/PythonScriptRuntime.cpp:528
+#: src/backend/script/python/PythonScriptRuntime.cpp:503
 #, fuzzy, kde-format
 #| msgid "Python interpreter is not initialized."
 msgid "Cannot redirect output: Python interpreter is not initialized."
 msgstr "L'intèrpret de Python no està inicialitzat."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:530
+#: src/backend/script/python/PythonScriptRuntime.cpp:505
 #, fuzzy, kde-format
 #| msgid "Python scripting module (pylabplot) failed to initialize."
 msgid ""
@@ -7855,25 +7843,25 @@ msgstr ""
 "El mòdul de creació de scripts en Python (pylabplot) ha fallat mentre es "
 "restablia."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:625
+#: src/backend/script/python/PythonScriptRuntime.cpp:561
 #, kde-format
 msgid "Python interpreter is not initialized."
 msgstr "L'intèrpret de Python no està inicialitzat."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:627
+#: src/backend/script/python/PythonScriptRuntime.cpp:563
 #, kde-format
 msgid "Python scripting module (pylabplot) failed to initialize."
 msgstr ""
 "El mòdul de creació de scripts en Python (pylabplot) ha fallat mentre es "
 "restablia."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:635
+#: src/backend/script/python/PythonScriptRuntime.cpp:571
 #, fuzzy, kde-format
 #| msgid "Failed to run the script."
 msgid "Failed to create execution context for Python script."
 msgstr "Ha fallat mentre s'executava l'script."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:642
+#: src/backend/script/python/PythonScriptRuntime.cpp:578
 #, fuzzy, kde-format
 #| msgid "Failed to create the directory %1 to save the dataset."
 msgid "Failed to create local dictionary for Python script."
@@ -7881,72 +7869,72 @@ msgstr ""
 "Ha fallat mentre es creava la carpeta %1 per a guardar-hi el conjunt de "
 "dades."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:651
+#: src/backend/script/python/PythonScriptRuntime.cpp:587
 #, fuzzy, kde-format
 #| msgid "Failed to initialize the Python interpreter."
 msgid "Failed to redirect Python output."
 msgstr "Ha fallat mentre es restablia l'intèrpret de Python."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:668
+#: src/backend/script/python/PythonScriptRuntime.cpp:604
 #, fuzzy, kde-format
 #| msgid "Failed to run the script."
 msgid "Failed to compile Python script."
 msgstr "Ha fallat mentre s'executava l'script."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:687
+#: src/backend/script/python/PythonScriptRuntime.cpp:623
 #, fuzzy, kde-format
 #| msgid "Failed to run the script."
 msgid "Failed to execute Python script."
 msgstr "Ha fallat mentre s'executava l'script."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:698
+#: src/backend/script/python/PythonScriptRuntime.cpp:634
 #, fuzzy, kde-format
 #| msgid "Failed to initialize the Python interpreter."
 msgid "Failed to restore Python output."
 msgstr "Ha fallat mentre es restablia l'intèrpret de Python."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:706
+#: src/backend/script/python/PythonScriptRuntime.cpp:642
 #, fuzzy, kde-format
 #| msgid "Failed to open the file."
 msgid "Failed to fetch Python variables."
 msgstr "Ha fallat mentre s'obria el fitxer."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:731
+#: src/backend/script/python/PythonScriptRuntime.cpp:667
 #, fuzzy, kde-format
 #| msgid "Failed to register the pylabplot module."
 msgid "Failed to import pylabplot module: %1"
 msgstr "No s'ha pogut registrar el mòdul «pylabplot»."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:740
+#: src/backend/script/python/PythonScriptRuntime.cpp:676
 #, fuzzy, kde-format
 #| msgid "Failed to insert values into the table."
 msgid "Failed to import pylabplot module (no Python error available)."
 msgstr "Ha fallat mentre s'inserien valors a la taula."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:749
+#: src/backend/script/python/PythonScriptRuntime.cpp:685
 #, fuzzy, kde-format
 #| msgid "Failed to run the script."
 msgid "Failed to get shiboken type for PythonLogger."
 msgstr "Ha fallat mentre s'executava l'script."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:761
+#: src/backend/script/python/PythonScriptRuntime.cpp:697
 #, fuzzy, kde-format
 #| msgid "Python interpreter is not initialized."
 msgid "Cannot convert to Python object: interpreter not initialized."
 msgstr "L'intèrpret de Python no està inicialitzat."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:763
+#: src/backend/script/python/PythonScriptRuntime.cpp:699
 #, kde-format
 msgid "Cannot convert to Python object: pylabplot module not ready."
 msgstr ""
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:771
+#: src/backend/script/python/PythonScriptRuntime.cpp:707
 #, fuzzy, kde-format
 #| msgid "Failed to initialize the Python interpreter."
 msgid "Failed to get Python type for logger object."
 msgstr "Ha fallat mentre es restablia l'intèrpret de Python."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:778
+#: src/backend/script/python/PythonScriptRuntime.cpp:715
 #, fuzzy, kde-format
 #| msgid "Failed to create the directory %1 to save the dataset."
 msgid "Failed to create Python wrapper for logger object."
@@ -7964,7 +7952,7 @@ msgstr "Llenguatge de creació de scripts no admés: %1"
 msgid "Python file (*.py)"
 msgstr "Fitxer Python (*.py)"
 
-#: src/backend/script/Script.cpp:187 src/backend/script/Script.cpp:391
+#: src/backend/script/Script.cpp:187 src/backend/script/Script.cpp:393
 #, kde-format
 msgid "no script element found"
 msgstr "no s'ha trobat cap element de script"
@@ -7979,33 +7967,33 @@ msgstr "Ha fallat mentre es restablia l'entorn d'execució de l'script «%1»: %
 msgid "%1: run %2 script"
 msgstr "%1: executa l'script %2"
 
-#: src/backend/script/Script.cpp:355
+#: src/backend/script/Script.cpp:357
 #, kde-format
 msgid "Failed to initialize the %1 script runtime."
 msgstr "Ha fallat mentre es restablia l'entorn d'execució de l'script %1."
 
-#: src/backend/script/Script.cpp:370
+#: src/backend/script/Script.cpp:372
 #, kde-format
 msgid "Failed to run the script."
 msgstr "Ha fallat mentre s'executava l'script."
 
-#: src/backend/script/Script.cpp:371 src/backend/script/Script.cpp:376
+#: src/backend/script/Script.cpp:373 src/backend/script/Script.cpp:378
 #: src/frontend/MainWin.cpp:583 src/frontend/MainWin.cpp:1256
 #, kde-format
 msgid "Script"
 msgstr "Script"
 
-#: src/backend/script/Script.cpp:376
+#: src/backend/script/Script.cpp:378
 #, kde-format
 msgid "A script is already running."
 msgstr "Ja s'està executant un script."
 
-#: src/backend/script/Script.cpp:399
+#: src/backend/script/Script.cpp:401
 #, kde-format
 msgid "attribute 'runtime' is missing or empty"
 msgstr "Falta l'atribut «runtime» o està buit"
 
-#: src/backend/script/Script.cpp:404
+#: src/backend/script/Script.cpp:406
 #, kde-format
 msgid "unsupported script runtime '%1'"
 msgstr "entorn d'execució de l'script «%1» no admés"
@@ -28865,3 +28853,18 @@ msgstr "El procés «convert» ha fallat, codi d'eixida ="
 #, kde-format
 msgid "Unable to open file:"
 msgstr "No s'ha pogut obrir el fitxer:"
+
+#, fuzzy
+#~| msgid "Failed to run the script."
+#~ msgid "Failed to get Python %1 stream."
+#~ msgstr "Ha fallat mentre s'executava l'script."
+
+#, fuzzy
+#~| msgid "Failed to initialize the Python interpreter."
+#~ msgid "Failed to get write method from Python logger."
+#~ msgstr "Ha fallat mentre es restablia l'intèrpret de Python."
+
+#, fuzzy
+#~| msgid "Failed to initialize the Python interpreter."
+#~ msgid "Failed to set write method on Python %1."
+#~ msgstr "Ha fallat mentre es restablia l'intèrpret de Python."
