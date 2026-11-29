@@ -99,6 +99,7 @@
                 {
                     "name": "thrift",
                     "config-opts": [
+                        "-DCMAKE_POSITION_INDEPENDENT_CODE=ON",
                         "-DBUILD_TESTING=OFF",
                         "-DBUILD_NODEJS=OFF",
                         "-DWITH_JAVASCRIPT=OFF"
