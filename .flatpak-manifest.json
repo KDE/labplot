@@ -127,6 +127,9 @@
                 },
                 {
                     "name": "simdjson",
+		    "config-opts": [
+                        "-DCMAKE_POSITION_INDEPENDENT_CODE=ON"
+                    ],
                     "buildsystem": "cmake-ninja",
                     "builddir": true,
                     "sources": [
