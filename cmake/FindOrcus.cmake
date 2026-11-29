@@ -15,7 +15,7 @@ if (Orcus_INCLUDE_DIR AND Orcus_LIBRARIES)
 else ()
     find_package(PkgConfig QUIET)
     pkg_search_module(PC_ORCUS liborcus liborcus-0.22 liborcus-0.21 liborcus-0.20 liborcus-0.19 liborcus-0.18 liborcus-0.17 liborcus-0.16 QUIET)
-    pkg_search_module(PC_IXION libixion libixion-0.20 libixion-0.19 libixion-0.18 libixion-0.17 libixion-0.16 QUIET)
+    pkg_search_module(PC_IXION libixion libixion-0.21 libixion-0.20 libixion-0.19 libixion-0.18 libixion-0.17 libixion-0.16 QUIET)
 
     find_library (Orcus_LIBRARY
         NAMES orcus orcus-0.22 orcus-0.21 orcus-0.20 orcus-0.19 orcus-0.18 orcus-0.17 orcus-0.16
@@ -44,7 +44,7 @@ else ()
     endif ()
 
     find_library (Ixion_LIBRARY
-        NAMES ixion ixion-0.20 ixion-0.19 ixion-0.18 ixion-0.17 ixion-0.16
+        NAMES ixion ixion-0.21 ixion-0.20 ixion-0.19 ixion-0.18 ixion-0.17 ixion-0.16
 	HINTS ${PC_IXION_LIBRARY_DIRS}
         PATH_SUFFIXES orcus
     )
@@ -72,7 +72,7 @@ else ()
         set(LIBORCUS_VERSION "0.22.0")
     endif()
     if (NOT DEFINED LIBIXION_VERSION)
-            set(LIBIXION_VERSION "0.20.0")
+            set(LIBIXION_VERSION "0.21.0")
     endif()
 
     include (FindPackageHandleStandardArgs)
