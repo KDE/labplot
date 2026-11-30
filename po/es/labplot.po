@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: labplot\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-29 01:01+0000\n"
-"PO-Revision-Date: 2026-11-27 00:07+0100\n"
+"PO-Revision-Date: 2026-11-30 00:36+0100\n"
 "Last-Translator: Eloy Cuadra <ecuadra@eloihr.net>\n"
 "Language-Team: Spanish <kde-l10n-es@kde.org>\n"
 "Language: es\n"
@@ -2494,7 +2494,7 @@ msgstr "Nivel de compresión y algoritmo: %1"
 #: src/backend/datasources/filters/ROOTFilter.cpp:1560
 #, kde-format
 msgid "Size of TStreamerInfo record: %1 bytes"
-msgstr "Tamaño de registro de TStreamerInfo: %1 butes"
+msgstr "Tamaño de registro de TStreamerInfo: %1 bytes"
 
 #: src/backend/datasources/filters/VectorBLFFilter.cpp:110
 #, kde-format
@@ -7739,10 +7739,11 @@ msgstr ""
 "del intérprete de Python y de PySide6 en las preferencias de guiones."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:461
-#, fuzzy, kde-format
-#| msgid "Failed to restore Python output."
+#, kde-format
 msgid "Failed to create Python logger object for output redirection."
-msgstr "La restauración de la salida de Python ha fallado."
+msgstr ""
+"No se ha podido crear el objeto registrador de Python para la redirección de "
+"la salida."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:470
 #, fuzzy, kde-format
@@ -7751,18 +7752,19 @@ msgid "Failed to redirect Python %1."
 msgstr "La redirección de la salida de Python ha fallado."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:503
-#, fuzzy, kde-format
-#| msgid "Python interpreter is not initialized."
+#, kde-format
 msgid "Cannot redirect output: Python interpreter is not initialized."
-msgstr "El intérprete de Python no está inicializado."
+msgstr ""
+"No se puede redirigir la salida: el intérprete de Python no está "
+"inicializado."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:505
-#, fuzzy, kde-format
-#| msgid "Python scripting module (pylabplot) failed to initialize."
+#, kde-format
 msgid ""
 "Cannot redirect output: Python scripting module (pylabplot) is not ready."
 msgstr ""
-"La inicialización del módulo de guiones de Python (pylabplot) ha fallado."
+"No se puede redirigir la salida: el módulo de guiones de Python (pylabplot) "
+"no está listo."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:561
 #, kde-format
@@ -7812,46 +7814,46 @@ msgid "Failed to fetch Python variables."
 msgstr "La obtención de variables de Python ha fallado."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:667
-#, fuzzy, kde-format
-#| msgid "Failed to register the pylabplot module."
+#, kde-format
 msgid "Failed to import pylabplot module: %1"
-msgstr "No se ha podido registrar el módulo pylabplot."
+msgstr "No se ha podido importar el módulo pylabplot: %1"
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:676
-#, fuzzy, kde-format
-#| msgid "Failed to insert values into the table."
+#, kde-format
 msgid "Failed to import pylabplot module (no Python error available)."
-msgstr "Ha fallado al insertar valores en la tabla."
+msgstr ""
+"No se ha podido importar el módulo pylabplot (no hay ningún error de Python "
+"disponible)."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:685
-#, fuzzy, kde-format
-#| msgid "Failed to create execution context for Python script."
+#, kde-format
 msgid "Failed to get shiboken type for PythonLogger."
-msgstr ""
-"No se ha podido crear el contexto de ejecución para un guion de Python."
+msgstr "No se ha podido obtener el tipo shiboken para PythonLogger."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:697
-#, fuzzy, kde-format
-#| msgid "Python interpreter is not initialized."
+#, kde-format
 msgid "Cannot convert to Python object: interpreter not initialized."
-msgstr "El intérprete de Python no está inicializado."
+msgstr ""
+"No se puede convertir a objeto de Python: el intérprete de Python no está "
+"inicializado."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:699
 #, kde-format
 msgid "Cannot convert to Python object: pylabplot module not ready."
 msgstr ""
+"No se puede convertir a objeto de Python: el módulo pylabplot no está "
+"preparado."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:707
-#, fuzzy, kde-format
-#| msgid "Failed to restore Python output."
+#, kde-format
 msgid "Failed to get Python type for logger object."
-msgstr "La restauración de la salida de Python ha fallado."
+msgstr "No se ha podido obtener el tipo de Python para el objeto registrador."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:715
-#, fuzzy, kde-format
-#| msgid "Failed to create local dictionary for Python script."
+#, kde-format
 msgid "Failed to create Python wrapper for logger object."
-msgstr "La creación del diccionario local para el guion de Python fa fallado."
+msgstr ""
+"No se ha podido crear el envoltorio de Python para el objeto registrador."
 
 #: src/backend/script/Script.cpp:81
 #, kde-format
@@ -28716,17 +28718,15 @@ msgstr "el proceso «convert» ha fallado, código de salida ="
 msgid "Unable to open file:"
 msgstr "No se puede abrir el archivo:"
 
-#, fuzzy
 #~| msgid "Failed to execute Python script."
 #~ msgid "Failed to get Python %1 stream."
-#~ msgstr "La ejecución del guion de Python ha fallado."
+#~ msgstr "No se ha podido obtener el flujo de Python %1."
 
-#, fuzzy
 #~| msgid "Failed to restore Python output."
 #~ msgid "Failed to get write method from Python logger."
-#~ msgstr "La restauración de la salida de Python ha fallado."
+#~ msgstr ""
+#~ "No se ha podido obtener el método de escritura del registrador de Python."
 
-#, fuzzy
 #~| msgid "Failed to restore Python output."
 #~ msgid "Failed to set write method on Python %1."
-#~ msgstr "La restauración de la salida de Python ha fallado."
+#~ msgstr "No se ha podido definir el método de escritura en Python %1."

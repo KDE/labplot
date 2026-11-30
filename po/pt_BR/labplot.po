@@ -13,8 +13,8 @@ msgstr ""
 "Project-Id-Version: labplot2\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-29 01:01+0000\n"
-"PO-Revision-Date: 2026-11-28 07:09-0300\n"
-"Last-Translator: Marcus Gama <marcus.gama@gmail.com>\n"
+"PO-Revision-Date: 2026-11-29 05:48-0300\n"
+"Last-Translator: Marcus Gama <marcus.gama@kde.org>\n"
 "Language-Team: Brazilian Portuguese <kde-i18n-pt_BR@kde.org>\n"
 "Language: pt_BR\n"
 "MIME-Version: 1.0\n"
@@ -7752,10 +7752,9 @@ msgid "Failed to create Python logger object for output redirection."
 msgstr "Falha ao criar objeto de log do Python para redirecionamento de saída."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:470
-#, fuzzy, kde-format
-#| msgid "Failed to redirect Python output."
+#, kde-format
 msgid "Failed to redirect Python %1."
-msgstr "Falha ao redirecionar a saída do Python."
+msgstr "Falha ao redirecionar o Python %1."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:503
 #, kde-format

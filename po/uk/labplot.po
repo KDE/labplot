@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: labplot2\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-29 01:01+0000\n"
-"PO-Revision-Date: 2026-11-28 12:49+0200\n"
+"PO-Revision-Date: 2026-11-29 12:19+0200\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -7790,10 +7790,9 @@ msgstr ""
 "виведених даних."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:470
-#, fuzzy, kde-format
-#| msgid "Failed to redirect Python output."
+#, kde-format
 msgid "Failed to redirect Python %1."
-msgstr "Не вдалося переспрямувати виведення Python."
+msgstr "Не вдалося переспрямувати Python %1."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:503
 #, kde-format

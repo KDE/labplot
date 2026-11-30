@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-29 01:01+0000\n"
-"PO-Revision-Date: 2026-11-28 00:55+0100\n"
+"PO-Revision-Date: 2026-11-29 12:35+0100\n"
 "Last-Translator: Libor Filípek <libor.filipek@gmail.com>\n"
 "Language-Team: Czech <kde-i18n-doc@kde.org>\n"
 "Language: cs\n"
@@ -7753,21 +7753,22 @@ msgstr ""
 "výstupu."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:470
-#, fuzzy, kde-format
-#| msgid "Failed to redirect Python output."
+#, kde-format
 msgid "Failed to redirect Python %1."
-msgstr "Nepodařilo se přesměrovat výstup Python."
+msgstr "Přesměrování Pythonu %1 se nezdařilo."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:503
 #, kde-format
 msgid "Cannot redirect output: Python interpreter is not initialized."
-msgstr ""
+msgstr "Nelze přesměrovat výstup: Interpret Python není inicializován."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:505
 #, kde-format
 msgid ""
 "Cannot redirect output: Python scripting module (pylabplot) is not ready."
 msgstr ""
+"Nelze přesměrovat výstup: Modul pro skriptování Python (pylabplot) není "
+"připraven."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:561
 #, kde-format
@@ -7820,37 +7821,36 @@ msgid "Failed to import pylabplot module: %1"
 msgstr "Nepodařilo se importovat modul pylabplot: %1"
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:676
-#, fuzzy, kde-format
-#| msgid "Failed to insert values into the table."
+#, kde-format
 msgid "Failed to import pylabplot module (no Python error available)."
-msgstr "Nepodařilo se vložit hodnoty do tabulky."
+msgstr ""
+"Nepodařilo se naimportovat modul pylabplot (není k dispozici žádná chyba "
+"Python)."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:685
 #, kde-format
 msgid "Failed to get shiboken type for PythonLogger."
-msgstr ""
+msgstr "Nepodařilo se získat typ shiboken pro PythonLogger."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:697
 #, kde-format
 msgid "Cannot convert to Python object: interpreter not initialized."
-msgstr ""
+msgstr "Nelze převést na objekt Python: interpret není inicializován."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:699
 #, kde-format
 msgid "Cannot convert to Python object: pylabplot module not ready."
-msgstr ""
+msgstr "Nelze převést na objekt Python: modul pylabplot není připraven."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:707
-#, fuzzy, kde-format
-#| msgid "Failed to open project"
+#, kde-format
 msgid "Failed to get Python type for logger object."
-msgstr "Nepodařilo se otevřít projekt"
+msgstr "Nepodařilo se zjistit typ Python objektu logger."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:715
-#, fuzzy, kde-format
-#| msgid "Failed to read the embedded Python interpreter path."
+#, kde-format
 msgid "Failed to create Python wrapper for logger object."
-msgstr "Nepodařilo se načíst cestu k zabudovanému interpretu jazyka Python."
+msgstr "Nepodařilo se vytvořit wrapper Python pro objekt logger."
 
 #: src/backend/script/Script.cpp:81
 #, kde-format
