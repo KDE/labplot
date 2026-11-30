@@ -101,8 +101,14 @@
                     "config-opts": [
                         "-DCMAKE_POSITION_INDEPENDENT_CODE=ON",
                         "-DBUILD_TESTING=OFF",
+                        "-DBUILD_COMPILER=OFF",
+                        "-DBUILD_CPP=ON",
+                        "-DBUILD_C_GLIB=OFF",
                         "-DBUILD_NODEJS=OFF",
-                        "-DWITH_JAVASCRIPT=OFF"
+                        "-DBUILD_PYTHON=OFF",
+                        "-DBUILD_KOTLIN=OFF",
+                        "-DBUILD_JAVA=OFF",
+                        "-DBUILD_JAVASCRIPT=OFF"
                     ],
                     "buildsystem": "cmake-ninja",
                     "builddir": true,
