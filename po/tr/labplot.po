@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: labplot2\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-29 01:01+0000\n"
-"PO-Revision-Date: 2026-11-26 18:55+0300\n"
+"PO-Revision-Date: 2026-11-30 21:28+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -7724,29 +7724,28 @@ msgstr ""
 "yorumlayıcısını ve PySide6 kurulumunu denetleyin."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:461
-#, fuzzy, kde-format
-#| msgid "Failed to restore Python output."
+#, kde-format
 msgid "Failed to create Python logger object for output redirection."
-msgstr "Python çıktısı geri yüklenemedi."
+msgstr ""
+"Çıktı yeniden yönlendirmesi için Python günlükçü nesnesi oluşturulamadı."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:470
-#, fuzzy, kde-format
-#| msgid "Failed to redirect Python output."
+#, kde-format
 msgid "Failed to redirect Python %1."
-msgstr "Python çıktısı yeniden yönlendirilemedi."
+msgstr "Python %1 yeniden yönlendirilemedi."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:503
-#, fuzzy, kde-format
-#| msgid "Python interpreter is not initialized."
+#, kde-format
 msgid "Cannot redirect output: Python interpreter is not initialized."
-msgstr "Python yorumcusu ilklendirilmemiş."
+msgstr "Çıktı yeniden yönlendirilemiyor: Python yorumcusu ilklendirilmemiş."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:505
-#, fuzzy, kde-format
-#| msgid "Python scripting module (pylabplot) failed to initialize."
+#, kde-format
 msgid ""
 "Cannot redirect output: Python scripting module (pylabplot) is not ready."
-msgstr "Python betik yazımı modülü (pylabplot) ilklendirilemedi."
+msgstr ""
+"Çıktı yeniden yönlendirilemiyor: Python betik yazımı modülü (pylabplot) "
+"hazır değil."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:561
 #, kde-format
@@ -7794,45 +7793,39 @@ msgid "Failed to fetch Python variables."
 msgstr "Python değişkenleri getirilemedi."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:667
-#, fuzzy, kde-format
-#| msgid "Failed to register the pylabplot module."
+#, kde-format
 msgid "Failed to import pylabplot module: %1"
-msgstr "pylabplot modülü kaydı yapılamadı."
+msgstr "pylabplot modülü içe aktarılamadı: %1"
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:676
-#, fuzzy, kde-format
-#| msgid "Failed to insert values into the table."
+#, kde-format
 msgid "Failed to import pylabplot module (no Python error available)."
-msgstr "Tabloya veriler eklenemedi."
+msgstr "pylabplot modülü içe aktarılamadı (kullanılabilir Python hatası yok)."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:685
-#, fuzzy, kde-format
-#| msgid "Failed to create execution context for Python script."
+#, kde-format
 msgid "Failed to get shiboken type for PythonLogger."
-msgstr "Python betiği için yürütme bağlamı oluşturulamadı."
+msgstr "PythonLogger için shiboken türü alınamadı."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:697
-#, fuzzy, kde-format
-#| msgid "Python interpreter is not initialized."
+#, kde-format
 msgid "Cannot convert to Python object: interpreter not initialized."
-msgstr "Python yorumcusu ilklendirilmemiş."
+msgstr "Python nesnesine dönüştürülemiyor: Yorumcu ilklendirilmemiş."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:699
 #, kde-format
 msgid "Cannot convert to Python object: pylabplot module not ready."
-msgstr ""
+msgstr "Python nesnesine dönüştürülemiyor: pylabplot modülü hazır değil."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:707
-#, fuzzy, kde-format
-#| msgid "Failed to restore Python output."
+#, kde-format
 msgid "Failed to get Python type for logger object."
-msgstr "Python çıktısı geri yüklenemedi."
+msgstr "Günlükçü nesnesi için Python türü alınamadı."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:715
-#, fuzzy, kde-format
-#| msgid "Failed to create local dictionary for Python script."
+#, kde-format
 msgid "Failed to create Python wrapper for logger object."
-msgstr "Python betiği için yerel dizin oluşturulamadı."
+msgstr "Günlükçü nesnesi için Python sarmalayıcısı oluşturulamadı."
 
 #: src/backend/script/Script.cpp:81
 #, kde-format
