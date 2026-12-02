@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: labplot\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-29 01:01+0000\n"
-"PO-Revision-Date: 2026-11-30 00:36+0100\n"
+"PO-Revision-Date: 2026-12-01 21:57+0100\n"
 "Last-Translator: Eloy Cuadra <ecuadra@eloihr.net>\n"
 "Language-Team: Spanish <kde-l10n-es@kde.org>\n"
 "Language: es\n"
@@ -7746,10 +7746,9 @@ msgstr ""
 "la salida."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:470
-#, fuzzy, kde-format
-#| msgid "Failed to redirect Python output."
+#, kde-format
 msgid "Failed to redirect Python %1."
-msgstr "La redirección de la salida de Python ha fallado."
+msgstr "La redirección de Python %1 ha fallado."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:503
 #, kde-format
@@ -28717,16 +28716,3 @@ msgstr "el proceso «convert» ha fallado, código de salida ="
 #, kde-format
 msgid "Unable to open file:"
 msgstr "No se puede abrir el archivo:"
-
-#~| msgid "Failed to execute Python script."
-#~ msgid "Failed to get Python %1 stream."
-#~ msgstr "No se ha podido obtener el flujo de Python %1."
-
-#~| msgid "Failed to restore Python output."
-#~ msgid "Failed to get write method from Python logger."
-#~ msgstr ""
-#~ "No se ha podido obtener el método de escritura del registrador de Python."
-
-#~| msgid "Failed to restore Python output."
-#~ msgid "Failed to set write method on Python %1."
-#~ msgstr "No se ha podido definir el método de escritura en Python %1."

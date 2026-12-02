@@ -7635,10 +7635,9 @@ msgid "Failed to create Python logger object for output redirection."
 msgstr ""
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:470
-#, fuzzy, kde-format
-#| msgid "Failed to read data."
+#, kde-format
 msgid "Failed to redirect Python %1."
-msgstr "读取数据失败。"
+msgstr ""
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:503
 #, kde-format
