@@ -31,6 +31,8 @@
 #include <QButtonGroup>
 #include <QBuffer>
 #include <QFileDialog>
+#include <QGraphicsItem>
+#include <QGraphicsScene>
 #include <QIntValidator>
 #include <QPainter>
 #include <QRadioButton>
@@ -1741,15 +1743,20 @@ void CartesianPlotDock::exportPlotTemplate() {
 	writer.writeAttribute(QStringLiteral("xmlVersion"), QString::number(Project::currentBuildXmlVersion()));
 
 	// save the preview image of the plot
-	QPixmap thumbnail;
-	// TODO: get the image of the current plot, s. a. WorksheetView::exportToFile()
-	if (!thumbnail.isNull()) {
-		QByteArray bArray;
-		QBuffer buffer(&bArray);
-		buffer.open(QIODevice::WriteOnly);
-		thumbnail.save(&buffer, "PNG");
-		writer.writeAttribute(QStringLiteral("thumbnail"), QString::fromLatin1(bArray.toBase64().data()));
-	}
+	const auto* item = m_plot->graphicsItem();
+	const QRectF rect = item->boundingRect();
+	QPixmap thumbnail(rect.size().toSize());
+	thumbnail.fill(Qt::transparent);
+	QPainter painter(&thumbnail);
+	painter.setRenderHint(QPainter::Antialiasing);
+	item->scene()->render(&painter, QRectF(), rect);
+	painter.end();
+
+	QByteArray ba;
+	QBuffer buffer(&ba);
+	buffer.open(QIODevice::WriteOnly);
+	thumbnail.save(&buffer, "PNG");
+	writer.writeAttribute(QStringLiteral("thumbnail"), QString::fromLatin1(ba.toBase64().data()));
 
 	m_plot->save(&writer);
 	writer.writeEndElement();

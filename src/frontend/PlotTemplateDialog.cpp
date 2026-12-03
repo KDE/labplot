@@ -21,6 +21,7 @@
 #include <QDirIterator>
 #include <QFileDialog>
 #include <QFileInfo>
+#include <QSizePolicy>
 #include <QWindow>
 
 #include <KConfig>
@@ -71,6 +72,7 @@ PlotTemplateDialog::PlotTemplateDialog(QWidget* parent)
 	m_project->addChild(m_worksheet);
 	ui->lPreview->addWidget(m_worksheetView);
 	m_worksheetView->hide();
+	ui->lThumbnail->hide();
 
 	mTemplateListModelDefault = new TemplateListModel(defaultTemplateInstallPath(), this);
 	mTemplateListModelCustom = new TemplateListModel(conf.readEntry(lastDirConfigEntry, defaultTemplateInstallPath()), this);
@@ -138,7 +140,7 @@ void PlotTemplateDialog::chooseTemplateSearchPath() {
 	ui->leCustomFolder->setText(path);
 }
 
-CartesianPlot* PlotTemplateDialog::loadTemplate(const QString& path, QString* errorMessage) {
+CartesianPlot* PlotTemplateDialog::loadTemplate(const QString& path, QString* errorMessage, QPixmap* thumbnail) {
 	if (path.isEmpty()) {
 		if (errorMessage)
 			*errorMessage = i18n("No template path provided.");
@@ -197,13 +199,10 @@ CartesianPlot* PlotTemplateDialog::loadTemplate(const QString& path, QString* er
 	Project::setXmlVersion(xmlVersion);
 
 	// read the thumbnail if available
-	// TODO: move it to a private variable that can be reused in showPreview()
-	// or only read it if the live preview doesn't work
-	QString content = reader.attributes().value(QLatin1String("thumbnail")).toString();
-	if (!content.isEmpty()) {
-		QByteArray ba = QByteArray::fromBase64(content.toLatin1());
-		QPixmap pixmap;
-		pixmap.loadFromData(ba);
+	const QString thumbnailData = reader.attributes().value(QLatin1String("thumbnail")).toString();
+	if (!thumbnailData.isEmpty() && thumbnail) {
+		QByteArray ba = QByteArray::fromBase64(thumbnailData.toLatin1());
+		thumbnail->loadFromData(ba);
 	}
 
 	reader.readNext();
@@ -243,29 +242,40 @@ CartesianPlot* PlotTemplateDialog::loadTemplate(const QString& path, QString* er
 CartesianPlot* PlotTemplateDialog::generatePlot() {
 	const QString path = templatePath();
 	QString errorMsg;
-	auto* plot = loadTemplate(path, &errorMsg);
+	m_thumbnail = QPixmap(); // reset
+	auto* plot = loadTemplate(path, &errorMsg, &m_thumbnail);
 	if (!plot)
 		updateErrorMessage(errorMsg);
 	return plot;
 }
 
 /*! shows the preview of the currently selected template.
- * Following logic is implemented:
- * 1. check for the presence of data columns in the currenct project
- * that were used in the template and render a live preview.
- * 2. in case the source columns are not available, show the save thumbnail image
- * so the user gets at least an idea about how the plot will look if data is available
- * 3. if the first two steps fail (no source columns nor thumbnail available) render
- * the plot as it is in the current project, i.e. without any curves shown yet.
- * */
+ * If a thumbnail is available in the template, show it.
+ * Otherwise render the plot live (formatting correct, curves empty for old templates).
+ */
 void PlotTemplateDialog::showPreview() {
 	for (auto* plot : m_worksheet->children<CartesianPlot>())
 		m_worksheet->removeChild(plot);
 
 	auto* plot = generatePlot();
-	if (plot) {
+	if (!plot)
+		return;
+
+	ui->teMessage->hide();
+	auto* button = ui->buttonBox->button(QDialogButtonBox::StandardButton::Ok);
+	if (button)
+		button->setEnabled(true);
+
+	if (!m_thumbnail.isNull()) {
+		// show the saved thumbnail
+		m_worksheetView->hide();
+		ui->lThumbnail->setPixmap(m_thumbnail);
+		ui->lThumbnail->show();
+	} else {
+		// no thumbnail available (old template) - render the plot live
+		ui->lThumbnail->hide();
+		m_worksheetView->show();
 		m_worksheet->addChild(plot);
-		updateErrorMessage(QLatin1String("")); // hide error text edit
 	}
 }
 

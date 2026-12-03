@@ -13,6 +13,7 @@
 
 #include <QAbstractListModel>
 #include <QDialog>
+#include <QPixmap>
 
 class Project;
 class Worksheet;
@@ -35,7 +36,7 @@ public:
 	void showPreview();
 	static const QString format;
 	static QString defaultTemplateInstallPath();
-	static CartesianPlot* loadTemplate(const QString& templatePath, QString* errorMessage = nullptr);
+	static CartesianPlot* loadTemplate(const QString& templatePath, QString* errorMessage = nullptr, QPixmap* thumbnail = nullptr);
 	CartesianPlot* generatePlot();
 
 private:
@@ -51,6 +52,7 @@ private:
 	QWidget* m_worksheetView;
 	TemplateListModel* mTemplateListModelDefault;
 	TemplateListModel* mTemplateListModelCustom;
+	QPixmap m_thumbnail;
 	bool mLoading{false};
 };
 
