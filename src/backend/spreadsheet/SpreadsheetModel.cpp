@@ -25,6 +25,9 @@
 #include <QIcon>
 #include <QPalette>
 
+#include <algorithm>
+#include <cmath>
+
 /*!
 	\class SpreadsheetModel
 	\brief  Model for the access to a Spreadsheet
@@ -678,22 +681,23 @@ QVariant SpreadsheetModel::color(const AbstractColumn* column, int row, Abstract
 
 	int index = 0;
 	if (column->isNumeric()) {
-		double value = column->valueAt(row);
-		double range = (format.max - format.min) / format.colors.count();
+		const double value = column->valueAt(row);
+		const int count = format.colors.count();
+		const double range = (format.max - format.min) / count;
 
 		if (value > format.max)
-			index = format.colors.count() - 1;
-		else {
-			for (int i = 0; i < format.colors.count(); ++i) {
-				if (value <= format.min + (i + 1) * range) {
-					index = i;
-					break;
-				}
-			}
+			index = count - 1;
+		else if (range > 0. && value > format.min) {
+			// Compute 0-based interval n = ceil((value - min) / range) - 1 directly.
+			index = std::clamp(static_cast<int>(std::ceil((value - format.min) / range)) - 1, 0, count - 1);
+
+			if (index > 0 && value <= format.min + index * range)
+				--index;
+			else if (index < count - 1 && value > format.min + (index + 1) * range)
+				++index;
 		}
-	} else {
+	} else
 		index = column->dictionaryIndex(row);
-	}
 
 	if (index < format.colors.count())
 		return QColor(format.colors.at(index));

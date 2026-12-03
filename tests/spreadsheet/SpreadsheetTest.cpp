@@ -4433,4 +4433,72 @@ void SpreadsheetTest::testStatisticsSpreadsheetSaveLoad() {
 	}
 }
 
+// **********************************************************
+// ***************** Heatmap formatting *********************
+// **********************************************************
+/*!
+ * check that the color index for the heatmap formatting is properly determined for values
+ * inside, on the boundaries and outside of the intervals.
+ */
+void SpreadsheetTest::testHeatmapFormatColorIndex() {
+	Project project;
+	auto* sheet = new Spreadsheet(QStringLiteral("test"), false);
+	project.addChild(sheet);
+	auto* model = new SpreadsheetModel(sheet);
+
+	const QVector<double> values{-1., 0., 0.5, 1., 1.5, 2., 2.5, 3., 3.5, 4., 5.};
+	sheet->setColumnCount(1);
+	sheet->setRowCount(values.size());
+	auto* col = sheet->column(0);
+	col->setColumnMode(AbstractColumn::ColumnMode::Double);
+	col->replaceValues(0, values);
+
+	// 4 colors for the range [0, 4] -> intervals (-inf, 1], (1, 2], (2, 3], (3, inf)
+	AbstractColumn::HeatmapFormat format;
+	format.min = 0.;
+	format.max = 4.;
+	format.type = AbstractColumn::Formatting::Background;
+	format.colors = {Qt::red, Qt::green, Qt::blue, Qt::yellow};
+	col->setHeatmapFormat(format);
+
+	const QVector<int> expectedIndices{0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 3};
+	for (int row = 0; row < values.size(); ++row) {
+		const auto color = model->data(model->index(row, 0), Qt::BackgroundRole).value<QColor>();
+		QCOMPARE(color, format.colors.at(expectedIndices.at(row)));
+	}
+
+	// no color for the other formatting types
+	QVERIFY(!model->data(model->index(0, 0), Qt::ForegroundRole).isValid());
+}
+
+/*!
+ * check the color index for the heatmap formatting if min and max are equal (zero range).
+ */
+void SpreadsheetTest::testHeatmapFormatColorIndexEqualMinMax() {
+	Project project;
+	auto* sheet = new Spreadsheet(QStringLiteral("test"), false);
+	project.addChild(sheet);
+	auto* model = new SpreadsheetModel(sheet);
+
+	const QVector<double> values{0., 1., 2.};
+	sheet->setColumnCount(1);
+	sheet->setRowCount(values.size());
+	auto* col = sheet->column(0);
+	col->setColumnMode(AbstractColumn::ColumnMode::Double);
+	col->replaceValues(0, values);
+
+	AbstractColumn::HeatmapFormat format;
+	format.min = 1.;
+	format.max = 1.;
+	format.type = AbstractColumn::Formatting::Background;
+	format.colors = {Qt::red, Qt::green, Qt::blue};
+	col->setHeatmapFormat(format);
+
+	const QVector<int> expectedIndices{0, 0, 2};
+	for (int row = 0; row < values.size(); ++row) {
+		const auto color = model->data(model->index(row, 0), Qt::BackgroundRole).value<QColor>();
+		QCOMPARE(color, format.colors.at(expectedIndices.at(row)));
+	}
+}
+
 QTEST_MAIN(SpreadsheetTest)
