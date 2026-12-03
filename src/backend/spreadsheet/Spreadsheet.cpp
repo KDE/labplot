@@ -610,25 +610,62 @@ void Spreadsheet::setColumnCount(int new_size) {
 		insertColumns(old_size, new_size - old_size);
 }
 
-class SpreadsheetSetColumnsCountCmd : public QUndoCommand {
+/*!
+ * Notifies about the insertion/removal of columns in Spreadsheet::insertColumns() and Spreadsheet::removeColumns().
+ * Used at the beginning (Stage::Begin) and at the end (Stage::End) of the macro so the signals are also emitted on undo/redo.
+ */
+class SpreadsheetColumnsChangeCmd : public QUndoCommand {
 public:
-	SpreadsheetSetColumnsCountCmd(Spreadsheet* spreadsheet, int oldCount, int newCount)
+	enum class Operation { Insert, Remove };
+	enum class Stage { Begin, End };
+
+	SpreadsheetColumnsChangeCmd(Spreadsheet* spreadsheet, Operation operation, Stage stage, int first, int last, int oldCount, int newCount)
 		: m_spreadsheet(spreadsheet)
+		, m_operation(operation)
+		, m_stage(stage)
+		, m_first(first)
+		, m_last(last)
 		, m_oldCount(oldCount)
 		, m_newCount(newCount) {
 	}
 
-	virtual void redo() override {
-		Q_EMIT m_spreadsheet->columnCountChanged(m_newCount);
+	void redo() override {
+		if (m_stage == Stage::Begin)
+			notifyAboutToChange(m_operation);
+		else
+			notifyChanged(m_operation, m_newCount);
 	}
 
-	virtual void undo() override {
-		qSwap(m_oldCount, m_newCount);
-		redo();
+	void undo() override {
+		// the commands in the macro are undone in reverse order, emit the signals for the inverse operation
+		const auto operation = (m_operation == Operation::Insert) ? Operation::Remove : Operation::Insert;
+		if (m_stage == Stage::End)
+			notifyAboutToChange(operation);
+		else
+			notifyChanged(operation, m_oldCount);
 	}
 
 private:
+	void notifyAboutToChange(Operation operation) {
+		if (operation == Operation::Insert)
+			Q_EMIT m_spreadsheet->aspectsAboutToBeInserted(m_first, m_last);
+		else
+			Q_EMIT m_spreadsheet->aspectsAboutToBeRemoved(m_first, m_last);
+	}
+
+	void notifyChanged(Operation operation, int count) {
+		if (operation == Operation::Insert)
+			Q_EMIT m_spreadsheet->aspectsInserted(m_first, m_last);
+		else
+			Q_EMIT m_spreadsheet->aspectsRemoved();
+		Q_EMIT m_spreadsheet->columnCountChanged(count);
+	}
+
 	Spreadsheet* m_spreadsheet;
+	Operation m_operation;
+	Stage m_stage;
+	int m_first;
+	int m_last;
 	int m_oldCount;
 	int m_newCount;
 };
@@ -658,14 +695,15 @@ void Spreadsheet::removeColumns(int first, int count) {
 	WAIT_CURSOR_AUTO_RESET;
 
 	const int oldCount = columnCount();
-	beginMacro(i18np("%1: remove 1 column", "%1: remove %2 columns", name(), count));
+	const int newCount = oldCount - count;
+	const int last = first + count - 1;
+	using Cmd = SpreadsheetColumnsChangeCmd;
 
-	Q_EMIT aspectsAboutToBeRemoved(first, first + count - 1);
+	beginMacro(i18np("%1: remove 1 column", "%1: remove %2 columns", name(), count));
+	exec(new Cmd(this, Cmd::Operation::Remove, Cmd::Stage::Begin, first, last, oldCount, newCount));
 	for (int i = 0; i < count; i++)
 		child<Column>(first)->remove();
-	Q_EMIT aspectsRemoved();
-
-	exec(new SpreadsheetSetColumnsCountCmd(this, oldCount, columnCount()));
+	exec(new Cmd(this, Cmd::Operation::Remove, Cmd::Stage::End, first, last, oldCount, newCount));
 	endMacro();
 }
 
@@ -675,10 +713,12 @@ void Spreadsheet::removeColumns(int first, int count) {
  * @param before The column index before which the columns are inserted.
  */
 void Spreadsheet::insertColumns(int before, int count) {
+	const int cols = columnCount();
+	if (count < 1 || before < 0 || before > cols)
+		return;
+
 	WAIT_CURSOR_AUTO_RESET;
 
-	beginMacro(i18np("%1: insert 1 column", "%1: insert %2 columns", name(), count));
-	const int cols = columnCount();
 	int rows = rowCount();
 
 	if (cols == 0) {
@@ -688,16 +728,18 @@ void Spreadsheet::insertColumns(int before, int count) {
 	}
 
 	const int last = before + count - 1;
-	Q_EMIT aspectsAboutToBeInserted(before, last);
+	const int newCount = cols + count;
+	using Cmd = SpreadsheetColumnsChangeCmd;
+
+	beginMacro(i18np("%1: insert 1 column", "%1: insert %2 columns", name(), count));
+	exec(new Cmd(this, Cmd::Operation::Insert, Cmd::Stage::Begin, before, last, cols, newCount));
 	for (int i = 0; i < count; i++) {
 		auto* new_col = new Column(QString::number(cols + i + 1), AbstractColumn::ColumnMode::Double);
 		new_col->setPlotDesignation(AbstractColumn::PlotDesignation::Y);
 		new_col->insertRows(0, rows);
 		insertChild(new_col, before + i);
 	}
-	Q_EMIT aspectsInserted(before, last);
-
-	exec(new SpreadsheetSetColumnsCountCmd(this, cols, columnCount()));
+	exec(new Cmd(this, Cmd::Operation::Insert, Cmd::Stage::End, before, last, cols, newCount));
 	endMacro();
 }
 
