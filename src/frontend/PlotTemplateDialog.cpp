@@ -15,6 +15,7 @@
 #include "backend/core/Settings.h"
 #include "backend/lib/XmlStreamReader.h"
 #include "backend/worksheet/Worksheet.h"
+#include "backend/worksheet/plots/cartesian/XYAnalysisCurve.h"
 #include "backend/worksheet/plots/cartesian/XYEquationCurve.h"
 #include "frontend/worksheet/WorksheetView.h"
 
@@ -246,8 +247,11 @@ CartesianPlot* PlotTemplateDialog::loadTemplate(const QString& path, QString* er
 	for (auto* child : children)
 		child->setIsLoading(false);
 
-	for (auto* equationCurve : plot->children<XYEquationCurve>())
-		equationCurve->recalculate();
+	for (auto* curve : plot->children<XYEquationCurve>())
+		curve->recalculate();
+
+	for (auto* curve : plot->children<XYAnalysisCurve>())
+		curve->recalculate();
 
 	plot->retransform();
 	return plot;
