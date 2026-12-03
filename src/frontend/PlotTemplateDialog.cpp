@@ -241,6 +241,9 @@ CartesianPlot* PlotTemplateDialog::loadTemplate(const QString& path, QString* er
 
 CartesianPlot* PlotTemplateDialog::generatePlot() {
 	const QString path = templatePath();
+	if (path.isEmpty())
+		return nullptr;
+
 	QString errorMsg;
 	m_thumbnail = QPixmap(); // reset
 	auto* plot = loadTemplate(path, &errorMsg, &m_thumbnail);

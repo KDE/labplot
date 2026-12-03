@@ -31,6 +31,7 @@
 #include <QButtonGroup>
 #include <QBuffer>
 #include <QFileDialog>
+#include <QFileInfo>
 #include <QGraphicsItem>
 #include <QGraphicsScene>
 #include <QIntValidator>
@@ -1722,11 +1723,17 @@ void CartesianPlotDock::stackYOffsetChanged() {
 void CartesianPlotDock::exportPlotTemplate() {
 	KConfig config;
 	KConfigGroup group = config.group(QStringLiteral("PlotTemplate"));
-	const QString dir = group.readEntry(QStringLiteral("ExportPath"), PlotTemplateDialog::defaultTemplateInstallPath());
+	const QString dir = group.readEntry(QStringLiteral("TemplatePath"), PlotTemplateDialog::defaultTemplateInstallPath());
 	QString path = QFileDialog::getSaveFileName(nullptr,
 												i18nc("@title:window", "Choose Template Save File"),
 												dir,
 												i18n("Labplot Plot Templates (*%1)", PlotTemplateDialog::format));
+
+	if (path.isEmpty())
+		return;
+
+	// save the directory for next time
+	group.writeEntry(QStringLiteral("TemplatePath"), QFileInfo(path).absolutePath());
 
 	if (path.split(PlotTemplateDialog::format).count() < 2)
 		path.append(PlotTemplateDialog::format); // Sometimes the format is not added to the file. Don't know why
