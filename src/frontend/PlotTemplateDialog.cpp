@@ -22,11 +22,13 @@
 #include <QFileDialog>
 #include <QFileInfo>
 #include <QSizePolicy>
+#include <QTimer>
 #include <QWindow>
 
 #include <KConfig>
 #include <KConfigGroup>
 #include <KLocalizedString>
+#include <KUrlComboBox>
 #include <KWindowConfig>
 
 namespace {
@@ -47,13 +49,20 @@ PlotTemplateDialog::PlotTemplateDialog(QWidget* parent)
 	ui->cbLocation->addItem(i18n("Custom Folder"));
 	ui->pbCustomFolder->setIcon(QIcon::fromTheme(QLatin1String("document-open-folder")));
 
+	// custom folder combobox - must be created programmatically since KUrlComboBox requires mode in constructor
+	m_cbCustomFolder = new KUrlComboBox(KUrlComboBox::Mode::Directories, this);
+	m_cbCustomFolder->setMaxItems(7);
+	auto* gridLayout = qobject_cast<QGridLayout*>(ui->frame->layout());
+	if (gridLayout)
+		gridLayout->addWidget(m_cbCustomFolder, 1, 1);
+
 	QString info = i18n("Location of plot area templates");
 	ui->lLocation->setToolTip(info);
 	ui->cbLocation->setToolTip(info);
 
 	info = i18n("Custom folder for the location of plot area templates");
 	ui->lCustomFolder->setToolTip(info);
-	ui->leCustomFolder->setToolTip(info);
+	m_cbCustomFolder->setToolTip(info);
 
 	ui->pbCustomFolder->setToolTip(i18n("Open the folder for the location of plot area templates"));
 
@@ -74,12 +83,13 @@ PlotTemplateDialog::PlotTemplateDialog(QWidget* parent)
 	m_worksheetView->hide();
 	ui->lThumbnail->hide();
 
-	mTemplateListModelDefault = new TemplateListModel(defaultTemplateInstallPath(), this);
-	mTemplateListModelCustom = new TemplateListModel(conf.readEntry(lastDirConfigEntry, defaultTemplateInstallPath()), this);
-	ui->leCustomFolder->setText(mTemplateListModelCustom->searchPath());
+	mTemplateListModelDefault = new TemplateListModel(this);
+	mTemplateListModelCustom = new TemplateListModel(this);
 
 	connect(ui->pbCustomFolder, &QPushButton::pressed, this, &PlotTemplateDialog::chooseTemplateSearchPath);
-	connect(ui->leCustomFolder, &QLineEdit::textChanged, this, &PlotTemplateDialog::customTemplatePathChanged);
+	connect(m_cbCustomFolder, &KUrlComboBox::urlActivated, this, [this](const QUrl& url) {
+		customTemplatePathChanged(url.toLocalFile());
+	});
 	connect(ui->lvInstalledTemplates->selectionModel(), &QItemSelectionModel::currentChanged, this, &PlotTemplateDialog::listViewTemplateChanged);
 	connect(ui->cbLocation, QOverload<int>::of(&QComboBox::currentIndexChanged), this, &PlotTemplateDialog::changePreviewSource);
 
@@ -92,8 +102,18 @@ PlotTemplateDialog::PlotTemplateDialog(QWidget* parent)
 		resize(QSize(0, 0).expandedTo(minimumSize()));
 
 	ui->cbLocation->setCurrentIndex(conf.readEntry(QLatin1String("Location"), 0));
-	if (ui->cbLocation->currentIndex() == 0) // if index=0 no signal is emitted above, call this slot directly
-		changePreviewSource(0);
+	const QString customPath = conf.readEntry(lastDirConfigEntry, QString());
+	m_cbCustomFolder->setUrls(conf.readEntry(QLatin1String("CustomFolderHistory"), QStringList()));
+
+	// defer the template scanning until the dialog is shown
+	QTimer::singleShot(0, this, [this, customPath]() {
+		mTemplateListModelDefault->setSearchPath(defaultTemplateInstallPath());
+		mTemplateListModelCustom->setSearchPath(customPath.isEmpty() ? defaultTemplateInstallPath() : customPath);
+		m_cbCustomFolder->setUrl(QUrl::fromLocalFile(mTemplateListModelCustom->searchPath()));
+
+		if (ui->cbLocation->currentIndex() == 0)
+			changePreviewSource(0);
+	});
 }
 
 PlotTemplateDialog::~PlotTemplateDialog() {
@@ -101,6 +121,7 @@ PlotTemplateDialog::~PlotTemplateDialog() {
 	KConfigGroup conf = Settings::group(QLatin1String("PlotTemplateDialog"));
 	KWindowConfig::saveWindowSize(windowHandle(), conf);
 	conf.writeEntry(QLatin1String("Location"), ui->cbLocation->currentIndex());
+	conf.writeEntry(QLatin1String("CustomFolderHistory"), m_cbCustomFolder->urls());
 
 	delete ui;
 	delete m_project;
@@ -136,8 +157,14 @@ void PlotTemplateDialog::chooseTemplateSearchPath() {
 	const QString& dir = conf.readEntry(lastDirConfigEntry, QStandardPaths::writableLocation(QStandardPaths::HomeLocation));
 
 	const QString& path = QFileDialog::getExistingDirectory(nullptr, i18nc("@title:window", "Select template search path"), dir);
+	if (path.isEmpty())
+		return;
 
-	ui->leCustomFolder->setText(path);
+	QStringList urls = m_cbCustomFolder->urls();
+	urls.insert(0, QUrl::fromLocalFile(path).url());
+	m_cbCustomFolder->setUrls(urls);
+	m_cbCustomFolder->setCurrentText(urls.first());
+	customTemplatePathChanged(path);
 }
 
 CartesianPlot* PlotTemplateDialog::loadTemplate(const QString& path, QString* errorMessage, QPixmap* thumbnail) {
@@ -325,7 +352,7 @@ void PlotTemplateDialog::changePreviewSource(int row) {
 	ui->cbLocation->setToolTip(model->searchPath());
 
 	ui->lCustomFolder->setVisible(row == 1);
-	ui->leCustomFolder->setVisible(row == 1);
+	m_cbCustomFolder->setVisible(row == 1);
 	ui->pbCustomFolder->setVisible(row == 1);
 	ui->lvInstalledTemplates->setModel(model);
 
@@ -340,6 +367,10 @@ void PlotTemplateDialog::changePreviewSource(int row) {
 // ##########################################################################################################
 //  Listmodel
 // ##########################################################################################################
+TemplateListModel::TemplateListModel(QObject* parent)
+	: QAbstractListModel(parent) {
+}
+
 TemplateListModel::TemplateListModel(const QString& searchPath, QObject* parent)
 	: QAbstractListModel(parent) {
 	setSearchPath(searchPath);
@@ -350,11 +381,10 @@ void TemplateListModel::setSearchPath(const QString& searchPath) {
 	mSearchPath = searchPath;
 	mFiles.clear();
 	QStringList filter(QLatin1String("*") % PlotTemplateDialog::format);
-	QDirIterator it(searchPath, filter, QDir::AllEntries | QDir::NoSymLinks | QDir::NoDotAndDotDot, QDirIterator::Subdirectories);
-	QDir sPath(searchPath);
+	QDirIterator it(searchPath, filter, QDir::AllEntries | QDir::NoSymLinks | QDir::NoDotAndDotDot);
 	while (it.hasNext()) {
 		QFileInfo f(it.next());
-		File file{f.absoluteFilePath(), sPath.relativeFilePath(f.absoluteFilePath()).split(PlotTemplateDialog::format).at(0)};
+		File file{f.absoluteFilePath(), f.baseName()};
 		mFiles << file;
 	}
 	endResetModel();

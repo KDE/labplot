@@ -19,6 +19,7 @@ class Project;
 class Worksheet;
 class TemplateListModel;
 class CartesianPlot;
+class KUrlComboBox;
 
 namespace Ui {
 class PlotTemplateDialog;
@@ -50,6 +51,7 @@ private:
 	Project* m_project; // TODO: use smart pointer!
 	Worksheet* m_worksheet;
 	QWidget* m_worksheetView;
+	KUrlComboBox* m_cbCustomFolder;
 	TemplateListModel* mTemplateListModelDefault;
 	TemplateListModel* mTemplateListModelCustom;
 	QPixmap m_thumbnail;
@@ -58,6 +60,7 @@ private:
 
 class TemplateListModel : public QAbstractListModel {
 public:
+	explicit TemplateListModel(QObject* parent = nullptr);
 	explicit TemplateListModel(const QString& searchPath, QObject* parent = nullptr);
 	void setSearchPath(const QString& searchPath);
 	virtual QVariant data(const QModelIndex& index, int role = Qt::DisplayRole) const override;
