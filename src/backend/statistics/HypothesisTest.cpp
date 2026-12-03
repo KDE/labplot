@@ -24,6 +24,7 @@
 #include <QPrintDialog>
 #include <QPrintPreviewDialog>
 #include <QPrinter>
+#include <QRegularExpression>
 #include <QtConcurrent/QtConcurrent>
 
 #include <KConfig>
@@ -45,6 +46,51 @@ HypothesisTest::~HypothesisTest() {
 QString HypothesisTest::resultHtml() const {
 	Q_D(const HypothesisTest);
 	return d->resultText;
+}
+
+QString HypothesisTest::resultText() const {
+	Q_D(const HypothesisTest);
+	QString text = d->resultText;
+
+	// Convert HTML to plain text
+	// Replace headers
+	text.replace(QRegularExpression(QStringLiteral("<h1>(.*?)</h1>")),
+				 QStringLiteral("\\1\n") + QString(QStringLiteral("=")).repeated(40) + QStringLiteral("\n"));
+	text.replace(QRegularExpression(QStringLiteral("<h2>(.*?)</h2>")),
+				 QStringLiteral("\n\\1\n") + QString(QStringLiteral("-")).repeated(40) + QStringLiteral("\n"));
+
+	// Replace bold tags
+	text.replace(QStringLiteral("<b>"), QString());
+	text.replace(QStringLiteral("</b>"), QString());
+
+	// Replace line breaks
+	text.replace(QStringLiteral("<br>"), QStringLiteral("\n"));
+
+	// Remove table tags and format as plain text
+	text.remove(QRegularExpression(QStringLiteral("</?table[^>]*>")));
+	text.remove(QRegularExpression(QStringLiteral("</?thead[^>]*>")));
+	text.remove(QRegularExpression(QStringLiteral("</?tbody[^>]*>")));
+	text.replace(QRegularExpression(QStringLiteral("<tr[^>]*>")), QString());
+	text.replace(QStringLiteral("</tr>"), QStringLiteral("\n"));
+	text.replace(QRegularExpression(QStringLiteral("<th[^>]*>")), QString());
+	text.replace(QStringLiteral("</th>"), QStringLiteral("\t"));
+	text.replace(QRegularExpression(QStringLiteral("<td[^>]*>")), QString());
+	text.replace(QStringLiteral("</td>"), QStringLiteral("\t"));
+
+	// Clean up any remaining HTML tags
+	text.remove(QRegularExpression(QStringLiteral("<[^>]*>")));
+
+	// Convert HTML entities
+	text.replace(QStringLiteral("&nbsp;"), QStringLiteral(" "));
+	text.replace(QStringLiteral("&lt;"), QStringLiteral("<"));
+	text.replace(QStringLiteral("&gt;"), QStringLiteral(">"));
+	text.replace(QStringLiteral("&amp;"), QStringLiteral("&"));
+
+	// Clean up excessive whitespace
+	text.replace(QRegularExpression(QStringLiteral("[ \\t]+\n")), QStringLiteral("\n")); // trailing spaces
+	text.replace(QRegularExpression(QStringLiteral("\n{3,}")), QStringLiteral("\n\n")); // multiple blank lines
+
+	return text.trimmed();
 }
 
 void HypothesisTest::setDataColumns(const QVector<const AbstractColumn*>& cols) {
@@ -127,6 +173,19 @@ HypothesisTest::Test HypothesisTest::test() const {
 	return d->test;
 }
 
+void HypothesisTest::setAutoRecalculate(bool value) {
+	Q_D(HypothesisTest);
+	if (value != d->autoRecalculate) {
+		d->autoRecalculate = value;
+		Q_EMIT autoRecalculateChanged(value);
+	}
+}
+
+bool HypothesisTest::autoRecalculate() const {
+	Q_D(const HypothesisTest);
+	return d->autoRecalculate;
+}
+
 void HypothesisTest::recalculate() {
 	PERFTRACE(name() + QLatin1String(Q_FUNC_INFO));
 	Q_D(HypothesisTest);
@@ -141,7 +200,7 @@ bool HypothesisTest::exportView() const {
 	auto conf = Settings::group(QStringLiteral("HypothesisTest"));
 	const QString dir = conf.readEntry("LastDir", "");
 
-	QString path = QFileDialog::getSaveFileName(m_view, i18nc("@title:window", "Export to File"), dir, i18n("Portable Data Format (*.pdf *.PDF)"));
+	QString path = QFileDialog::getSaveFileName(view(), i18nc("@title:window", "Export to File"), dir, i18n("Portable Data Format (*.pdf *.PDF)"));
 	if (path.isEmpty())
 		return false;
 
@@ -156,7 +215,7 @@ bool HypothesisTest::exportView() const {
 	printer.setOutputFormat(QPrinter::PdfFormat);
 	printer.setOutputFileName(path);
 	printer.setCreator(QStringLiteral("LabPlot ") + QLatin1String(LVERSION));
-	m_view->print(&printer);
+	view()->print(&printer);
 	return true;
 #else
 	return false;
@@ -166,11 +225,11 @@ bool HypothesisTest::exportView() const {
 bool HypothesisTest::printView() {
 #ifndef SDK
 	QPrinter printer;
-	auto* dlg = new QPrintDialog(&printer, m_view);
+	auto* dlg = new QPrintDialog(&printer, view());
 	dlg->setWindowTitle(i18nc("@title:window", "Hypothesis Test"));
 	bool ret;
 	if ((ret = (dlg->exec() == QDialog::Accepted)))
-		m_view->print(&printer);
+		view()->print(&printer);
 
 	delete dlg;
 	return ret;
@@ -181,20 +240,20 @@ bool HypothesisTest::printView() {
 
 bool HypothesisTest::printPreview() const {
 #ifndef SDK
-	auto* dlg = new QPrintPreviewDialog(m_view);
-	connect(dlg, &QPrintPreviewDialog::paintRequested, m_view, &HypothesisTestView::print);
+	auto* dlg = new QPrintPreviewDialog(view());
+	connect(dlg, &QPrintPreviewDialog::paintRequested, view(), &HypothesisTestView::print);
 	return dlg->exec();
 #else
 	return false;
 #endif
 }
 
-QWidget* HypothesisTest::view() const {
-	if (!m_partView) {
-		m_view = new HypothesisTestView(const_cast<HypothesisTest*>(this));
-		m_partView = m_view;
-	}
-	return m_partView;
+QWidget* HypothesisTest::createView() const {
+	return new HypothesisTestView(const_cast<HypothesisTest*>(this));
+}
+
+HypothesisTestView* HypothesisTest::view() const {
+	return static_cast<HypothesisTestView*>(AbstractPart::view());
 }
 
 QPair<int, int> HypothesisTest::variableCount(Test test) {
@@ -1880,6 +1939,7 @@ void HypothesisTest::save(QXmlStreamWriter* writer) const {
 	writer->writeAttribute(QLatin1String("testMean"), QString::number(d->testMean));
 	writer->writeAttribute(QLatin1String("significanceLevel"), QString::number(d->significanceLevel));
 	writer->writeAttribute(QLatin1String("tail"), QString::number(static_cast<int>(d->tail)));
+	writer->writeAttribute(QLatin1String("autoRecalculate"), QString::number(d->autoRecalculate));
 	writer->writeAttribute(QLatin1String("result"), d->resultText);
 	WRITE_COLUMNS(d->dataColumns, d->dataColumnPaths);
 	writer->writeEndElement(); // general
@@ -1915,6 +1975,7 @@ bool HypothesisTest::load(XmlStreamReader* reader, bool preview) {
 			READ_DOUBLE_VALUE("testMean", testMean);
 			READ_DOUBLE_VALUE("significanceLevel", significanceLevel);
 			READ_INT_VALUE("tail", tail, nsl_stats_tail_type);
+			READ_INT_VALUE("autoRecalculate", autoRecalculate, bool);
 		} else if (reader->name() == QLatin1String("column")) {
 			attribs = reader->attributes();
 

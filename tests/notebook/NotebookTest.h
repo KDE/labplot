@@ -11,9 +11,9 @@
 #ifndef NOTEBOOKTEST_H
 #define NOTEBOOKTEST_H
 
-#include "../CommonTest.h"
+#include "../CommonMetaTest.h"
 
-class NotebookTest : public CommonTest {
+class NotebookTest : public CommonMetaTest {
 	Q_OBJECT
 
 private Q_SLOTS:

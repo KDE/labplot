@@ -11,7 +11,7 @@
 #ifndef WORKSHEETELEMENTTEST_H
 #define WORKSHEETELEMENTTEST_H
 
-#include "../../CommonTest.h"
+#include "../../CommonMetaTest.h"
 #include "helperMacros.h"
 
 #define ALL_WORKSHEET_TESTS_DEFINITION(WorksheetElementType)                                                                                                   \
@@ -33,7 +33,7 @@
 	WORKSHEETELEMENT_TEST_DEFINITION(WorksheetElementType, MOUSE_MOVE_DATETIME);                                                                               \
 	WORKSHEETELEMENT_TEST_DEFINITION(WorksheetElementType, DOCK_CHANGE_DATETIME);
 
-class WorksheetElementTest : public CommonTest {
+class WorksheetElementTest : public CommonMetaTest {
 	Q_OBJECT
 
 private Q_SLOTS:

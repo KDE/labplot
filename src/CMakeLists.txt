@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 LabPlot Team
+# SPDX-License-Identifier: BSD-2-Clause
+
 find_package(SharedMimeInfo REQUIRED)
 set(FRONTEND_DIR "${CMAKE_CURRENT_LIST_DIR}/frontend")
 set(BACKEND_DIR "${CMAKE_CURRENT_LIST_DIR}/backend")
@@ -18,6 +21,7 @@ set(GUI_SOURCES
     ${FRONTEND_DIR}/GuiTools.cpp
     ${FRONTEND_DIR}/HistoryDialog.cpp
     ${FRONTEND_DIR}/MainWin.cpp
+    ${FRONTEND_DIR}/CLIProcessor.cpp
     ${FRONTEND_DIR}/WhatsNewDialog.cpp
     ${FRONTEND_DIR}/PlotTemplateDialog.cpp
     ${FRONTEND_DIR}/ProjectExplorer.cpp
@@ -108,6 +112,7 @@ set(GUI_SOURCES
     ${FRONTEND_DIR}/dockwidgets/XYInterpolationCurveDock.cpp
     ${FRONTEND_DIR}/dockwidgets/XYSmoothCurveDock.cpp
     ${FRONTEND_DIR}/dockwidgets/XYFitCurveDock.cpp
+    ${FRONTEND_DIR}/dockwidgets/XYPiecewiseLinearFitCurveDock.cpp
     ${FRONTEND_DIR}/dockwidgets/XYFourierFilterCurveDock.cpp
     ${FRONTEND_DIR}/dockwidgets/XYFourierTransformCurveDock.cpp
     ${FRONTEND_DIR}/dockwidgets/XYHilbertTransformCurveDock.cpp
@@ -185,16 +190,20 @@ set(GUI_SOURCES
 if(ENABLE_SCRIPTING)
     list(APPEND GUI_SOURCES
         ${FRONTEND_DIR}/dockwidgets/ScriptDock.cpp
+        ${FRONTEND_DIR}/script/FloatingToolBar.cpp
         ${FRONTEND_DIR}/script/ScriptEditor.cpp
+        ${FRONTEND_DIR}/script/ScriptCompletionModel.cpp
         ${FRONTEND_DIR}/SettingsEditorPage.cpp
         ${FRONTEND_DIR}/SettingsScriptingPage.cpp)
 endif()
 
 if(Qt${QT_VERSION_MAJOR}Mqtt_FOUND)
-    list(APPEND GUI_SOURCES ${FRONTEND_DIR}/datasources/MQTTConnectionManagerWidget.cpp)
-    list(APPEND GUI_SOURCES ${FRONTEND_DIR}/datasources/MQTTConnectionManagerDialog.cpp)
-    list(APPEND GUI_SOURCES ${FRONTEND_DIR}/datasources/MQTTErrorWidget.cpp)
-    list(APPEND GUI_SOURCES ${FRONTEND_DIR}/datasources/MQTTSubscriptionWidget.cpp)
+    list(APPEND GUI_SOURCES
+        ${FRONTEND_DIR}/datasources/MQTTConnectionManagerWidget.cpp
+        ${FRONTEND_DIR}/datasources/MQTTConnectionManagerDialog.cpp
+        ${FRONTEND_DIR}/datasources/MQTTErrorWidget.cpp
+        ${FRONTEND_DIR}/datasources/MQTTSubscriptionWidget.cpp
+    )
 endif()
 
 if(APPLE)
@@ -285,6 +294,7 @@ set(UI_SOURCES
     ${FRONTEND_DIR}/ui/dockwidgets/xyinterpolationcurvedockgeneraltab.ui
     ${FRONTEND_DIR}/ui/dockwidgets/xysmoothcurvedockgeneraltab.ui
     ${FRONTEND_DIR}/ui/dockwidgets/xyfitcurvedockgeneraltab.ui
+    ${FRONTEND_DIR}/ui/dockwidgets/xypiecewiselinearfitcurvedockgeneraltab.ui
     ${FRONTEND_DIR}/ui/dockwidgets/xyfourierfiltercurvedockgeneraltab.ui
     ${FRONTEND_DIR}/ui/dockwidgets/xyfouriertransformcurvedockgeneraltab.ui
     ${FRONTEND_DIR}/ui/dockwidgets/xyhilberttransformcurvedockgeneraltab.ui
@@ -327,10 +337,12 @@ if(ENABLE_SCRIPTING)
 endif()
 
 if(Qt${QT_VERSION_MAJOR}Mqtt_FOUND)
-    list(APPEND UI_SOURCES ${FRONTEND_DIR}/ui/datasources/mqttconnectionmanagerwidget.ui)
-    list(APPEND UI_SOURCES ${FRONTEND_DIR}/ui/datasources/mqtterrorwidget.ui)
-    list(APPEND UI_SOURCES ${FRONTEND_DIR}/ui/datasources/mqttsubscriptionwidget.ui)
-    list(APPEND UI_SOURCES ${FRONTEND_DIR}/ui/mqttwillsettingswidget.ui)
+    list(APPEND UI_SOURCES
+        ${FRONTEND_DIR}/ui/datasources/mqttconnectionmanagerwidget.ui
+        ${FRONTEND_DIR}/ui/datasources/mqtterrorwidget.ui
+        ${FRONTEND_DIR}/ui/datasources/mqttsubscriptionwidget.ui
+        ${FRONTEND_DIR}/ui/mqttwillsettingswidget.ui
+    )
 endif()
 
 # Split backend sources into logical groups. Each group gets its own OBJECT library,
@@ -346,6 +358,7 @@ set(LABPLOT_CORE_SOURCES
     ${BACKEND_DIR}/core/abstractcolumncommands.cpp
     ${BACKEND_DIR}/core/AbstractFilter.cpp
     ${BACKEND_DIR}/core/AbstractSimpleFilter.cpp
+    ${BACKEND_DIR}/core/CopyThroughFilter.cpp
     ${BACKEND_DIR}/core/column/Column.cpp
     ${BACKEND_DIR}/core/column/ColumnPrivate.cpp
     ${BACKEND_DIR}/core/column/ColumnStringIO.cpp
@@ -469,6 +482,7 @@ set(LABPLOT_WORKSHEET_SOURCES
     ${BACKEND_DIR}/worksheet/plots/cartesian/XYInterpolationCurve.cpp
     ${BACKEND_DIR}/worksheet/plots/cartesian/XYSmoothCurve.cpp
     ${BACKEND_DIR}/worksheet/plots/cartesian/XYFitCurve.cpp
+    ${BACKEND_DIR}/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp
     ${BACKEND_DIR}/worksheet/plots/cartesian/XYFourierFilterCurve.cpp
     ${BACKEND_DIR}/worksheet/plots/cartesian/XYFourierTransformCurve.cpp
     ${BACKEND_DIR}/worksheet/plots/cartesian/XYHilbertTransformCurve.cpp
@@ -514,25 +528,30 @@ if(ENABLE_SCRIPTING)
 endif()
 
 if(ENABLE_PYTHON_SCRIPTING)
-    list(APPEND LABPLOT_CORE_SOURCES ${shiboken_scripting_generated_sources})
-    list(APPEND LABPLOT_CORE_SOURCES ${python_scripting_backend_sources})
+    list(APPEND LABPLOT_CORE_SOURCES
+        ${shiboken_scripting_generated_sources}
+        ${python_scripting_backend_sources}
+    )
     # Shiboken-generated files and Python backend sources are compiled with different
     # optimization flags (set by the shiboken CMake module), causing Clang to reject
     # the PCH built for labplot_core_obj.  Skip PCH for those files only.
     set_source_files_properties(${shiboken_scripting_generated_sources} ${python_scripting_backend_sources}
         PROPERTIES SKIP_PRECOMPILE_HEADERS ON)
+    # Suppress shiboken-generated code warnings
+    if(CMAKE_CXX_COMPILER_ID MATCHES "Clang" OR CMAKE_CXX_COMPILER_ID STREQUAL "AppleClang")
+        set_source_files_properties(${shiboken_scripting_generated_sources}
+            PROPERTIES COMPILE_FLAGS "-Wno-keyword-macro -Wno-shadow")
+    endif()
 endif()
 
 if(Qt${QT_VERSION_MAJOR}Mqtt_FOUND)
     list(APPEND GUI_SOURCES ${FRONTEND_DIR}/widgets/MQTTWillSettingsWidget.cpp)
-    list(APPEND LABPLOT_DATASOURCES_SOURCES ${BACKEND_DIR}/datasources/MQTTClient.cpp)
-    list(APPEND LABPLOT_DATASOURCES_SOURCES ${BACKEND_DIR}/datasources/MQTTSubscription.cpp)
-    list(APPEND LABPLOT_DATASOURCES_SOURCES ${BACKEND_DIR}/datasources/MQTTTopic.cpp)
+    list(APPEND LABPLOT_DATASOURCES_SOURCES
+        ${BACKEND_DIR}/datasources/MQTTClient.cpp
+        ${BACKEND_DIR}/datasources/MQTTSubscription.cpp
+        ${BACKEND_DIR}/datasources/MQTTTopic.cpp
+    )
 endif()
-
-# add the qml.qrc file
-# qt5_add_resources(qml_QRC ${FRONTEND_DIR}/welcomescreen/qml.qrc)
-# better: enable AUTORCC
 
 if(ENABLE_LIBORIGIN)
     list(APPEND LABPLOT_DATASOURCES_SOURCES ${BACKEND_DIR}/datasources/projects/OriginProjectParser.cpp)
@@ -540,6 +559,7 @@ endif()
 
 set(NSL_SOURCES
     ${BACKEND_DIR}/nsl/nsl_baseline.cpp
+    ${BACKEND_DIR}/nsl/nsl_changepoint.c
     ${BACKEND_DIR}/nsl/nsl_conv.c
     ${BACKEND_DIR}/nsl/nsl_corr.c
     ${BACKEND_DIR}/nsl/nsl_dft.c
@@ -608,6 +628,7 @@ ki18n_wrap_ui(LABPLOT_SRCS ${UI_SOURCES})
 
 # static library
 add_library(labplotnsllib STATIC ${NSL_SOURCES})
+set_target_properties(labplotnsllib PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
 # OBJECT libraries per module
 add_library(labplot_core_obj OBJECT ${LABPLOT_CORE_SOURCES})
@@ -625,7 +646,15 @@ add_library(labplotbackendlib STATIC
     $<TARGET_OBJECTS:labplot_worksheet_obj>
     $<TARGET_OBJECTS:labplot_datasources_obj>
 )
+set_target_properties(labplotbackendlib PROPERTIES POSITION_INDEPENDENT_CODE ON)
+
 add_library(labplotlib STATIC ${LABPLOT_SRCS} ${CANTOR_SOURCES} ${DATASOURCES_SOURCES} ${FRONTEND_SOURCES} ${TOOLS_SOURCES} ${QTMOC_HDRS})
+set_target_properties(labplotlib PROPERTIES POSITION_INDEPENDENT_CODE ON)
+
+# Pass HAVE_SCRIPTING to moc so #ifdef guards work in Q_OBJECT classes
+if(ENABLE_SCRIPTING)
+    set_target_properties(labplotlib PROPERTIES AUTOMOC_MOC_OPTIONS "-DHAVE_SCRIPTING")
+endif()
 
 # Propagate include path to all OBJECT libs so AUTOMOC and compilation find NumberSpinBox.h, etc.
 foreach(_labplot_obj labplot_core_obj labplot_data_obj labplot_worksheet_obj labplot_datasources_obj)
@@ -691,7 +720,7 @@ endif()
 if(NOT ICONV_LIBRARIES)
     set(ICONV_LIBRARIES "")
 endif()
-if(NOT APPLE)
+if(UNIX AND NOT APPLE)
     set(TURN_OFF_AS_NEEDED "-Wl,--no-as-needed")
     set(TURN_ON_AS_NEEDED "-Wl,--as-needed")
 endif()
@@ -756,7 +785,7 @@ if(ENABLE_PYTHON_SCRIPTING)
 target_link_libraries(labplot_core_obj PRIVATE ${python_scripting_link_libraries})
 target_include_directories(labplot_core_obj PRIVATE ${python_scripting_includes})
 target_link_libraries(labplotbackendlib ${python_scripting_link_libraries})
-# SettingsScriptingPage.cpp uses Python C-API directly (Py_IsInitialized, etc.)
+# SettingsScriptingPage.cpp uses Python C-API directly (Py_IsInitialized, Py_GetPrefix, etc.)
 set_property(SOURCE ${FRONTEND_DIR}/SettingsScriptingPage.cpp APPEND PROPERTY
     INCLUDE_DIRECTORIES $<TARGET_PROPERTY:Python3::Python,INTERFACE_INCLUDE_DIRECTORIES>)
 endif()
@@ -969,16 +998,16 @@ target_compile_definitions(labplot PRIVATE ${LABPLOT_COMPILE_DEFINITIONS})
 # so the binary follows in-place Python upgrades (e.g., python.org installer updating
 # Python.framework/Versions/Current from 3.11 to 3.13). Without this, the binary
 # would be pinned to the specific minor version used at build time.
-if(APPLE AND ENABLE_PYTHON_SCRIPTING)
-    add_custom_command(TARGET labplot POST_BUILD
-        COMMAND install_name_tool -change
-            "@rpath/Python.framework/Versions/${Python3_VERSION_MAJOR}.${Python3_VERSION_MINOR}/Python"
-            "@rpath/Python.framework/Versions/Current/Python"
-            "$<TARGET_FILE:labplot>"
-        COMMENT "labplot: rewriting Python framework path ${Python3_VERSION_MAJOR}.${Python3_VERSION_MINOR} -> Current for stable ABI"
-        VERBATIM
-    )
-endif()
+# if(APPLE AND ENABLE_PYTHON_SCRIPTING)
+#    add_custom_command(TARGET labplot POST_BUILD
+#        COMMAND install_name_tool -change
+#            "@rpath/Python.framework/Versions/${Python3_VERSION_MAJOR}.${Python3_VERSION_MINOR}/Python"
+#            "@rpath/Python.framework/Versions/Current/Python"
+#            "$<TARGET_FILE:labplot>"
+#        COMMENT "labplot: rewriting Python framework path ${Python3_VERSION_MAJOR}.${Python3_VERSION_MINOR} -> Current for stable ABI"
+#        VERBATIM
+#    )
+#endif()
 
 # see more: https://github.com/python/cpython/issues/104612#issuecomment-1755544510
 #if (ENABLE_PYTHON_SCRIPTING AND UNIX AND NOT APPLE)
@@ -1004,6 +1033,13 @@ if(APPLE) # Apple app package
     MACOSX_BUNDLE_LONG_VERSION_STRING "${labplot_VERSION}"
     MACOSX_BUNDLE_SHORT_VERSION_STRING "${labplot_VERSION}"
     MACOSX_BUNDLE_GUI_IDENTIFIER "org.kde.labplot")
+
+    # Add entitlements for code signing to allow loading Python packages with different signatures.
+    # Required to be able to install user-specific packages (numpy, etc.) and not being blocked by the
+    # check for the TeamID created during the signing step.
+    set_target_properties(labplot PROPERTIES
+        XCODE_ATTRIBUTE_CODE_SIGN_ENTITLEMENTS "${CMAKE_SOURCE_DIR}/labplot.entitlements"
+    )
 endif()
 
 ############## installation ################################

@@ -14,6 +14,12 @@
 
 #include <sstream>
 #include <cinttypes>
+#include <algorithm>
+#include <charconv>
+#include <optional>
+#include <iostream>
+#include <string_view>
+#include <vector>
 
 using namespace std;
 
@@ -93,7 +99,7 @@ bool OriginAnyParser::parse()
     d_file_size = file.tellg();
     file.seekg(0, ios_base::beg);
 
-    LOG_PRINT(logfile, "File size: %" PRId64 "\n", d_file_size)
+    LOG_PRINT(logfile, "File size: %" PRId64 "\n", static_cast<int64_t>(d_file_size))
 
     // get file and program version, check it is a valid file
     readFileVersion();
@@ -862,11 +868,11 @@ void OriginAnyParser::readProjectTree()
 
     // first preamble size and data (usually 4)
     unsigned int pte_pre1_size = readObjectSize();
-    string pte_pre1 = readObjectAsString(pte_pre1_size);
+    readObjectAsString(pte_pre1_size);
 
     // second preamble size and data (usually 16)
     unsigned int pte_pre2_size = readObjectSize();
-    string pte_pre2 = readObjectAsString(pte_pre2_size);
+    readObjectAsString(pte_pre2_size);
 
     // root element and children
     unsigned int rootfolder = readFolderTree(
@@ -914,7 +920,7 @@ unsigned int OriginAnyParser::readFolderTree(tree<ProjectNode>::iterator parent,
     fle_prop_size = readObjectSize();
     for (unsigned int i = 0; i < fle_prop_size; i++) {
         unsigned int obj_size = readObjectSize();
-        string obj_data = readObjectAsString(obj_size);
+        readObjectAsString(obj_size);
     }
 
     // get project folder properties
@@ -969,7 +975,7 @@ void OriginAnyParser::readProjectLeaf(tree<ProjectNode>::iterator current_folder
 {
     // preamble size (usually 0) and data
     unsigned int ptl_pre_size = readObjectSize();
-    string ptl_pre = readObjectAsString(ptl_pre_size);
+    readObjectAsString(ptl_pre_size);
 
     // file data size (usually 8) and data
     unsigned int ptl_data_size = readObjectSize();
@@ -1043,7 +1049,7 @@ void OriginAnyParser::readAttachmentList()
                       iattno, curpos, curpos, att_data_size)
 
             // get data
-            string att_data = readObjectAsString(att_data_size);
+            readObjectAsString(att_data_size);
             // even if att_data_size is zero, we get a '\n' mark
             if (att_data_size == 0)
                 file.seekg(1, ios_base::cur);
@@ -1126,7 +1132,7 @@ bool OriginAnyParser::getColumnInfoAndData(const string &col_header, unsigned in
         name = col_header.substr(0x58, 25).c_str();
     }
     string dataset_name = name;
-    string::size_type colpos = name.find_last_of("_");
+    string::size_type colpos = name.find_last_of('_');
 
     if (colpos != string::npos) {
         column_name = name.substr(colpos + 1);
@@ -1181,7 +1187,7 @@ bool OriginAnyParser::getColumnInfoAndData(const string &col_header, unsigned in
 
         } else { // Matrix
             vector<Origin::Matrix>::difference_type mIndex = -1;
-            string::size_type pos = name.find_first_of("@");
+            string::size_type pos = name.find_first_of('@');
             if (pos != string::npos) {
                 string sheetName = name;
                 name.resize(pos);
@@ -1202,7 +1208,6 @@ bool OriginAnyParser::getColumnInfoAndData(const string &col_header, unsigned in
     } else {
         size_t current_col = 1; //, nr = 0, nbytes = 0;
         static unsigned int col_index = 0;
-        unsigned int current_sheet = 0;
 
         if (spreadSheets.size() == 0 || findSpreadByName(name) == -1) {
             LOG_PRINT(logfile, "\n  NEW SPREADSHEET\n");
@@ -1223,13 +1228,13 @@ bool OriginAnyParser::getColumnInfoAndData(const string &col_header, unsigned in
         spreadSheets[spread].columns.back().beginRow = first_row;
         spreadSheets[spread].columns.back().endRow = last_row;
 
-        string::size_type sheetpos = spreadSheets[spread].columns.back().name.find_last_of("@");
+        string::size_type sheetpos = spreadSheets[spread].columns.back().name.find_last_of('@');
         if (sheetpos != string::npos) {
             unsigned int sheet = strtol(column_name.substr(sheetpos + 1).c_str(), nullptr, 10);
             if (sheet > 1) {
                 spreadSheets[spread].columns.back().name = column_name;
 
-                current_sheet = sheet - 1;
+                unsigned int current_sheet = sheet - 1;
 
                 spreadSheets[spread].columns.back().sheet = current_sheet;
                 if (spreadSheets[spread].sheets < sheet)
@@ -1488,6 +1493,12 @@ void OriginAnyParser::getWindowProperties(Origin::Window &window, const string &
         GET_SHORT(stmp, graphs[igraph].width)
         GET_SHORT(stmp, graphs[igraph].height)
 
+        if (wde_header_size > 0x5A) {
+            stmp.str(wde_header.substr(0x57));
+            GET_SHORT(stmp, graphs[igraph].dpiX)
+            GET_SHORT(stmp, graphs[igraph].dpiY)
+        }
+
         unsigned char co = wde_header[0x38];
         graphs[igraph].connectMissingData = ((co & 0x40) != 0);
 
@@ -1538,6 +1549,12 @@ void OriginAnyParser::getLayerProperties(const string &lye_header, unsigned int 
     } else if (iexcel != -1) { // excel
 
         excels[iexcel].loose = false;
+        if (lye_header_size > 0x12d) {
+            ilayer = (unsigned char)lye_header[0x12d];
+            LOG_PRINT(logfile, "  Apparent layer index = %d\n", ilayer)
+        }
+        if ((unsigned int)ilayer >= excels[iexcel].sheets.size())
+            excels[iexcel].sheets.resize(ilayer + 1);
         if (lye_header_size > 0xD2) {
             excels[iexcel].sheets[ilayer].name = lye_header.substr(0xD2, 32).c_str();
         }
@@ -2056,7 +2073,7 @@ void OriginAnyParser::getAnnotationProperties(const string &anhd, unsigned int a
         } else if (sec_name == "&0") {
             glayer.isWaterfall = true;
             string text = andt1.c_str();
-            string::size_type commaPos = text.find_first_of(",");
+            string::size_type commaPos = text.find_first_of(',');
             stmp.str(text.substr(0, commaPos));
             stmp >> glayer.xOffset;
             stmp.str(text.substr(commaPos + 1));
@@ -2145,6 +2162,104 @@ void OriginAnyParser::getAnnotationProperties(const string &anhd, unsigned int a
         }
     }
     return;
+}
+
+namespace {
+
+constexpr std::string_view kSigil = "@${[";
+constexpr std::string_view kHeaderEnd = "]}";
+
+bool isXmlMetadataSection(std::string_view name)
+{
+    return name == "TREE" || name == "ColComment" || name == "VarInfo"
+            || name == "Organizer" || name == "Script" || name == "ExperimentProperties";
+}
+
+std::string_view withoutTrailingCr(std::string_view text)
+{
+    if (!text.empty() && text.back() == '\r')
+        text.remove_suffix(1);
+    return text;
+}
+
+std::string_view takeLine(std::string_view &text)
+{
+    const std::string_view::size_type end = text.find('\n');
+    const std::string_view line = text.substr(0, end);
+    text.remove_prefix(end == std::string_view::npos ? text.size() : end + 1);
+    return withoutTrailingCr(line);
+}
+
+void parseColumnLabel(std::string_view cvedt, Origin::SpreadColumn &column)
+{
+    std::string_view label = cvedt.substr(0, std::min(cvedt.find(kSigil), cvedt.find('\0')));
+    column.longName = std::string(takeLine(label));
+    column.units = std::string(takeLine(label));
+    column.comment = std::string(withoutTrailingCr(label));
+}
+
+std::vector<std::string_view> splitFields(std::string_view text, char separator)
+{
+    std::vector<std::string_view> fields;
+    std::string_view::size_type end = text.find(separator);
+    while (end != std::string_view::npos) {
+        fields.push_back(text.substr(0, end));
+        text.remove_prefix(end + 1);
+        end = text.find(separator);
+    }
+    fields.push_back(text);
+    return fields;
+}
+
+struct StorageRecord {
+    std::string name;
+    std::string_view payload;
+};
+
+std::optional<StorageRecord> takeStorageRecord(std::string_view &text)
+{
+    constexpr std::size_t kNameField = 2, kSizeField = 3, kHeaderFieldCount = 5;
+
+    if (text.substr(0, kSigil.size()) != kSigil)
+        return std::nullopt;
+
+    const std::string_view::size_type fieldsEnd = text.find(kHeaderEnd, kSigil.size());
+    if (fieldsEnd == std::string_view::npos)
+        return std::nullopt;
+
+    const std::vector<std::string_view> fields =
+            splitFields(text.substr(kSigil.size(), fieldsEnd - kSigil.size()), '|');
+    if (fields.size() < kHeaderFieldCount)
+        return std::nullopt;
+
+    const std::string_view sizeField = fields[kSizeField];
+    const char *const sizeEnd = sizeField.data() + sizeField.size();
+    std::string_view::size_type size = 0;
+    const auto result = std::from_chars(sizeField.data(), sizeEnd, size);
+    if (result.ec != std::errc() || result.ptr != sizeEnd)
+        return std::nullopt;
+
+    const std::string_view::size_type payloadStart = fieldsEnd + kHeaderEnd.size();
+    if (payloadStart > text.size() || size > text.size() - payloadStart)
+        return std::nullopt;
+
+    StorageRecord record{ std::string(fields[kNameField]),
+                                text.substr(payloadStart, size) };
+    text.remove_prefix(payloadStart + size);
+    return record;
+}
+
+std::vector<Origin::MetadataRecord> parseColumnMetadata(std::string_view cvedt)
+{
+    std::vector<Origin::MetadataRecord> records;
+    std::string_view rest = cvedt.substr(std::min(cvedt.find(kSigil), cvedt.size()));
+    while (std::optional<StorageRecord> record = takeStorageRecord(rest)) {
+        if (isXmlMetadataSection(record->name))
+            records.push_back({ std::move(record->name), std::string(record->payload) });
+    }
+    return records;
+}
+
 }
 
 void OriginAnyParser::getCurveProperties(const string &cvehd, unsigned int cvehdsz,
@@ -2247,7 +2362,8 @@ void OriginAnyParser::getCurveProperties(const string &cvehd, unsigned int cvehd
                 break;
             }
             if (cvedtsz > 0) {
-                spreadSheets[ispread].columns[col_index].comment = cvedt.c_str();
+                parseColumnLabel(cvedt, spreadSheets[ispread].columns[col_index]);
+                spreadSheets[ispread].columns[col_index].metadata = parseColumnMetadata(cvedt);
             }
             // TODO: check that spreadsheet columns are stored in proper order
             // header.push_back(spreadSheets[ispread].columns[col_index]);
@@ -2368,7 +2484,9 @@ void OriginAnyParser::getCurveProperties(const string &cvehd, unsigned int cvehd
                 break;
             }
             if (cvedtsz > 0) {
-                excels[iexcel].sheets[isheet].columns[col_index].comment = cvedt.c_str();
+                parseColumnLabel(cvedt, excels[iexcel].sheets[isheet].columns[col_index]);
+                excels[iexcel].sheets[isheet].columns[col_index].metadata =
+                        parseColumnMetadata(cvedt);
             }
         }
 
@@ -2762,13 +2880,12 @@ void OriginAnyParser::getAxisParameterProperties(const string &apdata, unsigned 
 
     if (igraph != -1) {
         static int iaxispar = 0;
-        unsigned char h = 0;
+        unsigned char h;
         unsigned short w = 0;
 
         GraphLayer &glayer = graphs[igraph].layers[ilayer];
         GraphAxis axis = glayer.xAxis;
         if (naxis == 1) {
-            axis = glayer.xAxis;
         } else if (naxis == 2) {
             axis = glayer.yAxis;
         } else if (naxis == 3) {
@@ -3153,12 +3270,12 @@ void OriginAnyParser::getZcolorsMap(ColorMap &colorMap, const string &cmapdata,
     // skip a short at 0x18-0x19
 
     for (int i = 0; i < 4; ++i) { // low, high, middle and missing data colors
-        Color color;
-        (void)color;
-        color.type = Origin::Color::Custom;
-        color.custom[0] = cmapdata[0x1A + 4 * i];
-        color.custom[1] = cmapdata[0x1B + 4 * i];
-        color.custom[2] = cmapdata[0x1C + 4 * i];
+        //Color color;
+        //(void)color;
+        //color.type = Origin::Color::Custom;
+        //color.custom[0] = cmapdata[0x1A + 4 * i];
+        //color.custom[1] = cmapdata[0x1B + 4 * i];
+        //color.custom[2] = cmapdata[0x1C + 4 * i];
     }
 
     double zmin, zmax, zmissing;
@@ -3169,12 +3286,12 @@ void OriginAnyParser::getZcolorsMap(ColorMap &colorMap, const string &cmapdata,
 
     short val;
     for (int i = 0; i < 2; ++i) {
-        Color color;
-        (void)color;
-        color.type = Origin::Color::Custom;
-        color.custom[0] = cmapdata[0x66 + 10 * i];
-        color.custom[1] = cmapdata[0x67 + 10 * i];
-        color.custom[2] = cmapdata[0x68 + 10 * i];
+        //Color color;
+        //(void)color;
+        //color.type = Origin::Color::Custom;
+        //color.custom[0] = cmapdata[0x66 + 10 * i];
+        //color.custom[1] = cmapdata[0x67 + 10 * i];
+	//color.custom[2] = cmapdata[0x68 + 10 * i];
         // skip an unsigned char at 0x69+10*i
         stmp.str(cmapdata.substr(0x6A + 10 * i));
         GET_SHORT(stmp, val)
@@ -3255,13 +3372,13 @@ void OriginAnyParser::outputProjectTree(std::ostream &out)
     size_t windowsCount =
             spreadSheets.size() + matrixes.size() + excels.size() + graphs.size() + notes.size();
 
-    out << "Project has " << windowsCount << " windows." << endl;
-    out << "Origin project Tree" << endl;
+    out << "Project has " << windowsCount << " windows." << '\n';
+    out << "Origin project Tree" << '\n';
 
     char cdsz[21];
     for (tree<ProjectNode>::sibling_iterator it = projectTree.begin(projectTree.begin());
          it != projectTree.end(projectTree.begin()); ++it) {
         strftime(cdsz, sizeof(cdsz), "%F %T", gmtime(&(*it).creationDate));
-        out << string(projectTree.depth(it) - 1, ' ') << (*it).name.c_str() << "\t" << cdsz << endl;
+        out << string(projectTree.depth(it) - 1, ' ') << (*it).name.c_str() << "\t" << cdsz << '\n';
     }
 }

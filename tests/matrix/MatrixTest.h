@@ -11,9 +11,9 @@
 #ifndef MATRIXTEST_H
 #define MATRIXTEST_H
 
-#include "../CommonTest.h"
+#include "../CommonMetaTest.h"
 
-class MatrixTest : public CommonTest {
+class MatrixTest : public CommonMetaTest {
 	Q_OBJECT
 
 private Q_SLOTS:
@@ -21,7 +21,8 @@ private Q_SLOTS:
 	void testLoadSaveNoData();
 	void testLoadSaveWithData();
 
-	// TODO: see Spreadsheet for things to test
+	// formula related tests
+	void formula1();
 };
 
 #endif

@@ -11,7 +11,6 @@
 */
 
 #include "HypothesisTestDock.h"
-#include "backend/core/AbstractAspect.h"
 #include "backend/core/column/Column.h"
 #include "backend/statistics/HypothesisTest.h"
 #include "frontend/widgets/TreeViewComboBox.h"
@@ -44,6 +43,7 @@ HypothesisTestDock::HypothesisTestDock(QWidget* parent)
 	connect(ui.cbTest, &QComboBox::currentIndexChanged, this, &HypothesisTestDock::testChanged);
 	connect(ui.pbRecalculate, &QPushButton::clicked, this, &HypothesisTestDock::recalculate);
 	connect(m_buttonNew, &QPushButton::clicked, this, &HypothesisTestDock::addVariable);
+	connect(ui.cbAutoRecalculate, &QCheckBox::toggled, this, &HypothesisTestDock::autoRecalculateChanged);
 }
 
 void HypothesisTestDock::setTest(HypothesisTest* test) {
@@ -61,29 +61,40 @@ void HypothesisTestDock::setTest(HypothesisTest* test) {
 	if (m_dataComboBoxes.isEmpty())
 		addVariable(); // create the first variable which is never deleted
 
-	auto* firstTreeViewCb = static_cast<TreeViewComboBox*>(m_dataComboBoxes.at(0)); // treeviewcombobox for the first variable
-	firstTreeViewCb->setModel(aspectModel());
-	firstTreeViewCb->setAspect(nullptr); // clear the current aspect
+	static_cast<TreeViewComboBox*>(m_dataComboBoxes.at(0))->setAspect(nullptr); // clear the current aspect
 
 	load(); // load the remaining properties
 	showStatusError(QString()); // remove the message from the previous test, if available
 
 	// update the aspect properties when the ui properties change
-	m_aspectConnections << connect(ui.sbSignificanceLevel, qOverload<double>(&NumberSpinBox::valueChanged), m_test, &HypothesisTest::setSignificanceLevel);
-	m_aspectConnections << connect(ui.sbTestMean, qOverload<double>(&NumberSpinBox::valueChanged), m_test, &HypothesisTest::setTestMean);
-	m_aspectConnections << connect(ui.rbAlternateTwoTailed, &QRadioButton::toggled, [this](bool checked) {
-		if (checked)
+	m_aspectConnections << connect(ui.sbSignificanceLevel, qOverload<double>(&NumberSpinBox::valueChanged), this, [this](double value) {
+		m_test->setSignificanceLevel(value);
+		manageRecalculate();
+	});
+	m_aspectConnections << connect(ui.sbTestMean, qOverload<double>(&NumberSpinBox::valueChanged), this, [this](double value) {
+		m_test->setTestMean(value);
+		manageRecalculate();
+	});
+	m_aspectConnections << connect(ui.rbAlternateTwoTailed, &QRadioButton::toggled, this, [this](bool checked) {
+		if (checked) {
 			m_test->setTail(nsl_stats_tail_type_two);
+			manageRecalculate();
+		}
 	});
-	m_aspectConnections << connect(ui.rbAlternateOneTailedLeft, &QRadioButton::toggled, [this](bool checked) {
-		if (checked)
+	m_aspectConnections << connect(ui.rbAlternateOneTailedLeft, &QRadioButton::toggled, this, [this](bool checked) {
+		if (checked) {
 			m_test->setTail(nsl_stats_tail_type_negative);
+			manageRecalculate();
+		}
 	});
-	m_aspectConnections << connect(ui.rbAlternateOneTailedRight, &QRadioButton::toggled, [this](bool checked) {
-		if (checked)
+	m_aspectConnections << connect(ui.rbAlternateOneTailedRight, &QRadioButton::toggled, this, [this](bool checked) {
+		if (checked) {
 			m_test->setTail(nsl_stats_tail_type_positive);
+			manageRecalculate();
+		}
 	});
 
+	m_aspectConnections << connect(m_test, &HypothesisTest::autoRecalculateChanged, this, &HypothesisTestDock::testAutoRecalculateChanged);
 	connect(m_test, &HypothesisTest::statusError, this, &HypothesisTestDock::showStatusError);
 }
 
@@ -161,6 +172,18 @@ void HypothesisTestDock::retranslateUi() {
 */
 void HypothesisTestDock::recalculate() {
 	m_test->recalculate();
+}
+
+void HypothesisTestDock::autoRecalculateChanged(bool checked) {
+	m_test->setAutoRecalculate(checked);
+	ui.pbRecalculate->setEnabled(!checked);
+	if (checked)
+		m_test->recalculate();
+}
+
+void HypothesisTestDock::testAutoRecalculateChanged(bool value) {
+	CONDITIONAL_LOCK_RETURN;
+	ui.cbAutoRecalculate->setChecked(value);
 }
 
 /*! 
@@ -310,7 +333,11 @@ void HypothesisTestDock::manageRecalculate() {
 	}
 
 	ui.pbRecalculate->setToolTip(QString());
-	ui.pbRecalculate->setEnabled(true);
+
+	if (ui.cbAutoRecalculate->isChecked())
+		m_test->recalculate();
+	else
+		ui.pbRecalculate->setEnabled(true);
 }
 
 void HypothesisTestDock::addVariable() {
@@ -322,7 +349,7 @@ void HypothesisTestDock::addVariable() {
 	cbColumn->setTopLevelClasses(TreeViewComboBox::plotColumnTopLevelClasses());
 	cbColumn->setModel(model);
 	connect(cbColumn, &TreeViewComboBox::currentModelIndexChanged, this, &HypothesisTestDock::updateColumns); // update columns in aspect whenever treeviewcombobox changes
-	connect(cbColumn, &TreeViewComboBox::currentModelIndexChanged, this, &HypothesisTestDock::manageRecalculate, Qt::SingleShotConnection); // only checked once after updating columns since treeviewcombobox doesn't allow unselecting items
+	connect(cbColumn, &TreeViewComboBox::currentModelIndexChanged, this, &HypothesisTestDock::manageRecalculate); // trigger recalculate if auto-recalculate is enabled
 
 	const int index = m_dataComboBoxes.size();
 	if (index == 0) {
@@ -408,6 +435,12 @@ void HypothesisTestDock::load() {
 	for (int i = 0, count = m_removeButtons.size(); i < count; i++)
 		removeVariable();
 
+	// set the model on the first combobox (the only one that survives the removal above)
+	auto* model = aspectModel();
+	model->enableNonEmptyNumericColumnsOnly(true);
+	model->setSelectableAspects({AspectType::Column});
+	m_dataComboBoxes.at(0)->setModel(model);
+
 	// restore variables from aspect columns
 	for (int i = 0; i < m_test->dataColumns().size(); i++) {
 		auto* col = m_test->dataColumns().at(i);
@@ -415,8 +448,7 @@ void HypothesisTestDock::load() {
 		if (i != 0) // no need to add for the first since it was never deleted
 			addVariable();
 
-		auto* treeViewCb = static_cast<TreeViewComboBox*>(m_dataComboBoxes.at(i)); // treeviewcombobox for the just added variable above
-		treeViewCb->setModel(aspectModel());
+		auto* treeViewCb = static_cast<TreeViewComboBox*>(m_dataComboBoxes.at(i));
 		treeViewCb->setAspect(col, col->path()); // set the aspect for the treeviewcombobox to the column
 	}
 
@@ -448,6 +480,10 @@ void HypothesisTestDock::load() {
 	int newIndex = ui.cbTest->currentIndex();
 	if (oldIndex == newIndex)
 		testChanged(); // manually trigger testChanged()
+
+	// restore auto recalculate
+	ui.cbAutoRecalculate->setChecked(m_test->autoRecalculate());
+	ui.pbRecalculate->setEnabled(!m_test->autoRecalculate());
 
 	manageRecalculate(); // check if all input parameters are valid after the load to enable the recalculate
 }

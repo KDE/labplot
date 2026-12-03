@@ -275,10 +275,11 @@ public:
 	QString toString(bool round = true, QLocale locale = QLocale()) const {
 		Q_UNUSED(round)
 		if (m_format == Format::Numeric)
-			return locale.toString(m_start) + QStringLiteral(" .. ") + locale.toString(m_end);
+			return QStringLiteral("%1 .. %2").arg(locale.toString(m_start), locale.toString(m_end));
 		else
-			return QDateTime::fromMSecsSinceEpoch(m_start, QTimeZone::UTC).toString(m_dateTimeFormat) + QStringLiteral(" .. ")
-				+ QDateTime::fromMSecsSinceEpoch(m_end, QTimeZone::UTC).toString(m_dateTimeFormat);
+			return QStringLiteral("%1 .. %2")
+				.arg(QDateTime::fromMSecsSinceEpoch(m_start, QTimeZone::UTC).toString(m_dateTimeFormat),
+					 QDateTime::fromMSecsSinceEpoch(m_end, QTimeZone::UTC).toString(m_dateTimeFormat));
 	}
 	std::string toStdString(bool round = true) const {
 		return STDSTRING(toString(round));
@@ -295,29 +296,29 @@ public:
 			break;
 		case Scale::Log10:
 			if (m_end <= 0)
-				m_end = 10.;
+				m_end = static_cast<T>(10.0);
 			if (m_start <= 0)
-				m_start = m_end / 10.;
+				m_start = static_cast<T>(m_end / 10.0);
 			break;
 		case Scale::Log2:
 			if (m_end <= 0)
-				m_end = 2.;
+				m_end = static_cast<T>(2.0);
 			if (m_start <= 0)
-				m_start = m_end / 2.;
+				m_start = static_cast<T>(m_end / 2.0);
 			break;
 		case Scale::Ln:
 			if (m_end <= 0)
-				m_end = M_E;
+				m_end = static_cast<T>(M_E);
 			if (m_start <= 0)
-				m_start = m_end / M_E;
+				m_start = static_cast<T>(m_end / M_E);
 			break;
 		case Scale::Sqrt:
 		case Scale::Square:
 		case Scale::Inverse:
 			if (m_end <= 0) // end must be > 0 for start to be < end
-				m_end = 1.;
+				m_end = static_cast<T>(1.0);
 			if (m_start < 0)
-				m_start = 0.;
+				m_start = static_cast<T>(0.0);
 			break;
 		}
 	}
@@ -710,13 +711,15 @@ inline QString Range<double>::toString(bool round, QLocale locale) const {
 		if (round) {
 			const int relPrec = relativePrecision();
 			// DEBUG(Q_FUNC_INFO << ", rel prec = " << relPrec)
-			return locale.toString(nsl_math_round_precision(m_start, relPrec), 'g', relPrec) + QLatin1String(" .. ")
-				+ locale.toString(nsl_math_round_precision(m_end, relPrec), 'g', relPrec);
+			return QStringLiteral("%1 .. %2")
+				.arg(locale.toString(nsl_math_round_precision(m_start, relPrec), 'g', relPrec),
+					 locale.toString(nsl_math_round_precision(m_end, relPrec), 'g', relPrec));
 		} else
-			return locale.toString(m_start, 'g', 12) + QLatin1String(" .. ") + locale.toString(m_end, 'g', 12);
+			return QStringLiteral("%1 .. %2").arg(locale.toString(m_start, 'g', 12), locale.toString(m_end, 'g', 12));
 	} else
-		return QDateTime::fromMSecsSinceEpoch(m_start, QTimeZone::UTC).toString(m_dateTimeFormat) + QLatin1String(" .. ")
-			+ QDateTime::fromMSecsSinceEpoch(m_end, QTimeZone::UTC).toString(m_dateTimeFormat);
+		return QStringLiteral("%1 .. %2")
+			.arg(QDateTime::fromMSecsSinceEpoch(m_start, QTimeZone::UTC).toString(m_dateTimeFormat),
+				 QDateTime::fromMSecsSinceEpoch(m_end, QTimeZone::UTC).toString(m_dateTimeFormat));
 }
 
 #endif

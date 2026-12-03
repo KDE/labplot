@@ -9,13 +9,25 @@
 */
 
 #include "CommonTest.h"
-#include "src/backend/core/AbstractColumn.h"
 
 #include "backend/lib/UndoStack.h"
 
 #ifdef _WIN32
 #include <windows.h>
 #endif
+
+/**
+ * @brief Base class for all LabPlot tests
+ *
+ * Provides common utilities for testing:
+ * - FuzzyCompare: floating-point comparison with tolerance
+ * - wait: event loop delay
+ * - Timer tracking for test performance
+ *
+ * Use this lightweight base class for tests that don't need the backend library
+ * (e.g., NSL, parser, GSL tests). For tests requiring AbstractAspect/AbstractColumn
+ * or other backend functionality, use CommonMetaTest instead.
+ */
 
 void CommonTest::initTestCase() {
 	// always enable debugging

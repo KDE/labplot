@@ -12,9 +12,9 @@
 #ifndef AXISTEST_H
 #define AXISTEST_H
 
-#include "../../CommonTest.h"
+#include "../../CommonMetaTest.h"
 
-class AxisTest : public CommonTest {
+class AxisTest : public CommonMetaTest {
 	Q_OBJECT
 
 private Q_SLOTS:
@@ -67,6 +67,10 @@ private Q_SLOTS:
 	void autoScaleLog10();
 	void autoScaleLog102();
 	void autoScaleLog102Vertical();
+
+	void autoDataRangeUpdate();
+
+	void scaleOffsetText();
 };
 
 #endif // AXISTEST_H

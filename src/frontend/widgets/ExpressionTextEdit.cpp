@@ -15,10 +15,13 @@
 #include "backend/gsl/ExpressionParser.h"
 #include "tools/EquationHighlighter.h"
 
+#include <KLocalizedString>
+
 #include <QAbstractItemView>
 #include <QCompleter>
 #include <QKeyEvent>
 #include <QScrollBar>
+#include <QStandardItemModel>
 
 /*!
   \class ExpressionTextEdit
@@ -32,21 +35,31 @@
 ExpressionTextEdit::ExpressionTextEdit(QWidget* parent)
 	: KTextEdit(parent)
 	, m_highlighter(new EquationHighlighter(this)) {
-	QStringList list = ExpressionParser::getInstance()->functions();
-	// append description
-	for (auto& s : list)
-		s.append(ExpressionParser::functionArgumentString(s, XYEquationCurve::EquationType::Cartesian) + QStringLiteral(" - ")
-				 + ExpressionParser::getInstance()->functionDescription(s));
-	QStringList constants = ExpressionParser::getInstance()->constants();
-	for (auto& s : constants) {
-		if (s != QLatin1String("..."))
-			s.append(QStringLiteral(" - ") + ExpressionParser::getInstance()->constantDescription(s));
+	auto* parser = ExpressionParser::getInstance();
+	const QStringList& functions = parser->functions();
+	const QStringList& constants = parser->constants();
+
+	// Build completion model with tooltips
+	auto* model = new QStandardItemModel(this);
+	for (const QString& func : functions) {
+		const QString text = func + ExpressionParser::functionArgumentString(func, XYEquationCurve::EquationType::Cartesian)
+			+ QStringLiteral(" - ") + parser->functionDescription(func);
+		auto* item = new QStandardItem(text);
+		item->setToolTip(parser->functionTooltip(func));
+		model->appendRow(item);
 	}
-	list.append(constants);
+	for (const QString& constant : constants) {
+		if (constant != QLatin1String("...")) {
+			const QString text = constant + QStringLiteral(" - ") + parser->constantDescription(constant);
+			auto* item = new QStandardItem(text);
+			item->setToolTip(parser->constantDescription(constant));
+			model->appendRow(item);
+		}
+	}
 
 	setTabChangesFocus(true);
 
-	m_completer = new QCompleter(list, this);
+	m_completer = new QCompleter(model, this);
 	m_completer->setWidget(this);
 	m_completer->setCompletionMode(QCompleter::PopupCompletion);
 
@@ -66,8 +79,7 @@ bool ExpressionTextEdit::isValid() const {
 }
 
 QString ExpressionTextEdit::errorMessage() const {
-	const auto parser = ExpressionParser::getInstance();
-	return parser->errorMessage();
+	return m_errorMessage;
 }
 
 void ExpressionTextEdit::setExpressionType(XYEquationCurve::EquationType type) {
@@ -132,9 +144,24 @@ void ExpressionTextEdit::validateExpression(bool force) {
 		// only show warning style for non-empty invalid expressions
 		// empty expressions are valid but shouldn't show the warning color
 		if (!m_isValid && !text.isEmpty()) {
-			setToolTip(parser->errorMessage());
+			// point to the undefined names first, the plain syntax error of the parser doesn't tell the user much
+			auto undefined = parser->getParameter(text, m_variables);
+			undefined.removeAll(QStringLiteral("i")); // reserved for the row index
+			if (!undefined.isEmpty())
+				m_errorMessage = i18np("Undefined variable: %2. Define it in the list of variables.",
+									   "Undefined variables: %2. Define them in the list of variables.",
+									   undefined.size(),
+									   undefined.join(QLatin1String(", ")));
+			else
+				m_errorMessage = parser->errorMessage();
+
+			if (m_errorMessage.isEmpty())
+				m_errorMessage = i18n("Invalid expression");
+
+			setToolTip(m_errorMessage);
 			SET_WARNING_STYLE(this)
 		} else {
+			m_errorMessage.clear();
 			setToolTip(QStringLiteral(""));
 			setStyleSheet(QString());
 		}
@@ -203,7 +230,7 @@ void ExpressionTextEdit::mouseMoveEvent(QMouseEvent* e) {
 
 	const QString& token = tc.selectedText();
 	if (token.isEmpty()) {
-		setToolTip(QString());
+		setToolTip(m_errorMessage);
 		return;
 	}
 
@@ -221,11 +248,10 @@ void ExpressionTextEdit::mouseMoveEvent(QMouseEvent* e) {
 		// text token was not found in the list of constants -> check functions as next
 		static const QStringList& functions = ExpressionParser::getInstance()->functions();
 		index = functions.indexOf(token);
-		if (index != -1) {
-			static const QStringList& names = ExpressionParser::getInstance()->functionsDescriptions();
-			setToolTip(functions.at(index) + QStringLiteral(" - ") + names.at(index));
-		} else
-			setToolTip(QString());
+		if (index != -1)
+			setToolTip(ExpressionParser::getInstance()->functionTooltip(token));
+		else // no constant or function under the cursor, fall back to the reason for the invalid expression
+			setToolTip(m_errorMessage);
 	}
 
 	KTextEdit::mouseMoveEvent(e);

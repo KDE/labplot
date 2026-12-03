@@ -63,6 +63,7 @@ if(NOT DEFINED PySide6_PATH)
             file(GLOB _pyside6_candidates
                 "${_base}/python*/site-packages/PySide6"
                 "${_base}/Python.framework/Versions/*/lib/python*/site-packages/PySide6"
+                "${_base}/site-packages/PySide6"
             )
             if(_pyside6_candidates)
                 list(GET _pyside6_candidates 0 _pyside6_candidate)
@@ -85,17 +86,17 @@ endif()
 
 find_path(PySide6_INCLUDE_DIRS
     NAMES pysideqobject.h
-    PATHS ${PySide6_PATH}/include ${CMAKE_INSTALL_PREFIX}/include ${CMAKE_INSTALL_PREFIX}/include/PySide6 /usr/include/PySide6 /usr/local/include /usr/local/include/PySide6 /usr/local/PySide6/include
+    PATHS "${PySide6_PATH}/include" "${PySide6_PATH}/include/PySide6" "${CMAKE_INSTALL_PREFIX}/include" "${CMAKE_INSTALL_PREFIX}/include/PySide6" /usr/include/PySide6 /usr/local/include /usr/local/include/PySide6 /usr/local/PySide6/include
 )
 
 find_path(PySide6_TYPESYSTEMS
     NAMES typesystem_widgets.xml
-    PATHS ${PySide6_PATH}/typesystems ${CMAKE_INSTALL_PREFIX}/PySide6/typesystems /usr/share/PySide6/typesystems /usr/local/share/PySide6/typesystems
+    PATHS "${PySide6_PATH}/typesystems" "${CMAKE_INSTALL_PREFIX}/PySide6/typesystems" /usr/share/PySide6/typesystems /usr/local/share/PySide6/typesystems
 )
 
 find_library(PySide6_ABI3_LIBRARY
-    NAMES pyside6.abi3 libpyside6.abi3 libpyside6.abi3.so.6.10 libpyside6.abi3.6.10 libpyside6.abi3.6.10.dylib libpyside6.abi3.so.6.9 libpyside6.abi3.6.9 libpyside6.abi3.6.9.dylib
-    PATHS "${PySide6_PATH}" /usr/lib64 /usr/lib /app/lib
+    NAMES pyside6.abi3 libpyside6.abi3 libpyside6.abi3.so.6.13 libpyside6.abi3.6.13 libpyside6.abi3.6.13.dylib libpyside6.abi3.so.6.12 libpyside6.abi3.6.12 libpyside6.abi3.6.12.dylib libpyside6.abi3.so.6.11 libpyside6.abi3.6.11 libpyside6.abi3.6.11.dylib libpyside6.abi3.so.6.10 libpyside6.abi3.6.10 libpyside6.abi3.6.10.dylib libpyside6.abi3.so.6.9 libpyside6.abi3.6.9 libpyside6.abi3.6.9.dylib
+    PATHS ${PySide6_PATH} /usr/lib64 /usr/lib /app/lib
 )
 
 include(FindPackageHandleStandardArgs)

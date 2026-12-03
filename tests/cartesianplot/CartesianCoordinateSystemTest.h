@@ -11,15 +11,18 @@
 #ifndef CARTESIANCOORDINATESYSTEMTEST_H
 #define CARTESIANCOORDINATESYSTEMTEST_H
 
-#include "../CommonTest.h"
+#include "../CommonMetaTest.h"
 
-class CartesianCoordinateSystemTest : public CommonTest {
+class CartesianCoordinateSystemTest : public CommonMetaTest {
 	Q_OBJECT
 
 private Q_SLOTS:
 	void testMapLogicalToSceneLines();
 	void testMapLogicalToSceneLinesClipping();
 	void testMapLogicalToSceneLinesPerformance();
+	void testMapLogicalToScenePoints();
+	void testMapSceneToLogicalPoints();
+	void testScalePropertiesAndValidity();
 };
 
 #endif // CARTESIANCOORDINATESYSTEMTEST_H

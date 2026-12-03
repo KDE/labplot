@@ -344,8 +344,8 @@ QMenu* Axis::createContextMenu() {
 	menu->insertMenu(visibilityAction, orientationMenu);
 
 	// Line styles
-	GuiTools::updatePenStyles(lineStyleMenu, lineStyleActionGroup, d->line->pen().color());
-	GuiTools::selectPenStyleAction(lineStyleActionGroup, d->line->pen().style());
+	GuiTools::updateLineStyles(lineStyleMenu, lineStyleActionGroup, d->line->pen().color());
+	GuiTools::selectLineStyleAction(lineStyleActionGroup, d->line->style());
 
 	GuiTools::selectColorAction(lineColorActionGroup, d->line->pen().color());
 
@@ -1080,7 +1080,7 @@ void Axis::orientationChangedSlot(QAction* action) {
 
 void Axis::lineStyleChanged(QAction* action) {
 	Q_D(const Axis);
-	d->line->setStyle(GuiTools::penStyleFromAction(lineStyleActionGroup, action));
+	d->line->setStyle(GuiTools::lineStyleFromAction(lineStyleActionGroup, action));
 }
 
 void Axis::lineColorChanged(QAction* action) {
@@ -1783,13 +1783,10 @@ void AxisPrivate::retransformTicks() {
 	// on the position relative to the center.
 	bool valid = true;
 	double center_other_dim = std::nan("0");
-	if (orientation == Axis::Orientation::Horizontal) {
+	if (orientation == Axis::Orientation::Horizontal)
 		center_other_dim = plot()->range(Dimension::Y, cs->index(Dimension::Y)).center();
-		valid = q->cSystem->mapYLogicalToScene(center_other_dim);
-	} else {
+	else
 		center_other_dim = plot()->range(Dimension::X, cs->index(Dimension::X)).center();
-		valid = q->cSystem->mapXLogicalToScene(center_other_dim);
-	}
 
 	const bool dateTimeSpacing = !q->isNumeric() && q->scale() == RangeT::Scale::Linear && majorTicksType == Axis::TicksType::Spacing;
 	DateTime::DateTime dt;
@@ -2970,12 +2967,12 @@ void AxisPrivate::recalcShapeAndBoundingRect() {
 				offsetY -= titleRect.height() * title->scale() / 2.;
 				if (labelsPosition == Axis::LabelsPosition::Out)
 					offsetY -= labelsOffset + tickLabelsPath.boundingRect().height();
-				title->setPosition(QPointF((rect.topLeft().x() + rect.topRight().x()) / 2. + titleOffsetX, rect.bottomLeft().y() - offsetY));
+				title->setPositionScene(QPointF((rect.topLeft().x() + rect.topRight().x()) / 2. + titleOffsetX, rect.bottomLeft().y() - offsetY));
 			} else {
 				offsetX -= titleRect.height() * title->scale() / 2.;
 				if (labelsPosition == Axis::LabelsPosition::Out)
 					offsetX -= labelsOffset + tickLabelsPath.boundingRect().width();
-				title->setPosition(QPointF(rect.topLeft().x() + offsetX, (rect.topLeft().y() + rect.bottomLeft().y()) / 2. - titleOffsetY));
+				title->setPositionScene(QPointF(rect.topLeft().x() + offsetX, (rect.topLeft().y() + rect.bottomLeft().y()) / 2. - titleOffsetY));
 			}
 
 			titlePath = WorksheetElement::shapeFromPath(title->graphicsItem()->mapToParent(title->graphicsItem()->shape()), linePen);
@@ -3153,15 +3150,7 @@ void AxisPrivate::paint(QPainter* painter, const QStyleOptionGraphicsItem* /*opt
 
 		// scale + offset label
 		if (showScaleOffset && tickLabelPoints.size() > 0) {
-			QString text;
-			const auto numberLocale = QLocale();
-			if (scalingFactor != 1)
-				text += UTF8_QSTRING("×") + numberToString(1. / scalingFactor, numberLocale);
-			if (zeroOffset != 0) {
-				if (zeroOffset < 0)
-					text += QLatin1String("+");
-				text += numberToString(-zeroOffset, numberLocale);
-			}
+			const QString text = scaleOffsetText();
 
 			// used to determinde direction (up/down, left/right)
 			const qreal middleX = plot()->range(Dimension::X, cs->index(Dimension::X)).center();
@@ -3254,6 +3243,23 @@ void AxisPrivate::mouseReleaseEvent(QGraphicsSceneMouseEvent* event) {
 	setCursor(Qt::ArrowCursor);
 	m_panningStarted = false;
 	QGraphicsItem::mouseReleaseEvent(event);
+}
+
+/*!
+ * returns the text of the label showing the scaling factor and the zero offset
+ * which were applied to the values of the tick labels.
+ */
+QString AxisPrivate::scaleOffsetText() const {
+	QString text;
+	const auto numberLocale = QLocale();
+	if (scalingFactor != 1)
+		text += UTF8_QSTRING("×") + numberToString(1. / scalingFactor, numberLocale, 'g', 6);
+	if (zeroOffset != 0) {
+		if (zeroOffset < 0)
+			text += QLatin1String("+");
+		text += numberToString(-zeroOffset, numberLocale, 'g', 6);
+	}
+	return text;
 }
 
 QString AxisPrivate::createScientificRepresentation(const QString& mantissa, const QString& exponent) {
@@ -3562,14 +3568,14 @@ void Axis::loadThemeConfig(const KConfig& config) {
 	const auto* plot = static_cast<const CartesianPlot*>(parentAspect());
 	if (firstAxis && plot->theme() == QLatin1String("Tufte")) {
 		setRangeType(RangeType::AutoData);
-		d->line->setStyle(Qt::SolidLine);
+		d->line->setStyle(Line::Style::SolidLine);
 	} else {
 		// switch back to "Auto" range type when "AutoData" was selected (either because of Tufte or manually selected),
 		// don't do anything if "Custom" is selected
 		if (rangeType() == RangeType::AutoData)
 			setRangeType(RangeType::Auto);
 
-		d->line->setStyle((Qt::PenStyle)group.readEntry(QStringLiteral("LineStyle"), (int)Qt::SolidLine));
+		d->line->setStyle(static_cast<Line::Style>(group.readEntry(QStringLiteral("LineStyle"), static_cast<int>(Line::Style::SolidLine))));
 	}
 
 	// Title
@@ -3578,9 +3584,9 @@ void Axis::loadThemeConfig(const KConfig& config) {
 
 	// Major grid
 	if (firstAxis)
-		d->majorGridLine->setStyle((Qt::PenStyle)group.readEntry(QStringLiteral("MajorGridStyle"), (int)Qt::SolidLine));
+		d->majorGridLine->setStyle(static_cast<Line::Style>(group.readEntry(QStringLiteral("MajorGridStyle"), static_cast<int>(Line::Style::SolidLine))));
 	else
-		d->majorGridLine->setStyle(Qt::NoPen);
+		d->majorGridLine->setStyle(Line::Style::NoPen);
 
 	d->majorGridLine->setColor(group.readEntry(QStringLiteral("MajorGridColor"), QColor(Qt::gray)));
 	d->majorGridLine->setWidth(group.readEntry(QStringLiteral("MajorGridWidth"), 0.0));
@@ -3593,9 +3599,9 @@ void Axis::loadThemeConfig(const KConfig& config) {
 
 	// Minor grid
 	if (firstAxis)
-		d->minorGridLine->setStyle((Qt::PenStyle)group.readEntry(QStringLiteral("MinorGridStyle"), (int)Qt::DotLine));
+		d->minorGridLine->setStyle(static_cast<Line::Style>(group.readEntry(QStringLiteral("MinorGridStyle"), static_cast<int>(Line::Style::DotLine))));
 	else
-		d->minorGridLine->setStyle(Qt::NoPen);
+		d->minorGridLine->setStyle(Line::Style::NoPen);
 
 	d->minorGridLine->setColor(group.readEntry(QStringLiteral("MinorGridColor"), QColor(Qt::gray)));
 	d->minorGridLine->setWidth(group.readEntry(QStringLiteral("MinorGridWidth"), 0.0));

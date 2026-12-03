@@ -210,7 +210,7 @@ void CartesianPlot::init(bool loading) {
 	d->rightPadding = Worksheet::convertToSceneUnits(1.5, Worksheet::Unit::Centimeter);
 	d->bottomPadding = Worksheet::convertToSceneUnits(1.5, Worksheet::Unit::Centimeter);
 
-	d->cursorLine->setStyle(Qt::SolidLine);
+	d->cursorLine->setStyle(Line::Style::SolidLine);
 	d->cursorLine->setColor(Qt::red); // TODO: use theme specific initial settings
 	d->cursorLine->setWidth(Worksheet::convertToSceneUnits(1.0, Worksheet::Unit::Point));
 
@@ -245,7 +245,7 @@ void CartesianPlot::setType(Type type) {
 		axis->setMajorTicksDirection(Axis::ticksIn);
 		axis->setMinorTicksDirection(Axis::ticksIn);
 		axis->setMinorTicksNumber(1);
-		axis->minorGridLine()->setStyle(Qt::NoPen);
+		axis->minorGridLine()->setStyle(Line::Style::NoPen);
 		axis->setSuppressRetransform(false);
 
 		// x2
@@ -259,8 +259,8 @@ void CartesianPlot::setType(Type type) {
 		axis->setMajorTicksDirection(Axis::noTicks);
 		axis->setMinorTicksDirection(Axis::noTicks);
 		axis->setMinorTicksNumber(1);
-		axis->majorGridLine()->setStyle(Qt::NoPen);
-		axis->minorGridLine()->setStyle(Qt::NoPen);
+		axis->majorGridLine()->setStyle(Line::Style::NoPen);
+		axis->minorGridLine()->setStyle(Line::Style::NoPen);
 		axis->setLabelsPosition(Axis::LabelsPosition::NoLabels);
 		axis->setSuppressRetransform(false);
 
@@ -274,7 +274,7 @@ void CartesianPlot::setType(Type type) {
 		axis->setMajorTicksDirection(Axis::ticksIn);
 		axis->setMinorTicksDirection(Axis::ticksIn);
 		axis->setMinorTicksNumber(1);
-		axis->minorGridLine()->setStyle(Qt::NoPen);
+		axis->minorGridLine()->setStyle(Line::Style::NoPen);
 		axis->setSuppressRetransform(false);
 
 		// y2
@@ -288,8 +288,8 @@ void CartesianPlot::setType(Type type) {
 		axis->setMajorTicksDirection(Axis::noTicks);
 		axis->setMinorTicksDirection(Axis::noTicks);
 		axis->setMinorTicksNumber(1);
-		axis->majorGridLine()->setStyle(Qt::NoPen);
-		axis->minorGridLine()->setStyle(Qt::NoPen);
+		axis->majorGridLine()->setStyle(Line::Style::NoPen);
+		axis->minorGridLine()->setStyle(Line::Style::NoPen);
 		axis->setLabelsPosition(Axis::LabelsPosition::NoLabels);
 		axis->setSuppressRetransform(false);
 
@@ -339,7 +339,7 @@ void CartesianPlot::setType(Type type) {
 		d->horizontalPadding = Worksheet::convertToSceneUnits(1.0, Worksheet::Unit::Centimeter);
 		d->verticalPadding = Worksheet::convertToSceneUnits(1.0, Worksheet::Unit::Centimeter);
 
-		d->borderLine->setStyle(Qt::NoPen);
+		d->borderLine->setStyle(Line::Style::NoPen);
 
 		Axis* axis = new Axis(QLatin1String("x"), Axis::Orientation::Horizontal);
 		axis->title()->setText(QString());
@@ -381,7 +381,7 @@ void CartesianPlot::setType(Type type) {
 		d->horizontalPadding = Worksheet::convertToSceneUnits(1.0, Worksheet::Unit::Centimeter);
 		d->verticalPadding = Worksheet::convertToSceneUnits(1.0, Worksheet::Unit::Centimeter);
 
-		d->borderLine->setStyle(Qt::NoPen);
+		d->borderLine->setStyle(Line::Style::NoPen);
 
 		Axis* axis = new Axis(QLatin1String("x"), Axis::Orientation::Horizontal);
 		axis->title()->setText(QString());
@@ -694,6 +694,10 @@ void CartesianPlot::fillAddNewPlotMenu(QMenu* addNewPlotMenu, QActionGroup* acti
 void CartesianPlot::fillFitMenu(QMenu* menu, QActionGroup* actionGroup) {
 	auto* action = new QAction(QIcon::fromTheme(QStringLiteral("labplot-xy-fit-curve")), i18n("Linear"), actionGroup);
 	action->setData(static_cast<int>(XYAnalysisCurve::AnalysisAction::FitLinear));
+	menu->addAction(action);
+
+	action = new QAction(QIcon::fromTheme(QStringLiteral("labplot-xy-fit-curve")), i18n("Piecewise Linear"), actionGroup);
+	action->setData(static_cast<int>(XYAnalysisCurve::AnalysisAction::FitPiecewiseLinear));
 	menu->addAction(action);
 
 	action = new QAction(QIcon::fromTheme(QStringLiteral("labplot-xy-fit-curve")), i18n("Power"), actionGroup);
@@ -2046,6 +2050,7 @@ void CartesianPlot::addAnalysisPlot(const QAction* action) {
 	const auto type = static_cast<XYAnalysisCurve::AnalysisAction>(action->data().toInt());
 	switch (type) {
 	case XYAnalysisCurve::AnalysisAction::FitLinear:
+	case XYAnalysisCurve::AnalysisAction::FitPiecewiseLinear:
 	case XYAnalysisCurve::AnalysisAction::FitPower:
 	case XYAnalysisCurve::AnalysisAction::FitExp1:
 	case XYAnalysisCurve::AnalysisAction::FitExp2:
@@ -2233,7 +2238,6 @@ void CartesianPlot::addLineSimplificationCurve() {
 			curve->setDataSourceType(XYAnalysisCurve::DataSourceType::Curve);
 			curve->setDataSourceCurve(curCurve);
 			this->addChild(curve);
-			curve->recalculate();
 		}
 	} else
 		this->addChild(new XYLineSimplificationCurve(i18n("Line Simplification")));
@@ -2247,7 +2251,6 @@ void CartesianPlot::addDifferentiationCurve() {
 			curve->setDataSourceType(XYAnalysisCurve::DataSourceType::Curve);
 			curve->setDataSourceCurve(curCurve);
 			this->addChild(curve);
-			curve->recalculate();
 		}
 	} else
 		this->addChild(new XYDifferentiationCurve(i18n("Differentiation")));
@@ -2261,7 +2264,6 @@ void CartesianPlot::addIntegrationCurve() {
 			curve->setDataSourceType(XYAnalysisCurve::DataSourceType::Curve);
 			curve->setDataSourceCurve(curCurve);
 			this->addChild(curve);
-			curve->recalculate();
 		}
 	} else
 		this->addChild(new XYIntegrationCurve(i18n("Integration")));
@@ -2275,7 +2277,6 @@ void CartesianPlot::addInterpolationCurve() {
 			curve->setDataSourceType(XYAnalysisCurve::DataSourceType::Curve);
 			curve->setDataSourceCurve(curCurve);
 			this->addChild(curve);
-			curve->recalculate();
 		}
 	} else
 		this->addChild(new XYInterpolationCurve(i18n("Interpolation")));
@@ -2289,7 +2290,6 @@ void CartesianPlot::addSmoothCurve() {
 			curve->setDataSourceType(XYAnalysisCurve::DataSourceType::Curve);
 			curve->setDataSourceCurve(curCurve);
 			this->addChild(curve);
-			curve->recalculate();
 		}
 	} else
 		this->addChild(new XYSmoothCurve(i18n("Smooth")));
@@ -2303,46 +2303,54 @@ void CartesianPlot::addBaselineCorrectionCurve() {
 			curve->setDataSourceType(XYAnalysisCurve::DataSourceType::Curve);
 			curve->setDataSourceCurve(curCurve);
 			this->addChild(curve);
-			curve->recalculate();
 		}
 	} else
 		this->addChild(new XYBaselineCorrectionCurve(i18n("Baseline Correction")));
 }
 
 void CartesianPlot::addFitCurve(const QAction* action) {
+	auto type = XYAnalysisCurve::AnalysisAction::FitLinear;
+	if (action)
+		type = static_cast<XYAnalysisCurve::AnalysisAction>(action->data().toInt());
+	else
+		DEBUG(Q_FUNC_INFO << "WARNING: no action provided, using default linear fit")
+
 	const auto& selectedCurves = this->selectedCurves();
 	if (!selectedCurves.isEmpty()) {
 		for (const auto* curCurve : selectedCurves) {
-			auto* curve = new XYFitCurve(i18nc("Curve fitting", "Fit to '%1'", curCurve->name()));
-			curve->setDataSourceType(XYAnalysisCurve::DataSourceType::Curve);
-			curve->setDataSourceCurve(curCurve);
+			XYAnalysisCurve* analysisCurve = nullptr;
+			if (type != XYAnalysisCurve::AnalysisAction::FitPiecewiseLinear) {
+				auto* fitCurve = new XYFitCurve(i18nc("Curve fitting", "Fit to '%1'", curCurve->name()));
+				analysisCurve = fitCurve;
 
-			// set the fit model category and type
-			if (action) {
-				auto type = static_cast<XYAnalysisCurve::AnalysisAction>(action->data().toInt());
-				curve->initFitData(type);
-			} else
-				DEBUG(Q_FUNC_INFO << "WARNING: no action found!")
+				fitCurve->setDataSourceType(XYAnalysisCurve::DataSourceType::Curve);
+				fitCurve->setDataSourceCurve(curCurve);
+				fitCurve->initFitData(type); // set the fit model category and type
 
-			// fit with weights for y if the curve has error bars for y
-			if (curCurve->errorBar()->yErrorType() == ErrorBar::ErrorType::Symmetric && curCurve->errorBar()->yPlusColumn()) {
-				auto fitData = curve->fitData();
-				fitData.yWeightsType = nsl_fit_weight_instrumental;
-				curve->setFitData(fitData);
-				curve->errorBar()->setYPlusColumn(curCurve->errorBar()->yPlusColumn());
+				// fit with weights for y if the curve has error bars for y
+				if (curCurve->errorBar()->yErrorType() == ErrorBar::ErrorType::Symmetric && curCurve->errorBar()->yPlusColumn()) {
+					auto fitData = fitCurve->fitData();
+					fitData.yWeightsType = nsl_fit_weight_instrumental;
+					fitCurve->setFitData(fitData);
+					fitCurve->errorBar()->setYPlusColumn(curCurve->errorBar()->yPlusColumn());
+				}
+			} else {
+				auto* fitCurve = new XYPiecewiseLinearFitCurve(i18nc("Curve fitting", "Fit to '%1'", curCurve->name()));
+				analysisCurve = fitCurve;
+				fitCurve->setDataSourceType(XYAnalysisCurve::DataSourceType::Curve);
+				fitCurve->setDataSourceCurve(curCurve);
 			}
 
-			curve->recalculate();
-
-			// add the child after the fit was calculated so the dock widgets gets the fit results
-			// and call retransform() after this to calculate and to paint the data points of the fit-curve
-			this->addChild(curve);
-			curve->retransform();
+			this->addChild(analysisCurve);
 		}
 	} else {
-		auto* curve = new XYFitCurve(i18nc("Curve fitting", "Fit"));
-		curve->initFitData(XYAnalysisCurve::AnalysisAction::FitLinear);
-		this->addChild(curve);
+		if (type == XYAnalysisCurve::AnalysisAction::FitPiecewiseLinear)
+			this->addChild(new XYPiecewiseLinearFitCurve(i18nc("Curve fitting", "Fit")));
+		else {
+			auto* curve = new XYFitCurve(i18nc("Curve fitting", "Fit"));
+			curve->initFitData(type);
+			this->addChild(curve);
+		}
 	}
 }
 
@@ -2354,7 +2362,6 @@ void CartesianPlot::addFourierFilterCurve() {
 			curve->setDataSourceType(XYAnalysisCurve::DataSourceType::Curve);
 			curve->setDataSourceCurve(curCurve);
 			this->addChild(curve);
-			curve->recalculate();
 		}
 	} else
 		this->addChild(new XYFourierFilterCurve(i18n("Fourier Filter")));
@@ -2729,6 +2736,11 @@ void CartesianPlot::childAdded(const AbstractAspect* child) {
 	if (isLoading())
 		return;
 
+	// call recalculate for analysis curves
+	auto analysisCurve = dynamic_cast<const XYAnalysisCurve*>(child);
+	if (analysisCurve)
+		const_cast<XYAnalysisCurve*>(analysisCurve)->recalculate();
+
 	auto rangeChanged = false;
 	if (checkRanges && INRANGE(cSystemIndex, 0, m_coordinateSystems.count())) {
 		auto xIndex = coordinateSystem(cSystemIndex)->index(Dimension::X);
@@ -2816,7 +2828,7 @@ void CartesianPlot::childAboutToBeAdded(const AbstractAspect* /*parent*/, const 
 	auto* firstXAxis = horizontalAxis();
 	if (firstXAxis) {
 		firstXAxis->title()->setText(QString());
-		firstXAxis->majorGridLine()->setStyle(Qt::NoPen);
+		firstXAxis->majorGridLine()->setStyle(Line::Style::NoPen);
 		firstXAxis->setMajorTicksStartType(Axis::TicksStartType::Offset);
 		firstXAxis->setMajorTickStartOffset(0.5);
 		firstXAxis->setMajorTicksType(Axis::TicksType::Spacing);
@@ -3909,21 +3921,33 @@ void CartesianPlotPrivate::retransformScale(const Dimension dim, int index, bool
 
 		for (auto* axis : q->children<Axis>()) {
 			QDEBUG(Q_FUNC_INFO << ", auto-scale axis" << axis->name() << "of scale" << axis->scale())
-			// use ranges of axis
-			auto range = axis->range();
-			range.setScale(rangep.range.scale());
 
 			int axisIndex = q->coordinateSystem(axis->coordinateSystemIndex())->index(dim);
-			if (axis->rangeType() != Axis::RangeType::Auto || axisIndex != i)
+			auto axisRangeType = axis->rangeType();
+			if ((axisRangeType != Axis::RangeType::Auto && axisRangeType != Axis::RangeType::AutoData) || axisIndex != i)
 				continue;
 			if ((dim == Dimension::Y && axis->orientation() != Axis::Orientation::Vertical)
 				|| (dim == Dimension::X && axis->orientation() != Axis::Orientation::Horizontal))
 				continue;
 
-			if (!qFuzzyIsNull(deltaMax))
-				range.setEnd(rangep.range.end());
-			if (!qFuzzyIsNull(deltaMin))
-				range.setStart(rangep.range.start());
+			// Determine which range to use: plot range for Auto, dataRange for AutoData
+			Range<double> sourceRange = (axisRangeType == Axis::RangeType::Auto) ? rangep.range : dataRange(dim, i);
+
+			// use ranges of axis
+			auto range = axis->range();
+			range.setScale(rangep.range.scale());
+
+			if (axisRangeType == Axis::RangeType::Auto) {
+				if (!qFuzzyIsNull(deltaMax))
+					range.setEnd(sourceRange.end());
+				if (!qFuzzyIsNull(deltaMin))
+					range.setStart(sourceRange.start());
+			} else {
+				if (!qFuzzyCompare(sourceRange.start(), range.start()))
+					range.setStart(sourceRange.start());
+				if (!qFuzzyCompare(sourceRange.end(), range.end()))
+					range.setEnd(sourceRange.end());
+			}
 
 			axis->setUndoAware(false);
 			axis->setSuppressRetransform(true);
@@ -5841,6 +5865,14 @@ bool CartesianPlot::load(XmlStreamReader* reader, bool preview) {
 				delete curve;
 				return false;
 			}
+		} else if (reader->name() == QLatin1String("xyPiecewiseLinearFitCurve")) {
+			auto* curve = new XYPiecewiseLinearFitCurve(QString());
+			if (curve->load(reader, preview))
+				addChildFast(curve);
+			else {
+				delete curve;
+				return false;
+			}
 		} else if (!preview && reader->name() == QLatin1String("cartesianPlotLegend")) {
 			m_legend = new CartesianPlotLegend(QString());
 			if (m_legend->load(reader, preview))
@@ -6079,3 +6111,15 @@ const QColor CartesianPlot::plotColor(int index) const {
 
 	return d->plotColors.at(i);
 }
+
+// Explicit template instantiations for Range<T> on Windows DLLs.
+// On Windows, template class methods defined in headers need explicit instantiation
+// to be exported from a DLL. Even though Range<T> methods are inline, the DLL export
+// mechanism requires the compiler to see a concrete instantiation in a translation unit
+// that's compiled with dllexport (__declspec(dllexport) via LABPLOT_EXPORT).
+// Without this, consumers (like pylabplot.dll) get unresolved external symbol errors
+// for Range<int> and Range<double> methods when linking against liblabplot.dll.
+#if defined(SDK) && defined(Q_OS_WIN)
+template class Range<double>;
+template class Range<int>;
+#endif

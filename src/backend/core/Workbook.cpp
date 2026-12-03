@@ -42,20 +42,19 @@ QMenu* Workbook::createContextMenu() {
 	return menu;
 }
 
-QWidget* Workbook::view() const {
+QWidget* Workbook::createView() const {
 #ifndef SDK
-	if (!m_partView) {
-		m_view = new WorkbookView(const_cast<Workbook*>(this));
-		m_partView = m_view;
-		connect(this, &Workbook::viewAboutToBeDeleted, [this]() {
-			m_view = nullptr;
-		});
-	}
-	return m_partView;
+	return new WorkbookView(const_cast<Workbook*>(this));
 #else
 	return nullptr;
 #endif
 }
+
+#ifndef SDK
+WorkbookView* Workbook::view() const {
+	return static_cast<WorkbookView*>(AbstractPart::view());
+}
+#endif
 
 bool Workbook::exportView() const {
 	auto* s = currentSpreadsheet();
@@ -98,10 +97,10 @@ bool Workbook::printPreview() const {
 
 Spreadsheet* Workbook::currentSpreadsheet() const {
 #ifndef SDK
-	if (!m_view)
+	if (!hasView())
 		return nullptr;
 
-	int index = m_view->currentIndex();
+	int index = view()->currentIndex();
 	if (index != -1) {
 		auto* aspect = child<AbstractAspect>(index);
 		return dynamic_cast<Spreadsheet*>(aspect);
@@ -112,10 +111,10 @@ Spreadsheet* Workbook::currentSpreadsheet() const {
 
 Matrix* Workbook::currentMatrix() const {
 #ifndef SDK
-	if (!m_view)
+	if (!hasView())
 		return nullptr;
 
-	int index = reinterpret_cast<const WorkbookView*>(m_view)->currentIndex();
+	int index = view()->currentIndex();
 	if (index != -1) {
 		auto* aspect = child<AbstractAspect>(index);
 		return dynamic_cast<Matrix*>(aspect);

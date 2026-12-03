@@ -11,9 +11,9 @@
 #ifndef MULTIRANGETEST_H
 #define MULTIRANGETEST_H
 
-#include "tests/CommonTest.h"
+#include "tests/CommonMetaTest.h"
 
-class MultiRangeTest : public CommonTest {
+class MultiRangeTest : public CommonMetaTest {
 	Q_OBJECT
 
 private Q_SLOTS:

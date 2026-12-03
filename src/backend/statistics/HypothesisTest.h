@@ -26,7 +26,12 @@ extern "C" {
 #include "backend/nsl/nsl_statistical_test.h"
 }
 
+#ifdef SDK
+#include "labplot_export.h"
+class LABPLOT_EXPORT HypothesisTest : public AbstractPart {
+#else
 class HypothesisTest : public AbstractPart {
+#endif
 	Q_OBJECT
 
 public:
@@ -52,7 +57,7 @@ public:
 		ramirez_runger_test
 	};
 
-	QWidget* view() const override;
+	HypothesisTestView* view() const;
 	bool exportView() const override;
 	bool printView() override;
 	bool printPreview() const override;
@@ -66,6 +71,7 @@ public:
 	const QVector<QString>& dataColumnPaths() const;
 
 	QString resultHtml() const;
+	QString resultText() const;
 
 	void setTestMean(double);
 	double testMean() const;
@@ -79,6 +85,9 @@ public:
 	void setTest(Test);
 	Test test() const;
 
+	void setAutoRecalculate(bool);
+	bool autoRecalculate() const;
+
 	void recalculate();
 
 	static QPair<int, int> variableCount(Test);
@@ -91,6 +100,7 @@ public:
 
 Q_SIGNALS:
 	void changed();
+	void autoRecalculateChanged(bool);
 	void requestProjectContextMenu(QMenu*);
 
 private:
@@ -98,7 +108,7 @@ private:
 	HypothesisTestPrivate* const d_ptr;
 
 protected:
-	mutable HypothesisTestView* m_view{nullptr};
+	QWidget* createView() const override;
 };
 
 #endif // HYPOTHESISTEST_H

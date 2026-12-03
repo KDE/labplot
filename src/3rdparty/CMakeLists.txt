@@ -1,9 +1,14 @@
+# SPDX-FileCopyrightText: 2026 LabPlot Team
+# SPDX-License-Identifier: BSD-2-Clause
+
 if(APPLE AND ENABLE_TOUCHBAR)
     add_subdirectory(kdmactouchbar)
+    set_target_properties(kdmactouchbar PROPERTIES POSITION_INDEPENDENT_CODE ON)
 endif()
 
 if(ENABLE_LIBORIGIN AND NOT LIBORIGIN_FOUND)
     add_subdirectory(liborigin)
+    set_target_properties(liborigin-static PROPERTIES POSITION_INDEPENDENT_CODE ON)
 endif()
 
 if(BUILD_READSTAT)
@@ -21,23 +26,12 @@ if(BUILD_READSTAT)
     # execute_process(COMMAND "curl -s https://api.github.com/repos/WizardMac/ReadStat/releases/latest |   jq --raw-output '.assets[0] | .browser_download_url'" OUTPUT_VARIABLE ext_url)
     set(ext_version "1.1.9")
     set(ext_url https://github.com/WizardMac/ReadStat/releases/download/v${ext_version}/readstat-${ext_version}.tar.gz)
-#if(WIN32)    # not used (own version on Windows)
-#        set(ext_url http://sourceforge.net/projects/kst/files/3rdparty/zlib-develop-mingw-fixed.zip)
-#        set(ext_configure cmake ${ext_src} ${generator} -DBUILD_SHARED_LIBS=0 ${rc_compiler} ${install_prefix} ${build_type})
-#        set(ext_install ${install_target})
-#        set(ext_insource OFF )
-#                set(zlib_library libzlibstatic.a)
-#        set(ext_make ${kst_make_program})
-#else()
-
     # --prefix=${install_dir} does not work with spaces
     set(ext_configure ${ext_src}/configure CFLAGS=-fPIC --enable-static --disable-shared)
     set(ext_insource ON)
-    #set(ext_make ${CMAKE_MAKE_PROGRAM} CXXFLAGS=-fPIC CFLAGS=-fPIC)
 
     set(patch_command git apply ${CMAKE_CURRENT_SOURCE_DIR}/patches/readstat-1.1.9.patch)
     set(readstat_library libreadstat.a)
-#endif()
     ExternalProject_Add(3rdparty_readstat
         PREFIX ${build_dir}/readstat
         URL ${ext_url}
@@ -45,7 +39,6 @@ if(BUILD_READSTAT)
         CONFIGURE_COMMAND ${ext_configure}
         BUILD_IN_SOURCE ${ext_insource}
         PATCH_COMMAND ${patch_command}
-        #BUILD_COMMAND ${ext_make}
         # libtool install does not work with spaces
         #INSTALL_COMMAND ${CMAKE_MAKE_PROGRAM} install
         INSTALL_COMMAND cp -av .libs/${readstat_library} ${install_dir}/lib/ && cp -av src/readstat.h ${install_dir}/include/
@@ -88,30 +81,6 @@ option(LOCAL_VECTOR_BLF "Use local build of Vector BLF from src/3rdparty/vector_
 if(ENABLE_VECTOR_BLF)
   set(OPTION_RUN_DOXYGEN OFF CACHE BOOL "" FORCE) # disable running doxygen
   if(${LOCAL_DBC_PARSER})
-      # fix missing variable and keyword for fast_float
-      # NOTE: Must be set BEFORE add_subdirectory(dbc_parser_cpp) which internally adds fast_float
-      if(NOT MSVC_FOUND)
-        # get version of fast_float
-        set(FASTFLOAT_HEADER_PATH "/usr/include/fast_float/float_common.h")
-        if (EXISTS "${FASTFLOAT_HEADER_PATH}")
-          file(READ "${FASTFLOAT_HEADER_PATH}" _ff_header)
-          string(REGEX MATCH "#define FASTFLOAT_VERSION_MAJOR ([0-9]+)" _ ${_ff_header})
-          set(FF_MAJOR ${CMAKE_MATCH_1})
-          string(REGEX MATCH "#define FASTFLOAT_VERSION_MINOR ([0-9]+)" _ ${_ff_header})
-          set(FF_MINOR ${CMAKE_MATCH_1})
-          string(REGEX MATCH "#define FASTFLOAT_VERSION_PATCH ([0-9]+)" _ ${_ff_header})
-          set(FF_PATCH ${CMAKE_MATCH_1})
-          set(FastFloat_VERSION "${FF_MAJOR}.${FF_MINOR}.${FF_PATCH}")
-          message(STATUS "FastFloat version: ${FastFloat_VERSION}")
-        endif()
-        if(FastFloat_VERSION VERSION_GREATER_EQUAL "6.1.4")
-              add_definitions (-UFASTFLOAT_VISUAL_STUDIO)
-        else()
-              add_definitions (-DFASTFLOAT_VISUAL_STUDIO=0)
-        endif()
-
-        add_definitions (-D__forceinline=inline)
-      endif()
       # disable -Werror=maybe-uninitialized since gcc gives false positive warnings when address sanitizer is used
       if("${CMAKE_CXX_COMPILER_ID}" MATCHES "GNU")
           set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wno-error=maybe-uninitialized")
@@ -126,6 +95,12 @@ if(ENABLE_VECTOR_BLF)
       # Force disable tests - they require Catch2 via FetchContent
       set(DBC_ENABLE_TESTS OFF CACHE BOOL "" FORCE)
       add_subdirectory(dbc_parser_cpp EXCLUDE_FROM_ALL)
+      # Bundled fast_float tests undefined platform macros with #if; allow this without forcing their values.
+      target_compile_options(dbc PRIVATE
+          $<$<CXX_COMPILER_ID:GNU,Clang,AppleClang>:-Wno-undef>
+      )
+      # dbc library needs PIC when linked into shared liblabplot
+      set_target_properties(dbc PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
       # headerfiles of the projects are referring to <libdbc/someheader.h> and therefore
       # the path must be added
@@ -153,6 +128,7 @@ if(ENABLE_VECTOR_BLF)
   if(${LOCAL_VECTOR_BLF})
     add_subdirectory(vector_blf EXCLUDE_FROM_ALL)
     set_property(TARGET Vector_BLF PROPERTY AUTOMOC OFF)
+    set_property(TARGET Vector_BLF PROPERTY POSITION_INDEPENDENT_CODE ON)
     # disable warning _FORTIFY_SOURCE requires compiling with optimization (-O)
     # disable shadow warnings
     if("${CMAKE_CXX_COMPILER_ID}" MATCHES "GNU" OR "${CMAKE_CXX_COMPILER_ID}" MATCHES "Clang")
@@ -191,30 +167,36 @@ else()
   add_definitions(-DVECTOR_BLF_DISABLED)
 endif()
 
-if(LOCAL_QT_ADVANCED_DOCK_DOWNLOAD)
-    FetchContent_Declare(
-        qt_advanced_dock
-        GIT_REPOSITORY https://github.com/githubuser0xFFFF/Qt-Advanced-Docking-System.git
-        GIT_TAG a940fc29c6d1fbcb5ee1e2fecf86f20bb86a7fb6
-        EXCLUDE_FROM_ALL
-        OVERRIDE_FIND_PACKAGE
-    )
-    set(CMAKE_PROJECT_QtADS_INCLUDE "${CMAKE_CURRENT_SOURCE_DIR}/cmake/QtADS_config.cmake")
-    FetchContent_MakeAvailable(qt_advanced_dock)
-    target_compile_definitions(labplotlib PRIVATE QADS_VERSION_STRING=\"git\")
-elseif(LOCAL_QT_ADVANCED_DOCK_COPY)
-    # https://cmake.org/cmake/help/latest/variable/CMAKE_PROJECT_INCLUDE.html
-    # src/3rdparty/cmake/QtADS_config.cmake
-    set(CMAKE_PROJECT_QtADS_INCLUDE "${CMAKE_CURRENT_SOURCE_DIR}/cmake/QtADS_config.cmake")
-    set(ADS_VERSION ${labplot_VERSION})
-    add_subdirectory(Qt-Advanced-Docking-System EXCLUDE_FROM_ALL)
-    target_include_directories(labplotlib PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/Qt-Advanced-Docking-System/src)
-    target_include_directories(labplot_core_obj PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/Qt-Advanced-Docking-System/src)
-    target_include_directories(labplot_data_obj PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/Qt-Advanced-Docking-System/src)
+if(ENABLE_LOCAL_QADS)
+    if(LOCAL_QT_ADVANCED_DOCK_DOWNLOAD)
+        FetchContent_Declare(
+            qt_advanced_dock
+            GIT_REPOSITORY https://github.com/githubuser0xFFFF/Qt-Advanced-Docking-System.git
+            GIT_TAG a940fc29c6d1fbcb5ee1e2fecf86f20bb86a7fb6
+            EXCLUDE_FROM_ALL
+            OVERRIDE_FIND_PACKAGE
+        )
+        set(CMAKE_PROJECT_QtADS_INCLUDE "${CMAKE_CURRENT_SOURCE_DIR}/cmake/QtADS_config.cmake")
+        FetchContent_MakeAvailable(qt_advanced_dock)
+        set_target_properties(qtadvanceddocking-qt${QT_VERSION_MAJOR} PROPERTIES POSITION_INDEPENDENT_CODE ON)
+        target_compile_definitions(labplotlib PRIVATE QADS_VERSION_STRING=\"git\")
+    elseif(LOCAL_QT_ADVANCED_DOCK_COPY)
+        # https://cmake.org/cmake/help/latest/variable/CMAKE_PROJECT_INCLUDE.html
+        # src/3rdparty/cmake/QtADS_config.cmake
+        set(CMAKE_PROJECT_QtADS_INCLUDE "${CMAKE_CURRENT_SOURCE_DIR}/cmake/QtADS_config.cmake")
+        set(ADS_VERSION ${labplot_VERSION})
+        add_subdirectory(Qt-Advanced-Docking-System EXCLUDE_FROM_ALL)
+        set_target_properties(qtadvanceddocking-qt${QT_VERSION_MAJOR} PROPERTIES POSITION_INDEPENDENT_CODE ON)
+        target_include_directories(labplotlib PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/Qt-Advanced-Docking-System/src)
+        target_include_directories(labplot_core_obj PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/Qt-Advanced-Docking-System/src)
+        target_include_directories(labplot_data_obj PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/Qt-Advanced-Docking-System/src)
 
-    get_target_property(QADS_VERSION "qtadvanceddocking-qt${QT_VERSION_MAJOR}" VERSION)
-    message(STATUS "QADS VERSION ${QADS_VERSION}")
-    target_compile_definitions(labplotlib PRIVATE QADS_VERSION_STRING=\"${QADS_VERSION}\")
+        get_target_property(QADS_VERSION "qtadvanceddocking-qt${QT_VERSION_MAJOR}" VERSION)
+        message(STATUS "QADS VERSION ${QADS_VERSION}")
+        target_compile_definitions(labplotlib PRIVATE QADS_VERSION_STRING=\"${QADS_VERSION}\")
+    else()
+        message(FATAL_ERROR "ENABLE_LOCAL_QADS is ON, but neither local QADS source option is enabled.")
+    endif()
 else()
     target_compile_definitions(labplotlib PRIVATE QADS_VERSION_STRING=\"system\")
 endif()
@@ -228,7 +210,6 @@ if(LOCAL_MCAP_DOWNLOAD)
         OVERRIDE_FIND_PACKAGE
     )
     FetchContent_MakeAvailable(mcap)
-    #set(_mcap_include_dir ${mcap_SOURCE_DIR}/cpp/mcap/include)
     target_include_directories(labplot_datasources_obj PRIVATE ${mcap_SOURCE_DIR}/cpp/mcap/include)
     target_include_directories(labplotbackendlib PUBLIC ${mcap_SOURCE_DIR}/cpp/mcap/include)
 else ()
