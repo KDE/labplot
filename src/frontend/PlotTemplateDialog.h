@@ -20,6 +20,7 @@ class Worksheet;
 class TemplateListModel;
 class CartesianPlot;
 class KUrlComboBox;
+class KMessageWidget;
 
 namespace Ui {
 class PlotTemplateDialog;
@@ -52,6 +53,7 @@ private:
 	Worksheet* m_worksheet;
 	QWidget* m_worksheetView;
 	KUrlComboBox* m_cbCustomFolder;
+	KMessageWidget* m_messageWidget{nullptr};
 	TemplateListModel* mTemplateListModelDefault;
 	TemplateListModel* mTemplateListModelCustom;
 	QPixmap m_thumbnail;

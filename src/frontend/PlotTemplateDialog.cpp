@@ -28,6 +28,7 @@
 #include <KConfig>
 #include <KConfigGroup>
 #include <KLocalizedString>
+#include <KMessageWidget>
 #include <KUrlComboBox>
 #include <KWindowConfig>
 
@@ -291,7 +292,8 @@ void PlotTemplateDialog::showPreview() {
 	if (!plot)
 		return;
 
-	ui->teMessage->hide();
+	if (m_messageWidget && m_messageWidget->isVisible())
+		m_messageWidget->animatedHide();
 	auto* button = ui->buttonBox->button(QDialogButtonBox::StandardButton::Ok);
 	if (button)
 		button->setEnabled(true);
@@ -311,20 +313,29 @@ void PlotTemplateDialog::showPreview() {
 
 void PlotTemplateDialog::updateErrorMessage(const QString& message) {
 	if (message.isEmpty()) {
-		ui->teMessage->hide();
+		if (m_messageWidget && m_messageWidget->isVisible())
+			m_messageWidget->animatedHide();
 		m_worksheetView->show();
 		auto* button = ui->buttonBox->button(QDialogButtonBox::StandardButton::Ok);
-		Q_ASSERT(button);
-		button->setEnabled(true);
+		if (button)
+			button->setEnabled(true);
 		return;
 	}
 
 	m_worksheetView->hide();
-	ui->teMessage->setText(message);
-	ui->teMessage->show();
+	ui->lThumbnail->hide();
+
+	if (!m_messageWidget) {
+		m_messageWidget = new KMessageWidget(this);
+		m_messageWidget->setMessageType(KMessageWidget::Error);
+		ui->lPreview->addWidget(m_messageWidget);
+	}
+	m_messageWidget->setText(message);
+	m_messageWidget->animatedShow();
+
 	auto* button = ui->buttonBox->button(QDialogButtonBox::StandardButton::Ok);
-	Q_ASSERT(button);
-	button->setEnabled(false);
+	if (button)
+		button->setEnabled(false);
 }
 
 QString PlotTemplateDialog::templatePath() const {

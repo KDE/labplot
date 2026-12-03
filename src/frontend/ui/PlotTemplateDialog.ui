@@ -70,13 +70,6 @@
          </property>
         </widget>
        </item>
-       <item>
-        <widget class="QTextEdit" name="teMessage">
-         <property name="readOnly">
-          <bool>true</bool>
-         </property>
-        </widget>
-       </item>
       </layout>
      </widget>
     </widget>
