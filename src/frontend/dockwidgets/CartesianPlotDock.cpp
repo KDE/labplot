@@ -1751,12 +1751,12 @@ void CartesianPlotDock::exportPlotTemplate() {
 
 	// save the preview image of the plot
 	const auto* item = m_plot->graphicsItem();
-	const QRectF rect = item->boundingRect();
-	QPixmap thumbnail(rect.size().toSize());
+	const QRectF sceneRect = item->mapRectToScene(item->boundingRect());
+	QPixmap thumbnail(sceneRect.size().toSize());
 	thumbnail.fill(Qt::transparent);
 	QPainter painter(&thumbnail);
 	painter.setRenderHint(QPainter::Antialiasing);
-	item->scene()->render(&painter, QRectF(), rect);
+	item->scene()->render(&painter, QRectF(), sceneRect);
 	painter.end();
 
 	QByteArray ba;
