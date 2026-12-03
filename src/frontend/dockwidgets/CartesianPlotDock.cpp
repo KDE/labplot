@@ -1749,14 +1749,17 @@ void CartesianPlotDock::exportPlotTemplate() {
 	writer.writeStartElement(QStringLiteral("PlotTemplate"));
 	writer.writeAttribute(QStringLiteral("xmlVersion"), QString::number(Project::currentBuildXmlVersion()));
 
-	// save the preview image of the plot
+	// save the preview image of the plot (8cm width, height preserves aspect ratio)
 	const auto* item = m_plot->graphicsItem();
 	const QRectF sceneRect = item->mapRectToScene(item->boundingRect());
-	QPixmap thumbnail(sceneRect.size().toSize());
+	const int thumbnailWidth = qRound(Worksheet::convertToSceneUnits(8, Worksheet::Unit::Centimeter));
+	const int thumbnailHeight = qRound(thumbnailWidth * sceneRect.height() / sceneRect.width());
+	const QSize thumbnailSize(thumbnailWidth, thumbnailHeight);
+	QPixmap thumbnail(thumbnailSize);
 	thumbnail.fill(Qt::transparent);
 	QPainter painter(&thumbnail);
 	painter.setRenderHint(QPainter::Antialiasing);
-	item->scene()->render(&painter, QRectF(), sceneRect);
+	item->scene()->render(&painter, QRectF(QPointF(), thumbnailSize), sceneRect);
 	painter.end();
 
 	QByteArray ba;
