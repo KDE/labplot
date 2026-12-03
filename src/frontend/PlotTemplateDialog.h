@@ -4,7 +4,7 @@
 	Description          : dialog to load user-defined plot definitions
 	--------------------------------------------------------------------
 	SPDX-FileCopyrightText: 2022 Martin Marmsoler <martin.marmsoler@gmail.com>
-	SPDX-FileCopyrightText: 2022 Alexander Semke <alexander.semke@web.de>
+	SPDX-FileCopyrightText: 2022-2026 Alexander Semke <alexander.semke@web.de>
 	SPDX-License-Identifier: GPL-2.0-or-later
 */
 
@@ -15,7 +15,6 @@
 #include <QDialog>
 #include <QPixmap>
 
-class Project;
 class Worksheet;
 class TemplateListModel;
 class CartesianPlot;
@@ -49,9 +48,8 @@ private:
 
 private:
 	Ui::PlotTemplateDialog* ui;
-	Project* m_project; // TODO: use smart pointer!
-	Worksheet* m_worksheet;
-	QWidget* m_worksheetView;
+	Worksheet* m_worksheet{nullptr};
+	QWidget* m_worksheetView{nullptr};
 	KUrlComboBox* m_cbCustomFolder;
 	KMessageWidget* m_messageWidget{nullptr};
 	TemplateListModel* mTemplateListModelDefault;

@@ -4,7 +4,7 @@
 	Description          : dialog to load user-defined plot definitions
 	--------------------------------------------------------------------
 	SPDX-FileCopyrightText: 2022 Martin Marmsoler <martin.marmsoler@gmail.com>
-	SPDX-FileCopyrightText: 2022 Alexander Semke <alexander.semke@web.de>
+	SPDX-FileCopyrightText: 2022-2026 Alexander Semke <alexander.semke@web.de>
 	SPDX-License-Identifier: GPL-2.0-or-later
 */
 
@@ -69,19 +69,6 @@ PlotTemplateDialog::PlotTemplateDialog(QWidget* parent)
 
 	KConfigGroup conf = Settings::group(QLatin1String("PlotTemplateDialog"));
 
-	m_project = new Project;
-
-	m_worksheet = new Worksheet(QString());
-	m_worksheet->setInteractive(false);
-	m_worksheet->setUseViewSize(true);
-	m_worksheet->setLayoutTopMargin(0.);
-	m_worksheet->setLayoutBottomMargin(0.);
-	m_worksheet->setLayoutLeftMargin(0.);
-	m_worksheet->setLayoutRightMargin(0.);
-	m_worksheetView = m_worksheet->view();
-	m_project->addChild(m_worksheet);
-	ui->lPreview->addWidget(m_worksheetView);
-	m_worksheetView->hide();
 	ui->lThumbnail->hide();
 
 	mTemplateListModelDefault = new TemplateListModel(this);
@@ -125,7 +112,6 @@ PlotTemplateDialog::~PlotTemplateDialog() {
 	conf.writeEntry(QLatin1String("CustomFolderHistory"), m_cbCustomFolder->urls());
 
 	delete ui;
-	delete m_project;
 }
 
 void PlotTemplateDialog::customTemplatePathChanged(const QString& path) {
@@ -285,9 +271,6 @@ CartesianPlot* PlotTemplateDialog::generatePlot() {
  * Otherwise render the plot live (formatting correct, curves empty for old templates).
  */
 void PlotTemplateDialog::showPreview() {
-	for (auto* plot : m_worksheet->children<CartesianPlot>())
-		m_worksheet->removeChild(plot);
-
 	auto* plot = generatePlot();
 	if (!plot)
 		return;
@@ -300,11 +283,26 @@ void PlotTemplateDialog::showPreview() {
 
 	if (!m_thumbnail.isNull()) {
 		// show the saved thumbnail
-		m_worksheetView->hide();
+		if (m_worksheetView)
+			m_worksheetView->hide();
 		ui->lThumbnail->setPixmap(m_thumbnail);
 		ui->lThumbnail->show();
+		delete plot; // not needed when showing thumbnail
 	} else {
 		// no thumbnail available (old template) - render the plot live
+		if (!m_worksheet) {
+			m_worksheet = new Worksheet(QString());
+			m_worksheet->setInteractive(false);
+			m_worksheet->setUseViewSize(true);
+			m_worksheet->setLayoutTopMargin(0.);
+			m_worksheet->setLayoutBottomMargin(0.);
+			m_worksheet->setLayoutLeftMargin(0.);
+			m_worksheet->setLayoutRightMargin(0.);
+			m_worksheetView = m_worksheet->view();
+			ui->lPreview->addWidget(m_worksheetView);
+		}
+		for (auto* p : m_worksheet->children<CartesianPlot>())
+			m_worksheet->removeChild(p);
 		ui->lThumbnail->hide();
 		m_worksheetView->show();
 		m_worksheet->addChild(plot);
@@ -315,14 +313,16 @@ void PlotTemplateDialog::updateErrorMessage(const QString& message) {
 	if (message.isEmpty()) {
 		if (m_messageWidget && m_messageWidget->isVisible())
 			m_messageWidget->animatedHide();
-		m_worksheetView->show();
+		if (m_worksheetView)
+			m_worksheetView->show();
 		auto* button = ui->buttonBox->button(QDialogButtonBox::StandardButton::Ok);
 		if (button)
 			button->setEnabled(true);
 		return;
 	}
 
-	m_worksheetView->hide();
+	if (m_worksheetView)
+		m_worksheetView->hide();
 	ui->lThumbnail->hide();
 
 	if (!m_messageWidget) {
