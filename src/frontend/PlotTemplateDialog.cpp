@@ -17,6 +17,7 @@
 #include "backend/worksheet/Worksheet.h"
 #include "backend/worksheet/plots/cartesian/XYAnalysisCurve.h"
 #include "backend/worksheet/plots/cartesian/XYEquationCurve.h"
+#include "frontend/GuiTools.h"
 #include "frontend/worksheet/WorksheetView.h"
 
 #include <QDirIterator>
@@ -71,6 +72,7 @@ PlotTemplateDialog::PlotTemplateDialog(QWidget* parent)
 	KConfigGroup conf = Settings::group(QLatin1String("PlotTemplateDialog"));
 
 	ui->lThumbnail->hide();
+	ui->lThumbnail->installEventFilter(this);
 
 	mTemplateListModelDefault = new TemplateListModel(this);
 	mTemplateListModelCustom = new TemplateListModel(this);
@@ -80,6 +82,7 @@ PlotTemplateDialog::PlotTemplateDialog(QWidget* parent)
 		customTemplatePathChanged(url.toLocalFile());
 	});
 	connect(ui->lvInstalledTemplates->selectionModel(), &QItemSelectionModel::currentChanged, this, &PlotTemplateDialog::listViewTemplateChanged);
+	connect(ui->lvInstalledTemplates, &QListView::doubleClicked, this, &QDialog::accept);
 	connect(ui->cbLocation, QOverload<int>::of(&QComboBox::currentIndexChanged), this, &PlotTemplateDialog::changePreviewSource);
 
 	// restore saved settings if available
@@ -155,7 +158,7 @@ void PlotTemplateDialog::chooseTemplateSearchPath() {
 	customTemplatePathChanged(path);
 }
 
-CartesianPlot* PlotTemplateDialog::loadTemplate(const QString& path, QString* errorMessage, QPixmap* thumbnail) {
+CartesianPlot* PlotTemplateDialog::loadTemplate(const QString& path, QString* errorMessage, QByteArray* thumbnailData) {
 	if (path.isEmpty()) {
 		if (errorMessage)
 			*errorMessage = i18n("No template path provided.");
@@ -213,12 +216,10 @@ CartesianPlot* PlotTemplateDialog::loadTemplate(const QString& path, QString* er
 	}
 	Project::setXmlVersion(xmlVersion);
 
-	// read the thumbnail if available
-	const QString thumbnailData = reader.attributes().value(QLatin1String("thumbnail")).toString();
-	if (!thumbnailData.isEmpty() && thumbnail) {
-		QByteArray ba = QByteArray::fromBase64(thumbnailData.toLatin1());
-		thumbnail->loadFromData(ba);
-	}
+	// read the thumbnail data if available
+	const QString thumbBase64 = reader.attributes().value(QLatin1String("thumbnail")).toString();
+	if (!thumbBase64.isEmpty() && thumbnailData)
+		*thumbnailData = QByteArray::fromBase64(thumbBase64.toLatin1());
 
 	reader.readNext();
 
@@ -263,11 +264,28 @@ CartesianPlot* PlotTemplateDialog::generatePlot() {
 		return nullptr;
 
 	QString errorMsg;
-	m_thumbnail = QPixmap(); // reset
-	auto* plot = loadTemplate(path, &errorMsg, &m_thumbnail);
+	m_thumbnailData.clear();
+	auto* plot = loadTemplate(path, &errorMsg, &m_thumbnailData);
 	if (!plot)
 		updateErrorMessage(errorMsg);
 	return plot;
+}
+
+bool PlotTemplateDialog::eventFilter(QObject* obj, QEvent* event) {
+	if (obj == ui->lThumbnail && event->type() == QEvent::Resize) {
+		if (!m_thumbnailData.isEmpty() && ui->lThumbnail->isVisible())
+			updateThumbnail();
+	}
+	return QDialog::eventFilter(obj, event);
+}
+
+void PlotTemplateDialog::updateThumbnail() {
+	const QSize labelSize = ui->lThumbnail->size();
+	// load PNG and scale to fit label while preserving aspect ratio
+	QImage image;
+	image.loadFromData(m_thumbnailData, "PNG");
+	const QPixmap pixmap = QPixmap::fromImage(image).scaled(labelSize, Qt::KeepAspectRatio, Qt::SmoothTransformation);
+	ui->lThumbnail->setPixmap(pixmap);
 }
 
 /*! shows the preview of the currently selected template.
@@ -285,12 +303,13 @@ void PlotTemplateDialog::showPreview() {
 	if (button)
 		button->setEnabled(true);
 
-	if (!m_thumbnail.isNull()) {
-		// show the saved thumbnail
+	if (!m_thumbnailData.isEmpty()) {
+		// render the thumbnail at the label's size
 		if (m_worksheetView)
 			m_worksheetView->hide();
-		ui->lThumbnail->setPixmap(m_thumbnail);
 		ui->lThumbnail->show();
+		// defer thumbnail update until layout is complete
+		QTimer::singleShot(0, this, &PlotTemplateDialog::updateThumbnail);
 		delete plot; // not needed when showing thumbnail
 	} else {
 		// no thumbnail available (old template) - render the plot live

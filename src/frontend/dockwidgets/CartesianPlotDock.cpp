@@ -1749,23 +1749,31 @@ void CartesianPlotDock::exportPlotTemplate() {
 	writer.writeStartElement(QStringLiteral("PlotTemplate"));
 	writer.writeAttribute(QStringLiteral("xmlVersion"), QString::number(Project::currentBuildXmlVersion()));
 
-	// save the preview image of the plot (8cm width, height preserves aspect ratio)
+	// save the preview as PNG thumbnail
 	const auto* item = m_plot->graphicsItem();
 	const QRectF sceneRect = item->mapRectToScene(item->boundingRect());
-	const int thumbnailWidth = qRound(Worksheet::convertToSceneUnits(8, Worksheet::Unit::Centimeter));
-	const int thumbnailHeight = qRound(thumbnailWidth * sceneRect.height() / sceneRect.width());
-	const QSize thumbnailSize(thumbnailWidth, thumbnailHeight);
-	QPixmap thumbnail(thumbnailSize);
-	thumbnail.fill(Qt::transparent);
-	QPainter painter(&thumbnail);
+
+	// render at 150 DPI - compromise between the good quality of the preview and for good quality but small file size
+	const double dpi = 150.0;
+	const int w = qRound(Worksheet::convertFromSceneUnits(sceneRect.width(), Worksheet::Unit::Inch) * dpi);
+	const int h = qRound(Worksheet::convertFromSceneUnits(sceneRect.height(), Worksheet::Unit::Inch) * dpi);
+
+	QImage image(w, h, QImage::Format_ARGB32_Premultiplied);
+	image.fill(Qt::white);
+
+	QPainter painter(&image);
 	painter.setRenderHint(QPainter::Antialiasing);
-	item->scene()->render(&painter, QRectF(QPointF(), thumbnailSize), sceneRect);
+	m_plot->setPrinting(true);
+	item->scene()->render(&painter, QRectF(0, 0, w, h), sceneRect);
+	m_plot->setPrinting(false);
 	painter.end();
 
 	QByteArray ba;
 	QBuffer buffer(&ba);
 	buffer.open(QIODevice::WriteOnly);
-	thumbnail.save(&buffer, "PNG");
+	image.save(&buffer, "PNG");
+	buffer.close();
+
 	writer.writeAttribute(QStringLiteral("thumbnail"), QString::fromLatin1(ba.toBase64().data()));
 
 	m_plot->save(&writer);
