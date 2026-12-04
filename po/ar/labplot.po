@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: labplot\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-29 01:01+0000\n"
-"PO-Revision-Date: 2026-11-19 17:29+0400\n"
+"PO-Revision-Date: 2026-12-03 14:40+0400\n"
 "Last-Translator: Zayed Al-Saidi <zayed.alsaidi@gmail.com>\n"
 "Language-Team: ar\n"
 "Language: ar\n"
@@ -7723,10 +7723,9 @@ msgid ""
 msgstr "مفسّر بايثون المضمّن لا يطابق المفسّر المضبوط '%1'."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:306
-#, fuzzy, kde-format
-#| msgid "Failed to initialize the %1 script runtime."
+#, kde-format
 msgid "Failed to initialize the Python interpreter."
-msgstr "تعذّرت تهيئة بيئة تشغيل النصوص البرمجية %1."
+msgstr "تعذّر تهيئة مفسّر بايثون."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:395
 #, kde-format
@@ -7738,122 +7737,106 @@ msgstr ""
 "النصوص البرمجية."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:461
-#, fuzzy, kde-format
-#| msgid "Failed to initialize the %1 script runtime."
+#, kde-format
 msgid "Failed to create Python logger object for output redirection."
-msgstr "تعذّرت تهيئة بيئة تشغيل النصوص البرمجية %1."
+msgstr "تعذّر إنشاء كائن مسجّل بايثون لإعادة توجيه الخرج."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:470
-#, fuzzy, kde-format
-#| msgid "Failed to initialize the %1 script runtime."
+#, kde-format
 msgid "Failed to redirect Python %1."
-msgstr "تعذّرت تهيئة بيئة تشغيل النصوص البرمجية %1."
+msgstr "تعذّرت إعادة توجيه %1 الخاص ببايثون."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:503
-#, fuzzy, kde-format
-#| msgid "Failed to initialize %1."
+#, kde-format
 msgid "Cannot redirect output: Python interpreter is not initialized."
-msgstr "فشل التّمهيد %1."
+msgstr "لا يمكن إعادة توجيه الخرج: مفسّر بايثون غير مهيّأ."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:505
 #, kde-format
 msgid ""
 "Cannot redirect output: Python scripting module (pylabplot) is not ready."
 msgstr ""
+"لا يمكن إعادة توجيه الخرج: وحدة البرمجة النصية لبايثون (pylabplot) غير جاهزة."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:561
-#, fuzzy, kde-format
-#| msgid "Failed to initialize %1."
+#, kde-format
 msgid "Python interpreter is not initialized."
-msgstr "فشل التّمهيد %1."
+msgstr "مفسّر بايثون غير مهيّأ."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:563
 #, kde-format
 msgid "Python scripting module (pylabplot) failed to initialize."
-msgstr ""
+msgstr "تعذّرت تهيئة وحدة البرمجة النصية لبايثون (pylabplot)."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:571
-#, fuzzy, kde-format
-#| msgid "Failed to run the script."
+#, kde-format
 msgid "Failed to create execution context for Python script."
-msgstr "فشل تنفيذ السكريبت."
+msgstr "تعذّر إنشاء سياق تنفيذ لنص بايثون."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:578
-#, fuzzy, kde-format
-#| msgid "Failed to create the directory %1 to save the dataset."
+#, kde-format
 msgid "Failed to create local dictionary for Python script."
-msgstr "فشل إنشاء المجلد %1 لحفظ مجموعة البيانات."
+msgstr "تعذّر إنشاء قاموس محلي لنص بايثون."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:587
-#, fuzzy, kde-format
-#| msgid "Failed to initialize the %1 script runtime."
+#, kde-format
 msgid "Failed to redirect Python output."
-msgstr "تعذّرت تهيئة بيئة تشغيل النصوص البرمجية %1."
+msgstr "تعذّرت إعادة توجيه خرج بايثون."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:604
-#, fuzzy, kde-format
-#| msgid "Failed to run the script."
+#, kde-format
 msgid "Failed to compile Python script."
-msgstr "فشل تنفيذ السكريبت."
+msgstr "تعذّر ترجمة نص بايثون."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:623
-#, fuzzy, kde-format
-#| msgid "Failed to run the script."
+#, kde-format
 msgid "Failed to execute Python script."
-msgstr "فشل تنفيذ السكريبت."
+msgstr "تعذّر تنفيذ نص بايثون."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:634
-#, fuzzy, kde-format
-#| msgid "Failed to initialize the %1 script runtime."
+#, kde-format
 msgid "Failed to restore Python output."
-msgstr "تعذّرت تهيئة بيئة تشغيل النصوص البرمجية %1."
+msgstr "تعذّرت استعادة خرج بايثون."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:642
-#, fuzzy, kde-format
-#| msgid "Failed to open the file."
+#, kde-format
 msgid "Failed to fetch Python variables."
-msgstr "فشل فتح الملف."
+msgstr "تعذّر جلب متغيّرات بايثون."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:667
-#, fuzzy, kde-format
-#| msgid "Failed to register the pylabplot module."
+#, kde-format
 msgid "Failed to import pylabplot module: %1"
-msgstr "تعذّر تسجيل وحدة pylabplot."
+msgstr "تعذّر استيراد وحدة pylabplot: %1"
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:676
-#, fuzzy, kde-format
-#| msgid "Failed to insert values into the table."
+#, kde-format
 msgid "Failed to import pylabplot module (no Python error available)."
-msgstr "فشل إدراج القيم في الجدول."
+msgstr "تعذّر استيراد وحدة pylabplot (لا يتوفر خطأ من بايثون)."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:685
-#, fuzzy, kde-format
-#| msgid "Failed to run the script."
+#, kde-format
 msgid "Failed to get shiboken type for PythonLogger."
-msgstr "فشل تنفيذ السكريبت."
+msgstr "تعذّر الحصول على نوع shiboken الخاص بـ PythonLogger."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:697
-#, fuzzy, kde-format
-#| msgid "Failed to initialize %1."
+#, kde-format
 msgid "Cannot convert to Python object: interpreter not initialized."
-msgstr "فشل التّمهيد %1."
+msgstr "لا يمكن التحويل إلى كائن بايثون: المفسّر غير مهيّأ."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:699
 #, kde-format
 msgid "Cannot convert to Python object: pylabplot module not ready."
-msgstr ""
+msgstr "لا يمكن التحويل إلى كائن بايثون: وحدة pylabplot غير جاهزة."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:707
-#, fuzzy, kde-format
-#| msgid "Failed to initialize the %1 script runtime."
+#, kde-format
 msgid "Failed to get Python type for logger object."
-msgstr "تعذّرت تهيئة بيئة تشغيل النصوص البرمجية %1."
+msgstr "تعذّر الحصول على نوع بايثون لكائن المسجّل."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:715
-#, fuzzy, kde-format
-#| msgid "Failed to create the directory %1 to save the dataset."
+#, kde-format
 msgid "Failed to create Python wrapper for logger object."
-msgstr "فشل إنشاء المجلد %1 لحفظ مجموعة البيانات."
+msgstr "تعذّر إنشاء غلاف بايثون لكائن المسجّل."
 
 #: src/backend/script/Script.cpp:81
 #, kde-format
