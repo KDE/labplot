@@ -6107,8 +6107,9 @@ const QList<QColor>& CartesianPlot::plotColors() const {
 
 const QColor CartesianPlot::plotColor(int index) const {
 	Q_D(const CartesianPlot);
+	if (d->plotColors.isEmpty())
+		return Qt::black; // fallback when no color map selected
 	const int i = index % d->plotColors.count();
-
 	return d->plotColors.at(i);
 }
 
