@@ -29,7 +29,11 @@
 #include <KMessageBox>
 
 #include <QButtonGroup>
+#include <QBuffer>
 #include <QFileDialog>
+#include <QFileInfo>
+#include <QGraphicsItem>
+#include <QGraphicsScene>
 #include <QIntValidator>
 #include <QPainter>
 #include <QRadioButton>
@@ -1719,11 +1723,17 @@ void CartesianPlotDock::stackYOffsetChanged() {
 void CartesianPlotDock::exportPlotTemplate() {
 	KConfig config;
 	KConfigGroup group = config.group(QStringLiteral("PlotTemplate"));
-	const QString dir = group.readEntry(QStringLiteral("ExportPath"), PlotTemplateDialog::defaultTemplateInstallPath());
+	const QString dir = group.readEntry(QStringLiteral("TemplatePath"), PlotTemplateDialog::defaultTemplateInstallPath());
 	QString path = QFileDialog::getSaveFileName(nullptr,
 												i18nc("@title:window", "Choose Template Save File"),
 												dir,
 												i18n("Labplot Plot Templates (*%1)", PlotTemplateDialog::format));
+
+	if (path.isEmpty())
+		return;
+
+	// save the directory for next time
+	group.writeEntry(QStringLiteral("TemplatePath"), QFileInfo(path).absolutePath());
 
 	if (path.split(PlotTemplateDialog::format).count() < 2)
 		path.append(PlotTemplateDialog::format); // Sometimes the format is not added to the file. Don't know why
@@ -1738,6 +1748,34 @@ void CartesianPlotDock::exportPlotTemplate() {
 	writer.writeDTD(QStringLiteral("<!DOCTYPE LabPlotXML>"));
 	writer.writeStartElement(QStringLiteral("PlotTemplate"));
 	writer.writeAttribute(QStringLiteral("xmlVersion"), QString::number(Project::currentBuildXmlVersion()));
+
+	// save the preview as PNG thumbnail
+	const auto* item = m_plot->graphicsItem();
+	const QRectF sceneRect = item->mapRectToScene(item->boundingRect());
+
+	// render at 150 DPI - compromise between the good quality of the preview and for good quality but small file size
+	const double dpi = 150.0;
+	const int w = qRound(Worksheet::convertFromSceneUnits(sceneRect.width(), Worksheet::Unit::Inch) * dpi);
+	const int h = qRound(Worksheet::convertFromSceneUnits(sceneRect.height(), Worksheet::Unit::Inch) * dpi);
+
+	QImage image(w, h, QImage::Format_ARGB32_Premultiplied);
+	image.fill(Qt::white);
+
+	QPainter painter(&image);
+	painter.setRenderHint(QPainter::Antialiasing);
+	m_plot->setPrinting(true);
+	item->scene()->render(&painter, QRectF(0, 0, w, h), sceneRect);
+	m_plot->setPrinting(false);
+	painter.end();
+
+	QByteArray ba;
+	QBuffer buffer(&ba);
+	buffer.open(QIODevice::WriteOnly);
+	image.save(&buffer, "PNG");
+	buffer.close();
+
+	writer.writeAttribute(QStringLiteral("thumbnail"), QString::fromLatin1(ba.toBase64().data()));
+
 	m_plot->save(&writer);
 	writer.writeEndElement();
 	writer.writeEndDocument();
