@@ -127,6 +127,11 @@ private:
 	void init();
 	QAction* m_visibilityAction{nullptr};
 	QAction* m_lockingAction{nullptr};
+	bool m_themeInitialized{false};
+
+public:
+	bool themeInitialized() const { return m_themeInitialized; }
+	void setThemeInitialized(bool b) { m_themeInitialized = b; }
 
 protected:
 	WorksheetElement(const QString&, WorksheetElementPrivate* dd, AspectType);

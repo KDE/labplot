@@ -195,6 +195,12 @@ void Axis::init(Orientation orientation, bool loading) {
 		d->retransformRange();
 	});
 
+	// hide gridItem when axis is removed (but kept on undo stack)
+	connect(this, &AbstractAspect::aspectAboutToBeRemoved, this, [this]() {
+		Q_D(Axis);
+		d->gridItem->setVisible(false);
+	});
+
 	if (loading)
 		return;
 
@@ -375,6 +381,10 @@ Axis::~Axis() {
 		delete lineMenu;
 	}
 
+	// delete gridItem - it's parented to the plot area, not to d
+	Q_D(Axis);
+	delete d->gridItem;
+
 	// no need to delete d->title, since it was added with addChild in init();
 
 	// no need to delete the d-pointer here - it inherits from QGraphicsItem
@@ -390,6 +400,11 @@ void Axis::setZValue(qreal) {
 	d->setZValue(std::numeric_limits<double>::max());
 	d->gridItem->setParentItem(d->parentItem());
 	d->gridItem->setZValue(0);
+}
+
+void Axis::setGridVisible(bool on) {
+	Q_D(Axis);
+	d->gridItem->setVisible(on);
 }
 
 void Axis::retransform() {
@@ -1783,10 +1798,13 @@ void AxisPrivate::retransformTicks() {
 	// on the position relative to the center.
 	bool valid = true;
 	double center_other_dim = std::nan("0");
-	if (orientation == Axis::Orientation::Horizontal)
+	if (orientation == Axis::Orientation::Horizontal) {
 		center_other_dim = plot()->range(Dimension::Y, cs->index(Dimension::Y)).center();
-	else
+		q->cSystem->mapYLogicalToScene(center_other_dim);
+	} else {
 		center_other_dim = plot()->range(Dimension::X, cs->index(Dimension::X)).center();
+		q->cSystem->mapXLogicalToScene(center_other_dim);
+	}
 
 	const bool dateTimeSpacing = !q->isNumeric() && q->scale() == RangeT::Scale::Linear && majorTicksType == Axis::TicksType::Spacing;
 	DateTime::DateTime dt;
@@ -2602,6 +2620,8 @@ void AxisPrivate::retransformTickLabelPositions() {
 	const double middleX = plot()->range(Dimension::X, cs->index(Dimension::X)).center();
 	const double middleY = plot()->range(Dimension::Y, cs->index(Dimension::Y)).center();
 	QPointF center(middleX, middleY);
+	bool centerValid = true;
+	center = q->cSystem->mapLogicalToScene(center, centerValid);
 	//	const int xDirection = q->cSystem->direction(Dimension::X);
 	//	const int yDirection = q->cSystem->direction(Dimension::Y);
 
@@ -2963,13 +2983,24 @@ void AxisPrivate::recalcShapeAndBoundingRect() {
 			QRectF rect = linePath.boundingRect();
 			qreal offsetX = titleOffsetX, offsetY = titleOffsetY;
 
+			// account for outward ticks when labels are also out (title on same side as out ticks)
+			qreal ticksOutLength = 0;
+			if (labelsPosition == Axis::LabelsPosition::Out) {
+				if (majorTicksDirection & Axis::ticksOut)
+					ticksOutLength = majorTicksLength;
+				if ((minorTicksDirection & Axis::ticksOut) && minorTicksLength > ticksOutLength)
+					ticksOutLength = minorTicksLength;
+			}
+
 			if (orientation == Axis::Orientation::Horizontal) {
 				offsetY -= titleRect.height() * title->scale() / 2.;
+				offsetY -= ticksOutLength;
 				if (labelsPosition == Axis::LabelsPosition::Out)
 					offsetY -= labelsOffset + tickLabelsPath.boundingRect().height();
 				title->setPositionScene(QPointF((rect.topLeft().x() + rect.topRight().x()) / 2. + titleOffsetX, rect.bottomLeft().y() - offsetY));
 			} else {
 				offsetX -= titleRect.height() * title->scale() / 2.;
+				offsetX -= ticksOutLength;
 				if (labelsPosition == Axis::LabelsPosition::Out)
 					offsetX -= labelsOffset + tickLabelsPath.boundingRect().width();
 				title->setPositionScene(QPointF(rect.topLeft().x() + offsetX, (rect.topLeft().y() + rect.bottomLeft().y()) / 2. - titleOffsetY));
