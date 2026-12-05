@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: labplot 2\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-29 01:01+0000\n"
+"POT-Creation-Date: 2026-12-05 00:59+0000\n"
 "PO-Revision-Date: 2026-11-29 14:44+0100\n"
 "Last-Translator: Matjaž Jeran <matjaz.jeran@amis.net>\n"
 "Language-Team: Slovenian <lugos-slo@lugos.si>\n"
@@ -9410,13 +9410,13 @@ msgstr "%1: nastavite prosojnost črte"
 
 #: src/backend/worksheet/plots/AbstractPlot.cpp:93
 #: src/backend/worksheet/plots/AbstractPlot.cpp:121
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1402
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1406
 #, kde-format
 msgid "%1: set horizontal padding"
 msgstr "%1: nastavite vodoravno oblazinjenje"
 
 #: src/backend/worksheet/plots/AbstractPlot.cpp:100
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1428
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1432
 #, kde-format
 msgid "%1: set vertical padding"
 msgstr "%1: nastavite navpično oblazinjenje"
@@ -9458,8 +9458,8 @@ msgstr "Vodoravno"
 #: src/frontend/dockwidgets/AxisDock.cpp:255
 #: src/frontend/dockwidgets/BarPlotDock.cpp:184
 #: src/frontend/dockwidgets/BoxPlotDock.cpp:212
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:921
 #: src/frontend/dockwidgets/CartesianPlotDock.cpp:925
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:929
 #: src/frontend/dockwidgets/HistogramDock.cpp:261
 #: src/frontend/dockwidgets/LollipopPlotDock.cpp:160
 #: src/frontend/dockwidgets/ReferenceLineDock.cpp:91
@@ -10072,7 +10072,7 @@ msgid "Analysis"
 msgstr "Analiza"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:566
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:929
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:933
 #: src/frontend/ThemeHandler.cpp:49 src/frontend/ThemeHandler.cpp:144
 #: src/frontend/worksheet/WorksheetView.cpp:546
 #, kde-format
@@ -15382,7 +15382,7 @@ msgstr "%1 osi: naložena predloga »%2«"
 #: src/frontend/dockwidgets/AxisDock.cpp:2118
 #: src/frontend/dockwidgets/BarPlotDock.cpp:410
 #: src/frontend/dockwidgets/BoxPlotDock.cpp:641
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1932
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1970
 #: src/frontend/dockwidgets/CartesianPlotLegendDock.cpp:814
 #: src/frontend/dockwidgets/CustomPointDock.cpp:395
 #: src/frontend/dockwidgets/HistogramDock.cpp:576
@@ -15600,8 +15600,8 @@ msgstr "Stolpec:"
 msgid "%1 box plots: template \"%2\" loaded"
 msgstr "%1 grafikoni kvantilov: predloga \"%2\" naložena"
 
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:142
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:570
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:146
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:574
 #: src/frontend/dockwidgets/CartesianPlotLegendDock.cpp:56
 #: src/frontend/dockwidgets/CartesianPlotLegendDock.cpp:208
 #: src/frontend/dockwidgets/CartesianPlotLegendDock.cpp:373
@@ -15619,8 +15619,8 @@ msgstr "%1 grafikoni kvantilov: predloga \"%2\" naložena"
 msgid "%v cm"
 msgstr "%v cm"
 
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:144
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:583
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:148
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:587
 #: src/frontend/dockwidgets/CartesianPlotLegendDock.cpp:58
 #: src/frontend/dockwidgets/CartesianPlotLegendDock.cpp:224
 #: src/frontend/dockwidgets/CartesianPlotLegendDock.cpp:375
@@ -15638,37 +15638,37 @@ msgstr "%v cm"
 msgid "%v in"
 msgstr "%v in"
 
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:255
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:259
 #, kde-format
 msgid "Save current plot area definition as template"
 msgstr "Shrani trenutna določila grafikona kot predlogo"
 
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:641
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:645
 #, kde-format
 msgid "%1-Ranges:"
 msgstr "%1-obsegi:"
 
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:643
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:647
 #, kde-format
 msgid "%1-Range:"
 msgstr "%1-obseg:"
 
 #. i18n: ectx: property (text), widget (QLabel, lNumeric)
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:667
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:671
 #: src/frontend/spreadsheet/SearchReplaceWidget.cpp:210
 #: src/frontend/ui/spreadsheet/equidistantvalueswidget.ui:53
 #, kde-format
 msgid "Numeric"
 msgstr "Število"
 
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:813
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:817
 #, kde-format
 msgid "Plot Ranges:"
 msgstr "Obsegi izrisa:"
 
 #. i18n: ectx: property (text), widget (QLabel, lPlotRange)
 #. i18n: ectx: property (text), widget (QLabel, lPlotRanges)
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:815
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:819
 #: src/frontend/ui/dockwidgets/axisdock.ui:262
 #: src/frontend/ui/dockwidgets/barplotdock.ui:176
 #: src/frontend/ui/dockwidgets/boxplotdock.ui:84
@@ -15697,39 +15697,39 @@ msgstr "Obsegi izrisa:"
 msgid "Plot Range:"
 msgstr "Obseg izrisa:"
 
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:914
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:918
 #, kde-format
 msgid "Free"
 msgstr "Prosto"
 
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:915
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:919
 #, kde-format
 msgid "Last Points"
 msgstr "Zadnje točke"
 
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:916
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:920
 #, kde-format
 msgid "First Points"
 msgstr "Prve točke"
 
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:920
 #: src/frontend/dockwidgets/CartesianPlotDock.cpp:924
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:928
 #, kde-format
 msgid "Simple"
 msgstr "Enostavno"
 
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:922
 #: src/frontend/dockwidgets/CartesianPlotDock.cpp:926
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:930
 #, kde-format
 msgid "Sloped"
 msgstr "Nagnjeno"
 
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:930
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:934
 #, kde-format
 msgid "Color Map"
 msgstr "Barvna karta"
 
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:936
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:940
 #, kde-format
 msgid ""
 "Data Range:<ul><li>Free - full data range is plotted</li><li>Last Points - "
@@ -15740,12 +15740,12 @@ msgstr ""
 "li><li>Zadnje točke - izriše se določeno število zadnjih točk</li><li>Prve "
 "točke - izriše se določeno število prvih točk</li></ul>"
 
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:945
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:949
 #, kde-format
 msgid "If checked, automatically extend the plot range to nice values"
 msgstr "Če je potrjeno, samodejno razširi obseg izrisa na lepe vrednosti"
 
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:950
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:954
 #, kde-format
 msgid ""
 "Defines which colors to use for plots:<ul><li>Theme - colors are taken from "
@@ -15756,25 +15756,25 @@ msgstr ""
 "iz trenutne teme in veljajo za območje grafa</li><li>Barvna karta – barve so "
 "vzete iz določene barvne karte</li></ul>"
 
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1227
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1231
 #, kde-format
 msgid "%1 range %2 is used in plot range %3. "
 msgstr "%1 obseg %2 se uporablja v obsegu izrisa %3. "
 
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1228
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1281
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1232
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1285
 #, kde-format
 msgid "Really remove it?"
 msgstr "Ali res želite odstraniti?"
 
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1281
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1285
 #, kde-format
 msgid "Plot range %1 is used by element \"%2\". "
 msgstr "Obseg grafa %1 uporablja element \"%2\". "
 
 #. i18n: ectx: property (text), widget (QLabel, lPaddingHorizontal)
 #. i18n: ectx: property (text), widget (QLabel, lHorizontalSpacing)
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1374
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1378
 #: src/frontend/ui/dockwidgets/cartesianplotdock.ui:641
 #: src/frontend/ui/dockwidgets/cartesianplotlegenddock.ui:772
 #: src/frontend/ui/dockwidgets/worksheetdock.ui:344
@@ -15784,7 +15784,7 @@ msgstr "Vodoravno:"
 
 #. i18n: ectx: property (text), widget (QLabel, lPaddingVertical)
 #. i18n: ectx: property (text), widget (QLabel, lVerticalSpacing)
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1375
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1379
 #: src/frontend/ui/dockwidgets/cartesianplotdock.ui:942
 #: src/frontend/ui/dockwidgets/cartesianplotlegenddock.ui:727
 #: src/frontend/ui/dockwidgets/worksheetdock.ui:429
@@ -15794,7 +15794,7 @@ msgstr "Navpično:"
 
 #. i18n: ectx: property (text), widget (QLabel, lTopMargin)
 #. i18n: ectx: property (text), widget (QLabel, lLeftMargin)
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1377
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1381
 #: src/frontend/ui/dockwidgets/cartesianplotdock.ui:877
 #: src/frontend/ui/dockwidgets/cartesianplotlegenddock.ui:720
 #: src/frontend/ui/dockwidgets/worksheetdock.ui:415
@@ -15804,7 +15804,7 @@ msgstr "Levo:"
 
 #. i18n: ectx: property (text), widget (QLabel, lLeftMargin)
 #. i18n: ectx: property (text), widget (QLabel, lTopMargin)
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1378
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1382
 #: src/frontend/ui/dockwidgets/cartesianplotdock.ui:884
 #: src/frontend/ui/dockwidgets/cartesianplotlegenddock.ui:669
 #: src/frontend/ui/dockwidgets/worksheetdock.ui:408
@@ -15812,18 +15812,18 @@ msgstr "Levo:"
 msgid "Top:"
 msgstr "Zgoraj:"
 
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1724
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1728
 #, kde-format
 msgctxt "@title:window"
 msgid "Choose Template Save File"
 msgstr "Izberi predlogo shranjevanja datoteke"
 
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1726
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1730
 #, kde-format
 msgid "Labplot Plot Templates (*%1)"
 msgstr "Predloge grafikonov LabPlot (*%1)"
 
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1930
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1968
 #, kde-format
 msgid "%1 cartesian plots: template \"%2\" loaded"
 msgstr "%1 kartezijskih grafov: naložena predloga »%2«"
@@ -19140,14 +19140,14 @@ msgstr "Test hipoteze za %1"
 msgid "%1: variable statistics"
 msgstr "%1: statistike variable"
 
-#: src/frontend/PlotTemplateDialog.cpp:42
+#: src/frontend/PlotTemplateDialog.cpp:48
 #, kde-format
 msgctxt "@title:window"
 msgid "Plot Area Templates"
 msgstr "Nariši predloge grafikonov"
 
 #. i18n: ectx: property (text), widget (QTableWidget, twPlotRanges)
-#: src/frontend/PlotTemplateDialog.cpp:45
+#: src/frontend/PlotTemplateDialog.cpp:51
 #: src/frontend/SettingsNotebookPage.cpp:47
 #: src/frontend/SettingsWorksheetPage.cpp:66
 #: src/frontend/SettingsWorksheetPage.cpp:82
@@ -19158,53 +19158,53 @@ msgstr "Nariši predloge grafikonov"
 msgid "Default"
 msgstr "Privzeto"
 
-#: src/frontend/PlotTemplateDialog.cpp:46
+#: src/frontend/PlotTemplateDialog.cpp:52
 #, kde-format
 msgid "Custom Folder"
 msgstr "Mapa po meri"
 
-#: src/frontend/PlotTemplateDialog.cpp:49
+#: src/frontend/PlotTemplateDialog.cpp:62
 #, kde-format
 msgid "Location of plot area templates"
 msgstr "Mesto predlog področij grafikonov"
 
-#: src/frontend/PlotTemplateDialog.cpp:53
+#: src/frontend/PlotTemplateDialog.cpp:66
 #, kde-format
 msgid "Custom folder for the location of plot area templates"
 msgstr "Mapa po meri za mesto predlog področij grafikonov"
 
-#: src/frontend/PlotTemplateDialog.cpp:57
+#: src/frontend/PlotTemplateDialog.cpp:70
 #, kde-format
 msgid "Open the folder for the location of plot area templates"
 msgstr "Odpri mapo mesta predlog področij grafikonov"
 
-#: src/frontend/PlotTemplateDialog.cpp:136
+#: src/frontend/PlotTemplateDialog.cpp:150
 #, kde-format
 msgctxt "@title:window"
 msgid "Select template search path"
 msgstr "Izberi pot iskanja predlog"
 
-#: src/frontend/PlotTemplateDialog.cpp:144
+#: src/frontend/PlotTemplateDialog.cpp:164
 #, kde-format
 msgid "No template path provided."
 msgstr "Ni podana pot predloge."
 
-#: src/frontend/PlotTemplateDialog.cpp:151
+#: src/frontend/PlotTemplateDialog.cpp:171
 #, kde-format
 msgid "File does not exist."
 msgstr "Datoteka ne obstaja."
 
-#: src/frontend/PlotTemplateDialog.cpp:157
+#: src/frontend/PlotTemplateDialog.cpp:177
 #, kde-format
 msgid "Unable to read the file"
 msgstr "Datoteke ni mogoče brati"
 
-#: src/frontend/PlotTemplateDialog.cpp:169
-#: src/frontend/PlotTemplateDialog.cpp:177
-#: src/frontend/PlotTemplateDialog.cpp:185
-#: src/frontend/PlotTemplateDialog.cpp:194
-#: src/frontend/PlotTemplateDialog.cpp:206
-#: src/frontend/PlotTemplateDialog.cpp:215
+#: src/frontend/PlotTemplateDialog.cpp:189
+#: src/frontend/PlotTemplateDialog.cpp:197
+#: src/frontend/PlotTemplateDialog.cpp:205
+#: src/frontend/PlotTemplateDialog.cpp:214
+#: src/frontend/PlotTemplateDialog.cpp:232
+#: src/frontend/PlotTemplateDialog.cpp:241
 #, kde-format
 msgid "Failed to load the plot template"
 msgstr "Neuspelo nalaganje predloge za grafikon"
@@ -23224,7 +23224,7 @@ msgstr "Neuporabljeni predmeti:"
 #. i18n: ectx: property (text), widget (QLabel, lCustomFolder)
 #. i18n: ectx: property (text), widget (QLabel, lFolder)
 #: src/frontend/ui/datasources/importprojectwidget.ui:114
-#: src/frontend/ui/PlotTemplateDialog.ui:115
+#: src/frontend/ui/PlotTemplateDialog.ui:127
 #, kde-format
 msgid "Folder:"
 msgstr "Mapa:"
@@ -26733,7 +26733,7 @@ msgid "Preview:"
 msgstr "Predogled:"
 
 #. i18n: ectx: property (text), widget (QLabel, lLocation)
-#: src/frontend/ui/PlotTemplateDialog.ui:102
+#: src/frontend/ui/PlotTemplateDialog.ui:114
 #, kde-format
 msgid "Location:"
 msgstr "Mesto:"

@@ -13,7 +13,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-29 01:01+0000\n"
+"POT-Creation-Date: 2026-12-05 00:59+0000\n"
 "PO-Revision-Date: 2026-10-04 10:49+0200\n"
 "Last-Translator: Xavier Besnard <xavier.besnard@kde.org>\n"
 "Language-Team: fr\n"
@@ -9582,13 +9582,13 @@ msgstr "%1 : définir l'opacité de ligne"
 
 #: src/backend/worksheet/plots/AbstractPlot.cpp:93
 #: src/backend/worksheet/plots/AbstractPlot.cpp:121
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1402
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1406
 #, kde-format
 msgid "%1: set horizontal padding"
 msgstr "%1: définir le remplissage horizontal"
 
 #: src/backend/worksheet/plots/AbstractPlot.cpp:100
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1428
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1432
 #, kde-format
 msgid "%1: set vertical padding"
 msgstr "%1: définir le remplissage vertical"
@@ -9630,8 +9630,8 @@ msgstr "Horizontal"
 #: src/frontend/dockwidgets/AxisDock.cpp:255
 #: src/frontend/dockwidgets/BarPlotDock.cpp:184
 #: src/frontend/dockwidgets/BoxPlotDock.cpp:212
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:921
 #: src/frontend/dockwidgets/CartesianPlotDock.cpp:925
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:929
 #: src/frontend/dockwidgets/HistogramDock.cpp:261
 #: src/frontend/dockwidgets/LollipopPlotDock.cpp:160
 #: src/frontend/dockwidgets/ReferenceLineDock.cpp:91
@@ -10247,7 +10247,7 @@ msgid "Analysis"
 msgstr "Analyse"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:566
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:929
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:933
 #: src/frontend/ThemeHandler.cpp:49 src/frontend/ThemeHandler.cpp:144
 #: src/frontend/worksheet/WorksheetView.cpp:546
 #, kde-format
@@ -15646,7 +15646,7 @@ msgstr "%1 axes : modèle « %2 » chargé"
 #: src/frontend/dockwidgets/AxisDock.cpp:2118
 #: src/frontend/dockwidgets/BarPlotDock.cpp:410
 #: src/frontend/dockwidgets/BoxPlotDock.cpp:641
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1932
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1970
 #: src/frontend/dockwidgets/CartesianPlotLegendDock.cpp:814
 #: src/frontend/dockwidgets/CustomPointDock.cpp:395
 #: src/frontend/dockwidgets/HistogramDock.cpp:576
@@ -15874,8 +15874,8 @@ msgstr "Colonne"
 msgid "%1 box plots: template \"%2\" loaded"
 msgstr "%1 tracés en boite : modèle « %2 » chargé"
 
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:142
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:570
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:146
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:574
 #: src/frontend/dockwidgets/CartesianPlotLegendDock.cpp:56
 #: src/frontend/dockwidgets/CartesianPlotLegendDock.cpp:208
 #: src/frontend/dockwidgets/CartesianPlotLegendDock.cpp:373
@@ -15893,8 +15893,8 @@ msgstr "%1 tracés en boite : modèle « %2 » chargé"
 msgid "%v cm"
 msgstr "%v cm"
 
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:144
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:583
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:148
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:587
 #: src/frontend/dockwidgets/CartesianPlotLegendDock.cpp:58
 #: src/frontend/dockwidgets/CartesianPlotLegendDock.cpp:224
 #: src/frontend/dockwidgets/CartesianPlotLegendDock.cpp:375
@@ -15912,37 +15912,37 @@ msgstr "%v cm"
 msgid "%v in"
 msgstr "%v pouces"
 
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:255
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:259
 #, kde-format
 msgid "Save current plot area definition as template"
 msgstr "Enregistrer la définition courante de la zone de tracé comme modèle"
 
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:641
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:645
 #, kde-format
 msgid "%1-Ranges:"
 msgstr "%1 - Intervalles :"
 
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:643
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:647
 #, kde-format
 msgid "%1-Range:"
 msgstr "%1 - Intervalles :"
 
 #. i18n: ectx: property (text), widget (QLabel, lNumeric)
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:667
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:671
 #: src/frontend/spreadsheet/SearchReplaceWidget.cpp:210
 #: src/frontend/ui/spreadsheet/equidistantvalueswidget.ui:53
 #, kde-format
 msgid "Numeric"
 msgstr "Numérique"
 
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:813
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:817
 #, kde-format
 msgid "Plot Ranges:"
 msgstr "Intervalles du tracé :"
 
 #. i18n: ectx: property (text), widget (QLabel, lPlotRange)
 #. i18n: ectx: property (text), widget (QLabel, lPlotRanges)
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:815
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:819
 #: src/frontend/ui/dockwidgets/axisdock.ui:262
 #: src/frontend/ui/dockwidgets/barplotdock.ui:176
 #: src/frontend/ui/dockwidgets/boxplotdock.ui:84
@@ -15971,39 +15971,39 @@ msgstr "Intervalles du tracé :"
 msgid "Plot Range:"
 msgstr "Intervalle du tracé :"
 
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:914
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:918
 #, kde-format
 msgid "Free"
 msgstr "Libre"
 
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:915
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:919
 #, kde-format
 msgid "Last Points"
 msgstr "Derniers points"
 
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:916
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:920
 #, kde-format
 msgid "First Points"
 msgstr "Premiers points"
 
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:920
 #: src/frontend/dockwidgets/CartesianPlotDock.cpp:924
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:928
 #, kde-format
 msgid "Simple"
 msgstr "Simple"
 
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:922
 #: src/frontend/dockwidgets/CartesianPlotDock.cpp:926
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:930
 #, kde-format
 msgid "Sloped"
 msgstr "Incliné"
 
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:930
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:934
 #, kde-format
 msgid "Color Map"
 msgstr "Palette de couleurs"
 
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:936
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:940
 #, kde-format
 msgid ""
 "Data Range:<ul><li>Free - full data range is plotted</li><li>Last Points - "
@@ -16015,14 +16015,14 @@ msgstr ""
 "tracé,</li><li>Premiers points - Un nombre donné de premiers points est "
 "tracé.</li></ul>"
 
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:945
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:949
 #, kde-format
 msgid "If checked, automatically extend the plot range to nice values"
 msgstr ""
 "Si cette option est sélectionnée, étend automatiquement la plage de tracé à "
 "de valeurs agréables."
 
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:950
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:954
 #, kde-format
 msgid ""
 "Defines which colors to use for plots:<ul><li>Theme - colors are taken from "
@@ -16034,25 +16034,25 @@ msgstr ""
 "de tracé</li><li>Palette des couleurs - les couleurs sont sélectionnées dans "
 "la palette de couleurs spécifiée,</li></ul>"
 
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1227
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1231
 #, kde-format
 msgid "%1 range %2 is used in plot range %3. "
 msgstr "L'intervalle %1 en %2 est utilisé pour l'intervalle %3 de tracé."
 
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1228
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1281
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1232
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1285
 #, kde-format
 msgid "Really remove it?"
 msgstr "Voulez-vous vraiment le supprimer ?"
 
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1281
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1285
 #, kde-format
 msgid "Plot range %1 is used by element \"%2\". "
 msgstr "L'intervalle %1 de tracé est utilisé par l'élément %2."
 
 #. i18n: ectx: property (text), widget (QLabel, lPaddingHorizontal)
 #. i18n: ectx: property (text), widget (QLabel, lHorizontalSpacing)
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1374
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1378
 #: src/frontend/ui/dockwidgets/cartesianplotdock.ui:641
 #: src/frontend/ui/dockwidgets/cartesianplotlegenddock.ui:772
 #: src/frontend/ui/dockwidgets/worksheetdock.ui:344
@@ -16062,7 +16062,7 @@ msgstr "Horizontale :"
 
 #. i18n: ectx: property (text), widget (QLabel, lPaddingVertical)
 #. i18n: ectx: property (text), widget (QLabel, lVerticalSpacing)
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1375
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1379
 #: src/frontend/ui/dockwidgets/cartesianplotdock.ui:942
 #: src/frontend/ui/dockwidgets/cartesianplotlegenddock.ui:727
 #: src/frontend/ui/dockwidgets/worksheetdock.ui:429
@@ -16072,7 +16072,7 @@ msgstr "Verticale :"
 
 #. i18n: ectx: property (text), widget (QLabel, lTopMargin)
 #. i18n: ectx: property (text), widget (QLabel, lLeftMargin)
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1377
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1381
 #: src/frontend/ui/dockwidgets/cartesianplotdock.ui:877
 #: src/frontend/ui/dockwidgets/cartesianplotlegenddock.ui:720
 #: src/frontend/ui/dockwidgets/worksheetdock.ui:415
@@ -16082,7 +16082,7 @@ msgstr "Gauche :"
 
 #. i18n: ectx: property (text), widget (QLabel, lLeftMargin)
 #. i18n: ectx: property (text), widget (QLabel, lTopMargin)
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1378
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1382
 #: src/frontend/ui/dockwidgets/cartesianplotdock.ui:884
 #: src/frontend/ui/dockwidgets/cartesianplotlegenddock.ui:669
 #: src/frontend/ui/dockwidgets/worksheetdock.ui:408
@@ -16090,18 +16090,18 @@ msgstr "Gauche :"
 msgid "Top:"
 msgstr "Haut : "
 
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1724
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1728
 #, kde-format
 msgctxt "@title:window"
 msgid "Choose Template Save File"
 msgstr "Sélectionnez le modèle de fichier d'enregistrement"
 
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1726
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1730
 #, kde-format
 msgid "Labplot Plot Templates (*%1)"
 msgstr "Modèles de tracés pour LabPlot (*%1)"
 
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1930
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1968
 #, kde-format
 msgid "%1 cartesian plots: template \"%2\" loaded"
 msgstr "%1 tracés cartésiens : modèle « %2 » chargé"
@@ -19478,14 +19478,14 @@ msgstr "Test d'hypothèse pour %1"
 msgid "%1: variable statistics"
 msgstr "%1 : statistiques variables"
 
-#: src/frontend/PlotTemplateDialog.cpp:42
+#: src/frontend/PlotTemplateDialog.cpp:48
 #, kde-format
 msgctxt "@title:window"
 msgid "Plot Area Templates"
 msgstr "Modèles de zones de tracé"
 
 #. i18n: ectx: property (text), widget (QTableWidget, twPlotRanges)
-#: src/frontend/PlotTemplateDialog.cpp:45
+#: src/frontend/PlotTemplateDialog.cpp:51
 #: src/frontend/SettingsNotebookPage.cpp:47
 #: src/frontend/SettingsWorksheetPage.cpp:66
 #: src/frontend/SettingsWorksheetPage.cpp:82
@@ -19496,54 +19496,54 @@ msgstr "Modèles de zones de tracé"
 msgid "Default"
 msgstr "Par défaut"
 
-#: src/frontend/PlotTemplateDialog.cpp:46
+#: src/frontend/PlotTemplateDialog.cpp:52
 #, kde-format
 msgid "Custom Folder"
 msgstr "Dossier personnalisé"
 
-#: src/frontend/PlotTemplateDialog.cpp:49
+#: src/frontend/PlotTemplateDialog.cpp:62
 #, kde-format
 msgid "Location of plot area templates"
 msgstr "Emplacement des modèles de zones de tracé"
 
-#: src/frontend/PlotTemplateDialog.cpp:53
+#: src/frontend/PlotTemplateDialog.cpp:66
 #, kde-format
 msgid "Custom folder for the location of plot area templates"
 msgstr "Dossier personnalisé pour l'emplacement des modèles de zones de tracé"
 
-#: src/frontend/PlotTemplateDialog.cpp:57
+#: src/frontend/PlotTemplateDialog.cpp:70
 #, kde-format
 msgid "Open the folder for the location of plot area templates"
 msgstr "Ouvrir le dossier pour l'emplacement des modèles de zones de tracé"
 
-#: src/frontend/PlotTemplateDialog.cpp:136
+#: src/frontend/PlotTemplateDialog.cpp:150
 #, kde-format
 msgctxt "@title:window"
 msgid "Select template search path"
 msgstr "Sélectionnez l'emplacement du modèle de recherche"
 
-#: src/frontend/PlotTemplateDialog.cpp:144
+#: src/frontend/PlotTemplateDialog.cpp:164
 #, fuzzy, kde-format
 #| msgid "No valid data provided."
 msgid "No template path provided."
 msgstr "Aucun donnée valable n'a été fournie."
 
-#: src/frontend/PlotTemplateDialog.cpp:151
+#: src/frontend/PlotTemplateDialog.cpp:171
 #, kde-format
 msgid "File does not exist."
 msgstr "Le fichier n'existe pas."
 
-#: src/frontend/PlotTemplateDialog.cpp:157
+#: src/frontend/PlotTemplateDialog.cpp:177
 #, kde-format
 msgid "Unable to read the file"
 msgstr "Impossible de lire le fichier"
 
-#: src/frontend/PlotTemplateDialog.cpp:169
-#: src/frontend/PlotTemplateDialog.cpp:177
-#: src/frontend/PlotTemplateDialog.cpp:185
-#: src/frontend/PlotTemplateDialog.cpp:194
-#: src/frontend/PlotTemplateDialog.cpp:206
-#: src/frontend/PlotTemplateDialog.cpp:215
+#: src/frontend/PlotTemplateDialog.cpp:189
+#: src/frontend/PlotTemplateDialog.cpp:197
+#: src/frontend/PlotTemplateDialog.cpp:205
+#: src/frontend/PlotTemplateDialog.cpp:214
+#: src/frontend/PlotTemplateDialog.cpp:232
+#: src/frontend/PlotTemplateDialog.cpp:241
 #, fuzzy, kde-format
 #| msgid "Failed to load the selected plot template"
 msgid "Failed to load the plot template"
@@ -23592,7 +23592,7 @@ msgstr "Objets non utilisés :"
 #. i18n: ectx: property (text), widget (QLabel, lCustomFolder)
 #. i18n: ectx: property (text), widget (QLabel, lFolder)
 #: src/frontend/ui/datasources/importprojectwidget.ui:114
-#: src/frontend/ui/PlotTemplateDialog.ui:115
+#: src/frontend/ui/PlotTemplateDialog.ui:127
 #, kde-format
 msgid "Folder:"
 msgstr "Dossier :"
@@ -27124,7 +27124,7 @@ msgid "Preview:"
 msgstr "Aperçu :"
 
 #. i18n: ectx: property (text), widget (QLabel, lLocation)
-#: src/frontend/ui/PlotTemplateDialog.ui:102
+#: src/frontend/ui/PlotTemplateDialog.ui:114
 #, kde-format
 msgid "Location:"
 msgstr "Emplacement :"

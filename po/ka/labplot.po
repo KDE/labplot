@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: labplot\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-29 01:01+0000\n"
+"POT-Creation-Date: 2026-12-05 00:59+0000\n"
 "PO-Revision-Date: 2026-11-29 08:47+0100\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <kde-i18n-doc@kde.org>\n"
@@ -9383,13 +9383,13 @@ msgstr "%1: ხაზის გაუმჭვირვალობის და
 
 #: src/backend/worksheet/plots/AbstractPlot.cpp:93
 #: src/backend/worksheet/plots/AbstractPlot.cpp:121
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1402
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1406
 #, kde-format
 msgid "%1: set horizontal padding"
 msgstr "%1: ჰორიზონტალური შევსების დაყენება"
 
 #: src/backend/worksheet/plots/AbstractPlot.cpp:100
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1428
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1432
 #, kde-format
 msgid "%1: set vertical padding"
 msgstr "%1: ვერტიკალური შევსების დაყენება"
@@ -9431,8 +9431,8 @@ msgstr "ჰორიზონტალური"
 #: src/frontend/dockwidgets/AxisDock.cpp:255
 #: src/frontend/dockwidgets/BarPlotDock.cpp:184
 #: src/frontend/dockwidgets/BoxPlotDock.cpp:212
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:921
 #: src/frontend/dockwidgets/CartesianPlotDock.cpp:925
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:929
 #: src/frontend/dockwidgets/HistogramDock.cpp:261
 #: src/frontend/dockwidgets/LollipopPlotDock.cpp:160
 #: src/frontend/dockwidgets/ReferenceLineDock.cpp:91
@@ -10046,7 +10046,7 @@ msgid "Analysis"
 msgstr "ანალიზი"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:566
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:929
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:933
 #: src/frontend/ThemeHandler.cpp:49 src/frontend/ThemeHandler.cpp:144
 #: src/frontend/worksheet/WorksheetView.cpp:546
 #, kde-format
@@ -15368,7 +15368,7 @@ msgstr "%1 ღერძები: ნიმუში \"%2\" ჩაიტვი�
 #: src/frontend/dockwidgets/AxisDock.cpp:2118
 #: src/frontend/dockwidgets/BarPlotDock.cpp:410
 #: src/frontend/dockwidgets/BoxPlotDock.cpp:641
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1932
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1970
 #: src/frontend/dockwidgets/CartesianPlotLegendDock.cpp:814
 #: src/frontend/dockwidgets/CustomPointDock.cpp:395
 #: src/frontend/dockwidgets/HistogramDock.cpp:576
@@ -15585,8 +15585,8 @@ msgstr "სვეტი:"
 msgid "%1 box plots: template \"%2\" loaded"
 msgstr "%1 ყუთი გრაფიკები: ნიმუში \"%2\" ჩაიტვირთა"
 
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:142
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:570
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:146
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:574
 #: src/frontend/dockwidgets/CartesianPlotLegendDock.cpp:56
 #: src/frontend/dockwidgets/CartesianPlotLegendDock.cpp:208
 #: src/frontend/dockwidgets/CartesianPlotLegendDock.cpp:373
@@ -15604,8 +15604,8 @@ msgstr "%1 ყუთი გრაფიკები: ნიმუში \"%2\" �
 msgid "%v cm"
 msgstr "%v სმ"
 
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:144
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:583
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:148
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:587
 #: src/frontend/dockwidgets/CartesianPlotLegendDock.cpp:58
 #: src/frontend/dockwidgets/CartesianPlotLegendDock.cpp:224
 #: src/frontend/dockwidgets/CartesianPlotLegendDock.cpp:375
@@ -15623,37 +15623,37 @@ msgstr "%v სმ"
 msgid "%v in"
 msgstr "%v ინ"
 
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:255
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:259
 #, kde-format
 msgid "Save current plot area definition as template"
 msgstr "მიმდინარე ნახაზის ადგილის ნიმუშად შენახვა"
 
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:641
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:645
 #, kde-format
 msgid "%1-Ranges:"
 msgstr "%1-დიაპაზონები:"
 
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:643
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:647
 #, kde-format
 msgid "%1-Range:"
 msgstr "%1-დიაპაზონი:"
 
 #. i18n: ectx: property (text), widget (QLabel, lNumeric)
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:667
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:671
 #: src/frontend/spreadsheet/SearchReplaceWidget.cpp:210
 #: src/frontend/ui/spreadsheet/equidistantvalueswidget.ui:53
 #, kde-format
 msgid "Numeric"
 msgstr "რიცხვობრივი"
 
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:813
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:817
 #, kde-format
 msgid "Plot Ranges:"
 msgstr "გრაფიკის დიაპაზონები:"
 
 #. i18n: ectx: property (text), widget (QLabel, lPlotRange)
 #. i18n: ectx: property (text), widget (QLabel, lPlotRanges)
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:815
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:819
 #: src/frontend/ui/dockwidgets/axisdock.ui:262
 #: src/frontend/ui/dockwidgets/barplotdock.ui:176
 #: src/frontend/ui/dockwidgets/boxplotdock.ui:84
@@ -15682,39 +15682,39 @@ msgstr "გრაფიკის დიაპაზონები:"
 msgid "Plot Range:"
 msgstr "გრაფიკის დიაპაზონი:"
 
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:914
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:918
 #, kde-format
 msgid "Free"
 msgstr "თავისუფალი"
 
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:915
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:919
 #, kde-format
 msgid "Last Points"
 msgstr "ბოლო წერტილები"
 
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:916
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:920
 #, kde-format
 msgid "First Points"
 msgstr "პირველი წერტილები"
 
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:920
 #: src/frontend/dockwidgets/CartesianPlotDock.cpp:924
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:928
 #, kde-format
 msgid "Simple"
 msgstr "მარტივი"
 
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:922
 #: src/frontend/dockwidgets/CartesianPlotDock.cpp:926
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:930
 #, kde-format
 msgid "Sloped"
 msgstr "დახრილი"
 
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:930
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:934
 #, kde-format
 msgid "Color Map"
 msgstr "ფერების რუკა"
 
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:936
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:940
 #, kde-format
 msgid ""
 "Data Range:<ul><li>Free - full data range is plotted</li><li>Last Points - "
@@ -15726,12 +15726,12 @@ msgstr ""
 "li><li>პირველი პუნქტები - შედგენილია პირველი პუნქტების მითითებული რაოდენობა</"
 "li></ul>"
 
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:945
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:949
 #, kde-format
 msgid "If checked, automatically extend the plot range to nice values"
 msgstr "თუ ჩართულია, გრაფიკის დიაპაზონი მრგვალ რიცხვამდე გაფართოვდება"
 
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:950
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:954
 #, kde-format
 msgid ""
 "Defines which colors to use for plots:<ul><li>Theme - colors are taken from "
@@ -15743,25 +15743,25 @@ msgstr ""
 "li><li>ფერების რუკა - ფერების აღება მითითებული ფერების რუკიდან ხდება</li></"
 "ul>"
 
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1227
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1231
 #, kde-format
 msgid "%1 range %2 is used in plot range %3. "
 msgstr "%1 დიაპაზონი %2 გამოიყენება გრაფიკის შუალედში %3. "
 
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1228
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1281
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1232
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1285
 #, kde-format
 msgid "Really remove it?"
 msgstr "მართლა წავშალო?"
 
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1281
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1285
 #, kde-format
 msgid "Plot range %1 is used by element \"%2\". "
 msgstr "გრაფიკის შუალედი %1 გამოიყენება ელემენტის \"%2\" მიერ. "
 
 #. i18n: ectx: property (text), widget (QLabel, lPaddingHorizontal)
 #. i18n: ectx: property (text), widget (QLabel, lHorizontalSpacing)
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1374
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1378
 #: src/frontend/ui/dockwidgets/cartesianplotdock.ui:641
 #: src/frontend/ui/dockwidgets/cartesianplotlegenddock.ui:772
 #: src/frontend/ui/dockwidgets/worksheetdock.ui:344
@@ -15771,7 +15771,7 @@ msgstr "ჰორიზონტალური:"
 
 #. i18n: ectx: property (text), widget (QLabel, lPaddingVertical)
 #. i18n: ectx: property (text), widget (QLabel, lVerticalSpacing)
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1375
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1379
 #: src/frontend/ui/dockwidgets/cartesianplotdock.ui:942
 #: src/frontend/ui/dockwidgets/cartesianplotlegenddock.ui:727
 #: src/frontend/ui/dockwidgets/worksheetdock.ui:429
@@ -15781,7 +15781,7 @@ msgstr "ვერტიკალური:"
 
 #. i18n: ectx: property (text), widget (QLabel, lTopMargin)
 #. i18n: ectx: property (text), widget (QLabel, lLeftMargin)
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1377
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1381
 #: src/frontend/ui/dockwidgets/cartesianplotdock.ui:877
 #: src/frontend/ui/dockwidgets/cartesianplotlegenddock.ui:720
 #: src/frontend/ui/dockwidgets/worksheetdock.ui:415
@@ -15791,7 +15791,7 @@ msgstr "მარცხენა:"
 
 #. i18n: ectx: property (text), widget (QLabel, lLeftMargin)
 #. i18n: ectx: property (text), widget (QLabel, lTopMargin)
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1378
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1382
 #: src/frontend/ui/dockwidgets/cartesianplotdock.ui:884
 #: src/frontend/ui/dockwidgets/cartesianplotlegenddock.ui:669
 #: src/frontend/ui/dockwidgets/worksheetdock.ui:408
@@ -15799,18 +15799,18 @@ msgstr "მარცხენა:"
 msgid "Top:"
 msgstr "ზედა:"
 
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1724
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1728
 #, kde-format
 msgctxt "@title:window"
 msgid "Choose Template Save File"
 msgstr "აირჩიეთ ნიმუშის შესანახი ფაილი"
 
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1726
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1730
 #, kde-format
 msgid "Labplot Plot Templates (*%1)"
 msgstr "LabPlot-ის ნახაზის ნიმუშები (%1)"
 
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1930
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1968
 #, kde-format
 msgid "%1 cartesian plots: template \"%2\" loaded"
 msgstr "გრაფიკები დეკარტულ კოორდინატებში %1: ნიმუში \"%2\" ჩაიტვირთა"
@@ -19136,14 +19136,14 @@ msgstr "ჰიპოთეზის შემოწმება %1-სთვი�
 msgid "%1: variable statistics"
 msgstr "%1: ცვლადის სტატისტიკა"
 
-#: src/frontend/PlotTemplateDialog.cpp:42
+#: src/frontend/PlotTemplateDialog.cpp:48
 #, kde-format
 msgctxt "@title:window"
 msgid "Plot Area Templates"
 msgstr "ხაზვის ადგილის ნიმუშები"
 
 #. i18n: ectx: property (text), widget (QTableWidget, twPlotRanges)
-#: src/frontend/PlotTemplateDialog.cpp:45
+#: src/frontend/PlotTemplateDialog.cpp:51
 #: src/frontend/SettingsNotebookPage.cpp:47
 #: src/frontend/SettingsWorksheetPage.cpp:66
 #: src/frontend/SettingsWorksheetPage.cpp:82
@@ -19154,53 +19154,53 @@ msgstr "ხაზვის ადგილის ნიმუშები"
 msgid "Default"
 msgstr "ნაგულისხმევი"
 
-#: src/frontend/PlotTemplateDialog.cpp:46
+#: src/frontend/PlotTemplateDialog.cpp:52
 #, kde-format
 msgid "Custom Folder"
 msgstr "საქაღალდის ხელით მითითება"
 
-#: src/frontend/PlotTemplateDialog.cpp:49
+#: src/frontend/PlotTemplateDialog.cpp:62
 #, kde-format
 msgid "Location of plot area templates"
 msgstr "გრაფიკის ადგილის ნიმუშების მდებარეობა"
 
-#: src/frontend/PlotTemplateDialog.cpp:53
+#: src/frontend/PlotTemplateDialog.cpp:66
 #, kde-format
 msgid "Custom folder for the location of plot area templates"
 msgstr "მორგებული საქაღალდე ნაკვეთის ფართობის შაბლონების ადგილმდებარეობისთვის"
 
-#: src/frontend/PlotTemplateDialog.cpp:57
+#: src/frontend/PlotTemplateDialog.cpp:70
 #, kde-format
 msgid "Open the folder for the location of plot area templates"
 msgstr "გახსენით საქაღალდე ნაკვეთის არეალის შაბლონების ადგილმდებარეობისთვის"
 
-#: src/frontend/PlotTemplateDialog.cpp:136
+#: src/frontend/PlotTemplateDialog.cpp:150
 #, kde-format
 msgctxt "@title:window"
 msgid "Select template search path"
 msgstr "აირჩიეთ შაბლონის ძიების ბილიკი"
 
-#: src/frontend/PlotTemplateDialog.cpp:144
+#: src/frontend/PlotTemplateDialog.cpp:164
 #, kde-format
 msgid "No template path provided."
 msgstr "ნიმუშის ბილიკი მითითებული არაა."
 
-#: src/frontend/PlotTemplateDialog.cpp:151
+#: src/frontend/PlotTemplateDialog.cpp:171
 #, kde-format
 msgid "File does not exist."
 msgstr "ფაილი არ არსებობს."
 
-#: src/frontend/PlotTemplateDialog.cpp:157
+#: src/frontend/PlotTemplateDialog.cpp:177
 #, kde-format
 msgid "Unable to read the file"
 msgstr "ფაილის წაკითხვის შეცდომა"
 
-#: src/frontend/PlotTemplateDialog.cpp:169
-#: src/frontend/PlotTemplateDialog.cpp:177
-#: src/frontend/PlotTemplateDialog.cpp:185
-#: src/frontend/PlotTemplateDialog.cpp:194
-#: src/frontend/PlotTemplateDialog.cpp:206
-#: src/frontend/PlotTemplateDialog.cpp:215
+#: src/frontend/PlotTemplateDialog.cpp:189
+#: src/frontend/PlotTemplateDialog.cpp:197
+#: src/frontend/PlotTemplateDialog.cpp:205
+#: src/frontend/PlotTemplateDialog.cpp:214
+#: src/frontend/PlotTemplateDialog.cpp:232
+#: src/frontend/PlotTemplateDialog.cpp:241
 #, kde-format
 msgid "Failed to load the plot template"
 msgstr "გრაფიკის ნიმუშის ჩატვირთვა ჩავარდა"
@@ -23200,7 +23200,7 @@ msgstr "გამოუყენებელი ობიექტები:"
 #. i18n: ectx: property (text), widget (QLabel, lCustomFolder)
 #. i18n: ectx: property (text), widget (QLabel, lFolder)
 #: src/frontend/ui/datasources/importprojectwidget.ui:114
-#: src/frontend/ui/PlotTemplateDialog.ui:115
+#: src/frontend/ui/PlotTemplateDialog.ui:127
 #, kde-format
 msgid "Folder:"
 msgstr "საქაღალდე:"
@@ -26712,7 +26712,7 @@ msgid "Preview:"
 msgstr "წინასწარი ნახვა:"
 
 #. i18n: ectx: property (text), widget (QLabel, lLocation)
-#: src/frontend/ui/PlotTemplateDialog.ui:102
+#: src/frontend/ui/PlotTemplateDialog.ui:114
 #, kde-format
 msgid "Location:"
 msgstr "მდებარეობა:"
