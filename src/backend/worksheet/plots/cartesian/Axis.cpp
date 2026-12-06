@@ -381,11 +381,14 @@ Axis::~Axis() {
 		delete lineMenu;
 	}
 
+	// delete gridItem - it's parented to the plot area, not to d
+	Q_D(Axis);
+	delete d->gridItem;
+
 	// no need to delete d->title, since it was added with addChild in init();
 
 	// no need to delete the d-pointer here - it inherits from QGraphicsItem
-	// and is deleted during the cleanup in QGraphicsScene.
-	// gridItem is parented to the plot area and also cleaned up by Qt.
+	// and is deleted during the cleanup in QGraphicsScene
 }
 
 /*!
