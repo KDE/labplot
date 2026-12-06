@@ -537,6 +537,7 @@ void CartesianPlotTest::shiftLeftAutoScale() {
 	data.min = QStringLiteral("1");
 	data.max = QStringLiteral("2");
 	data.count = 1000;
+	data.autoPointsCount = false; // use fixed point count to avoid dependency on dataRect size
 	data.expression1 = QStringLiteral("x");
 	curve->setEquationData(data);
 	curve->recalculate();
@@ -571,6 +572,7 @@ void CartesianPlotTest::shiftRightAutoScale() {
 	data.min = QStringLiteral("1");
 	data.max = QStringLiteral("2");
 	data.count = 1000;
+	data.autoPointsCount = false; // use fixed point count to avoid dependency on dataRect size
 	data.expression1 = QStringLiteral("x");
 	curve->setEquationData(data);
 	curve->recalculate();
@@ -605,6 +607,7 @@ void CartesianPlotTest::shiftUpAutoScale() {
 	data.min = QStringLiteral("1");
 	data.max = QStringLiteral("2");
 	data.count = 1000;
+	data.autoPointsCount = false; // use fixed point count to avoid dependency on dataRect size
 	data.expression1 = QStringLiteral("x");
 	curve->setEquationData(data);
 	curve->recalculate();
@@ -639,6 +642,7 @@ void CartesianPlotTest::shiftDownAutoScale() {
 	data.min = QStringLiteral("1");
 	data.max = QStringLiteral("2");
 	data.count = 1000;
+	data.autoPointsCount = false; // use fixed point count to avoid dependency on dataRect size
 	data.expression1 = QStringLiteral("x");
 	curve->setEquationData(data);
 	curve->recalculate();
