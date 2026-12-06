@@ -2761,7 +2761,7 @@ void CartesianPlot::childAdded(const AbstractAspect* child) {
 			WorksheetElementContainer::retransform();
 	}
 
-	if (!isLoading() && !isPasted() && !child->isPasted() && !child->isMoved()) {
+	if (!isLoading() && !isPasted() && !child->isPasted() && !child->isMoved() && !elem->themeInitialized()) {
 		// new child was added which might change the ranges and the axis tick labels.
 		// adjust the plot area padding if the axis label is outside of the plot area
 		if (rangeChanged)
@@ -2771,19 +2771,16 @@ void CartesianPlot::childAdded(const AbstractAspect* child) {
 		// load default theme settings otherwise.
 		// no need to put these changes onto the undo stack, temporarily deactivate the undo awareness
 		// for the project globally so it's ignored for all elements below when applying the theme recursively.
-		// skip theme loading if element was already initialized (e.g. re-added via undo)
-		if (!elem->themeInitialized()) {
-			ScopedUndoDisabler undoDisabler(project());
+		ScopedUndoDisabler undoDisabler(project());
 
-			if (!d->theme.isEmpty()) {
-				KConfig config(ThemeHandler::themeFilePath(d->theme), KConfig::SimpleConfig);
-				const_cast<WorksheetElement*>(elem)->loadThemeConfig(config);
-			} else {
-				KConfig config;
-				const_cast<WorksheetElement*>(elem)->loadThemeConfig(config);
-			}
-			const_cast<WorksheetElement*>(elem)->setThemeInitialized(true);
+		if (!d->theme.isEmpty()) {
+			KConfig config(ThemeHandler::themeFilePath(d->theme), KConfig::SimpleConfig);
+			const_cast<WorksheetElement*>(elem)->loadThemeConfig(config);
+		} else {
+			KConfig config;
+			const_cast<WorksheetElement*>(elem)->loadThemeConfig(config);
 		}
+		const_cast<WorksheetElement*>(elem)->setThemeInitialized(true);
 	}
 }
 
