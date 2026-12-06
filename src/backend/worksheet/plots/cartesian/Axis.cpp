@@ -1790,15 +1790,18 @@ void AxisPrivate::retransformTicks() {
 	const int xDirection = q->cSystem->direction(Dimension::X) * xRangeDirection;
 	const int yDirection = q->cSystem->direction(Dimension::Y) * yRangeDirection;
 
-	// calculate the position of the center point in logical coordinates,
+	// calculate the position of the center point in scene coordinates,
 	// will be used later to differentiate between "in" and "out" depending
 	// on the position relative to the center.
 	bool valid = true;
 	double center_other_dim = std::nan("0");
-	if (orientation == Axis::Orientation::Horizontal)
+	if (orientation == Axis::Orientation::Horizontal) {
 		center_other_dim = plot()->range(Dimension::Y, cs->index(Dimension::Y)).center();
-	else
+		q->cSystem->mapYLogicalToScene(center_other_dim);
+	} else {
 		center_other_dim = plot()->range(Dimension::X, cs->index(Dimension::X)).center();
+		q->cSystem->mapXLogicalToScene(center_other_dim);
+	}
 
 	const bool dateTimeSpacing = !q->isNumeric() && q->scale() == RangeT::Scale::Linear && majorTicksType == Axis::TicksType::Spacing;
 	DateTime::DateTime dt;
@@ -2614,6 +2617,8 @@ void AxisPrivate::retransformTickLabelPositions() {
 	const double middleX = plot()->range(Dimension::X, cs->index(Dimension::X)).center();
 	const double middleY = plot()->range(Dimension::Y, cs->index(Dimension::Y)).center();
 	QPointF center(middleX, middleY);
+	bool centerValid = true;
+	center = q->cSystem->mapLogicalToScene(center, centerValid);
 	//	const int xDirection = q->cSystem->direction(Dimension::X);
 	//	const int yDirection = q->cSystem->direction(Dimension::Y);
 
