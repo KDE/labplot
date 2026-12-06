@@ -130,12 +130,8 @@ private:
 	bool m_themeInitialized{false};
 
 public:
-	bool themeInitialized() const {
-		return m_themeInitialized;
-	}
-	void setThemeInitialized(bool b) {
-		m_themeInitialized = b;
-	}
+	bool themeInitialized() const { return m_themeInitialized; }
+	void setThemeInitialized(bool b) { m_themeInitialized = b; }
 
 protected:
 	WorksheetElement(const QString&, WorksheetElementPrivate* dd, AspectType);
