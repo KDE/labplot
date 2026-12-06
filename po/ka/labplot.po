@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: labplot\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-05 00:59+0000\n"
+"POT-Creation-Date: 2026-12-06 01:00+0000\n"
 "PO-Revision-Date: 2026-11-29 08:47+0100\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <kde-i18n-doc@kde.org>\n"
@@ -6960,7 +6960,7 @@ msgid "Raw"
 msgstr "დაუმუშავებელი"
 
 #: src/backend/nsl/nsl_dft.c:30 src/backend/nsl/nsl_filter.c:24
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2844
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2850
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:1197
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:235
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:334
@@ -9404,7 +9404,7 @@ msgstr "%1: მარჯვენა შევსების დაყენე
 msgid "%1: set bottom padding"
 msgstr "%1: ქვედა შევსების დაყენება"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:288
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:294
 #: src/backend/worksheet/plots/cartesian/BarPlot.cpp:87
 #: src/backend/worksheet/plots/cartesian/BoxPlot.cpp:232
 #: src/backend/worksheet/plots/cartesian/LollipopPlot.cpp:106
@@ -9422,7 +9422,7 @@ msgstr "%1: ქვედა შევსების დაყენება"
 msgid "Horizontal"
 msgstr "ჰორიზონტალური"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:291
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:297
 #: src/backend/worksheet/plots/cartesian/BarPlot.cpp:90
 #: src/backend/worksheet/plots/cartesian/BoxPlot.cpp:235
 #: src/backend/worksheet/plots/cartesian/LollipopPlot.cpp:109
@@ -9442,7 +9442,7 @@ msgstr "ჰორიზონტალური"
 msgid "Vertical"
 msgstr "ვერტიკალური"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:311
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:317
 #: src/backend/worksheet/plots/cartesian/BarPlot.cpp:98
 #: src/backend/worksheet/plots/cartesian/BoxPlot.cpp:243
 #: src/backend/worksheet/plots/cartesian/LollipopPlot.cpp:117
@@ -9458,7 +9458,7 @@ msgstr "ორიენტაცია"
 #. i18n: ectx: property (text), widget (QLabel, lLine)
 #. i18n: ectx: property (text), widget (QLabel, lCenter)
 #. i18n: ectx: property (text), widget (QLabel, lWhiskersFormat)
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:317
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:323
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:590
 #: src/backend/worksheet/plots/cartesian/ReferenceLine.cpp:124
 #: src/frontend/dockwidgets/XYCurveDock.cpp:438
@@ -9480,14 +9480,14 @@ msgstr "ორიენტაცია"
 msgid "Line"
 msgstr "ხაზი"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:319
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:325
 #: src/backend/worksheet/plots/cartesian/ReferenceLine.cpp:126
 #: src/backend/worksheet/plots/cartesian/ReferenceRange.cpp:147
 #, kde-format
 msgid "Style"
 msgstr "სტილი"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:324
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:330
 #: src/backend/worksheet/plots/cartesian/ReferenceLine.cpp:131
 #: src/backend/worksheet/plots/cartesian/ReferenceRange.cpp:152
 #: src/frontend/colormaps/ColorMapsWidget.cpp:189
@@ -9497,254 +9497,254 @@ msgstr "სტილი"
 msgid "Color"
 msgstr "ფერი"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:545
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:557
 #, kde-format
 msgid "%1: set axis range type"
 msgstr "%1: ღერძის დიაპაზონის ტიპის დაყენება"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:570
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:582
 #: src/frontend/dockwidgets/AxisDock.cpp:680
 #, kde-format
 msgid "%1: set axis orientation"
 msgstr "%1: ღერძის ორიენტაციის დაყენება"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:577
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:589
 #, kde-format
 msgid "%1: set axis position"
 msgstr "%1: ღერძის მდებარეობის დაყენება"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:585
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:597
 #, kde-format
 msgid "%1: set axis offset"
 msgstr "%1: ღერძის წანაცვლების დაყენება"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:600
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:612
 #, kde-format
 msgid "%1: set axis range"
 msgstr "%1: ღერძის დაპაზონის დაყენება"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:635
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:647
 #, kde-format
 msgid "%1: set range scale"
 msgstr "%1: დიაპაზონის მასშტაბის დაყენება"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:642
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:654
 #, kde-format
 msgid "%1: set scale"
 msgstr "%1: მასშტაბის დაყენება"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:649
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:661
 #, kde-format
 msgid "%1: set major tick start type"
 msgstr "%1: ძირითადი ტიკერის დასაწყისის ტიპის დაყენება"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:656
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:668
 #, kde-format
 msgid "%1: set major tick start offset"
 msgstr "%1: ძირითადი გაყოფების დაწყების წანაცვლების დაყენება"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:664
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:676
 #, kde-format
 msgid "%1: set major tick start value"
 msgstr "%1: ძირითადი ტიკერის საწყისი მნიშვნელობის დაყენება"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:676
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:688
 #, kde-format
 msgid "%1: set axis scaling factor"
 msgstr "%1 ღერძის მასშტაბირების ფაქტორის დაყენება"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:685
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:697
 #, kde-format
 msgid "%1: set axis zero offset"
 msgstr "%1: ღერძის ნულის წანაცვლების დაყენება"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:691
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:703
 #, kde-format
 msgid "%1: show scale and offset"
 msgstr "%1: მასშტაბის და წანაცვლების ჩვენება"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:698
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:710
 #, kde-format
 msgid "%1: set axis logical position"
 msgstr "%1: ღერძის ლოგიკური მდებარეობის დაყენება"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:706
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:713
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:718
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:725
 #, kde-format
 msgid "%1: set title offset"
 msgstr "%1: სათაურის წანაცვლების დაყენება"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:721
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:733
 #, kde-format
 msgid "%1: set arrow type"
 msgstr "%1: ისრის ტიპის დაყენება"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:728
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:740
 #, kde-format
 msgid "%1: set arrow position"
 msgstr "%1: ისრის მდებარეობის დაყენება"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:735
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:747
 #, kde-format
 msgid "%1: set arrow size"
 msgstr "%1: ისრის ზომის დაყენება"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:743
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:755
 #, kde-format
 msgid "%1: set major ticks direction"
 msgstr "%1: ძირითადი გაყოფების მიმართულების დაყენება"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:750
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:762
 #, kde-format
 msgid "%1: set major ticks type"
 msgstr "%1: ძირითადი გაყოფების ტიპის დაყენება"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:758
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:770
 #, kde-format
 msgid "%1: enable/disable major automatic tick numbers"
 msgstr "%1: ძირითადი ავტომატური გაყოფის რიცხვის ნომრების ჩართვა/გამორთვა"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:761
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:776
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:773
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:788
 #, kde-format
 msgid "%1: set the total number of the major ticks"
 msgstr "%1: ძირითადი გაყოფების სრული რაოდენობის დაყენება"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:799
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:811
 #, kde-format
 msgid "%1: set the spacing of the major ticks"
 msgstr "%1: ძირითადი გაყოფების გამოტოვების დაყენება"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:806
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:818
 #, kde-format
 msgid "%1: assign major ticks' values"
 msgstr "%1: ძირითადი გაყოფის მნიშვნელობების მინიჭება"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:820
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:832
 #, kde-format
 msgid "%1: set major ticks length"
 msgstr "%1: ძირითადი გაყოფის სიგრძის დაყენება"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:828
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:840
 #, kde-format
 msgid "%1: set minor ticks direction"
 msgstr "%1: მცირე გაყოფების მიმართულების დაყენება"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:835
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:847
 #, kde-format
 msgid "%1: set minor ticks type"
 msgstr "%1: მცირე გაყოფის ტიპის დაყენება"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:843
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:855
 #, kde-format
 msgid "%1: enable/disable minor automatic tick numbers"
 msgstr "%1: მცირე ავტომატური გაყოფის ნომრების ჩართვა/გამორთვა"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:846
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:857
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:858
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:869
 #, kde-format
 msgid "%1: set the total number of the minor ticks"
 msgstr "%1: მცირე გაყოფების სრული რაოდენობის დაყენება"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:858
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:870
 #, kde-format
 msgid "%1: disable major automatic tick numbers"
 msgstr "%1: ძირითადი ავტომატური გაყოფის ნომრების გამორთვა"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:890
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:902
 #, kde-format
 msgid "%1: set the spacing of the minor ticks"
 msgstr "%1: მცირე გაყოფებს შორის გამოტოვების დაყენება"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:897
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:909
 #, kde-format
 msgid "%1: assign minor ticks' values"
 msgstr "%1: მცირე გაყოფის მნიშვნელობების დაყენება"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:911
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:923
 #, kde-format
 msgid "%1: set minor ticks length"
 msgstr "%1: მცირე გაყოფის სიგრძის დაყენება"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:920
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:932
 #, kde-format
 msgid "%1: set labels format"
 msgstr "%1: ჭდის ფორმატის დაყენება"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:927
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:939
 #, kde-format
 msgid "%1: set labels format automatic"
 msgstr "%1; უჯრედის ფორმულის დაყენება"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:934
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:941
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:946
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:953
 #: src/backend/worksheet/plots/cartesian/ProcessBehaviorChart.cpp:638
 #: src/backend/worksheet/plots/cartesian/ProcessBehaviorChart.cpp:645
 #, kde-format
 msgid "%1: set labels precision"
 msgstr "%1: ჭდის სიზუსტის დაყენება"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:948
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:960
 #, kde-format
 msgid "%1: set labels datetime format"
 msgstr "%1: ჭდის თარიღისა და დროის ფორმატის დაყენება"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:955
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:967
 #, kde-format
 msgid "%1: set labels position"
 msgstr "%1: ჭდის მდებარეობის დაყენება"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:962
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:974
 #, kde-format
 msgid "%1: set label offset"
 msgstr "%1: ჭდის წანაცვლების დაყენება"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:969
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:981
 #, kde-format
 msgid "%1: set label rotation angle"
 msgstr "%1: ჭდის მობრუნების კუთხის დაყენება"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:976
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:988
 #, kde-format
 msgid "%1: set labels text type"
 msgstr "%1: ჭდის ტექსტის ტიპის დაყენება"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:983
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:995
 #, kde-format
 msgid "%1: set labels text column"
 msgstr "%1: ჭდის ტექსტის სვეტის დაყენება"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:997
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:1009
 #, kde-format
 msgid "%1: set label color"
 msgstr "%1: ჭდის ფერის დაყენება"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:1004
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:1016
 #, kde-format
 msgid "%1: set label font"
 msgstr "%1: ჭდის ფონტის დაყენება"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:1011
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:1023
 #, kde-format
 msgid "%1: set labels background type"
 msgstr "%1: ჭდის ფონის ტიპის დაყენება"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:1018
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:1030
 #, kde-format
 msgid "%1: set label background color"
 msgstr "%1: ჭდის ფონის ფერის დაყენება"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:1025
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:1037
 #, kde-format
 msgid "%1: set label prefix"
 msgstr "%1: ჭდის პრეფიქსის დაყენება"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:1032
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:1044
 #, kde-format
 msgid "%1: set label suffix"
 msgstr "%1: ჭდის სუფიქსის დაყენება"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:1039
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:1051
 #, kde-format
 msgid "%1: set labels opacity"
 msgstr "%1: ჭდის გაუმჭვირვალობის დაყენება"
@@ -9902,7 +9902,7 @@ msgstr "ინფორმაცია ხელმუწვდომელი�
 #. i18n: ectx: attribute (title), widget (QWidget, tabTitle)
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:142
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:143
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:5675
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:5681
 #: src/frontend/ui/dockwidgets/axisdock.ui:487
 #: src/frontend/ui/dockwidgets/cartesianplotdock.ui:623
 #: src/frontend/ui/dockwidgets/cartesianplotlegenddock.ui:481
@@ -10391,7 +10391,7 @@ msgid "%1: load default theme"
 msgstr "%1: ნაგულისხმევი თემის ჩატვირთვა"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1896
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:6026
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:6032
 #: src/backend/worksheet/Worksheet.cpp:896
 #, kde-format
 msgid "%1: set theme"
@@ -10534,70 +10534,70 @@ msgstr "%1: ჩართული გრაფიკის დამატებ
 msgid "%1: add inset plot with data"
 msgstr "%1: მონაცემების მქონე ჩართული გრაფიკის დამატება"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2850
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2856
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:636
 #, kde-format
 msgid "Cumulative Percentage"
 msgstr "კუმულატიური პროცენტულობა"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:3466
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:3472
 #, kde-format
 msgid "%1: zoom in"
 msgstr "%1: გადიდება"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:3481
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:3487
 #, kde-format
 msgid "%1: zoom out"
 msgstr "%1: დაპატარავება"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:3512
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:3518
 #, kde-format
 msgid "in"
 msgstr "გადიდება"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:3512
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:3518
 #, kde-format
 msgid "out"
 msgstr "დაპატარავება"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:3512
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:3518
 #, kde-format
 msgid "%1: zoom %2 %3"
 msgstr "%1: %2-ის გადიდება %3"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4375
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4381
 #, kde-format
 msgid "Not inside of the bounding rect"
 msgstr "არ არის შემომსაზღვრელი მართკუთხედის შიგნით"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4499
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4520
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4505
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4526
 #, kde-format
 msgid "from x=%1 to x=%2"
 msgstr "x=%1-დან x=%2 -მდე"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4507
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4533
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4513
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4539
 #, kde-format
 msgid "from y=%1 to y=%2"
 msgstr "y=%1 -დან y=%2 -მდე"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4552
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4558
 #, kde-format
 msgid "x=%1"
 msgstr "x=%1"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4570
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4576
 #, kde-format
 msgid "%1: pan"
 msgstr "%1: პანინგი"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4648
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4654
 #, kde-format
 msgid "%1: zoom selection"
 msgstr "%1: მონიშნულის გადიდება"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4771
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4777
 #, kde-format
 msgid "%1: wheel zoom"
 msgstr "%1: ბორბლით გადიდება"

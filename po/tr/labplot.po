@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: labplot2\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-05 00:59+0000\n"
-"PO-Revision-Date: 2026-11-30 21:28+0300\n"
+"POT-Creation-Date: 2026-12-06 01:00+0000\n"
+"PO-Revision-Date: 2026-12-05 21:45+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -1105,7 +1105,7 @@ msgid ""
 "This option determines how the imported strings have to be converted to "
 "numbers."
 msgstr ""
-"Bu seçenek, içe aktarılan dizilerin nasıl sayılara dönüştürülmesi "
+"Bu seçenek, içe aktarılan dizgelerin nasıl sayılara dönüştürülmesi "
 "gerektiğini belirler."
 
 #: src/backend/datasources/filters/AbstractFileFilter.cpp:130
@@ -1129,7 +1129,7 @@ msgid ""
 "calendar date, i.e. year, month, and day numbers in the Gregorian calendar "
 "and to time."
 msgstr ""
-"Bu seçenek, içe aktarılan dizilerin takvim tarihine, yani Gregoryen "
+"Bu seçenek, içe aktarılan dizgelerin takvim tarihine, yani Gregoryen "
 "takviminde yıl, ay ve gün sayılarına ve zamana dönüştürülmesi gerektiğini "
 "belirler."
 
@@ -1987,12 +1987,12 @@ msgstr "UTF32"
 #: src/backend/datasources/filters/MatioFilter.cpp:446
 #, kde-format
 msgid "String"
-msgstr "Dizi"
+msgstr "Dizge"
 
 #: src/backend/datasources/filters/MatioFilter.cpp:452
 #, kde-format
 msgid "Array"
-msgstr "Diziliş"
+msgstr "Dizi"
 
 #: src/backend/datasources/filters/MatioFilter.cpp:604
 #: src/backend/datasources/filters/MatioFilter.cpp:636
@@ -6952,7 +6952,7 @@ msgid "Raw"
 msgstr "Ham"
 
 #: src/backend/nsl/nsl_dft.c:30 src/backend/nsl/nsl_filter.c:24
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2844
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2850
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:1197
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:235
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:334
@@ -9369,7 +9369,7 @@ msgstr "%1: Sağ boşluğu ayarla"
 msgid "%1: set bottom padding"
 msgstr "%1: Alt boşluğu ayarla"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:288
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:294
 #: src/backend/worksheet/plots/cartesian/BarPlot.cpp:87
 #: src/backend/worksheet/plots/cartesian/BoxPlot.cpp:232
 #: src/backend/worksheet/plots/cartesian/LollipopPlot.cpp:106
@@ -9387,7 +9387,7 @@ msgstr "%1: Alt boşluğu ayarla"
 msgid "Horizontal"
 msgstr "Yatay"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:291
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:297
 #: src/backend/worksheet/plots/cartesian/BarPlot.cpp:90
 #: src/backend/worksheet/plots/cartesian/BoxPlot.cpp:235
 #: src/backend/worksheet/plots/cartesian/LollipopPlot.cpp:109
@@ -9407,7 +9407,7 @@ msgstr "Yatay"
 msgid "Vertical"
 msgstr "Dikey"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:311
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:317
 #: src/backend/worksheet/plots/cartesian/BarPlot.cpp:98
 #: src/backend/worksheet/plots/cartesian/BoxPlot.cpp:243
 #: src/backend/worksheet/plots/cartesian/LollipopPlot.cpp:117
@@ -9423,7 +9423,7 @@ msgstr "Yönelim"
 #. i18n: ectx: property (text), widget (QLabel, lLine)
 #. i18n: ectx: property (text), widget (QLabel, lCenter)
 #. i18n: ectx: property (text), widget (QLabel, lWhiskersFormat)
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:317
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:323
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:590
 #: src/backend/worksheet/plots/cartesian/ReferenceLine.cpp:124
 #: src/frontend/dockwidgets/XYCurveDock.cpp:438
@@ -9445,14 +9445,14 @@ msgstr "Yönelim"
 msgid "Line"
 msgstr "Çizgi"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:319
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:325
 #: src/backend/worksheet/plots/cartesian/ReferenceLine.cpp:126
 #: src/backend/worksheet/plots/cartesian/ReferenceRange.cpp:147
 #, kde-format
 msgid "Style"
 msgstr "Stil"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:324
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:330
 #: src/backend/worksheet/plots/cartesian/ReferenceLine.cpp:131
 #: src/backend/worksheet/plots/cartesian/ReferenceRange.cpp:152
 #: src/frontend/colormaps/ColorMapsWidget.cpp:189
@@ -9462,254 +9462,254 @@ msgstr "Stil"
 msgid "Color"
 msgstr "Renk"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:545
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:557
 #, kde-format
 msgid "%1: set axis range type"
 msgstr "%1: Eksen erim türünü ayarla"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:570
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:582
 #: src/frontend/dockwidgets/AxisDock.cpp:680
 #, kde-format
 msgid "%1: set axis orientation"
 msgstr "%1: Eksen yönelimini ayarla"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:577
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:589
 #, kde-format
 msgid "%1: set axis position"
 msgstr "%1: Eksen konumunu ayarla"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:585
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:597
 #, kde-format
 msgid "%1: set axis offset"
 msgstr "%1: Eksen ofsetini ayarla"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:600
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:612
 #, kde-format
 msgid "%1: set axis range"
 msgstr "%1: Eksen erimini ayarla"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:635
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:647
 #, kde-format
 msgid "%1: set range scale"
 msgstr "%1: Erim ölçeğini ayarla"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:642
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:654
 #, kde-format
 msgid "%1: set scale"
 msgstr "%1: Ölçeği ayarla"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:649
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:661
 #, kde-format
 msgid "%1: set major tick start type"
 msgstr "%1: Ana imlerin başlangıç türünü ayarla"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:656
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:668
 #, kde-format
 msgid "%1: set major tick start offset"
 msgstr "%1: Ana imlerin başlangıç ofsetini ayarla"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:664
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:676
 #, kde-format
 msgid "%1: set major tick start value"
 msgstr "%1: Ana imlerin başlangıç değerini ayarla"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:676
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:688
 #, kde-format
 msgid "%1: set axis scaling factor"
 msgstr "%1: Eksenin ölçekleme çarpanını ayarla"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:685
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:697
 #, kde-format
 msgid "%1: set axis zero offset"
 msgstr "%1: Eksenin sıfır ofsetini ayarla"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:691
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:703
 #, kde-format
 msgid "%1: show scale and offset"
 msgstr "%1: Ekseni ve ofseti göster"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:698
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:710
 #, kde-format
 msgid "%1: set axis logical position"
 msgstr "%1: Eksenin mantıksal konumunu ayarla"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:706
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:713
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:718
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:725
 #, kde-format
 msgid "%1: set title offset"
 msgstr "%1: Başlık ofsetini ayarla"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:721
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:733
 #, kde-format
 msgid "%1: set arrow type"
 msgstr "%1: Ok türünü ayarla"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:728
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:740
 #, kde-format
 msgid "%1: set arrow position"
 msgstr "%1: Ok konumunu ayarla"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:735
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:747
 #, kde-format
 msgid "%1: set arrow size"
 msgstr "%1: Ok boyutunu ayarla"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:743
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:755
 #, kde-format
 msgid "%1: set major ticks direction"
 msgstr "%1: Ana imlerin yönünü ayarla"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:750
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:762
 #, kde-format
 msgid "%1: set major ticks type"
 msgstr "%1: Ana imlerin türünü ayarla"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:758
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:770
 #, kde-format
 msgid "%1: enable/disable major automatic tick numbers"
 msgstr "%1: Ana imlerin kendiliğinden numaralandırmasını aç/kapat"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:761
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:776
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:773
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:788
 #, kde-format
 msgid "%1: set the total number of the major ticks"
 msgstr "%1: Ana imlerin toplam sayısını ayarla"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:799
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:811
 #, kde-format
 msgid "%1: set the spacing of the major ticks"
 msgstr "%1: Ana imlerin boşluklandırmasını ayarla"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:806
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:818
 #, kde-format
 msgid "%1: assign major ticks' values"
 msgstr "%1: Ana imlerin değerlerini ata"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:820
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:832
 #, kde-format
 msgid "%1: set major ticks length"
 msgstr "%1: Ana imlerin uzunluğunu ayarla"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:828
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:840
 #, kde-format
 msgid "%1: set minor ticks direction"
 msgstr "%1: Küçük imlerin yönünü ayarla"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:835
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:847
 #, kde-format
 msgid "%1: set minor ticks type"
 msgstr "%1: Küçük imlerin türünü ayarla"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:843
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:855
 #, kde-format
 msgid "%1: enable/disable minor automatic tick numbers"
 msgstr "%1: Küçük imlerin kendiliğinden numaralandırmasını aç/kapat"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:846
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:857
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:858
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:869
 #, kde-format
 msgid "%1: set the total number of the minor ticks"
 msgstr "%1: Küçük imlerin toplam sayısını ayarla"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:858
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:870
 #, kde-format
 msgid "%1: disable major automatic tick numbers"
 msgstr "%1: Ana imlerin kendiliğinden numaralandırmasını kapat"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:890
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:902
 #, kde-format
 msgid "%1: set the spacing of the minor ticks"
 msgstr "%1: Küçük imlerin boşluklandırmasını ayarla"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:897
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:909
 #, kde-format
 msgid "%1: assign minor ticks' values"
 msgstr "%1: Küçük imlerin değerlerini ata"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:911
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:923
 #, kde-format
 msgid "%1: set minor ticks length"
 msgstr "%1: Küçük imlerin uzunluğunu ayarla"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:920
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:932
 #, kde-format
 msgid "%1: set labels format"
 msgstr "%1: Etiketlerin biçimini ayarla"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:927
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:939
 #, kde-format
 msgid "%1: set labels format automatic"
 msgstr "%1: Etiketlerin kendiliğinden biçimlendirmesini ayarla"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:934
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:941
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:946
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:953
 #: src/backend/worksheet/plots/cartesian/ProcessBehaviorChart.cpp:638
 #: src/backend/worksheet/plots/cartesian/ProcessBehaviorChart.cpp:645
 #, kde-format
 msgid "%1: set labels precision"
 msgstr "%1: Etiketlerin keskinliğini ayarla"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:948
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:960
 #, kde-format
 msgid "%1: set labels datetime format"
 msgstr "%1: Etiketlerin tarih–zaman biçimini ayarla"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:955
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:967
 #, kde-format
 msgid "%1: set labels position"
 msgstr "%1: Etiketlerin konumunu ayarla"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:962
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:974
 #, kde-format
 msgid "%1: set label offset"
 msgstr "%1: Etiket ofsetini ayarla"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:969
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:981
 #, kde-format
 msgid "%1: set label rotation angle"
 msgstr "%1: Etiket döndürme açısını ayarla"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:976
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:988
 #, kde-format
 msgid "%1: set labels text type"
 msgstr "%1: Etiketlerin metin türünü ayarla"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:983
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:995
 #, kde-format
 msgid "%1: set labels text column"
 msgstr "%1: Etiketlerin metin sütununu ayarla"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:997
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:1009
 #, kde-format
 msgid "%1: set label color"
 msgstr "%1: Etiket rengini ayarla"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:1004
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:1016
 #, kde-format
 msgid "%1: set label font"
 msgstr "%1: Etiket yazı tipini ayarla"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:1011
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:1023
 #, kde-format
 msgid "%1: set labels background type"
 msgstr "%1: Etiketlerin arka plan türünü ayarla"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:1018
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:1030
 #, kde-format
 msgid "%1: set label background color"
 msgstr "%1: Etiket arka plan rengini ayarla"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:1025
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:1037
 #, kde-format
 msgid "%1: set label prefix"
 msgstr "%1: Etiket önekini ayarla"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:1032
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:1044
 #, kde-format
 msgid "%1: set label suffix"
 msgstr "%1: Etiket sonekini ayarla"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:1039
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:1051
 #, kde-format
 msgid "%1: set labels opacity"
 msgstr "%1: Etiketlerin matlığını ayarla"
@@ -9867,7 +9867,7 @@ msgstr "kullanılabilir veri yok"
 #. i18n: ectx: attribute (title), widget (QWidget, tabTitle)
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:142
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:143
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:5675
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:5681
 #: src/frontend/ui/dockwidgets/axisdock.ui:487
 #: src/frontend/ui/dockwidgets/cartesianplotdock.ui:623
 #: src/frontend/ui/dockwidgets/cartesianplotlegenddock.ui:481
@@ -10355,7 +10355,7 @@ msgid "%1: load default theme"
 msgstr "%1: Varsayılan temayı yükle"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1896
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:6026
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:6032
 #: src/backend/worksheet/Worksheet.cpp:896
 #, kde-format
 msgid "%1: set theme"
@@ -10498,70 +10498,70 @@ msgstr "%1: Ek çizim ekle"
 msgid "%1: add inset plot with data"
 msgstr "%1: Veri içeren ek çizim ekle"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2850
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2856
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:636
 #, kde-format
 msgid "Cumulative Percentage"
 msgstr "Kümülatif Yüzde"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:3466
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:3472
 #, kde-format
 msgid "%1: zoom in"
 msgstr "%1: Yakınlaştır"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:3481
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:3487
 #, kde-format
 msgid "%1: zoom out"
 msgstr "%1: Uzaklaştır"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:3512
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:3518
 #, kde-format
 msgid "in"
 msgstr "gir"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:3512
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:3518
 #, kde-format
 msgid "out"
 msgstr "çık"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:3512
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:3518
 #, kde-format
 msgid "%1: zoom %2 %3"
 msgstr "%1: Yakınlaştır: %2 %3"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4375
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4381
 #, kde-format
 msgid "Not inside of the bounding rect"
 msgstr "Sınırlayıcı dörtgenin içinde değil"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4499
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4520
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4505
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4526
 #, kde-format
 msgid "from x=%1 to x=%2"
 msgstr "x=%1 konumundan x=%2 konumuna"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4507
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4533
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4513
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4539
 #, kde-format
 msgid "from y=%1 to y=%2"
 msgstr "y=%1 konumundan y=%2 konumuna"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4552
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4558
 #, kde-format
 msgid "x=%1"
 msgstr "x=%1"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4570
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4576
 #, kde-format
 msgid "%1: pan"
 msgstr "%1: Kaydır"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4648
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4654
 #, kde-format
 msgid "%1: zoom selection"
 msgstr "%1: Seçime yakınlaştır"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4771
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4777
 #, kde-format
 msgid "%1: wheel zoom"
 msgstr "%1: Tekerlekle yakınlaştır"
@@ -12184,7 +12184,7 @@ msgstr "Yüksek başarımlı veri yönetimi ve depolaması süiti"
 #: src/frontend/AboutDialog.cpp:270
 #, kde-format
 msgid "Syntax highlighting engine"
-msgstr "Sözdizim vurgulama işletkesi"
+msgstr "Söz dizimi vurgulama işletkesi"
 
 #: src/frontend/AboutDialog.cpp:276
 #, kde-format
@@ -14925,7 +14925,7 @@ msgstr "Dal/Yaprak"
 #: src/frontend/datasources/ROOTOptionsWidget.cpp:115
 #, kde-format
 msgid "Array Size"
-msgstr "Diziliş Boyutu"
+msgstr "Dizi Boyutu"
 
 #: src/frontend/datasources/XLSXOptionsWidget.cpp:24
 #, kde-format
@@ -16016,7 +16016,7 @@ msgstr "Boş formül ifadesi"
 #: src/frontend/dockwidgets/ColumnDock.cpp:649
 #, kde-format
 msgid "Incorrect formula syntax: "
-msgstr "Yanlış formül sözdizimi: "
+msgstr "Yanlış formül söz dizimi: "
 
 #: src/frontend/dockwidgets/ColumnDock.cpp:668
 #, kde-format
@@ -19559,12 +19559,12 @@ msgstr ""
 #: src/frontend/SettingsNotebookPage.cpp:35
 #, kde-format
 msgid "Enable syntax highlighting"
-msgstr "Sözdizim vurgulamayı etkinleştir"
+msgstr "Söz dizimi vurgulamayı etkinleştir"
 
 #: src/frontend/SettingsNotebookPage.cpp:36
 #, kde-format
 msgid "Enable syntax completion"
-msgstr "Sözdizim tamamlamayı etkinleştir"
+msgstr "Söz dizimi tamamlamayı etkinleştir"
 
 #: src/frontend/SettingsNotebookPage.cpp:37
 #, kde-format
@@ -20114,7 +20114,7 @@ msgstr "Seçimi Dışa Aktar"
 #: src/frontend/spreadsheet/ExportSpreadsheetDialog.cpp:98
 #, kde-format
 msgid "This option determines how to convert numbers to strings."
-msgstr "Bu seçenek, sayıların dizilere nice dönüştürüleceğini belirler."
+msgstr "Bu seçenek, sayıların dizgelere nice dönüştürüleceğini belirler."
 
 #: src/frontend/spreadsheet/ExportSpreadsheetDialog.cpp:112
 #, kde-format
@@ -22594,7 +22594,7 @@ msgstr "etkinleştir"
 #: src/frontend/ui/datasources/databasemanagerwidget.ui:46
 #, kde-format
 msgid "Connection String:"
-msgstr "Bağlantı dizisi:"
+msgstr "Bağlantı dizgesi:"
 
 #. i18n: ectx: property (text), widget (QLabel, lDriver)
 #: src/frontend/ui/datasources/databasemanagerwidget.ui:66
@@ -22676,7 +22676,7 @@ msgstr "Yorum karakteri:"
 #: src/frontend/ui/spreadsheet/exportspreadsheetwidget.ui:176
 #, kde-format
 msgid "Separating string:"
-msgstr "Ayıran dizi:"
+msgstr "Ayıran dizge:"
 
 #. i18n: ectx: property (text), widget (QLabel, lNumberFormat)
 #: src/frontend/ui/datasources/datasetmetadatamanagerwidget.ui:93
@@ -26871,13 +26871,13 @@ msgstr "Tema:"
 #: src/frontend/ui/settingsnotebookpage.ui:78
 #, kde-format
 msgid "Syntax Highlighting"
-msgstr "Sözdizim vurgulama"
+msgstr "Söz dizimi vurgulama"
 
 #. i18n: ectx: property (text), widget (QCheckBox, chkSyntaxCompletion)
 #: src/frontend/ui/settingsnotebookpage.ui:85
 #, kde-format
 msgid "Syntax Completion"
-msgstr "Sözdizim tamamlama"
+msgstr "Söz dizimi tamamlama"
 
 #. i18n: ectx: property (text), widget (QCheckBox, chkLineNumbers)
 #: src/frontend/ui/settingsnotebookpage.ui:92
