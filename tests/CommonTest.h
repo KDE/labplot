@@ -25,15 +25,23 @@ class UndoStack;
 	QVERIFY2(v1 == ref ? true : (std::isnan(ref) ? std::isnan(v1) : nsl_math_approximately_equal(v1, ref) == true),                                            \
 			 qPrintable(QStringLiteral("v1:%1, ref:%2").arg((double)v1, 0, 'g', 15, QLatin1Char(' ')).arg((double)ref, 0, 'g', 15, QLatin1Char(' '))))
 
-#define RANGE_CORRECT(range, start_, end_)                                                                                                                     \
-	VALUES_EQUAL(range.start(), start_);                                                                                                                       \
-	VALUES_EQUAL(range.end(), end_);
-
 /*!
  * Checks the range of dim \p dim from the coordinatesystem with index \p cSystemIndex
  */
 #define CHECK_RANGE_CSYSTEMINDEX(plot, cSystemIndex, dim, start_, end_)                                                                                        \
-	RANGE_CORRECT(plot->range(dim, plot->coordinateSystem(cSystemIndex)->index(dim)), start_, end_)
+	do {                                                                                                                                                       \
+		auto _cs = plot->coordinateSystem(cSystemIndex);                                                                                                       \
+		auto _idx = _cs->index(dim);                                                                                                                           \
+		auto _range = plot->range(dim, _idx);                                                                                                                  \
+		auto _autoScale = plot->autoScale(dim, _idx);                                                                                                          \
+		const char* _dimStr = (dim == Dimension::X) ? "X" : "Y";                                                                                               \
+		QVERIFY2(_range.start() == start_ ? true : (std::isnan(start_) ? std::isnan(_range.start()) : nsl_math_approximately_equal(_range.start(), start_)),   \
+			qPrintable(QStringLiteral("%1 range start: got %2, expected %3 (end=%4, autoScale=%5, idx=%6)")                                                    \
+				.arg(_dimStr).arg(_range.start()).arg((double)start_).arg(_range.end()).arg(_autoScale).arg(_idx)));                                           \
+		QVERIFY2(_range.end() == end_ ? true : (std::isnan(end_) ? std::isnan(_range.end()) : nsl_math_approximately_equal(_range.end(), end_)),               \
+			qPrintable(QStringLiteral("%1 range end: got %2, expected %3 (start=%4, autoScale=%5, idx=%6)")                                                    \
+				.arg(_dimStr).arg(_range.end()).arg((double)end_).arg(_range.start()).arg(_autoScale).arg(_idx)));                                             \
+	} while (false)
 
 /*!
  * Checks the range of dim \p dim from the coordinatesystem assigned to \p aspect
