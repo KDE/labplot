@@ -36,21 +36,11 @@ class UndoStack;
 		auto _autoScale = plot->autoScale(dim, _idx);                                                                                                          \
 		const char* _dimStr = (dim == Dimension::X) ? "X" : "Y";                                                                                               \
 		QVERIFY2(_range.start() == start_ ? true : (std::isnan(start_) ? std::isnan(_range.start()) : nsl_math_approximately_equal(_range.start(), start_)),   \
-				 qPrintable(QStringLiteral("%1 range start: got %2, expected %3 (end=%4, autoScale=%5, idx=%6)")                                               \
-								.arg(_dimStr)                                                                                                                  \
-								.arg(_range.start())                                                                                                           \
-								.arg((double)start_)                                                                                                           \
-								.arg(_range.end())                                                                                                             \
-								.arg(_autoScale)                                                                                                               \
-								.arg(_idx)));                                                                                                                  \
+			qPrintable(QStringLiteral("%1 range start: got %2, expected %3 (end=%4, autoScale=%5, idx=%6)")                                                    \
+				.arg(_dimStr).arg(_range.start()).arg((double)start_).arg(_range.end()).arg(_autoScale).arg(_idx)));                                           \
 		QVERIFY2(_range.end() == end_ ? true : (std::isnan(end_) ? std::isnan(_range.end()) : nsl_math_approximately_equal(_range.end(), end_)),               \
-				 qPrintable(QStringLiteral("%1 range end: got %2, expected %3 (start=%4, autoScale=%5, idx=%6)")                                               \
-								.arg(_dimStr)                                                                                                                  \
-								.arg(_range.end())                                                                                                             \
-								.arg((double)end_)                                                                                                             \
-								.arg(_range.start())                                                                                                           \
-								.arg(_autoScale)                                                                                                               \
-								.arg(_idx)));                                                                                                                  \
+			qPrintable(QStringLiteral("%1 range end: got %2, expected %3 (start=%4, autoScale=%5, idx=%6)")                                                    \
+				.arg(_dimStr).arg(_range.end()).arg((double)end_).arg(_range.start()).arg(_autoScale).arg(_idx)));                                             \
 	} while (false)
 
 /*!
