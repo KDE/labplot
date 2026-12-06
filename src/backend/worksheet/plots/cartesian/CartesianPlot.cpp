@@ -2726,6 +2726,8 @@ void CartesianPlot::childAdded(const AbstractAspect* child) {
 		// TODO: connect to data changes of the pareto chart when implemented
 	} else if (axis) {
 		connect(axis, &Axis::shiftSignal, this, &CartesianPlot::axisShiftSignal);
+		// show grid item when axis is re-added (undo)
+		const_cast<Axis*>(axis)->setGridVisible(axis->isVisible());
 	} else {
 		// if an element is hovered, the curves which are handled manually in this class
 		// must be unhovered
@@ -2769,14 +2771,18 @@ void CartesianPlot::childAdded(const AbstractAspect* child) {
 		// load default theme settings otherwise.
 		// no need to put these changes onto the undo stack, temporarily deactivate the undo awareness
 		// for the project globally so it's ignored for all elements below when applying the theme recursively.
-		ScopedUndoDisabler undoDisabler(project());
+		// skip theme loading if element was already initialized (e.g. re-added via undo)
+		if (!elem->themeInitialized()) {
+			ScopedUndoDisabler undoDisabler(project());
 
-		if (!d->theme.isEmpty()) {
-			KConfig config(ThemeHandler::themeFilePath(d->theme), KConfig::SimpleConfig);
-			const_cast<WorksheetElement*>(elem)->loadThemeConfig(config);
-		} else {
-			KConfig config;
-			const_cast<WorksheetElement*>(elem)->loadThemeConfig(config);
+			if (!d->theme.isEmpty()) {
+				KConfig config(ThemeHandler::themeFilePath(d->theme), KConfig::SimpleConfig);
+				const_cast<WorksheetElement*>(elem)->loadThemeConfig(config);
+			} else {
+				KConfig config;
+				const_cast<WorksheetElement*>(elem)->loadThemeConfig(config);
+			}
+			const_cast<WorksheetElement*>(elem)->setThemeInitialized(true);
 		}
 	}
 }

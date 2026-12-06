@@ -195,6 +195,12 @@ void Axis::init(Orientation orientation, bool loading) {
 		d->retransformRange();
 	});
 
+	// hide gridItem when axis is removed (but kept on undo stack)
+	connect(this, &AbstractAspect::aspectAboutToBeRemoved, this, [this]() {
+		Q_D(Axis);
+		d->gridItem->setVisible(false);
+	});
+
 	if (loading)
 		return;
 
@@ -390,6 +396,11 @@ void Axis::setZValue(qreal) {
 	d->setZValue(std::numeric_limits<double>::max());
 	d->gridItem->setParentItem(d->parentItem());
 	d->gridItem->setZValue(0);
+}
+
+void Axis::setGridVisible(bool on) {
+	Q_D(Axis);
+	d->gridItem->setVisible(on);
 }
 
 void Axis::retransform() {
@@ -2963,13 +2974,24 @@ void AxisPrivate::recalcShapeAndBoundingRect() {
 			QRectF rect = linePath.boundingRect();
 			qreal offsetX = titleOffsetX, offsetY = titleOffsetY;
 
+			// account for outward ticks when labels are also out (title on same side as out ticks)
+			qreal ticksOutLength = 0;
+			if (labelsPosition == Axis::LabelsPosition::Out) {
+				if (majorTicksDirection & Axis::ticksOut)
+					ticksOutLength = majorTicksLength;
+				if ((minorTicksDirection & Axis::ticksOut) && minorTicksLength > ticksOutLength)
+					ticksOutLength = minorTicksLength;
+			}
+
 			if (orientation == Axis::Orientation::Horizontal) {
 				offsetY -= titleRect.height() * title->scale() / 2.;
+				offsetY -= ticksOutLength;
 				if (labelsPosition == Axis::LabelsPosition::Out)
 					offsetY -= labelsOffset + tickLabelsPath.boundingRect().height();
 				title->setPositionScene(QPointF((rect.topLeft().x() + rect.topRight().x()) / 2. + titleOffsetX, rect.bottomLeft().y() - offsetY));
 			} else {
 				offsetX -= titleRect.height() * title->scale() / 2.;
+				offsetX -= ticksOutLength;
 				if (labelsPosition == Axis::LabelsPosition::Out)
 					offsetX -= labelsOffset + tickLabelsPath.boundingRect().width();
 				title->setPositionScene(QPointF(rect.topLeft().x() + offsetX, (rect.topLeft().y() + rect.bottomLeft().y()) / 2. - titleOffsetY));
