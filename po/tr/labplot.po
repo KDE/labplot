@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: labplot2\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-08 00:10+0000\n"
-"PO-Revision-Date: 2026-11-19 19:39+0300\n"
+"PO-Revision-Date: 2026-12-05 21:45+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -1959,12 +1959,12 @@ msgstr "UTF32"
 #: src/backend/datasources/filters/MatioFilter.cpp:444
 #, kde-format
 msgid "String"
-msgstr "Dizi"
+msgstr "Dizge"
 
 #: src/backend/datasources/filters/MatioFilter.cpp:450
 #, kde-format
 msgid "Array"
-msgstr "Diziliş"
+msgstr "Dizi"
 
 #: src/backend/datasources/filters/MatioFilter.cpp:602
 #: src/backend/datasources/filters/MatioFilter.cpp:634
@@ -10309,7 +10309,7 @@ msgstr "Yüksek başarımlı veri yönetimi ve depolaması süiti"
 #: src/frontend/AboutDialog.cpp:253
 #, kde-format
 msgid "Syntax highlighting engine"
-msgstr "Sözdizim vurgulama işletkesi"
+msgstr "Söz dizimi vurgulama işletkesi"
 
 #: src/frontend/AboutDialog.cpp:259
 #, kde-format
@@ -10730,7 +10730,7 @@ msgid ""
 "This option determines how the imported strings have to be converted to "
 "numbers."
 msgstr ""
-"Bu seçenek, içe aktarılan dizilerin nasıl sayılara dönüştürülmesi "
+"Bu seçenek, içe aktarılan dizgelerin nasıl sayılara dönüştürülmesi "
 "gerektiğini belirler."
 
 #: src/frontend/datasources/AsciiOptionsWidget.cpp:38
@@ -10757,7 +10757,7 @@ msgid ""
 "calendar date, i.e. year, month, and day numbers in the Gregorian calendar "
 "and to time."
 msgstr ""
-"Bu seçenek, içe aktarılan dizilerin takvim tarihine, yani Gregoryen "
+"Bu seçenek, içe aktarılan dizgelerin takvim tarihine, yani Gregoryen "
 "takviminde yıl, ay ve gün sayılarına ve zamana dönüştürülmesi gerektiğini "
 "belirler."
 
@@ -12462,7 +12462,7 @@ msgstr "Dal/Yaprak"
 #: src/frontend/datasources/ROOTOptionsWidget.cpp:115
 #, kde-format
 msgid "Array Size"
-msgstr "Diziliş Boyutu"
+msgstr "Dizi Boyutu"
 
 #: src/frontend/datasources/XLSXOptionsWidget.cpp:24
 #, kde-format
@@ -16425,12 +16425,12 @@ msgstr ""
 #: src/frontend/SettingsNotebookPage.cpp:30
 #, kde-format
 msgid "Enable syntax highlighting"
-msgstr "Sözdizim vurgulamayı etkinleştir"
+msgstr "Söz dizimi vurgulamayı etkinleştir"
 
 #: src/frontend/SettingsNotebookPage.cpp:31
 #, kde-format
 msgid "Enable syntax completion"
-msgstr "Sözdizim tamamlamayı etkinleştir"
+msgstr "Söz dizimi tamamlamayı etkinleştir"
 
 #: src/frontend/SettingsNotebookPage.cpp:32
 #, kde-format
@@ -16951,7 +16951,7 @@ msgstr "Seçimi Dışa Aktar"
 #: src/frontend/spreadsheet/ExportSpreadsheetDialog.cpp:100
 #, kde-format
 msgid "This option determines how to convert numbers to strings."
-msgstr "Bu seçenek, sayıların dizilere nice dönüştürüleceğini belirler."
+msgstr "Bu seçenek, sayıların dizgelere nice dönüştürüleceğini belirler."
 
 #: src/frontend/spreadsheet/ExportSpreadsheetDialog.cpp:114
 #, kde-format
@@ -17176,7 +17176,7 @@ msgstr "Boş formül ifadesi"
 #: src/frontend/spreadsheet/FunctionValuesDialog.cpp:198
 #, kde-format
 msgid "Incorrect formula syntax: "
-msgstr "Yanlış formül sözdizimi: "
+msgstr "Yanlış formül söz dizimi: "
 
 #: src/frontend/spreadsheet/FunctionValuesDialog.cpp:217
 #, kde-format
@@ -19492,7 +19492,7 @@ msgstr "etkinleştir"
 #: src/frontend/ui/datasources/databasemanagerwidget.ui:46
 #, kde-format
 msgid "Connection String:"
-msgstr "Bağlantı dizisi:"
+msgstr "Bağlantı dizgesi:"
 
 #. i18n: ectx: property (text), widget (QLabel, lDriver)
 #: src/frontend/ui/datasources/databasemanagerwidget.ui:66
@@ -19574,7 +19574,7 @@ msgstr "Yorum karakteri:"
 #: src/frontend/ui/spreadsheet/exportspreadsheetwidget.ui:176
 #, kde-format
 msgid "Separating string:"
-msgstr "Ayıran dizi:"
+msgstr "Ayıran dizge:"
 
 #. i18n: ectx: property (text), widget (QLabel, lNumberFormat)
 #: src/frontend/ui/datasources/datasetmetadatamanagerwidget.ui:93
@@ -23380,13 +23380,13 @@ msgstr "Görünüş"
 #: src/frontend/ui/settingsnotebookpage.ui:33
 #, kde-format
 msgid "Syntax Highlighting"
-msgstr "Sözdizim vurgulama"
+msgstr "Söz dizimi vurgulama"
 
 #. i18n: ectx: property (text), widget (QCheckBox, chkSyntaxCompletion)
 #: src/frontend/ui/settingsnotebookpage.ui:40
 #, kde-format
 msgid "Syntax Completion"
-msgstr "Sözdizim tamamlama"
+msgstr "Söz dizimi tamamlama"
 
 #. i18n: ectx: property (text), widget (QCheckBox, chkLineNumbers)
 #: src/frontend/ui/settingsnotebookpage.ui:47
