@@ -2771,14 +2771,18 @@ void CartesianPlot::childAdded(const AbstractAspect* child) {
 		// load default theme settings otherwise.
 		// no need to put these changes onto the undo stack, temporarily deactivate the undo awareness
 		// for the project globally so it's ignored for all elements below when applying the theme recursively.
-		ScopedUndoDisabler undoDisabler(project());
+		// skip theme loading if element was already initialized (e.g. re-added via undo)
+		if (!elem->themeInitialized()) {
+			ScopedUndoDisabler undoDisabler(project());
 
-		if (!d->theme.isEmpty()) {
-			KConfig config(ThemeHandler::themeFilePath(d->theme), KConfig::SimpleConfig);
-			const_cast<WorksheetElement*>(elem)->loadThemeConfig(config);
-		} else {
-			KConfig config;
-			const_cast<WorksheetElement*>(elem)->loadThemeConfig(config);
+			if (!d->theme.isEmpty()) {
+				KConfig config(ThemeHandler::themeFilePath(d->theme), KConfig::SimpleConfig);
+				const_cast<WorksheetElement*>(elem)->loadThemeConfig(config);
+			} else {
+				KConfig config;
+				const_cast<WorksheetElement*>(elem)->loadThemeConfig(config);
+			}
+			const_cast<WorksheetElement*>(elem)->setThemeInitialized(true);
 		}
 	}
 }

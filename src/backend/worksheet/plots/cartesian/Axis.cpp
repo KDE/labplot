@@ -2974,24 +2974,13 @@ void AxisPrivate::recalcShapeAndBoundingRect() {
 			QRectF rect = linePath.boundingRect();
 			qreal offsetX = titleOffsetX, offsetY = titleOffsetY;
 
-			// account for outward ticks when labels are also out (title on same side as out ticks)
-			qreal ticksOutLength = 0;
-			if (labelsPosition == Axis::LabelsPosition::Out) {
-				if (majorTicksDirection & Axis::ticksOut)
-					ticksOutLength = majorTicksLength;
-				if ((minorTicksDirection & Axis::ticksOut) && minorTicksLength > ticksOutLength)
-					ticksOutLength = minorTicksLength;
-			}
-
 			if (orientation == Axis::Orientation::Horizontal) {
 				offsetY -= titleRect.height() * title->scale() / 2.;
-				offsetY -= ticksOutLength;
 				if (labelsPosition == Axis::LabelsPosition::Out)
 					offsetY -= labelsOffset + tickLabelsPath.boundingRect().height();
 				title->setPositionScene(QPointF((rect.topLeft().x() + rect.topRight().x()) / 2. + titleOffsetX, rect.bottomLeft().y() - offsetY));
 			} else {
 				offsetX -= titleRect.height() * title->scale() / 2.;
-				offsetX -= ticksOutLength;
 				if (labelsPosition == Axis::LabelsPosition::Out)
 					offsetX -= labelsOffset + tickLabelsPath.boundingRect().width();
 				title->setPositionScene(QPointF(rect.topLeft().x() + offsetX, (rect.topLeft().y() + rect.bottomLeft().y()) / 2. - titleOffsetY));
