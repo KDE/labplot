@@ -121,7 +121,6 @@ public:
 	QIcon icon() const override;
 	QMenu* createContextMenu() override;
 	void setZValue(qreal) override;
-	void setGridVisible(bool);
 
 	void save(QXmlStreamWriter*) const override;
 	bool load(XmlStreamReader*, bool preview) override;

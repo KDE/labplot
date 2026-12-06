@@ -2726,8 +2726,6 @@ void CartesianPlot::childAdded(const AbstractAspect* child) {
 		// TODO: connect to data changes of the pareto chart when implemented
 	} else if (axis) {
 		connect(axis, &Axis::shiftSignal, this, &CartesianPlot::axisShiftSignal);
-		// show grid item when axis is re-added (undo)
-		const_cast<Axis*>(axis)->setGridVisible(axis->isVisible());
 	} else {
 		// if an element is hovered, the curves which are handled manually in this class
 		// must be unhovered
@@ -2761,7 +2759,7 @@ void CartesianPlot::childAdded(const AbstractAspect* child) {
 			WorksheetElementContainer::retransform();
 	}
 
-	if (!isLoading() && !isPasted() && !child->isPasted() && !child->isMoved() && !elem->themeInitialized()) {
+	if (!isLoading() && !isPasted() && !child->isPasted() && !child->isMoved()) {
 		// new child was added which might change the ranges and the axis tick labels.
 		// adjust the plot area padding if the axis label is outside of the plot area
 		if (rangeChanged)
@@ -2780,7 +2778,6 @@ void CartesianPlot::childAdded(const AbstractAspect* child) {
 			KConfig config;
 			const_cast<WorksheetElement*>(elem)->loadThemeConfig(config);
 		}
-		const_cast<WorksheetElement*>(elem)->setThemeInitialized(true);
 	}
 }
 
