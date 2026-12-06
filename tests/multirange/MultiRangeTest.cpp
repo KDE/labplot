@@ -678,7 +678,7 @@ void MultiRangeTest::shiftDown_SingleRange() {
 
 	CHECK_RANGE(p1, sinCurve, Dimension::X, 0., 1.);
 	CHECK_RANGE(p1, sinCurve, Dimension::Y, -1., 1.);
-	CHECK_RANGE(p1, tanCurve, Dimension::X, 0., 1.)
+	CHECK_RANGE(p1, tanCurve, Dimension::X, 0., 1.);
 	CHECK_RANGE(p1, tanCurve, Dimension::Y, -200., 300.); // shift
 	CHECK_RANGE(p1, logCurve, Dimension::X, 0., 100.);
 	CHECK_RANGE(p1, logCurve, Dimension::Y, -10., 6.);
