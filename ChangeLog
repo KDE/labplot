@@ -19,6 +19,21 @@ New features:
 		* Piecewise linear fit
 	* [time series analysis]
 		* seasonal decomposition with STL and MSTL methods
+	* [statistical analysis]
+		* One-Sample t-Test, Independent Two-Sample t-Test, Paired Two-Sample t-Test
+		* Mann-Whitney U Test
+		* Welch t-Test
+		* Wilcoxon Signed Rank Test
+		* One-Way ANOVA Test
+		* Kruskal-Wallis Test
+		* Log-Rank Test
+		* Friedman Test
+		* Chi-Square Independence Test
+		* Chi-Square Goodness of Fit Test
+		* One-Way ANOVA with Repeated Measures Test
+		* Mann-Kendall Test
+		* Wald-Wolfowitz Runs Test
+		* Ramirez-Runger Runs Test
 	* [spreadsheet]
 		* Zoom in the spreadsheet view (Ctrl+Mouse Wheel, Ctrl+Plus/Minus, slider in the status bar)
 		* allow to drop entire rows in the spreadsheet if the condition was met in the "Drop Values Dialog" for the selected columns
