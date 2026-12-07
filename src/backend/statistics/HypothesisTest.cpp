@@ -1072,7 +1072,7 @@ void HypothesisTestPrivate::performTwoSampleTTest(bool paired) {
 	}
 
 	double p = NAN;
-	int df = 0;
+	size_t df = 0;
 	double t = 0;
 	double pooledVariance = NAN;
 	double meanDifference = 0;

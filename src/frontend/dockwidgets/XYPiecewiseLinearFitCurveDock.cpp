@@ -108,8 +108,8 @@ void XYPiecewiseLinearFitCurveDock::initGeneralTab() {
 	uiGeneralTab.cbMethod->setCurrentIndex(static_cast<int>(m_fitData.changepointMethod));
 	uiGeneralTab.cbConnection->setCurrentIndex(static_cast<int>(m_fitData.connectionType));
 	uiGeneralTab.sbPenalty->setValue(m_fitData.penalty);
-	uiGeneralTab.sbMinSegmentSize->setValue(m_fitData.minSegmentSize);
-	uiGeneralTab.sbMaxChangepoints->setValue(m_fitData.maxChangepoints);
+	uiGeneralTab.sbMinSegmentSize->setValue(static_cast<int>(m_fitData.minSegmentSize));
+	uiGeneralTab.sbMaxChangepoints->setValue(static_cast<int>(m_fitData.maxChangepoints));
 	uiGeneralTab.chkAutoFitRange->setChecked(m_fitData.autoRange);
 
 	// Initialize range fields with data range

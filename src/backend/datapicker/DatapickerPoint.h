@@ -16,6 +16,8 @@
 
 #include <QGraphicsItem>
 
+class DatapickerPoint; // forward declaration for ErrorBarItem
+
 // TODO: own file
 class ErrorBarItem : public QObject, public QGraphicsRectItem {
 	Q_OBJECT
