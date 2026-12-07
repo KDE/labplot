@@ -1,14 +1,14 @@
 # Copyright (C) YEAR This_file_is_part_of_KDE
 # This file is distributed under the same license as the PACKAGE package.
-# SPDX-FileCopyrightText: 2014, 2015, 2018, 2019, 2022, 2023, 2024 Tommi Nieminen <translator@legisign.org>
+# SPDX-FileCopyrightText: 2014, 2015, 2018, 2019, 2022, 2023, 2024, 2026 Tommi Nieminen <translator@legisign.org>
 # Lasse Liehu <lasse.liehu@gmail.com>, 2014.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-06 01:00+0000\n"
-"PO-Revision-Date: 2024-11-15 10:08+0200\n"
+"POT-Creation-Date: 2026-12-07 00:55+0000\n"
+"PO-Revision-Date: 2026-11-09 12:17+0200\n"
 "Last-Translator: Tommi Nieminen <translator@legisign.org>\n"
 "Language-Team: Finnish <kde-i18n-doc@kde.org>\n"
 "Language: fi\n"
@@ -16,7 +16,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Lokalize 23.08.5\n"
+"X-Generator: Lokalize 25.04.0\n"
 
 #: src/backend/core/AbstractAspect.cpp:240
 #, fuzzy, kde-format
@@ -85,7 +85,7 @@ msgstr "Alemmas"
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2465
 #, kde-format
 msgid "%1: add %2"
-msgstr ""
+msgstr "%1: lisää %2"
 
 #: src/backend/core/AbstractAspect.cpp:565
 #: src/backend/core/AbstractAspect.cpp:608
@@ -111,7 +111,7 @@ msgstr "%1: lisää %2 rivi"
 #: src/backend/core/aspectcommands.h:102
 #, kde-format
 msgid "%1: remove %2"
-msgstr ""
+msgstr "%1: poista %2"
 
 #: src/backend/core/AbstractAspect.cpp:654
 #, fuzzy, kde-format
@@ -171,19 +171,19 @@ msgstr "toinen"
 #: src/frontend/spreadsheet/EquidistantValuesDialog.cpp:67
 #, kde-format
 msgid "Minutes"
-msgstr ""
+msgstr "Minuutit"
 
 #: src/backend/core/AbstractColumn.cpp:142
 #: src/frontend/spreadsheet/EquidistantValuesDialog.cpp:66
 #, kde-format
 msgid "Hours"
-msgstr ""
+msgstr "Tunnit"
 
 #: src/backend/core/AbstractColumn.cpp:144
 #: src/frontend/spreadsheet/EquidistantValuesDialog.cpp:65
 #, kde-format
 msgid "Days"
-msgstr ""
+msgstr "Päivät"
 
 #. i18n: ectx: property (text), widget (QRadioButton, rbNone)
 #: src/backend/core/AbstractColumn.cpp:160 src/backend/nsl/nsl_conv.c:22
@@ -649,7 +649,7 @@ msgstr "LabPlot2"
 #: src/backend/spreadsheet/Spreadsheet.cpp:249
 #, kde-format
 msgid "Used in Axes:"
-msgstr ""
+msgstr "Käytössä akseleilla:"
 
 #: src/backend/core/column/Column.cpp:1192
 #: src/backend/spreadsheet/Spreadsheet.cpp:270
@@ -810,7 +810,7 @@ msgstr "Avaa projekti"
 #: src/backend/core/Project.cpp:615
 #, kde-format
 msgid "Error when opening the project"
-msgstr ""
+msgstr "Virhe projektia avattaessa"
 
 #: src/backend/core/Project.cpp:635
 #, kde-format
@@ -1165,12 +1165,12 @@ msgstr ""
 #: src/backend/datasources/DatasetHandler.cpp:69
 #, kde-format
 msgid "The metadata file for the selected dataset is invalid."
-msgstr ""
+msgstr "Valitun tietojoukon metatietotiedosto on virheellinen."
 
 #: src/backend/datasources/DatasetHandler.cpp:167
 #, kde-format
 msgid "There is no download URL present in the metadata file!"
-msgstr ""
+msgstr "Metatietotiedostosta puuttuu latausverkko-osoite!"
 
 #: src/backend/datasources/DatasetHandler.cpp:200
 #, fuzzy, kde-format
@@ -1199,7 +1199,7 @@ msgstr "Ei voitu avata tiedostoa %1 luettavaksi."
 msgid ""
 "This option determines how the imported strings have to be converted to "
 "numbers."
-msgstr ""
+msgstr "Tämä valinta asettaa, miten tuodut merkkijonot muunnetaan luvuiksi."
 
 #: src/backend/datasources/filters/AbstractFileFilter.cpp:130
 #, kde-format
@@ -1209,6 +1209,10 @@ msgid ""
 "ul>For comma as the decimal separator, the valid number representations are:"
 "<ul><li>1234,56</li><li>1.234,56</li><li>etc.</li></ul>"
 msgstr ""
+"Kun desimaalierottimena käytetään pistettä, kelvolliset lukuesitysmuodot "
+"ovat:<ul><li>1234.56</li><li>1,234.56</li><li>jne.</li></ul>Kun "
+"desimaalierottimena on pilkku, kelvolliset muodot ovat:<ul><li>1234,56</"
+"li><li>1.234,56</li><li>jne.</li></ul>"
 
 #: src/backend/datasources/filters/AbstractFileFilter.cpp:146
 #, kde-format
@@ -1217,6 +1221,9 @@ msgid ""
 "calendar date, i.e. year, month, and day numbers in the Gregorian calendar "
 "and to time."
 msgstr ""
+"Tämä valinta asettaa, kuinka tuodut merkkijonot muunnetaan päivämääriksi, "
+"ts. vuosiksi, kuukausiksi ja päivänumeroiksi gregoriaanisessa kalenterissa, "
+"ja kellonajoiksi."
 
 #: src/backend/datasources/filters/AbstractFileFilter.cpp:152
 #, kde-format
@@ -1257,6 +1264,38 @@ msgid ""
 "Sunday</td></tr></table><br><br>In case the provided expression is empty, "
 "the format will be auto-detected."
 msgstr ""
+"Lausekkeet, joita voi käyttää muotoilujonon päivämääräosaan:"
+"<table><tr><td>d</td><td>päivä lukuna alkunollatta (1–31).</td></"
+"tr><tr><td>dd</td><td>päivä lukuna alkunollalla (01–31).</td></"
+"tr><tr><td>ddd</td><td>lyhennetty viikonpäivän nimi (esim. ”ma”–”su”). "
+"Käyttää järjestelmän maa-asetuksia.</td></tr><tr><td>dddd</td><td>täysi "
+"viikonpäivän nimi (esim. ”maanantai”–”sunnuntai”). Käyttää järjestelmän maa-"
+"asetuksia.</td></tr><tr><td>M</td><td>kuukausi lukuna alkunollatta (1–12).</"
+"td></tr><tr><td>MM</td><td>kuukausi lukuna alkunollalla (01–12).</td></"
+"tr><tr><td>MMM</td><td>lyhennetty kuukaudennimi (esim. ”tammi”–”joulu”). "
+"Käyttää järjestelmän maa-asetuksia.</td></tr><tr><td>MMMM</td><td>pitkä "
+"kuukaudennimi (esim. ”tammikuu”–”joulukuu”). Käyttää järjestelmän maa-"
+"asetuksia.</td></tr><tr><td>yy</td><td>vuosi kaksinumeroisena lukuna (00–99)."
+"</td></tr><tr><td>yyyy</td><td>vuosi nelinumeroisena lukuna. Jos vuosi on "
+"negatiivinen, lisätään etumerkki.</td></tr></table><br><br>Lausekkeet, joita "
+"voi käyttää muotoilujonon kellonaikaosaan:<table><tr><td>h</td><td>tunti "
+"alkunollatta (0–23 tai 1–12, jos 12-tuntinen kello)</td></tr><tr><td>hh</"
+"td><td>tunti alkunollalla (00–23 tai 01–12, jos 12-tuntinen kello)</td></"
+"tr><tr><td>H</td><td>tunti alkunollatta (0–23, vaikka käytettäisiin 12-"
+"tuntista kelloa)</td></tr><tr><td>HH</td><td>tunti alkunollalla (00–23, "
+"vaikka käytettäisiin 12-tuntista kelloa)</td></tr><tr><td>m</td><td>minuutit "
+"alkunollatta (0–59)</td></tr><tr><td>mm</td><td>minuutit alkunollalla (00–"
+"59)</td></tr><tr><td>s</td><td>sekunnit alkunollatta (0–59)</td></"
+"tr><tr><td>ss</td><td>sekunnit alkunollalla (00–59)</td></tr><tr><td>z</"
+"td><td>millisekunnit alkunollitta (0–999)</td></tr><tr><td>zzz</"
+"td><td>millisekunnit alkunollilla (000–999)</td></tr><tr><td>AP tai A</"
+"td><td>tulkitse 12-tuntiseksi kellonajaksi. AP:n on oltava joko ”AM” tai "
+"”PM”.</td></tr><tr><td>ap or a</td><td>tulkitse 12-tuntiseksi kellonajaksi. "
+"ap:n on oltava joko ”am” tai ”pm”.</td></tr></table><br><br>Esimerkkejä:"
+"<table><tr><td>dd.MM.yyyy</td><td>20.07.1969</td></tr><tr><td>ddd MMMM d yy</"
+"td><td>Sun July 20 69</td></tr><tr><td>'Viikonpäivä on' dddd</"
+"td><td>Viikonpäivä on Sunday</td></tr></table><br><br>Jos annettu lauseke on "
+"tyhjä, muoto tunnistetaan automaattisesti."
 
 #: src/backend/datasources/filters/AsciiFilter.cpp:292
 #: src/backend/datasources/filters/ParquetFilter.cpp:76
@@ -2470,10 +2509,9 @@ msgid "Unsupported file format."
 msgstr "Tietolähteen tyyppi"
 
 #: src/backend/datasources/filters/ParquetFilter.cpp:400
-#, fuzzy, kde-format
-#| msgid "No data to import."
+#, kde-format
 msgid "The file has no data to import."
-msgstr "Ei tuotavaa tietoa."
+msgstr "Tiedostossa ei ole tuotavaa dataa."
 
 #: src/backend/datasources/filters/QJsonModel.cpp:135
 #: src/frontend/widgets/FITSHeaderEditWidget.cpp:62
@@ -2604,7 +2642,7 @@ msgstr "Valittu muuttujan nimi"
 #: src/backend/datasources/filters/ROOTFilter.cpp:165
 #, kde-format
 msgid "Unsupported file type, neither histogram no tree."
-msgstr ""
+msgstr "Ei-tuettu tiedostotyyppi: ei histogrammi eikä puu."
 
 #: src/backend/datasources/filters/ROOTFilter.cpp:1531
 #, kde-format
@@ -2644,7 +2682,7 @@ msgstr "Tiedoston tyyppi: %1"
 #: src/backend/datasources/filters/ROOTFilter.cpp:1555
 #, kde-format
 msgid "Compression level and algorithm: %1"
-msgstr ""
+msgstr "Pakkaustaso ja -algoritmi: %1"
 
 #: src/backend/datasources/filters/ROOTFilter.cpp:1560
 #, kde-format
@@ -2696,12 +2734,12 @@ msgstr "Tiedoston tyyppi: %1"
 #: src/backend/datasources/filters/VectorBLFFilter.cpp:187
 #, kde-format
 msgid "Big Endian not supported. CAN id: %1."
-msgstr ""
+msgstr "Big Endian -muotoa ei tueta. CAN-tunniste: %1."
 
 #: src/backend/datasources/filters/VectorBLFFilter.cpp:190
 #, kde-format
 msgid "Message too long. CAN id: %1."
-msgstr ""
+msgstr "Liian pitkä viesti. CAN-tunniste: %1"
 
 #: src/backend/datasources/filters/VectorBLFFilter.cpp:193
 #, fuzzy, kde-format
@@ -2724,7 +2762,7 @@ msgstr "Näytä asetukset"
 #: src/backend/datasources/filters/VectorBLFFilter.cpp:202
 #, kde-format
 msgid "No DBC parser installed."
-msgstr ""
+msgstr "DBC-jäsennintä ei ole asennettu."
 
 #: src/backend/datasources/filters/VectorBLFFilter.cpp:205
 #, fuzzy, kde-format
@@ -2810,17 +2848,17 @@ msgstr "Sattui virhe."
 #: src/backend/datasources/LiveDataSource.cpp:763
 #, kde-format
 msgid "The following error occurred: %1."
-msgstr ""
+msgstr "Tapahtui seuraava virhe: %1"
 
 #: src/backend/datasources/LiveDataSource.cpp:774
 #, kde-format
 msgid "Serial Port Error"
-msgstr ""
+msgstr "Sarjaporttivirhe"
 
 #: src/backend/datasources/MQTTTopic.cpp:45
 #, kde-format
 msgid "%1 %2"
-msgstr ""
+msgstr "%1 %2"
 
 #: src/backend/datasources/MQTTTopic.cpp:128
 #, fuzzy, kde-format
@@ -2886,7 +2924,7 @@ msgstr "Anglosaksiset yksiköt"
 #: src/backend/gsl/constants.cpp:29
 #, kde-format
 msgid "Speed and Nautical Units"
-msgstr ""
+msgstr "Nopeus ja merenkulkuyksiköt"
 
 #: src/backend/gsl/constants.cpp:31
 #, kde-format
@@ -2916,7 +2954,7 @@ msgstr "Paine"
 #: src/backend/gsl/constants.cpp:41
 #, kde-format
 msgid "Viscosity"
-msgstr ""
+msgstr "Viskositeetti"
 
 #: src/backend/gsl/constants.cpp:43
 #, kde-format
@@ -2942,7 +2980,7 @@ msgstr "Vakiot"
 #: src/backend/gsl/constants.cpp:63
 #, kde-format
 msgid "RAND_MAX"
-msgstr ""
+msgstr "RAND_MAX"
 
 #. i18n("Mathematical constants"));
 #: src/backend/gsl/constants.cpp:66
@@ -4150,7 +4188,7 @@ msgstr "Summa"
 #: src/frontend/ui/mqttwillsettingswidget.ui:31
 #, kde-format
 msgid "Minimum"
-msgstr ""
+msgstr "Minimi"
 
 #. i18n: ectx: property (text), item, widget (QListWidget, lwWillStatistics)
 #. i18n: ectx: property (text), widget (QCheckBox, cbMaximum)
@@ -4166,7 +4204,7 @@ msgstr ""
 #: src/frontend/ui/mqttwillsettingswidget.ui:42
 #, kde-format
 msgid "Maximum"
-msgstr ""
+msgstr "Maksimi"
 
 #. i18n: ectx: property (text), item, widget (QListWidget, lwWillStatistics)
 #. i18n: ectx: property (text), widget (QCheckBox, cbArithmeticMean)
@@ -4175,7 +4213,7 @@ msgstr ""
 #: src/frontend/ui/mqttwillsettingswidget.ui:53
 #, kde-format
 msgid "Arithmetic mean"
-msgstr ""
+msgstr "Aritmeettinen keskiarvo"
 
 #. i18n: ectx: property (text), item, widget (QListWidget, lwWillStatistics)
 #. i18n: ectx: property (text), widget (QRadioButton, rbMedian)
@@ -4468,7 +4506,7 @@ msgstr "Pyöristä lähimpään kokonaislukuun"
 #: src/backend/gsl/functions.cpp:332
 #, kde-format
 msgid "Round to y decimal places"
-msgstr ""
+msgstr "Pyöritä y desimaaliin"
 
 #: src/backend/gsl/functions.cpp:346
 #, fuzzy, kde-format
@@ -4479,7 +4517,7 @@ msgstr "Suurempi kuin"
 #: src/backend/gsl/functions.cpp:347
 #, kde-format
 msgid "lessThan"
-msgstr ""
+msgstr "pienempiKuin"
 
 #: src/backend/gsl/functions.cpp:348
 #, fuzzy, kde-format
@@ -8860,17 +8898,17 @@ msgstr ""
 #: src/backend/statistics/HypothesisTest.cpp:617
 #, kde-format
 msgid "At least two columns are required."
-msgstr ""
+msgstr "Vähintään kaksi saraketta vaaditaan."
 
 #: src/backend/statistics/HypothesisTest.cpp:621
 #, kde-format
 msgid "Column '%1' requires at least %2 samples."
-msgstr ""
+msgstr "Sarake ”%1” vaatii vähintään %2 näytettä."
 
 #: src/backend/statistics/HypothesisTest.cpp:625
 #, kde-format
 msgid "The size of each sample must be equal."
-msgstr ""
+msgstr "Kunkin näytteen koon tulee olla samat."
 
 #: src/backend/statistics/HypothesisTest.cpp:629
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:82
@@ -8882,12 +8920,12 @@ msgstr "Keskihajonta"
 #: src/backend/statistics/HypothesisTest.cpp:644
 #, kde-format
 msgid "Null Hypothesis"
-msgstr ""
+msgstr "Nollahypoteesi"
 
 #: src/backend/statistics/HypothesisTest.cpp:645
 #, kde-format
 msgid "Alternate Hypothesis"
-msgstr ""
+msgstr "Vaihtoehtoinen hypoteesi"
 
 #: src/backend/statistics/HypothesisTest.cpp:647
 #, fuzzy, kde-format
@@ -8904,7 +8942,7 @@ msgstr "Tilastot"
 #: src/backend/statistics/HypothesisTest.cpp:648
 #, kde-format
 msgid "Significance Level"
-msgstr ""
+msgstr "Merkitsevyystaso"
 
 #: src/backend/statistics/HypothesisTest.cpp:649
 #, fuzzy, kde-format
@@ -9176,7 +9214,7 @@ msgstr ""
 #: src/backend/statistics/HypothesisTest.cpp:712
 #, kde-format
 msgid "Kendall's Tau"
-msgstr ""
+msgstr "Kendallin tau"
 
 #: src/backend/statistics/HypothesisTest.cpp:713
 #, kde-format
@@ -10020,268 +10058,268 @@ msgstr "Tyyli"
 msgid "Color"
 msgstr "Väri"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:557
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:556
 #, fuzzy, kde-format
 #| msgid "%1: set rotation angle"
 msgid "%1: set axis range type"
 msgstr "%1: aseta kiertokulma"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:582
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:581
 #: src/frontend/dockwidgets/AxisDock.cpp:680
 #, kde-format
 msgid "%1: set axis orientation"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:589
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:588
 #, kde-format
 msgid "%1: set axis position"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:597
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:596
 #, kde-format
 msgid "%1: set axis offset"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:612
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:611
 #, fuzzy, kde-format
 #| msgid "%1: set rotation angle"
 msgid "%1: set axis range"
 msgstr "%1: aseta kiertokulma"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:647
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:646
 #, fuzzy, kde-format
 #| msgid "%1: set rotation angle"
 msgid "%1: set range scale"
 msgstr "%1: aseta kiertokulma"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:654
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:653
 #, fuzzy, kde-format
 #| msgid "%1: set visible"
 msgid "%1: set scale"
 msgstr "%1: aseta näkyväksi"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:661
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:660
 #, fuzzy, kde-format
 #| msgid "%1: set major grid style"
 msgid "%1: set major tick start type"
 msgstr "%1: aseta pääruudukon tyyli"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:668
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:667
 #, fuzzy, kde-format
 #| msgid "%1: set major grid style"
 msgid "%1: set major tick start offset"
 msgstr "%1: aseta pääruudukon tyyli"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:676
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:675
 #, fuzzy, kde-format
 #| msgid "%1: set major grid style"
 msgid "%1: set major tick start value"
 msgstr "%1: aseta pääruudukon tyyli"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:688
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:687
 #, kde-format
 msgid "%1: set axis scaling factor"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:697
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:696
 #, kde-format
 msgid "%1: set axis zero offset"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:703
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:702
 #, kde-format
 msgid "%1: show scale and offset"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:710
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:709
 #, fuzzy, kde-format
 #| msgid "%1: set position"
 msgid "%1: set axis logical position"
 msgstr "%1: aseta sijainti"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:718
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:725
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:717
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:724
 #, kde-format
 msgid "%1: set title offset"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:733
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:732
 #, kde-format
 msgid "%1: set arrow type"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:740
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:739
 #, kde-format
 msgid "%1: set arrow position"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:747
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:746
 #, kde-format
 msgid "%1: set arrow size"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:755
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:754
 #, kde-format
 msgid "%1: set major ticks direction"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:762
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:761
 #, kde-format
 msgid "%1: set major ticks type"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:770
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:769
 #, kde-format
 msgid "%1: enable/disable major automatic tick numbers"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:773
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:788
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:772
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:787
 #, kde-format
 msgid "%1: set the total number of the major ticks"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:811
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:810
 #, kde-format
 msgid "%1: set the spacing of the major ticks"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:818
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:817
 #, kde-format
 msgid "%1: assign major ticks' values"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:832
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:831
 #, kde-format
 msgid "%1: set major ticks length"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:840
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:839
 #, kde-format
 msgid "%1: set minor ticks direction"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:847
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:846
 #, kde-format
 msgid "%1: set minor ticks type"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:855
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:854
 #, kde-format
 msgid "%1: enable/disable minor automatic tick numbers"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:858
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:869
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:857
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:868
 #, kde-format
 msgid "%1: set the total number of the minor ticks"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:870
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:869
 #, kde-format
 msgid "%1: disable major automatic tick numbers"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:902
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:901
 #, kde-format
 msgid "%1: set the spacing of the minor ticks"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:909
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:908
 #, kde-format
 msgid "%1: assign minor ticks' values"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:923
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:922
 #, kde-format
 msgid "%1: set minor ticks length"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:932
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:931
 #, kde-format
 msgid "%1: set labels format"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:939
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:938
 #, fuzzy, kde-format
 #| msgid "%1: set date-time format to %2"
 msgid "%1: set labels format automatic"
 msgstr "%1: aseta päiväyksen ja ajan muodoksi %2"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:946
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:953
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:945
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:952
 #: src/backend/worksheet/plots/cartesian/ProcessBehaviorChart.cpp:638
 #: src/backend/worksheet/plots/cartesian/ProcessBehaviorChart.cpp:645
 #, kde-format
 msgid "%1: set labels precision"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:960
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:959
 #, fuzzy, kde-format
 #| msgid "%1: set date-time format to %2"
 msgid "%1: set labels datetime format"
 msgstr "%1: aseta päiväyksen ja ajan muodoksi %2"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:967
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:966
 #, kde-format
 msgid "%1: set labels position"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:974
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:973
 #, kde-format
 msgid "%1: set label offset"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:981
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:980
 #, kde-format
 msgid "%1: set label rotation angle"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:988
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:987
 #, fuzzy, kde-format
 #| msgid "%1: set background image"
 msgid "%1: set labels text type"
 msgstr "%1: aseta taustakuva"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:995
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:994
 #, fuzzy, kde-format
 #| msgid "%1: insert empty columns"
 msgid "%1: set labels text column"
 msgstr "%1: lisää tyhjiä sarakkeita"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:1009
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:1008
 #, kde-format
 msgid "%1: set label color"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:1016
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:1015
 #, kde-format
 msgid "%1: set label font"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:1023
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:1022
 #, fuzzy, kde-format
 #| msgid "%1: set background image"
 msgid "%1: set labels background type"
 msgstr "%1: aseta taustakuva"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:1030
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:1029
 #, fuzzy, kde-format
 #| msgid "%1: set background first color"
 msgid "%1: set label background color"
 msgstr "%1: aseta ensimmäinen taustaväri"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:1037
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:1036
 #, kde-format
 msgid "%1: set label prefix"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:1044
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:1043
 #, kde-format
 msgid "%1: set label suffix"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:1051
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:1050
 #, kde-format
 msgid "%1: set labels opacity"
 msgstr ""
@@ -11154,7 +11192,7 @@ msgstr "Tekstikenttä"
 #: src/frontend/worksheet/WorksheetView.cpp:1356
 #, kde-format
 msgid "text"
-msgstr ""
+msgstr "teksti"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2505
 #, fuzzy, kde-format
@@ -11208,7 +11246,7 @@ msgstr "%1: %2 %3"
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4381
 #, kde-format
 msgid "Not inside of the bounding rect"
-msgstr ""
+msgstr "Ei rajaavassa nelikulmiossa"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4505
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4526
@@ -12264,7 +12302,7 @@ msgstr ""
 #: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1862
 #, kde-format
 msgid "MODEL"
-msgstr ""
+msgstr "MALLI"
 
 #: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1866
 #, kde-format
@@ -12274,12 +12312,12 @@ msgstr "Aste"
 #: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1871
 #, kde-format
 msgid "Peaks"
-msgstr ""
+msgstr "Huiput"
 
 #: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1890
 #, kde-format
 msgid "PARAMETERS"
-msgstr ""
+msgstr "PARAMETRIT"
 
 #: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1895
 #: src/frontend/dockwidgets/XYFitCurveDock.cpp:412
@@ -12310,7 +12348,7 @@ msgstr "Potenssi"
 #: src/frontend/dockwidgets/XYFitCurveDock.cpp:412
 #, kde-format
 msgid "Upper"
-msgstr ""
+msgstr "Ylempi"
 
 #: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1962
 #, kde-format
@@ -12465,22 +12503,22 @@ msgstr ""
 #: src/backend/worksheet/plots/cartesian/XYFunctionCurve.cpp:337
 #, kde-format
 msgid "Curve '%1' not valid"
-msgstr ""
+msgstr "Käyrä ”%1” ei ole kelvollinen"
 
 #: src/backend/worksheet/plots/cartesian/XYFunctionCurve.cpp:339
 #, kde-format
 msgid "xColumn of curve '%1' not valid"
-msgstr ""
+msgstr "Käyrän ”%1” x-sarake ei ole kelvollinen"
 
 #: src/backend/worksheet/plots/cartesian/XYFunctionCurve.cpp:341
 #, kde-format
 msgid "yColumn of curve '%1' not valid"
-msgstr ""
+msgstr "Käyrän ”%1” y-sarake ei ole kelvollinen"
 
 #: src/backend/worksheet/plots/cartesian/XYFunctionCurve.cpp:343
 #, kde-format
 msgid "Number of x and y values do not match for curve '%1'"
-msgstr ""
+msgstr "Jotkin x- ja y-arvot eivät vastaa käyrää ”%1”"
 
 #: src/backend/worksheet/plots/cartesian/XYHilbertTransformCurve.cpp:62
 #, kde-format
@@ -12510,7 +12548,7 @@ msgstr ""
 #: src/backend/worksheet/plots/cartesian/XYInterpolationCurve.cpp:136
 #, kde-format
 msgid "Not enough data points available."
-msgstr ""
+msgstr "Datapisteitä ei ole tarpeeksi."
 
 #: src/backend/worksheet/plots/cartesian/XYInterpolationCurve.cpp:150
 #, kde-format
@@ -12638,7 +12676,7 @@ msgstr ""
 #: src/backend/worksheet/plots/cartesian/XYSmoothCurve.cpp:142
 #, kde-format
 msgid "Smoothing requires at least 2 points, only %1 provided."
-msgstr ""
+msgstr "Tasoitus vaatii vähintään 2 pistettä, %1 annettu."
 
 #: src/backend/worksheet/TextLabel.cpp:318
 #: src/backend/worksheet/TextLabel.cpp:333
@@ -12647,7 +12685,7 @@ msgstr ""
 #: src/backend/worksheet/TextLabel.cpp:351
 #, kde-format
 msgid "%1: set label text"
-msgstr ""
+msgstr "%1: aseta selitteen teksti"
 
 #: src/backend/worksheet/TextLabel.cpp:394
 #, kde-format
@@ -12722,12 +12760,12 @@ msgstr "Käyrät"
 #: src/backend/worksheet/WorksheetElement.cpp:151
 #, kde-format
 msgid "%1: lock"
-msgstr ""
+msgstr "%1: lukitse"
 
 #: src/backend/worksheet/WorksheetElement.cpp:151
 #, kde-format
 msgid "%1: unlock"
-msgstr ""
+msgstr "%1: avaa lukitus"
 
 #. i18n: ectx: property (text), widget (QCheckBox, chbVisible)
 #. i18n: ectx: property (text), widget (QCheckBox, chkVisible)
@@ -12818,12 +12856,12 @@ msgstr "%1: aseta looginen sijainti"
 #: src/frontend/AboutDialog.cpp:96
 #, kde-format
 msgid "What's new"
-msgstr ""
+msgstr "Mitä uutta"
 
 #: src/frontend/AboutDialog.cpp:102
 #, kde-format
 msgid "Copy Environment"
-msgstr ""
+msgstr "Kopioi ympäristö"
 
 #: src/frontend/AboutDialog.cpp:107
 #, fuzzy, kde-format
@@ -12834,7 +12872,7 @@ msgstr "Valinta"
 #: src/frontend/AboutDialog.cpp:111
 #, kde-format
 msgid "Donate"
-msgstr ""
+msgstr "Lahjoita"
 
 #: src/frontend/AboutDialog.cpp:127
 #, fuzzy, kde-format
@@ -12851,7 +12889,7 @@ msgstr "Labplotin versio"
 #: src/frontend/AboutDialog.cpp:155
 #, kde-format
 msgid "Debug build"
-msgstr ""
+msgstr "Virheenpaikannuskooste"
 
 #: src/frontend/AboutDialog.cpp:191
 #, fuzzy, kde-format
@@ -12893,7 +12931,7 @@ msgstr "Ydin: "
 #: src/frontend/AboutDialog.cpp:204
 #, kde-format
 msgid "Visit website:"
-msgstr ""
+msgstr "Käy sivustolla:"
 
 #: src/frontend/AboutDialog.cpp:206
 #, kde-format
@@ -12903,7 +12941,7 @@ msgstr ""
 #: src/frontend/AboutDialog.cpp:207
 #, kde-format
 msgid "Discuss on Mastodon:"
-msgstr ""
+msgstr "Keskustele Mastodonissa:"
 
 #: src/frontend/AboutDialog.cpp:208
 #, fuzzy, kde-format
@@ -12915,12 +12953,12 @@ msgstr "Kehittäjä"
 #: src/frontend/AboutDialog.cpp:209
 #, kde-format
 msgid "Please report bugs to:"
-msgstr ""
+msgstr "Ilmoita ohjelmavirheistä:"
 
 #: src/frontend/AboutDialog.cpp:210
 #, kde-format
 msgid "Partly funded by:"
-msgstr ""
+msgstr "Osittain rahoittanut:"
 
 #: src/frontend/AboutDialog.cpp:221 src/frontend/AboutDialog.cpp:393
 #: src/frontend/AboutDialog.cpp:394 src/frontend/SettingsScriptingPage.cpp:94
@@ -12932,7 +12970,7 @@ msgstr "ei arvoja"
 #: src/frontend/AboutDialog.cpp:227
 #, kde-format
 msgid "Python scripting support"
-msgstr ""
+msgstr "Python-skriptituki"
 
 #: src/frontend/AboutDialog.cpp:233
 #, fuzzy, kde-format
@@ -12955,7 +12993,7 @@ msgstr ""
 #: src/frontend/AboutDialog.cpp:251
 #, kde-format
 msgid "C++ library for linear algebra"
-msgstr ""
+msgstr "Lineaarialgebran C++-kirjasto"
 
 #: src/frontend/AboutDialog.cpp:257
 #, fuzzy, kde-format
@@ -13023,7 +13061,7 @@ msgstr "Vie laskentataulukko"
 #: src/frontend/AboutDialog.cpp:318
 #, kde-format
 msgid "PDF rendering library"
-msgstr ""
+msgstr "PDF-hahmonnuskirjasto"
 
 #: src/frontend/AboutDialog.cpp:324
 #, kde-format
@@ -13043,17 +13081,17 @@ msgstr ""
 #: src/frontend/AboutDialog.cpp:337
 #, kde-format
 msgid "Serial port functionality support"
-msgstr ""
+msgstr "Sarjaporttitoiminnallisuuden tuki"
 
 #: src/frontend/AboutDialog.cpp:343
 #, kde-format
 msgid "SVG export support"
-msgstr ""
+msgstr "SVG-vientituki"
 
 #: src/frontend/AboutDialog.cpp:349
 #, kde-format
 msgid "Import Excel xlsx files"
-msgstr ""
+msgstr "Tuo Excelin .xlsx-tiedostoja"
 
 #: src/frontend/AboutDialog.cpp:355
 #, kde-format
@@ -13063,12 +13101,12 @@ msgstr ""
 #: src/frontend/AboutDialog.cpp:361
 #, kde-format
 msgid "Binary Log File (BLF) file support"
-msgstr ""
+msgstr "Binaarilokitiedostojen (BLF) tuki"
 
 #: src/frontend/AboutDialog.cpp:367
 #, kde-format
 msgid "Apache Parquet, Arrow IPC (Feather) and Apache ORC file support"
-msgstr ""
+msgstr "Apache Parquet-, Arrow IPC (Feather)- ja Apache ORC -tiedostojen tuki"
 
 #: src/frontend/AboutDialog.cpp:370 src/frontend/AboutDialog.cpp:395
 #, kde-format
@@ -13090,12 +13128,12 @@ msgstr "Kommentti:"
 #: src/frontend/AboutDialog.cpp:390
 #, kde-format
 msgid "Qt"
-msgstr ""
+msgstr "Qt"
 
 #: src/frontend/AboutDialog.cpp:391
 #, kde-format
 msgid "KDE Frameworks"
-msgstr ""
+msgstr "KDE Frameworks"
 
 #: src/frontend/AboutDialog.cpp:406
 #, kde-format
@@ -13209,7 +13247,7 @@ msgstr ""
 #: src/frontend/ActionsManager.cpp:292
 #, kde-format
 msgid "Import data from a regular file"
-msgstr ""
+msgstr "Tuo data tavallisesta tiedostosta"
 
 #: src/frontend/ActionsManager.cpp:297
 #, fuzzy, kde-format
@@ -13220,7 +13258,7 @@ msgstr "Tiedostosta…"
 #: src/frontend/ActionsManager.cpp:299
 #, kde-format
 msgid "Import multiple files from a directory"
-msgstr ""
+msgstr "Tuo kansioita useita tiedostoja"
 
 #: src/frontend/ActionsManager.cpp:304
 #, fuzzy, kde-format
@@ -13237,7 +13275,7 @@ msgstr "Tuo kohteeseen"
 #: src/frontend/ActionsManager.cpp:310
 #, kde-format
 msgid "Import data from a SQL database"
-msgstr ""
+msgstr "Tuo data SQL-tietokannasta"
 
 #: src/frontend/ActionsManager.cpp:314
 #, fuzzy, kde-format
@@ -13287,7 +13325,7 @@ msgstr "Vie valittu alkio"
 #: src/frontend/ActionsManager.cpp:1422
 #, kde-format
 msgid "Share"
-msgstr ""
+msgstr "Jaa"
 
 #: src/frontend/ActionsManager.cpp:374
 #, kde-format
@@ -13402,7 +13440,7 @@ msgstr ""
 #: src/frontend/ActionsManager.cpp:518
 #, kde-format
 msgid "What's New"
-msgstr ""
+msgstr "Mikä on uutta"
 
 #: src/frontend/ActionsManager.cpp:547
 #, fuzzy, kde-format
@@ -13822,7 +13860,7 @@ msgstr "Jatka lukemista"
 #: src/frontend/dockwidgets/LiveDataDock.cpp:240
 #, kde-format
 msgid "Pause Reading"
-msgstr ""
+msgstr "Keskeytä lukeminen"
 
 #: src/frontend/CLIProcessor.cpp:106
 #, fuzzy, kde-format
@@ -13845,23 +13883,23 @@ msgstr "älä näytä tervetuloikkunaa"
 #: src/frontend/CLIProcessor.cpp:265
 #, kde-format
 msgid "Start in presenter mode (GUI mode only)."
-msgstr ""
+msgstr "Aloita esitystilassa (vain GUI)."
 
 #: src/frontend/CLIProcessor.cpp:266
 #, kde-format
 msgid "Input data file (CSV, HDF5, etc.) or project file (.lml)."
-msgstr ""
+msgstr "Syötedata- (CSV, HDF5 tms.) tai projektitiedosto (.lml)."
 
 #: src/frontend/CLIProcessor.cpp:266 src/frontend/CLIProcessor.cpp:267
 #: src/frontend/CLIProcessor.cpp:274
 #, kde-format
 msgid "file"
-msgstr ""
+msgstr "tiedosto"
 
 #: src/frontend/CLIProcessor.cpp:267
 #, kde-format
 msgid "Output file for export (PDF, PNG, SVG, EPS)."
-msgstr ""
+msgstr "Vietävä tulostiedosto (PDF, PNG, SVG, EPS)."
 
 #: src/frontend/CLIProcessor.cpp:268
 #, kde-format
@@ -13869,6 +13907,8 @@ msgid ""
 "Output format: pdf, png, svg, or eps (auto-detected from output extension if "
 "not specified)."
 msgstr ""
+"Tulosmuoto: pdf, png, svg tai eps (tunnistetaan automaattisesti "
+"tiedostopäätteestä, ellei muuten määritetty)."
 
 #: src/frontend/CLIProcessor.cpp:268
 #, fuzzy, kde-format
@@ -13952,13 +13992,13 @@ msgstr "Vie tiedostoon"
 #, kde-format
 msgctxt "@title:window"
 msgid "Color Maps Browser"
-msgstr ""
+msgstr "Värikarttaselain"
 
 #: src/frontend/colormaps/ColorMapsWidget.cpp:37
 #: src/frontend/examples/ExamplesWidget.cpp:31
 #, kde-format
 msgid "Switch between icon and list views"
-msgstr ""
+msgstr "Vaihda kuvake- ja luettelonäkymien välillä"
 
 #: src/frontend/colormaps/ColorMapsWidget.cpp:51
 #: src/frontend/datasources/ImportDatasetWidget.cpp:52
@@ -14019,7 +14059,7 @@ msgstr "Näkymä"
 #: src/frontend/colormaps/ColorMapsWidget.cpp:234
 #, kde-format
 msgid "List View with Details"
-msgstr ""
+msgstr "Yksityiskohtainen luettelonäkymä"
 
 #: src/frontend/colormaps/ColorMapsWidget.cpp:308
 #: src/frontend/dockwidgets/CursorDock.cpp:148
@@ -14186,7 +14226,7 @@ msgstr "LabPlot2"
 #: src/frontend/spreadsheet/ExportSpreadsheetDialog.cpp:73
 #, kde-format
 msgid "Comma ','"
-msgstr ""
+msgstr "Pilkku ”,”"
 
 #: src/frontend/datasources/AsciiOptionsWidget.cpp:53
 #, kde-format
@@ -14279,7 +14319,7 @@ msgstr ""
 #: src/frontend/datasources/CANOptionsWidget.cpp:14
 #, kde-format
 msgid "Use previous value"
-msgstr ""
+msgstr "Käytä edellistä arvoa"
 
 #: src/frontend/datasources/DatabaseManagerDialog.cpp:31
 #, fuzzy, kde-format
@@ -14718,10 +14758,9 @@ msgid "Select a data container where the data has to be imported into."
 msgstr ""
 
 #: src/frontend/datasources/ImportFileDialog.cpp:428
-#, fuzzy, kde-format
-#| msgid "No data to import."
+#, kde-format
 msgid "No file provided for import."
-msgstr "Ei tuotavaa tietoa."
+msgstr "Tuotavaa tiedostoa ei annettu."
 
 #: src/frontend/datasources/ImportFileDialog.cpp:453
 #, fuzzy, kde-format
@@ -14732,13 +14771,15 @@ msgstr "Projektitiedosto %1 on jo avattu."
 #: src/frontend/datasources/ImportFileDialog.cpp:473
 #, kde-format
 msgid "Could not connect to the provided local socket. Error: %1."
-msgstr ""
+msgstr "Annettuun paikalliseen pistokkeeseen ei voitu yhdistää. Virhe: %1."
 
 #: src/frontend/datasources/ImportFileDialog.cpp:477
 #, kde-format
 msgid ""
 "Could not connect to the provided local socket. The socket does not exist."
 msgstr ""
+"Annettuun paikalliseen pistokkeeseen ei voitu yhdistää. Pistoketta ei ole "
+"olemassa."
 
 #: src/frontend/datasources/ImportFileDialog.cpp:492
 #, fuzzy, kde-format
@@ -14750,7 +14791,7 @@ msgstr "Avaaminen epäonnistui"
 #: src/frontend/datasources/ImportFileDialog.cpp:516
 #, kde-format
 msgid "Either the host name or the port number is missing."
-msgstr ""
+msgstr "Joko konenimi tai portin numero puuttuu."
 
 #: src/frontend/datasources/ImportFileDialog.cpp:512
 #, fuzzy, kde-format
@@ -14761,7 +14802,7 @@ msgstr "Avaaminen epäonnistui"
 #: src/frontend/datasources/ImportFileDialog.cpp:544
 #, kde-format
 msgid "Serial port number is missing."
-msgstr ""
+msgstr "Sarjaportin numero puuttuu."
 
 #: src/frontend/datasources/ImportFileDialog.cpp:556
 #, kde-format
@@ -14785,7 +14826,7 @@ msgstr "Luetaan binaaridataa…"
 #: src/frontend/datasources/ImportFileWidget.cpp:117
 #, kde-format
 msgid "Excel 2007+ (XSLX)"
-msgstr ""
+msgstr "Excel 2007+ (XSLX)"
 
 #: src/frontend/datasources/ImportFileWidget.cpp:120
 #, fuzzy, kde-format
@@ -14850,17 +14891,17 @@ msgstr "Data:"
 #: src/frontend/datasources/ImportFileWidget.cpp:149
 #, kde-format
 msgid "Apache Parquet"
-msgstr ""
+msgstr "Apache Parquet"
 
 #: src/frontend/datasources/ImportFileWidget.cpp:150
 #, kde-format
 msgid "Arrow IPC (Feather)"
-msgstr ""
+msgstr "Arrow IPC (Feather)"
 
 #: src/frontend/datasources/ImportFileWidget.cpp:152
 #, kde-format
 msgid "Apache ORC"
-msgstr ""
+msgstr "Apache ORC"
 
 #: src/frontend/datasources/ImportFileWidget.cpp:162
 #, fuzzy, kde-format
@@ -15015,7 +15056,7 @@ msgstr "Valitse kuvatiedosto"
 #: src/frontend/datasources/ImportFileWidget.cpp:1112
 #, kde-format
 msgid "DBC file (*.dbc)"
-msgstr ""
+msgstr "DBC-tiedosto (*.dbc)"
 
 #: src/frontend/datasources/ImportFileWidget.cpp:1199
 #, kde-format
@@ -15028,6 +15069,7 @@ msgstr ""
 msgid ""
 "LabPlot Project files need to be opened with \"Import -> LabPlot Project\"!"
 msgstr ""
+"LabPlot-projektitiedostot tulee avata kohdasta ”Tuo → LabPlot-projekti”!"
 
 #. i18n: ectx: attribute (title), widget (QWidget, tabDataFormat)
 #: src/frontend/datasources/ImportFileWidget.cpp:1350
@@ -15178,7 +15220,7 @@ msgstr[1] "%1 ctavua"
 #: src/frontend/datasources/ImportFileWidget.cpp:1747
 #, kde-format
 msgid "SHA-256: %1"
-msgstr ""
+msgstr "SHA-256: %1"
 
 #: src/frontend/datasources/ImportFileWidget.cpp:1750
 #: src/frontend/datasources/ImportFileWidget.cpp:1842
@@ -15238,7 +15280,7 @@ msgstr "Avaaminen epäonnistui"
 #: src/frontend/datasources/ImportFileWidget.cpp:2024
 #, kde-format
 msgid "Socket operation timed out."
-msgstr ""
+msgstr "Pistoketoimenpiteen aikakatkaisu."
 
 #: src/frontend/datasources/ImportFileWidget.cpp:2009
 #, kde-format
@@ -15363,17 +15405,17 @@ msgstr "Tuo kohteeseen"
 #: src/frontend/datasources/ImportKaggleDatasetWidget.cpp:41
 #, kde-format
 msgid "Show previous datasets"
-msgstr ""
+msgstr "Näytä edelliset tietojoukot"
 
 #: src/frontend/datasources/ImportKaggleDatasetWidget.cpp:42
 #, kde-format
 msgid "Show next datasets"
-msgstr ""
+msgstr "Näytä seuraavat tietojoukot"
 
 #: src/frontend/datasources/ImportKaggleDatasetWidget.cpp:43
 #, kde-format
 msgid "Download the current dataset for preview and import"
-msgstr ""
+msgstr "Lataa nykyinen tietojoukko esikatselua ja tuontia varten"
 
 #. i18n: ectx: property (text), widget (QLabel, lCategories)
 #: src/frontend/datasources/ImportKaggleDatasetWidget.cpp:131

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: labplot\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-06 01:00+0000\n"
+"POT-Creation-Date: 2026-12-07 00:55+0000\n"
 "PO-Revision-Date: 2026-03-15 15:36+0000\n"
 "Last-Translator: Aindriú Mac Giolla Eoin <aindriu80@yahoo.com>\n"
 "Language-Team: Irish <http://weblate.amgelocalnet.duckdns.org/projects/kde-"
@@ -9608,254 +9608,254 @@ msgstr "Style"
 msgid "Color"
 msgstr "Dath"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:557
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:556
 #, kde-format
 msgid "%1: set axis range type"
 msgstr "%1: socraigh cineál raoin ais"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:582
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:581
 #: src/frontend/dockwidgets/AxisDock.cpp:680
 #, kde-format
 msgid "%1: set axis orientation"
 msgstr "%1: socraigh treoshuíomh ais"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:589
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:588
 #, kde-format
 msgid "%1: set axis position"
 msgstr "%1: socraigh suíomh an ais"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:597
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:596
 #, kde-format
 msgid "%1: set axis offset"
 msgstr "%1: socraigh an fhritháireamh ais"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:612
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:611
 #, kde-format
 msgid "%1: set axis range"
 msgstr "%1: socraigh raon ais"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:647
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:646
 #, kde-format
 msgid "%1: set range scale"
 msgstr "%1: socraigh scála raoin"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:654
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:653
 #, kde-format
 msgid "%1: set scale"
 msgstr "%1: socraigh scála"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:661
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:660
 #, kde-format
 msgid "%1: set major tick start type"
 msgstr "%1: socraigh cineál tosaigh tic mór"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:668
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:667
 #, kde-format
 msgid "%1: set major tick start offset"
 msgstr "%1: socraigh an príomh-fhritháireamh tosaigh tic"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:676
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:675
 #, kde-format
 msgid "%1: set major tick start value"
 msgstr "%1: socraigh luach tosaigh an tic mhóir"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:688
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:687
 #, kde-format
 msgid "%1: set axis scaling factor"
 msgstr "%1: socraigh fachtóir scálúcháin ais"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:697
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:696
 #, kde-format
 msgid "%1: set axis zero offset"
 msgstr "%1: socraigh fritháireamh nialasach ais"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:703
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:702
 #, kde-format
 msgid "%1: show scale and offset"
 msgstr "%1: taispeáin scála agus fritháireamh"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:710
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:709
 #, kde-format
 msgid "%1: set axis logical position"
 msgstr "%1: socraigh suíomh loighciúil an ais"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:718
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:725
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:717
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:724
 #, kde-format
 msgid "%1: set title offset"
 msgstr "%1: socraigh an fhritháireamh teidil"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:733
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:732
 #, kde-format
 msgid "%1: set arrow type"
 msgstr "%1: socraigh cineál saighead"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:740
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:739
 #, kde-format
 msgid "%1: set arrow position"
 msgstr "%1: socraigh suíomh na saighde"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:747
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:746
 #, kde-format
 msgid "%1: set arrow size"
 msgstr "%1: socraigh méid na saighde"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:755
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:754
 #, kde-format
 msgid "%1: set major ticks direction"
 msgstr "%1: socraigh treo na dticeanna móra"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:762
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:761
 #, kde-format
 msgid "%1: set major ticks type"
 msgstr "%1: socraigh cineál na dticéad móra"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:770
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:769
 #, kde-format
 msgid "%1: enable/disable major automatic tick numbers"
 msgstr "%1: cumasaigh/díchumasaigh príomhuimhreacha tic uathoibríocha"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:773
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:788
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:772
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:787
 #, kde-format
 msgid "%1: set the total number of the major ticks"
 msgstr "%1: socraigh líon iomlán na bpríomhthiceanna"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:811
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:810
 #, kde-format
 msgid "%1: set the spacing of the major ticks"
 msgstr "%1: socraigh spásáil na bpríomhthiceanna"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:818
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:817
 #, kde-format
 msgid "%1: assign major ticks' values"
 msgstr "%1: luachanna na dticéad móra a shannadh"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:832
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:831
 #, kde-format
 msgid "%1: set major ticks length"
 msgstr "%1: socraigh fad na dticéad mór"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:840
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:839
 #, kde-format
 msgid "%1: set minor ticks direction"
 msgstr "%1: socraigh treo na dticéad beag"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:847
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:846
 #, kde-format
 msgid "%1: set minor ticks type"
 msgstr "%1: socraigh cineál ticeanna beaga"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:855
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:854
 #, kde-format
 msgid "%1: enable/disable minor automatic tick numbers"
 msgstr "%1: cumasaigh/díchumasaigh mionuimhreacha tic uathoibríocha"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:858
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:869
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:857
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:868
 #, kde-format
 msgid "%1: set the total number of the minor ticks"
 msgstr "%1: socraigh líon iomlán na dtic bheaga"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:870
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:869
 #, kde-format
 msgid "%1: disable major automatic tick numbers"
 msgstr "%1: díchumasaigh príomhuimhreacha tic uathoibríocha"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:902
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:901
 #, kde-format
 msgid "%1: set the spacing of the minor ticks"
 msgstr "%1: socraigh spásáil na dticéad beag"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:909
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:908
 #, kde-format
 msgid "%1: assign minor ticks' values"
 msgstr "%1: luachanna ticeanna beaga a shannadh"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:923
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:922
 #, kde-format
 msgid "%1: set minor ticks length"
 msgstr "%1: socraigh fad na dticéad beag"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:932
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:931
 #, kde-format
 msgid "%1: set labels format"
 msgstr "%1: socraigh formáid na lipéid"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:939
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:938
 #, kde-format
 msgid "%1: set labels format automatic"
 msgstr "%1: socraigh lipéid formáidithe go huathoibríoch"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:946
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:953
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:945
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:952
 #: src/backend/worksheet/plots/cartesian/ProcessBehaviorChart.cpp:638
 #: src/backend/worksheet/plots/cartesian/ProcessBehaviorChart.cpp:645
 #, kde-format
 msgid "%1: set labels precision"
 msgstr "%1: socraigh cruinneas na lipéid"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:960
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:959
 #, kde-format
 msgid "%1: set labels datetime format"
 msgstr "%1: socraigh lipéid formáid dáta/ama"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:967
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:966
 #, kde-format
 msgid "%1: set labels position"
 msgstr "%1: socraigh suíomh na lipéid"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:974
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:973
 #, kde-format
 msgid "%1: set label offset"
 msgstr "%1: socraigh an fhritháireamh lipéid"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:981
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:980
 #, kde-format
 msgid "%1: set label rotation angle"
 msgstr "%1: socraigh uillinn rothlaithe lipéid"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:988
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:987
 #, kde-format
 msgid "%1: set labels text type"
 msgstr "%1: socraigh lipéid cineál téacs"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:995
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:994
 #, kde-format
 msgid "%1: set labels text column"
 msgstr "%1: socraigh lipéid i gcolún téacs"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:1009
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:1008
 #, kde-format
 msgid "%1: set label color"
 msgstr "%1: socraigh dath an lipéid"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:1016
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:1015
 #, kde-format
 msgid "%1: set label font"
 msgstr "%1: socraigh cló lipéad"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:1023
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:1022
 #, kde-format
 msgid "%1: set labels background type"
 msgstr "%1: socraigh lipéid cineál cúlra"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:1030
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:1029
 #, kde-format
 msgid "%1: set label background color"
 msgstr "%1: socraigh dath cúlra an lipéid"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:1037
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:1036
 #, kde-format
 msgid "%1: set label prefix"
 msgstr "%1: socraigh réimír lipéid"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:1044
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:1043
 #, kde-format
 msgid "%1: set label suffix"
 msgstr "%1: socraigh iarmhír lipéid"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:1051
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:1050
 #, kde-format
 msgid "%1: set labels opacity"
 msgstr "%1: socraigh teimhneacht lipéid"
