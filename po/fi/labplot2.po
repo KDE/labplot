@@ -1,6 +1,6 @@
 # Copyright (C) YEAR This_file_is_part_of_KDE
 # This file is distributed under the same license as the PACKAGE package.
-# SPDX-FileCopyrightText: 2014, 2015, 2018, 2019, 2022, 2023, 2024 Tommi Nieminen <translator@legisign.org>
+# SPDX-FileCopyrightText: 2014, 2015, 2018, 2019, 2022, 2023, 2024, 2026 Tommi Nieminen <translator@legisign.org>
 # Lasse Liehu <lasse.liehu@gmail.com>, 2014.
 #
 msgid ""
@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-08 06:30+0000\n"
-"PO-Revision-Date: 2024-11-15 10:08+0200\n"
+"PO-Revision-Date: 2026-11-09 12:17+0200\n"
 "Last-Translator: Tommi Nieminen <translator@legisign.org>\n"
 "Language-Team: Finnish <kde-i18n-doc@kde.org>\n"
 "Language: fi\n"
@@ -16,7 +16,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Lokalize 23.08.5\n"
+"X-Generator: Lokalize 25.04.0\n"
 
 #, kde-format
 msgctxt "NAME OF TRANSLATORS"
@@ -120,7 +120,7 @@ msgstr "Alemmas"
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2038
 #, kde-format
 msgid "%1: add %2"
-msgstr ""
+msgstr "%1: lisää %2"
 
 #: src/backend/core/AbstractAspect.cpp:527
 #: src/backend/core/AbstractAspect.cpp:572
@@ -146,7 +146,7 @@ msgstr "%1: lisää %2 rivi"
 #: src/backend/core/aspectcommands.h:103
 #, kde-format
 msgid "%1: remove %2"
-msgstr ""
+msgstr "%1: poista %2"
 
 #: src/backend/core/AbstractAspect.cpp:632
 #, fuzzy, kde-format
@@ -201,19 +201,19 @@ msgstr "toinen"
 #: src/kdefrontend/spreadsheet/EquidistantValuesDialog.cpp:66
 #, kde-format
 msgid "Minutes"
-msgstr ""
+msgstr "Minuutit"
 
 #: src/backend/core/AbstractColumn.cpp:141
 #: src/kdefrontend/spreadsheet/EquidistantValuesDialog.cpp:65
 #, kde-format
 msgid "Hours"
-msgstr ""
+msgstr "Tunnit"
 
 #: src/backend/core/AbstractColumn.cpp:143
 #: src/kdefrontend/spreadsheet/EquidistantValuesDialog.cpp:64
 #, kde-format
 msgid "Days"
-msgstr ""
+msgstr "Päivät"
 
 #: src/backend/core/AbstractColumn.cpp:159 src/backend/nsl/nsl_conv.c:22
 #: src/backend/nsl/nsl_conv.c:23 src/backend/nsl/nsl_corr.c:19
@@ -802,7 +802,7 @@ msgstr "Avaa projekti"
 #: src/backend/core/Project.cpp:611
 #, kde-format
 msgid "Error when opening the project"
-msgstr ""
+msgstr "Virhe projektia avattaessa"
 
 #: src/backend/core/Project.cpp:631
 #, kde-format
@@ -1135,12 +1135,12 @@ msgstr ""
 #: src/backend/datasources/DatasetHandler.cpp:69
 #, kde-format
 msgid "The metadata file for the selected dataset is invalid."
-msgstr ""
+msgstr "Valitun tietojoukon metatietotiedosto on virheellinen."
 
 #: src/backend/datasources/DatasetHandler.cpp:159
 #, kde-format
 msgid "There is no download URL present in the metadata file!"
-msgstr ""
+msgstr "Metatietotiedostosta puuttuu latausverkko-osoite!"
 
 #: src/backend/datasources/DatasetHandler.cpp:191
 #, fuzzy, kde-format
@@ -2293,7 +2293,7 @@ msgstr "Valittu muuttujan nimi"
 #: src/backend/datasources/filters/ROOTFilter.cpp:163
 #, kde-format
 msgid "Unsupported file type, neither histogram no tree."
-msgstr ""
+msgstr "Ei-tuettu tiedostotyyppi: ei histogrammi eikä puu."
 
 #: src/backend/datasources/filters/ROOTFilter.cpp:1502
 #, kde-format
@@ -2333,7 +2333,7 @@ msgstr "Tiedoston tyyppi: %1"
 #: src/backend/datasources/filters/ROOTFilter.cpp:1526
 #, kde-format
 msgid "Compression level and algorithm: %1"
-msgstr ""
+msgstr "Pakkaustaso ja -algoritmi: %1"
 
 #: src/backend/datasources/filters/ROOTFilter.cpp:1531
 #, kde-format
@@ -2384,12 +2384,12 @@ msgstr "Tiedoston tyyppi: %1"
 #: src/backend/datasources/filters/VectorBLFFilter.cpp:180
 #, kde-format
 msgid "Big Endian not supported. CAN id: %1."
-msgstr ""
+msgstr "Big Endian -muotoa ei tueta. CAN-tunniste: %1."
 
 #: src/backend/datasources/filters/VectorBLFFilter.cpp:183
 #, kde-format
 msgid "Message too long. CAN id: %1."
-msgstr ""
+msgstr "Liian pitkä viesti. CAN-tunniste: %1"
 
 #: src/backend/datasources/filters/VectorBLFFilter.cpp:186
 #, fuzzy, kde-format
@@ -2412,7 +2412,7 @@ msgstr "Näytä asetukset"
 #: src/backend/datasources/filters/VectorBLFFilter.cpp:195
 #, kde-format
 msgid "No DBC parser installed."
-msgstr ""
+msgstr "DBC-jäsennintä ei ole asennettu."
 
 #: src/backend/datasources/filters/VectorBLFFilter.cpp:198
 #, fuzzy, kde-format
@@ -2464,7 +2464,7 @@ msgstr "Annettu virheellinen parametri"
 #: src/backend/datasources/LiveDataSource.cpp:754
 #, kde-format
 msgid "Serial Port Error"
-msgstr ""
+msgstr "Sarjaporttivirhe"
 
 #: src/backend/datasources/LiveDataSource.cpp:726
 #, fuzzy, kde-format
@@ -2499,7 +2499,7 @@ msgstr "Avaaminen epäonnistui"
 #: src/backend/datasources/LiveDataSource.cpp:741
 #, kde-format
 msgid "Failed to read data. The device is removed."
-msgstr ""
+msgstr "Dataa ei voitu lukea. Laite on poistettu."
 
 #: src/backend/datasources/LiveDataSource.cpp:744
 #, kde-format
@@ -2509,7 +2509,7 @@ msgstr ""
 #: src/backend/datasources/LiveDataSource.cpp:754
 #, kde-format
 msgid "The following error occurred: %1."
-msgstr ""
+msgstr "Tapahtui seuraava virhe: %1"
 
 #: src/backend/datasources/MQTTTopic.cpp:144
 #, fuzzy, kde-format
@@ -2569,7 +2569,7 @@ msgstr "Anglosaksiset yksiköt"
 #: src/backend/gsl/constants.cpp:24
 #, kde-format
 msgid "Speed and Nautical Units"
-msgstr ""
+msgstr "Nopeus ja merenkulkuyksiköt"
 
 #: src/backend/gsl/constants.cpp:26
 #, kde-format
@@ -2599,7 +2599,7 @@ msgstr "Paine"
 #: src/backend/gsl/constants.cpp:36
 #, kde-format
 msgid "Viscosity"
-msgstr ""
+msgstr "Viskositeetti"
 
 #: src/backend/gsl/constants.cpp:38
 #, kde-format
@@ -3745,7 +3745,7 @@ msgstr "Koko"
 #: src/kdefrontend/ui/mqttwillsettingswidget.ui:31
 #, kde-format
 msgid "Minimum"
-msgstr ""
+msgstr "Minimi"
 
 #. i18n: ectx: property (text), item, widget (QListWidget, lwWillStatistics)
 #. i18n: ectx: property (text), widget (QCheckBox, cbMaximum)
@@ -3758,7 +3758,7 @@ msgstr ""
 #: src/kdefrontend/ui/mqttwillsettingswidget.ui:42
 #, kde-format
 msgid "Maximum"
-msgstr ""
+msgstr "Maksimi"
 
 #. i18n: ectx: property (text), item, widget (QListWidget, lwWillStatistics)
 #. i18n: ectx: property (text), widget (QCheckBox, cbArithmeticMean)
@@ -3768,7 +3768,7 @@ msgstr ""
 #: src/kdefrontend/ui/mqttwillsettingswidget.ui:53
 #, kde-format
 msgid "Arithmetic mean"
-msgstr ""
+msgstr "Aritmeettinen keskiarvo"
 
 #. i18n: ectx: property (text), item, widget (QListWidget, lwWillStatistics)
 #. i18n: ectx: property (text), widget (QRadioButton, rbMedian)
@@ -4063,7 +4063,7 @@ msgstr "Pyöristä lähimpään kokonaislukuun"
 #: src/backend/gsl/functions.cpp:297
 #, kde-format
 msgid "Round to y decimal places"
-msgstr ""
+msgstr "Pyöritä y desimaaliin"
 
 #: src/backend/gsl/functions.cpp:311
 #, fuzzy, kde-format
@@ -4074,7 +4074,7 @@ msgstr "Suurempi kuin"
 #: src/backend/gsl/functions.cpp:312
 #, kde-format
 msgid "lessThan"
-msgstr ""
+msgstr "pienempiKuin"
 
 #: src/backend/gsl/functions.cpp:313
 #, fuzzy, kde-format
@@ -9036,7 +9036,7 @@ msgstr "Tekstikenttä"
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:3737
 #, kde-format
 msgid "Not inside of the bounding rect"
-msgstr ""
+msgstr "Ei rajaavassa nelikulmiossa"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:3961
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:3982
@@ -9814,7 +9814,7 @@ msgstr ""
 #: src/backend/worksheet/plots/cartesian/XYSmoothCurve.cpp:145
 #, kde-format
 msgid "Not enough data points available."
-msgstr ""
+msgstr "Datapisteitä ei ole tarpeeksi."
 
 #: src/backend/worksheet/plots/cartesian/XYCorrelationCurve.cpp:77
 #, fuzzy, kde-format
@@ -9935,7 +9935,7 @@ msgstr ""
 #: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1853
 #, kde-format
 msgid "MODEL"
-msgstr ""
+msgstr "MALLI"
 
 #: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1857
 #, kde-format
@@ -9945,12 +9945,12 @@ msgstr "Aste"
 #: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1862
 #, kde-format
 msgid "Peaks"
-msgstr ""
+msgstr "Huiput"
 
 #: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1881
 #, kde-format
 msgid "PARAMETERS"
-msgstr ""
+msgstr "PARAMETRIT"
 
 #: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1885
 #: src/kdefrontend/dockwidgets/XYFitCurveDock.cpp:149
@@ -9981,7 +9981,7 @@ msgstr "Potenssi"
 #: src/kdefrontend/dockwidgets/XYFitCurveDock.cpp:150
 #, kde-format
 msgid "Upper"
-msgstr ""
+msgstr "Ylempi"
 
 #: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1902
 #, kde-format
@@ -10159,7 +10159,7 @@ msgstr "%1: aseta taustaväri"
 #: src/backend/worksheet/TextLabel.cpp:322
 #, kde-format
 msgid "%1: set label text"
-msgstr ""
+msgstr "%1: aseta selitteen teksti"
 
 #: src/backend/worksheet/TextLabel.cpp:339
 #, kde-format
@@ -10225,12 +10225,12 @@ msgstr "Käyrät"
 #: src/backend/worksheet/WorksheetElement.cpp:155
 #, kde-format
 msgid "%1: lock"
-msgstr ""
+msgstr "%1: lukitse"
 
 #: src/backend/worksheet/WorksheetElement.cpp:155
 #, kde-format
 msgid "%1: unlock"
-msgstr ""
+msgstr "%1: avaa lukitus"
 
 #. i18n: ectx: property (text), widget (QCheckBox, chbVisible)
 #. i18n: ectx: property (text), widget (QCheckBox, chkVisible)
@@ -12159,13 +12159,13 @@ msgstr "CAS-asetukset"
 #, kde-format
 msgctxt "@title:window"
 msgid "Color Maps Browser"
-msgstr ""
+msgstr "Värikarttaselain"
 
 #: src/kdefrontend/colormaps/ColorMapsWidget.cpp:35
 #: src/kdefrontend/examples/ExamplesWidget.cpp:34
 #, kde-format
 msgid "Switch between icon and list views"
-msgstr ""
+msgstr "Vaihda kuvake- ja luettelonäkymien välillä"
 
 #: src/kdefrontend/colormaps/ColorMapsWidget.cpp:49
 #: src/kdefrontend/datasources/ImportDatasetWidget.cpp:53
@@ -12199,7 +12199,7 @@ msgstr "LabPlot2"
 #: src/kdefrontend/spreadsheet/ExportSpreadsheetDialog.cpp:85
 #, kde-format
 msgid "Comma ','"
-msgstr ""
+msgstr "Pilkku ”,”"
 
 #: src/kdefrontend/datasources/AsciiOptionsWidget.cpp:36
 #: src/kdefrontend/datasources/ImportSQLDatabaseWidget.cpp:53
@@ -12208,7 +12208,7 @@ msgstr ""
 msgid ""
 "This option determines how the imported strings have to be converted to "
 "numbers."
-msgstr ""
+msgstr "Tämä valinta asettaa, miten tuodut merkkijonot muunnetaan luvuiksi."
 
 #: src/kdefrontend/datasources/AsciiOptionsWidget.cpp:38
 #: src/kdefrontend/datasources/ImportSQLDatabaseWidget.cpp:55
@@ -12219,6 +12219,10 @@ msgid ""
 "ul>For comma as the decimal separator, the valid number representations are:"
 "<ul><li>1234,56</li><li>1.234,56</li><li>etc.</li></ul>"
 msgstr ""
+"Kun desimaalierottimena käytetään pistettä, kelvolliset lukuesitysmuodot "
+"ovat:<ul><li>1234.56</li><li>1,234.56</li><li>jne.</li></ul>Kun "
+"desimaalierottimena on pilkku, kelvolliset muodot ovat:<ul><li>1234,56</"
+"li><li>1.234,56</li><li>jne.</li></ul>"
 
 #: src/kdefrontend/datasources/AsciiOptionsWidget.cpp:60
 #: src/kdefrontend/datasources/ImportSQLDatabaseWidget.cpp:74
@@ -12229,6 +12233,9 @@ msgid ""
 "calendar date, i.e. year, month, and day numbers in the Gregorian calendar "
 "and to time."
 msgstr ""
+"Tämä valinta asettaa, kuinka tuodut merkkijonot muunnetaan päivämääriksi, "
+"ts. vuosiksi, kuukausiksi ja päivänumeroiksi gregoriaanisessa kalenterissa, "
+"ja kellonajoiksi."
 
 #: src/kdefrontend/datasources/AsciiOptionsWidget.cpp:63
 #: src/kdefrontend/datasources/ImportSQLDatabaseWidget.cpp:77
@@ -12270,6 +12277,38 @@ msgid ""
 "Sunday</td></tr></table><br><br>In case the provided expression is empty, "
 "the format will be auto-detected."
 msgstr ""
+"Lausekkeet, joita voi käyttää muotoilujonon päivämääräosaan:"
+"<table><tr><td>d</td><td>päivä lukuna alkunollatta (1–31).</td></"
+"tr><tr><td>dd</td><td>päivä lukuna alkunollalla (01–31).</td></"
+"tr><tr><td>ddd</td><td>lyhennetty viikonpäivän nimi (esim. ”ma”–”su”). "
+"Käyttää järjestelmän maa-asetuksia.</td></tr><tr><td>dddd</td><td>täysi "
+"viikonpäivän nimi (esim. ”maanantai”–”sunnuntai”). Käyttää järjestelmän maa-"
+"asetuksia.</td></tr><tr><td>M</td><td>kuukausi lukuna alkunollatta (1–12).</"
+"td></tr><tr><td>MM</td><td>kuukausi lukuna alkunollalla (01–12).</td></"
+"tr><tr><td>MMM</td><td>lyhennetty kuukaudennimi (esim. ”tammi”–”joulu”). "
+"Käyttää järjestelmän maa-asetuksia.</td></tr><tr><td>MMMM</td><td>pitkä "
+"kuukaudennimi (esim. ”tammikuu”–”joulukuu”). Käyttää järjestelmän maa-"
+"asetuksia.</td></tr><tr><td>yy</td><td>vuosi kaksinumeroisena lukuna (00–99)."
+"</td></tr><tr><td>yyyy</td><td>vuosi nelinumeroisena lukuna. Jos vuosi on "
+"negatiivinen, lisätään etumerkki.</td></tr></table><br><br>Lausekkeet, joita "
+"voi käyttää muotoilujonon kellonaikaosaan:<table><tr><td>h</td><td>tunti "
+"alkunollatta (0–23 tai 1–12, jos 12-tuntinen kello)</td></tr><tr><td>hh</"
+"td><td>tunti alkunollalla (00–23 tai 01–12, jos 12-tuntinen kello)</td></"
+"tr><tr><td>H</td><td>tunti alkunollatta (0–23, vaikka käytettäisiin 12-"
+"tuntista kelloa)</td></tr><tr><td>HH</td><td>tunti alkunollalla (00–23, "
+"vaikka käytettäisiin 12-tuntista kelloa)</td></tr><tr><td>m</td><td>minuutit "
+"alkunollatta (0–59)</td></tr><tr><td>mm</td><td>minuutit alkunollalla (00–"
+"59)</td></tr><tr><td>s</td><td>sekunnit alkunollatta (0–59)</td></"
+"tr><tr><td>ss</td><td>sekunnit alkunollalla (00–59)</td></tr><tr><td>z</"
+"td><td>millisekunnit alkunollitta (0–999)</td></tr><tr><td>zzz</"
+"td><td>millisekunnit alkunollilla (000–999)</td></tr><tr><td>AP tai A</"
+"td><td>tulkitse 12-tuntiseksi kellonajaksi. AP:n on oltava joko ”AM” tai "
+"”PM”.</td></tr><tr><td>ap or a</td><td>tulkitse 12-tuntiseksi kellonajaksi. "
+"ap:n on oltava joko ”am” tai ”pm”.</td></tr></table><br><br>Esimerkkejä:"
+"<table><tr><td>dd.MM.yyyy</td><td>20.07.1969</td></tr><tr><td>ddd MMMM d yy</"
+"td><td>Sun July 20 69</td></tr><tr><td>'Viikonpäivä on' dddd</"
+"td><td>Viikonpäivä on Sunday</td></tr></table><br><br>Jos annettu lauseke on "
+"tyhjä, muoto tunnistetaan automaattisesti."
 
 #: src/kdefrontend/datasources/AsciiOptionsWidget.cpp:105
 #, kde-format
@@ -12329,7 +12368,7 @@ msgstr ""
 #: src/kdefrontend/datasources/CANOptionsWidget.cpp:14
 #, kde-format
 msgid "Use previous value"
-msgstr ""
+msgstr "Käytä edellistä arvoa"
 
 #: src/kdefrontend/datasources/DatabaseManagerDialog.cpp:31
 #, fuzzy, kde-format
@@ -12745,13 +12784,15 @@ msgstr "Projektitiedosto %1 on jo avattu."
 #: src/kdefrontend/datasources/ImportFileDialog.cpp:432
 #, kde-format
 msgid "Could not connect to the provided local socket. Error: %1."
-msgstr ""
+msgstr "Annettuun paikalliseen pistokkeeseen ei voitu yhdistää. Virhe: %1."
 
 #: src/kdefrontend/datasources/ImportFileDialog.cpp:438
 #, kde-format
 msgid ""
 "Could not connect to the provided local socket. The socket does not exist."
 msgstr ""
+"Annettuun paikalliseen pistokkeeseen ei voitu yhdistää. Pistoketta ei ole "
+"olemassa."
 
 #: src/kdefrontend/datasources/ImportFileDialog.cpp:457
 #, fuzzy, kde-format
@@ -12763,7 +12804,7 @@ msgstr "Avaaminen epäonnistui"
 #: src/kdefrontend/datasources/ImportFileDialog.cpp:489
 #, kde-format
 msgid "Either the host name or the port number is missing."
-msgstr ""
+msgstr "Joko konenimi tai portin numero puuttuu."
 
 #: src/kdefrontend/datasources/ImportFileDialog.cpp:483
 #, fuzzy, kde-format
@@ -12774,12 +12815,12 @@ msgstr "Avaaminen epäonnistui"
 #: src/kdefrontend/datasources/ImportFileDialog.cpp:514
 #, kde-format
 msgid "Could not connect to the provided serial port."
-msgstr ""
+msgstr "Annettuun sarjaporttiin ei voitu yhdistää."
 
 #: src/kdefrontend/datasources/ImportFileDialog.cpp:520
 #, kde-format
 msgid "Serial port number is missing."
-msgstr ""
+msgstr "Sarjaportin numero puuttuu."
 
 #: src/kdefrontend/datasources/ImportFileDialog.cpp:536
 #, kde-format
@@ -12803,7 +12844,7 @@ msgstr "Luetaan binaaridataa…"
 #: src/kdefrontend/datasources/ImportFileWidget.cpp:101
 #, kde-format
 msgid "Excel 2007+ (XSLX)"
-msgstr ""
+msgstr "Excel 2007+ (XSLX)"
 
 #: src/kdefrontend/datasources/ImportFileWidget.cpp:104
 #, fuzzy, kde-format
@@ -12999,7 +13040,7 @@ msgstr "Valitse kuvatiedosto"
 #: src/kdefrontend/datasources/ImportFileWidget.cpp:934
 #, kde-format
 msgid "DBC file (*.dbc)"
-msgstr ""
+msgstr "DBC-tiedosto (*.dbc)"
 
 #. i18n: ectx: attribute (title), widget (QWidget, tabDataFormat)
 #: src/kdefrontend/datasources/ImportFileWidget.cpp:1139
@@ -13422,6 +13463,7 @@ msgstr ""
 msgid "Failed to execute the query"
 msgstr "Avaaminen epäonnistui"
 
+# Jätin tahallaan esimerkiksi saksalaisen esitystavan, koska en ole varma, kelpaisiko ”1 234,56” (missä on tavallinen välilyönti).
 #: src/kdefrontend/datasources/JsonOptionsWidget.cpp:120
 #, kde-format
 msgid ""
@@ -13432,6 +13474,11 @@ msgid ""
 "valid number representations are:<ul><li>1234,56</li><li>1.234,56</"
 "li><li>etc.</li></ul>"
 msgstr ""
+"”C-muodossa” desimaalierottimena käytetään pistettä ja tuhaterottimena "
+"pilkkua. Kelvolliset lukuesitysmuodot ovat:<ul><li>1234.56</li><li>1,234,56</"
+"li><li>jne.</li></ul>”Järjestelmän maa-asetusta” käytettäessä käytetään "
+"järjestelmäasetuksia. Esim. saksalaisin asetuksin kelvolliset "
+"lukuesitysmuodot ovat:<ul><li>1234,56</li><li>1.234,56</li><li>jne.</li></ul>"
 
 #: src/kdefrontend/datasources/JsonOptionsWidget.cpp:144
 #, kde-format
@@ -13471,6 +13518,37 @@ msgid ""
 "td><td>Sun July 20 69</td></tr><tr><td>'The day is' dddd</td><td>The day is "
 "Sunday</td></tr></table>"
 msgstr ""
+"Lausekkeet, joita voi käyttää muotoilujonon päivämääräosaan:"
+"<table><tr><td>d</td><td>päivä lukuna alkunollatta (1–31).</td></"
+"tr><tr><td>dd</td><td>päivä lukuna alkunollalla (01–31).</td></"
+"tr><tr><td>ddd</td><td>lyhennetty viikonpäivän nimi (esim. ”ma”–”su”). "
+"Käyttää järjestelmän maa-asetuksia.</td></tr><tr><td>dddd</td><td>täysi "
+"viikonpäivän nimi (esim. ”maanantai”–”sunnuntai”). Käyttää järjestelmän maa-"
+"asetuksia.</td></tr><tr><td>M</td><td>kuukausi lukuna alkunollatta (1–12).</"
+"td></tr><tr><td>MM</td><td>kuukausi lukuna alkunollalla (01–12).</td></"
+"tr><tr><td>MMM</td><td>lyhennetty kuukaudennimi (esim. ”tammi”–”joulu”). "
+"Käyttää järjestelmän maa-asetuksia.</td></tr><tr><td>MMMM</td><td>pitkä "
+"kuukaudennimi (esim. ”tammikuu”–”joulukuu”). Käyttää järjestelmän maa-"
+"asetuksia.</td></tr><tr><td>yy</td><td>vuosi kaksinumeroisena lukuna (00–99)."
+"</td></tr><tr><td>yyyy</td><td>vuosi nelinumeroisena lukuna. Jos vuosi on "
+"negatiivinen, lisätään etumerkki.</td></tr></table><br><br>Lausekkeet, joita "
+"voi käyttää muotoilujonon kellonaikaosaan:<table><tr><td>h</td><td>tunti "
+"alkunollatta (0–23 tai 1–12, jos 12-tuntinen kello)</td></tr><tr><td>hh</"
+"td><td>tunti alkunollalla (00–23 tai 01–12, jos 12-tuntinen kello)</td></"
+"tr><tr><td>H</td><td>tunti alkunollatta (0–23, vaikka käytettäisiin 12-"
+"tuntista kelloa)</td></tr><tr><td>HH</td><td>tunti alkunollalla (00–23, "
+"vaikka käytettäisiin 12-tuntista kelloa)</td></tr><tr><td>m</td><td>minuutit "
+"alkunollatta (0–59)</td></tr><tr><td>mm</td><td>minuutit alkunollalla (00–"
+"59)</td></tr><tr><td>s</td><td>sekunnit alkunollatta (0–59)</td></"
+"tr><tr><td>ss</td><td>sekunnit alkunollalla (00–59)</td></tr><tr><td>z</"
+"td><td>millisekunnit alkunollitta (0–999)</td></tr><tr><td>zzz</"
+"td><td>millisekunnit alkunollilla (000–999)</td></tr><tr><td>AP tai A</"
+"td><td>tulkitse 12-tuntiseksi kellonajaksi. AP:n on oltava joko ”AM” tai "
+"”PM”.</td></tr><tr><td>ap or a</td><td>tulkitse 12-tuntiseksi kellonajaksi. "
+"ap:n on oltava joko ”am” tai ”pm”.</td></tr></table><br><br>Esimerkkejä:"
+"<table><tr><td>dd.MM.yyyy</td><td>20.07.1969</td></tr><tr><td>ddd MMMM d yy</"
+"td><td>Sun July 20 69</td></tr><tr><td>'Viikonpäivä on' dddd</"
+"td><td>Viikonpäivä on Sunday</td></tr></table>"
 
 #: src/kdefrontend/datasources/MQTTConnectionManagerDialog.cpp:33
 #, fuzzy, kde-format
@@ -14641,7 +14719,7 @@ msgstr "Jatka lukemista"
 #: src/kdefrontend/ui/dockwidgets/livedatadock.ui:240
 #, kde-format
 msgid "Pause Reading"
-msgstr ""
+msgstr "Keskeytä lukeminen"
 
 #: src/kdefrontend/dockwidgets/LiveDataDock.cpp:656
 #, kde-format
@@ -16268,12 +16346,12 @@ msgstr ""
 #: src/kdefrontend/MainWin.cpp:667 src/kdefrontend/MainWin.cpp:676
 #, kde-format
 msgid "Import data from a regular file"
-msgstr ""
+msgstr "Tuo data tavallisesta tiedostosta"
 
 #: src/kdefrontend/MainWin.cpp:682
 #, kde-format
 msgid "Import data from a SQL database"
-msgstr ""
+msgstr "Tuo data SQL-tietokannasta"
 
 #: src/kdefrontend/MainWin.cpp:686
 #, fuzzy, kde-format
@@ -16323,7 +16401,7 @@ msgstr "Vie valittu alkio"
 #: src/kdefrontend/MainWin.cpp:2476
 #, kde-format
 msgid "Share"
-msgstr ""
+msgstr "Jaa"
 
 #: src/kdefrontend/MainWin.cpp:715
 #, kde-format
