@@ -256,6 +256,7 @@ void XYFitCurveDock::initGeneralTab() {
 	connect(m_fitCurve, &XYFitCurve::yErrorColumnChanged, this, &XYFitCurveDock::curveYErrorColumnChanged);
 	connect(m_fitCurve, &XYFitCurve::fitDataChanged, this, &XYFitCurveDock::curveFitDataChanged);
 	connect(m_fitCurve, &XYFitCurve::sourceDataChanged, this, &XYFitCurveDock::enableRecalculate);
+	connect(m_fitCurve, &XYFitCurve::resultChanged, this, &XYFitCurveDock::showFitResult);
 
 	connect(fitParametersWidget, &FitParametersWidget::parametersChanged, this, &XYFitCurveDock::parametersChanged);
 	connect(fitParametersWidget, &FitParametersWidget::parametersValid, this, &XYFitCurveDock::parametersValid);
@@ -289,6 +290,11 @@ void XYFitCurveDock::setModel() {
 */
 void XYFitCurveDock::setCurves(QList<XYCurve*> list) {
 	CONDITIONAL_LOCK_RETURN;
+
+	// disconnect from the old curve
+	if (m_fitCurve)
+		disconnect(m_fitCurve, nullptr, this, nullptr);
+
 	m_curvesList = list;
 	m_curve = list.first();
 	setAspects(list);
@@ -1157,7 +1163,6 @@ void XYFitCurveDock::parametersChanged(bool updateParameterWidget) {
 
 	if (updateParameterWidget)
 		fitParametersWidget->setFitData(&m_fitData);
-
 	enableRecalculate();
 	DEBUG(Q_FUNC_INFO << " DONE")
 }
@@ -1171,31 +1176,61 @@ void XYFitCurveDock::loadFunction() {
 	if (fileName.isEmpty())
 		return;
 
-	// special options if accepted
+	// m_fitData.model was set in updateModelEquation() after teEquation was modified in GuiTools::loadFunction(),
+	// load the remaining fit options and parameter settings
+
+	// fit options
 	KConfig config(fileName);
 	auto group = config.group(QLatin1String("FitCurve"));
-
 	m_fitData.maxIterations = group.readEntry("MaxIterations", 500);
 	m_fitData.eps =  group.readEntry("Tolerance", 1.e-4);
 	m_fitData.evaluatedPoints = static_cast<size_t>(group.readEntry("EvaluatedPoints", quint64(1000)));
 
-	// parameter and settings
+	// parameters
+	// initialize with the default values, values in the INI files might be malformed or not present
+	const double max = std::numeric_limits<double>::max();
+	for (int i = 0; i < m_fitData.paramNames.size(); ++i) {
+		m_fitData.paramStartValues[i] = 1.0;
+		m_fitData.paramFixed[i] = false;
+		m_fitData.paramLowerLimits[i] = -max;
+		m_fitData.paramUpperLimits[i] = max;
+	}
+
 	group = config.group(QLatin1String("Parameter"));
 	auto keys = group.keyList();
-	int i = 0;
 	for (const auto &name : keys) {
-		auto settings = group.readEntry(name, QStringList());
-		if (settings.isEmpty()) {
-			i++;
+		const int index = m_fitData.paramNames.indexOf(name);
+		if (index < 0)
 			continue;
-		}
 
-		m_fitData.paramStartValues[i] = settings.at(0).toDouble();
-		m_fitData.paramFixed[i] = QVariant(settings.at(1)).toBool();
-		m_fitData.paramLowerLimits[i] = settings.at(2).toDouble();
-		m_fitData.paramUpperLimits[i] = settings.at(3).toDouble();
-		i++;
+		// each entry for every parameter name has start value, is fixed (0 or 1), upper limit, lower limit
+		const auto entry = group.readEntry(name, QStringList());
+		if (entry.size() < 1) // should at least have the start value
+			continue;
+
+		// start value
+		m_fitData.paramStartValues[index] = entry.at(0).toDouble();
+
+		if (entry.size() > 1) {
+			// "is fixed"
+			m_fitData.paramFixed[index] = QVariant(entry.at(1)).toBool();
+
+			// lower and upper limits
+			if (entry.size() > 2 && !entry.at(2).isEmpty() && entry.at(2) != QString::number(-max)) {
+				bool ok;
+				const double lowerLimit = entry.at(2).toDouble(&ok);
+				if (ok && lowerLimit != -max)
+					m_fitData.paramLowerLimits[index] = lowerLimit;
+
+				if (entry.size() > 3 && !entry.at(3).isEmpty() && entry.at(3) != QString::number(max)) {
+					const double upperLimit = entry.at(3).toDouble(&ok);
+					if (ok && upperLimit != max)
+						m_fitData.paramUpperLimits[index] = upperLimit;
+				}
+			}
+		}
 	}
+
 	// update parameter widget
 	parametersChanged();
 }
@@ -1220,8 +1255,9 @@ void XYFitCurveDock::saveFunction() {
 		QStringList settings;
 		settings << QString::number(m_fitData.paramStartValues.at(i));
 		settings << QString::number(m_fitData.paramFixed.at(i));
-		settings << QString::number(m_fitData.paramLowerLimits.at(i));
-		settings << QString::number(m_fitData.paramUpperLimits.at(i));
+		const double max = std::numeric_limits<double>::max();
+		settings << (m_fitData.paramLowerLimits.at(i) == -max ? QString() : QString::number(m_fitData.paramLowerLimits.at(i)));
+		settings << (m_fitData.paramUpperLimits.at(i) == max ? QString() : QString::number(m_fitData.paramUpperLimits.at(i)));
 		group.writeEntry(m_fitData.paramNames.at(i), settings);
 	}
 
@@ -1401,7 +1437,12 @@ void XYFitCurveDock::resultCopy(bool copyAll) {
 			if (!rowStr.isEmpty())
 				rowStr += QLatin1Char('\t');
 
-			rowStr += tw->item(i, j)->text();
+			// use the full numerical precision of double for the export if available (table shows a rounded/truncated text)
+			const auto& itemData = tw->item(i, j)->data(Qt::UserRole);
+			if (itemData.isValid())
+				rowStr += QLocale().toString(itemData.toDouble(), 'g', std::numeric_limits<double>::max_digits10);
+			else
+				rowStr += tw->item(i, j)->text();
 		}
 		if (!rowStr.isEmpty()) {
 			if (!str.isEmpty())
@@ -1445,10 +1486,14 @@ void XYFitCurveDock::showFitResult() {
 	DEBUG(Q_FUNC_INFO)
 	// clear the previous result
 	uiGeneralTab.twParameters->setRowCount(0);
-	for (int row = 0; row < uiGeneralTab.twGoodness->rowCount(); ++row)
+	for (int row = 0; row < uiGeneralTab.twGoodness->rowCount(); ++row) {
 		uiGeneralTab.twGoodness->item(row, 1)->setText(QString());
-	for (int row = 0; row < uiGeneralTab.twLog->rowCount(); ++row)
+		uiGeneralTab.twGoodness->item(row, 1)->setData(Qt::UserRole, QVariant());
+	}
+	for (int row = 0; row < uiGeneralTab.twLog->rowCount(); ++row) {
 		uiGeneralTab.twLog->item(row, 1)->setText(QString());
+		uiGeneralTab.twLog->item(row, 1)->setData(Qt::UserRole, QVariant());
+	}
 
 	const auto& fitResult = m_fitCurve->fitResult();
 
@@ -1479,6 +1524,7 @@ void XYFitCurveDock::showFitResult() {
 	// log
 	uiGeneralTab.twLog->item(1, 1)->setText(numberLocale.toString(fitResult.iterations));
 	uiGeneralTab.twLog->item(2, 1)->setText(numberLocale.toString(m_fitData.eps));
+	uiGeneralTab.twLog->item(2, 1)->setData(Qt::UserRole, m_fitData.eps);
 	if (fitResult.elapsedTime > 1000)
 		uiGeneralTab.twLog->item(3, 1)->setText(numberLocale.toString(fitResult.elapsedTime / 1000) + QStringLiteral(" s"));
 	else
@@ -1530,13 +1576,17 @@ void XYFitCurveDock::showFitResult() {
 		item->setBackground(QApplication::palette().color(QPalette::Window));
 		uiGeneralTab.twParameters->setItem(i, 0, item);
 		item = new QTableWidgetItem(numberLocale.toString(paramValue));
+		item->setData(Qt::UserRole, paramValue);
 		uiGeneralTab.twParameters->setItem(i, 1, item);
 
 		if (!m_fitData.paramFixed.at(i)) {
 			if (!std::isnan(errorValue)) {
 				item = new QTableWidgetItem(numberLocale.toString(errorValue));
+				item->setData(Qt::UserRole, errorValue);
 				uiGeneralTab.twParameters->setItem(i, 2, item);
-				item = new QTableWidgetItem(numberLocale.toString(100. * errorValue / std::abs(paramValue), 'g', 3));
+				const double errorPercent = 100. * errorValue / std::abs(paramValue);
+				item = new QTableWidgetItem(numberLocale.toString(errorPercent, 'g', 3));
+				item->setData(Qt::UserRole, errorPercent);
 				uiGeneralTab.twParameters->setItem(i, 3, item);
 			} else {
 				item = new QTableWidgetItem(UTF8_QSTRING("∞"));
@@ -1552,11 +1602,14 @@ void XYFitCurveDock::showFitResult() {
 			else
 				tdistValueString = UTF8_QSTRING("∞");
 			item = new QTableWidgetItem(tdistValueString);
+			if (fitResult.tdist_tValues.at(i) < std::numeric_limits<double>::max())
+				item->setData(Qt::UserRole, fitResult.tdist_tValues.at(i));
 			uiGeneralTab.twParameters->setItem(i, 4, item);
 
 			// p values
 			const double p = fitResult.tdist_pValues.at(i);
 			item = new QTableWidgetItem(numberLocale.toString(p, 'g', 3));
+			item->setData(Qt::UserRole, p);
 			// color p values depending on value
 			if (p > 0.05)
 				item->setForeground(QBrush(QApplication::palette().color(QPalette::LinkVisited)));
@@ -1579,9 +1632,13 @@ void XYFitCurveDock::showFitResult() {
 				if (fitResult.marginValues.size() >= i && fitResult.marginValues.at(i) != 0.)
 					marginHigh = fitResult.marginValues.at(i);
 
-				item = new QTableWidgetItem(numberLocale.toString(paramValue - marginLow));
+				const double lower = paramValue - marginLow;
+				const double upper = paramValue + marginHigh;
+				item = new QTableWidgetItem(numberLocale.toString(lower));
+				item->setData(Qt::UserRole, lower);
 				uiGeneralTab.twParameters->setItem(i, 6, item);
-				item = new QTableWidgetItem(numberLocale.toString(paramValue + marginHigh));
+				item = new QTableWidgetItem(numberLocale.toString(upper));
+				item->setData(Qt::UserRole, upper);
 				uiGeneralTab.twParameters->setItem(i, 7, item);
 			}
 		}
@@ -1589,23 +1646,34 @@ void XYFitCurveDock::showFitResult() {
 
 	// Goodness of fit
 	uiGeneralTab.twGoodness->item(0, 1)->setText(numberLocale.toString(fitResult.sse));
+	uiGeneralTab.twGoodness->item(0, 1)->setData(Qt::UserRole, fitResult.sse);
 
 	if (fitResult.dof != 0) {
 		uiGeneralTab.twGoodness->item(1, 1)->setText(numberLocale.toString(fitResult.rms));
+		uiGeneralTab.twGoodness->item(1, 1)->setData(Qt::UserRole, fitResult.rms);
 		uiGeneralTab.twGoodness->item(2, 1)->setText(numberLocale.toString(fitResult.rsd));
+		uiGeneralTab.twGoodness->item(2, 1)->setData(Qt::UserRole, fitResult.rsd);
 
 		uiGeneralTab.twGoodness->item(3, 1)->setText(numberLocale.toString(fitResult.rsquare));
+		uiGeneralTab.twGoodness->item(3, 1)->setData(Qt::UserRole, fitResult.rsquare);
 		uiGeneralTab.twGoodness->item(4, 1)->setText(numberLocale.toString(fitResult.rsquareAdj));
+		uiGeneralTab.twGoodness->item(4, 1)->setData(Qt::UserRole, fitResult.rsquareAdj);
 
 		// chi^2 and F test p-values
 		uiGeneralTab.twGoodness->item(5, 1)->setText(numberLocale.toString(fitResult.chisq_p, 'g', 3));
+		uiGeneralTab.twGoodness->item(5, 1)->setData(Qt::UserRole, fitResult.chisq_p);
 		uiGeneralTab.twGoodness->item(6, 1)->setText(numberLocale.toString(fitResult.fdist_F, 'g', 3));
+		uiGeneralTab.twGoodness->item(6, 1)->setData(Qt::UserRole, fitResult.fdist_F);
 		uiGeneralTab.twGoodness->item(7, 1)->setText(numberLocale.toString(fitResult.fdist_p, 'g', 3));
+		uiGeneralTab.twGoodness->item(7, 1)->setData(Qt::UserRole, fitResult.fdist_p);
 		uiGeneralTab.twGoodness->item(9, 1)->setText(numberLocale.toString(fitResult.aic, 'g', 3));
+		uiGeneralTab.twGoodness->item(9, 1)->setData(Qt::UserRole, fitResult.aic);
 		uiGeneralTab.twGoodness->item(10, 1)->setText(numberLocale.toString(fitResult.bic, 'g', 3));
+		uiGeneralTab.twGoodness->item(10, 1)->setData(Qt::UserRole, fitResult.bic);
 	}
 
 	uiGeneralTab.twGoodness->item(8, 1)->setText(numberLocale.toString(fitResult.mae));
+	uiGeneralTab.twGoodness->item(8, 1)->setData(Qt::UserRole, fitResult.mae);
 
 	// resize the table headers to fit the new content
 	uiGeneralTab.twLog->resizeColumnsToContents();

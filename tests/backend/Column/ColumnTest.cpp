@@ -1689,6 +1689,146 @@ void ColumnTest::testFormularsample() {
 	QVERIFY(c2.valueAt(4) == 1. || c2.valueAt(4) == 2.);
 }
 
+void ColumnTest::testFormulaUnwrap() {
+	// Test unwrap with default period (2*pi)
+	// Input: wrapped phase angles with a discontinuity
+	auto c1 = Column(QStringLiteral("DataColumn"), Column::ColumnMode::Double);
+	// Simulated wrapped phase: 0, 1, 2, 3, -2.28 (jump from ~3.14 to ~-3.14), -1.28, -0.28
+	c1.replaceValues(-1, {0., 1., 2., 3., -2.28318530718, -1.28318530718, -0.28318530718});
+
+	auto c2 = Column(QStringLiteral("FormulaColumn"), Column::ColumnMode::Double);
+	c2.replaceValues(-1, {0., 0., 0., 0., 0., 0., 0.});
+
+	c2.setFormula(QStringLiteral("unwrap(x)"), {QStringLiteral("x")}, QVector<Column*>({&c1}), true);
+	c2.updateFormula();
+	QCOMPARE(c2.rowCount(), 7);
+
+	// After unwrap, values should be continuous (approximately 0, 1, 2, 3, 4, 5, 6)
+	VALUES_EQUAL(c2.valueAt(0), 0.);
+	VALUES_EQUAL(c2.valueAt(1), 1.);
+	VALUES_EQUAL(c2.valueAt(2), 2.);
+	VALUES_EQUAL(c2.valueAt(3), 3.);
+	QVERIFY(qAbs(c2.valueAt(4) - 4.0) < 0.01);
+	QVERIFY(qAbs(c2.valueAt(5) - 5.0) < 0.01);
+	QVERIFY(qAbs(c2.valueAt(6) - 6.0) < 0.01);
+}
+
+void ColumnTest::testFormulaUnwrapPeriod() {
+	// Test unwrap with custom period (2.0)
+	auto c1 = Column(QStringLiteral("DataColumn"), Column::ColumnMode::Double);
+	// Values that wrap at period 2: 0, 0.5, 1.0, -0.8 (jump), -0.3, 0.2
+	c1.replaceValues(-1, {0., 0.5, 1.0, -0.8, -0.3, 0.2});
+
+	auto c2 = Column(QStringLiteral("FormulaColumn"), Column::ColumnMode::Double);
+	c2.replaceValues(-1, {0., 0., 0., 0., 0., 0.});
+
+	c2.setFormula(QStringLiteral("unwrapp(2; x)"), {QStringLiteral("x")}, QVector<Column*>({&c1}), true);
+	c2.updateFormula();
+	QCOMPARE(c2.rowCount(), 6);
+
+	// After unwrap with period 2, discontinuity at row 3 should be corrected
+	VALUES_EQUAL(c2.valueAt(0), 0.);
+	VALUES_EQUAL(c2.valueAt(1), 0.5);
+	VALUES_EQUAL(c2.valueAt(2), 1.0);
+	QVERIFY(qAbs(c2.valueAt(3) - 1.2) < 0.01); // -0.8 + 2 = 1.2
+	QVERIFY(qAbs(c2.valueAt(4) - 1.7) < 0.01); // -0.3 + 2 = 1.7
+	QVERIFY(qAbs(c2.valueAt(5) - 2.2) < 0.01); // 0.2 + 2 = 2.2
+}
+
+void ColumnTest::testFormulaDiff() {
+	auto c1 = Column(QStringLiteral("DataColumn"), Column::ColumnMode::Double);
+	c1.replaceValues(-1, {1., 3., 6., 10., 15.});
+
+	auto c2 = Column(QStringLiteral("FormulaColumn"), Column::ColumnMode::Double);
+	c2.replaceValues(-1, {0., 0., 0., 0., 0.});
+
+	c2.setFormula(QStringLiteral("diff(x)"), {QStringLiteral("x")}, QVector<Column*>({&c1}), true);
+	c2.updateFormula();
+	QCOMPARE(c2.rowCount(), 5);
+
+	// First row is NaN (no previous value)
+	QVERIFY(std::isnan(c2.valueAt(0)));
+	// Subsequent rows: difference from previous
+	VALUES_EQUAL(c2.valueAt(1), 2.); // 3 - 1
+	VALUES_EQUAL(c2.valueAt(2), 3.); // 6 - 3
+	VALUES_EQUAL(c2.valueAt(3), 4.); // 10 - 6
+	VALUES_EQUAL(c2.valueAt(4), 5.); // 15 - 10
+}
+
+void ColumnTest::testFormulaCumsum() {
+	auto c1 = Column(QStringLiteral("DataColumn"), Column::ColumnMode::Double);
+	c1.replaceValues(-1, {1., 2., 3., 4., 5.});
+
+	auto c2 = Column(QStringLiteral("FormulaColumn"), Column::ColumnMode::Double);
+	c2.replaceValues(-1, {0., 0., 0., 0., 0.});
+
+	c2.setFormula(QStringLiteral("cumsum(x)"), {QStringLiteral("x")}, QVector<Column*>({&c1}), true);
+	c2.updateFormula();
+	QCOMPARE(c2.rowCount(), 5);
+
+	VALUES_EQUAL(c2.valueAt(0), 1.); // 1
+	VALUES_EQUAL(c2.valueAt(1), 3.); // 1 + 2
+	VALUES_EQUAL(c2.valueAt(2), 6.); // 1 + 2 + 3
+	VALUES_EQUAL(c2.valueAt(3), 10.); // 1 + 2 + 3 + 4
+	VALUES_EQUAL(c2.valueAt(4), 15.); // 1 + 2 + 3 + 4 + 5
+}
+
+void ColumnTest::testFormulaCumprod() {
+	auto c1 = Column(QStringLiteral("DataColumn"), Column::ColumnMode::Double);
+	c1.replaceValues(-1, {1., 2., 3., 4., 5.});
+
+	auto c2 = Column(QStringLiteral("FormulaColumn"), Column::ColumnMode::Double);
+	c2.replaceValues(-1, {0., 0., 0., 0., 0.});
+
+	c2.setFormula(QStringLiteral("cumprod(x)"), {QStringLiteral("x")}, QVector<Column*>({&c1}), true);
+	c2.updateFormula();
+	QCOMPARE(c2.rowCount(), 5);
+
+	VALUES_EQUAL(c2.valueAt(0), 1.); // 1
+	VALUES_EQUAL(c2.valueAt(1), 2.); // 1 * 2
+	VALUES_EQUAL(c2.valueAt(2), 6.); // 1 * 2 * 3
+	VALUES_EQUAL(c2.valueAt(3), 24.); // 1 * 2 * 3 * 4
+	VALUES_EQUAL(c2.valueAt(4), 120.); // 1 * 2 * 3 * 4 * 5
+}
+
+void ColumnTest::testFormulaLag() {
+	auto c1 = Column(QStringLiteral("DataColumn"), Column::ColumnMode::Double);
+	c1.replaceValues(-1, {10., 20., 30., 40., 50.});
+
+	auto c2 = Column(QStringLiteral("FormulaColumn"), Column::ColumnMode::Double);
+	c2.replaceValues(-1, {0., 0., 0., 0., 0.});
+
+	c2.setFormula(QStringLiteral("lag(1; x)"), {QStringLiteral("x")}, QVector<Column*>({&c1}), true);
+	c2.updateFormula();
+	QCOMPARE(c2.rowCount(), 5);
+
+	// lag(1; x) returns value from 1 row before
+	QVERIFY(std::isnan(c2.valueAt(0))); // No previous row
+	VALUES_EQUAL(c2.valueAt(1), 10.); // Row 0 value
+	VALUES_EQUAL(c2.valueAt(2), 20.); // Row 1 value
+	VALUES_EQUAL(c2.valueAt(3), 30.); // Row 2 value
+	VALUES_EQUAL(c2.valueAt(4), 40.); // Row 3 value
+}
+
+void ColumnTest::testFormulaLead() {
+	auto c1 = Column(QStringLiteral("DataColumn"), Column::ColumnMode::Double);
+	c1.replaceValues(-1, {10., 20., 30., 40., 50.});
+
+	auto c2 = Column(QStringLiteral("FormulaColumn"), Column::ColumnMode::Double);
+	c2.replaceValues(-1, {0., 0., 0., 0., 0.});
+
+	c2.setFormula(QStringLiteral("lead(1; x)"), {QStringLiteral("x")}, QVector<Column*>({&c1}), true);
+	c2.updateFormula();
+	QCOMPARE(c2.rowCount(), 5);
+
+	// lead(1; x) returns value from 1 row ahead
+	VALUES_EQUAL(c2.valueAt(0), 20.); // Row 1 value
+	VALUES_EQUAL(c2.valueAt(1), 30.); // Row 2 value
+	VALUES_EQUAL(c2.valueAt(2), 40.); // Row 3 value
+	VALUES_EQUAL(c2.valueAt(3), 50.); // Row 4 value
+	QVERIFY(std::isnan(c2.valueAt(4))); // No next row
+}
+
 /////////////////////////////////////////////////////
 
 void ColumnTest::testFormulasMinColumnInvalid() {
@@ -2513,6 +2653,413 @@ void ColumnTest::testFormulaDateTimeEmptyCells() {
 	QCOMPARE(dayIntCol.isValid(2), true);
 	QCOMPARE(dayIntCol.integerAt(2), 4);
 	QCOMPARE(dayIntCol.isValid(3), false); // Empty → invalid
+}
+
+// ############################################################################
+// setColumnMode conversion tests
+// ############################################################################
+
+void ColumnTest::columnModeDoubleToBigInt() {
+	Column c(QStringLiteral("col"), Column::ColumnMode::Double);
+	c.setValues({1.5, 2.7, NAN});
+
+	c.setColumnMode(Column::ColumnMode::BigInt);
+
+	QCOMPARE(c.columnMode(), Column::ColumnMode::BigInt);
+	QCOMPARE(c.bigIntAt(0), (qint64)2); // round(1.5)
+	QCOMPARE(c.bigIntAt(1), (qint64)3); // round(2.7)
+	QCOMPARE(c.bigIntAt(2), (qint64)0); // NaN → 0
+	QCOMPARE(c.isValid(2), false); // NaN
+}
+
+void ColumnTest::columnModeDoubleToDateTime() {
+	// Double2DateTimeFilter interprets doubles as fractional days since 1900-01-01
+	Column c(QStringLiteral("col"), Column::ColumnMode::Double);
+	c.setValues({0.0, 1.0}); // day 0 and day 1 relative to 1900-01-01
+
+	c.setColumnMode(Column::ColumnMode::DateTime);
+
+	QCOMPARE(c.columnMode(), Column::ColumnMode::DateTime);
+	QCOMPARE(c.dateTimeAt(0), QDateTime(QDate(1900, 1, 1), QTime(0, 0, 0)));
+	QCOMPARE(c.dateTimeAt(1), QDateTime(QDate(1900, 1, 2), QTime(0, 0, 0)));
+}
+
+void ColumnTest::columnModeDoubleToMonth() {
+	Column c(QStringLiteral("col"), Column::ColumnMode::Double);
+	c.setValues({1.0});
+
+	c.setColumnMode(Column::ColumnMode::Month);
+
+	QCOMPARE(c.columnMode(), Column::ColumnMode::Month);
+	QVERIFY(c.dateTimeAt(0).isValid());
+}
+
+void ColumnTest::columnModeDoubleToDay() {
+	Column c(QStringLiteral("col"), Column::ColumnMode::Double);
+	c.setValues({1.0});
+
+	c.setColumnMode(Column::ColumnMode::Day);
+
+	QCOMPARE(c.columnMode(), Column::ColumnMode::Day);
+	QVERIFY(c.dateTimeAt(0).isValid());
+}
+
+void ColumnTest::columnModeIntegerToBigInt() {
+	Column c(QStringLiteral("col"), Column::ColumnMode::Integer);
+	c.setIntegers({42, -7, 0});
+
+	c.setColumnMode(Column::ColumnMode::BigInt);
+
+	QCOMPARE(c.columnMode(), Column::ColumnMode::BigInt);
+	QCOMPARE(c.bigIntAt(0), (qint64)42);
+	QCOMPARE(c.bigIntAt(1), (qint64)-7);
+	QCOMPARE(c.bigIntAt(2), (qint64)0);
+}
+
+void ColumnTest::columnModeIntegerToDateTime() {
+	// Integer2DateTimeFilter: epoch.addMSecs(value)
+	Column c(QStringLiteral("col"), Column::ColumnMode::Integer);
+	c.setIntegers({0, 1000});
+
+	c.setColumnMode(Column::ColumnMode::DateTime);
+
+	QCOMPARE(c.columnMode(), Column::ColumnMode::DateTime);
+	const QDateTime epoch = QDateTime::fromSecsSinceEpoch(0, QTimeZone::UTC);
+	QCOMPARE(c.dateTimeAt(0), epoch);
+	QCOMPARE(c.dateTimeAt(1), epoch.addMSecs(1000));
+}
+
+void ColumnTest::columnModeBigIntToDouble() {
+	Column c(QStringLiteral("col"), Column::ColumnMode::BigInt);
+	c.setBigInts({42LL, -7LL, 0LL});
+
+	c.setColumnMode(Column::ColumnMode::Double);
+
+	QCOMPARE(c.columnMode(), Column::ColumnMode::Double);
+	QCOMPARE(c.valueAt(0), 42.0);
+	QCOMPARE(c.valueAt(1), -7.0);
+	QCOMPARE(c.valueAt(2), 0.0);
+}
+
+void ColumnTest::columnModeBigIntToInteger() {
+	Column c(QStringLiteral("col"), Column::ColumnMode::BigInt);
+	c.setBigInts({42LL, -7LL, 0LL});
+
+	c.setColumnMode(Column::ColumnMode::Integer);
+
+	QCOMPARE(c.columnMode(), Column::ColumnMode::Integer);
+	QCOMPARE(c.integerAt(0), 42);
+	QCOMPARE(c.integerAt(1), -7);
+	QCOMPARE(c.integerAt(2), 0);
+}
+
+void ColumnTest::columnModeBigIntToText() {
+	Column c(QStringLiteral("col"), Column::ColumnMode::BigInt);
+	c.setBigInts({42LL});
+
+	c.setColumnMode(Column::ColumnMode::Text);
+
+	QCOMPARE(c.columnMode(), Column::ColumnMode::Text);
+	QCOMPARE(c.textAt(0), QLocale().toString((qint64)42));
+}
+
+void ColumnTest::columnModeBigIntToDateTime() {
+	// BigInt2DateTimeFilter: epoch.addMSecs(value)
+	Column c(QStringLiteral("col"), Column::ColumnMode::BigInt);
+	const qint64 ms = 1'000'000LL;
+	c.setBigInts({0LL, ms});
+
+	c.setColumnMode(Column::ColumnMode::DateTime);
+
+	QCOMPARE(c.columnMode(), Column::ColumnMode::DateTime);
+	const QDateTime epoch = QDateTime::fromSecsSinceEpoch(0, QTimeZone::UTC);
+	QCOMPARE(c.dateTimeAt(0), epoch);
+	QCOMPARE(c.dateTimeAt(1), epoch.addMSecs(ms));
+}
+
+void ColumnTest::columnModeDateTimeToDouble() {
+	// DateTime2DoubleFilter: fractional days since 1900-01-01
+	Column c(QStringLiteral("col"), Column::ColumnMode::DateTime);
+	c.setDateTimes({QDateTime(QDate(1900, 1, 1), QTime(0, 0, 0)), QDateTime(QDate(1900, 1, 2), QTime(0, 0, 0))});
+
+	c.setColumnMode(Column::ColumnMode::Double);
+
+	QCOMPARE(c.columnMode(), Column::ColumnMode::Double);
+	QCOMPARE(c.valueAt(0), 0.0);
+	QCOMPARE(c.valueAt(1), 1.0);
+}
+
+void ColumnTest::columnModeDateTimeToInteger() {
+	// DateTime2IntegerFilter: toMSecsSinceEpoch() cast to int
+	Column c(QStringLiteral("col"), Column::ColumnMode::DateTime);
+	const QDateTime epoch = QDateTime::fromSecsSinceEpoch(0, QTimeZone::UTC);
+	c.setDateTimes({epoch, epoch.addMSecs(500)});
+
+	c.setColumnMode(Column::ColumnMode::Integer);
+
+	QCOMPARE(c.columnMode(), Column::ColumnMode::Integer);
+	QCOMPARE(c.integerAt(0), 0);
+	QCOMPARE(c.integerAt(1), 500);
+}
+
+void ColumnTest::columnModeDateTimeToBigInt() {
+	// DateTime2BigIntFilter: toMSecsSinceEpoch()
+	Column c(QStringLiteral("col"), Column::ColumnMode::DateTime);
+	const QDateTime epoch = QDateTime::fromSecsSinceEpoch(0, QTimeZone::UTC);
+	const qint64 ms = 1'000'000LL;
+	c.setDateTimes({epoch, epoch.addMSecs(ms)});
+
+	c.setColumnMode(Column::ColumnMode::BigInt);
+
+	QCOMPARE(c.columnMode(), Column::ColumnMode::BigInt);
+	QCOMPARE(c.bigIntAt(0), (qint64)0);
+	QCOMPARE(c.bigIntAt(1), ms);
+}
+
+void ColumnTest::columnModeDateTimeToText() {
+	Column c(QStringLiteral("col"), Column::ColumnMode::DateTime);
+	c.setDateTimes({QDateTime(QDate(2024, 3, 15), QTime(0, 0, 0))});
+
+	c.setColumnMode(Column::ColumnMode::Text);
+
+	QCOMPARE(c.columnMode(), Column::ColumnMode::Text);
+	QVERIFY(!c.textAt(0).isEmpty());
+}
+
+void ColumnTest::columnModeTextToDateTime() {
+	// String2DateTimeFilter default format: "yyyy-MM-dd hh:mm:ss.zzz"
+	Column c(QStringLiteral("col"), Column::ColumnMode::Text);
+	c.setText({QStringLiteral("2024-03-15 00:00:00.000"), QStringLiteral("not-a-date")});
+
+	c.setColumnMode(Column::ColumnMode::DateTime);
+
+	QCOMPARE(c.columnMode(), Column::ColumnMode::DateTime);
+	QCOMPARE(c.dateTimeAt(0), QDateTime(QDate(2024, 3, 15), QTime(0, 0, 0)));
+	QVERIFY(!c.dateTimeAt(1).isValid()); // unparseable string → invalid
+}
+
+// ############################################################################
+// value label tests
+// ############################################################################
+
+void ColumnTest::valueLabelsIntegerColumnBasic() {
+	Column c(QStringLiteral("col"), Column::ColumnMode::Integer);
+	c.addValueLabel(1, QStringLiteral("one"));
+	c.addValueLabel(2, QStringLiteral("two"));
+	c.addValueLabel(3, QStringLiteral("three"));
+
+	QCOMPARE(c.valueLabelsCount(), 3);
+	QVERIFY(c.valueLabelsInitialized());
+
+	const auto* labels = c.intValueLabels();
+	QVERIFY(labels != nullptr);
+	QCOMPARE(labels->size(), 3);
+	QCOMPARE(labels->at(0).value, 1);
+	QCOMPARE(labels->at(0).label, QStringLiteral("one"));
+	QCOMPARE(labels->at(2).value, 3);
+	QCOMPARE(labels->at(2).label, QStringLiteral("three"));
+}
+
+void ColumnTest::valueLabelsBigIntColumn() {
+	Column c(QStringLiteral("col"), Column::ColumnMode::BigInt);
+	c.addValueLabel((qint64)100, QStringLiteral("hundred"));
+	c.addValueLabel((qint64)200, QStringLiteral("two hundred"));
+
+	QCOMPARE(c.valueLabelsCount(), 2);
+
+	const auto* labels = c.bigIntValueLabels();
+	QVERIFY(labels != nullptr);
+	QCOMPARE(labels->size(), 2);
+	QCOMPARE(labels->at(0).value, (qint64)100);
+	QCOMPARE(labels->at(0).label, QStringLiteral("hundred"));
+	QCOMPARE(labels->at(1).value, (qint64)200);
+
+	// wrong-type accessor returns null
+	QCOMPARE(c.intValueLabels(), nullptr);
+	QCOMPARE(c.valueLabels(), nullptr);
+}
+
+void ColumnTest::valueLabelsTextColumn() {
+	Column c(QStringLiteral("col"), Column::ColumnMode::Text);
+	c.addValueLabel(QStringLiteral("low"), QStringLiteral("Low state"));
+	c.addValueLabel(QStringLiteral("high"), QStringLiteral("High state"));
+
+	QCOMPARE(c.valueLabelsCount(), 2);
+
+	const auto* labels = c.textValueLabels();
+	QVERIFY(labels != nullptr);
+	QCOMPARE(labels->size(), 2);
+	QCOMPARE(labels->at(0).value, QStringLiteral("low"));
+	QCOMPARE(labels->at(0).label, QStringLiteral("Low state"));
+
+	// wrong-type accessors return null
+	QCOMPARE(c.intValueLabels(), nullptr);
+	QCOMPARE(c.valueLabels(), nullptr);
+}
+
+void ColumnTest::valueLabelsMigrateDoubleToInteger() {
+	// Double labels are truncated (cast) when migrating to Integer
+	Column c(QStringLiteral("col"), Column::ColumnMode::Double);
+	c.addValueLabel(1.9, QStringLiteral("almost two"));
+	c.addValueLabel(5.0, QStringLiteral("five"));
+
+	c.setColumnMode(Column::ColumnMode::Integer);
+
+	QCOMPARE(c.columnMode(), Column::ColumnMode::Integer);
+	QCOMPARE(c.valueLabelsCount(), 2);
+
+	const auto* labels = c.intValueLabels();
+	QVERIFY(labels != nullptr);
+	QCOMPARE(labels->at(0).value, 1); // (int)1.9 = 1 (truncation)
+	QCOMPARE(labels->at(0).label, QStringLiteral("almost two"));
+	QCOMPARE(labels->at(1).value, 5);
+	QCOMPARE(labels->at(1).label, QStringLiteral("five"));
+}
+
+void ColumnTest::valueLabelsMigrateDoubleToBigInt() {
+	Column c(QStringLiteral("col"), Column::ColumnMode::Double);
+	c.addValueLabel(42.0, QStringLiteral("forty-two"));
+	c.addValueLabel(-7.0, QStringLiteral("minus seven"));
+
+	c.setColumnMode(Column::ColumnMode::BigInt);
+
+	QCOMPARE(c.columnMode(), Column::ColumnMode::BigInt);
+	const auto* labels = c.bigIntValueLabels();
+	QVERIFY(labels != nullptr);
+	QCOMPARE(labels->size(), 2);
+	QCOMPARE(labels->at(0).value, (qint64)42);
+	QCOMPARE(labels->at(1).value, (qint64)-7);
+}
+
+void ColumnTest::valueLabelsMigrateDoubleToText() {
+	Column c(QStringLiteral("col"), Column::ColumnMode::Double);
+	c.addValueLabel(1.0, QStringLiteral("one"));
+	c.addValueLabel(2.0, QStringLiteral("two"));
+
+	c.setColumnMode(Column::ColumnMode::Text);
+
+	QCOMPARE(c.columnMode(), Column::ColumnMode::Text);
+	const auto* labels = c.textValueLabels();
+	QVERIFY(labels != nullptr);
+	QCOMPARE(labels->size(), 2);
+	QCOMPARE(labels->at(0).label, QStringLiteral("one"));
+	QCOMPARE(labels->at(1).label, QStringLiteral("two"));
+}
+
+void ColumnTest::valueLabelsMigrateIntegerToDouble() {
+	Column c(QStringLiteral("col"), Column::ColumnMode::Integer);
+	c.addValueLabel(10, QStringLiteral("ten"));
+	c.addValueLabel(20, QStringLiteral("twenty"));
+
+	c.setColumnMode(Column::ColumnMode::Double);
+
+	QCOMPARE(c.columnMode(), Column::ColumnMode::Double);
+	const auto* labels = c.valueLabels();
+	QVERIFY(labels != nullptr);
+	QCOMPARE(labels->size(), 2);
+	QCOMPARE(labels->at(0).value, 10.0);
+	QCOMPARE(labels->at(0).label, QStringLiteral("ten"));
+	QCOMPARE(labels->at(1).value, 20.0);
+}
+
+void ColumnTest::valueLabelsMigrateIntegerToBigInt() {
+	Column c(QStringLiteral("col"), Column::ColumnMode::Integer);
+	c.addValueLabel(7, QStringLiteral("seven"));
+
+	c.setColumnMode(Column::ColumnMode::BigInt);
+
+	QCOMPARE(c.columnMode(), Column::ColumnMode::BigInt);
+	const auto* labels = c.bigIntValueLabels();
+	QVERIFY(labels != nullptr);
+	QCOMPARE(labels->size(), 1);
+	QCOMPARE(labels->at(0).value, (qint64)7);
+	QCOMPARE(labels->at(0).label, QStringLiteral("seven"));
+}
+
+void ColumnTest::valueLabelsMigrateBigIntToDouble() {
+	Column c(QStringLiteral("col"), Column::ColumnMode::BigInt);
+	c.addValueLabel((qint64)1000, QStringLiteral("thousand"));
+
+	c.setColumnMode(Column::ColumnMode::Double);
+
+	QCOMPARE(c.columnMode(), Column::ColumnMode::Double);
+	const auto* labels = c.valueLabels();
+	QVERIFY(labels != nullptr);
+	QCOMPARE(labels->size(), 1);
+	QCOMPARE(labels->at(0).value, 1000.0);
+	QCOMPARE(labels->at(0).label, QStringLiteral("thousand"));
+}
+
+void ColumnTest::valueLabelsMigrateBigIntToInteger() {
+	Column c(QStringLiteral("col"), Column::ColumnMode::BigInt);
+	c.addValueLabel((qint64)99, QStringLiteral("ninety-nine"));
+
+	c.setColumnMode(Column::ColumnMode::Integer);
+
+	QCOMPARE(c.columnMode(), Column::ColumnMode::Integer);
+	const auto* labels = c.intValueLabels();
+	QVERIFY(labels != nullptr);
+	QCOMPARE(labels->size(), 1);
+	QCOMPARE(labels->at(0).value, 99);
+	QCOMPARE(labels->at(0).label, QStringLiteral("ninety-nine"));
+}
+
+void ColumnTest::valueLabelsMigrateTextToDouble() {
+	// Parseable strings become double values; unparseable ones are dropped
+	Column c(QStringLiteral("col"), Column::ColumnMode::Text);
+	c.addValueLabel(QStringLiteral("3.14"), QStringLiteral("pi-ish"));
+	c.addValueLabel(QStringLiteral("not-a-number"), QStringLiteral("invalid"));
+
+	c.setColumnMode(Column::ColumnMode::Double);
+
+	QCOMPARE(c.columnMode(), Column::ColumnMode::Double);
+	const auto* labels = c.valueLabels();
+	QVERIFY(labels != nullptr);
+	QCOMPARE(labels->size(), 1); // "not-a-number" is dropped
+	QCOMPARE(labels->at(0).label, QStringLiteral("pi-ish"));
+}
+
+void ColumnTest::valueLabelsMigrateDateTimeToDouble() {
+	// DateTime → Double migration is not supported; all labels are dropped
+	Column c(QStringLiteral("col"), Column::ColumnMode::DateTime);
+	c.addValueLabel(QDateTime(QDate(2024, 1, 1), QTime(0, 0, 0)), QStringLiteral("new year"));
+	QCOMPARE(c.valueLabelsCount(), 1);
+
+	c.setColumnMode(Column::ColumnMode::Double);
+
+	QCOMPARE(c.columnMode(), Column::ColumnMode::Double);
+	// labels are re-initialized empty after migration
+	QCOMPARE(c.valueLabelsCount(), 0);
+}
+
+void ColumnTest::valueLabelsRemoveAll() {
+	Column c(QStringLiteral("col"), Column::ColumnMode::Double);
+	c.addValueLabel(1.0, QStringLiteral("one"));
+	c.addValueLabel(2.0, QStringLiteral("two"));
+	c.addValueLabel(3.0, QStringLiteral("three"));
+	QCOMPARE(c.valueLabelsCount(), 3);
+
+	c.valueLabelsRemoveAll();
+
+	QCOMPARE(c.valueLabelsCount(), 0);
+	QVERIFY(c.valueLabelsInitialized()); // still initialized, just empty
+}
+
+void ColumnTest::valueLabelsRemoveSingle() {
+	Column c(QStringLiteral("col"), Column::ColumnMode::Integer);
+	c.addValueLabel(1, QStringLiteral("one"));
+	c.addValueLabel(2, QStringLiteral("two"));
+	c.addValueLabel(3, QStringLiteral("three"));
+	QCOMPARE(c.valueLabelsCount(), 3);
+
+	c.removeValueLabel(QLocale().toString(2)); // key is locale-formatted value
+
+	QCOMPARE(c.valueLabelsCount(), 2);
+	const auto* labels = c.intValueLabels();
+	QVERIFY(labels != nullptr);
+	// value 2 is gone, 1 and 3 remain
+	QCOMPARE(labels->at(0).value, 1);
+	QCOMPARE(labels->at(1).value, 3);
 }
 
 QTEST_MAIN(ColumnTest)

@@ -11,9 +11,9 @@
 #ifndef CARTESIANPLOTTEST_H
 #define CARTESIANPLOTTEST_H
 
-#include "../CommonTest.h"
+#include "../CommonMetaTest.h"
 
-class CartesianPlotTest : public CommonTest {
+class CartesianPlotTest : public CommonMetaTest {
 	Q_OBJECT
 
 private Q_SLOTS:
@@ -71,5 +71,16 @@ private Q_SLOTS:
 
 	// handling of z-values on changes in the child hierarchy
 	void zValueAfterAddMoveRemove();
+
+	// legend
+	void legendSingleInstance();
+
+	// PlotDataDialog with error columns
+	void testPlotDataWithErrorColumns();
+	void testPlotDataWithAsymmetricErrors();
+	void testPlotDataWithMinusOnlyError();
+	void testPlotDataWithPrecedingMinusPlusErrors();
+	void testPlotDataWithMultipleYErrors();
+	void testPlotDataErrorColumnsExcluded();
 };
 #endif

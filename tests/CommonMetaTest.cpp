@@ -9,11 +9,21 @@
 */
 
 #include "CommonMetaTest.h"
+#include "backend/core/AbstractAspect.h"
 #include "backend/core/AbstractColumn.h"
 
-#ifdef _WIN32
-#include <windows.h>
-#endif
+/**
+ * @brief Extended test base class for tests requiring backend library access
+ *
+ * Extends CommonTest with:
+ * - Links against labplotbackendlib and labplotlib
+ * - Registers Qt metatypes: AbstractAspect*, AbstractColumn*
+ * - Enables signal/slot connections with backend objects
+ *
+ * Use this for tests that work with spreadsheets, columns, import/export filters,
+ * or any backend aspect hierarchy functionality. For lightweight NSL/parser tests,
+ * use CommonTest directly to avoid unnecessary dependencies.
+ */
 
 void CommonMetaTest::initTestCase() {
 	CommonTest::initTestCase();

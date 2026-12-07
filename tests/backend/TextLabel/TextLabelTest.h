@@ -11,9 +11,9 @@
 #ifndef TEXTLABELTEST_H
 #define TEXTLABELTEST_H
 
-#include "../../CommonTest.h"
+#include "../../CommonMetaTest.h"
 
-class TextLabelTest : public CommonTest {
+class TextLabelTest : public CommonMetaTest {
 	Q_OBJECT
 
 private Q_SLOTS:
@@ -22,6 +22,7 @@ private Q_SLOTS:
 	void multiLabelEditColorChange();
 	void multiLabelEditTextChange();
 	void multiLabelEditColorChangeSelection();
+	void multilinePlainText();
 };
 
 #endif

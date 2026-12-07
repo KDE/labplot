@@ -17,7 +17,7 @@ A library for reading OriginLab project files (.OPJ) ([link](https://sourceforge
 
 QXlsx is an excel file(.xlsx) reader/writer MIT-licensed C++ (with Qt) library ([link](https://github.com/QtExcel/QXlsx))
 
-    # git clone -b v1.4.6 https://github.com/QtExcel/QXlsx.git tmp
+    # git clone -b v1.5.0 https://github.com/QtExcel/QXlsx.git tmp
     # mv tmp/QXlsx .
     # mv tmp/{LICENSE,README.md} QXlsx
     # rm -rf tmp
@@ -79,6 +79,7 @@ cd ..
 - `CMakeLists.txt`:
   - Changed `option(DBC_ENABLE_TESTS ...)` from `ON` to `OFF` (tests require Catch2 via FetchContent)
   - Replaced FetchContent for FastFloat with `add_subdirectory(../fast_float ...)` to use local copy
+  - Added `/EHsc` to MSVC compile flags (line 67) — upstream builds with `/W4 /WX` but missing exception handling flag causes C4530 warning-as-error with MSVC 2022
 
 ## FastFloat
 

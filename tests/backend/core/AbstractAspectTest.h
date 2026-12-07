@@ -12,9 +12,9 @@
 #ifndef ABSTRACTASPECTTEST_H
 #define ABSTRACTASPECTTEST_H
 
-#include "../../CommonTest.h"
+#include "../../CommonMetaTest.h"
 
-class AbstractAspectTest : public CommonTest {
+class AbstractAspectTest : public CommonMetaTest {
 	Q_OBJECT
 
 private Q_SLOTS:
@@ -22,6 +22,7 @@ private Q_SLOTS:
 
 	void testAddChildUndoRedo();
 	void testAddChildUndoRedoTwice();
+	void testAddChildAlreadyHasParent();
 	void testDuplicateChildUndoRedo();
 
 	void copyPaste();
@@ -44,6 +45,8 @@ private Q_SLOTS:
 	void reparentToNestedFolder();
 	void reparentFolder();
 	void reparentPreservesOrder();
+
+	void loadExampleProjects();
 };
 
 #endif // ABSTRACTASPECTTEST_H

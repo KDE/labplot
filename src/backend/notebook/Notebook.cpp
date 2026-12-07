@@ -329,29 +329,29 @@ QIcon Notebook::icon() const {
 	return {};
 }
 
-QWidget* Notebook::view() const {
+QWidget* Notebook::createView() const {
 #ifndef SDK
-	if (!m_partView) {
-		m_view = new NotebookView(const_cast<Notebook*>(this));
-		m_view->setBaseSize(1500, 1500);
-		m_partView = m_view;
-		connect(this, &Notebook::viewAboutToBeDeleted, [this]() {
-			m_view = nullptr;
-		});
-		// 	connect(m_view, SIGNAL(statusInfo(QString)), this, SIGNAL(statusInfo(QString)));
+	auto* newView = new NotebookView(const_cast<Notebook*>(this));
+	newView->setBaseSize(1500, 1500);
+	// 	connect(newView, SIGNAL(statusInfo(QString)), this, SIGNAL(statusInfo(QString)));
 
-		// set the current path in the session to the path of the project file
-		if (m_session) {
-			const Project* project = const_cast<Notebook*>(this)->project();
-			const QString& fileName = project->fileName();
-			if (!fileName.isEmpty()) {
-				QFileInfo fi(fileName);
-				m_session->setWorksheetPath(fi.filePath());
-			}
+	// set the current path in the session to the path of the project file
+	if (m_session) {
+		const Project* project = const_cast<Notebook*>(this)->project();
+		const QString& fileName = project->fileName();
+		if (!fileName.isEmpty()) {
+			QFileInfo fi(fileName);
+			m_session->setWorksheetPath(fi.filePath());
 		}
 	}
+	return newView;
+#else
+	return nullptr;
 #endif
-	return m_partView;
+}
+
+NotebookView* Notebook::view() const {
+	return static_cast<NotebookView*>(AbstractPart::view());
 }
 
 //! Return a new context menu.
@@ -371,8 +371,8 @@ void Notebook::fillColumnContextMenu(QMenu* menu, Column* column) {
 
 void Notebook::fillColumnsContextMenu(QMenu* menu, const QVector<Column*>& columns) {
 #ifndef SDK
-	if (m_view)
-		m_view->fillColumnsContextMenu(menu, columns);
+	if (hasView())
+		view()->fillColumnsContextMenu(menu, columns);
 #else
 	Q_UNUSED(menu)
 	Q_UNUSED(columns)

@@ -165,25 +165,24 @@ SpreadsheetModel* Spreadsheet::model() const {
   This method may be called multiple times during the life time of an Aspect, or it might not get
   called at all. Aspects must not depend on the existence of a view for their operation.
 */
-QWidget* Spreadsheet::view() const {
+QWidget* Spreadsheet::createView() const {
 #ifndef SDK
-	if (!m_partView) {
-		Q_D(const Spreadsheet);
-		m_view = new SpreadsheetView(const_cast<Spreadsheet*>(this), d->readOnly);
-		m_partView = m_view;
-		connect(this, &Spreadsheet::viewAboutToBeDeleted, [this]() {
-			m_view = nullptr;
-		});
-	}
-	return m_partView;
+	Q_D(const Spreadsheet);
+	return new SpreadsheetView(const_cast<Spreadsheet*>(this), d->readOnly);
 #else
 	return nullptr;
 #endif
 }
 
+#ifndef SDK
+SpreadsheetView* Spreadsheet::view() const {
+	return static_cast<SpreadsheetView*>(AbstractPart::view());
+}
+#endif
+
 bool Spreadsheet::exportView() const {
 #ifndef SDK
-	return m_view->exportView();
+	return view()->exportView();
 #else
 	return true;
 #endif
@@ -191,7 +190,7 @@ bool Spreadsheet::exportView() const {
 
 bool Spreadsheet::printView() {
 #ifndef SDK
-	return m_view->printView();
+	return view()->printView();
 #else
 	return true;
 #endif
@@ -199,7 +198,7 @@ bool Spreadsheet::printView() {
 
 bool Spreadsheet::printPreview() const {
 #ifndef SDK
-	return m_view->printPreview();
+	return view()->printPreview();
 #else
 	return true;
 #endif
@@ -306,11 +305,11 @@ void Spreadsheet::updateHorizontalHeader() {
 
 		// if the header name of the first column has changed (column mode to be shown, etc.),
 		// reset the column widths and request the view to adjuste the column sizes to the  content
-		if (oldHeader != newHeader && m_view) {
+		if (oldHeader != newHeader && hasView()) {
 			const auto& columns = children<Column>();
 			for (auto col : columns)
 				col->setWidth(0);
-			m_view->resizeHeader();
+			view()->resizeHeader();
 		}
 	}
 #endif
@@ -329,6 +328,9 @@ void Spreadsheet::updateLocale() {
  * @param new_size The new number of rows in the spreadsheet.
  */
 void Spreadsheet::setRowCount(int new_size) {
+	if (columnCount() == 0)
+		return;
+
 	int current_size = rowCount();
 	if (new_size > current_size)
 		insertRows(current_size, new_size - current_size);
@@ -683,7 +685,14 @@ void Spreadsheet::insertColumns(int before, int count) {
 
 	beginMacro(i18np("%1: insert 1 column", "%1: insert %2 columns", name(), count));
 	const int cols = columnCount();
-	const int rows = rowCount();
+	int rows = rowCount();
+
+	if (cols == 0) {
+		KConfig config;
+		KConfigGroup group = config.group(QLatin1String("Spreadsheet"));
+		rows = group.readEntry(QLatin1String("RowCount"), 100);
+	}
+
 	const int last = before + count - 1;
 	Q_EMIT aspectsAboutToBeInserted(before, last);
 	for (int i = 0; i < count; i++) {
@@ -926,8 +935,8 @@ QMenu* Spreadsheet::createContextMenu() {
 
 void Spreadsheet::fillColumnContextMenu(QMenu* menu, Column* column) {
 #ifndef SDK
-	if (m_view)
-		m_view->fillColumnContextMenu(menu, column);
+	if (hasView())
+		view()->fillColumnContextMenu(menu, column);
 #else
 	Q_UNUSED(menu)
 	Q_UNUSED(column)
@@ -936,8 +945,8 @@ void Spreadsheet::fillColumnContextMenu(QMenu* menu, Column* column) {
 
 void Spreadsheet::fillColumnsContextMenu(QMenu* menu) {
 #ifndef SDK
-	if (m_view)
-		m_view->fillColumnsContextMenu(menu);
+	if (hasView())
+		view()->fillColumnsContextMenu(menu);
 #else
 	Q_UNUSED(menu)
 #endif
@@ -1978,8 +1987,8 @@ void Spreadsheet::finalizeImport(size_t columnOffset,
 		m_model->suppressSignals(false);
 
 #ifndef SDK
-	if (m_partView && m_view)
-		m_view->resizeHeader();
+	if (hasView())
+		view()->resizeHeader();
 #endif
 
 	// row count most probably changed after the import, notify the dock widget.
@@ -2185,12 +2194,12 @@ QString SpreadsheetPrivate::name() const {
 
 void SpreadsheetPrivate::updateCommentsHeader() {
 #ifndef SDK
-	q->m_view->showComments(q->showComments());
+	q->view()->showComments(q->showComments());
 #endif
 }
 
 void SpreadsheetPrivate::updateSparklinesHeader() {
 #ifndef SDK
-	q->m_view->showSparklines(q->showSparklines());
+	q->view()->showSparklines(q->showSparklines());
 #endif
 }

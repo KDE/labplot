@@ -24,10 +24,10 @@ class Script : public AbstractPart {
 	Q_OBJECT
 
 public:
-	explicit Script(const QString&, const QString&);
+	explicit Script(const QString&, const QString& = {});
 	~Script();
 
-	QWidget* view() const override;
+	ScriptEditor* view() const;
 	QIcon icon() const override;
 
 	bool exportView() const override;
@@ -39,26 +39,29 @@ public:
 	void save(QXmlStreamWriter*) const override;
 	bool load(XmlStreamReader*, bool preview) override;
 
-	void registerShortcuts() override;
-	void unregisterShortcuts() override;
-
 	ScriptRuntime* scriptRuntime() const;
 	int scriptErrorLine() const;
 	KTextEditor::Document* kTextEditorDocument() const;
 	QString language() const;
+	bool setRuntime(const QString&);
 
 	bool isInitialized();
+	QString initializationError() const {
+		return m_initializationError;
+	}
 
 	QAbstractItemModel* variableModel();
 
 private:
 	QString m_language;
 	ScriptRuntime* m_scriptRuntime{nullptr};
-	mutable ScriptEditor* m_view{nullptr};
 	KTextEditor::Document* m_kTextEditorDocument{nullptr};
 	bool m_initialized{false};
+	QString m_initializationError;
+	QString m_outputHtml;
 
 	void prepareDocument() const;
+	QWidget* createView() const override;
 
 public Q_SLOTS:
 	void runScript();

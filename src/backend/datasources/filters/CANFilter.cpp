@@ -28,6 +28,8 @@ CANFilter::~CANFilter() = default;
   reads the content of the file \c fileName to the data source \c dataSource.
 */
 void CANFilter::readDataFromFile(const QString& fileName, AbstractDataSource* dataSource, ImportMode mode) {
+	if (!validateFileName(fileName))
+		return;
 	d->readDataFromFile(fileName, dataSource, mode);
 }
 
@@ -235,7 +237,7 @@ QVector<QStringList> CANFilterPrivate::preview(const QString& fileName, int line
 			if (!data_ptr)
 				continue;
 
-			switch (m_DataContainer.columnMode(c)) {
+			switch (m_DataContainer.columnMode(static_cast<int>(c))) {
 			case AbstractColumn::ColumnMode::BigInt: {
 				const auto& v = *static_cast<const QVector<qint64>*>(data_ptr);
 				l.append(QString::number(v.at(i)));

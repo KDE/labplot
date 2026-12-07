@@ -146,7 +146,7 @@ void ActionsManager::init() {
 	// load recently used projects
 	m_recentProjectsAction->loadEntries(Settings::group(QStringLiteral("Recent Files")));
 
-	#ifdef Q_OS_MAC
+	#ifdef Q_OS_MACOS
 	if (auto* windowHandle = m_mainWindow->windowHandle()) {
 		connect(windowHandle, &QWindow::windowStateChanged, this, [this](Qt::WindowState state) {
 			m_fullScreenAction->setChecked(state == Qt::WindowFullScreen);
@@ -198,7 +198,7 @@ void ActionsManager::initActions() {
 	collection->addAction(QStringLiteral("file_example_open"), openExample);
 	connect(openExample, &QAction::triggered, m_mainWindow, &MainWin::exampleProjectsDialog);
 
-	#ifdef Q_OS_MAC
+	#ifdef Q_OS_MACOS
 	m_fullScreenAction = new QAction(QIcon::fromTheme(QStringLiteral("view-fullscreen")), i18n("&Full Screen Mode"), collection);
 	m_fullScreenAction->setCheckable(true);
 	collection->setDefaultShortcuts(m_fullScreenAction, KStandardShortcut::shortcut(KStandardShortcut::FullScreen));
@@ -395,7 +395,7 @@ void ActionsManager::initActions() {
 	collection->addAction(QStringLiteral("history"), m_historyAction);
 	connect(m_historyAction, &QAction::triggered, m_mainWindow, &MainWin::historyDialog);
 
-#ifdef Q_OS_MAC
+#ifdef Q_OS_MACOS
 	m_undoIconOnlyAction = new QAction(m_undoAction->icon(), QString());
 	connect(m_undoIconOnlyAction, &QAction::triggered, m_mainWindow, &MainWin::undo);
 
@@ -527,9 +527,6 @@ void ActionsManager::initActions() {
 	initLiveDataToolbarActions();
 #ifdef HAVE_CANTOR_LIBS
 	initNotebookToolbarActions();
-#endif
-#ifdef HAVE_SCRIPTING
-	initScriptToolbarActions();
 #endif
 }
 
@@ -864,19 +861,6 @@ void ActionsManager::initDataExtractorToolbarActions() {
 	collection->addAction(QStringLiteral("data_extractor_magnification"), m_dataExtractorMagnificationMenu);
 }
 
-#ifdef HAVE_SCRIPTING
-void ActionsManager::initScriptToolbarActions() {
-	auto* collection = m_mainWindow->actionCollection();
-
-	m_scriptRunAction = new QAction(QIcon::fromTheme(QStringLiteral("quickopen")), QStringLiteral("Run"), this);
-	m_scriptRunAction->setToolTip(QStringLiteral("Run the script"));
-	collection->addAction(QStringLiteral("script_run"), m_scriptRunAction);
-
-	m_scriptClearAction = new QAction(QIcon::fromTheme(QStringLiteral("edit-clear")), QStringLiteral("Clear"), this);
-	m_scriptClearAction->setToolTip(QStringLiteral("Clear the output of the script editor"));
-	collection->addAction(QStringLiteral("script_clear"), m_scriptClearAction);
-}
-#endif
 
 void ActionsManager::initMenus() {
 #ifdef HAVE_PURPOSE
@@ -1063,7 +1047,6 @@ void ActionsManager::initMenus() {
 #else
 	delete factory->container(QStringLiteral("script"), m_mainWindow);
 	delete factory->container(QStringLiteral("new_script"), m_mainWindow);
-	delete factory->container(QStringLiteral("script_toolbar"), m_mainWindow);
 	// remove the new_script action created in the rc file
 	delete m_mainWindow->actionCollection()->action(QStringLiteral("new_script"));
 #endif
@@ -1117,7 +1100,6 @@ void ActionsManager::updateGUIOnProjectChanges() {
 #endif
 #ifdef HAVE_SCRIPTING
 		factory->container(QLatin1String("script"), m_mainWindow)->setEnabled(false);
-		factory->container(QLatin1String("script_toolbar"), m_mainWindow)->hide();
 #endif
 	}
 
@@ -1171,7 +1153,6 @@ void ActionsManager::updateGUI() {
 #endif
 #ifdef HAVE_SCRIPTING
 		factory->container(QLatin1String("script"), m_mainWindow)->setEnabled(false);
-		factory->container(QLatin1String("script_toolbar"), m_mainWindow)->hide();
 #endif
 		m_printAction->setEnabled(false);
 		m_printPreviewAction->setEnabled(false);
@@ -1206,7 +1187,7 @@ void ActionsManager::updateGUI() {
 		}
 
 		// populate worksheet menu
-		auto* view = qobject_cast<WorksheetView*>(w->view());
+		auto* view = w->view();
 		auto* menu = qobject_cast<QMenu*>(factory->container(QStringLiteral("worksheet"), m_mainWindow));
 		if (update) {
 			menu->clear();
@@ -1251,7 +1232,7 @@ void ActionsManager::updateGUI() {
 		}
 
 		// populate spreadsheet-menu
-		auto* view = qobject_cast<SpreadsheetView*>(spreadsheet->view());
+		auto* view = spreadsheet->view();
 		auto* menu = qobject_cast<QMenu*>(factory->container(QStringLiteral("spreadsheet"), m_mainWindow));
 		if (update) {
 			menu->clear();
@@ -1290,7 +1271,7 @@ void ActionsManager::updateGUI() {
 		matrix = dynamic_cast<Matrix*>(m_mainWindow->m_currentAspect->parent<Matrix>());
 	if (matrix) {
 		// populate matrix-menu
-		auto* view = qobject_cast<MatrixView*>(matrix->view());
+		auto* view = matrix->view();
 		auto* menu = qobject_cast<QMenu*>(factory->container(QStringLiteral("matrix"), m_mainWindow));
 		menu->clear();
 		view->createContextMenu(menu);
@@ -1310,7 +1291,7 @@ void ActionsManager::updateGUI() {
 		notebook = dynamic_cast<Notebook*>(m_mainWindow->m_currentAspect->parent<Notebook>());
 	if (notebook) {
 		// menu
-		auto* view = qobject_cast<NotebookView*>(notebook->view());
+		auto* view = notebook->view();
 		auto* menu = qobject_cast<QMenu*>(factory->container(QStringLiteral("notebook"), m_mainWindow));
 		menu->clear();
 		view->createContextMenu(menu);
@@ -1330,24 +1311,22 @@ void ActionsManager::updateGUI() {
 	const auto* script = dynamic_cast<Script*>(m_mainWindow->m_currentAspect);
 	if (script) {
 		// mneu
-		auto* view = qobject_cast<ScriptEditor*>(script->view());
+		auto* view = script->view();
 		auto* menu = qobject_cast<QMenu*>(factory->container(QLatin1String("script"), m_mainWindow));
 		menu->clear();
 		view->createContextMenu(menu);
 		menu->setEnabled(true);
 
-		// toolbar
-		connectScriptToolbarActions(view);
-		factory->container(QLatin1String("script_toolbar"), m_mainWindow)->setVisible(true);
-
 		// deactivate the shortcuts for the undo/redo action so those shortcuts can be used in the text editor
 		m_undoAction->setShortcut(QKeySequence());
 		m_redoAction->setShortcut(QKeySequence());
+		// script editor has its own search, unregister the shortcut for the global search here
+		m_searchAction->setShortcut(QKeySequence());
 	} else {
 		factory->container(QLatin1String("script"), m_mainWindow)->setEnabled(false);
-		factory->container(QLatin1String("script_toolbar"), m_mainWindow)->setVisible(false);
 		m_undoAction->setShortcut(QKeySequence::Undo);
 		m_redoAction->setShortcut(QKeySequence::Redo);
+		m_searchAction->setShortcut(QKeySequence::Find);
 	}
 #endif
 
@@ -1362,7 +1341,7 @@ void ActionsManager::updateGUI() {
 
 	if (datapicker) {
 		// menu
-		auto* view = qobject_cast<DatapickerView*>(datapicker->view());
+		auto* view = datapicker->view();
 		auto* menu = qobject_cast<QMenu*>(factory->container(QStringLiteral("data_extractor"), m_mainWindow));
 		menu->clear();
 		view->createContextMenu(menu);
@@ -1657,16 +1636,3 @@ void ActionsManager::connectDataExtractorToolbarActions(DatapickerImageView* vie
 	m_dataExtractorMagnificationMenu->setDefaultActionFromData(view->magnification());
 }
 
-#ifdef HAVE_SCRIPTING
-void ActionsManager::connectScriptToolbarActions(const ScriptEditor* view) {
-	disconnect(m_scriptRunAction, &QAction::triggered, nullptr, nullptr);
-	connect(m_scriptRunAction, &QAction::triggered, view, &ScriptEditor::run);
-
-	disconnect(m_scriptClearAction, &QAction::triggered, nullptr, nullptr);
-	connect(m_scriptClearAction, &QAction::triggered, view, &ScriptEditor::clearOutput);
-
-	const bool initialized = view->isInitialized();
-	m_scriptRunAction->setEnabled(initialized);
-	m_scriptRunAction->setEnabled(initialized);
-}
-#endif

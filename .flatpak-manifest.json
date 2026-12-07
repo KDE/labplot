@@ -7,7 +7,9 @@
     "base-version": "6.11",
     "sdk": "org.kde.Sdk",
     "command": "labplot",
-    "tags": ["nightly"],
+    "tags": [
+        "nightly"
+    ],
     "desktop-file-name-suffix": " (Nightly)",
     "sdk-extensions": [
         "org.freedesktop.Sdk.Extension.llvm21"
@@ -16,8 +18,8 @@
         "--share=network",
         "--share=ipc",
         "--socket=x11",
-	"--socket=cups",
-	"--socket=session-bus",
+        "--socket=cups",
+        "--socket=session-bus",
         "--device=dri",
         "--filesystem=host",
         "--filesystem=/tmp",
@@ -42,7 +44,7 @@
         "/app/cleanup-BaseApp.sh"
     ],
     "modules": [
-         {
+        {
             "name": "clang-headers",
             "buildsystem": "simple",
             "build-commands": [
@@ -62,6 +64,106 @@
                 }
             ]
         },
+	{
+	    "name": "boost",
+	    "buildsystem": "simple",
+	    "build-commands": [
+	        "./bootstrap.sh --prefix=/app --with-libraries=system,iostreams,program_options,filesystem,date_time",
+		"./b2 -j $FLATPAK_BUILDER_N_JOBS install"
+	    ],
+	    "sources": [
+		{
+		    "type": "archive",
+                    "url": "https://archives.boost.io/release/1.88.0/source/boost_1_88_0.tar.bz2",
+                    "sha256": "46d9d2c06637b219270877c9e16155cbd015b6dc84349af064c088e9b5b12f7b"
+                }
+           ]
+        },
+        {
+            "name": "arrow",
+            "config-opts": [
+		"-DARROW_PARQUET=ON",
+                "-DARROW_MIMALLOC=OFF"
+            ],
+            "buildsystem": "cmake-ninja",
+            "subdir": "cpp",
+            "builddir": true,
+            "sources": [
+                {
+                    "type": "archive",
+                    "url": "https://archive.apache.org/dist/arrow/arrow-26.0.1/apache-arrow-26.0.1.tar.gz",
+                    "sha256": "1dd1b6701d9de58a4ed82b107539682f46ef6b9e22747e18e03204125c05a987"
+                }
+            ],
+            "modules": [
+                {
+                    "name": "thrift",
+                    "config-opts": [
+                        "-DCMAKE_POSITION_INDEPENDENT_CODE=ON",
+                        "-DBUILD_TESTING=OFF",
+                        "-DBUILD_COMPILER=OFF",
+                        "-DBUILD_CPP=ON",
+                        "-DBUILD_C_GLIB=OFF",
+                        "-DBUILD_NODEJS=OFF",
+                        "-DBUILD_PYTHON=OFF",
+                        "-DBUILD_KOTLIN=OFF",
+                        "-DBUILD_JAVA=OFF",
+                        "-DBUILD_JAVASCRIPT=OFF"
+                    ],
+                    "buildsystem": "cmake-ninja",
+                    "builddir": true,
+                    "sources": [
+                        {
+                            "type": "archive",
+                            "url": "https://archive.apache.org/dist/thrift/0.25.0/thrift-0.25.0.tar.gz",
+                            "sha256": "66da4707214c54c94bac082103dc67adaf9e08925662700f269170a7b534b214"
+                        }
+                    ]
+                },
+                {
+                    "name": "xsimd",
+                    "buildsystem": "cmake-ninja",
+                    "builddir": true,
+                    "sources": [
+                        {
+                            "type": "archive",
+                            "url": "https://github.com/xtensor-stack/xsimd/archive/14.3.0.tar.gz",
+                            "sha256": "b3d50e7a73fbf4642ceef30131c93414901d69eee41c2a5302db650b03e2c792"
+                        }
+                    ]
+                },
+                {
+                    "name": "simdjson",
+		    "config-opts": [
+                        "-DCMAKE_POSITION_INDEPENDENT_CODE=ON"
+                    ],
+                    "buildsystem": "cmake-ninja",
+                    "builddir": true,
+                    "sources": [
+                        {
+                            "type": "archive",
+                            "url": "https://github.com/simdjson/simdjson/archive/v5.3.0.tar.gz",
+                            "sha256": "5e59df8bd3fa760937e6a2ca68193399c85b52b5042716700b149a734737dced"
+                        }
+                    ]
+                },
+                {
+                    "name": "uriparser",
+                    "config-opts": [
+                        "-DURIPARSER_BUILD_DOCS=OFF"
+                    ],
+                    "buildsystem": "cmake-ninja",
+                    "builddir": true,
+                    "sources": [
+                        {
+                            "type": "archive",
+                            "url": "https://github.com/uriparser/uriparser/archive/uriparser-1.0.3.tar.gz",
+                            "sha256": "cceea60fa86109cdde5c06ef878f38c18394cd189abf4a4dbaf1d59cfaf8a03d"
+                        }
+                    ]
+                }
+            ]
+        },
         {
             "name": "poppler",
             "config-opts": [
@@ -72,64 +174,56 @@
                 "-DENABLE_GOBJECT_INTROSPECTION=OFF",
                 "-DENABLE_UTILS=OFF",
                 "-DENABLE_QT5=OFF",
-                "-DENABLE_QT6=ON"
+                "-DENABLE_QT6=ON",
+                "-DBUILD_TESTING=OFF",
+                "-DBUILD_QT6_TESTS=OFF",
+                "-DBUILD_QT5_TESTS=OFF",
+                "-DBUILD_GTK_TESTS=OFF",
+                "-DBUILD_CPP_TESTS=OFF",
+                "-DBUILD_MANUAL_TESTS=OFF"
             ],
             "buildsystem": "cmake-ninja",
             "builddir": true,
             "sources": [
                 {
                     "type": "archive",
-                    "url": "https://poppler.freedesktop.org/poppler-26.07.0.tar.xz",
-                    "sha256": "304832f48f8a47fdca90c6b6d1f684e68f37c10c9a0726f345f4ca9df4ca01e2"
+                    "url": "https://poppler.freedesktop.org/poppler-26.11.0.tar.xz",
+                    "sha256": "41c32680160addf5a8dd7a830e4869c01e9f6bee1abb91e44fabd1ba9d7828fb"
                 }
             ],
-            "modules": [
-                {
-                    "name": "boost",
-                    "buildsystem": "simple",
-                    "build-commands": [
-                        "./bootstrap.sh --prefix=/app --with-libraries=system,iostreams,program_options,filesystem,date_time",
-                        "./b2 -j $FLATPAK_BUILDER_N_JOBS install"
-                    ],
-                    "sources": [
-                        {
-                            "type": "archive",
-                            "url": "https://archives.boost.io/release/1.88.0/source/boost_1_88_0.tar.bz2",
-                            "sha256": "46d9d2c06637b219270877c9e16155cbd015b6dc84349af064c088e9b5b12f7b"
-                        }
-                    ]
-                }
-            ],
-            "cleanup": [ "/include", "/lib/pkgconfig" ]
+            "cleanup": [
+                "/include",
+                "/lib/pkgconfig"
+            ]
         },
         {
             "name": "analitza",
             "buildsystem": "cmake-ninja",
             "sources": [
-		    {
-			    "type": "archive",
-			    "url": "https://download.kde.org/stable/release-service/26.04.3/src/analitza-26.04.3.tar.xz",
-			    "sha256": "615b7c244a5baee0be5214c53b8ce37d0a54e69a6fd6b8438c30d7fda45b0746"
-		    }
-	    ]
+                {
+                    "type": "archive",
+                    "url": "https://download.kde.org/stable/release-service/26.08.3/src/analitza-26.08.3.tar.xz",
+                    "sha256": "be6db3edb57da004f0264635f4ac4652c74a05ad2f27bee2bf28fdca7a92240f"
+                }
+            ]
         },
         {
             "name": "cantor",
             "buildsystem": "cmake-ninja",
             "sources": [
-		    {
-			    "type": "archive",
-			    "url": "https://download.kde.org/stable/release-service/26.04.3/src/cantor-26.04.3.tar.xz",
-			    "sha256": "f0e9734410070b6ecb54dfe042862405b4ef01d65533c0be0386d13b9fdf7250"
-		    }
-	    ]
+                {
+                    "type": "archive",
+                    "url": "https://download.kde.org/stable/release-service/26.08.3/src/cantor-26.08.3.tar.xz",
+                    "sha256": "94fedf523327bbfc9cf58d128cfd0503201f449c43f7945abd6e58305c6800d9"
+                }
+            ]
         },
         {
             "name": "gsl",
             "sources": [
                 {
                     "type": "archive",
-                    "url": "http://ftpmirror.gnu.org/gnu/gsl/gsl-2.8.tar.gz",
+                    "url": "https://ftp.gnu.org/gnu/gsl/gsl-2.8.tar.gz",
                     "sha256": "6a99eeed15632c6354895b1dd542ed5a855c0f15d9ad1326c6fe2b2c9e423190"
                 }
             ]
@@ -141,7 +235,7 @@
             "config-opts": [
                 "-DBUILD_TESTING=OFF",
                 "-DHDF5_BUILD_TOOLS=OFF"
-	    ],
+            ],
             "cleanup": [
                 "/cmake",
                 "/share/hdf5_examples"
@@ -151,7 +245,7 @@
                     "type": "archive",
                     "url": "https://support.hdfgroup.org/releases/hdf5/v1_14/v1_14_6/downloads/hdf5-1.14.6.tar.gz",
                     "sha256": "e4defbac30f50d64e1556374aa49e574417c9e72c6b1de7a4ff88c4b1bea6e9b",
-		    "strip-components": 2
+                    "strip-components": 2
                 }
             ]
         },
@@ -170,44 +264,47 @@
             "sources": [
                 {
                     "type": "archive",
-                    "url": "https://heasarc.gsfc.nasa.gov/FTP/software/fitsio/c/cfitsio-4.6.4.tar.gz",
-                    "sha256": "227b637b91c9820ea96f39a65eb087f053de567d82f4338e2884f123f8183c55"
+                    "url": "https://heasarc.gsfc.nasa.gov/FTP/software/fitsio/c/cfitsio-4.7.0.tar.gz",
+                    "sha256": "ce573bbea8e75b429f8c3d3e86498741ba3dc9628a1530d2f65268397ad059e8"
                 }
             ]
         },
         {
             "name": "libcerf",
-	    "buildsystem": "cmake-ninja",
-	    "builddir": true,
+            "buildsystem": "cmake-ninja",
+            "builddir": true,
             "sources": [
                 {
                     "type": "archive",
-                    "url": "https://jugit.fz-juelich.de/mlz/lib/cerf/-/archive/v3.3/libcerf-v3.3.tar.gz",
-                    "sha256": "7cbece26ad94bd375eb81fee2b540d0ef68bbeb0994358e57bd588173f96b8ec"
+                    "url": "https://jugit.fz-juelich.de/mlz/lib/cerf/-/archive/v3.9/libcerf-v3.9.tar.gz",
+                    "sha256": "094d39c7ea32682ba451a0c9b250545833cbb6cf24e0193fe727bdd39613b0eb"
                 }
             ]
         },
         {
             "name": "qtmqtt",
-	    "buildsystem": "cmake-ninja",
-	    "builddir": true,
-	    "sources": [
-		{
-                    "type": "archive",
-		    "url": "https://github.com/qt/qtmqtt/archive/refs/tags/v6.10.3.tar.gz",
-		    "sha256": "a1759284b332f0b498b725be71addbc7f836b221b0c301d5013255606114c2a7"
-		}
-	    ]
-	},
-        {
-            "name": "kuserfeedback",
-	    "buildsystem": "cmake-ninja",
-	    "config-opts": [ "-DBUILD_TESTING=OFF", "-DENABLE_DOCS=OFF" ],
+            "buildsystem": "cmake-ninja",
+            "builddir": true,
             "sources": [
                 {
                     "type": "archive",
-                    "url": "https://download.kde.org/stable/frameworks/6.13/kuserfeedback-6.13.0.tar.xz",
-                    "sha256": "48c186482fe7a6f1017a7e50b3a16fd7c10c10f7f963c00f32c61bb073404b9a"
+                    "url": "https://github.com/qt/qtmqtt/archive/refs/tags/v6.11.2.tar.gz",
+                    "sha256": "40fd39b897356d78428df1132c10cc5f11e53102fb2f706f220c359a16f19b19"
+                }
+            ]
+        },
+        {
+            "name": "kuserfeedback",
+            "buildsystem": "cmake-ninja",
+            "config-opts": [
+                "-DBUILD_TESTING=OFF",
+                "-DENABLE_DOCS=OFF"
+            ],
+            "sources": [
+                {
+                    "type": "archive",
+                    "url": "https://download.kde.org/stable/frameworks/6.30/kuserfeedback-6.30.0.tar.xz",
+                    "sha256": "c8a463c8e570f6d532cbe150732220575c6385df97c91399b6c84450691771ca"
                 }
             ]
         },
@@ -224,13 +321,13 @@
                     "url": "https://github.com/WizardMac/ReadStat/archive/v1.1.9.tar.gz",
                     "sha256": "89af7c785a7ae3d9a7af6e64a69028829a429f66a14b1b913be22816dc07ddca"
                 },
-		{
+                {
                     "type": "patch",
                     "path": "admin/patches/readstat-1.1.9.patch"
                 }
             ]
         },
-	{
+        {
             "name": "discount",
             "buildsystem": "simple",
             "build-commands": [
@@ -241,8 +338,8 @@
             "sources": [
                 {
                     "type": "archive",
-                    "url": "https://github.com/Orc/discount/archive/v3.0.0d.tar.gz",
-                    "sha256": "0ed8cc27ac5d46dc6a8beedd5e5673ac8b466a6474bdb7d35f37c815f670385f"
+                    "url": "https://github.com/Orc/discount/archive/v3.0.2.0.tar.gz",
+                    "sha256": "99f6db36d3fff6c99acd21d4c6096176d4ac8785eab319d0faf77ad995b8b7c5"
                 }
             ]
         },
@@ -251,20 +348,8 @@
             "sources": [
                 {
                     "type": "archive",
-                    "url": "https://github.com/tbeu/matio/archive/v1.5.30.tar.gz",
-                    "sha256": "cd514c42e13bb39477e7d8fdeaa1502014c552a6a53f0678809cce6951db2bc1"
-                }
-            ]
-        },
-        {
-            "name": "vector_blf",
-            "buildsystem": "cmake-ninja",
-            "sources": [
-                {
-                    "type": "git",
-                    "url": "https://github.com/Murmele/vector_blf.git",
-                    "tag": "2c1a8e649328f2e06ce4d45c6223628bc39fd178",
-                    "commit": "2c1a8e649328f2e06ce4d45c6223628bc39fd178"
+                    "url": "https://github.com/tbeu/matio/archive/v1.6.0.tar.gz",
+                    "sha256": "82a3935fed47c19d3eb2976dd0526b133fc82f95ee835c77b7d236e353ca1bf6"
                 }
             ]
         },
@@ -324,32 +409,21 @@
             "name": "labplot",
             "buildsystem": "cmake-ninja",
             "config-opts": [
-		    "-DQt6Mqtt_DIR=/app/qtmqtt/usr/lib/x86_64-linux-gnu/cmake/Qt6Mqtt",
-		    "-DENABLE_TESTS=OFF",
-		    "-DENABLE_COMPILER_OPTIMIZATION=ON"
-	    ],
-	    "build-options": {
-		    "env": {
-			    "CLANG_INSTALL_DIR": "/app"
-		    }
-	    },
-	    "sources": [
+                "-DQt6Mqtt_DIR=/app/qtmqtt/usr/lib/x86_64-linux-gnu/cmake/Qt6Mqtt",
+                "-DENABLE_TESTS=OFF",
+                "-DENABLE_COMPILER_OPTIMIZATION=ON",
+                "-DLOCAL_VECTOR_BLF=ON",
+                "-DLOCAL_DBC_PARSER=ON"
+            ],
+            "build-options": {
+                "env": {
+                    "CLANG_INSTALL_DIR": "/app"
+                }
+            },
+            "sources": [
                 {
                     "type": "dir",
                     "path": "."
-                }
-	    ],
-	    "modules": [
-                {
-                    "name": "patchelf",
-                    "buildsystem": "autotools",
-                    "sources": [
-                        {
-                            "type": "archive",
-                            "url": "https://github.com/NixOS/patchelf/releases/download/0.18.0/patchelf-0.18.0.tar.bz2",
-                            "sha256": "1952b2a782ba576279c211ee942e341748fdb44997f704dd53def46cd055470b"
-                        }
-                    ]
                 }
             ]
         }

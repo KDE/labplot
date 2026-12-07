@@ -4,7 +4,7 @@
 	Description          : dialog to load user-defined plot definitions
 	--------------------------------------------------------------------
 	SPDX-FileCopyrightText: 2022 Martin Marmsoler <martin.marmsoler@gmail.com>
-	SPDX-FileCopyrightText: 2022 Alexander Semke <alexander.semke@web.de>
+	SPDX-FileCopyrightText: 2022-2026 Alexander Semke <alexander.semke@web.de>
 	SPDX-License-Identifier: GPL-2.0-or-later
 */
 
@@ -15,16 +15,23 @@
 #include "backend/core/Settings.h"
 #include "backend/lib/XmlStreamReader.h"
 #include "backend/worksheet/Worksheet.h"
+#include "backend/worksheet/plots/cartesian/XYAnalysisCurve.h"
 #include "backend/worksheet/plots/cartesian/XYEquationCurve.h"
+#include "frontend/GuiTools.h"
+#include "frontend/worksheet/WorksheetView.h"
 
 #include <QDirIterator>
 #include <QFileDialog>
 #include <QFileInfo>
+#include <QSizePolicy>
+#include <QTimer>
 #include <QWindow>
 
 #include <KConfig>
 #include <KConfigGroup>
 #include <KLocalizedString>
+#include <KMessageWidget>
+#include <KUrlComboBox>
 #include <KWindowConfig>
 
 namespace {
@@ -45,39 +52,37 @@ PlotTemplateDialog::PlotTemplateDialog(QWidget* parent)
 	ui->cbLocation->addItem(i18n("Custom Folder"));
 	ui->pbCustomFolder->setIcon(QIcon::fromTheme(QLatin1String("document-open-folder")));
 
+	// custom folder combobox - must be created programmatically since KUrlComboBox requires mode in constructor
+	m_cbCustomFolder = new KUrlComboBox(KUrlComboBox::Mode::Directories, this);
+	m_cbCustomFolder->setMaxItems(7);
+	auto* gridLayout = qobject_cast<QGridLayout*>(ui->frame->layout());
+	if (gridLayout)
+		gridLayout->addWidget(m_cbCustomFolder, 1, 1);
+
 	QString info = i18n("Location of plot area templates");
 	ui->lLocation->setToolTip(info);
 	ui->cbLocation->setToolTip(info);
 
 	info = i18n("Custom folder for the location of plot area templates");
 	ui->lCustomFolder->setToolTip(info);
-	ui->leCustomFolder->setToolTip(info);
+	m_cbCustomFolder->setToolTip(info);
 
 	ui->pbCustomFolder->setToolTip(i18n("Open the folder for the location of plot area templates"));
 
 	KConfigGroup conf = Settings::group(QLatin1String("PlotTemplateDialog"));
 
-	m_project = new Project;
+	ui->lThumbnail->hide();
+	ui->lThumbnail->installEventFilter(this);
 
-	m_worksheet = new Worksheet(QString());
-	m_worksheet->setInteractive(false);
-	m_worksheet->setUseViewSize(true);
-	m_worksheet->setLayoutTopMargin(0.);
-	m_worksheet->setLayoutBottomMargin(0.);
-	m_worksheet->setLayoutLeftMargin(0.);
-	m_worksheet->setLayoutRightMargin(0.);
-	m_worksheetView = m_worksheet->view();
-	m_project->addChild(m_worksheet);
-	ui->lPreview->addWidget(m_worksheetView);
-	m_worksheetView->hide();
-
-	mTemplateListModelDefault = new TemplateListModel(defaultTemplateInstallPath(), this);
-	mTemplateListModelCustom = new TemplateListModel(conf.readEntry(lastDirConfigEntry, defaultTemplateInstallPath()), this);
-	ui->leCustomFolder->setText(mTemplateListModelCustom->searchPath());
+	mTemplateListModelDefault = new TemplateListModel(this);
+	mTemplateListModelCustom = new TemplateListModel(this);
 
 	connect(ui->pbCustomFolder, &QPushButton::pressed, this, &PlotTemplateDialog::chooseTemplateSearchPath);
-	connect(ui->leCustomFolder, &QLineEdit::textChanged, this, &PlotTemplateDialog::customTemplatePathChanged);
+	connect(m_cbCustomFolder, &KUrlComboBox::urlActivated, this, [this](const QUrl& url) {
+		customTemplatePathChanged(url.toLocalFile());
+	});
 	connect(ui->lvInstalledTemplates->selectionModel(), &QItemSelectionModel::currentChanged, this, &PlotTemplateDialog::listViewTemplateChanged);
+	connect(ui->lvInstalledTemplates, &QListView::doubleClicked, this, &QDialog::accept);
 	connect(ui->cbLocation, QOverload<int>::of(&QComboBox::currentIndexChanged), this, &PlotTemplateDialog::changePreviewSource);
 
 	// restore saved settings if available
@@ -89,8 +94,18 @@ PlotTemplateDialog::PlotTemplateDialog(QWidget* parent)
 		resize(QSize(0, 0).expandedTo(minimumSize()));
 
 	ui->cbLocation->setCurrentIndex(conf.readEntry(QLatin1String("Location"), 0));
-	if (ui->cbLocation->currentIndex() == 0) // if index=0 no signal is emitted above, call this slot directly
-		changePreviewSource(0);
+	const QString customPath = conf.readEntry(lastDirConfigEntry, QString());
+	m_cbCustomFolder->setUrls(conf.readEntry(QLatin1String("CustomFolderHistory"), QStringList()));
+
+	// defer the template scanning until the dialog is shown
+	QTimer::singleShot(0, this, [this, customPath]() {
+		mTemplateListModelDefault->setSearchPath(defaultTemplateInstallPath());
+		mTemplateListModelCustom->setSearchPath(customPath.isEmpty() ? defaultTemplateInstallPath() : customPath);
+		m_cbCustomFolder->setUrl(QUrl::fromLocalFile(mTemplateListModelCustom->searchPath()));
+
+		if (ui->cbLocation->currentIndex() == 0)
+			changePreviewSource(0);
+	});
 }
 
 PlotTemplateDialog::~PlotTemplateDialog() {
@@ -98,9 +113,9 @@ PlotTemplateDialog::~PlotTemplateDialog() {
 	KConfigGroup conf = Settings::group(QLatin1String("PlotTemplateDialog"));
 	KWindowConfig::saveWindowSize(windowHandle(), conf);
 	conf.writeEntry(QLatin1String("Location"), ui->cbLocation->currentIndex());
+	conf.writeEntry(QLatin1String("CustomFolderHistory"), m_cbCustomFolder->urls());
 
 	delete ui;
-	delete m_project;
 }
 
 void PlotTemplateDialog::customTemplatePathChanged(const QString& path) {
@@ -133,25 +148,33 @@ void PlotTemplateDialog::chooseTemplateSearchPath() {
 	const QString& dir = conf.readEntry(lastDirConfigEntry, QStandardPaths::writableLocation(QStandardPaths::HomeLocation));
 
 	const QString& path = QFileDialog::getExistingDirectory(nullptr, i18nc("@title:window", "Select template search path"), dir);
+	if (path.isEmpty())
+		return;
 
-	ui->leCustomFolder->setText(path);
+	QStringList urls = m_cbCustomFolder->urls();
+	urls.insert(0, QUrl::fromLocalFile(path).url());
+	m_cbCustomFolder->setUrls(urls);
+	m_cbCustomFolder->setCurrentText(urls.first());
+	customTemplatePathChanged(path);
 }
 
-CartesianPlot* PlotTemplateDialog::generatePlot() {
-	const QString path = templatePath();
+CartesianPlot* PlotTemplateDialog::loadTemplate(const QString& path, QString* errorMessage, QByteArray* thumbnailData) {
 	if (path.isEmpty()) {
-		updateErrorMessage(i18n("No templates found."));
+		if (errorMessage)
+			*errorMessage = i18n("No template path provided.");
 		return nullptr;
 	}
 
 	QFile file(path);
 	if (!file.exists()) {
-		updateErrorMessage(i18n("File does not exist."));
+		if (errorMessage)
+			*errorMessage = i18n("File does not exist.");
 		return nullptr;
 	}
 
 	if (!file.open(QIODevice::OpenModeFlag::ReadOnly)) {
-		updateErrorMessage(i18n("Unable to read the file"));
+		if (errorMessage)
+			*errorMessage = i18n("Unable to read the file");
 		return nullptr;
 	}
 
@@ -162,48 +185,60 @@ CartesianPlot* PlotTemplateDialog::generatePlot() {
 
 	if (reader.atEnd()) {
 		DEBUG("XML error: No start document token found");
-		updateErrorMessage(i18n("Failed to load the selected plot template"));
+		if (errorMessage)
+			*errorMessage = i18n("Failed to load the plot template");
 		return nullptr;
 	}
 
 	reader.readNext();
 	if (!reader.isDTD()) {
 		DEBUG("XML error: No DTD token found");
-		updateErrorMessage(i18n("Failed to load the selected plot template"));
+		if (errorMessage)
+			*errorMessage = i18n("Failed to load the plot template");
 		return nullptr;
 	}
 
 	reader.readNext();
 	if (!reader.isStartElement() || reader.name() != QLatin1String("PlotTemplate")) {
 		DEBUG("XML error: No PlotTemplate found");
-		updateErrorMessage(i18n("Failed to load the selected plot template"));
+		if (errorMessage)
+			*errorMessage = i18n("Failed to load the plot template");
 		return nullptr;
 	}
 
 	bool ok;
 	int xmlVersion = reader.readAttributeInt(QLatin1String("xmlVersion"), &ok);
 	if (!ok) {
-		DEBUG("XML error: xmlVersion found");
-		updateErrorMessage(i18n("Failed to load the selected plot template"));
+		DEBUG("XML error: xmlVersion not found");
+		if (errorMessage)
+			*errorMessage = i18n("Failed to load the plot template");
 		return nullptr;
 	}
 	Project::setXmlVersion(xmlVersion);
+
+	// read the thumbnail data if available
+	const QString thumbBase64 = reader.attributes().value(QLatin1String("thumbnail")).toString();
+	if (!thumbBase64.isEmpty() && thumbnailData)
+		*thumbnailData = QByteArray::fromBase64(thumbBase64.toLatin1());
+
 	reader.readNext();
 
 	while (!((reader.isStartElement() && reader.name() == QLatin1String("cartesianPlot")) || reader.atEnd()))
 		reader.readNext();
 
 	if (reader.atEnd()) {
-		updateErrorMessage(i18n("XML error: No cartesianPlot found"));
-		updateErrorMessage(i18n("Failed to load the selected plot template"));
+		DEBUG("XML error: No cartesianPlot found");
+		if (errorMessage)
+			*errorMessage = i18n("Failed to load the plot template");
 		return nullptr;
 	}
 
 	auto* plot = new CartesianPlot(QLatin1String("plot"));
 	plot->setIsLoading(true);
 	if (!plot->load(&reader, false)) {
-		DEBUG("Failed to load the selected plot template" + reader.errorString().toStdString());
-		updateErrorMessage(i18n("Failed to load the selected plot template"));
+		DEBUG("Failed to load the plot template: " + reader.errorString().toStdString());
+		if (errorMessage)
+			*errorMessage = i18n("Failed to load the plot template");
 		delete plot;
 		return nullptr;
 	}
@@ -213,40 +248,117 @@ CartesianPlot* PlotTemplateDialog::generatePlot() {
 	for (auto* child : children)
 		child->setIsLoading(false);
 
-	for (auto* equationCurve : plot->children<XYEquationCurve>())
-		static_cast<XYEquationCurve*>(equationCurve)->recalculate();
+	for (auto* curve : plot->children<XYEquationCurve>())
+		curve->recalculate();
+
+	for (auto* curve : plot->children<XYAnalysisCurve>())
+		curve->recalculate();
 
 	plot->retransform();
 	return plot;
 }
 
-void PlotTemplateDialog::showPreview() {
-	for (auto* plot : m_worksheet->children<CartesianPlot>())
-		m_worksheet->removeChild(plot);
+CartesianPlot* PlotTemplateDialog::generatePlot() {
+	const QString path = templatePath();
+	if (path.isEmpty())
+		return nullptr;
 
+	QString errorMsg;
+	m_thumbnailData.clear();
+	auto* plot = loadTemplate(path, &errorMsg, &m_thumbnailData);
+	if (!plot)
+		updateErrorMessage(errorMsg);
+	return plot;
+}
+
+bool PlotTemplateDialog::eventFilter(QObject* obj, QEvent* event) {
+	if (obj == ui->lThumbnail && event->type() == QEvent::Resize) {
+		if (!m_thumbnailData.isEmpty() && ui->lThumbnail->isVisible())
+			updateThumbnail();
+	}
+	return QDialog::eventFilter(obj, event);
+}
+
+void PlotTemplateDialog::updateThumbnail() {
+	const QSize labelSize = ui->lThumbnail->size();
+	// load PNG and scale to fit label while preserving aspect ratio
+	QImage image;
+	image.loadFromData(m_thumbnailData, "PNG");
+	const QPixmap pixmap = QPixmap::fromImage(image).scaled(labelSize, Qt::KeepAspectRatio, Qt::SmoothTransformation);
+	ui->lThumbnail->setPixmap(pixmap);
+}
+
+/*! shows the preview of the currently selected template.
+ * If a thumbnail is available in the template, show it.
+ * Otherwise render the plot live (formatting correct, curves empty for old templates).
+ */
+void PlotTemplateDialog::showPreview() {
 	auto* plot = generatePlot();
-	if (plot) {
+	if (!plot)
+		return;
+
+	if (m_messageWidget && m_messageWidget->isVisible())
+		m_messageWidget->animatedHide();
+	auto* button = ui->buttonBox->button(QDialogButtonBox::StandardButton::Ok);
+	if (button)
+		button->setEnabled(true);
+
+	if (!m_thumbnailData.isEmpty()) {
+		// render the thumbnail at the label's size
+		if (m_worksheetView)
+			m_worksheetView->hide();
+		ui->lThumbnail->show();
+		// defer thumbnail update until layout is complete
+		QTimer::singleShot(0, this, &PlotTemplateDialog::updateThumbnail);
+		delete plot; // not needed when showing thumbnail
+	} else {
+		// no thumbnail available (old template) - render the plot live
+		if (!m_worksheet) {
+			m_worksheet = new Worksheet(QString());
+			m_worksheet->setInteractive(false);
+			m_worksheet->setUseViewSize(true);
+			m_worksheet->setLayoutTopMargin(0.);
+			m_worksheet->setLayoutBottomMargin(0.);
+			m_worksheet->setLayoutLeftMargin(0.);
+			m_worksheet->setLayoutRightMargin(0.);
+			m_worksheetView = m_worksheet->view();
+			ui->lPreview->addWidget(m_worksheetView);
+		}
+		for (auto* p : m_worksheet->children<CartesianPlot>())
+			m_worksheet->removeChild(p);
+		ui->lThumbnail->hide();
+		m_worksheetView->show();
 		m_worksheet->addChild(plot);
-		updateErrorMessage(QLatin1String("")); // hide error text edit
 	}
 }
 
 void PlotTemplateDialog::updateErrorMessage(const QString& message) {
 	if (message.isEmpty()) {
-		ui->teMessage->hide();
-		m_worksheetView->show();
+		if (m_messageWidget && m_messageWidget->isVisible())
+			m_messageWidget->animatedHide();
+		if (m_worksheetView)
+			m_worksheetView->show();
 		auto* button = ui->buttonBox->button(QDialogButtonBox::StandardButton::Ok);
-		Q_ASSERT(button);
-		button->setEnabled(true);
+		if (button)
+			button->setEnabled(true);
 		return;
 	}
 
-	m_worksheetView->hide();
-	ui->teMessage->setText(message);
-	ui->teMessage->show();
+	if (m_worksheetView)
+		m_worksheetView->hide();
+	ui->lThumbnail->hide();
+
+	if (!m_messageWidget) {
+		m_messageWidget = new KMessageWidget(this);
+		m_messageWidget->setMessageType(KMessageWidget::Error);
+		ui->lPreview->addWidget(m_messageWidget);
+	}
+	m_messageWidget->setText(message);
+	m_messageWidget->animatedShow();
+
 	auto* button = ui->buttonBox->button(QDialogButtonBox::StandardButton::Ok);
-	Q_ASSERT(button);
-	button->setEnabled(false);
+	if (button)
+		button->setEnabled(false);
 }
 
 QString PlotTemplateDialog::templatePath() const {
@@ -274,7 +386,7 @@ void PlotTemplateDialog::changePreviewSource(int row) {
 	ui->cbLocation->setToolTip(model->searchPath());
 
 	ui->lCustomFolder->setVisible(row == 1);
-	ui->leCustomFolder->setVisible(row == 1);
+	m_cbCustomFolder->setVisible(row == 1);
 	ui->pbCustomFolder->setVisible(row == 1);
 	ui->lvInstalledTemplates->setModel(model);
 
@@ -289,6 +401,10 @@ void PlotTemplateDialog::changePreviewSource(int row) {
 // ##########################################################################################################
 //  Listmodel
 // ##########################################################################################################
+TemplateListModel::TemplateListModel(QObject* parent)
+	: QAbstractListModel(parent) {
+}
+
 TemplateListModel::TemplateListModel(const QString& searchPath, QObject* parent)
 	: QAbstractListModel(parent) {
 	setSearchPath(searchPath);
@@ -299,11 +415,10 @@ void TemplateListModel::setSearchPath(const QString& searchPath) {
 	mSearchPath = searchPath;
 	mFiles.clear();
 	QStringList filter(QLatin1String("*") % PlotTemplateDialog::format);
-	QDirIterator it(searchPath, filter, QDir::AllEntries | QDir::NoSymLinks | QDir::NoDotAndDotDot, QDirIterator::Subdirectories);
-	QDir sPath(searchPath);
+	QDirIterator it(searchPath, filter, QDir::AllEntries | QDir::NoSymLinks | QDir::NoDotAndDotDot);
 	while (it.hasNext()) {
 		QFileInfo f(it.next());
-		File file{f.absoluteFilePath(), sPath.relativeFilePath(f.absoluteFilePath()).split(PlotTemplateDialog::format).at(0)};
+		File file{f.absoluteFilePath(), f.baseName()};
 		mFiles << file;
 	}
 	endResetModel();

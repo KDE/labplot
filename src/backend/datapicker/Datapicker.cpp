@@ -70,15 +70,12 @@ QMenu* Datapicker::createContextMenu() {
 	return menu;
 }
 
-QWidget* Datapicker::view() const {
-	if (!m_partView) {
-		m_view = new DatapickerView(const_cast<Datapicker*>(this));
-		m_partView = m_view;
-		connect(this, &Datapicker::viewAboutToBeDeleted, [this]() {
-			m_view = nullptr;
-		});
-	}
-	return m_partView;
+QWidget* Datapicker::createView() const {
+	return new DatapickerView(const_cast<Datapicker*>(this));
+}
+
+DatapickerView* Datapicker::view() const {
+	return static_cast<DatapickerView*>(AbstractPart::view());
 }
 
 bool Datapicker::exportView() const {
@@ -110,10 +107,10 @@ DatapickerCurve* Datapicker::activeCurve() {
 }
 
 Spreadsheet* Datapicker::currentSpreadsheet() const {
-	if (!m_view)
+	if (!hasView())
 		return nullptr;
 
-	const int index = m_view->currentIndex();
+	const int index = view()->currentIndex();
 	if (index > 0) {
 		auto* curve = child<DatapickerCurve>(index - 1);
 		return curve->child<Spreadsheet>(0);
@@ -126,7 +123,7 @@ DatapickerImage* Datapicker::image() const {
 }
 
 DatapickerImageView* Datapicker::imageView() const {
-	return reinterpret_cast<DatapickerImageView*>(m_image->view());
+	return m_image->view();
 }
 
 /*!

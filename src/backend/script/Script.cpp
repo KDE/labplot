@@ -51,23 +51,50 @@
 Script::Script(const QString& name, const QString& lang)
 	: AbstractPart(name, AspectType::Script)
 	, m_kTextEditorDocument(KTextEditor::Editor::instance()->createDocument(this)) {
-	if (!Script::languages.contains(lang, Qt::CaseInsensitive)) {
-		WARN("Unsupported scripting language: " << STDSTRING(lang))
-		m_initialized = false;
-		return;
+	if (!lang.isEmpty())
+		setRuntime(lang);
+
+	connect(m_kTextEditorDocument, &KTextEditor::Document::textChanged, this, [this]() {
+		setProjectChanged(true);
+	});
+
+	connect(this, &Script::viewAboutToBeDeleted, [this]() {
+		// keep the output of the editor so it is still available when saving the project or re-opening the view
+		if (hasView()) {
+			auto* editor = view();
+			m_outputHtml = editor->outputText().isEmpty() ? QString() : editor->outputHtml();
+		}
+	});
+}
+
+bool Script::setRuntime(const QString& runtime) {
+	if (m_initialized && m_language.compare(runtime, Qt::CaseInsensitive) == 0)
+		return true;
+
+	delete m_scriptRuntime;
+	m_scriptRuntime = nullptr;
+	m_language.clear();
+	m_initialized = false;
+	m_initializationError.clear();
+
+	if (!Script::languages.contains(runtime, Qt::CaseInsensitive)) {
+		m_initializationError = i18n("Unsupported scripting language: %1", runtime);
+		WARN("Unsupported scripting language: " << STDSTRING(runtime))
+		return false;
 	}
 
-	m_language = lang;
+	m_language = runtime;
 	m_scriptRuntime = Script::newScriptRuntime(m_language, this);
 	if (!m_scriptRuntime) {
 		WARN("Failed to initialize the " << STDSTRING(m_language) << " script runtime. Check that the interpreter is available.")
-		m_initialized = false;
-		return;
+		m_language.clear();
+		return false;
 	}
 
 	m_kTextEditorDocument->setMode(m_language);
 	m_initialized = true;
 	prepareDocument();
+	return true;
 }
 
 Script::~Script() {
@@ -120,13 +147,15 @@ bool Script::exportView() const {
 	return true;
 }
 
-QWidget* Script::view() const {
-	if (!m_partView) {
-		m_view = new ScriptEditor(const_cast<Script*>(this));
-		m_partView = m_view;
-	}
+QWidget* Script::createView() const {
+	auto* newView = new ScriptEditor(const_cast<Script*>(this));
+	if (!m_outputHtml.isEmpty())
+		newView->setOutputHtml(m_outputHtml);
+	return newView;
+}
 
-	return m_partView;
+ScriptEditor* Script::view() const {
+	return static_cast<ScriptEditor*>(AbstractPart::view());
 }
 
 void Script::save(QXmlStreamWriter* writer) const {
@@ -143,15 +172,27 @@ void Script::save(QXmlStreamWriter* writer) const {
 	writer->writeAttribute(QStringLiteral("text"), m_kTextEditorDocument->text());
 	writer->writeEndElement();
 
+	const auto group = Settings::group(QStringLiteral("ScriptEditor"));
+	if (group.readEntry(QStringLiteral("SaveOutput"), true) && !m_outputHtml.isEmpty()) {
+		writer->writeStartElement(QStringLiteral("output"));
+		writer->writeCharacters(m_outputHtml);
+		writer->writeEndElement();
+	}
+
 	writer->writeEndElement(); // close "script" section
 }
 
 bool Script::load(XmlStreamReader* reader, bool preview) {
-	if (!m_initialized)
-		return false;
-
 	if (!reader->isStartElement() || reader->name() != QLatin1String("script")) {
 		reader->raiseError(i18n("no script element found"));
+		return false;
+	}
+	const QString runtime = readRuntime(reader);
+	if (runtime.isEmpty())
+		return false;
+
+	if (!setRuntime(runtime)) {
+		reader->raiseError(i18n("Failed to initialize the script runtime '%1': %2", runtime, m_initializationError));
 		return false;
 	}
 
@@ -176,6 +217,10 @@ bool Script::load(XmlStreamReader* reader, bool preview) {
 
 			// editor text
 			m_kTextEditorDocument->setText(attribs.value(QStringLiteral("text")).toString());
+		} else if (!preview && reader->name() == QLatin1String("output")) {
+			m_outputHtml = reader->readElementText(QXmlStreamReader::SkipChildElements);
+			if (hasView())
+				view()->setOutputHtml(m_outputHtml);
 		} else { // unknown element
 			reader->raiseUnknownElementWarning();
 			if (!reader->skipToEndElement())
@@ -199,10 +244,12 @@ void Script::runScript() {
 	m_kTextEditorDocument->clearMarks();
 	m_scriptRuntime->clearErrorLine();
 	scriptView->clearOutput();
+	m_outputHtml.clear();
 
 	// connect to the writeOutput signal from the script runtime
-	auto conn = connect(m_scriptRuntime, &ScriptRuntime::writeOutput, [scriptView](bool isErr, const QString& msg) {
+	auto conn = connect(m_scriptRuntime, &ScriptRuntime::writeOutput, [this, scriptView](bool isErr, const QString& msg) {
 		scriptView->writeOutput(isErr, msg); // write the output to the scripteditor output
+		m_outputHtml = scriptView->outputHtml(); // sync backend copy
 	});
 
 	// since we're potentially creating multiple new objects or modifying existing objects when executing the script,
@@ -253,8 +300,10 @@ void Script::prepareDocument() const {
 	if (!m_kTextEditorDocument->isEmpty())
 		return;
 #ifdef HAVE_PYTHON_SCRIPTING
-	if (m_language.compare(QStringLiteral("python"), Qt::CaseInsensitive) == 0)
+	if (m_language.compare(QStringLiteral("python"), Qt::CaseInsensitive) == 0) {
 		m_kTextEditorDocument->setText(QStringLiteral("from pylabplot import *"));
+		m_kTextEditorDocument->setModified(false);
+	}
 #endif
 }
 
@@ -277,14 +326,6 @@ QMenu* Script::createContextMenu() {
 	Q_ASSERT(menu);
 	Q_EMIT requestProjectContextMenu(menu);
 	return menu;
-}
-
-void Script::registerShortcuts() {
-	static_cast<ScriptEditor*>(view())->registerShortcuts();
-}
-
-void Script::unregisterShortcuts() {
-	static_cast<ScriptEditor*>(view())->unregisterShortcuts();
 }
 
 // static data members
@@ -311,6 +352,9 @@ ScriptRuntime* Script::newScriptRuntime(const QString& language, Script* script)
 	if (scriptRuntime->init()) {
 		return scriptRuntime;
 	} else {
+		script->m_initializationError = scriptRuntime->initializationError();
+		if (script->m_initializationError.isEmpty())
+			script->m_initializationError = i18n("Failed to initialize the %1 script runtime.", language);
 		delete scriptRuntime;
 		return nullptr;
 	}
@@ -323,7 +367,10 @@ void Script::runScript(Script* script, const QString& code) {
 
 		if (!script->scriptRuntime()->exec(code)) {
 			m_isRunning = false;
-			QMessageBox::critical(script->view(), i18n("Script"), i18n("Failed to run the script."));
+			QString errorMsg = script->scriptRuntime()->initializationError();
+			if (errorMsg.isEmpty())
+				errorMsg = i18n("Failed to run the script.");
+			QMessageBox::critical(script->view(), i18n("Script"), errorMsg);
 		}
 
 		m_isRunning = false;
@@ -351,12 +398,12 @@ QString Script::readRuntime(XmlStreamReader* reader) {
 	QString str = attribs.value(QStringLiteral("runtime")).toString();
 
 	if (str.isEmpty()) {
-		reader->raiseError(QStringLiteral("runtime"));
+		reader->raiseError(i18n("attribute 'runtime' is missing or empty"));
 		return {};
 	}
 
 	if (!Script::languages.contains(str, Qt::CaseInsensitive)) {
-		reader->raiseError(QStringLiteral("runtime"));
+		reader->raiseError(i18n("unsupported script runtime '%1'", str));
 		return {};
 	}
 

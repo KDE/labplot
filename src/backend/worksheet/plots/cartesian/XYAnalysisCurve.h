@@ -28,6 +28,7 @@ public:
 	Q_ENUM(DataSourceType)
 	enum class AnalysisAction {
 		FitLinear,
+		FitPiecewiseLinear,
 		FitPower,
 		FitExp1,
 		FitExp2,
@@ -135,6 +136,7 @@ Q_SIGNALS:
 	void xDataColumnChanged(const AbstractColumn*);
 	void yDataColumnChanged(const AbstractColumn*);
 	void y2DataColumnChanged(const AbstractColumn*);
+	void resultChanged(); // emitted when the analysis result was recalculated
 
 	friend class CommonAnalysisTest;
 	friend class FourierTest;

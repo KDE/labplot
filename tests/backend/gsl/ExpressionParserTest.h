@@ -20,12 +20,16 @@ class ExpressionParserTest : public CommonTest {
 private Q_SLOTS:
 	void testFunctionArguments1();
 	void testFunctionArguments2();
+	void testFunctionMetadataAndUtilityAPI();
+	void testGetParameter();
+	void testEvaluateCartesianWithParameters();
 	void testUniques();
 	void testgreaterThan();
 	void testgreaterEqualThan();
 	void testlessThan();
 	void testlessEqualThan();
 	void testequal();
+	void test_isnan();
 	void testifCondition();
 	void testandFunction();
 	void testorFunction();

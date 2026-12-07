@@ -106,35 +106,35 @@ void Matrix::updateLocale() {
 	// the width of the cells might change with the new locale,
 	// resize the headers to fit the new content which will also trigger the redraw of the table using the new locale
 #ifndef SDK
-	m_view->resizeHeaders();
+	view()->resizeHeaders();
 #endif
 }
 
-QWidget* Matrix::view() const {
+QWidget* Matrix::createView() const {
 #ifndef SDK
-	if (!m_partView) {
-		m_view = new MatrixView(const_cast<Matrix*>(this));
-		m_partView = m_view;
-		m_model = m_view->model();
-		connect(this, &Matrix::viewAboutToBeDeleted, [this]() {
-			m_view = nullptr;
-		});
-	}
-	return m_partView;
+	auto* newView = new MatrixView(const_cast<Matrix*>(this));
+	m_model = newView->model();
+	return newView;
 #else
 	return nullptr;
 #endif
 }
 
+#ifndef SDK
+MatrixView* Matrix::view() const {
+	return static_cast<MatrixView*>(AbstractPart::view());
+}
+#endif
+
 bool Matrix::exportView() const {
 #ifndef SDK
-	auto* dlg = new ExportSpreadsheetDialog(m_view);
+	auto* dlg = new ExportSpreadsheetDialog(view());
 	dlg->setFileName(name());
 	dlg->setMatrixMode(true);
 
 	// TODO FITS filter to decide if it can be exported to both
 	dlg->setExportTo(QStringList() << i18n("FITS image") << i18n("FITS table"));
-	if (m_view->selectedColumnCount() == 0)
+	if (view()->selectedColumnCount() == 0)
 		dlg->setExportSelection(false);
 
 	bool ret;
@@ -150,14 +150,14 @@ bool Matrix::exportView() const {
 			const bool gridLines = dlg->gridLines();
 			const bool entire = dlg->entireSpreadheet();
 			const bool captions = dlg->captions();
-			m_view->exportToLaTeX(path, verticalHeader, horizontalHeader, latexHeader, gridLines, entire, captions);
+			view()->exportToLaTeX(path, verticalHeader, horizontalHeader, latexHeader, gridLines, entire, captions);
 		} else if (dlg->format() == ExportSpreadsheetDialog::Format::FITS) {
 			const int exportTo = dlg->exportToFits();
-			m_view->exportToFits(path, exportTo);
+			view()->exportToFits(path, exportTo);
 		} else {
 			const QString separator = dlg->separator();
 			const QLocale::Language format = dlg->numberFormat();
-			m_view->exportToFile(path, separator, format);
+			view()->exportToFile(path, separator, format);
 		}
 	}
 	delete dlg;
@@ -171,11 +171,11 @@ bool Matrix::exportView() const {
 bool Matrix::printView() {
 #ifndef SDK
 	QPrinter printer;
-	auto* dlg = new QPrintDialog(&printer, m_view);
+	auto* dlg = new QPrintDialog(&printer, view());
 	bool ret;
 	dlg->setWindowTitle(i18nc("@title:window", "Print Matrix"));
 	if ((ret = (dlg->exec() == QDialog::Accepted)))
-		m_view->print(&printer);
+		view()->print(&printer);
 
 	delete dlg;
 
@@ -187,8 +187,8 @@ bool Matrix::printView() {
 
 bool Matrix::printPreview() const {
 #ifndef SDK
-	auto* dlg = new QPrintPreviewDialog(m_view);
-	connect(dlg, &QPrintPreviewDialog::paintRequested, m_view, &MatrixView::print);
+	auto* dlg = new QPrintPreviewDialog(view());
+	connect(dlg, &QPrintPreviewDialog::paintRequested, view(), &MatrixView::print);
 	return dlg->exec();
 #else
 	return false;
@@ -311,8 +311,8 @@ void Matrix::setHeaderFormat(Matrix::HeaderFormat format) {
 	m_model->updateHeader();
 
 #ifndef SDK
-	if (m_view)
-		m_view->resizeHeaders();
+	if (hasView())
+		view()->resizeHeaders();
 #endif
 
 	Q_EMIT headerFormatChanged(format);
@@ -542,10 +542,10 @@ void Matrix::setDimensions(int rows, int cols) {
 void Matrix::addRows() {
 #ifndef SDK
 	Q_D(Matrix);
-	if (!m_view)
+	if (!hasView())
 		return;
 	WAIT_CURSOR_AUTO_RESET;
-	int count = m_view->selectedRowCount(false);
+	int count = view()->selectedRowCount(false);
 	beginMacro(i18np("%1: add %2 row", "%1: add %2 rows", name(), count));
 	exec(new MatrixInsertRowsCmd(d, rowCount(), count));
 	endMacro();
@@ -555,10 +555,10 @@ void Matrix::addRows() {
 void Matrix::addColumns() {
 #ifndef SDK
 	Q_D(Matrix);
-	if (!m_view)
+	if (!hasView())
 		return;
 	WAIT_CURSOR_AUTO_RESET;
-	int count = m_view->selectedRowCount(false);
+	int count = view()->selectedRowCount(false);
 	beginMacro(i18np("%1: add %2 column", "%1: add %2 columns", name(), count));
 	exec(new MatrixInsertColumnsCmd(d, columnCount(), count));
 	endMacro();
@@ -835,7 +835,7 @@ MatrixPrivate::~MatrixPrivate() {
 
 void MatrixPrivate::updateViewHeader() {
 #ifndef SDK
-	q->m_view->model()->updateHeader();
+	q->view()->model()->updateHeader();
 #endif
 }
 
@@ -1479,3 +1479,11 @@ void Matrix::finalizeImport(size_t /*columnOffset*/,
 	setChanged();
 	setUndoAware(true);
 }
+
+// Explicit template instantiations for Matrix template methods on Windows DLLs.
+// Same rationale as Range<T> in CartesianPlot.cpp - Windows DLL export requires
+// explicit instantiation for template methods to be available to pylabplot.dll.
+#if defined(SDK) && defined(Q_OS_WIN)
+template double Matrix::cell<double>(int, int) const;
+template void Matrix::setCell<double>(int, int, double);
+#endif
