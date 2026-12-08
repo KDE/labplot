@@ -2758,7 +2758,14 @@ void XYCurvePrivate::draw(QPainter* painter) {
 	// draw symbols
 	if (symbol->style() != Symbol::Style::NoSymbols) {
 		calculateScenePoints();
-		symbol->draw(painter, m_scenePoints);
+		if (symbol->clip() && plot()) {
+			painter->save();
+			painter->setClipRect(plot()->dataRect());
+			symbol->draw(painter, m_scenePoints);
+			painter->restore();
+		} else {
+			symbol->draw(painter, m_scenePoints);
+		}
 	}
 
 	// draw values

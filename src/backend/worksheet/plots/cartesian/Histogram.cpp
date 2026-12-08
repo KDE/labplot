@@ -1526,7 +1526,14 @@ void HistogramPrivate::draw(QPainter* painter) {
 		background->draw(painter, fillPolygon);
 
 	// draw symbols
-	symbol->draw(painter, pointsScene);
+	if (symbol->clip() && q->plot()) {
+		painter->save();
+		painter->setClipRect(q->plot()->dataRect());
+		symbol->draw(painter, pointsScene);
+		painter->restore();
+	} else {
+		symbol->draw(painter, pointsScene);
+	}
 
 	// draw values
 	value->draw(painter, valuesPoints, valuesStrings);

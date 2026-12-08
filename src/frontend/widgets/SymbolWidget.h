@@ -45,6 +45,7 @@ private Q_SLOTS:
 	void sizeChanged(double);
 	void rotationChanged(int);
 	void opacityChanged(int);
+	void clipChanged(bool);
 	void fillingStyleChanged(int);
 	void fillingColorChanged(const QColor&);
 	void borderStyleChanged(int);
@@ -56,6 +57,7 @@ private Q_SLOTS:
 	void symbolSizeChanged(qreal);
 	void symbolRotationAngleChanged(qreal);
 	void symbolOpacityChanged(qreal);
+	void symbolClipChanged(bool);
 	void symbolBrushChanged(const QBrush&);
 	void symbolPenChanged(const QPen&);
 };
