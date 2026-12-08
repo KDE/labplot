@@ -467,7 +467,7 @@ bool PythonScriptRuntime::redirectStream(const char* streamName, PythonLogger* l
 	// may be None or a restricted object that doesn't allow attribute modification.
 	if (PySys_SetObject(streamName, loggerStream) < 0) {
 		WARN("Failed to set sys." << streamName << " to logger")
-		m_initializationError = i18n("Failed to redirect Python %1.", QString::fromLatin1(streamName));
+		m_initializationError = i18n("Failed to redirect Python stream %1.", QString::fromLatin1(streamName));
 		if (PyErr_Occurred()) {
 			PyObject *errorType = nullptr, *errorValue = nullptr, *errorTraceback = nullptr;
 			PyErr_Fetch(&errorType, &errorValue, &errorTraceback);
