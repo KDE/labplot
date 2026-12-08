@@ -2130,8 +2130,7 @@ void AxisPrivate::retransformTicks() {
 			QFont reducedFont = labelsFont;
 			reducedFont.setPointSizeF(labelsFont.pointSizeF() * scaleFactor);
 			labelsFont = reducedFont;
-			Q_EMIT q->labelsFontChanged(labelsFont);
-			// Regenerate label positions with new font
+			// Regenerate label positions with new font (no signal - internal adjustment)
 			retransformTickLabelStrings();
 		}
 	}
