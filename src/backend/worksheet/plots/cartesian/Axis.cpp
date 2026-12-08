@@ -2106,9 +2106,8 @@ void AxisPrivate::retransformTicks() {
 	retransformTickLabelStrings();
 
 	// Reduce font size if tick labels would overlap (only for auto tick number)
-	if (majorTicksAutoNumber && majorTicksType == Axis::TicksType::TotalNumber
-		&& labelsPosition != Axis::LabelsPosition::NoLabels && tickLabelStrings.size() > 2) {
-
+	if (majorTicksAutoNumber && majorTicksType == Axis::TicksType::TotalNumber && labelsPosition != Axis::LabelsPosition::NoLabels
+		&& tickLabelStrings.size() > 2) {
 		const QRectF dataRect = plot()->dataRect();
 		const double axisLength = (orientation == Axis::Orientation::Horizontal) ? dataRect.width() : dataRect.height();
 		const double availablePerTick = axisLength / (tickLabelStrings.size() - 1);
