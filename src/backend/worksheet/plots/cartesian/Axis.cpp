@@ -2104,6 +2104,39 @@ void AxisPrivate::retransformTicks() {
 
 	// tick positions where changed -> update the position of the tick labels and grid lines
 	retransformTickLabelStrings();
+
+	// Reduce font size if tick labels would overlap (only for auto tick number)
+	if (majorTicksAutoNumber && majorTicksType == Axis::TicksType::TotalNumber
+		&& labelsPosition != Axis::LabelsPosition::NoLabels && tickLabelStrings.size() > 2) {
+
+		const QRectF dataRect = plot()->dataRect();
+		const double axisLength = (orientation == Axis::Orientation::Horizontal) ? dataRect.width() : dataRect.height();
+		const double availablePerTick = axisLength / (tickLabelStrings.size() - 1);
+
+		// Find the widest label - use QTextDocument for HTML labels (scientific notation uses <sup>)
+		QTextDocument td;
+		td.setDefaultFont(labelsFont);
+		double maxLabelWidth = 0;
+		for (const auto& label : std::as_const(tickLabelStrings)) {
+			td.setHtml(label);
+			const double w = td.idealWidth();
+			if (w > maxLabelWidth)
+				maxLabelWidth = w;
+		}
+
+		// If labels are too close (less than 30% gap), reduce font size (minimum 70% of original)
+		const double desiredSpacing = maxLabelWidth * 1.3; // want 30% gap between labels
+		if (desiredSpacing > availablePerTick) {
+			const double scaleFactor = std::max(0.7, availablePerTick / desiredSpacing);
+			QFont reducedFont = labelsFont;
+			reducedFont.setPointSizeF(labelsFont.pointSizeF() * scaleFactor);
+			labelsFont = reducedFont;
+			Q_EMIT q->labelsFontChanged(labelsFont);
+			// Regenerate label positions with new font
+			retransformTickLabelStrings();
+		}
+	}
+
 	retransformMajorGrid();
 	retransformMinorGrid();
 }
