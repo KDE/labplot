@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-07 00:55+0000\n"
+"POT-Creation-Date: 2026-12-09 01:00+0000\n"
 "PO-Revision-Date: 2017-04-20 14:04+0200\n"
 "Last-Translator: Stelios <sstavra@gmail.com>\n"
 "Language-Team: Greek <kde-i18n-el@kde.org>\n"
@@ -7894,7 +7894,7 @@ msgstr "Σύνδεση:"
 #: src/backend/script/python/PythonScriptRuntime.cpp:470
 #, fuzzy, kde-format
 #| msgid "Connection:"
-msgid "Failed to redirect Python %1."
+msgid "Failed to redirect Python stream %1."
 msgstr "Σύνδεση:"
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:503

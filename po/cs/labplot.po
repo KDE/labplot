@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-07 00:55+0000\n"
+"POT-Creation-Date: 2026-12-09 01:00+0000\n"
 "PO-Revision-Date: 2026-11-29 12:35+0100\n"
 "Last-Translator: Libor Filípek <libor.filipek@gmail.com>\n"
 "Language-Team: Czech <kde-i18n-doc@kde.org>\n"
@@ -7753,8 +7753,9 @@ msgstr ""
 "výstupu."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:470
-#, kde-format
-msgid "Failed to redirect Python %1."
+#, fuzzy, kde-format
+#| msgid "Failed to redirect Python %1."
+msgid "Failed to redirect Python stream %1."
 msgstr "Přesměrování Pythonu %1 se nezdařilo."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:503

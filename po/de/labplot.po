@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: labplot\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-07 00:55+0000\n"
-"PO-Revision-Date: 2026-10-15 23:35+0200\n"
+"POT-Creation-Date: 2026-12-09 01:00+0000\n"
+"PO-Revision-Date: 2026-12-07 15:35+0100\n"
 "Last-Translator: Stefan Gerlach <stefan.gerlach@uni-konstanz.de>\n"
 "Language-Team: German <kde-i18n-de@kde.org>\n"
 "Language: de\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Lokalize 26.04.3\n"
+"X-Generator: Lokalize 26.08.3\n"
 
 #: src/backend/core/AbstractAspect.cpp:240
 #, kde-format
@@ -3806,39 +3806,37 @@ msgstr "Zufällige Auswahl"
 #: src/backend/gsl/functions.cpp:265
 #, kde-format
 msgid "Unwrap phase angles"
-msgstr ""
+msgstr "Phasenwinkel abwickeln"
 
 #: src/backend/gsl/functions.cpp:266
 #, kde-format
 msgid "Unwrap with custom period"
-msgstr ""
+msgstr "Abwickeln mit benutzerdefinierter Periode"
 
 #: src/backend/gsl/functions.cpp:267
 #, kde-format
 msgid "Difference from previous row"
-msgstr ""
+msgstr "Differenz zur vorherigen Zeile"
 
 #: src/backend/gsl/functions.cpp:268
-#, fuzzy, kde-format
-#| msgid "Cumulative Histogram"
+#, kde-format
 msgid "Cumulative sum"
-msgstr "Kummulatives Histogramm"
+msgstr "Kumulative Summe"
 
 #: src/backend/gsl/functions.cpp:269
-#, fuzzy, kde-format
-#| msgid "Cumulative Percentage"
+#, kde-format
 msgid "Cumulative product"
-msgstr "Kummulative Prozente"
+msgstr "Kumulatives Produkt"
 
 #: src/backend/gsl/functions.cpp:270
 #, kde-format
 msgid "Value from n rows before"
-msgstr ""
+msgstr "Wert aus n Zeilen zuvor"
 
 #: src/backend/gsl/functions.cpp:271
 #, kde-format
 msgid "Value from n rows after"
-msgstr ""
+msgstr "Wert aus n Zeilen danach"
 
 #: src/backend/gsl/functions.cpp:273
 #, kde-format
@@ -5577,67 +5575,64 @@ msgid "restrict to [0, 2 pi]"
 msgstr "Auf [0, 2 pi] beschränken"
 
 #: src/backend/gsl/functions.cpp:687
-#, fuzzy, kde-format
-#| msgid "Degrees of Freedom"
+#, kde-format
 msgid "Degrees to radians"
-msgstr "Freiheitsgrade"
+msgstr "Grad in Bogenmaß"
 
 #: src/backend/gsl/functions.cpp:688
 #, kde-format
 msgid "Radians to degrees"
-msgstr ""
+msgstr "Bogenmaß in Grad"
 
 #: src/backend/gsl/functions.cpp:691
 #, kde-format
 msgid "Clip value to range [min, max]"
-msgstr ""
+msgstr "Wert auf den Bereich [min, max] begrenzen"
 
 #: src/backend/gsl/functions.cpp:692
 #, kde-format
 msgid "Floor (largest integer <= x)"
-msgstr ""
+msgstr "Abrunden (größte ganze Zahl ≤ x)"
 
 #: src/backend/gsl/functions.cpp:693
 #, kde-format
 msgid "2^x"
-msgstr ""
+msgstr "2^x"
 
 #: src/backend/gsl/functions.cpp:694
 #, kde-format
 msgid "Floating-point remainder of x/y"
-msgstr ""
+msgstr "Gleitkomma-Rest von x/y"
 
 #: src/backend/gsl/functions.cpp:695
 #, kde-format
 msgid "IEEE remainder of x/y"
-msgstr ""
+msgstr "IEEE-Rest von x/y"
 
 #: src/backend/gsl/functions.cpp:696
-#, fuzzy, kde-format
-#| msgid "square x"
+#, kde-format
 msgid "Square (x^2)"
-msgstr "Quadrat X"
+msgstr "Quadrat (x^2)"
 
 #: src/backend/gsl/functions.cpp:697
 #, kde-format
 msgid "Reciprocal (1/x)"
-msgstr ""
+msgstr "Kehrwert (1/x)"
 
 #: src/backend/gsl/functions.cpp:698
-#, fuzzy, kde-format
-#| msgid "Heavyside theta function"
+#, kde-format
 msgid "Heaviside step function"
 msgstr "Heaviside-Funktion"
 
 #: src/backend/gsl/functions.cpp:699
 #, kde-format
 msgid "Greatest common divisor"
-msgstr ""
+msgstr "Größter gemeinsamer Teiler"
 
 #: src/backend/gsl/functions.cpp:700
 #, kde-format
 msgid "Least common multiple"
-msgstr ""
+msgstr "Kleinstes gemeinsames Vielfaches"
 
 #: src/backend/gsl/functions.cpp:703
 #, kde-format
@@ -7647,6 +7642,8 @@ msgid ""
 "Failed to initialize Python. Check the Python interpreter in the scripting "
 "settings."
 msgstr ""
+"Python kann nicht initialisiert werden. Überprüfen Sie den Python-"
+"Interpreter in den Skripteinstellungen. "
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:130
 #, kde-format
@@ -7655,6 +7652,10 @@ msgid ""
 "\n"
 "Restart LabPlot after correcting the Python configuration."
 msgstr ""
+"\n"
+"\n"
+"Starten Sie LabPlot neu, nachdem Sie die Python-Konfiguration korrigiert "
+"haben."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:164
 #, kde-format
@@ -7663,6 +7664,10 @@ msgid ""
 "exists. Recreate the virtual environment using Python %3, or select a valid "
 "Python %3 interpreter in the scripting settings."
 msgstr ""
+"Der konfigurierte Python-Interpreter „%1“ verweist auf „%2“, was nicht mehr "
+"existiert. Erstellen Sie die virtuelle Umgebung mit Python %3 neu, oder "
+"wählen Sie einen gültigen Python-%3-Interpreter in den Skripteinstellungen "
+"aus."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:170
 #, kde-format
@@ -7670,12 +7675,15 @@ msgid ""
 "The configured Python interpreter '%1' does not exist or is not executable. "
 "Select a valid interpreter in the scripting settings."
 msgstr ""
+"Der konfigurierte Python-Interpreter „%1“ existiert nicht oder ist nicht "
+"ausführbar. Wählen Sie einen gültigen Interpreter in den Skripteinstellungen "
+"aus."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:181
 #: src/backend/script/python/PythonScriptRuntime.cpp:184
 #, kde-format
 msgid "Could not determine the Python version of '%1': %2"
-msgstr ""
+msgstr "Die Python-Version von „%1“ kann nicht ermittelt werden: %2"
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:189
 #, kde-format
@@ -7683,18 +7691,21 @@ msgid ""
 "The configured interpreter '%1' uses Python %2, but LabPlot requires Python "
 "%3. Select a compatible interpreter in the scripting settings."
 msgstr ""
+"Der konfigurierte Interpreter „%1“ verwendet Python %2, LabPlot benötigt "
+"jedoch Python %3. Wählen Sie einen kompatiblen Interpreter in den "
+"Skripteinstellungen aus."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:219
-#, fuzzy, kde-format
-#| msgid "Failed to parse the file."
+#, kde-format
 msgid "Failed to register the pylabplot module."
-msgstr "Fehler beim Parsen der Datei."
+msgstr "Das Modul „pylabplot“ kann nicht registriert werden."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:276
 #: src/backend/script/python/PythonScriptRuntime.cpp:284
 #, kde-format
 msgid "Failed to read the embedded Python interpreter path."
 msgstr ""
+"Der Pfad zum eingebetteten Python-Interpreter kann nicht gelesen werden."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:292
 #, kde-format
@@ -7702,12 +7713,13 @@ msgid ""
 "The embedded Python interpreter does not match the configured interpreter "
 "'%1'."
 msgstr ""
+"Der eingebettete Python-Interpreter stimmt nicht mit dem konfigurierten "
+"Interpreter „%1“ überein."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:306
-#, fuzzy, kde-format
-#| msgid "Failed to initialize %1."
+#, kde-format
 msgid "Failed to initialize the Python interpreter."
-msgstr "Initialisierung von %1 fehlgeschlagen."
+msgstr "Der Python-Interpreter kann nicht initialisiert werden."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:395
 #, kde-format
@@ -7715,131 +7727,128 @@ msgid ""
 "Failed to initialize the pylabplot module. Check the Python interpreter and "
 "PySide6 installation in the scripting settings."
 msgstr ""
+"Das Modul „pylabplot“ kann nicht initialisiert werden. Überprüfen Sie den "
+"Python-Interpreter und die PySide6-Installation in den Skripteinstellungen."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:461
-#, fuzzy, kde-format
-#| msgid "Failed to initialize %1."
+#, kde-format
 msgid "Failed to create Python logger object for output redirection."
-msgstr "Initialisierung von %1 fehlgeschlagen."
+msgstr ""
+"Das Python-Logger-Objekt für die Ausgabeumleitung kann nicht erstellt werden."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:470
 #, fuzzy, kde-format
-#| msgid "Failed to initialize %1."
-msgid "Failed to redirect Python %1."
-msgstr "Initialisierung von %1 fehlgeschlagen."
+#| msgid "Failed to redirect Python %1."
+msgid "Failed to redirect Python stream %1."
+msgstr "Umleitung von Python-Stream %1 fehlgeschlagen."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:503
-#, fuzzy, kde-format
-#| msgid "Filter not initialized"
+#, kde-format
 msgid "Cannot redirect output: Python interpreter is not initialized."
-msgstr "Filter nicht initialisiert"
+msgstr ""
+"Ausgabe kann nicht umgeleitet werden: Der Python-Interpreter ist nicht "
+"initialisiert."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:505
 #, kde-format
 msgid ""
 "Cannot redirect output: Python scripting module (pylabplot) is not ready."
 msgstr ""
+"Ausgabe kann nicht umgeleitet werden: Das Python-Skriptmodul (pylabplot) ist "
+"nicht bereit."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:561
-#, fuzzy, kde-format
-#| msgid "Filter not initialized"
+#, kde-format
 msgid "Python interpreter is not initialized."
-msgstr "Filter nicht initialisiert"
+msgstr "Der Python-Interpreter ist nicht initialisiert."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:563
 #, kde-format
 msgid "Python scripting module (pylabplot) failed to initialize."
-msgstr ""
+msgstr "Das Python-Skriptmodul (pylabplot) kann nicht initialisiert werden."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:571
-#, fuzzy, kde-format
-#| msgid "Failed to run the script."
+#, kde-format
 msgid "Failed to create execution context for Python script."
-msgstr "Laufzeitfehler des Skriptes."
+msgstr ""
+"Der Ausführungskontext für das Python-Skript kann nicht erstellt werden."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:578
-#, fuzzy, kde-format
-#| msgid "Failed to create the directory %1 to save the dataset."
+#, kde-format
 msgid "Failed to create local dictionary for Python script."
 msgstr ""
-"Anlegen des Verzeichnisses %1 zum Speichern des Datensatzes fehlgeschlagen."
+"Das lokale Wörterbuch für das Python-Skript kann nicht erstellt werden."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:587
-#, fuzzy, kde-format
-#| msgid "Failed to initialize %1."
+#, kde-format
 msgid "Failed to redirect Python output."
-msgstr "Initialisierung von %1 fehlgeschlagen."
+msgstr "Die Python-Ausgabe kann nicht umgeleitet werden."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:604
-#, fuzzy, kde-format
-#| msgid "Failed to run the script."
+#, kde-format
 msgid "Failed to compile Python script."
-msgstr "Laufzeitfehler des Skriptes."
+msgstr "Das Python-Skript kann nicht kompiliert werden."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:623
-#, fuzzy, kde-format
-#| msgid "Failed to run the script."
+#, kde-format
 msgid "Failed to execute Python script."
-msgstr "Laufzeitfehler des Skriptes."
+msgstr "Das Python-Skript kann nicht ausgeführt werden."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:634
-#, fuzzy, kde-format
-#| msgid "Failed to initialize %1."
+#, kde-format
 msgid "Failed to restore Python output."
-msgstr "Initialisierung von %1 fehlgeschlagen."
+msgstr "Die Python-Ausgabe kann nicht wiederhergestellt werden."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:642
-#, fuzzy, kde-format
-#| msgid "Failed to open the file."
+#, kde-format
 msgid "Failed to fetch Python variables."
-msgstr "Fehler beim Öffnen der Datei."
+msgstr "Die Python-Variablen können nicht abgerufen werden."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:667
-#, fuzzy, kde-format
-#| msgid "Failed to parse the file."
+#, kde-format
 msgid "Failed to import pylabplot module: %1"
-msgstr "Fehler beim Parsen der Datei."
+msgstr "Das Modul „pylabplot“ kann nicht importiert werden: %1"
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:676
-#, fuzzy, kde-format
-#| msgid "Failed to insert values into the table."
+#, kde-format
 msgid "Failed to import pylabplot module (no Python error available)."
-msgstr "Einfügen von Werten in die Tabelle fehlgeschlagen."
+msgstr ""
+"Das Modul „pylabplot“ kann nicht importiert werden (kein Python-Fehler "
+"verfügbar)."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:685
-#, fuzzy, kde-format
-#| msgid "Failed to run the script."
+#, kde-format
 msgid "Failed to get shiboken type for PythonLogger."
-msgstr "Laufzeitfehler des Skriptes."
+msgstr "Der Shiboken-Typ für PythonLogger kann nicht abgerufen werden."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:697
-#, fuzzy, kde-format
-#| msgid "Filter not initialized"
+#, kde-format
 msgid "Cannot convert to Python object: interpreter not initialized."
-msgstr "Filter nicht initialisiert"
+msgstr ""
+"Konvertierung in Python-Objekt nicht möglich: Der Interpreter ist nicht "
+"initialisiert."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:699
 #, kde-format
 msgid "Cannot convert to Python object: pylabplot module not ready."
 msgstr ""
+"Kann nicht in ein Python-Objekt konvertiert werden: Das Modul „pylabplot“ "
+"ist nicht bereit."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:707
-#, fuzzy, kde-format
-#| msgid "Failed to initialize %1."
+#, kde-format
 msgid "Failed to get Python type for logger object."
-msgstr "Initialisierung von %1 fehlgeschlagen."
+msgstr "Der Python-Typ für das Logger-Objekt kann nicht abgerufen werden."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:715
-#, fuzzy, kde-format
-#| msgid "Failed to create the directory %1 to save the dataset."
+#, kde-format
 msgid "Failed to create Python wrapper for logger object."
-msgstr ""
-"Anlegen des Verzeichnisses %1 zum Speichern des Datensatzes fehlgeschlagen."
+msgstr "Der Python-Wrapper für das Logger-Objekt kann nicht erstellt werden."
 
 #: src/backend/script/Script.cpp:81
 #, kde-format
 msgid "Unsupported scripting language: %1"
-msgstr ""
+msgstr "Nicht unterstützte Skriptsprache: %1"
 
 #: src/backend/script/Script.cpp:123
 #, kde-format
@@ -7852,10 +7861,9 @@ msgid "no script element found"
 msgstr "Kein Skriptelement gefunden"
 
 #: src/backend/script/Script.cpp:195
-#, fuzzy, kde-format
-#| msgid "Failed to initialize %1."
+#, kde-format
 msgid "Failed to initialize the script runtime '%1': %2"
-msgstr "Initialisierung von %1 fehlgeschlagen."
+msgstr "Die Skript-Laufzeitumgebung „%1“ kann nicht initialisiert werden: %2"
 
 #: src/backend/script/Script.cpp:259
 #, kde-format
@@ -7863,10 +7871,9 @@ msgid "%1: run %2 script"
 msgstr "%1: starte %2 Skript"
 
 #: src/backend/script/Script.cpp:357
-#, fuzzy, kde-format
-#| msgid "Failed to initialize %1."
+#, kde-format
 msgid "Failed to initialize the %1 script runtime."
-msgstr "Initialisierung von %1 fehlgeschlagen."
+msgstr "Die %1-Skript-Laufzeitumgebung kann nicht initialisiert werden."
 
 #: src/backend/script/Script.cpp:372
 #, kde-format
@@ -7885,15 +7892,14 @@ msgid "A script is already running."
 msgstr "Ein Skript läuft bereits."
 
 #: src/backend/script/Script.cpp:401
-#, fuzzy, kde-format
-#| msgid "Attribute 'name' is missing or empty."
+#, kde-format
 msgid "attribute 'runtime' is missing or empty"
-msgstr "Das Attribut „name“ fehlt oder hat keinen Wert."
+msgstr "Das Attribut „runtime“ fehlt oder ist leer."
 
 #: src/backend/script/Script.cpp:406
 #, kde-format
 msgid "unsupported script runtime '%1'"
-msgstr ""
+msgstr "nicht unterstützte Skript-Laufzeitumgebung „%1“"
 
 #: src/backend/script/ScriptRuntime.cpp:99
 #, kde-format
@@ -10555,7 +10561,7 @@ msgstr "%1: Einsatzplot mit Daten hinzufügen"
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:636
 #, kde-format
 msgid "Cumulative Percentage"
-msgstr "Kummulative Prozente"
+msgstr "Kumulativer Prozentsatz"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:3472
 #, kde-format
@@ -14364,7 +14370,7 @@ msgstr[1] "%1 cBytes"
 #: src/frontend/datasources/ImportFileWidget.cpp:1747
 #, kde-format
 msgid "SHA-256: %1"
-msgstr ""
+msgstr "SHA-256: %1"
 
 #: src/frontend/datasources/ImportFileWidget.cpp:1750
 #: src/frontend/datasources/ImportFileWidget.cpp:1842
@@ -16183,7 +16189,7 @@ msgstr "Normales Histogramm"
 #: src/frontend/dockwidgets/HistogramDock.cpp:256
 #, kde-format
 msgid "Cumulative Histogram"
-msgstr "Kummulatives Histogramm"
+msgstr "Kumulatives Histogramm"
 
 #: src/frontend/dockwidgets/HistogramDock.cpp:267
 #, kde-format
@@ -17980,10 +17986,9 @@ msgid "Dash-dot-dot Line"
 msgstr "Strich-Punkt-Punkt-Linie"
 
 #: src/frontend/GuiTools.cpp:132 src/frontend/GuiTools.cpp:161
-#, fuzzy, kde-format
-#| msgid "Dot Line"
+#, kde-format
 msgid "Round Dot Line"
-msgstr "Gepunktete Linie"
+msgstr "Runde Punktlinie"
 
 #: src/frontend/GuiTools.cpp:272
 #, kde-format
@@ -19333,7 +19338,7 @@ msgstr[1] "Projektanzeige: %1 ausgewählte Objekte löschen."
 #: src/frontend/script/FloatingToolBar.cpp:31
 #, kde-format
 msgid "Drag to move the toolbar"
-msgstr ""
+msgstr "Ziehen, um die Werkzeugleiste zu verschieben"
 
 #: src/frontend/SettingsDatasetsPage.cpp:27
 #, kde-format
@@ -19698,10 +19703,11 @@ msgid "Ask for confirmation when restarting the backend system."
 msgstr "Bestätigung beim Neustart des Backendsystems."
 
 #: src/frontend/SettingsScriptingPage.cpp:39
-#, fuzzy, kde-format
-#| msgid "The selected virtual environment does not contain a pyvenv.cfg file."
+#, kde-format
 msgid "Select a virtual environment folder containing pyvenv.cfg."
-msgstr "Die ausgewählte virtuelle Umgebung enthält keine pyvenv.cfg-Datei."
+msgstr ""
+"Wählen Sie einen Ordner einer virtuellen Umgebung aus, der die Datei „pyvenv."
+"cfg“ enthält."
 
 #: src/frontend/SettingsScriptingPage.cpp:45
 #, kde-format
@@ -19709,19 +19715,20 @@ msgid ""
 "Installation path of the Python interpreter currently running. Virtual "
 "environments using the same Python installation share this path."
 msgstr ""
+"Installationspfad des aktuell ausgeführten Python-Interpreters. Virtuelle "
+"Umgebungen, die dieselbe Python-Installation verwenden, teilen sich diesen "
+"Pfad."
 
 #: src/frontend/SettingsScriptingPage.cpp:76
 #, kde-format
 msgid "%1 (Python: %2) -  Default"
-msgstr ""
+msgstr "%1 (Python: %2) – Standard"
 
 #: src/frontend/SettingsScriptingPage.cpp:85
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Select the Virtual Environment"
+#, kde-format
 msgctxt "@title:window"
 msgid "Select the Virtual Environment Folder"
-msgstr "Auswah der virtuellen Umgebung"
+msgstr "Ordner der virtuellen Umgebung auswählen"
 
 #: src/frontend/SettingsScriptingPage.cpp:227
 #, kde-format
@@ -19729,20 +19736,20 @@ msgid ""
 "The selected environment differs from the saved one. Save and restart "
 "LabPlot for the change to take effect."
 msgstr ""
+"Die ausgewählte Umgebung weicht von der gespeicherten ab. Speichern Sie die "
+"Einstellungen und starten Sie LabPlot neu, damit die Änderung wirksam wird."
 
 #: src/frontend/SettingsScriptingPage.cpp:303
-#, fuzzy, kde-format
-#| msgid "%1 (System, %2)"
+#, kde-format
 msgid "%1 (Python: %2)"
-msgstr "%1 (System, %2)"
+msgstr "%1 (Python: %2)"
 
 #: src/frontend/SettingsScriptingPage.cpp:308
-#, fuzzy, kde-format
-#| msgid ""
-#| "The selected virtual environment does not contain a python executable."
+#, kde-format
 msgid "The selected virtual environment does not contain a Python executable."
 msgstr ""
-"Die ausgewählte virtuelle Umgebung enthält keine ausführbare Python-Datei."
+"Die ausgewählte virtuelle Umgebung enthält keine ausführbare Python-"
+"Programmdatei."
 
 #: src/frontend/SettingsScriptingPage.cpp:314
 #, kde-format
@@ -19751,10 +19758,7 @@ msgstr "Die ausgewählte virtuelle Umgebung enthält keine pyvenv.cfg-Datei."
 
 #: src/frontend/SettingsScriptingPage.cpp:342
 #: src/frontend/SettingsScriptingPage.cpp:373
-#, fuzzy, kde-format
-#| msgid ""
-#| "The selected virtual environment python version does not match the "
-#| "application python version."
+#, kde-format
 msgid ""
 "The selected virtual environment Python version does not match the "
 "application Python version."
@@ -28242,10 +28246,9 @@ msgid "Search/Filter text"
 msgstr "Such-/Filtertext"
 
 #: src/frontend/widgets/TreeViewComboBox.cpp:62
-#, fuzzy, kde-format
-#| msgid "Clea&r Selection"
+#, kde-format
 msgid "Clear selection"
-msgstr "&Auswahl aufheben"
+msgstr "Auswahl aufheben"
 
 #: src/frontend/widgets/TreeViewComboBox.cpp:421
 #, kde-format

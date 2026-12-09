@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: labplot\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-07 00:55+0000\n"
+"POT-Creation-Date: 2026-12-09 01:00+0000\n"
 "PO-Revision-Date: 2026-02-01 00:20+0100\n"
 "Last-Translator: Iñigo Salvador Azurmendi <xalba@ni.eus>\n"
 "Language-Team: Basque <kde-i18n-eu@kde.org>\n"
@@ -7721,7 +7721,7 @@ msgstr "%1 hasieratzea huts egin du."
 #: src/backend/script/python/PythonScriptRuntime.cpp:470
 #, fuzzy, kde-format
 #| msgid "Failed to initialize %1."
-msgid "Failed to redirect Python %1."
+msgid "Failed to redirect Python stream %1."
 msgstr "%1 hasieratzea huts egin du."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:503

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: labplot\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-07 00:55+0000\n"
+"POT-Creation-Date: 2026-12-09 01:00+0000\n"
 "PO-Revision-Date: 2026-12-03 14:40+0400\n"
 "Last-Translator: Zayed Al-Saidi <zayed.alsaidi@gmail.com>\n"
 "Language-Team: ar\n"
@@ -7742,8 +7742,9 @@ msgid "Failed to create Python logger object for output redirection."
 msgstr "تعذّر إنشاء كائن مسجّل بايثون لإعادة توجيه الخرج."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:470
-#, kde-format
-msgid "Failed to redirect Python %1."
+#, fuzzy, kde-format
+#| msgid "Failed to redirect Python %1."
+msgid "Failed to redirect Python stream %1."
 msgstr "تعذّرت إعادة توجيه %1 الخاص ببايثون."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:503

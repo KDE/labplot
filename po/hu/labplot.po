@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-07 00:55+0000\n"
+"POT-Creation-Date: 2026-12-09 01:00+0000\n"
 "PO-Revision-Date: 2014-02-09 10:11+0100\n"
 "Last-Translator: Balázs Úr <urbalazs@gmail.com>\n"
 "Language-Team: Hungarian <kde-l10n-hu@kde.org>\n"
@@ -7681,7 +7681,7 @@ msgstr "Statisztikák"
 #: src/backend/script/python/PythonScriptRuntime.cpp:470
 #, fuzzy, kde-format
 #| msgid "Statistics"
-msgid "Failed to redirect Python %1."
+msgid "Failed to redirect Python stream %1."
 msgstr "Statisztikák"
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:503

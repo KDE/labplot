@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: labplot\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-07 00:55+0000\n"
+"POT-Creation-Date: 2026-12-09 01:00+0000\n"
 "PO-Revision-Date: 2026-03-15 15:36+0000\n"
 "Last-Translator: Aindriú Mac Giolla Eoin <aindriu80@yahoo.com>\n"
 "Language-Team: Irish <http://weblate.amgelocalnet.duckdns.org/projects/kde-"
@@ -7793,7 +7793,7 @@ msgstr "Theip ar %1 a thosú."
 #: src/backend/script/python/PythonScriptRuntime.cpp:470
 #, fuzzy, kde-format
 #| msgid "Failed to initialize %1."
-msgid "Failed to redirect Python %1."
+msgid "Failed to redirect Python stream %1."
 msgstr "Theip ar %1 a thosú."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:503

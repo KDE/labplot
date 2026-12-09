@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-07 00:55+0000\n"
+"POT-Creation-Date: 2026-12-09 01:00+0000\n"
 "PO-Revision-Date: 2026-11-29 07:49+0200\n"
 "Last-Translator: Alexander Yavorsky <kekcuha@gmail.com>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
@@ -7856,8 +7856,9 @@ msgstr ""
 "Не удалось создать объект журналирования Python для перенаправления вывода."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:470
-#, kde-format
-msgid "Failed to redirect Python %1."
+#, fuzzy, kde-format
+#| msgid "Failed to redirect Python %1."
+msgid "Failed to redirect Python stream %1."
 msgstr "Не удалось перенаправить поток Python %1."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:503

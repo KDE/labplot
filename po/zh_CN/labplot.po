@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeorg\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-07 00:55+0000\n"
+"POT-Creation-Date: 2026-12-09 01:00+0000\n"
 "PO-Revision-Date: 2024-04-22 16:05\n"
 "Last-Translator: \n"
 "Language-Team: Chinese Simplified\n"
@@ -7635,9 +7635,10 @@ msgid "Failed to create Python logger object for output redirection."
 msgstr ""
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:470
-#, kde-format
-msgid "Failed to redirect Python %1."
-msgstr ""
+#, fuzzy, kde-format
+#| msgid "Failed to connect to the broker '%1:%2'."
+msgid "Failed to redirect Python stream %1."
+msgstr "无法连接到代理“%1:%2”。"
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:503
 #, kde-format

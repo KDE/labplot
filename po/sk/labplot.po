@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LabPlot2\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-07 00:55+0000\n"
+"POT-Creation-Date: 2026-12-09 01:00+0000\n"
 "PO-Revision-Date: 2026-09-14 20:10+0200\n"
 "Last-Translator: Roman Paholík <wizzardsk@gmail.com>\n"
 "Language-Team: Slovak <kde-i18n-doc@kde.org>\n"
@@ -7712,7 +7712,7 @@ msgstr "Nepodarilo sa inicializovať skriptovacie prostredie %1."
 #: src/backend/script/python/PythonScriptRuntime.cpp:470
 #, fuzzy, kde-format
 #| msgid "Failed to initialize the %1 script runtime."
-msgid "Failed to redirect Python %1."
+msgid "Failed to redirect Python stream %1."
 msgstr "Nepodarilo sa inicializovať skriptovacie prostredie %1."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:503
