@@ -16,6 +16,8 @@ class MatioFilterTest : public CommonMetaTest {
 	Q_OBJECT
 
 private Q_SLOTS:
+	void testPreview();
+
 	void testImportDouble();
 	void testImportSpreadsheet();
 	void testImportSpreadsheetPortion();

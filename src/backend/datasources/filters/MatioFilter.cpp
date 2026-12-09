@@ -348,6 +348,7 @@ QString MatioFilter::fileInfoString(const QString& fileName) {
 	}
 
 	Mat_Close(matfp);
+	matfp = nullptr;
 #else
 	Q_UNUSED(fileName)
 #endif
@@ -586,6 +587,7 @@ void MatioFilterPrivate::parse(const QString& fileName) {
 		}
 	}
 	Mat_Close(matfp);
+	matfp = nullptr;
 #else
 	Q_UNUSED(fileName)
 #endif
