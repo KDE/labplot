@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: labplot\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-08 00:10+0000\n"
-"PO-Revision-Date: 2026-02-18 15:39+0100\n"
+"PO-Revision-Date: 2026-12-07 15:35+0100\n"
 "Last-Translator: Stefan Gerlach <stefan.gerlach@uni-konstanz.de>\n"
 "Language-Team: German <kde-i18n-de@kde.org>\n"
 "Language: de\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Lokalize 26.04.3\n"
+"X-Generator: Lokalize 26.08.3\n"
 
 #, kde-format
 msgctxt "NAME OF TRANSLATORS"
@@ -13308,7 +13308,7 @@ msgstr "Normales Histogramm"
 #: src/frontend/dockwidgets/HistogramDock.cpp:263
 #, kde-format
 msgid "Cumulative Histogram"
-msgstr "Kummulatives Histogramm"
+msgstr "Kumulatives Histogramm"
 
 #: src/frontend/dockwidgets/HistogramDock.cpp:274
 #, kde-format
@@ -18363,7 +18363,7 @@ msgstr "Prozent"
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:628
 #, kde-format
 msgid "Cumulative Percentage"
-msgstr "Kummulative Prozente"
+msgstr "Kumulativer Prozentsatz"
 
 #: src/frontend/TemplateHandler.cpp:181
 #, kde-format
