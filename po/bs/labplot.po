@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LabPlot\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-09 01:00+0000\n"
+"POT-Creation-Date: 2026-12-10 00:57+0000\n"
 "PO-Revision-Date: 2015-02-25 20:16+0100\n"
 "Last-Translator: Samir Ribić <megaribi@epn.ba>\n"
 "Language-Team: Bosnian <kde-i18n-doc@kde.org>\n"
@@ -267,8 +267,8 @@ msgstr "Y-greška"
 
 #: src/backend/core/AbstractColumn.cpp:224
 #: src/backend/datasources/filters/AsciiFilter.cpp:750
-#: src/backend/datasources/filters/MatioFilter.cpp:384
-#: src/backend/datasources/filters/MatioFilter.cpp:430
+#: src/backend/datasources/filters/MatioFilter.cpp:385
+#: src/backend/datasources/filters/MatioFilter.cpp:431
 #, fuzzy, kde-format
 #| msgid "double"
 msgid "Double"
@@ -1308,8 +1308,8 @@ msgid "Int"
 msgstr "U %1"
 
 #: src/backend/datasources/filters/AsciiFilter.cpp:756
-#: src/backend/datasources/filters/MatioFilter.cpp:400
-#: src/backend/datasources/filters/MatioFilter.cpp:432
+#: src/backend/datasources/filters/MatioFilter.cpp:401
+#: src/backend/datasources/filters/MatioFilter.cpp:433
 #, kde-format
 msgid "Int64"
 msgstr ""
@@ -1347,7 +1347,7 @@ msgstr "Otvaranje neuspješno"
 #: src/backend/datasources/filters/HDF5Filter.cpp:1985
 #: src/backend/datasources/filters/ImageFilter.cpp:167
 #: src/backend/datasources/filters/JsonFilter.cpp:522
-#: src/backend/datasources/filters/MatioFilter.cpp:893
+#: src/backend/datasources/filters/MatioFilter.cpp:895
 #: src/backend/datasources/filters/NetCDFFilter.cpp:760
 #: src/backend/datasources/filters/NetCDFFilter.cpp:871
 #: src/backend/datasources/filters/NetCDFFilter.cpp:1003
@@ -1399,7 +1399,7 @@ msgid "Tables: %1"
 msgstr "Čitljiv: %1"
 
 #: src/backend/datasources/filters/FITSFilter.cpp:288
-#: src/backend/datasources/filters/MatioFilter.cpp:649
+#: src/backend/datasources/filters/MatioFilter.cpp:651
 #, fuzzy, kde-format
 #| msgid "Failed to open"
 msgid "Failed to open the file."
@@ -1580,8 +1580,8 @@ msgstr ""
 #: src/backend/datasources/filters/HDF5Filter.cpp:269
 #: src/backend/datasources/filters/HDF5Filter.cpp:309
 #: src/backend/datasources/filters/HDF5Filter.cpp:311
-#: src/backend/datasources/filters/MatioFilter.cpp:576
-#: src/backend/datasources/filters/MatioFilter.cpp:580
+#: src/backend/datasources/filters/MatioFilter.cpp:577
+#: src/backend/datasources/filters/MatioFilter.cpp:581
 #, fuzzy, kde-format
 #| msgid "yes"
 msgid "Yes"
@@ -1590,8 +1590,8 @@ msgstr "da"
 #: src/backend/datasources/filters/HDF5Filter.cpp:269
 #: src/backend/datasources/filters/HDF5Filter.cpp:309
 #: src/backend/datasources/filters/HDF5Filter.cpp:311
-#: src/backend/datasources/filters/MatioFilter.cpp:578
-#: src/backend/datasources/filters/MatioFilter.cpp:582
+#: src/backend/datasources/filters/MatioFilter.cpp:579
+#: src/backend/datasources/filters/MatioFilter.cpp:583
 #, fuzzy, kde-format
 #| msgid "N"
 msgid "No"
@@ -1941,94 +1941,94 @@ msgstr "Broj linija: %1"
 msgid "Variables:"
 msgstr "Varijanca"
 
-#: src/backend/datasources/filters/MatioFilter.cpp:372
-#: src/backend/datasources/filters/MatioFilter.cpp:742
+#: src/backend/datasources/filters/MatioFilter.cpp:373
+#: src/backend/datasources/filters/MatioFilter.cpp:744
 #, fuzzy, kde-format
 #| msgid "Export to file"
 msgid "Empty"
 msgstr "Izvoz u datoteku"
 
-#: src/backend/datasources/filters/MatioFilter.cpp:374
-#: src/backend/datasources/filters/MatioFilter.cpp:448
+#: src/backend/datasources/filters/MatioFilter.cpp:375
+#: src/backend/datasources/filters/MatioFilter.cpp:449
 #, kde-format
 msgid "Cell"
 msgstr ""
 
-#: src/backend/datasources/filters/MatioFilter.cpp:376
-#: src/backend/datasources/filters/MatioFilter.cpp:450
+#: src/backend/datasources/filters/MatioFilter.cpp:377
+#: src/backend/datasources/filters/MatioFilter.cpp:451
 #, kde-format
 msgid "Struct"
 msgstr ""
 
-#: src/backend/datasources/filters/MatioFilter.cpp:378
+#: src/backend/datasources/filters/MatioFilter.cpp:379
 #, fuzzy, kde-format
 #| msgid "Project"
 msgid "Object"
 msgstr "Projekat"
 
-#: src/backend/datasources/filters/MatioFilter.cpp:380
+#: src/backend/datasources/filters/MatioFilter.cpp:381
 #, fuzzy, kde-format
 #| msgid "char"
 msgid "Char"
 msgstr "znak"
 
-#: src/backend/datasources/filters/MatioFilter.cpp:382
+#: src/backend/datasources/filters/MatioFilter.cpp:383
 #, fuzzy, kde-format
 #| msgid "very sparse"
 msgid "Sparse"
 msgstr "vrlo rijetko"
 
-#: src/backend/datasources/filters/MatioFilter.cpp:386
-#: src/backend/datasources/filters/MatioFilter.cpp:428
+#: src/backend/datasources/filters/MatioFilter.cpp:387
+#: src/backend/datasources/filters/MatioFilter.cpp:429
 #, fuzzy, kde-format
 #| msgid "single color"
 msgid "Single"
 msgstr "jedna boja"
 
-#: src/backend/datasources/filters/MatioFilter.cpp:388
-#: src/backend/datasources/filters/MatioFilter.cpp:416
+#: src/backend/datasources/filters/MatioFilter.cpp:389
+#: src/backend/datasources/filters/MatioFilter.cpp:417
 #, kde-format
 msgid "Int8"
 msgstr ""
 
-#: src/backend/datasources/filters/MatioFilter.cpp:390
-#: src/backend/datasources/filters/MatioFilter.cpp:418
+#: src/backend/datasources/filters/MatioFilter.cpp:391
+#: src/backend/datasources/filters/MatioFilter.cpp:419
 #, kde-format
 msgid "UInt8"
 msgstr ""
 
-#: src/backend/datasources/filters/MatioFilter.cpp:392
-#: src/backend/datasources/filters/MatioFilter.cpp:420
+#: src/backend/datasources/filters/MatioFilter.cpp:393
+#: src/backend/datasources/filters/MatioFilter.cpp:421
 #, kde-format
 msgid "Int16"
 msgstr ""
 
-#: src/backend/datasources/filters/MatioFilter.cpp:394
-#: src/backend/datasources/filters/MatioFilter.cpp:422
+#: src/backend/datasources/filters/MatioFilter.cpp:395
+#: src/backend/datasources/filters/MatioFilter.cpp:423
 #, kde-format
 msgid "UInt16"
 msgstr ""
 
-#: src/backend/datasources/filters/MatioFilter.cpp:396
-#: src/backend/datasources/filters/MatioFilter.cpp:424
+#: src/backend/datasources/filters/MatioFilter.cpp:397
+#: src/backend/datasources/filters/MatioFilter.cpp:425
 #, kde-format
 msgid "Int32"
 msgstr ""
 
-#: src/backend/datasources/filters/MatioFilter.cpp:398
-#: src/backend/datasources/filters/MatioFilter.cpp:426
+#: src/backend/datasources/filters/MatioFilter.cpp:399
+#: src/backend/datasources/filters/MatioFilter.cpp:427
 #, kde-format
 msgid "UInt32"
 msgstr ""
 
-#: src/backend/datasources/filters/MatioFilter.cpp:402
-#: src/backend/datasources/filters/MatioFilter.cpp:434
+#: src/backend/datasources/filters/MatioFilter.cpp:403
+#: src/backend/datasources/filters/MatioFilter.cpp:435
 #, kde-format
 msgid "UInt64"
 msgstr ""
 
-#: src/backend/datasources/filters/MatioFilter.cpp:404
-#: src/backend/datasources/filters/MatioFilter.cpp:454
+#: src/backend/datasources/filters/MatioFilter.cpp:405
+#: src/backend/datasources/filters/MatioFilter.cpp:455
 #: src/backend/nsl/nsl_interp.c:26
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:807
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2379
@@ -2037,26 +2037,26 @@ msgstr ""
 msgid "Function"
 msgstr "Funkcije"
 
-#: src/backend/datasources/filters/MatioFilter.cpp:406
+#: src/backend/datasources/filters/MatioFilter.cpp:407
 #, kde-format
 msgid "Opaque"
 msgstr ""
 
-#: src/backend/datasources/filters/MatioFilter.cpp:409
-#: src/backend/datasources/filters/MatioFilter.cpp:457
+#: src/backend/datasources/filters/MatioFilter.cpp:410
+#: src/backend/datasources/filters/MatioFilter.cpp:458
 #, fuzzy, kde-format
 #| msgid "line"
 msgid "Undefined"
 msgstr "linija"
 
-#: src/backend/datasources/filters/MatioFilter.cpp:414
+#: src/backend/datasources/filters/MatioFilter.cpp:415
 #: src/backend/datasources/filters/VectorBLFFilter.cpp:64
 #, fuzzy, kde-format
 #| msgid "unknown"
 msgid "Unknown"
 msgstr "nepoznato"
 
-#: src/backend/datasources/filters/MatioFilter.cpp:436
+#: src/backend/datasources/filters/MatioFilter.cpp:437
 #: src/frontend/ActionsManager.cpp:240 src/frontend/MainWin.cpp:1264
 #: src/frontend/workbook/WorkbookView.cpp:53
 #: src/frontend/workbook/WorkbookView.cpp:160
@@ -2064,64 +2064,64 @@ msgstr "nepoznato"
 msgid "Matrix"
 msgstr "Matrica"
 
-#: src/backend/datasources/filters/MatioFilter.cpp:438
+#: src/backend/datasources/filters/MatioFilter.cpp:439
 #, fuzzy, kde-format
 #| msgid "Show Options"
 msgid "Compressed"
 msgstr "Prikaži opcije"
 
-#: src/backend/datasources/filters/MatioFilter.cpp:440
+#: src/backend/datasources/filters/MatioFilter.cpp:441
 #, kde-format
 msgid "UTF8"
 msgstr ""
 
-#: src/backend/datasources/filters/MatioFilter.cpp:442
+#: src/backend/datasources/filters/MatioFilter.cpp:443
 #, kde-format
 msgid "UTF16"
 msgstr ""
 
-#: src/backend/datasources/filters/MatioFilter.cpp:444
+#: src/backend/datasources/filters/MatioFilter.cpp:445
 #, kde-format
 msgid "UTF32"
 msgstr ""
 
-#: src/backend/datasources/filters/MatioFilter.cpp:446
+#: src/backend/datasources/filters/MatioFilter.cpp:447
 #, kde-format
 msgid "String"
 msgstr ""
 
-#: src/backend/datasources/filters/MatioFilter.cpp:452
+#: src/backend/datasources/filters/MatioFilter.cpp:453
 #, fuzzy, kde-format
 #| msgid "Original size"
 msgid "Array"
 msgstr "Originalna veličina"
 
-#: src/backend/datasources/filters/MatioFilter.cpp:604
-#: src/backend/datasources/filters/MatioFilter.cpp:636
-#: src/backend/datasources/filters/MatioFilter.cpp:665
+#: src/backend/datasources/filters/MatioFilter.cpp:606
+#: src/backend/datasources/filters/MatioFilter.cpp:638
+#: src/backend/datasources/filters/MatioFilter.cpp:667
 #, fuzzy, kde-format
 #| msgid "&Normalize Selection"
 msgid "No valid variable selected."
 msgstr "&Normalizuj Selektovano"
 
-#: src/backend/datasources/filters/MatioFilter.cpp:660
+#: src/backend/datasources/filters/MatioFilter.cpp:662
 #, fuzzy, kde-format
 #| msgid "File info"
 msgid "Selected variable not found."
 msgstr "Info podatka"
 
-#: src/backend/datasources/filters/MatioFilter.cpp:801
+#: src/backend/datasources/filters/MatioFilter.cpp:803
 #, fuzzy, kde-format
 #| msgid "File info"
 msgid "Struct contains no fields"
 msgstr "Info podatka"
 
-#: src/backend/datasources/filters/MatioFilter.cpp:883
+#: src/backend/datasources/filters/MatioFilter.cpp:885
 #, kde-format
 msgid "Support for this variable type not implemented yet."
 msgstr ""
 
-#: src/backend/datasources/filters/MatioFilter.cpp:1231
+#: src/backend/datasources/filters/MatioFilter.cpp:1233
 #, kde-format
 msgid "Variables with rank greater than 2 not supported yet."
 msgstr ""
