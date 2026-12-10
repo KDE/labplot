@@ -71,31 +71,31 @@ include:
 
 craft_appimage_qt6_x86_64:
   rules:
-    - if: '$CI_COMMIT_REF_NAME == "master"'
+    - if: '$CI_COMMIT_REF_NAME == "release/3.0"'
       when: manual
       allow_failure: true
 
 craft_windows_qt6_x86_64:
   rules:
-    - if: '$CI_COMMIT_REF_NAME == "master"'
+    - if: '$CI_COMMIT_REF_NAME == "release/3.0"'
       when: manual
       allow_failure: true
 
 craft_macos_qt6_x86_64:
   rules:
-    - if: '$CI_COMMIT_REF_NAME == "master"'
+    - if: '$CI_COMMIT_REF_NAME == "release/3.0"'
       when: manual
       allow_failure: true
 
 craft_macos_qt6_arm64:
   rules:
-    - if: '$CI_COMMIT_REF_NAME == "master"'
+    - if: '$CI_COMMIT_REF_NAME == "release/3.0"'
       when: manual
       allow_failure: true
 
 snap_snapcraft_lxd:
   rules:
-    - if: '$CI_COMMIT_REF_NAME == "master"'
+    - if: '$CI_COMMIT_REF_NAME == "release/3.0"'
       when: manual
       allow_failure: true
 
@@ -118,12 +118,12 @@ clang_format:
 # see above
 flatpak-amd64:
   rules:
-    - if: '$CI_COMMIT_REF_NAME == "master"'
+    - if: '$CI_COMMIT_REF_NAME == "release/3.0"'
       when: manual
       allow_failure: true
 flatpak-arm64:
   rules:
-    - if: '$CI_COMMIT_REF_NAME == "master"'
+    - if: '$CI_COMMIT_REF_NAME == "release/3.0"'
       when: manual
       allow_failure: true
 
