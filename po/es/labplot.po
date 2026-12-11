@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: labplot\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-10 00:57+0000\n"
-"PO-Revision-Date: 2026-12-01 21:57+0100\n"
+"PO-Revision-Date: 2026-12-10 01:28+0100\n"
 "Last-Translator: Eloy Cuadra <ecuadra@eloihr.net>\n"
 "Language-Team: Spanish <kde-l10n-es@kde.org>\n"
 "Language: es\n"
@@ -7746,10 +7746,9 @@ msgstr ""
 "la salida."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:470
-#, fuzzy, kde-format
-#| msgid "Failed to redirect Python %1."
+#, kde-format
 msgid "Failed to redirect Python stream %1."
-msgstr "La redirección de Python %1 ha fallado."
+msgstr "La redirección del flujo de Python %1 ha fallado."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:503
 #, kde-format

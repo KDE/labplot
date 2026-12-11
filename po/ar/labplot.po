@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: labplot\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-10 00:57+0000\n"
-"PO-Revision-Date: 2026-12-03 14:40+0400\n"
+"PO-Revision-Date: 2026-12-10 09:03+0400\n"
 "Last-Translator: Zayed Al-Saidi <zayed.alsaidi@gmail.com>\n"
 "Language-Team: ar\n"
 "Language: ar\n"
@@ -7713,7 +7713,7 @@ msgstr "تعذّر تسجيل وحدة pylabplot."
 #: src/backend/script/python/PythonScriptRuntime.cpp:284
 #, kde-format
 msgid "Failed to read the embedded Python interpreter path."
-msgstr "تعذّرت قراءة مسار مفسّر بايثون المضمّن."
+msgstr "تعذّر قراءة مسار مفسّر بايثون المضمّن."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:292
 #, kde-format
@@ -7733,7 +7733,7 @@ msgid ""
 "Failed to initialize the pylabplot module. Check the Python interpreter and "
 "PySide6 installation in the scripting settings."
 msgstr ""
-"تعذّرت تهيئة وحدة pylabplot. تحقق من مفسّر بايثون وتثبيت PySide6 في إعدادات "
+"تعذّر تهيئة وحدة pylabplot. تحقق من مفسّر بايثون وتثبيت PySide6 في إعدادات "
 "النصوص البرمجية."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:461
@@ -7742,10 +7742,9 @@ msgid "Failed to create Python logger object for output redirection."
 msgstr "تعذّر إنشاء كائن مسجّل بايثون لإعادة توجيه الخرج."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:470
-#, fuzzy, kde-format
-#| msgid "Failed to redirect Python %1."
+#, kde-format
 msgid "Failed to redirect Python stream %1."
-msgstr "تعذّرت إعادة توجيه %1 الخاص ببايثون."
+msgstr "تعذّر إعادة توجيه دفق بايثون %1."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:503
 #, kde-format
@@ -7767,7 +7766,7 @@ msgstr "مفسّر بايثون غير مهيّأ."
 #: src/backend/script/python/PythonScriptRuntime.cpp:563
 #, kde-format
 msgid "Python scripting module (pylabplot) failed to initialize."
-msgstr "تعذّرت تهيئة وحدة البرمجة النصية لبايثون (pylabplot)."
+msgstr "تعذّر تهيئة وحدة البرمجة النصية لبايثون (pylabplot)."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:571
 #, kde-format
@@ -7782,7 +7781,7 @@ msgstr "تعذّر إنشاء قاموس محلي لنص بايثون."
 #: src/backend/script/python/PythonScriptRuntime.cpp:587
 #, kde-format
 msgid "Failed to redirect Python output."
-msgstr "تعذّرت إعادة توجيه خرج بايثون."
+msgstr "تعذّر إعادة توجيه خرج بايثون."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:604
 #, kde-format
@@ -7797,7 +7796,7 @@ msgstr "تعذّر تنفيذ نص بايثون."
 #: src/backend/script/python/PythonScriptRuntime.cpp:634
 #, kde-format
 msgid "Failed to restore Python output."
-msgstr "تعذّرت استعادة خرج بايثون."
+msgstr "تعذّر استعادة خرج بايثون."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:642
 #, kde-format
@@ -7857,7 +7856,7 @@ msgstr "لا يوجد عنصر سكريبت"
 #: src/backend/script/Script.cpp:195
 #, kde-format
 msgid "Failed to initialize the script runtime '%1': %2"
-msgstr "تعذّرت تهيئة بيئة تشغيل النصوص البرمجية '%1': %2"
+msgstr "تعذّر تهيئة بيئة تشغيل النصوص البرمجية '%1': %2"
 
 #: src/backend/script/Script.cpp:259
 #, kde-format
@@ -7867,7 +7866,7 @@ msgstr "%1: نفذ سكريبت %2"
 #: src/backend/script/Script.cpp:357
 #, kde-format
 msgid "Failed to initialize the %1 script runtime."
-msgstr "تعذّرت تهيئة بيئة تشغيل النصوص البرمجية %1."
+msgstr "تعذّر تهيئة بيئة تشغيل النصوص البرمجية %1."
 
 #: src/backend/script/Script.cpp:372
 #, kde-format
