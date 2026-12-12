@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-10 00:57+0000\n"
+"POT-Creation-Date: 2026-12-12 00:58+0000\n"
 "PO-Revision-Date: 2026-10-03 14:11+0200\n"
 "Last-Translator: Stefan Asserhäll <stefan.asserhall@gmail.com>\n"
 "Language-Team: Swedish <kde-i18n-doc@kde.org>\n"
@@ -9473,7 +9473,7 @@ msgstr "Orientering"
 #: src/frontend/ui/dockwidgets/runchartdock.ui:174
 #: src/frontend/ui/dockwidgets/runchartdock.ui:238
 #: src/frontend/ui/dockwidgets/xycurvedock.ui:26
-#: src/frontend/widgets/SymbolWidget.cpp:137
+#: src/frontend/widgets/SymbolWidget.cpp:141
 #, kde-format
 msgid "Line"
 msgstr "Linje"
@@ -10966,342 +10966,348 @@ msgstr "Flytta referensintervall"
 msgid "%1: set center metric"
 msgstr "%1: ställ in centrummått"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:150
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:152
 #, kde-format
 msgid "%1: set symbol style"
 msgstr "%1: ställ in symboltyp"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:157
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:159
 #, kde-format
 msgid "%1: set symbol size"
 msgstr "%1: ställ in symbolstorlek"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:164
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:166
 #, kde-format
 msgid "%1: set symbol color"
 msgstr "%1: ställ in symbolfärg"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:171
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:173
 #, kde-format
 msgid "%1: rotate symbols"
 msgstr "%1: rotera symboler"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:178
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:180
 #, kde-format
 msgid "%1: set symbol filling"
 msgstr "%1: ställ in ifyllnad för symboler"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:185
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:187
 #, kde-format
 msgid "%1: set symbol outline style"
 msgstr "%1: ställ in konturstil för symboler"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:192
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:194
 #, kde-format
 msgid "%1: set symbols opacity"
 msgstr "%1: ställ in ogenomskinlighet för symboler"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:294
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:201
+#, fuzzy, kde-format
+#| msgid "%1: set symbol filling"
+msgid "%1: set symbol clipping"
+msgstr "%1: ställ in ifyllnad för symboler"
+
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:305
 #, kde-format
 msgid "none"
 msgstr "ingen"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:296
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:307
 #, kde-format
 msgid "circle"
 msgstr "cirkel"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:298
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:309
 #, kde-format
 msgid "square"
 msgstr "fyrkant"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:300
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:311
 #, kde-format
 msgid "equilateral triangle"
 msgstr "likformig triangel"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:302
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:313
 #, kde-format
 msgid "right triangle"
 msgstr "högertriangel"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:304
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:315
 #, kde-format
 msgid "bar"
 msgstr "stapel"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:306
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:317
 #, kde-format
 msgid "peaked bar"
 msgstr "stapel med topp"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:308
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:319
 #, kde-format
 msgid "skewed bar"
 msgstr "sned stapel"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:310
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:321
 #, kde-format
 msgid "diamond"
 msgstr "romb"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:312
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:323
 #, kde-format
 msgid "lozenge"
 msgstr "piller"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:314
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:325
 #, kde-format
 msgid "tie"
 msgstr "knut"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:316
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:327
 #, kde-format
 msgid "tiny tie"
 msgstr "liten knut"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:318
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:329
 #, kde-format
 msgid "plus"
 msgstr "plustecken"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:320
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:331
 #, kde-format
 msgid "boomerang"
 msgstr "boomerang"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:322
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:333
 #, kde-format
 msgid "small boomerang"
 msgstr "liten boomerang"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:324
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:335
 #, kde-format
 msgid "star4"
 msgstr "stjärna 4"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:326
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:337
 #, kde-format
 msgid "star5"
 msgstr "stjärna 5"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:328
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:339
 #, kde-format
 msgid "line"
 msgstr "linje"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:330
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:341
 #, kde-format
 msgid "cross"
 msgstr "kors"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:332
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:343
 #, kde-format
 msgid "heart"
 msgstr "hjärta"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:334
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:345
 #, kde-format
 msgid "lightning"
 msgstr "blixt"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:336
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:347
 #, kde-format
 msgid "character 'X'"
 msgstr "tecken 'X'"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:338
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:349
 #, kde-format
 msgid "asterisk"
 msgstr "asterisk"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:340
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:351
 #, kde-format
 msgid "tri"
 msgstr "tri"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:342
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:353
 #, kde-format
 msgid "x plus"
 msgstr "x plustecken"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:344
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:355
 #, kde-format
 msgid "tall plus"
 msgstr "högt plustecken"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:346
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:357
 #, kde-format
 msgid "latin cross"
 msgstr "latinskt kors"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:348
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:359
 #, kde-format
 msgid "dot plus"
 msgstr "punkt plustecken"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:350
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:361
 #, kde-format
 msgid "hash"
 msgstr "nummertecken"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:352
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:363
 #, kde-format
 msgid "square x"
 msgstr "kvadrat x"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:354
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:365
 #, kde-format
 msgid "square plus"
 msgstr "kvadrat plustecken"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:356
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:367
 #, kde-format
 msgid "half square"
 msgstr "halv kvadrat"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:358
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:369
 #, kde-format
 msgid "square dot"
 msgstr "kvadratisk punkt"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:360
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:371
 #, kde-format
 msgid "diag square"
 msgstr "diagonal kvadrat"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:362
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:373
 #, kde-format
 msgid "square triangle"
 msgstr "kvadrat triangel"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:364
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:375
 #, kde-format
 msgid "circle half"
 msgstr "cirkel halv"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:366
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:377
 #, kde-format
 msgid "circle dot"
 msgstr "cirkel punkt"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:368
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:379
 #, kde-format
 msgid "circle x"
 msgstr "cirkel x"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:370
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:381
 #, kde-format
 msgid "circle tri"
 msgstr "cirkel tri"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:372
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:383
 #, kde-format
 msgid "peace"
 msgstr "fred"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:374
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:385
 #, kde-format
 msgid "triangle dot"
 msgstr "triangulär punkt"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:376
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:387
 #, kde-format
 msgid "triangle line"
 msgstr "triangulär linje"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:378
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:389
 #, kde-format
 msgid "half triangle"
 msgstr "halv triangel"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:380
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:391
 #, kde-format
 msgid "flower"
 msgstr "blomma"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:382
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:393
 #, kde-format
 msgid "flower2"
 msgstr "blomma 2"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:384
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:395
 #, kde-format
 msgid "flower3"
 msgstr "blomma 3"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:386
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:397
 #, kde-format
 msgid "flower5"
 msgstr "blomma 5"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:388
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:399
 #, kde-format
 msgid "flower6"
 msgstr "blomma 6"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:390
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:401
 #, kde-format
 msgid "star"
 msgstr "stjärna"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:392
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:403
 #, kde-format
 msgid "star3"
 msgstr "stjärna 3"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:394
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:405
 #, kde-format
 msgid "star6"
 msgstr "stjärna 6"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:396
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:407
 #, kde-format
 msgid "pentagon"
 msgstr "femhörning"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:398
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:409
 #, kde-format
 msgid "hexagon"
 msgstr "sexhörning"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:400
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:411
 #, kde-format
 msgid "latin"
 msgstr "latin"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:402
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:413
 #, kde-format
 msgid "david"
 msgstr "david"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:404
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:415
 #, kde-format
 msgid "home"
 msgstr "hem"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:406
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:417
 #, kde-format
 msgid "pin"
 msgstr "stift"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:408
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:419
 #, kde-format
 msgid "female"
 msgstr "kvinna"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:410
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:421
 #, kde-format
 msgid "male"
 msgstr "man"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:412
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:423
 #, kde-format
 msgid "spade"
 msgstr "spader"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:414
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:425
 #, kde-format
 msgid "club"
 msgstr "klöver"
@@ -21856,8 +21862,8 @@ msgstr "Felstaplar"
 #: src/frontend/ui/dockwidgets/cartesianplotdock.ui:1086
 #: src/frontend/ui/dockwidgets/cartesianplotdock.ui:1211
 #: src/frontend/ui/dockwidgets/linewidget.ui:78
-#: src/frontend/ui/symbolwidget.ui:45 src/frontend/ui/symbolwidget.ui:184
-#: src/frontend/ui/symbolwidget.ui:240 src/frontend/worksheet/GridDialog.cpp:41
+#: src/frontend/ui/symbolwidget.ui:45 src/frontend/ui/symbolwidget.ui:201
+#: src/frontend/ui/symbolwidget.ui:257 src/frontend/worksheet/GridDialog.cpp:41
 #, kde-format
 msgid "Style:"
 msgstr "Stil:"
@@ -21875,7 +21881,7 @@ msgstr "Stil:"
 #: src/frontend/ui/dockwidgets/cartesianplotlegenddock.ui:303
 #: src/frontend/ui/dockwidgets/linewidget.ui:92
 #: src/frontend/ui/dockwidgets/valuewidget.ui:320
-#: src/frontend/ui/symbolwidget.ui:194 src/frontend/ui/symbolwidget.ui:250
+#: src/frontend/ui/symbolwidget.ui:211 src/frontend/ui/symbolwidget.ui:267
 #: src/frontend/widgets/BackgroundWidget.cpp:218
 #: src/frontend/widgets/BackgroundWidget.cpp:242
 #: src/frontend/widgets/BackgroundWidget.cpp:273
@@ -22075,8 +22081,8 @@ msgstr "Storlek:"
 #: src/frontend/ui/fitoptionswidget.ui:119 src/frontend/ui/labelwidget.ui:126
 #: src/frontend/ui/labelwidget.ui:181 src/frontend/ui/labelwidget.ui:212
 #: src/frontend/ui/labelwidget.ui:352 src/frontend/ui/labelwidget.ui:399
-#: src/frontend/ui/labelwidget.ui:665 src/frontend/ui/symbolwidget.ui:293
-#: src/frontend/ui/symbolwidget.ui:312
+#: src/frontend/ui/labelwidget.ui:665 src/frontend/ui/symbolwidget.ui:310
+#: src/frontend/ui/symbolwidget.ui:329
 #, kde-format
 msgid "Spinbox for numbers."
 msgstr "Nummerruta för tal."
@@ -22116,7 +22122,7 @@ msgstr "Nummerruta för tal."
 #: src/frontend/ui/dockwidgets/linewidget.ui:146
 #: src/frontend/ui/dockwidgets/valuewidget.ui:356
 #: src/frontend/ui/labelwidget.ui:129 src/frontend/ui/labelwidget.ui:355
-#: src/frontend/ui/symbolwidget.ui:296 src/frontend/ui/symbolwidget.ui:315
+#: src/frontend/ui/symbolwidget.ui:313 src/frontend/ui/symbolwidget.ui:332
 #, kde-format
 msgid " pt"
 msgstr " punkter"
@@ -23908,8 +23914,8 @@ msgstr "Staplar"
 #: src/frontend/ui/dockwidgets/paretochartdock.ui:229
 #: src/frontend/ui/dockwidgets/processbehaviorchartdock.ui:673
 #: src/frontend/ui/dockwidgets/referencerangedock.ui:303
-#: src/frontend/ui/labelwidget.ui:303 src/frontend/ui/symbolwidget.ui:233
-#: src/frontend/widgets/SymbolWidget.cpp:133
+#: src/frontend/ui/labelwidget.ui:303 src/frontend/ui/symbolwidget.ui:250
+#: src/frontend/widgets/SymbolWidget.cpp:137
 #, kde-format
 msgid "Border"
 msgstr "Kant"
@@ -23923,7 +23929,7 @@ msgstr "Kant"
 #: src/frontend/ui/dockwidgets/kdeplotdock.ui:281
 #: src/frontend/ui/dockwidgets/paretochartdock.ui:190
 #: src/frontend/ui/dockwidgets/xycurvedock.ui:228
-#: src/frontend/ui/symbolwidget.ui:177
+#: src/frontend/ui/symbolwidget.ui:194
 #, kde-format
 msgid "Filling"
 msgstr "Ifyllnad"
@@ -24067,7 +24073,7 @@ msgstr "Luggdiagram"
 #: src/frontend/ui/dockwidgets/linewidget.ui:71
 #: src/frontend/ui/dockwidgets/worksheetdock.ui:114
 #: src/frontend/ui/dockwidgets/xycurvedock.ui:310
-#: src/frontend/ui/symbolwidget.ui:267
+#: src/frontend/ui/symbolwidget.ui:284
 #, kde-format
 msgid "Width:"
 msgstr "Bredd:"
@@ -27461,6 +27467,18 @@ msgstr "Stigande"
 #, kde-format
 msgid "Descending"
 msgstr "Fallande"
+
+#. i18n: ectx: property (text), widget (QLabel, lClip)
+#: src/frontend/ui/symbolwidget.ui:155
+#, kde-format
+msgid "Clip:"
+msgstr ""
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, chkClip)
+#: src/frontend/ui/symbolwidget.ui:162
+#, kde-format
+msgid "Clip symbols at the boundaries of the plot area"
+msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, lExportTo)
 #: src/frontend/ui/worksheet/exportworksheetwidget.ui:73
