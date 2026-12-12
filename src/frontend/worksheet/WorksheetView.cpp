@@ -1297,7 +1297,7 @@ void WorksheetView::addNew(QAction* action) {
 	bool restorePointers = false;
 	WorksheetElement* aspect = nullptr;
 	switch (m_addNewMode) {
-	case AddNewMode::PlotAreaFourAxes:{
+	case AddNewMode::PlotAreaFourAxes: {
 		auto* plot = new CartesianPlot(i18n("Plot Area"));
 		plot->setType(CartesianPlot::Type::FourAxes);
 		plot->setMouseMode(m_cartesianPlotMouseMode);
@@ -1352,7 +1352,7 @@ void WorksheetView::addNew(QAction* action) {
 		break;
 	}
 	case AddNewMode::TextLabel: {
-		auto* l = new TextLabel(i18n("Text Label"));\
+		auto* l = new TextLabel(i18n("Text Label"));
 		l->setText(TextLabel::TextWrapper(i18n("text")));
 		aspect = l;
 		break;
@@ -1554,7 +1554,7 @@ void WorksheetView::changeGrid(QAction* action) {
 			dlg->save(m_gridSettings);
 		else
 #endif
-		return;
+			return;
 	}
 
 	if (m_gridSettings.style == GridStyle::NoGrid)
@@ -1642,7 +1642,9 @@ void WorksheetView::selectionChanged() {
 	updateCartesianPlotActions();
 }
 
-void WorksheetView::handleCartesianPlotSelected(const CartesianPlot* plot, const QActionGroup* mouseModeActionGroup, const QActionGroup* navigationActionGroup) {
+void WorksheetView::handleCartesianPlotSelected(const CartesianPlot* plot,
+												const QActionGroup* mouseModeActionGroup,
+												const QActionGroup* navigationActionGroup) {
 	/* Action to All: action is applied to all ranges in all dimensions
 	 *	- Applied to all plots and all ranges
 	 * Action to X: action is applied to all x ranges
@@ -1718,10 +1720,12 @@ void WorksheetView::handleCartesianPlotSelected(const CartesianPlot* plot, const
 		// navigation actions
 		for (auto* action : navigationActionGroup->actions()) {
 			const auto op = static_cast<CartesianPlot::NavigationOperation>(action->data().toInt());
-			const bool enableShift = singleYRange && (op == CartesianPlot::NavigationOperation::ShiftUpY || op == CartesianPlot::NavigationOperation::ShiftDownY);
+			const bool enableShift =
+				singleYRange && (op == CartesianPlot::NavigationOperation::ShiftUpY || op == CartesianPlot::NavigationOperation::ShiftDownY);
 			const bool enable = (op != CartesianPlot::NavigationOperation::ScaleAuto && op != CartesianPlot::NavigationOperation::ZoomIn
-				&&  op != CartesianPlot::NavigationOperation::ZoomOut
-				&&  op != CartesianPlot::NavigationOperation::ShiftUpY &&  op != CartesianPlot::NavigationOperation::ShiftDownY) || enableShift;
+								 && op != CartesianPlot::NavigationOperation::ZoomOut && op != CartesianPlot::NavigationOperation::ShiftUpY
+								 && op != CartesianPlot::NavigationOperation::ShiftDownY)
+				|| enableShift;
 			action->setEnabled(enable);
 		}
 		break;
@@ -1750,10 +1754,12 @@ void WorksheetView::handleCartesianPlotSelected(const CartesianPlot* plot, const
 		// navigation actions
 		for (auto* action : navigationActionGroup->actions()) {
 			const auto op = static_cast<CartesianPlot::NavigationOperation>(action->data().toInt());
-			const bool enableShift = singleXRange && (op == CartesianPlot::NavigationOperation::ShiftLeftX || op == CartesianPlot::NavigationOperation::ShiftRightX);
+			const bool enableShift =
+				singleXRange && (op == CartesianPlot::NavigationOperation::ShiftLeftX || op == CartesianPlot::NavigationOperation::ShiftRightX);
 			const bool enable = (op != CartesianPlot::NavigationOperation::ScaleAuto && op != CartesianPlot::NavigationOperation::ZoomIn
-								 &&  op != CartesianPlot::NavigationOperation::ZoomOut
-								 &&  op != CartesianPlot::NavigationOperation::ShiftLeftX &&  op != CartesianPlot::NavigationOperation::ShiftRightX) || enableShift;
+								 && op != CartesianPlot::NavigationOperation::ZoomOut && op != CartesianPlot::NavigationOperation::ShiftLeftX
+								 && op != CartesianPlot::NavigationOperation::ShiftRightX)
+				|| enableShift;
 			action->setEnabled(enable);
 		}
 		break;
@@ -1761,7 +1767,9 @@ void WorksheetView::handleCartesianPlotSelected(const CartesianPlot* plot, const
 	}
 }
 
-void WorksheetView::handleReferences(WorksheetElement::Orientation orientation, const QActionGroup* mouseModeActionGroup, const QActionGroup* navigationActionGroup) {
+void WorksheetView::handleReferences(WorksheetElement::Orientation orientation,
+									 const QActionGroup* mouseModeActionGroup,
+									 const QActionGroup* navigationActionGroup) {
 	/*
 	 *  Action to All: action is applied to all ranges
 	 *	- x zoom selection: if vertical:Zooming into all ranges of all plots (mostly the x ranges are the same for all plots --> usecase)
@@ -1798,12 +1806,12 @@ void WorksheetView::handleReferences(WorksheetElement::Orientation orientation, 
 	// navigation actions
 	for (auto* action : navigationActionGroup->actions()) {
 		const auto op = static_cast<CartesianPlot::NavigationOperation>(action->data().toInt());
-		const bool x = (op == CartesianPlot::NavigationOperation::ZoomInX ||op == CartesianPlot::NavigationOperation::ZoomOutX
-						||  op == CartesianPlot::NavigationOperation::ShiftLeftX ||  op == CartesianPlot::NavigationOperation::ShiftRightX
-						||  op == CartesianPlot::NavigationOperation::ScaleAutoX);
-		const bool y = (op == CartesianPlot::NavigationOperation::ZoomInY ||op == CartesianPlot::NavigationOperation::ZoomOutY
-						||  op == CartesianPlot::NavigationOperation::ShiftDownY ||  op == CartesianPlot::NavigationOperation::ShiftUpY
-						||  op == CartesianPlot::NavigationOperation::ScaleAutoY);
+		const bool x = (op == CartesianPlot::NavigationOperation::ZoomInX || op == CartesianPlot::NavigationOperation::ZoomOutX
+						|| op == CartesianPlot::NavigationOperation::ShiftLeftX || op == CartesianPlot::NavigationOperation::ShiftRightX
+						|| op == CartesianPlot::NavigationOperation::ScaleAutoX);
+		const bool y = (op == CartesianPlot::NavigationOperation::ZoomInY || op == CartesianPlot::NavigationOperation::ZoomOutY
+						|| op == CartesianPlot::NavigationOperation::ShiftDownY || op == CartesianPlot::NavigationOperation::ShiftUpY
+						|| op == CartesianPlot::NavigationOperation::ScaleAutoY);
 		action->setEnabled((x && vertical) || (y && !vertical));
 	}
 }
@@ -1919,9 +1927,9 @@ void WorksheetView::handleAxisSelected(const Axis* a, const QActionGroup* mouseM
 		// navigation actions
 		for (auto* action : navigationActionGroup->actions()) {
 			const auto op = static_cast<CartesianPlot::NavigationOperation>(action->data().toInt());
-			const bool x = (op == CartesianPlot::NavigationOperation::ZoomInX ||op == CartesianPlot::NavigationOperation::ZoomOutX
-				||  op == CartesianPlot::NavigationOperation::ShiftLeftX ||  op == CartesianPlot::NavigationOperation::ShiftRightX
-				||  op == CartesianPlot::NavigationOperation::ScaleAutoX);
+			const bool x = (op == CartesianPlot::NavigationOperation::ZoomInX || op == CartesianPlot::NavigationOperation::ZoomOutX
+							|| op == CartesianPlot::NavigationOperation::ShiftLeftX || op == CartesianPlot::NavigationOperation::ShiftRightX
+							|| op == CartesianPlot::NavigationOperation::ScaleAutoX);
 			action->setEnabled(x);
 		}
 	} else {
@@ -1951,9 +1959,9 @@ void WorksheetView::handleAxisSelected(const Axis* a, const QActionGroup* mouseM
 		// navigation actions
 		for (auto* action : navigationActionGroup->actions()) {
 			const auto op = static_cast<CartesianPlot::NavigationOperation>(action->data().toInt());
-			const bool y = (op == CartesianPlot::NavigationOperation::ZoomInY ||op == CartesianPlot::NavigationOperation::ZoomOutY
-				||  op == CartesianPlot::NavigationOperation::ShiftUpY ||  op == CartesianPlot::NavigationOperation::ShiftDownY
-				||  op == CartesianPlot::NavigationOperation::ScaleAutoY);
+			const bool y = (op == CartesianPlot::NavigationOperation::ZoomInY || op == CartesianPlot::NavigationOperation::ZoomOutY
+							|| op == CartesianPlot::NavigationOperation::ShiftUpY || op == CartesianPlot::NavigationOperation::ShiftDownY
+							|| op == CartesianPlot::NavigationOperation::ScaleAutoY);
 			action->setEnabled(y);
 		}
 	}
@@ -1970,9 +1978,9 @@ void WorksheetView::registerCartesianPlotActions(QActionGroup* mouseModeActionGr
 }
 
 /*!
-* updates the state of the plot related actions, called on selection changes in the view and when the mouse mode is changed.
-* The actions are enabled/disabled depending on the selected items (plots, axes, reference lines/ranges).
-*/
+ * updates the state of the plot related actions, called on selection changes in the view and when the mouse mode is changed.
+ * The actions are enabled/disabled depending on the selected items (plots, axes, reference lines/ranges).
+ */
 void WorksheetView::updateCartesianPlotActions() {
 	// update the internal actions shown in the context menu
 	if (m_plotMouseModeActionGroup && m_plotNavigationActionGroup)
@@ -2058,10 +2066,9 @@ bool WorksheetView::exportToFile(const QString& path,
 	bool rc = false;
 	QRectF sourceRect;
 
-	if (area == Worksheet::ExportArea::BoundingBox) {
+	if (area == Worksheet::ExportArea::BoundingBox)
 		sourceRect = scene()->itemsBoundingRect();
-		sourceRect = QRect(0, 0, sourceRect.width() + sourceRect.x(), sourceRect.height());
-	} else if (area == Worksheet::ExportArea::Selection) {
+	else if (area == Worksheet::ExportArea::Selection) {
 		if (!m_selectedItems.isEmpty()) {
 			// Union the bounding rectangles of selected items
 			for (const auto* item : m_selectedItems) {
@@ -2231,10 +2238,9 @@ bool WorksheetView::eventFilter(QObject* /*watched*/, QEvent* event) {
 void WorksheetView::exportToClipboard() {
 	QRectF sourceRect;
 
-	if (m_selectedItems.size() == 0) {
+	if (m_selectedItems.size() == 0)
 		sourceRect = scene()->itemsBoundingRect();
-		sourceRect = QRect(0, 0, sourceRect.width() + sourceRect.x(), sourceRect.height());
-	} else {
+	else {
 		// export selection
 		// Union the bounding rectangles of selected items
 		for (const auto* item : m_selectedItems) {
@@ -2274,7 +2280,8 @@ void WorksheetView::exportPaint(QPainter* painter, const QRectF& targetRect, con
 		const qreal scaleX = targetRect.width() / sourceRect.width();
 		const qreal scaleY = targetRect.height() / sourceRect.height();
 		painter->scale(scaleX, scaleY);
-		drawBackground(painter, targetRect);
+		painter->translate(-sourceRect.topLeft());
+		drawBackgroundItems(painter, sourceRect);
 		painter->restore();
 	}
 
