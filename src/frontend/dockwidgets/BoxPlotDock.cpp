@@ -233,6 +233,10 @@ void BoxPlotDock::retranslateUi() {
 	ui.lVariableWidth->setToolTip(msg);
 	ui.chkVariableWidth->setToolTip(msg);
 
+	msg = i18n("If checked, narrowing of the box around the median (\"notch\") is drawn.");
+	ui.lNotches->setToolTip(msg);
+	ui.chkNotches->setToolTip(msg);
+
 	msg = i18n("Parameter controlling the range of the inner fences of the box plot.");
 	ui.lWhiskersRangeParameter->setToolTip(msg);
 	ui.leWhiskersRangeParameter->setToolTip(msg);
