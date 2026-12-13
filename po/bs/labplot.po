@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LabPlot\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-12 00:58+0000\n"
+"POT-Creation-Date: 2026-12-13 01:06+0000\n"
 "PO-Revision-Date: 2015-02-25 20:16+0100\n"
 "Last-Translator: Samir Ribić <megaribi@epn.ba>\n"
 "Language-Team: Bosnian <kde-i18n-doc@kde.org>\n"
@@ -58,8 +58,8 @@ msgid "Rename"
 msgstr "Preimenuj"
 
 #: src/backend/core/AbstractAspect.cpp:453
-#: src/backend/spreadsheet/Spreadsheet.cpp:920
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:540
+#: src/backend/spreadsheet/Spreadsheet.cpp:962
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:542
 #: src/frontend/widgets/FITSHeaderEditWidget.cpp:266
 #: src/frontend/worksheet/WorksheetView.cpp:139
 #, kde-format
@@ -191,7 +191,7 @@ msgstr ""
 #: src/backend/nsl/nsl_smooth.c:27 src/frontend/dockwidgets/AxisDock.cpp:275
 #: src/frontend/dockwidgets/AxisDock.cpp:291
 #: src/frontend/dockwidgets/BoxPlotDock.cpp:215
-#: src/frontend/dockwidgets/XYCurveDock.cpp:437 src/frontend/GuiTools.cpp:271
+#: src/frontend/dockwidgets/XYCurveDock.cpp:458 src/frontend/GuiTools.cpp:271
 #: src/frontend/ui/spreadsheet/exportspreadsheetwidget.ui:198
 #: src/frontend/widgets/BackgroundWidget.cpp:124
 #: src/frontend/widgets/LineWidget.cpp:117
@@ -297,7 +297,7 @@ msgstr "iteracije"
 #: src/frontend/ui/dockwidgets/axisdock.ui:1528
 #: src/frontend/ui/dockwidgets/processbehaviorchartdock.ui:634
 #: src/frontend/ui/dockwidgets/valuewidget.ui:269
-#: src/frontend/widgets/LabelWidget.cpp:479
+#: src/frontend/widgets/LabelWidget.cpp:487
 #: src/frontend/worksheet/WorksheetView.cpp:239
 #, kde-format
 msgid "Text"
@@ -368,14 +368,14 @@ msgid "%1: unmask cells"
 msgstr "%1: demaskiraj ćelije"
 
 #: src/backend/core/abstractcolumncommands.cpp:301
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:2725
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:2730
 #, fuzzy, kde-format
 #| msgid "%1: set labels format"
 msgid "%1: set heatmap format"
 msgstr "%1: postavi format oznake"
 
 #: src/backend/core/abstractcolumncommands.cpp:327
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:2743
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:2748
 #, fuzzy, kde-format
 #| msgid "%1: set labels format"
 msgid "%1: remove heatmap format"
@@ -448,7 +448,7 @@ msgstr "nekompatibilan filter tip"
 #: src/backend/lib/XmlStreamReader.cpp:104
 #: src/backend/statistics/HypothesisTest.cpp:1986
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:881
-#: src/backend/worksheet/plots/cartesian/BoxPlot.cpp:1926
+#: src/backend/worksheet/plots/cartesian/BoxPlot.cpp:1933
 #, kde-format
 msgid "unknown element '%1'"
 msgstr "nepoznat element '%1'"
@@ -674,7 +674,7 @@ msgid "%1: change cell values"
 msgstr "%1: promijeni vrijednost ćelije"
 
 #: src/backend/core/column/columncommands.cpp:541
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:2899
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:2904
 #, kde-format
 msgid "%1: set plot designation"
 msgstr "%1: postavi oznake"
@@ -2495,10 +2495,10 @@ msgstr ""
 #: src/frontend/dockwidgets/XYFitCurveDock.cpp:412
 #: src/frontend/matrix/MatrixView.cpp:638
 #: src/frontend/spreadsheet/FlattenColumnsDialog.cpp:187
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:2631
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:2651
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:2668
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:2684
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:2636
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:2656
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:2673
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:2689
 #: src/frontend/ui/dockwidgets/columndock.ui:542
 #: src/frontend/widgets/FITSHeaderEditWidget.cpp:63
 #, kde-format
@@ -6884,14 +6884,14 @@ msgid "unexpected end of document"
 msgstr "neočekivan kraj dokumenta"
 
 #: src/backend/matrix/Matrix.cpp:136
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3952
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3967
 #, fuzzy, kde-format
 #| msgid "image"
 msgid "FITS image"
 msgstr "slika"
 
 #: src/backend/matrix/Matrix.cpp:136
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3952
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3967
 #, kde-format
 msgid "FITS table"
 msgstr ""
@@ -6963,7 +6963,7 @@ msgstr[1] "%1: dodaj %2 kolone"
 msgstr[2] "%1: dodaj %2 kolona"
 
 #: src/backend/matrix/Matrix.cpp:687 src/backend/matrix/matrixcommands.h:131
-#: src/backend/spreadsheet/Spreadsheet.cpp:710
+#: src/backend/spreadsheet/Spreadsheet.cpp:752
 #, kde-format
 msgid "%1: clear"
 msgstr "%1: obriši"
@@ -7022,7 +7022,7 @@ msgid "%1: set cell values"
 msgstr "%1: postavi vrijednosti ćelija"
 
 #: src/backend/matrix/matrixcommands.h:316
-#: src/backend/spreadsheet/Spreadsheet.cpp:841
+#: src/backend/spreadsheet/Spreadsheet.cpp:883
 #, kde-format
 msgid "%1: transpose"
 msgstr "%1: promijeni red"
@@ -7719,13 +7719,13 @@ msgstr ""
 msgid "Simpson's 3/8 (4-point)"
 msgstr ""
 
-#: src/backend/nsl/nsl_interp.c:16 src/frontend/dockwidgets/XYCurveDock.cpp:445
+#: src/backend/nsl/nsl_interp.c:16 src/frontend/dockwidgets/XYCurveDock.cpp:466
 #, fuzzy, kde-format
 #| msgid "cubic spline (natural)"
 msgid "Cubic Spline (Natural)"
 msgstr "kubna dugača (prirodna)"
 
-#: src/backend/nsl/nsl_interp.c:17 src/frontend/dockwidgets/XYCurveDock.cpp:446
+#: src/backend/nsl/nsl_interp.c:17 src/frontend/dockwidgets/XYCurveDock.cpp:467
 #, fuzzy, kde-format
 #| msgid "cubic spline (periodic)"
 msgid "Cubic Spline (Periodic)"
@@ -8451,7 +8451,7 @@ msgstr "Otvaranje neuspješno"
 msgid "%1: set linked spreadsheet"
 msgstr "%1: postavi stil linije"
 
-#: src/backend/spreadsheet/Spreadsheet.cpp:661
+#: src/backend/spreadsheet/Spreadsheet.cpp:702
 #, kde-format
 msgid "%1: remove 1 column"
 msgid_plural "%1: remove %2 columns"
@@ -8459,7 +8459,7 @@ msgstr[0] "%1: ukloni %2 kolonu"
 msgstr[1] "%1: ukloni %2 kolone"
 msgstr[2] "%1: ukloni %2 kolona"
 
-#: src/backend/spreadsheet/Spreadsheet.cpp:680
+#: src/backend/spreadsheet/Spreadsheet.cpp:734
 #, kde-format
 msgid "%1: insert 1 column"
 msgid_plural "%1: insert %2 columns"
@@ -8467,33 +8467,33 @@ msgstr[0] "%1: umetni %2 kolonu"
 msgstr[1] "%1: umetni %2 kolona"
 msgstr[2] "%1: umetni %2 kolone"
 
-#: src/backend/spreadsheet/Spreadsheet.cpp:731
+#: src/backend/spreadsheet/Spreadsheet.cpp:773
 #, kde-format
 msgid "%1: clear selected columns"
 msgstr "%1: očisti selektovane kolone"
 
-#: src/backend/spreadsheet/Spreadsheet.cpp:747
+#: src/backend/spreadsheet/Spreadsheet.cpp:789
 #, kde-format
 msgid "%1: clear all masks"
 msgstr "%1: očisti sve maske"
 
-#: src/backend/spreadsheet/Spreadsheet.cpp:957
+#: src/backend/spreadsheet/Spreadsheet.cpp:999
 #, kde-format
 msgid "%1: move column %2 from position %3 to %4."
 msgstr "%1: pomjeri kolonu %2 sa pozicije %3 na %4."
 
-#: src/backend/spreadsheet/Spreadsheet.cpp:1010
+#: src/backend/spreadsheet/Spreadsheet.cpp:1052
 #, kde-format
 msgid "%1: sort columns"
 msgstr "%1: sortiraj kolone"
 
-#: src/backend/spreadsheet/Spreadsheet.cpp:1422
+#: src/backend/spreadsheet/Spreadsheet.cpp:1464
 #, fuzzy, kde-format
 #| msgid "no spreadsheet element found"
 msgid "%1: linked spreadsheet removed"
 msgstr "nije pronađen element proračunske tablice"
 
-#: src/backend/spreadsheet/Spreadsheet.cpp:1832
+#: src/backend/spreadsheet/Spreadsheet.cpp:1874
 #, fuzzy, kde-format
 #| msgid "numerical data, %1 element"
 #| msgid_plural "numerical data, %1 elements"
@@ -8503,7 +8503,7 @@ msgstr[0] "numerički podatak, %1 element"
 msgstr[1] "numerički podatak, %1 elementa"
 msgstr[2] "numerički podatak, %1 elemenata"
 
-#: src/backend/spreadsheet/Spreadsheet.cpp:1835
+#: src/backend/spreadsheet/Spreadsheet.cpp:1877
 #, fuzzy, kde-format
 #| msgid "numerical data, %1 element"
 #| msgid_plural "numerical data, %1 elements"
@@ -8513,7 +8513,7 @@ msgstr[0] "numerički podatak, %1 element"
 msgstr[1] "numerički podatak, %1 elementa"
 msgstr[2] "numerički podatak, %1 elemenata"
 
-#: src/backend/spreadsheet/Spreadsheet.cpp:1838
+#: src/backend/spreadsheet/Spreadsheet.cpp:1880
 #, fuzzy, kde-format
 #| msgid "numerical data, %1 element"
 #| msgid_plural "numerical data, %1 elements"
@@ -8523,7 +8523,7 @@ msgstr[0] "numerički podatak, %1 element"
 msgstr[1] "numerički podatak, %1 elementa"
 msgstr[2] "numerički podatak, %1 elemenata"
 
-#: src/backend/spreadsheet/Spreadsheet.cpp:1841
+#: src/backend/spreadsheet/Spreadsheet.cpp:1883
 #, fuzzy, kde-format
 #| msgid "numerical data, %1 element"
 #| msgid_plural "numerical data, %1 elements"
@@ -8533,7 +8533,7 @@ msgstr[0] "numerički podatak, %1 element"
 msgstr[1] "numerički podatak, %1 elementa"
 msgstr[2] "numerički podatak, %1 elemenata"
 
-#: src/backend/spreadsheet/Spreadsheet.cpp:1844
+#: src/backend/spreadsheet/Spreadsheet.cpp:1886
 #, fuzzy, kde-format
 #| msgid "numerical data, %1 element"
 #| msgid_plural "numerical data, %1 elements"
@@ -8543,7 +8543,7 @@ msgstr[0] "numerički podatak, %1 element"
 msgstr[1] "numerički podatak, %1 elementa"
 msgstr[2] "numerički podatak, %1 elemenata"
 
-#: src/backend/spreadsheet/Spreadsheet.cpp:1847
+#: src/backend/spreadsheet/Spreadsheet.cpp:1889
 #, fuzzy, kde-format
 #| msgid "numerical data, %1 element"
 #| msgid_plural "numerical data, %1 elements"
@@ -8553,7 +8553,7 @@ msgstr[0] "numerički podatak, %1 element"
 msgstr[1] "numerički podatak, %1 elementa"
 msgstr[2] "numerički podatak, %1 elemenata"
 
-#: src/backend/spreadsheet/Spreadsheet.cpp:1850
+#: src/backend/spreadsheet/Spreadsheet.cpp:1892
 #, fuzzy, kde-format
 #| msgid "numerical data, %1 element"
 #| msgid_plural "numerical data, %1 elements"
@@ -9919,8 +9919,8 @@ msgstr "Oznake"
 #: src/frontend/ui/dockwidgets/custompointdock.ui:333
 #: src/frontend/ui/dockwidgets/histogramdock.ui:415
 #: src/frontend/ui/dockwidgets/lollipopplotdock.ui:312
-#: src/frontend/ui/dockwidgets/xycurvedock.ui:218
-#: src/frontend/ui/symbolwidget.ui:38
+#: src/frontend/ui/dockwidgets/xycurvedock.ui:224
+#: src/frontend/ui/symbolwidget.ui:37
 #, kde-format
 msgid "Symbol"
 msgstr "Simbol"
@@ -10008,7 +10008,7 @@ msgstr "%1: postavi horizontalno punjenje"
 #: src/frontend/dockwidgets/LollipopPlotDock.cpp:159
 #: src/frontend/dockwidgets/ReferenceLineDock.cpp:90
 #: src/frontend/dockwidgets/ReferenceRangeDock.cpp:88
-#: src/frontend/dockwidgets/XYCurveDock.cpp:453
+#: src/frontend/dockwidgets/XYCurveDock.cpp:474
 #, kde-format
 msgid "Horizontal"
 msgstr "Horizontalno"
@@ -10028,7 +10028,7 @@ msgstr "Horizontalno"
 #: src/frontend/dockwidgets/LollipopPlotDock.cpp:160
 #: src/frontend/dockwidgets/ReferenceLineDock.cpp:91
 #: src/frontend/dockwidgets/ReferenceRangeDock.cpp:89
-#: src/frontend/dockwidgets/XYCurveDock.cpp:452
+#: src/frontend/dockwidgets/XYCurveDock.cpp:473
 #, kde-format
 msgid "Vertical"
 msgstr "Vertikalno"
@@ -10052,7 +10052,7 @@ msgstr "Orijentacija"
 #: src/backend/worksheet/plots/cartesian/Axis.cpp:323
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:590
 #: src/backend/worksheet/plots/cartesian/ReferenceLine.cpp:124
-#: src/frontend/dockwidgets/XYCurveDock.cpp:438
+#: src/frontend/dockwidgets/XYCurveDock.cpp:459
 #: src/frontend/ui/dockwidgets/axisdock.ui:492
 #: src/frontend/ui/dockwidgets/axisdock.ui:632
 #: src/frontend/ui/dockwidgets/boxplotdock.ui:674
@@ -10065,8 +10065,8 @@ msgstr "Orijentacija"
 #: src/frontend/ui/dockwidgets/referencelinedock.ui:250
 #: src/frontend/ui/dockwidgets/runchartdock.ui:174
 #: src/frontend/ui/dockwidgets/runchartdock.ui:238
-#: src/frontend/ui/dockwidgets/xycurvedock.ui:26
-#: src/frontend/widgets/SymbolWidget.cpp:141
+#: src/frontend/ui/dockwidgets/xycurvedock.ui:32
+#: src/frontend/widgets/SymbolWidget.cpp:146
 #, kde-format
 msgid "Line"
 msgstr "Linija"
@@ -10544,8 +10544,11 @@ msgid "Title"
 msgstr "Naslov"
 
 #. i18n: ectx: property (text), widget (QCheckBox, chkLegendVisible)
+#. i18n: ectx: attribute (title), widget (QWidget, tabLegend)
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:449
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2395
+#: src/backend/worksheet/plots/cartesian/Plot.cpp:91
+#: src/frontend/dockwidgets/XYCurveDock.cpp:454
 #: src/frontend/ui/dockwidgets/barplotdock.ui:229
 #: src/frontend/ui/dockwidgets/boxplotdock.ui:241
 #: src/frontend/ui/dockwidgets/histogramdock.ui:387
@@ -10558,6 +10561,7 @@ msgstr "Naslov"
 #: src/frontend/ui/dockwidgets/xybaselinecorrectioncurvedockgeneraltab.ui:528
 #: src/frontend/ui/dockwidgets/xyconvolutioncurvedockgeneraltab.ui:462
 #: src/frontend/ui/dockwidgets/xycorrelationcurvedockgeneraltab.ui:397
+#: src/frontend/ui/dockwidgets/xycurvedock.ui:26
 #: src/frontend/ui/dockwidgets/xycurvedockgeneraltab.ui:150
 #: src/frontend/ui/dockwidgets/xydifferentiationcurvedockgeneraltab.ui:375
 #: src/frontend/ui/dockwidgets/xyequationcurvedockgeneraltab.ui:296
@@ -10677,7 +10681,7 @@ msgstr "&Analiza"
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:553
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2348
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2350
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:614
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:616
 #, fuzzy, kde-format
 #| msgid "Fit:"
 msgctxt "Curve fitting"
@@ -11120,7 +11124,7 @@ msgid "%1: border type changed"
 msgstr "%1: tip linije promijenjen"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1932
-#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:236
+#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:237
 #, kde-format
 msgid "%1: set border corner radius"
 msgstr "%1: postavi ugaoni radijus linije"
@@ -11335,76 +11339,76 @@ msgstr "%1: normalizuj selektovano"
 msgid "%1: wheel zoom"
 msgstr "%1: postavi boju oznake"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:200
+#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:201
 #, kde-format
 msgid "%1: set font"
 msgstr "%1: postavi font"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:207
+#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:208
 #, fuzzy, kde-format
 #| msgid "%1: set font color"
 msgid "%1: use plot's color"
 msgstr "%1: postavi boju fonta"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:214
+#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:215
 #: src/backend/worksheet/TextLabel.cpp:408
 #, kde-format
 msgid "%1: set font color"
 msgstr "%1: postavi boju fonta"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:221
+#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:222
 #, kde-format
 msgid "%1: change column order"
 msgstr "%1: promijeni redoslijed kolona"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:228
+#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:229
 #, kde-format
 msgid "%1: change line+symbol width"
 msgstr "%1: promijeni linija+simbol širinu"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:244
+#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:245
 #: src/backend/worksheet/Worksheet.cpp:764
 #: src/backend/worksheet/Worksheet.cpp:765
 #, kde-format
 msgid "%1: set layout top margin"
 msgstr "%1: postavi gornju marginu"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:251
+#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:252
 #: src/backend/worksheet/Worksheet.cpp:774
 #: src/backend/worksheet/Worksheet.cpp:775
 #, kde-format
 msgid "%1: set layout bottom margin"
 msgstr "%1: postavi donju marginu"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:258
+#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:259
 #: src/backend/worksheet/Worksheet.cpp:784
 #: src/backend/worksheet/Worksheet.cpp:785
 #, kde-format
 msgid "%1: set layout left margin"
 msgstr "%1: postavi lijevu marginu"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:265
+#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:266
 #: src/backend/worksheet/Worksheet.cpp:794
 #: src/backend/worksheet/Worksheet.cpp:795
 #, kde-format
 msgid "%1: set layout right margin"
 msgstr "%1: postavi desnu marginu"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:272
+#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:273
 #: src/backend/worksheet/Worksheet.cpp:804
 #: src/backend/worksheet/Worksheet.cpp:805
 #, kde-format
 msgid "%1: set layout vertical spacing"
 msgstr "%1: postavi vertikalni razmak"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:279
+#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:280
 #: src/backend/worksheet/Worksheet.cpp:814
 #: src/backend/worksheet/Worksheet.cpp:815
 #, kde-format
 msgid "%1: set layout horizontal spacing"
 msgstr "%1: postavi horizontalni razmak"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:286
+#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:287
 #: src/backend/worksheet/Worksheet.cpp:834
 #: src/backend/worksheet/Worksheet.cpp:835
 #, kde-format
@@ -11583,7 +11587,7 @@ msgstr "%1: postavi širinu"
 msgid "%1: set bandwidth"
 msgstr "%1: postavi širinu"
 
-#: src/backend/worksheet/plots/cartesian/Plot.cpp:112
+#: src/backend/worksheet/plots/cartesian/Plot.cpp:137
 #, fuzzy, kde-format
 #| msgid "%1: background type changed"
 msgid "%1: legend visibility changed"
@@ -12893,7 +12897,7 @@ msgstr ""
 #: src/frontend/ui/dockwidgets/xylinesimplificationcurvedockgeneraltab.ui:81
 #: src/frontend/ui/dockwidgets/xypiecewiselinearfitcurvedockgeneraltab.ui:288
 #: src/frontend/ui/dockwidgets/xysmoothcurvedockgeneraltab.ui:549
-#: src/frontend/ui/labelwidget.ui:722
+#: src/frontend/ui/labelwidget.ui:706
 #, fuzzy, kde-format
 #| msgid "visible"
 msgid "Visible"
@@ -13745,83 +13749,83 @@ msgid "Shift Down Y"
 msgstr "pomjeri > na dolje"
 
 #: src/frontend/ActionsManager.cpp:723
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:543
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:545
 #, kde-format
 msgid "Insert Row Above"
 msgstr ""
 
 #: src/frontend/ActionsManager.cpp:726
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:544
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:546
 #, fuzzy, kde-format
 #| msgid "Scale Breakings"
 msgid "Insert Row Below"
 msgstr "Probijanja granica skale"
 
 #: src/frontend/ActionsManager.cpp:729
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:547
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:549
 #, fuzzy, kde-format
 #| msgid "%1: remove selected rows"
 msgid "Remo&ve Selected Row(s)"
 msgstr "%1: ukloni selektovane redove"
 
 #: src/frontend/ActionsManager.cpp:733
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:396
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:398
 #, fuzzy, kde-format
 #| msgid "&Insert Empty Columns"
 msgid "Insert Column Left"
 msgstr "&Umetni prazne kolone"
 
 #: src/frontend/ActionsManager.cpp:736
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:397
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:399
 #, fuzzy, kde-format
 #| msgid "&Insert Empty Columns"
 msgid "Insert Column Right"
 msgstr "&Umetni prazne kolone"
 
 #: src/frontend/ActionsManager.cpp:739
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:400
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:402
 #, fuzzy, kde-format
 #| msgid "%1: remove selected column(s)"
 msgid "Delete Selected Column(s)"
 msgstr "%1: ukloni selektovanu kolonu(e)"
 
 #: src/frontend/ActionsManager.cpp:743
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:530
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:532
 #, fuzzy, kde-format
 #| msgid "&Sort"
 msgid "&Sort..."
 msgstr "&Sortiraj"
 
 #: src/frontend/ActionsManager.cpp:744
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:531
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:533
 #, fuzzy, kde-format
 #| msgid "&Insert Empty Columns"
 msgid "Sort multiple columns together"
 msgstr "&Umetni prazne kolone"
 
 #: src/frontend/ActionsManager.cpp:747
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:532
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:534
 #, fuzzy, kde-format
 #| msgid "&Ascending"
 msgid "Sort &Ascending"
 msgstr "&Rastući"
 
 #: src/frontend/ActionsManager.cpp:748
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:533
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:535
 #, fuzzy, kde-format
 #| msgid "%1: clear selected columns"
 msgid "Sort the selected columns separately in ascending order"
 msgstr "%1: očisti selektovane kolone"
 
 #: src/frontend/ActionsManager.cpp:751
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:534
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:536
 #, fuzzy, kde-format
 #| msgid "&Descending"
 msgid "Sort &Descending"
 msgstr "&Opadajući"
 
 #: src/frontend/ActionsManager.cpp:752
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:535
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:537
 #, fuzzy, kde-format
 #| msgid "%1: clear selected columns"
 msgid "Sort the selected columns separately in descending order"
@@ -14308,8 +14312,8 @@ msgid "Curve"
 msgstr "xy-kriva"
 
 #: src/frontend/datapicker/DatapickerImageView.cpp:884
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:4195
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:4250
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:4210
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:4265
 #: src/frontend/worksheet/WorksheetView.cpp:2179
 #, fuzzy, kde-format
 #| msgid "Failed to open"
@@ -14317,8 +14321,8 @@ msgid "Failed to export"
 msgstr "Otvaranje neuspješno"
 
 #: src/frontend/datapicker/DatapickerImageView.cpp:884
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:4195
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:4250
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:4210
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:4265
 #: src/frontend/worksheet/WorksheetView.cpp:2179
 #, kde-format
 msgid "Failed to write to '%1'. Please check the path."
@@ -15934,7 +15938,7 @@ msgstr "Varijanca"
 #: src/frontend/ui/dockwidgets/histogramdock.ui:420
 #: src/frontend/ui/dockwidgets/lollipopplotdock.ui:397
 #: src/frontend/ui/dockwidgets/paretochartdock.ui:266
-#: src/frontend/ui/dockwidgets/xycurvedock.ui:223
+#: src/frontend/ui/dockwidgets/xycurvedock.ui:229
 #: src/frontend/widgets/ValueWidget.cpp:131
 #, kde-format
 msgid "Values"
@@ -16007,8 +16011,8 @@ msgstr "Smjer"
 #: src/frontend/dockwidgets/CustomPointDock.cpp:144
 #: src/frontend/dockwidgets/ImageDock.cpp:187
 #: src/frontend/dockwidgets/ImageDock.cpp:197
-#: src/frontend/widgets/LabelWidget.cpp:493
-#: src/frontend/widgets/LabelWidget.cpp:504
+#: src/frontend/widgets/LabelWidget.cpp:501
+#: src/frontend/widgets/LabelWidget.cpp:512
 #, kde-format
 msgid "Top"
 msgstr "Vrh"
@@ -16022,8 +16026,8 @@ msgstr "Vrh"
 #: src/frontend/dockwidgets/CustomPointDock.cpp:146
 #: src/frontend/dockwidgets/ImageDock.cpp:189
 #: src/frontend/dockwidgets/ImageDock.cpp:199
-#: src/frontend/widgets/LabelWidget.cpp:495
-#: src/frontend/widgets/LabelWidget.cpp:506
+#: src/frontend/widgets/LabelWidget.cpp:503
+#: src/frontend/widgets/LabelWidget.cpp:514
 #, kde-format
 msgid "Bottom"
 msgstr "Dno"
@@ -16118,8 +16122,8 @@ msgstr "polu-popunjen, veliki"
 #: src/frontend/dockwidgets/ImageDock.cpp:182
 #: src/frontend/dockwidgets/ImageDock.cpp:192
 #: src/frontend/widgets/BackgroundWidget.cpp:128
-#: src/frontend/widgets/LabelWidget.cpp:487
-#: src/frontend/widgets/LabelWidget.cpp:499
+#: src/frontend/widgets/LabelWidget.cpp:495
+#: src/frontend/widgets/LabelWidget.cpp:507
 #: src/frontend/widgets/ValueWidget.cpp:138
 #, kde-format
 msgid "Left"
@@ -16135,15 +16139,15 @@ msgstr "Lijevo"
 #: src/frontend/dockwidgets/ImageDock.cpp:184
 #: src/frontend/dockwidgets/ImageDock.cpp:194
 #: src/frontend/widgets/BackgroundWidget.cpp:129
-#: src/frontend/widgets/LabelWidget.cpp:489
-#: src/frontend/widgets/LabelWidget.cpp:501
+#: src/frontend/widgets/LabelWidget.cpp:497
+#: src/frontend/widgets/LabelWidget.cpp:509
 #: src/frontend/widgets/ValueWidget.cpp:139
 #, kde-format
 msgid "Right"
 msgstr "Desno"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:272
-#: src/frontend/dockwidgets/XYCurveDock.cpp:454
+#: src/frontend/dockwidgets/XYCurveDock.cpp:475
 #, kde-format
 msgid "Both"
 msgstr ""
@@ -16364,7 +16368,7 @@ msgstr "%1: ose: predložak \"%2\" učitan"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:2118
 #: src/frontend/dockwidgets/BarPlotDock.cpp:410
-#: src/frontend/dockwidgets/BoxPlotDock.cpp:641
+#: src/frontend/dockwidgets/BoxPlotDock.cpp:645
 #: src/frontend/dockwidgets/CartesianPlotDock.cpp:1970
 #: src/frontend/dockwidgets/CartesianPlotLegendDock.cpp:814
 #: src/frontend/dockwidgets/CustomPointDock.cpp:395
@@ -16380,14 +16384,14 @@ msgstr "%1: ose: predložak \"%2\" učitan"
 #: src/frontend/dockwidgets/SeasonalDecompositionDock.cpp:648
 #: src/frontend/dockwidgets/SpreadsheetDock.cpp:235
 #: src/frontend/dockwidgets/WorksheetDock.cpp:609
-#: src/frontend/dockwidgets/XYCurveDock.cpp:684
+#: src/frontend/dockwidgets/XYCurveDock.cpp:705
 #, kde-format
 msgid "%1: template \"%2\" loaded"
 msgstr "%1: predložak \"%2\" učitan"
 
 #: src/frontend/dockwidgets/BarPlotDock.cpp:61
 #: src/frontend/dockwidgets/HistogramDock.cpp:76
-#: src/frontend/dockwidgets/XYCurveDock.cpp:73
+#: src/frontend/dockwidgets/XYCurveDock.cpp:82
 #, kde-format
 msgid "Uncertainty Bars"
 msgstr ""
@@ -16409,7 +16413,7 @@ msgid "Stacked 100%"
 msgstr ""
 
 #: src/frontend/dockwidgets/BarPlotDock.cpp:192
-#: src/frontend/dockwidgets/BoxPlotDock.cpp:241
+#: src/frontend/dockwidgets/BoxPlotDock.cpp:245
 #: src/frontend/dockwidgets/LollipopPlotDock.cpp:165
 #, kde-format
 msgid ""
@@ -16492,51 +16496,57 @@ msgstr ""
 
 #: src/frontend/dockwidgets/BoxPlotDock.cpp:236
 #, kde-format
+msgid ""
+"If checked, narrowing of the box around the median (\"notch\") is drawn."
+msgstr ""
+
+#: src/frontend/dockwidgets/BoxPlotDock.cpp:240
+#, kde-format
 msgid "Parameter controlling the range of the inner fences of the box plot."
 msgstr ""
 
-#: src/frontend/dockwidgets/BoxPlotDock.cpp:245
+#: src/frontend/dockwidgets/BoxPlotDock.cpp:249
 #, kde-format
 msgid ""
 "Specify the factor in percent to control the width of the box relative to "
 "its default value."
 msgstr ""
 
-#: src/frontend/dockwidgets/BoxPlotDock.cpp:249
+#: src/frontend/dockwidgets/BoxPlotDock.cpp:253
 #, kde-format
 msgid "Select to modify the properties of the symbol for the mean value."
 msgstr ""
 
-#: src/frontend/dockwidgets/BoxPlotDock.cpp:252
+#: src/frontend/dockwidgets/BoxPlotDock.cpp:256
 #, kde-format
 msgid "Select to modify the properties of the symbol for the median value."
 msgstr ""
 
-#: src/frontend/dockwidgets/BoxPlotDock.cpp:255
+#: src/frontend/dockwidgets/BoxPlotDock.cpp:259
 #, kde-format
 msgid "Select to modify the properties of the symbol for the outlier values."
 msgstr ""
 
-#: src/frontend/dockwidgets/BoxPlotDock.cpp:258
+#: src/frontend/dockwidgets/BoxPlotDock.cpp:262
 #, kde-format
 msgid ""
 "Select to modify the properties of the symbol for the \"far out\" values."
 msgstr ""
 
-#: src/frontend/dockwidgets/BoxPlotDock.cpp:261
+#: src/frontend/dockwidgets/BoxPlotDock.cpp:265
 #, kde-format
 msgid ""
 "Select to modify the properties of the symbol for all data values excluding "
 "the outlier and \"far out\" values."
 msgstr ""
 
-#: src/frontend/dockwidgets/BoxPlotDock.cpp:264
+#: src/frontend/dockwidgets/BoxPlotDock.cpp:268
 #, kde-format
 msgid ""
 "Select to modify the properties of the symbol for the ends of the whiskers."
 msgstr ""
 
-#: src/frontend/dockwidgets/BoxPlotDock.cpp:267
+#: src/frontend/dockwidgets/BoxPlotDock.cpp:271
 #, kde-format
 msgid ""
 "Activate to randomize the positions of the symbols (\"jittering\"), helpful "
@@ -16546,7 +16556,7 @@ msgstr ""
 #. i18n: ectx: property (text), widget (QLabel, lColumnCount)
 #. i18n: ectx: property (text), widget (QLabel, lVariables)
 #. i18n: ectx: property (text), widget (QLabel, lColumns)
-#: src/frontend/dockwidgets/BoxPlotDock.cpp:276
+#: src/frontend/dockwidgets/BoxPlotDock.cpp:280
 #: src/frontend/dockwidgets/HypothesisTestDock.cpp:374
 #: src/frontend/dockwidgets/HypothesisTestDock.cpp:404
 #: src/frontend/ui/datasources/parquetoptionswidget.ui:80
@@ -16562,7 +16572,7 @@ msgstr "Kolone"
 
 #. i18n: ectx: property (text), widget (QLabel, lDataColumn)
 #. i18n: ectx: property (text), widget (QLabel, lColumn)
-#: src/frontend/dockwidgets/BoxPlotDock.cpp:280
+#: src/frontend/dockwidgets/BoxPlotDock.cpp:284
 #: src/frontend/dockwidgets/HypothesisTestDock.cpp:376
 #: src/frontend/dockwidgets/HypothesisTestDock.cpp:406
 #: src/frontend/spreadsheet/GoToDialog.cpp:49
@@ -16573,7 +16583,7 @@ msgstr "Kolone"
 msgid "Column:"
 msgstr "Kolona"
 
-#: src/frontend/dockwidgets/BoxPlotDock.cpp:639
+#: src/frontend/dockwidgets/BoxPlotDock.cpp:643
 #, fuzzy, kde-format
 #| msgid "%1 axes: template \"%2\" loaded"
 msgid "%1 box plots: template \"%2\" loaded"
@@ -16591,9 +16601,9 @@ msgstr "%1: ose: predložak \"%2\" učitan"
 #: src/frontend/dockwidgets/WorksheetDock.cpp:45
 #: src/frontend/dockwidgets/WorksheetDock.cpp:171
 #: src/frontend/widgets/LabelWidget.cpp:112
-#: src/frontend/widgets/LabelWidget.cpp:444
-#: src/frontend/widgets/LabelWidget.cpp:981
-#: src/frontend/widgets/LabelWidget.cpp:1019
+#: src/frontend/widgets/LabelWidget.cpp:452
+#: src/frontend/widgets/LabelWidget.cpp:989
+#: src/frontend/widgets/LabelWidget.cpp:1027
 #, kde-format
 msgid "%v cm"
 msgstr ""
@@ -16610,9 +16620,9 @@ msgstr ""
 #: src/frontend/dockwidgets/WorksheetDock.cpp:47
 #: src/frontend/dockwidgets/WorksheetDock.cpp:183
 #: src/frontend/widgets/LabelWidget.cpp:114
-#: src/frontend/widgets/LabelWidget.cpp:452
-#: src/frontend/widgets/LabelWidget.cpp:983
-#: src/frontend/widgets/LabelWidget.cpp:1021
+#: src/frontend/widgets/LabelWidget.cpp:460
+#: src/frontend/widgets/LabelWidget.cpp:991
+#: src/frontend/widgets/LabelWidget.cpp:1029
 #, kde-format
 msgid "%v in"
 msgstr ""
@@ -16841,11 +16851,11 @@ msgstr "najveći u redu"
 #: src/frontend/dockwidgets/ImageDock.cpp:193
 #: src/frontend/dockwidgets/ImageDock.cpp:198
 #: src/frontend/ui/dockwidgets/processbehaviorchartdock.ui:362
-#: src/frontend/widgets/LabelWidget.cpp:488
-#: src/frontend/widgets/LabelWidget.cpp:494
-#: src/frontend/widgets/LabelWidget.cpp:500
-#: src/frontend/widgets/LabelWidget.cpp:505
-#: src/frontend/widgets/LabelWidget.cpp:554
+#: src/frontend/widgets/LabelWidget.cpp:496
+#: src/frontend/widgets/LabelWidget.cpp:502
+#: src/frontend/widgets/LabelWidget.cpp:508
+#: src/frontend/widgets/LabelWidget.cpp:513
+#: src/frontend/widgets/LabelWidget.cpp:562
 #: src/frontend/widgets/ValueWidget.cpp:75
 #: src/frontend/widgets/ValueWidget.cpp:76
 #, fuzzy, kde-format
@@ -16855,8 +16865,8 @@ msgstr "centar"
 
 #: src/frontend/dockwidgets/CartesianPlotLegendDock.cpp:270
 #: src/frontend/dockwidgets/CartesianPlotLegendDock.cpp:276
-#: src/frontend/widgets/LabelWidget.cpp:490
-#: src/frontend/widgets/LabelWidget.cpp:496
+#: src/frontend/widgets/LabelWidget.cpp:498
+#: src/frontend/widgets/LabelWidget.cpp:504
 #, fuzzy, kde-format
 #| msgid "Relative scale"
 msgid "Relative to plot"
@@ -16872,9 +16882,9 @@ msgstr ""
 #: src/frontend/dockwidgets/CartesianPlotLegendDock.cpp:369
 #: src/frontend/dockwidgets/CartesianPlotLegendDock.cpp:624
 #: src/frontend/dockwidgets/CartesianPlotLegendDock.cpp:726
-#: src/frontend/widgets/LabelWidget.cpp:977
-#: src/frontend/widgets/LabelWidget.cpp:1271
-#: src/frontend/widgets/LabelWidget.cpp:1431
+#: src/frontend/widgets/LabelWidget.cpp:985
+#: src/frontend/widgets/LabelWidget.cpp:1279
+#: src/frontend/widgets/LabelWidget.cpp:1439
 #, kde-format
 msgctxt "@label:spinbox Suffix for the X position in %"
 msgid "%v%"
@@ -16883,9 +16893,9 @@ msgstr ""
 #: src/frontend/dockwidgets/CartesianPlotLegendDock.cpp:407
 #: src/frontend/dockwidgets/CartesianPlotLegendDock.cpp:630
 #: src/frontend/dockwidgets/CartesianPlotLegendDock.cpp:733
-#: src/frontend/widgets/LabelWidget.cpp:1015
-#: src/frontend/widgets/LabelWidget.cpp:1277
-#: src/frontend/widgets/LabelWidget.cpp:1438
+#: src/frontend/widgets/LabelWidget.cpp:1023
+#: src/frontend/widgets/LabelWidget.cpp:1285
+#: src/frontend/widgets/LabelWidget.cpp:1446
 #, kde-format
 msgctxt "@label:spinbox Suffix for the Y position in %"
 msgid "%v%"
@@ -17282,7 +17292,7 @@ msgstr ""
 #: src/frontend/dockwidgets/ProcessBehaviorChartDock.cpp:811
 #: src/frontend/dockwidgets/QQPlotDock.cpp:273
 #: src/frontend/dockwidgets/RunChartDock.cpp:230
-#: src/frontend/dockwidgets/XYCurveDock.cpp:682
+#: src/frontend/dockwidgets/XYCurveDock.cpp:703
 #, kde-format
 msgid "%1 xy-curves: template \"%2\" loaded"
 msgstr "%1 xy- krive: predložak \"%2\" učitan"
@@ -17357,7 +17367,7 @@ msgstr ""
 
 #: src/frontend/dockwidgets/NoteDock.cpp:28
 #: src/frontend/notebook/NotebookView.cpp:110
-#: src/frontend/widgets/LabelWidget.cpp:482
+#: src/frontend/widgets/LabelWidget.cpp:490
 #, kde-format
 msgid "Markdown"
 msgstr ""
@@ -17382,78 +17392,78 @@ msgid "Average"
 msgstr "centar"
 
 #: src/frontend/dockwidgets/ProcessBehaviorChartDock.cpp:235
-#: src/frontend/widgets/LabelWidget.cpp:510
+#: src/frontend/widgets/LabelWidget.cpp:518
 #, fuzzy, kde-format
 #| msgid "Border"
 msgid "No Border"
 msgstr "Ivica"
 
 #: src/frontend/dockwidgets/ProcessBehaviorChartDock.cpp:236
-#: src/frontend/widgets/LabelWidget.cpp:511
+#: src/frontend/widgets/LabelWidget.cpp:519
 #, kde-format
 msgid "Rectangle"
 msgstr ""
 
 #: src/frontend/dockwidgets/ProcessBehaviorChartDock.cpp:237
-#: src/frontend/widgets/LabelWidget.cpp:512
+#: src/frontend/widgets/LabelWidget.cpp:520
 #, kde-format
 msgid "Ellipse"
 msgstr ""
 
 #: src/frontend/dockwidgets/ProcessBehaviorChartDock.cpp:238
-#: src/frontend/widgets/LabelWidget.cpp:513
+#: src/frontend/widgets/LabelWidget.cpp:521
 #, kde-format
 msgid "Round sided rectangle"
 msgstr ""
 
 #: src/frontend/dockwidgets/ProcessBehaviorChartDock.cpp:239
-#: src/frontend/widgets/LabelWidget.cpp:514
+#: src/frontend/widgets/LabelWidget.cpp:522
 #, kde-format
 msgid "Round corner rectangle"
 msgstr ""
 
 #: src/frontend/dockwidgets/ProcessBehaviorChartDock.cpp:240
-#: src/frontend/widgets/LabelWidget.cpp:515
+#: src/frontend/widgets/LabelWidget.cpp:523
 #, kde-format
 msgid "Inwards round corner rectangle"
 msgstr ""
 
 #: src/frontend/dockwidgets/ProcessBehaviorChartDock.cpp:241
-#: src/frontend/widgets/LabelWidget.cpp:516
+#: src/frontend/widgets/LabelWidget.cpp:524
 #, fuzzy, kde-format
 #| msgid "%1: set border style"
 msgid "Dented border rectangle"
 msgstr "%1: postavi stil inije"
 
 #: src/frontend/dockwidgets/ProcessBehaviorChartDock.cpp:242
-#: src/frontend/widgets/LabelWidget.cpp:517
+#: src/frontend/widgets/LabelWidget.cpp:525
 #, kde-format
 msgid "Cuboid"
 msgstr ""
 
 #: src/frontend/dockwidgets/ProcessBehaviorChartDock.cpp:243
-#: src/frontend/widgets/LabelWidget.cpp:518
+#: src/frontend/widgets/LabelWidget.cpp:526
 #, fuzzy, kde-format
 #| msgid "light orange"
 msgid "Up pointing rectangle"
 msgstr "svetlonarandžasta"
 
 #: src/frontend/dockwidgets/ProcessBehaviorChartDock.cpp:244
-#: src/frontend/widgets/LabelWidget.cpp:519
+#: src/frontend/widgets/LabelWidget.cpp:527
 #, fuzzy, kde-format
 #| msgid "light orange"
 msgid "Down pointing rectangle"
 msgstr "svetlonarandžasta"
 
 #: src/frontend/dockwidgets/ProcessBehaviorChartDock.cpp:245
-#: src/frontend/widgets/LabelWidget.cpp:520
+#: src/frontend/widgets/LabelWidget.cpp:528
 #, fuzzy, kde-format
 #| msgid "light orange"
 msgid "Left pointing rectangle"
 msgstr "svetlonarandžasta"
 
 #: src/frontend/dockwidgets/ProcessBehaviorChartDock.cpp:246
-#: src/frontend/widgets/LabelWidget.cpp:521
+#: src/frontend/widgets/LabelWidget.cpp:529
 #, fuzzy, kde-format
 #| msgid "light orange"
 msgid "Right pointing rectangle"
@@ -17889,62 +17899,62 @@ msgstr "iteracije"
 msgid "Correlation status: %1"
 msgstr "iteracije"
 
-#: src/frontend/dockwidgets/XYCurveDock.cpp:439
+#: src/frontend/dockwidgets/XYCurveDock.cpp:460
 #, fuzzy, kde-format
 #| msgid "horiz. start"
 msgid "Horiz. Start"
 msgstr "horiz.start"
 
-#: src/frontend/dockwidgets/XYCurveDock.cpp:440
+#: src/frontend/dockwidgets/XYCurveDock.cpp:461
 #, fuzzy, kde-format
 #| msgid "vert. start"
 msgid "Vert. Start"
 msgstr "vert.start"
 
-#: src/frontend/dockwidgets/XYCurveDock.cpp:441
+#: src/frontend/dockwidgets/XYCurveDock.cpp:462
 #, fuzzy, kde-format
 #| msgid "horiz. midpoint"
 msgid "Horiz. Midpoint"
 msgstr "horiz.srednja tačka"
 
-#: src/frontend/dockwidgets/XYCurveDock.cpp:442
+#: src/frontend/dockwidgets/XYCurveDock.cpp:463
 #, fuzzy, kde-format
 #| msgid "vert. midpoint"
 msgid "Vert. Midpoint"
 msgstr "vert.srednja tačka"
 
-#: src/frontend/dockwidgets/XYCurveDock.cpp:443
+#: src/frontend/dockwidgets/XYCurveDock.cpp:464
 #, kde-format
 msgid "2-segments"
 msgstr "2-segmenta"
 
-#: src/frontend/dockwidgets/XYCurveDock.cpp:444
+#: src/frontend/dockwidgets/XYCurveDock.cpp:465
 #, kde-format
 msgid "3-segments"
 msgstr "3-segmenta"
 
-#: src/frontend/dockwidgets/XYCurveDock.cpp:447
+#: src/frontend/dockwidgets/XYCurveDock.cpp:468
 #, fuzzy, kde-format
 #| msgid "Akima-spline (natural)"
 msgid "Akima-spline (Natural)"
 msgstr "Akima-dugačka (prirodna)"
 
-#: src/frontend/dockwidgets/XYCurveDock.cpp:448
+#: src/frontend/dockwidgets/XYCurveDock.cpp:469
 #, fuzzy, kde-format
 #| msgid "Akima-spline (periodic)"
 msgid "Akima-spline (Periodic)"
 msgstr "Akima-dugačka(periodična)"
 
-#: src/frontend/dockwidgets/XYCurveDock.cpp:462
-#: src/frontend/dockwidgets/XYCurveDock.cpp:463
+#: src/frontend/dockwidgets/XYCurveDock.cpp:483
+#: src/frontend/dockwidgets/XYCurveDock.cpp:484
 #, kde-format
 msgid ""
 "If checked, connect neighbour points with lines even if there are gaps "
 "(invalid or masked values) between them"
 msgstr ""
 
-#: src/frontend/dockwidgets/XYCurveDock.cpp:464
-#: src/frontend/dockwidgets/XYCurveDock.cpp:465
+#: src/frontend/dockwidgets/XYCurveDock.cpp:485
+#: src/frontend/dockwidgets/XYCurveDock.cpp:486
 #, kde-format
 msgid ""
 "If checked, connect data points only for strictly increasing values of X"
@@ -19241,7 +19251,7 @@ msgstr ""
 #: src/frontend/ui/dockwidgets/xypiecewiselinearfitcurvedockgeneraltab.ui:220
 #: src/frontend/ui/dockwidgets/xysmoothcurvedockgeneraltab.ui:668
 #: src/frontend/ui/fitsheadereditnewkeywordwidget.ui:27
-#: src/frontend/ui/labelwidget.ui:326
+#: src/frontend/ui/labelwidget.ui:310
 #, kde-format
 msgid "Comment:"
 msgstr "Komentar:"
@@ -19809,19 +19819,19 @@ msgid "%1: fill matrix with function values"
 msgstr "%1: ispuni kolonu funkcijskim vrijednostima"
 
 #: src/frontend/matrix/MatrixView.cpp:121
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:354
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:355
 #, kde-format
 msgid "Cu&t"
 msgstr "&Isijeci"
 
 #: src/frontend/matrix/MatrixView.cpp:122
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:355
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:356
 #, kde-format
 msgid "&Copy"
 msgstr "&Kopiraj"
 
 #: src/frontend/matrix/MatrixView.cpp:123
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:356
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:357
 #, kde-format
 msgid "Past&e"
 msgstr "&Umetni"
@@ -19833,7 +19843,7 @@ msgstr "Uklon&i Selektovano"
 
 #. i18n: ectx: property (text), widget (QPushButton, bSelectAll)
 #: src/frontend/matrix/MatrixView.cpp:125
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:361
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:362
 #: src/frontend/ui/datasources/parquetoptionswidget.ui:102
 #: src/frontend/ui/dockwidgets/statisticsspreadsheetdock.ui:292
 #: src/frontend/worksheet/WorksheetView.cpp:135
@@ -19847,20 +19857,20 @@ msgid "Function Values"
 msgstr "Vrijednosti funkcije"
 
 #: src/frontend/matrix/MatrixView.cpp:138
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:373
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:374
 #, kde-format
 msgid "Const Values"
 msgstr "Konstantne vrijednosti"
 
 #: src/frontend/matrix/MatrixView.cpp:139
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:401
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:403
 #, fuzzy, kde-format
 #| msgid "Clea&r Columns"
 msgid "Clear Content"
 msgstr "Očisti kolone"
 
 #: src/frontend/matrix/MatrixView.cpp:140
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:385
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:387
 #, fuzzy, kde-format
 #| msgid "&Go to Cell"
 msgid "&Go to Cell..."
@@ -19953,20 +19963,20 @@ msgid "Clea&r Rows"
 msgstr "&Očisti redove"
 
 #: src/frontend/matrix/MatrixView.cpp:247
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:570
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:572
 #: src/frontend/worksheet/ExportWorksheetDialog.cpp:82
 #, kde-format
 msgid "Selection"
 msgstr "Odabiranje"
 
 #: src/frontend/matrix/MatrixView.cpp:269
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:666
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:668
 #, kde-format
 msgid "Generate Data"
 msgstr "Generiši podatke"
 
 #: src/frontend/matrix/MatrixView.cpp:274
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:681
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:684
 #, fuzzy, kde-format
 #| msgid "Generate Data"
 msgid "Manipulate Data"
@@ -20018,7 +20028,7 @@ msgid "%1: cut selected cell(s)"
 msgstr "%1: izreži selektovanu(e) ćeliju(e)"
 
 #: src/frontend/matrix/MatrixView.cpp:710
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:1845
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:1850
 #, kde-format
 msgid "%1: paste from clipboard"
 msgstr "%1: zalijepi iz clipboard-a"
@@ -20100,7 +20110,7 @@ msgstr "Komentar"
 #. i18n: ectx: property (text), widget (QLabel, lTex)
 #: src/frontend/notebook/NotebookView.cpp:114
 #: src/frontend/ui/settingsworksheetpage.ui:65
-#: src/frontend/widgets/LabelWidget.cpp:480
+#: src/frontend/widgets/LabelWidget.cpp:488
 #, kde-format
 msgid "LaTeX"
 msgstr ""
@@ -20165,21 +20175,21 @@ msgstr "Konstante"
 
 #: src/frontend/notebook/NotebookView.cpp:330
 #: src/frontend/ProjectExplorer.cpp:266
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:600
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:602
 #, fuzzy, kde-format
 #| msgid "Plot Area"
 msgid "Plot Data"
 msgstr "Prostor za Crtanje"
 
 #: src/frontend/notebook/NotebookView.cpp:334
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:632
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:634
 #, fuzzy, kde-format
 #| msgid "Statistics"
 msgid "Statistical Analysis"
 msgstr "Statistike"
 
 #: src/frontend/notebook/NotebookView.cpp:335
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:633
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:635
 #, kde-format
 msgid "Hypothesis Test"
 msgstr ""
@@ -20207,7 +20217,7 @@ msgid "Ready"
 msgstr ""
 
 #: src/frontend/notebook/NotebookView.cpp:419
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:915
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:919
 #, kde-format
 msgid "Hypothesis Test for %1"
 msgstr ""
@@ -20341,7 +20351,7 @@ msgid "Search/Filter Options"
 msgstr "sakrije pretragu/opcije za filtriranje"
 
 #: src/frontend/ProjectExplorer.cpp:305 src/frontend/ProjectExplorer.cpp:463
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:1056
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:1060
 #, kde-format
 msgid "Columns"
 msgstr "Kolone"
@@ -21164,7 +21174,7 @@ msgid "Does Not Contain"
 msgstr "Ne radi ništa"
 
 #: src/frontend/spreadsheet/DropValuesDialog.cpp:72
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:357
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:358
 #, kde-format
 msgid "&Mask"
 msgstr ""
@@ -21747,6 +21757,74 @@ msgstr[0] "%1: popuni kolone sa ne-uniformnim nasumičnim brojevima"
 msgstr[1] "%1: popuni kolone sa ne-uniformnim nasumičnim brojevima"
 msgstr[2] "%1: popuni kolone sa ne-uniformnim nasumičnim brojevima"
 
+#: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:46
+#: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:47
+#, kde-format
+msgctxt "@label:spinbox"
+msgid "%v time"
+msgid_plural "%v times"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+#: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:49
+#, kde-format
+msgid ""
+"Number of times every value is repeated, e.g. the values a, b, c replicated "
+"two times result in a, a, b, b, c, c."
+msgstr ""
+
+#: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:53
+#, kde-format
+msgid ""
+"Number of times the whole sequence of values is repeated, e.g. the values a, "
+"b, c replicated two times result in a, b, c, a, b, c."
+msgstr ""
+
+#: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:60
+#, fuzzy, kde-format
+#| msgid "Replace"
+msgid "&Replicate"
+msgstr "Zamijeni"
+
+#: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:61
+#, kde-format
+msgid "Replicate the values in the selected spreadsheet columns"
+msgstr ""
+
+#: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:62
+#, fuzzy, kde-format
+#| msgid "Cap size"
+msgctxt "@title:window"
+msgid "Replicate Values"
+msgstr "Veličina kape"
+
+#: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:190
+#, kde-format
+msgid ""
+"The number of replicated values (%1) is too large. Please reduce the number "
+"of replications."
+msgstr ""
+
+#: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:191
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:377
+#, fuzzy, kde-format
+#| msgid "Cap size"
+msgid "Replicate Values"
+msgstr "Veličina kape"
+
+#: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:207
+#, fuzzy, kde-format
+#| msgid "%1: rotate values"
+msgid "%1: replicate values"
+msgstr "%1: rotiraj vrijednosti"
+
+#: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:210
+#, fuzzy, kde-format
+#| msgid "Rotation"
+msgid "Replicate of %1"
+msgstr "Rotacija"
+
 #: src/frontend/spreadsheet/RescaleDialog.cpp:31
 #, fuzzy, kde-format
 #| msgid "Time interval"
@@ -22043,25 +22121,25 @@ msgstr "&Selektovane Kolone"
 msgid "Sort"
 msgstr "Sortiraj"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:129
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:134
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:130
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:135
 #, fuzzy, kde-format
 #| msgid "Zoom in"
 msgid "Zoom level"
 msgstr "Uvećaj"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:358
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:359
 #, kde-format
 msgid "&Unmask"
 msgstr ""
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:359
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:360
 #, fuzzy, kde-format
 #| msgid "Inverse Exponential"
 msgid "&Reverse"
 msgstr "Inverzni eksponent"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:360
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:361
 #, fuzzy, kde-format
 #| msgid "Clea&r Columns"
 msgid "Clea&r Content"
@@ -22070,394 +22148,394 @@ msgstr "Očisti kolone"
 #. i18n("Assign &Formula"), this);
 #. action_recalculate = new QAction(QIcon::fromTheme(QString()), i18n("Recalculate"), this);
 #. action_fill_sel_row_numbers = new QAction(QIcon::fromTheme(QString()), i18n("Row Numbers"), this);
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:368
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:369
 #, kde-format
 msgid "Row Numbers"
 msgstr "Brojevi redova"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:369
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:370
 #, kde-format
 msgid "Uniform Random Values"
 msgstr "Uniformirane slučajne Vrijednosti"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:370
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:371
 #, kde-format
 msgid "Random Values"
 msgstr "Slučajne Vrijednosti"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:371
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:372
 #, kde-format
 msgid "Equidistant Values"
 msgstr "Ekvidistantne vrijednosti"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:372
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:373
 #, fuzzy, kde-format
 #| msgid "Equidistant Values"
 msgid "Equidistant Date&Time Values"
 msgstr "Ekvidistantne vrijednosti"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:375
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:376
 #, fuzzy, kde-format
 #| msgid "Cap size"
 msgid "Sample Values"
 msgstr "Veličina kape"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:376
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:378
 #, fuzzy, kde-format
 #| msgid "&Selected Columns"
 msgid "Flatten Columns"
 msgstr "&Selektovane Kolone"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:379
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:1165
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:1571
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:381
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:1169
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:1575
 #, kde-format
 msgid "Show Comments"
 msgstr "Prikaži komentare"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:380
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:1176
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:1576
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:382
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:1180
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:1580
 #, fuzzy, kde-format
 #| msgid "Show Options"
 msgid "Show Sparklines"
 msgstr "Prikaži opcije"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:382
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:384
 #, kde-format
 msgid "Clear Spreadsheet"
 msgstr "Očisti Tabelarni prikaz"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:383
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:385
 #, kde-format
 msgid "Clear Masks"
 msgstr "Očisti maske"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:384
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:386
 #, fuzzy, kde-format
 #| msgid "&Transpose"
 msgid "Transpose"
 msgstr "&Transpozicija"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:386
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:388
 #, fuzzy, kde-format
 #| msgid "Search/Filter:"
 msgid "&Search"
 msgstr "Traži/Filtriraj:"
 
 #. i18n: ectx: property (text), widget (QPushButton, bReplaceNext)
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:388
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:390
 #: src/frontend/ui/spreadsheet/searchreplacewidget.ui:225
 #, fuzzy, kde-format
 #| msgid "Replace"
 msgid "&Replace"
 msgstr "Zamijeni"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:390
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:536
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:392
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:538
 #, fuzzy, kde-format
 #| msgid "Column Statisti&cs"
 msgid "Column Statistics..."
 msgstr "Statisti&ka Kolone"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:392
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:394
 #, fuzzy, kde-format
 #| msgid "Column Statisti&cs"
 msgid "Columns Statistics Spreadsheet"
 msgstr "Statisti&ka Kolone"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:398
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:400
 #, fuzzy, kde-format
 #| msgid "&Insert Empty Columns"
 msgid "Insert Multiple Columns Left"
 msgstr "&Umetni prazne kolone"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:399
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:401
 #, fuzzy, kde-format
 #| msgid "&Insert Empty Columns"
 msgid "Insert Multiple Columns Right"
 msgstr "&Umetni prazne kolone"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:402
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:1677
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:404
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:1681
 #, fuzzy, kde-format
 #| msgid "&Selected Columns"
 msgid "Freeze Column"
 msgstr "&Selektovane Kolone"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:437
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:439
 #, fuzzy, kde-format
 #| msgid "&Add Rows"
 msgid "Add"
 msgstr "&Dodaj redove"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:439
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:441
 #, fuzzy, kde-format
 #| msgid "Start value"
 msgid "Subtract"
 msgstr "Početna vrijednost"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:441
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:443
 #, fuzzy, kde-format
 #| msgid "Function Values"
 msgid "Multiply"
 msgstr "Vrijednosti funkcije"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:443
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:445
 #, fuzzy, kde-format
 #| msgid "invalid y end value"
 msgid "Divide"
 msgstr "pogrešna y krajnja vrijednost"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:445
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:447
 #, fuzzy, kde-format
 #| msgid "Drop lines:"
 msgid "Drop Values"
 msgstr "Padajuće linije:"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:446
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:448
 #, fuzzy, kde-format
 #| msgid "Values"
 msgid "Mask Values"
 msgstr "Vrijednosti"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:448
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:450
 #, kde-format
 msgid "Reverse"
 msgstr ""
 
 #. i18n("Join"), this);
 #. algorithms - baseline subtraction, outliar removal, etc.
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:452
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:454
 #, fuzzy, kde-format
 #| msgid "Start value"
 msgid "Subtract Baseline"
 msgstr "Početna vrijednost"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:458
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:460
 #, fuzzy, kde-format
 #| msgid "invalid y end value"
 msgid "Divide by Sum"
 msgstr "pogrešna y krajnja vrijednost"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:461
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:463
 #, fuzzy, kde-format
 #| msgid "invalid y end value"
 msgid "Divide by Min"
 msgstr "pogrešna y krajnja vrijednost"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:464
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:466
 #, fuzzy, kde-format
 #| msgid "invalid y end value"
 msgid "Divide by Max"
 msgstr "pogrešna y krajnja vrijednost"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:467
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:469
 #, fuzzy, kde-format
 #| msgid "invalid y end value"
 msgid "Divide by Count"
 msgstr "pogrešna y krajnja vrijednost"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:470
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:472
 #, fuzzy, kde-format
 #| msgid "invalid y end value"
 msgid "Divide by Mean"
 msgstr "pogrešna y krajnja vrijednost"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:473
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:475
 #, fuzzy, kde-format
 #| msgid "invalid y end value"
 msgid "Divide by Median"
 msgstr "pogrešna y krajnja vrijednost"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:476
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:478
 #, fuzzy, kde-format
 #| msgid "invalid y end value"
 msgid "Divide by Mode"
 msgstr "pogrešna y krajnja vrijednost"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:479
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:481
 #, fuzzy, kde-format
 #| msgid "invalid y end value"
 msgid "Divide by Range"
 msgstr "pogrešna y krajnja vrijednost"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:482
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:484
 #, fuzzy, kde-format
 #| msgid "invalid y end value"
 msgid "Divide by SD"
 msgstr "pogrešna y krajnja vrijednost"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:485
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:487
 #, fuzzy, kde-format
 #| msgid "invalid y end value"
 msgid "Divide by MAD"
 msgstr "pogrešna y krajnja vrijednost"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:488
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:490
 #, fuzzy, kde-format
 #| msgid "invalid y end value"
 msgid "Divide by IQR"
 msgstr "pogrešna y krajnja vrijednost"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:491
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:493
 #, kde-format
 msgid "(x-Mean)/SD"
 msgstr ""
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:494
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:496
 #, kde-format
 msgid "(x-Median)/MAD"
 msgstr ""
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:497
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:499
 #, kde-format
 msgid "(x-Median)/IQR"
 msgstr ""
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:500
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:502
 #, fuzzy, kde-format
 #| msgid "Interface"
 msgid "Rescale to [a, b]"
 msgstr "Interfejs"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:539
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:541
 #, kde-format
 msgid "Heatmap"
 msgstr ""
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:545
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:547
 #, kde-format
 msgid "Insert Multiple Rows Above"
 msgstr ""
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:546
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:548
 #, fuzzy, kde-format
 #| msgid "Scale Breakings"
 msgid "Insert Multiple Rows Below"
 msgstr "Probijanja granica skale"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:548
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:550
 #, fuzzy, kde-format
 #| msgid "%1: fill column function values"
 #| msgid_plural "%1: fill columns with function values"
 msgid "Delete Rows With Missing Values"
 msgstr "%1: ispuni kolonu funkcijskim vrijednostima"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:549
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:551
 #, kde-format
 msgid "Mask Rows With Missing Values"
 msgstr ""
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:550
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:552
 #, kde-format
 msgid "Row Statisti&cs"
 msgstr "Statisti&ka Reda"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:558
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:2348
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:560
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:2353
 #, kde-format
 msgid "Seasonal Decomposition"
 msgstr ""
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:604
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:606
 #, fuzzy, kde-format
 #| msgid "Connection:"
 msgid "Conditional Formatting"
 msgstr "Veza:"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:619
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:621
 #, fuzzy, kde-format
 #| msgid "Beta Distribution"
 msgctxt "Curve fitting"
 msgid "Fit Distribution"
 msgstr "Beta Distribucija"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:624
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:626
 #, kde-format
 msgid "Analyze and Plot Data"
 msgstr ""
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:639
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:641
 #, fuzzy, kde-format
 #| msgid "Statistics"
 msgid "Time Series Analysis"
 msgstr "Statistike"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:648
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:650
 #, fuzzy, kde-format
 #| msgid "S&et Column As"
 msgid "Set Column As"
 msgstr "P&ostavi Kolonu Kao"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:717
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:720
 #, fuzzy, kde-format
 #| msgid "&Normalize Columns"
 msgid "Normalize"
 msgstr "&Normalizuj Kolone"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:740
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:743
 #, kde-format
 msgid "Ladder of Powers"
 msgstr ""
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:1163
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:1569
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:1167
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:1573
 #, kde-format
 msgid "Hide Comments"
 msgstr "Sakrij komentare"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:1174
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:1574
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:1178
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:1578
 #, fuzzy, kde-format
 #| msgid "Hide Options"
 msgid "Hide Sparklines"
 msgstr "Sakrij Opcije"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:1681
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:1685
 #, fuzzy, kde-format
 #| msgid "&Selected Columns"
 msgid "Unfreeze Column"
 msgstr "&Selektovane Kolone"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:1957
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:1962
 #, fuzzy, kde-format
 #| msgid "Import"
 msgid "Import Headers"
 msgstr "Uvezi"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:1958
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:1963
 #, kde-format
 msgid "Do you want to use the first row as column headers?"
 msgstr ""
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:2121
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:2126
 #, kde-format
 msgid "Not enough memory to finalize this operation."
 msgstr ""
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:2135
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:2140
 #, kde-format
 msgid "%1: mask selected cells"
 msgstr "%1: maskiraj selektovane ćelije"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:2182
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:2187
 #, kde-format
 msgid "%1: unmask selected cells"
 msgstr "%1: demaskiraj selektovane ćelije"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:2356
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:2367
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:2361
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:2372
 #, kde-format
 msgid "Seasonal Decomposition for %1"
 msgstr ""
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:2388
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:2393
 #, kde-format
 msgid "%1: fill cells with row numbers"
 msgstr "%1: ispuni ćelije brojevima redova"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:2452
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:2457
 #, fuzzy, kde-format
 #| msgid "%1: fill cells with row numbers"
 msgid "%1: fill column with row numbers"
@@ -22466,44 +22544,44 @@ msgstr[0] "%1: ispuni ćelije brojevima redova"
 msgstr[1] "%1: ispuni ćelije brojevima redova"
 msgstr[2] "%1: ispuni ćelije brojevima redova"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:2495
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:2500
 #, kde-format
 msgid "%1: fill cells with random values"
 msgstr "%1: ispuni ćelije slučajnim vrijednostima"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:2620
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:2625
 #, kde-format
 msgid "%1: fill cells with const values"
 msgstr "%1: ispuni ćelije konstantnim vrijednostima"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:2630
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:2651
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:2668
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:2684
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:2635
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:2656
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:2673
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:2689
 #, kde-format
 msgid "Fill the selection with constant value"
 msgstr "Ispuni selektovano konstantnim vrijednostima"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:2763
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:2801
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:2768
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:2806
 #, fuzzy, kde-format
 #| msgid "&Insert Empty Columns"
 msgid "Insert empty columns"
 msgstr "&Umetni prazne kolone"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:2764
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:2802
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:2769
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:2807
 #, fuzzy, kde-format
 #| msgid "Enter number of columns"
 msgid "Enter the number of columns to insert"
 msgstr "Unesi broj kolona"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:2835
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:2840
 #, kde-format
 msgid "%1: remove selected columns"
 msgstr "%1: ukloni selektovane kolone"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:2932
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:2937
 #, fuzzy, kde-format
 #| msgid "%1: remove 1 column"
 #| msgid_plural "%1: remove %2 columns"
@@ -22513,173 +22591,173 @@ msgstr[0] "%1: ukloni %2 kolonu"
 msgstr[1] "%1: ukloni %2 kolone"
 msgstr[2] "%1: ukloni %2 kolona"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3004
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3019
 #, kde-format
 msgid ""
 "The selected columns have different data types and cannot be flattened "
 "because of this. "
 msgstr ""
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3018
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3033
 #, fuzzy, kde-format
 #| msgid "The file already exists. Do you really want to overwrite it?"
 msgid "The spreadsheet has %1 rows. Do you really want to transpose it?"
 msgstr "Datoteka već postoji. Da li zaista želite da je ponovo sačuvate?"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3019
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3034
 #, fuzzy, kde-format
 #| msgid "Print spreadsheet"
 msgid "Transpose Spreadsheet"
 msgstr "Ispiši tabelarni prikaz"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3055
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3070
 #, kde-format
 msgid "%1: normalize columns"
 msgstr "%1: normalizuj kolone"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3075
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3090
 #, kde-format
 msgid "Sum = 0"
 msgstr ""
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3086
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3101
 #, kde-format
 msgid "Min = 0"
 msgstr ""
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3097
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3112
 #, kde-format
 msgid "Max = 0"
 msgstr ""
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3108
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3123
 #, fuzzy, kde-format
 #| msgid "center"
 msgid "Count = 0"
 msgstr "centar"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3119
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3134
 #, fuzzy, kde-format
 #| msgid "Mean"
 msgid "Mean = 0"
 msgstr "Srednje"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3130
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3145
 #, fuzzy, kde-format
 #| msgid "mean absolute error"
 msgid "Median = 0"
 msgstr "srednja apsolutna greška"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3142
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3157
 #, fuzzy, kde-format
 #| msgid "Model"
 msgid "Mode = 0"
 msgstr "Model"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3144
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3159
 #, kde-format
 msgid "'Mode not defined'"
 msgstr ""
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3155
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3170
 #, fuzzy, kde-format
 #| msgid "x-Range:"
 msgid "Range = 0"
 msgstr "x-Domet:"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3166
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3200
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3181
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3215
 #, kde-format
 msgid "SD = 0"
 msgstr ""
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3177
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3212
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3192
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3227
 #, kde-format
 msgid "MAD = 0"
 msgstr ""
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3188
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3224
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3203
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3239
 #, kde-format
 msgid "IQR = 0"
 msgstr ""
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3236
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3251
 #, kde-format
 msgid "Max - Min = 0"
 msgstr ""
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3255
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3270
 #, kde-format
 msgid "Normalization not possible"
 msgstr ""
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3267
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3282
 #, fuzzy, kde-format
 #| msgid "%1: sort columns"
 msgid "%1: power transform columns"
 msgstr "%1: sortiraj kolone"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3383
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3398
 #, fuzzy, kde-format
 #| msgid "Column Statisti&cs"
 msgid "%1: column statistics"
 msgstr "Statisti&ka Kolone"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3414
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3429
 #, fuzzy, kde-format
 #| msgid "Selection"
 msgid "Selection in %1"
 msgstr "Odabiranje"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3457
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3472
 #, fuzzy, kde-format
 #| msgid "Row Statisti&cs"
 msgid "%1: row statistics"
 msgstr "Statisti&ka Reda"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3467
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3482
 #, kde-format
 msgid "Row %1"
 msgstr ""
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3492
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3528
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3507
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3543
 #, fuzzy, kde-format
 #| msgid "&Insert Empty Rows"
 msgid "Insert multiple rows"
 msgstr "&Umetni prazne redove"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3493
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3529
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3508
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3544
 #, fuzzy, kde-format
 #| msgid "Enter number of rows"
 msgid "Enter the number of rows to insert"
 msgstr "Unesi broj redova"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3564
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3579
 #, kde-format
 msgid "%1: remove selected rows"
 msgstr "%1: ukloni selektovane redove"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3619
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3634
 #, kde-format
 msgid "%1: clear selected cells"
 msgstr "%1: očisti selektovane ćelije"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3887
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3902
 #, kde-format
 msgid "Selected 1: %1 rows, %2 columns"
 msgstr ""
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3896
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3911
 #, fuzzy, kde-format
 #| msgid "Source name"
 msgid "Selected: %1 cells"
 msgstr "Ime izvora"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3915
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3930
 #, fuzzy, kde-format
 #| msgid "Arrow:"
 msgid "row"
@@ -22688,7 +22766,7 @@ msgstr[0] "Strelica:"
 msgstr[1] "Strelica:"
 msgstr[2] "Strelica:"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3916
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3931
 #, fuzzy, kde-format
 #| msgid "Column"
 msgid "column"
@@ -22697,83 +22775,83 @@ msgstr[0] "Kolona"
 msgstr[1] "Kolona"
 msgstr[2] "Kolona"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3917
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3932
 #, kde-format
 msgid "cells"
 msgstr ""
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3918
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3933
 #, fuzzy, kde-format
 #| msgid "value"
 msgid "masked value"
 msgstr "vrijednost"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3918
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3933
 #, fuzzy, kde-format
 #| msgid "value"
 msgid "masked values"
 msgstr "vrijednost"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3919
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3934
 #, fuzzy, kde-format
 #| msgid "no values"
 msgid "missing value"
 msgstr "nema vrijednosti"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3919
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3934
 #, fuzzy, kde-format
 #| msgid "no values"
 msgid "missing values"
 msgstr "nema vrijednosti"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3920
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3935
 #, kde-format
 msgid " , "
 msgstr ""
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3920
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3921
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3935
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3936
 #, fuzzy, kde-format
 #| msgid "1"
 msgid "%1"
 msgstr "1"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3921
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3936
 #, fuzzy, kde-format
 #| msgctxt "postfix for XML warning messages"
 #| msgid " "
 msgid ", "
 msgstr " "
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3925
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3940
 #, kde-format
 msgid "Selected: %1 %2, %3 %4%5 %6 %7 %8"
 msgstr ""
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3935
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3950
 #, kde-format
 msgid "Selected: %1 %2%3 %4 %5 %6"
 msgstr ""
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:4014
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:4029
 #, fuzzy, kde-format
 #| msgid "Print spreadsheet"
 msgctxt "@title:window"
 msgid "Print Spreadsheet"
 msgstr "Ispiši tabelarni prikaz"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:4629
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:4644
 #, kde-format
 msgid "Couldn't create the SQLite database %1."
 msgstr ""
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:4661
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:4676
 #, fuzzy, kde-format
 #| msgid "Failed to open"
 msgid "Failed to create table in the SQLite database %1."
 msgstr "Otvaranje neuspješno"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:4739
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:4754
 #, fuzzy, kde-format
 #| msgid "Failed to open"
 msgid "Failed to insert values into the table."
@@ -23132,7 +23210,7 @@ msgstr "Tip greške"
 #: src/frontend/ui/dockwidgets/xylinesimplificationcurvedockgeneraltab.ui:356
 #: src/frontend/ui/dockwidgets/xypiecewiselinearfitcurvedockgeneraltab.ui:63
 #: src/frontend/ui/dockwidgets/xysmoothcurvedockgeneraltab.ui:454
-#: src/frontend/ui/labelwidget.ui:222
+#: src/frontend/ui/labelwidget.ui:206
 #, kde-format
 msgid "Name:"
 msgstr "Ime:"
@@ -23163,7 +23241,7 @@ msgstr "Simbol"
 #: src/frontend/ui/datapickercurvewidget.ui:191
 #: src/frontend/ui/dockwidgets/barplotdock.ui:428
 #: src/frontend/ui/dockwidgets/histogramdock.ui:445
-#: src/frontend/ui/dockwidgets/xycurvedock.ui:248
+#: src/frontend/ui/dockwidgets/xycurvedock.ui:254
 #, fuzzy, kde-format
 #| msgid "Error bars"
 msgid "Error Bars"
@@ -23185,8 +23263,8 @@ msgstr "Trake grešaka"
 #: src/frontend/ui/dockwidgets/cartesianplotdock.ui:1086
 #: src/frontend/ui/dockwidgets/cartesianplotdock.ui:1211
 #: src/frontend/ui/dockwidgets/linewidget.ui:78
-#: src/frontend/ui/symbolwidget.ui:45 src/frontend/ui/symbolwidget.ui:201
-#: src/frontend/ui/symbolwidget.ui:257 src/frontend/worksheet/GridDialog.cpp:41
+#: src/frontend/ui/symbolwidget.ui:44 src/frontend/ui/symbolwidget.ui:196
+#: src/frontend/ui/symbolwidget.ui:251 src/frontend/worksheet/GridDialog.cpp:41
 #, fuzzy, kde-format
 #| msgid "Style"
 msgid "Style:"
@@ -23205,7 +23283,7 @@ msgstr "Stil"
 #: src/frontend/ui/dockwidgets/cartesianplotlegenddock.ui:303
 #: src/frontend/ui/dockwidgets/linewidget.ui:92
 #: src/frontend/ui/dockwidgets/valuewidget.ui:320
-#: src/frontend/ui/symbolwidget.ui:211 src/frontend/ui/symbolwidget.ui:267
+#: src/frontend/ui/symbolwidget.ui:206 src/frontend/ui/symbolwidget.ui:261
 #: src/frontend/widgets/BackgroundWidget.cpp:218
 #: src/frontend/widgets/BackgroundWidget.cpp:242
 #: src/frontend/widgets/BackgroundWidget.cpp:273
@@ -23225,7 +23303,7 @@ msgstr "Boja"
 #: src/frontend/ui/dockwidgets/axisdock.ui:543
 #: src/frontend/ui/dockwidgets/boxplotdock.ui:681
 #: src/frontend/ui/dockwidgets/worksheetdock.ui:183
-#: src/frontend/ui/labelwidget.ui:339 src/frontend/ui/symbolwidget.ui:78
+#: src/frontend/ui/labelwidget.ui:323 src/frontend/ui/symbolwidget.ui:77
 #, fuzzy, kde-format
 #| msgid "Size"
 msgid "Size:"
@@ -23391,9 +23469,9 @@ msgstr "Veličina"
 #: src/frontend/ui/dockwidgets/xybaselinecorrectioncurvedockgeneraltab.ui:346
 #: src/frontend/ui/dockwidgets/xyconvolutioncurvedockgeneraltab.ui:235
 #: src/frontend/ui/dockwidgets/xycorrelationcurvedockgeneraltab.ui:77
-#: src/frontend/ui/dockwidgets/xycurvedock.ui:355
-#: src/frontend/ui/dockwidgets/xycurvedock.ui:371
-#: src/frontend/ui/dockwidgets/xycurvedock.ui:387
+#: src/frontend/ui/dockwidgets/xycurvedock.ui:361
+#: src/frontend/ui/dockwidgets/xycurvedock.ui:377
+#: src/frontend/ui/dockwidgets/xycurvedock.ui:393
 #: src/frontend/ui/dockwidgets/xyfourierfiltercurvedockgeneraltab.ui:202
 #: src/frontend/ui/dockwidgets/xyfourierfiltercurvedockgeneraltab.ui:340
 #: src/frontend/ui/dockwidgets/xyinterpolationcurvedockgeneraltab.ui:320
@@ -23405,10 +23483,10 @@ msgstr "Veličina"
 #: src/frontend/ui/dockwidgets/xysmoothcurvedockgeneraltab.ui:222
 #: src/frontend/ui/dockwidgets/xysmoothcurvedockgeneraltab.ui:257
 #: src/frontend/ui/fitoptionswidget.ui:119 src/frontend/ui/labelwidget.ui:126
-#: src/frontend/ui/labelwidget.ui:181 src/frontend/ui/labelwidget.ui:212
-#: src/frontend/ui/labelwidget.ui:352 src/frontend/ui/labelwidget.ui:399
-#: src/frontend/ui/labelwidget.ui:665 src/frontend/ui/symbolwidget.ui:310
-#: src/frontend/ui/symbolwidget.ui:329
+#: src/frontend/ui/labelwidget.ui:181 src/frontend/ui/labelwidget.ui:196
+#: src/frontend/ui/labelwidget.ui:336 src/frontend/ui/labelwidget.ui:383
+#: src/frontend/ui/labelwidget.ui:649 src/frontend/ui/symbolwidget.ui:304
+#: src/frontend/ui/symbolwidget.ui:323
 #, fuzzy, kde-format
 #| msgid "Non-uniform random numbers"
 msgid "Spinbox for numbers."
@@ -23448,8 +23526,8 @@ msgstr "Ne-jednoobrazni nasumični brojevi"
 #: src/frontend/ui/dockwidgets/kdeplotdock.ui:455
 #: src/frontend/ui/dockwidgets/linewidget.ui:146
 #: src/frontend/ui/dockwidgets/valuewidget.ui:356
-#: src/frontend/ui/labelwidget.ui:129 src/frontend/ui/labelwidget.ui:355
-#: src/frontend/ui/symbolwidget.ui:313 src/frontend/ui/symbolwidget.ui:332
+#: src/frontend/ui/labelwidget.ui:129 src/frontend/ui/labelwidget.ui:339
+#: src/frontend/ui/symbolwidget.ui:307 src/frontend/ui/symbolwidget.ui:326
 #, kde-format
 msgid " pt"
 msgstr " pt"
@@ -23514,7 +23592,7 @@ msgstr ""
 #: src/frontend/ui/dockwidgets/cartesianplotlegenddock.ui:357
 #: src/frontend/ui/dockwidgets/imagedock.ui:87
 #: src/frontend/ui/dockwidgets/valuewidget.ui:108
-#: src/frontend/ui/labelwidget.ui:655 src/frontend/ui/symbolwidget.ui:85
+#: src/frontend/ui/labelwidget.ui:639 src/frontend/ui/symbolwidget.ui:84
 #, fuzzy, kde-format
 #| msgid "Rotation"
 msgid "Rotation:"
@@ -23535,7 +23613,7 @@ msgstr "2-segmenta"
 #: src/frontend/ui/dockwidgets/cartesianplotlegenddock.ui:68
 #: src/frontend/ui/dockwidgets/imagedock.ui:390
 #: src/frontend/ui/dockwidgets/valuewidget.ui:121
-#: src/frontend/ui/labelwidget.ui:603 src/frontend/ui/symbolwidget.ui:101
+#: src/frontend/ui/labelwidget.ui:587 src/frontend/ui/symbolwidget.ui:100
 #, kde-format
 msgid "°"
 msgstr "°"
@@ -23664,7 +23742,7 @@ msgstr "Relativna skala"
 #: src/frontend/ui/dockwidgets/worksheetdock.ui:305
 #: src/frontend/ui/dockwidgets/xyconvolutioncurvedockgeneraltab.ui:194
 #: src/frontend/ui/dockwidgets/xycorrelationcurvedockgeneraltab.ui:116
-#: src/frontend/ui/dockwidgets/xycurvedock.ui:42
+#: src/frontend/ui/dockwidgets/xycurvedock.ui:48
 #: src/frontend/ui/dockwidgets/xyequationcurvedockgeneraltab.ui:289
 #: src/frontend/ui/dockwidgets/xyfourierfiltercurvedockgeneraltab.ui:299
 #: src/frontend/ui/dockwidgets/xyinterpolationcurvedockgeneraltab.ui:433
@@ -23718,7 +23796,7 @@ msgstr "Gustina"
 #: src/frontend/ui/dockwidgets/custompointdock.ui:290
 #: src/frontend/ui/dockwidgets/imagedock.ui:133
 #: src/frontend/ui/dockwidgets/imagedock.ui:313
-#: src/frontend/ui/labelwidget.ui:383 src/frontend/ui/labelwidget.ui:619
+#: src/frontend/ui/labelwidget.ui:367 src/frontend/ui/labelwidget.ui:603
 #, kde-format
 msgid "Vertical position relative to label's parent"
 msgstr "Vertikalna pozicija u odnosu na roditelja labele"
@@ -23938,6 +24016,7 @@ msgstr "Kreiraj novu mapu boja"
 #. i18n: ectx: property (windowTitle), widget (QWidget, ScriptEditorWidget)
 #. i18n: ectx: property (windowTitle), widget (QWidget, SampleValuesWidget)
 #. i18n: ectx: property (windowTitle), widget (QWidget, FlattenColumnsWidget)
+#. i18n: ectx: property (windowTitle), widget (QWidget, ReplicateValuesWidget)
 #. i18n: ectx: property (windowTitle), widget (QWidget, SearchReplaceWidget)
 #. i18n: ectx: property (windowTitle), widget (QWidget, SettingsScriptingPage)
 #. i18n: ectx: property (windowTitle), widget (QWidget, BackgroundWidget)
@@ -23972,6 +24051,7 @@ msgstr "Kreiraj novu mapu boja"
 #: src/frontend/ui/settingsnotebookpage.ui:14
 #: src/frontend/ui/settingsscriptingpage.ui:14
 #: src/frontend/ui/spreadsheet/flattencolumnswidget.ui:14
+#: src/frontend/ui/spreadsheet/replicatevalueswidget.ui:18
 #: src/frontend/ui/spreadsheet/samplevalueswidget.ui:14
 #: src/frontend/ui/spreadsheet/searchreplacewidget.ui:14
 #: src/frontend/ui/worksheet/worksheetpreviewwidget.ui:14
@@ -24917,7 +24997,7 @@ msgstr "x-Domet:"
 #: src/frontend/ui/dockwidgets/referencelinedock.ui:160
 #: src/frontend/ui/dockwidgets/referencerangedock.ui:173
 #: src/frontend/ui/dockwidgets/worksheetdock.ui:107
-#: src/frontend/ui/dockwidgets/xycurvedock.ui:317
+#: src/frontend/ui/dockwidgets/xycurvedock.ui:323
 #, fuzzy, kde-format
 #| msgid "Orientation"
 msgid "Orientation:"
@@ -24939,7 +25019,7 @@ msgstr "Strelica:"
 #: src/frontend/ui/dockwidgets/imagedock.ui:462
 #: src/frontend/ui/dockwidgets/linewidget.ui:105
 #: src/frontend/ui/dockwidgets/valuewidget.ui:150
-#: src/frontend/ui/symbolwidget.ui:133
+#: src/frontend/ui/symbolwidget.ui:132
 #, kde-format
 msgid ""
 "The opacity ranges from 0 to 100, where 0 is fully transparent and 100 is "
@@ -25065,7 +25145,7 @@ msgstr ""
 #: src/frontend/ui/dockwidgets/boxplotdock.ui:816
 #: src/frontend/ui/dockwidgets/histogramdock.ui:457
 #: src/frontend/ui/dockwidgets/kdeplotdock.ui:372
-#: src/frontend/ui/dockwidgets/xycurvedock.ui:296
+#: src/frontend/ui/dockwidgets/xycurvedock.ui:302
 #, fuzzy, kde-format
 #| msgid "Length"
 msgid "Length:"
@@ -25140,7 +25220,7 @@ msgstr "Pozicija"
 #: src/frontend/ui/dockwidgets/notedock.ui:75
 #: src/frontend/ui/dockwidgets/processbehaviorchartdock.ui:551
 #: src/frontend/ui/dockwidgets/valuewidget.ui:310
-#: src/frontend/ui/labelwidget.ui:629
+#: src/frontend/ui/labelwidget.ui:613
 #, fuzzy, kde-format
 #| msgid "Font"
 msgid "Font:"
@@ -25163,7 +25243,7 @@ msgstr "Sufiks"
 #: src/frontend/ui/dockwidgets/cartesianplotdock.ui:1519
 #: src/frontend/ui/dockwidgets/histogramdock.ui:519
 #: src/frontend/ui/dockwidgets/kdeplotdock.ui:436
-#: src/frontend/ui/dockwidgets/xycurvedock.ui:303
+#: src/frontend/ui/dockwidgets/xycurvedock.ui:309
 #, fuzzy, kde-format
 #| msgid "Offset"
 msgid "Offset:"
@@ -25176,7 +25256,7 @@ msgstr "Pomak"
 #: src/frontend/ui/dockwidgets/imagedock.ui:126
 #: src/frontend/ui/dockwidgets/linewidget.ui:127
 #: src/frontend/ui/dockwidgets/valuewidget.ui:137
-#: src/frontend/ui/symbolwidget.ui:120 src/frontend/worksheet/GridDialog.cpp:73
+#: src/frontend/ui/symbolwidget.ui:119 src/frontend/worksheet/GridDialog.cpp:73
 #, fuzzy, kde-format
 #| msgid "Opacity"
 msgid "Opacity:"
@@ -25209,7 +25289,7 @@ msgstr "Format:"
 #: src/frontend/ui/dockwidgets/imagedock.ui:465
 #: src/frontend/ui/dockwidgets/linewidget.ui:108
 #: src/frontend/ui/dockwidgets/valuewidget.ui:153
-#: src/frontend/ui/symbolwidget.ui:136 src/frontend/worksheet/GridDialog.cpp:81
+#: src/frontend/ui/symbolwidget.ui:135 src/frontend/worksheet/GridDialog.cpp:81
 #, no-c-format, kde-format
 msgid " %"
 msgstr " %"
@@ -25269,7 +25349,7 @@ msgstr "Veća mreža:"
 #: src/frontend/ui/dockwidgets/histogramdock.ui:493
 #: src/frontend/ui/dockwidgets/kdeplotdock.ui:336
 #: src/frontend/ui/dockwidgets/processbehaviorchartdock.ui:641
-#: src/frontend/ui/dockwidgets/xycurvedock.ui:273
+#: src/frontend/ui/dockwidgets/xycurvedock.ui:279
 #: src/frontend/ui/mqttwillsettingswidget.ui:346
 #, fuzzy, kde-format
 #| msgid "Variance"
@@ -25350,7 +25430,7 @@ msgstr "Podaci:"
 #: src/frontend/ui/dockwidgets/custompointdock.ui:277
 #: src/frontend/ui/dockwidgets/custompointdock.ui:293
 #: src/frontend/ui/dockwidgets/lollipopplotdock.ui:50
-#: src/frontend/ui/labelwidget.ui:622
+#: src/frontend/ui/labelwidget.ui:606
 #, fuzzy, kde-format
 #| msgid "y"
 msgid "y:"
@@ -25377,8 +25457,8 @@ msgstr ""
 #: src/frontend/ui/dockwidgets/paretochartdock.ui:229
 #: src/frontend/ui/dockwidgets/processbehaviorchartdock.ui:673
 #: src/frontend/ui/dockwidgets/referencerangedock.ui:303
-#: src/frontend/ui/labelwidget.ui:303 src/frontend/ui/symbolwidget.ui:250
-#: src/frontend/widgets/SymbolWidget.cpp:137
+#: src/frontend/ui/labelwidget.ui:287 src/frontend/ui/symbolwidget.ui:244
+#: src/frontend/widgets/SymbolWidget.cpp:142
 #, kde-format
 msgid "Border"
 msgstr "Ivica"
@@ -25391,8 +25471,8 @@ msgstr "Ivica"
 #: src/frontend/ui/dockwidgets/histogramdock.ui:425
 #: src/frontend/ui/dockwidgets/kdeplotdock.ui:281
 #: src/frontend/ui/dockwidgets/paretochartdock.ui:190
-#: src/frontend/ui/dockwidgets/xycurvedock.ui:228
-#: src/frontend/ui/symbolwidget.ui:194
+#: src/frontend/ui/dockwidgets/xycurvedock.ui:234
+#: src/frontend/ui/symbolwidget.ui:189
 #, fuzzy, kde-format
 #| msgid "Filling:"
 msgid "Filling"
@@ -25416,7 +25496,7 @@ msgstr "%"
 #. i18n: ectx: property (text), widget (QLabel, lNotches)
 #: src/frontend/ui/dockwidgets/boxplotdock.ui:30
 #, kde-format
-msgid "Notches"
+msgid "Notches:"
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, lOrdering)
@@ -25517,7 +25597,7 @@ msgstr ""
 #: src/frontend/ui/dockwidgets/histogramdock.ui:451
 #: src/frontend/ui/dockwidgets/kdeplotdock.ui:318
 #: src/frontend/ui/dockwidgets/worksheetdock.ui:363
-#: src/frontend/ui/dockwidgets/xycurvedock.ui:254
+#: src/frontend/ui/dockwidgets/xycurvedock.ui:260
 #, fuzzy, kde-format
 #| msgid "Margin:"
 msgid "Margins"
@@ -25527,7 +25607,7 @@ msgstr "Margina:"
 #: src/frontend/ui/dockwidgets/boxplotdock.ui:773
 #: src/frontend/ui/dockwidgets/histogramdock.ui:512
 #: src/frontend/ui/dockwidgets/kdeplotdock.ui:329
-#: src/frontend/ui/dockwidgets/xycurvedock.ui:329
+#: src/frontend/ui/dockwidgets/xycurvedock.ui:335
 #, fuzzy, kde-format
 #| msgid "LabPlot2"
 msgid "Rug Plot"
@@ -25544,8 +25624,8 @@ msgstr "LabPlot2"
 #: src/frontend/ui/dockwidgets/kdeplotdock.ui:404
 #: src/frontend/ui/dockwidgets/linewidget.ui:71
 #: src/frontend/ui/dockwidgets/worksheetdock.ui:114
-#: src/frontend/ui/dockwidgets/xycurvedock.ui:310
-#: src/frontend/ui/symbolwidget.ui:284
+#: src/frontend/ui/dockwidgets/xycurvedock.ui:316
+#: src/frontend/ui/symbolwidget.ui:278
 #, fuzzy, kde-format
 #| msgid "Width"
 msgid "Width:"
@@ -26346,7 +26426,7 @@ msgstr "Pozicija:"
 
 #. i18n: ectx: property (text), widget (QLabel, lPositionYLogical)
 #: src/frontend/ui/dockwidgets/imagedock.ui:189
-#: src/frontend/ui/labelwidget.ui:675
+#: src/frontend/ui/labelwidget.ui:659
 #, fuzzy, kde-format
 #| msgid "Y"
 msgid "Y:"
@@ -26354,7 +26434,7 @@ msgstr "Y"
 
 #. i18n: ectx: property (text), widget (QLabel, lPositionXLogical)
 #: src/frontend/ui/dockwidgets/imagedock.ui:215
-#: src/frontend/ui/labelwidget.ui:705
+#: src/frontend/ui/labelwidget.ui:689
 #, fuzzy, kde-format
 #| msgid "X"
 msgid "X:"
@@ -26362,7 +26442,7 @@ msgstr "X"
 
 #. i18n: ectx: property (text), widget (QCheckBox, chbBindLogicalPos)
 #: src/frontend/ui/dockwidgets/imagedock.ui:222
-#: src/frontend/ui/labelwidget.ui:698
+#: src/frontend/ui/labelwidget.ui:682
 #, fuzzy, kde-format
 #| msgid "%1: set matrix coordinates"
 msgid "Logical Coordinates"
@@ -26586,7 +26666,7 @@ msgstr "Prva boja"
 #. i18n: ectx: property (text), widget (QLabel, label)
 #. i18n: ectx: property (text), widget (QLabel, lMode)
 #: src/frontend/ui/dockwidgets/notedock.ui:122
-#: src/frontend/ui/labelwidget.ui:246
+#: src/frontend/ui/labelwidget.ui:230
 #, fuzzy, kde-format
 #| msgid "Model"
 msgid "Mode:"
@@ -27207,40 +27287,40 @@ msgid "Correlation"
 msgstr "Veza:"
 
 #. i18n: ectx: property (toolTip), widget (QSpinBox, sbLineInterpolationPointsCount)
-#: src/frontend/ui/dockwidgets/xycurvedock.ui:78
+#: src/frontend/ui/dockwidgets/xycurvedock.ui:84
 #, kde-format
 msgid "intermediate points to evaluate between each two points"
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, lDropLines)
-#: src/frontend/ui/dockwidgets/xycurvedock.ui:122
+#: src/frontend/ui/dockwidgets/xycurvedock.ui:128
 #, fuzzy, kde-format
 #| msgid "Drop lines:"
 msgid "Drop lines"
 msgstr "Padajuće linije:"
 
 #. i18n: ectx: property (text), widget (QLabel, lLineInterpolationPointsCount)
-#: src/frontend/ui/dockwidgets/xycurvedock.ui:132
+#: src/frontend/ui/dockwidgets/xycurvedock.ui:138
 #, fuzzy, kde-format
 #| msgid "Interp. points"
 msgid "Interm. points:"
 msgstr "Interp. bodovi"
 
 #. i18n: ectx: property (text), widget (QLabel, lLineSkipGaps)
-#: src/frontend/ui/dockwidgets/xycurvedock.ui:139
+#: src/frontend/ui/dockwidgets/xycurvedock.ui:145
 #, kde-format
 msgid "Ignore Gaps:"
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, lValuesGeneral_2)
-#: src/frontend/ui/dockwidgets/xycurvedock.ui:151
+#: src/frontend/ui/dockwidgets/xycurvedock.ui:157
 #, fuzzy, kde-format
 #| msgid "Connection:"
 msgid "Connection"
 msgstr "Veza:"
 
 #. i18n: ectx: property (text), widget (QLabel, lLineIncreasingXOnly)
-#: src/frontend/ui/dockwidgets/xycurvedock.ui:158
+#: src/frontend/ui/dockwidgets/xycurvedock.ui:164
 #, kde-format
 msgid "Monoton incr. X:"
 msgstr ""
@@ -28059,7 +28139,7 @@ msgid "Close File"
 msgstr "Zatvori &sve"
 
 #. i18n: ectx: property (text), widget (QLabel, lVerticalAlignment)
-#: src/frontend/ui/labelwidget.ui:229
+#: src/frontend/ui/labelwidget.ui:213
 #, fuzzy, kde-format
 #| msgid "Vert. align."
 msgid "Vert. Alignment:"
@@ -28067,20 +28147,20 @@ msgstr "Vert. poravnanje."
 
 #. i18n: ectx: property (toolTip), widget (QLabel, lOffsetX)
 #. i18n: ectx: property (toolTip), widget (QLabel, lOffsetY)
-#: src/frontend/ui/labelwidget.ui:236 src/frontend/ui/labelwidget.ui:712
+#: src/frontend/ui/labelwidget.ui:220 src/frontend/ui/labelwidget.ui:696
 #, kde-format
 msgid "Distance to the axis tick labels"
 msgstr "Udaljenost do ose kvačice labele"
 
 #. i18n: ectx: property (text), widget (QLabel, lOffsetX)
-#: src/frontend/ui/labelwidget.ui:239
+#: src/frontend/ui/labelwidget.ui:223
 #, fuzzy, kde-format
 #| msgid "Offset"
 msgid "Offset X:"
 msgstr "Pomak"
 
 #. i18n: ectx: property (html), widget (ResizableTextEdit, teLabel)
-#: src/frontend/ui/labelwidget.ui:275
+#: src/frontend/ui/labelwidget.ui:259
 #, kde-format
 msgid ""
 "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0//EN\" \"http://www.w3.org/TR/"
@@ -28099,33 +28179,33 @@ msgid ""
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, lFontTeX)
-#: src/frontend/ui/labelwidget.ui:368
+#: src/frontend/ui/labelwidget.ui:352
 #, fuzzy, kde-format
 #| msgid "Main"
 msgid "Main font:"
 msgstr "Glavni"
 
 #. i18n: ectx: property (text), widget (QCheckBox, chbShowPlaceholderText)
-#: src/frontend/ui/labelwidget.ui:411
+#: src/frontend/ui/labelwidget.ui:395
 #, kde-format
 msgid "Show Placeholder Text (editable)"
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, lText)
-#: src/frontend/ui/labelwidget.ui:593
+#: src/frontend/ui/labelwidget.ui:577
 #, kde-format
 msgid "Text:"
 msgstr "Tekst:"
 
 #. i18n: ectx: property (text), widget (QLabel, lHorizontalAlignment)
-#: src/frontend/ui/labelwidget.ui:682
+#: src/frontend/ui/labelwidget.ui:666
 #, fuzzy, kde-format
 #| msgid "Hor. align."
 msgid "Hor. Alignment:"
 msgstr "Hor. poravnanje."
 
 #. i18n: ectx: property (text), widget (QLabel, lOffsetY)
-#: src/frontend/ui/labelwidget.ui:715
+#: src/frontend/ui/labelwidget.ui:699
 #, fuzzy, kde-format
 #| msgid "Offset"
 msgid "Offset Y:"
@@ -29083,6 +29163,20 @@ msgstr ""
 msgid "Seed:"
 msgstr ""
 
+#. i18n: ectx: property (text), widget (QLabel, lEachValue)
+#: src/frontend/ui/spreadsheet/replicatevalueswidget.ui:24
+#, kde-format
+msgid "Replicate Each Value:"
+msgstr ""
+
+#. i18n: ectx: property (text), widget (QLabel, lSequence)
+#: src/frontend/ui/spreadsheet/replicatevalueswidget.ui:47
+#, fuzzy, kde-format
+#| msgctxt "duplicate matrix"
+#| msgid "&Duplicate"
+msgid "Replicate Sequence:"
+msgstr "&Dupliraj"
+
 #. i18n: ectx: property (text), widget (QLabel, lMin)
 #: src/frontend/ui/spreadsheet/rescalewidget.ui:69
 #, kde-format
@@ -29226,15 +29320,9 @@ msgid "Descending"
 msgstr "Opadajući"
 
 #. i18n: ectx: property (text), widget (QLabel, lClip)
-#: src/frontend/ui/symbolwidget.ui:155
+#: src/frontend/ui/symbolwidget.ui:154
 #, kde-format
 msgid "Clip:"
-msgstr ""
-
-#. i18n: ectx: property (toolTip), widget (QCheckBox, chkClip)
-#: src/frontend/ui/symbolwidget.ui:162
-#, kde-format
-msgid "Clip symbols at the boundaries of the plot area"
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, lExportTo)
@@ -29803,19 +29891,11 @@ msgstr ""
 msgid "Removing Keyword"
 msgstr "&Ukloni redove"
 
-#: src/frontend/widgets/LabelWidget.cpp:526
+#: src/frontend/widgets/LabelWidget.cpp:534
 #, kde-format
 msgid ""
 "Use logical instead of absolute coordinates to specify the position on the "
 "plot"
-msgstr ""
-
-#: src/frontend/widgets/LabelWidget.cpp:531
-#, kde-format
-msgid ""
-"Text setting mode:<ul><li>Text - text setting using rich-text formatting</"
-"li><li>LaTeX - text setting using LaTeX, installation of LaTeX required</"
-"li><li>Markdown - text setting using Markdown markup language</li></ul>"
 msgstr ""
 
 #: src/frontend/widgets/LabelWidget.cpp:539
@@ -29823,79 +29903,87 @@ msgstr ""
 msgid ""
 "Text setting mode:<ul><li>Text - text setting using rich-text formatting</"
 "li><li>LaTeX - text setting using LaTeX, installation of LaTeX required</"
-"li></ul>"
+"li><li>Markdown - text setting using Markdown markup language</li></ul>"
 msgstr ""
 
 #: src/frontend/widgets/LabelWidget.cpp:547
 #, kde-format
+msgid ""
+"Text setting mode:<ul><li>Text - text setting using rich-text formatting</"
+"li><li>LaTeX - text setting using LaTeX, installation of LaTeX required</"
+"li></ul>"
+msgstr ""
+
+#: src/frontend/widgets/LabelWidget.cpp:555
+#, kde-format
 msgid "Bold"
 msgstr ""
 
-#: src/frontend/widgets/LabelWidget.cpp:548
+#: src/frontend/widgets/LabelWidget.cpp:556
 #, kde-format
 msgid "Italic"
 msgstr ""
 
-#: src/frontend/widgets/LabelWidget.cpp:549
+#: src/frontend/widgets/LabelWidget.cpp:557
 #, fuzzy, kde-format
 #| msgid "line"
 msgid "Underline"
 msgstr "linija"
 
-#: src/frontend/widgets/LabelWidget.cpp:550
+#: src/frontend/widgets/LabelWidget.cpp:558
 #, kde-format
 msgid "Strike Out"
 msgstr ""
 
-#: src/frontend/widgets/LabelWidget.cpp:551
+#: src/frontend/widgets/LabelWidget.cpp:559
 #, fuzzy, kde-format
 #| msgid "&Script"
 msgid "Super Script"
 msgstr "&Skripta"
 
-#: src/frontend/widgets/LabelWidget.cpp:552
+#: src/frontend/widgets/LabelWidget.cpp:560
 #, fuzzy, kde-format
 #| msgid "&Script"
 msgid "Sub-Script"
 msgstr "&Skripta"
 
-#: src/frontend/widgets/LabelWidget.cpp:553
+#: src/frontend/widgets/LabelWidget.cpp:561
 #, fuzzy, kde-format
 #| msgid "Left margin"
 msgid "Left Align"
 msgstr "Lijeva margina"
 
-#: src/frontend/widgets/LabelWidget.cpp:555
+#: src/frontend/widgets/LabelWidget.cpp:563
 #, fuzzy, kde-format
 #| msgid "Right margin"
 msgid "Right Align"
 msgstr "Desna margina"
 
-#: src/frontend/widgets/LabelWidget.cpp:556
+#: src/frontend/widgets/LabelWidget.cpp:564
 #, kde-format
 msgid "Justify"
 msgstr ""
 
-#: src/frontend/widgets/LabelWidget.cpp:557
+#: src/frontend/widgets/LabelWidget.cpp:565
 #, fuzzy, kde-format
 #| msgid "Insert"
 msgid "Insert Symbol"
 msgstr "Umetni"
 
-#: src/frontend/widgets/LabelWidget.cpp:558
+#: src/frontend/widgets/LabelWidget.cpp:566
 #, fuzzy, kde-format
 #| msgid "Date and Time"
 msgid "Insert Date/Time"
 msgstr "Datum i vrijeme"
 
-#: src/frontend/widgets/LabelWidget.cpp:903
-#: src/frontend/widgets/LabelWidget.cpp:929
+#: src/frontend/widgets/LabelWidget.cpp:911
+#: src/frontend/widgets/LabelWidget.cpp:937
 #, kde-format
 msgid "Date"
 msgstr "Datum"
 
-#: src/frontend/widgets/LabelWidget.cpp:911
-#: src/frontend/widgets/LabelWidget.cpp:937
+#: src/frontend/widgets/LabelWidget.cpp:919
+#: src/frontend/widgets/LabelWidget.cpp:945
 #, kde-format
 msgid "Date and Time"
 msgstr "Datum i vrijeme"
@@ -29991,6 +30079,11 @@ msgstr ""
 #| msgid "invalid row value"
 msgid "Invalid value entered. Valid value: %1"
 msgstr "pogrešna vrijednost reda"
+
+#: src/frontend/widgets/SymbolWidget.cpp:47
+#, kde-format
+msgid "Clip symbols at the boundaries of the plot area,"
+msgstr ""
 
 #: src/frontend/widgets/TreeViewComboBox.cpp:56
 #, kde-format

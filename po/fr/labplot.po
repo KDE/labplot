@@ -13,7 +13,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-12 00:58+0000\n"
+"POT-Creation-Date: 2026-12-13 01:06+0000\n"
 "PO-Revision-Date: 2026-10-04 10:49+0200\n"
 "Last-Translator: Xavier Besnard <xavier.besnard@kde.org>\n"
 "Language-Team: fr\n"
@@ -60,8 +60,8 @@ msgid "Rename"
 msgstr "Renommer"
 
 #: src/backend/core/AbstractAspect.cpp:453
-#: src/backend/spreadsheet/Spreadsheet.cpp:920
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:540
+#: src/backend/spreadsheet/Spreadsheet.cpp:962
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:542
 #: src/frontend/widgets/FITSHeaderEditWidget.cpp:266
 #: src/frontend/worksheet/WorksheetView.cpp:139
 #, kde-format
@@ -185,7 +185,7 @@ msgstr "Jours"
 #: src/backend/nsl/nsl_smooth.c:27 src/frontend/dockwidgets/AxisDock.cpp:275
 #: src/frontend/dockwidgets/AxisDock.cpp:291
 #: src/frontend/dockwidgets/BoxPlotDock.cpp:215
-#: src/frontend/dockwidgets/XYCurveDock.cpp:437 src/frontend/GuiTools.cpp:271
+#: src/frontend/dockwidgets/XYCurveDock.cpp:458 src/frontend/GuiTools.cpp:271
 #: src/frontend/ui/spreadsheet/exportspreadsheetwidget.ui:198
 #: src/frontend/widgets/BackgroundWidget.cpp:124
 #: src/frontend/widgets/LineWidget.cpp:117
@@ -282,7 +282,7 @@ msgstr "Entier long"
 #: src/frontend/ui/dockwidgets/axisdock.ui:1528
 #: src/frontend/ui/dockwidgets/processbehaviorchartdock.ui:634
 #: src/frontend/ui/dockwidgets/valuewidget.ui:269
-#: src/frontend/widgets/LabelWidget.cpp:479
+#: src/frontend/widgets/LabelWidget.cpp:487
 #: src/frontend/worksheet/WorksheetView.cpp:239
 #, kde-format
 msgid "Text"
@@ -348,13 +348,13 @@ msgid "%1: unmask cells"
 msgstr "%1 : démasquer les cellules"
 
 #: src/backend/core/abstractcolumncommands.cpp:301
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:2725
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:2730
 #, kde-format
 msgid "%1: set heatmap format"
 msgstr "%1 : définir le format des nuances thermiques"
 
 #: src/backend/core/abstractcolumncommands.cpp:327
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:2743
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:2748
 #, kde-format
 msgid "%1: remove heatmap format"
 msgstr "%1 : supprimer le format des nuances thermiques"
@@ -423,7 +423,7 @@ msgstr "Type de filtre incompatible"
 #: src/backend/lib/XmlStreamReader.cpp:104
 #: src/backend/statistics/HypothesisTest.cpp:1986
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:881
-#: src/backend/worksheet/plots/cartesian/BoxPlot.cpp:1926
+#: src/backend/worksheet/plots/cartesian/BoxPlot.cpp:1933
 #, kde-format
 msgid "unknown element '%1'"
 msgstr "élément « %1 » inconnu"
@@ -635,7 +635,7 @@ msgid "%1: change cell values"
 msgstr "%1 : changer les valeurs des cellules"
 
 #: src/backend/core/column/columncommands.cpp:541
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:2899
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:2904
 #, kde-format
 msgid "%1: set plot designation"
 msgstr "%1 : définir la désignation du tracé"
@@ -2393,10 +2393,10 @@ msgstr "Clé"
 #: src/frontend/dockwidgets/XYFitCurveDock.cpp:412
 #: src/frontend/matrix/MatrixView.cpp:638
 #: src/frontend/spreadsheet/FlattenColumnsDialog.cpp:187
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:2631
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:2651
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:2668
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:2684
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:2636
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:2656
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:2673
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:2689
 #: src/frontend/ui/dockwidgets/columndock.ui:542
 #: src/frontend/widgets/FITSHeaderEditWidget.cpp:63
 #, kde-format
@@ -6576,13 +6576,13 @@ msgid "unexpected end of document"
 msgstr "fin du document inattendue"
 
 #: src/backend/matrix/Matrix.cpp:136
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3952
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3967
 #, kde-format
 msgid "FITS image"
 msgstr "Image FITS"
 
 #: src/backend/matrix/Matrix.cpp:136
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3952
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3967
 #, kde-format
 msgid "FITS table"
 msgstr "Table « FITS »"
@@ -6643,7 +6643,7 @@ msgstr[0] "%1 : ajouter %2 colonne"
 msgstr[1] "%1 : ajouter %2 colonnes"
 
 #: src/backend/matrix/Matrix.cpp:687 src/backend/matrix/matrixcommands.h:131
-#: src/backend/spreadsheet/Spreadsheet.cpp:710
+#: src/backend/spreadsheet/Spreadsheet.cpp:752
 #, kde-format
 msgid "%1: clear"
 msgstr "%1 : effacer"
@@ -6698,7 +6698,7 @@ msgid "%1: set cell values"
 msgstr "%1 : définir les valeurs des cellules"
 
 #: src/backend/matrix/matrixcommands.h:316
-#: src/backend/spreadsheet/Spreadsheet.cpp:841
+#: src/backend/spreadsheet/Spreadsheet.cpp:883
 #, kde-format
 msgid "%1: transpose"
 msgstr "%1 : transposer"
@@ -7353,12 +7353,12 @@ msgstr "De Simpson (3-points)"
 msgid "Simpson's 3/8 (4-point)"
 msgstr "De Simpson 3 / 8 (4-points)"
 
-#: src/backend/nsl/nsl_interp.c:16 src/frontend/dockwidgets/XYCurveDock.cpp:445
+#: src/backend/nsl/nsl_interp.c:16 src/frontend/dockwidgets/XYCurveDock.cpp:466
 #, kde-format
 msgid "Cubic Spline (Natural)"
 msgstr "Spline cubique (naturelle)"
 
-#: src/backend/nsl/nsl_interp.c:17 src/frontend/dockwidgets/XYCurveDock.cpp:446
+#: src/backend/nsl/nsl_interp.c:17 src/frontend/dockwidgets/XYCurveDock.cpp:467
 #, kde-format
 msgid "Cubic Spline (Periodic)"
 msgstr "Spline cubique (périodique)"
@@ -8034,88 +8034,88 @@ msgstr "%1 : afficher / masquer l'en-tête des sparklines"
 msgid "%1: set linked spreadsheet"
 msgstr "%1 : définir une feuille de calcul liée"
 
-#: src/backend/spreadsheet/Spreadsheet.cpp:661
+#: src/backend/spreadsheet/Spreadsheet.cpp:702
 #, kde-format
 msgid "%1: remove 1 column"
 msgid_plural "%1: remove %2 columns"
 msgstr[0] "%1 : supprimer une colonne"
 msgstr[1] "%1 : supprimer %2 colonnes"
 
-#: src/backend/spreadsheet/Spreadsheet.cpp:680
+#: src/backend/spreadsheet/Spreadsheet.cpp:734
 #, kde-format
 msgid "%1: insert 1 column"
 msgid_plural "%1: insert %2 columns"
 msgstr[0] "%1 : insérer une colonne"
 msgstr[1] "%1 : insérer %2 colonnes"
 
-#: src/backend/spreadsheet/Spreadsheet.cpp:731
+#: src/backend/spreadsheet/Spreadsheet.cpp:773
 #, kde-format
 msgid "%1: clear selected columns"
 msgstr "%1 : effacer les colonnes sélectionnées"
 
-#: src/backend/spreadsheet/Spreadsheet.cpp:747
+#: src/backend/spreadsheet/Spreadsheet.cpp:789
 #, kde-format
 msgid "%1: clear all masks"
 msgstr "%1 : effacer tous les masques"
 
-#: src/backend/spreadsheet/Spreadsheet.cpp:957
+#: src/backend/spreadsheet/Spreadsheet.cpp:999
 #, kde-format
 msgid "%1: move column %2 from position %3 to %4."
 msgstr "%1 : déplacer la colonne %2 de la position %3 vers la %4."
 
-#: src/backend/spreadsheet/Spreadsheet.cpp:1010
+#: src/backend/spreadsheet/Spreadsheet.cpp:1052
 #, kde-format
 msgid "%1: sort columns"
 msgstr "%1 : trier les colonnes"
 
-#: src/backend/spreadsheet/Spreadsheet.cpp:1422
+#: src/backend/spreadsheet/Spreadsheet.cpp:1464
 #, kde-format
 msgid "%1: linked spreadsheet removed"
 msgstr "%1 : suppression de la feuille de calcul liée"
 
-#: src/backend/spreadsheet/Spreadsheet.cpp:1832
+#: src/backend/spreadsheet/Spreadsheet.cpp:1874
 #, kde-format
 msgid "double precision data, %1 element"
 msgid_plural "numerical data, %1 elements"
 msgstr[0] "Données en double précision, %1 élément"
 msgstr[1] "Données numériques, %1 éléments"
 
-#: src/backend/spreadsheet/Spreadsheet.cpp:1835
+#: src/backend/spreadsheet/Spreadsheet.cpp:1877
 #, kde-format
 msgid "integer data, %1 element"
 msgid_plural "integer data, %1 elements"
 msgstr[0] "Données en entiers, %1 élément"
 msgstr[1] "Données en entiers, %1 éléments"
 
-#: src/backend/spreadsheet/Spreadsheet.cpp:1838
+#: src/backend/spreadsheet/Spreadsheet.cpp:1880
 #, kde-format
 msgid "big integer data, %1 element"
 msgid_plural "big integer data, %1 elements"
 msgstr[0] "Données en entiers longs, %1 élément"
 msgstr[1] "Données en entiers longs, %1 éléments"
 
-#: src/backend/spreadsheet/Spreadsheet.cpp:1841
+#: src/backend/spreadsheet/Spreadsheet.cpp:1883
 #, kde-format
 msgid "text data, %1 element"
 msgid_plural "text data, %1 elements"
 msgstr[0] "Données de texte, %1 élément"
 msgstr[1] "Données de texte, %1 éléments"
 
-#: src/backend/spreadsheet/Spreadsheet.cpp:1844
+#: src/backend/spreadsheet/Spreadsheet.cpp:1886
 #, kde-format
 msgid "month data, %1 element"
 msgid_plural "month data, %1 elements"
 msgstr[0] "Donnée de mois, %1 élément"
 msgstr[1] "Données de mois, %1 éléments"
 
-#: src/backend/spreadsheet/Spreadsheet.cpp:1847
+#: src/backend/spreadsheet/Spreadsheet.cpp:1889
 #, kde-format
 msgid "day data, %1 element"
 msgid_plural "day data, %1 elements"
 msgstr[0] "Données de jour, %1 élément"
 msgstr[1] "Données de jour, %1 éléments"
 
-#: src/backend/spreadsheet/Spreadsheet.cpp:1850
+#: src/backend/spreadsheet/Spreadsheet.cpp:1892
 #, kde-format
 msgid "date and time data, %1 element"
 msgid_plural "date and time data, %1 elements"
@@ -9533,8 +9533,8 @@ msgstr "Étiquette"
 #: src/frontend/ui/dockwidgets/custompointdock.ui:333
 #: src/frontend/ui/dockwidgets/histogramdock.ui:415
 #: src/frontend/ui/dockwidgets/lollipopplotdock.ui:312
-#: src/frontend/ui/dockwidgets/xycurvedock.ui:218
-#: src/frontend/ui/symbolwidget.ui:38
+#: src/frontend/ui/dockwidgets/xycurvedock.ui:224
+#: src/frontend/ui/symbolwidget.ui:37
 #, kde-format
 msgid "Symbol"
 msgstr "Symbole"
@@ -9616,7 +9616,7 @@ msgstr "%1 : définir le remplissage du bas"
 #: src/frontend/dockwidgets/LollipopPlotDock.cpp:159
 #: src/frontend/dockwidgets/ReferenceLineDock.cpp:90
 #: src/frontend/dockwidgets/ReferenceRangeDock.cpp:88
-#: src/frontend/dockwidgets/XYCurveDock.cpp:453
+#: src/frontend/dockwidgets/XYCurveDock.cpp:474
 #, kde-format
 msgid "Horizontal"
 msgstr "Horizontal"
@@ -9636,7 +9636,7 @@ msgstr "Horizontal"
 #: src/frontend/dockwidgets/LollipopPlotDock.cpp:160
 #: src/frontend/dockwidgets/ReferenceLineDock.cpp:91
 #: src/frontend/dockwidgets/ReferenceRangeDock.cpp:89
-#: src/frontend/dockwidgets/XYCurveDock.cpp:452
+#: src/frontend/dockwidgets/XYCurveDock.cpp:473
 #, kde-format
 msgid "Vertical"
 msgstr "Vertical"
@@ -9660,7 +9660,7 @@ msgstr "Orientation"
 #: src/backend/worksheet/plots/cartesian/Axis.cpp:323
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:590
 #: src/backend/worksheet/plots/cartesian/ReferenceLine.cpp:124
-#: src/frontend/dockwidgets/XYCurveDock.cpp:438
+#: src/frontend/dockwidgets/XYCurveDock.cpp:459
 #: src/frontend/ui/dockwidgets/axisdock.ui:492
 #: src/frontend/ui/dockwidgets/axisdock.ui:632
 #: src/frontend/ui/dockwidgets/boxplotdock.ui:674
@@ -9673,8 +9673,8 @@ msgstr "Orientation"
 #: src/frontend/ui/dockwidgets/referencelinedock.ui:250
 #: src/frontend/ui/dockwidgets/runchartdock.ui:174
 #: src/frontend/ui/dockwidgets/runchartdock.ui:238
-#: src/frontend/ui/dockwidgets/xycurvedock.ui:26
-#: src/frontend/widgets/SymbolWidget.cpp:141
+#: src/frontend/ui/dockwidgets/xycurvedock.ui:32
+#: src/frontend/widgets/SymbolWidget.cpp:146
 #, kde-format
 msgid "Line"
 msgstr "Ligne"
@@ -10113,8 +10113,11 @@ msgid "Title"
 msgstr "Titre"
 
 #. i18n: ectx: property (text), widget (QCheckBox, chkLegendVisible)
+#. i18n: ectx: attribute (title), widget (QWidget, tabLegend)
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:449
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2395
+#: src/backend/worksheet/plots/cartesian/Plot.cpp:91
+#: src/frontend/dockwidgets/XYCurveDock.cpp:454
 #: src/frontend/ui/dockwidgets/barplotdock.ui:229
 #: src/frontend/ui/dockwidgets/boxplotdock.ui:241
 #: src/frontend/ui/dockwidgets/histogramdock.ui:387
@@ -10127,6 +10130,7 @@ msgstr "Titre"
 #: src/frontend/ui/dockwidgets/xybaselinecorrectioncurvedockgeneraltab.ui:528
 #: src/frontend/ui/dockwidgets/xyconvolutioncurvedockgeneraltab.ui:462
 #: src/frontend/ui/dockwidgets/xycorrelationcurvedockgeneraltab.ui:397
+#: src/frontend/ui/dockwidgets/xycurvedock.ui:26
 #: src/frontend/ui/dockwidgets/xycurvedockgeneraltab.ui:150
 #: src/frontend/ui/dockwidgets/xydifferentiationcurvedockgeneraltab.ui:375
 #: src/frontend/ui/dockwidgets/xyequationcurvedockgeneraltab.ui:296
@@ -10234,7 +10238,7 @@ msgstr "Tracés d'analyse"
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:553
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2348
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2350
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:614
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:616
 #, kde-format
 msgctxt "Curve fitting"
 msgid "Fit"
@@ -10618,7 +10622,7 @@ msgid "%1: border type changed"
 msgstr "%1 : le type de bordure a été modifié"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1932
-#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:236
+#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:237
 #, kde-format
 msgid "%1: set border corner radius"
 msgstr "%1 : définir le rayon du coin de bordure"
@@ -10814,75 +10818,75 @@ msgstr "%1 : normaliser la sélection"
 msgid "%1: wheel zoom"
 msgstr "%1 : définir la couleur de l'étiquette"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:200
+#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:201
 #, kde-format
 msgid "%1: set font"
 msgstr "%1 : définir la police"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:207
+#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:208
 #, kde-format
 msgid "%1: use plot's color"
 msgstr "%1 : utiliser la couleur du tracé"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:214
+#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:215
 #: src/backend/worksheet/TextLabel.cpp:408
 #, kde-format
 msgid "%1: set font color"
 msgstr "%1 : définir la couleur de police"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:221
+#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:222
 #, kde-format
 msgid "%1: change column order"
 msgstr "%1: changer l'ordre des colonnes"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:228
+#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:229
 #, kde-format
 msgid "%1: change line+symbol width"
 msgstr "%1: changer la largeur de ligne+symbole"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:244
+#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:245
 #: src/backend/worksheet/Worksheet.cpp:764
 #: src/backend/worksheet/Worksheet.cpp:765
 #, kde-format
 msgid "%1: set layout top margin"
 msgstr "%1 : définir la marge haute pour la mise en page"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:251
+#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:252
 #: src/backend/worksheet/Worksheet.cpp:774
 #: src/backend/worksheet/Worksheet.cpp:775
 #, kde-format
 msgid "%1: set layout bottom margin"
 msgstr "%1 : définir la marge basse pour la mise en page"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:258
+#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:259
 #: src/backend/worksheet/Worksheet.cpp:784
 #: src/backend/worksheet/Worksheet.cpp:785
 #, kde-format
 msgid "%1: set layout left margin"
 msgstr "%1 : définir la marge gauche pour la mise en page"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:265
+#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:266
 #: src/backend/worksheet/Worksheet.cpp:794
 #: src/backend/worksheet/Worksheet.cpp:795
 #, kde-format
 msgid "%1: set layout right margin"
 msgstr "%1 : définir la marge droite pour la mise en page"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:272
+#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:273
 #: src/backend/worksheet/Worksheet.cpp:804
 #: src/backend/worksheet/Worksheet.cpp:805
 #, kde-format
 msgid "%1: set layout vertical spacing"
 msgstr "%1 : définir l'espacement vertical pour la mise en page"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:279
+#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:280
 #: src/backend/worksheet/Worksheet.cpp:814
 #: src/backend/worksheet/Worksheet.cpp:815
 #, kde-format
 msgid "%1: set layout horizontal spacing"
 msgstr "%1 : définir l'espacement horizontal pour la mise en page"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:286
+#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:287
 #: src/backend/worksheet/Worksheet.cpp:834
 #: src/backend/worksheet/Worksheet.cpp:835
 #, kde-format
@@ -11038,7 +11042,7 @@ msgstr "%1 : définir le type de bande passante"
 msgid "%1: set bandwidth"
 msgstr "%1 : définir la bande passante"
 
-#: src/backend/worksheet/plots/cartesian/Plot.cpp:112
+#: src/backend/worksheet/plots/cartesian/Plot.cpp:137
 #, kde-format
 msgid "%1: legend visibility changed"
 msgstr "%1 : modification de la visibilité de la légende"
@@ -12261,7 +12265,7 @@ msgstr "%1 : déverrouiller"
 #: src/frontend/ui/dockwidgets/xylinesimplificationcurvedockgeneraltab.ui:81
 #: src/frontend/ui/dockwidgets/xypiecewiselinearfitcurvedockgeneraltab.ui:288
 #: src/frontend/ui/dockwidgets/xysmoothcurvedockgeneraltab.ui:549
-#: src/frontend/ui/labelwidget.ui:722
+#: src/frontend/ui/labelwidget.ui:706
 #, kde-format
 msgid "Visible"
 msgstr "Visible"
@@ -13075,73 +13079,73 @@ msgid "Shift Down Y"
 msgstr "Décaler vers le bas en Y"
 
 #: src/frontend/ActionsManager.cpp:723
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:543
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:545
 #, kde-format
 msgid "Insert Row Above"
 msgstr "Insérer une ligne au-dessus"
 
 #: src/frontend/ActionsManager.cpp:726
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:544
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:546
 #, kde-format
 msgid "Insert Row Below"
 msgstr "Insérer une ligne au-dessous"
 
 #: src/frontend/ActionsManager.cpp:729
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:547
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:549
 #, kde-format
 msgid "Remo&ve Selected Row(s)"
 msgstr "Suppri&mer les lignes sélectionnées"
 
 #: src/frontend/ActionsManager.cpp:733
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:396
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:398
 #, kde-format
 msgid "Insert Column Left"
 msgstr "Insérer une colonne à gauche"
 
 #: src/frontend/ActionsManager.cpp:736
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:397
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:399
 #, kde-format
 msgid "Insert Column Right"
 msgstr "Insérer une colonne à droite"
 
 #: src/frontend/ActionsManager.cpp:739
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:400
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:402
 #, kde-format
 msgid "Delete Selected Column(s)"
 msgstr "Supprimer la ou les colonnes sélectionnées"
 
 #: src/frontend/ActionsManager.cpp:743
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:530
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:532
 #, kde-format
 msgid "&Sort..."
 msgstr "&Trier..."
 
 #: src/frontend/ActionsManager.cpp:744
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:531
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:533
 #, kde-format
 msgid "Sort multiple columns together"
 msgstr "Trier des colonnes multiples ensemble"
 
 #: src/frontend/ActionsManager.cpp:747
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:532
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:534
 #, kde-format
 msgid "Sort &Ascending"
 msgstr "Trier de f&açon croissante"
 
 #: src/frontend/ActionsManager.cpp:748
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:533
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:535
 #, kde-format
 msgid "Sort the selected columns separately in ascending order"
 msgstr "Trier les colonnes sélectionnées séparément dans un ordre croissant"
 
 #: src/frontend/ActionsManager.cpp:751
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:534
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:536
 #, kde-format
 msgid "Sort &Descending"
 msgstr "Trier de façon &décroissante"
 
 #: src/frontend/ActionsManager.cpp:752
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:535
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:537
 #, kde-format
 msgid "Sort the selected columns separately in descending order"
 msgstr "Trier les colonnes sélectionnées séparément dans un ordre décroissant"
@@ -13601,16 +13605,16 @@ msgid "Curve"
 msgstr "Courbe"
 
 #: src/frontend/datapicker/DatapickerImageView.cpp:884
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:4195
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:4250
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:4210
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:4265
 #: src/frontend/worksheet/WorksheetView.cpp:2179
 #, kde-format
 msgid "Failed to export"
 msgstr "Exportation impossible"
 
 #: src/frontend/datapicker/DatapickerImageView.cpp:884
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:4195
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:4250
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:4210
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:4265
 #: src/frontend/worksheet/WorksheetView.cpp:2179
 #, kde-format
 msgid "Failed to write to '%1'. Please check the path."
@@ -15212,7 +15216,7 @@ msgstr "Disponible"
 #: src/frontend/ui/dockwidgets/histogramdock.ui:420
 #: src/frontend/ui/dockwidgets/lollipopplotdock.ui:397
 #: src/frontend/ui/dockwidgets/paretochartdock.ui:266
-#: src/frontend/ui/dockwidgets/xycurvedock.ui:223
+#: src/frontend/ui/dockwidgets/xycurvedock.ui:229
 #: src/frontend/widgets/ValueWidget.cpp:131
 #, kde-format
 msgid "Values"
@@ -15278,8 +15282,8 @@ msgstr "Zone de données"
 #: src/frontend/dockwidgets/CustomPointDock.cpp:144
 #: src/frontend/dockwidgets/ImageDock.cpp:187
 #: src/frontend/dockwidgets/ImageDock.cpp:197
-#: src/frontend/widgets/LabelWidget.cpp:493
-#: src/frontend/widgets/LabelWidget.cpp:504
+#: src/frontend/widgets/LabelWidget.cpp:501
+#: src/frontend/widgets/LabelWidget.cpp:512
 #, kde-format
 msgid "Top"
 msgstr "En haut"
@@ -15293,8 +15297,8 @@ msgstr "En haut"
 #: src/frontend/dockwidgets/CustomPointDock.cpp:146
 #: src/frontend/dockwidgets/ImageDock.cpp:189
 #: src/frontend/dockwidgets/ImageDock.cpp:199
-#: src/frontend/widgets/LabelWidget.cpp:495
-#: src/frontend/widgets/LabelWidget.cpp:506
+#: src/frontend/widgets/LabelWidget.cpp:503
+#: src/frontend/widgets/LabelWidget.cpp:514
 #, kde-format
 msgid "Bottom"
 msgstr "En bas"
@@ -15389,8 +15393,8 @@ msgstr "semi-rempli, grand"
 #: src/frontend/dockwidgets/ImageDock.cpp:182
 #: src/frontend/dockwidgets/ImageDock.cpp:192
 #: src/frontend/widgets/BackgroundWidget.cpp:128
-#: src/frontend/widgets/LabelWidget.cpp:487
-#: src/frontend/widgets/LabelWidget.cpp:499
+#: src/frontend/widgets/LabelWidget.cpp:495
+#: src/frontend/widgets/LabelWidget.cpp:507
 #: src/frontend/widgets/ValueWidget.cpp:138
 #, kde-format
 msgid "Left"
@@ -15406,15 +15410,15 @@ msgstr "À gauche"
 #: src/frontend/dockwidgets/ImageDock.cpp:184
 #: src/frontend/dockwidgets/ImageDock.cpp:194
 #: src/frontend/widgets/BackgroundWidget.cpp:129
-#: src/frontend/widgets/LabelWidget.cpp:489
-#: src/frontend/widgets/LabelWidget.cpp:501
+#: src/frontend/widgets/LabelWidget.cpp:497
+#: src/frontend/widgets/LabelWidget.cpp:509
 #: src/frontend/widgets/ValueWidget.cpp:139
 #, kde-format
 msgid "Right"
 msgstr "À droite"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:272
-#: src/frontend/dockwidgets/XYCurveDock.cpp:454
+#: src/frontend/dockwidgets/XYCurveDock.cpp:475
 #, kde-format
 msgid "Both"
 msgstr "Les deux"
@@ -15651,7 +15655,7 @@ msgstr "%1 axes : modèle « %2 » chargé"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:2118
 #: src/frontend/dockwidgets/BarPlotDock.cpp:410
-#: src/frontend/dockwidgets/BoxPlotDock.cpp:641
+#: src/frontend/dockwidgets/BoxPlotDock.cpp:645
 #: src/frontend/dockwidgets/CartesianPlotDock.cpp:1970
 #: src/frontend/dockwidgets/CartesianPlotLegendDock.cpp:814
 #: src/frontend/dockwidgets/CustomPointDock.cpp:395
@@ -15667,14 +15671,14 @@ msgstr "%1 axes : modèle « %2 » chargé"
 #: src/frontend/dockwidgets/SeasonalDecompositionDock.cpp:648
 #: src/frontend/dockwidgets/SpreadsheetDock.cpp:235
 #: src/frontend/dockwidgets/WorksheetDock.cpp:609
-#: src/frontend/dockwidgets/XYCurveDock.cpp:684
+#: src/frontend/dockwidgets/XYCurveDock.cpp:705
 #, kde-format
 msgid "%1: template \"%2\" loaded"
 msgstr "%1 : modèle « %2 » chargé"
 
 #: src/frontend/dockwidgets/BarPlotDock.cpp:61
 #: src/frontend/dockwidgets/HistogramDock.cpp:76
-#: src/frontend/dockwidgets/XYCurveDock.cpp:73
+#: src/frontend/dockwidgets/XYCurveDock.cpp:82
 #, kde-format
 msgid "Uncertainty Bars"
 msgstr "Barres d'incertitude"
@@ -15695,7 +15699,7 @@ msgid "Stacked 100%"
 msgstr "Empilé à 100 %"
 
 #: src/frontend/dockwidgets/BarPlotDock.cpp:192
-#: src/frontend/dockwidgets/BoxPlotDock.cpp:241
+#: src/frontend/dockwidgets/BoxPlotDock.cpp:245
 #: src/frontend/dockwidgets/LollipopPlotDock.cpp:165
 #, kde-format
 msgid ""
@@ -15779,12 +15783,18 @@ msgstr ""
 
 #: src/frontend/dockwidgets/BoxPlotDock.cpp:236
 #, kde-format
+msgid ""
+"If checked, narrowing of the box around the median (\"notch\") is drawn."
+msgstr ""
+
+#: src/frontend/dockwidgets/BoxPlotDock.cpp:240
+#, kde-format
 msgid "Parameter controlling the range of the inner fences of the box plot."
 msgstr ""
 "Paramètre contrôlant l'intervalle des barrières intérieures du tracé de la "
 "boite."
 
-#: src/frontend/dockwidgets/BoxPlotDock.cpp:245
+#: src/frontend/dockwidgets/BoxPlotDock.cpp:249
 #, kde-format
 msgid ""
 "Specify the factor in percent to control the width of the box relative to "
@@ -15793,26 +15803,26 @@ msgstr ""
 "Spécifier le facteur en pourcentage pour le contrôle de la largeur de la "
 "boite, concernant sa valeur par défaut."
 
-#: src/frontend/dockwidgets/BoxPlotDock.cpp:249
+#: src/frontend/dockwidgets/BoxPlotDock.cpp:253
 #, kde-format
 msgid "Select to modify the properties of the symbol for the mean value."
 msgstr ""
 "Sélectionnez pour modifier les propriétés du symbole pour la valeur moyenne."
 
-#: src/frontend/dockwidgets/BoxPlotDock.cpp:252
+#: src/frontend/dockwidgets/BoxPlotDock.cpp:256
 #, kde-format
 msgid "Select to modify the properties of the symbol for the median value."
 msgstr ""
 "Sélectionnez pour modifier les propriétés du symbole pour la valeur médiane."
 
-#: src/frontend/dockwidgets/BoxPlotDock.cpp:255
+#: src/frontend/dockwidgets/BoxPlotDock.cpp:259
 #, kde-format
 msgid "Select to modify the properties of the symbol for the outlier values."
 msgstr ""
 "Sélectionnez pour modifier les propriétés du symbole pour les valeurs "
 "aberrantes."
 
-#: src/frontend/dockwidgets/BoxPlotDock.cpp:258
+#: src/frontend/dockwidgets/BoxPlotDock.cpp:262
 #, kde-format
 msgid ""
 "Select to modify the properties of the symbol for the \"far out\" values."
@@ -15820,7 +15830,7 @@ msgstr ""
 "Sélectionnez pour modifier les propriétés du symbole pour les valeurs « trop "
 "distantes »."
 
-#: src/frontend/dockwidgets/BoxPlotDock.cpp:261
+#: src/frontend/dockwidgets/BoxPlotDock.cpp:265
 #, kde-format
 msgid ""
 "Select to modify the properties of the symbol for all data values excluding "
@@ -15829,7 +15839,7 @@ msgstr ""
 "Sélectionnez pour modifier les propriétés du symbole pour toutes les valeurs "
 "de données à l'exclusion des valeurs aberrantes et « trop distantes »."
 
-#: src/frontend/dockwidgets/BoxPlotDock.cpp:264
+#: src/frontend/dockwidgets/BoxPlotDock.cpp:268
 #, kde-format
 msgid ""
 "Select to modify the properties of the symbol for the ends of the whiskers."
@@ -15837,7 +15847,7 @@ msgstr ""
 "Sélectionnez pour modifier les propriétés du symbole pour les extrémités des "
 "moustaches."
 
-#: src/frontend/dockwidgets/BoxPlotDock.cpp:267
+#: src/frontend/dockwidgets/BoxPlotDock.cpp:271
 #, kde-format
 msgid ""
 "Activate to randomize the positions of the symbols (\"jittering\"), helpful "
@@ -15850,7 +15860,7 @@ msgstr ""
 #. i18n: ectx: property (text), widget (QLabel, lColumnCount)
 #. i18n: ectx: property (text), widget (QLabel, lVariables)
 #. i18n: ectx: property (text), widget (QLabel, lColumns)
-#: src/frontend/dockwidgets/BoxPlotDock.cpp:276
+#: src/frontend/dockwidgets/BoxPlotDock.cpp:280
 #: src/frontend/dockwidgets/HypothesisTestDock.cpp:374
 #: src/frontend/dockwidgets/HypothesisTestDock.cpp:404
 #: src/frontend/ui/datasources/parquetoptionswidget.ui:80
@@ -15865,7 +15875,7 @@ msgstr "Colonnes :"
 
 #. i18n: ectx: property (text), widget (QLabel, lDataColumn)
 #. i18n: ectx: property (text), widget (QLabel, lColumn)
-#: src/frontend/dockwidgets/BoxPlotDock.cpp:280
+#: src/frontend/dockwidgets/BoxPlotDock.cpp:284
 #: src/frontend/dockwidgets/HypothesisTestDock.cpp:376
 #: src/frontend/dockwidgets/HypothesisTestDock.cpp:406
 #: src/frontend/spreadsheet/GoToDialog.cpp:49
@@ -15875,7 +15885,7 @@ msgstr "Colonnes :"
 msgid "Column:"
 msgstr "Colonne"
 
-#: src/frontend/dockwidgets/BoxPlotDock.cpp:639
+#: src/frontend/dockwidgets/BoxPlotDock.cpp:643
 #, kde-format
 msgid "%1 box plots: template \"%2\" loaded"
 msgstr "%1 tracés en boite : modèle « %2 » chargé"
@@ -15892,9 +15902,9 @@ msgstr "%1 tracés en boite : modèle « %2 » chargé"
 #: src/frontend/dockwidgets/WorksheetDock.cpp:45
 #: src/frontend/dockwidgets/WorksheetDock.cpp:171
 #: src/frontend/widgets/LabelWidget.cpp:112
-#: src/frontend/widgets/LabelWidget.cpp:444
-#: src/frontend/widgets/LabelWidget.cpp:981
-#: src/frontend/widgets/LabelWidget.cpp:1019
+#: src/frontend/widgets/LabelWidget.cpp:452
+#: src/frontend/widgets/LabelWidget.cpp:989
+#: src/frontend/widgets/LabelWidget.cpp:1027
 #, kde-format
 msgid "%v cm"
 msgstr "%v cm"
@@ -15911,9 +15921,9 @@ msgstr "%v cm"
 #: src/frontend/dockwidgets/WorksheetDock.cpp:47
 #: src/frontend/dockwidgets/WorksheetDock.cpp:183
 #: src/frontend/widgets/LabelWidget.cpp:114
-#: src/frontend/widgets/LabelWidget.cpp:452
-#: src/frontend/widgets/LabelWidget.cpp:983
-#: src/frontend/widgets/LabelWidget.cpp:1021
+#: src/frontend/widgets/LabelWidget.cpp:460
+#: src/frontend/widgets/LabelWidget.cpp:991
+#: src/frontend/widgets/LabelWidget.cpp:1029
 #, kde-format
 msgid "%v in"
 msgstr "%v pouces"
@@ -16136,11 +16146,11 @@ msgstr "Ligne principale"
 #: src/frontend/dockwidgets/ImageDock.cpp:193
 #: src/frontend/dockwidgets/ImageDock.cpp:198
 #: src/frontend/ui/dockwidgets/processbehaviorchartdock.ui:362
-#: src/frontend/widgets/LabelWidget.cpp:488
-#: src/frontend/widgets/LabelWidget.cpp:494
-#: src/frontend/widgets/LabelWidget.cpp:500
-#: src/frontend/widgets/LabelWidget.cpp:505
-#: src/frontend/widgets/LabelWidget.cpp:554
+#: src/frontend/widgets/LabelWidget.cpp:496
+#: src/frontend/widgets/LabelWidget.cpp:502
+#: src/frontend/widgets/LabelWidget.cpp:508
+#: src/frontend/widgets/LabelWidget.cpp:513
+#: src/frontend/widgets/LabelWidget.cpp:562
 #: src/frontend/widgets/ValueWidget.cpp:75
 #: src/frontend/widgets/ValueWidget.cpp:76
 #, kde-format
@@ -16149,8 +16159,8 @@ msgstr "Centrer"
 
 #: src/frontend/dockwidgets/CartesianPlotLegendDock.cpp:270
 #: src/frontend/dockwidgets/CartesianPlotLegendDock.cpp:276
-#: src/frontend/widgets/LabelWidget.cpp:490
-#: src/frontend/widgets/LabelWidget.cpp:496
+#: src/frontend/widgets/LabelWidget.cpp:498
+#: src/frontend/widgets/LabelWidget.cpp:504
 #, kde-format
 msgid "Relative to plot"
 msgstr "Relatif vers le tracé"
@@ -16167,9 +16177,9 @@ msgstr ""
 #: src/frontend/dockwidgets/CartesianPlotLegendDock.cpp:369
 #: src/frontend/dockwidgets/CartesianPlotLegendDock.cpp:624
 #: src/frontend/dockwidgets/CartesianPlotLegendDock.cpp:726
-#: src/frontend/widgets/LabelWidget.cpp:977
-#: src/frontend/widgets/LabelWidget.cpp:1271
-#: src/frontend/widgets/LabelWidget.cpp:1431
+#: src/frontend/widgets/LabelWidget.cpp:985
+#: src/frontend/widgets/LabelWidget.cpp:1279
+#: src/frontend/widgets/LabelWidget.cpp:1439
 #, kde-format
 msgctxt "@label:spinbox Suffix for the X position in %"
 msgid "%v%"
@@ -16178,9 +16188,9 @@ msgstr "%v %"
 #: src/frontend/dockwidgets/CartesianPlotLegendDock.cpp:407
 #: src/frontend/dockwidgets/CartesianPlotLegendDock.cpp:630
 #: src/frontend/dockwidgets/CartesianPlotLegendDock.cpp:733
-#: src/frontend/widgets/LabelWidget.cpp:1015
-#: src/frontend/widgets/LabelWidget.cpp:1277
-#: src/frontend/widgets/LabelWidget.cpp:1438
+#: src/frontend/widgets/LabelWidget.cpp:1023
+#: src/frontend/widgets/LabelWidget.cpp:1285
+#: src/frontend/widgets/LabelWidget.cpp:1446
 #, kde-format
 msgctxt "@label:spinbox Suffix for the Y position in %"
 msgid "%v%"
@@ -16660,7 +16670,7 @@ msgstr "Valeur personnalisée pour la bande passante du noyau"
 #: src/frontend/dockwidgets/ProcessBehaviorChartDock.cpp:811
 #: src/frontend/dockwidgets/QQPlotDock.cpp:273
 #: src/frontend/dockwidgets/RunChartDock.cpp:230
-#: src/frontend/dockwidgets/XYCurveDock.cpp:682
+#: src/frontend/dockwidgets/XYCurveDock.cpp:703
 #, kde-format
 msgid "%1 xy-curves: template \"%2\" loaded"
 msgstr "%1 courbes XY : modèle « %2 » chargé"
@@ -16732,7 +16742,7 @@ msgstr ""
 
 #: src/frontend/dockwidgets/NoteDock.cpp:28
 #: src/frontend/notebook/NotebookView.cpp:110
-#: src/frontend/widgets/LabelWidget.cpp:482
+#: src/frontend/widgets/LabelWidget.cpp:490
 #, kde-format
 msgid "Markdown"
 msgstr "Markdown"
@@ -16754,73 +16764,73 @@ msgid "Average"
 msgstr "Moyenne"
 
 #: src/frontend/dockwidgets/ProcessBehaviorChartDock.cpp:235
-#: src/frontend/widgets/LabelWidget.cpp:510
+#: src/frontend/widgets/LabelWidget.cpp:518
 #, kde-format
 msgid "No Border"
 msgstr "Aucune bordure"
 
 #: src/frontend/dockwidgets/ProcessBehaviorChartDock.cpp:236
-#: src/frontend/widgets/LabelWidget.cpp:511
+#: src/frontend/widgets/LabelWidget.cpp:519
 #, kde-format
 msgid "Rectangle"
 msgstr "Rectangle"
 
 #: src/frontend/dockwidgets/ProcessBehaviorChartDock.cpp:237
-#: src/frontend/widgets/LabelWidget.cpp:512
+#: src/frontend/widgets/LabelWidget.cpp:520
 #, kde-format
 msgid "Ellipse"
 msgstr "Ellipse"
 
 #: src/frontend/dockwidgets/ProcessBehaviorChartDock.cpp:238
-#: src/frontend/widgets/LabelWidget.cpp:513
+#: src/frontend/widgets/LabelWidget.cpp:521
 #, kde-format
 msgid "Round sided rectangle"
 msgstr "Rectangles à coins arrondis"
 
 #: src/frontend/dockwidgets/ProcessBehaviorChartDock.cpp:239
-#: src/frontend/widgets/LabelWidget.cpp:514
+#: src/frontend/widgets/LabelWidget.cpp:522
 #, kde-format
 msgid "Round corner rectangle"
 msgstr "Rectangles à coins arrondis"
 
 #: src/frontend/dockwidgets/ProcessBehaviorChartDock.cpp:240
-#: src/frontend/widgets/LabelWidget.cpp:515
+#: src/frontend/widgets/LabelWidget.cpp:523
 #, kde-format
 msgid "Inwards round corner rectangle"
 msgstr "Rectangles à coins arrondis vers l'intérieur"
 
 #: src/frontend/dockwidgets/ProcessBehaviorChartDock.cpp:241
-#: src/frontend/widgets/LabelWidget.cpp:516
+#: src/frontend/widgets/LabelWidget.cpp:524
 #, kde-format
 msgid "Dented border rectangle"
 msgstr "Rectangle à bord dentelé"
 
 #: src/frontend/dockwidgets/ProcessBehaviorChartDock.cpp:242
-#: src/frontend/widgets/LabelWidget.cpp:517
+#: src/frontend/widgets/LabelWidget.cpp:525
 #, kde-format
 msgid "Cuboid"
 msgstr "Cuboïde"
 
 #: src/frontend/dockwidgets/ProcessBehaviorChartDock.cpp:243
-#: src/frontend/widgets/LabelWidget.cpp:518
+#: src/frontend/widgets/LabelWidget.cpp:526
 #, kde-format
 msgid "Up pointing rectangle"
 msgstr "Rectangle avec flèche vers le haut"
 
 #: src/frontend/dockwidgets/ProcessBehaviorChartDock.cpp:244
-#: src/frontend/widgets/LabelWidget.cpp:519
+#: src/frontend/widgets/LabelWidget.cpp:527
 #, kde-format
 msgid "Down pointing rectangle"
 msgstr "Rectangle avec flèche vers le bas"
 
 #: src/frontend/dockwidgets/ProcessBehaviorChartDock.cpp:245
-#: src/frontend/widgets/LabelWidget.cpp:520
+#: src/frontend/widgets/LabelWidget.cpp:528
 #, kde-format
 msgid "Left pointing rectangle"
 msgstr "Rectangle avec flèche vers la gauche"
 
 #: src/frontend/dockwidgets/ProcessBehaviorChartDock.cpp:246
-#: src/frontend/widgets/LabelWidget.cpp:521
+#: src/frontend/widgets/LabelWidget.cpp:529
 #, kde-format
 msgid "Right pointing rectangle"
 msgstr "Rectangle avec flèche vers la droite"
@@ -17315,48 +17325,48 @@ msgstr "État de déconvolution : %1"
 msgid "Correlation status: %1"
 msgstr "État de corrélation : %1"
 
-#: src/frontend/dockwidgets/XYCurveDock.cpp:439
+#: src/frontend/dockwidgets/XYCurveDock.cpp:460
 #, kde-format
 msgid "Horiz. Start"
 msgstr "Début Horiz."
 
-#: src/frontend/dockwidgets/XYCurveDock.cpp:440
+#: src/frontend/dockwidgets/XYCurveDock.cpp:461
 #, kde-format
 msgid "Vert. Start"
 msgstr "Début Vert."
 
-#: src/frontend/dockwidgets/XYCurveDock.cpp:441
+#: src/frontend/dockwidgets/XYCurveDock.cpp:462
 #, kde-format
 msgid "Horiz. Midpoint"
 msgstr "Point central horizontal"
 
-#: src/frontend/dockwidgets/XYCurveDock.cpp:442
+#: src/frontend/dockwidgets/XYCurveDock.cpp:463
 #, kde-format
 msgid "Vert. Midpoint"
 msgstr "Point milieu vert."
 
-#: src/frontend/dockwidgets/XYCurveDock.cpp:443
+#: src/frontend/dockwidgets/XYCurveDock.cpp:464
 #, kde-format
 msgid "2-segments"
 msgstr "2 segments"
 
-#: src/frontend/dockwidgets/XYCurveDock.cpp:444
+#: src/frontend/dockwidgets/XYCurveDock.cpp:465
 #, kde-format
 msgid "3-segments"
 msgstr "3 segments"
 
-#: src/frontend/dockwidgets/XYCurveDock.cpp:447
+#: src/frontend/dockwidgets/XYCurveDock.cpp:468
 #, kde-format
 msgid "Akima-spline (Natural)"
 msgstr "Spline « Akima » (naturelle)"
 
-#: src/frontend/dockwidgets/XYCurveDock.cpp:448
+#: src/frontend/dockwidgets/XYCurveDock.cpp:469
 #, kde-format
 msgid "Akima-spline (Periodic)"
 msgstr "Spline « Akima » (périodique)"
 
-#: src/frontend/dockwidgets/XYCurveDock.cpp:462
-#: src/frontend/dockwidgets/XYCurveDock.cpp:463
+#: src/frontend/dockwidgets/XYCurveDock.cpp:483
+#: src/frontend/dockwidgets/XYCurveDock.cpp:484
 #, kde-format
 msgid ""
 "If checked, connect neighbour points with lines even if there are gaps "
@@ -17365,8 +17375,8 @@ msgstr ""
 "Si cette option est activée, connecte les points voisins avec les lignes, "
 "même s'il y a des écarts (non valables ou masqués) entre eux."
 
-#: src/frontend/dockwidgets/XYCurveDock.cpp:464
-#: src/frontend/dockwidgets/XYCurveDock.cpp:465
+#: src/frontend/dockwidgets/XYCurveDock.cpp:485
+#: src/frontend/dockwidgets/XYCurveDock.cpp:486
 #, kde-format
 msgid ""
 "If checked, connect data points only for strictly increasing values of X"
@@ -18562,7 +18572,7 @@ msgstr ""
 #: src/frontend/ui/dockwidgets/xypiecewiselinearfitcurvedockgeneraltab.ui:220
 #: src/frontend/ui/dockwidgets/xysmoothcurvedockgeneraltab.ui:668
 #: src/frontend/ui/fitsheadereditnewkeywordwidget.ui:27
-#: src/frontend/ui/labelwidget.ui:326
+#: src/frontend/ui/labelwidget.ui:310
 #, kde-format
 msgid "Comment:"
 msgstr "Commentaire :"
@@ -19101,19 +19111,19 @@ msgid "%1: fill matrix with function values"
 msgstr "%1 : remplir la matrice avec les valeurs de la fonction"
 
 #: src/frontend/matrix/MatrixView.cpp:121
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:354
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:355
 #, kde-format
 msgid "Cu&t"
 msgstr "Co&uper"
 
 #: src/frontend/matrix/MatrixView.cpp:122
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:355
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:356
 #, kde-format
 msgid "&Copy"
 msgstr "&Copier"
 
 #: src/frontend/matrix/MatrixView.cpp:123
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:356
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:357
 #, kde-format
 msgid "Past&e"
 msgstr "C&oller"
@@ -19125,7 +19135,7 @@ msgstr "Efface&r la sélection"
 
 #. i18n: ectx: property (text), widget (QPushButton, bSelectAll)
 #: src/frontend/matrix/MatrixView.cpp:125
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:361
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:362
 #: src/frontend/ui/datasources/parquetoptionswidget.ui:102
 #: src/frontend/ui/dockwidgets/statisticsspreadsheetdock.ui:292
 #: src/frontend/worksheet/WorksheetView.cpp:135
@@ -19139,19 +19149,19 @@ msgid "Function Values"
 msgstr "Valeurs de fonction"
 
 #: src/frontend/matrix/MatrixView.cpp:138
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:373
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:374
 #, kde-format
 msgid "Const Values"
 msgstr "Valeurs constantes"
 
 #: src/frontend/matrix/MatrixView.cpp:139
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:401
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:403
 #, kde-format
 msgid "Clear Content"
 msgstr "Effacer le contenu"
 
 #: src/frontend/matrix/MatrixView.cpp:140
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:385
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:387
 #, kde-format
 msgid "&Go to Cell..."
 msgstr "Aller à la &cellule..."
@@ -19238,20 +19248,20 @@ msgid "Clea&r Rows"
 msgstr "Efface&r les lignes"
 
 #: src/frontend/matrix/MatrixView.cpp:247
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:570
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:572
 #: src/frontend/worksheet/ExportWorksheetDialog.cpp:82
 #, kde-format
 msgid "Selection"
 msgstr "Sélection"
 
 #: src/frontend/matrix/MatrixView.cpp:269
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:666
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:668
 #, kde-format
 msgid "Generate Data"
 msgstr "Générer les données"
 
 #: src/frontend/matrix/MatrixView.cpp:274
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:681
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:684
 #, kde-format
 msgid "Manipulate Data"
 msgstr "Manipuler des données"
@@ -19300,7 +19310,7 @@ msgid "%1: cut selected cell(s)"
 msgstr "%1 : couper les cellules sélectionnées"
 
 #: src/frontend/matrix/MatrixView.cpp:710
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:1845
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:1850
 #, kde-format
 msgid "%1: paste from clipboard"
 msgstr "%1 : coller depuis le presse-papiers"
@@ -19379,7 +19389,7 @@ msgstr "Commande"
 #. i18n: ectx: property (text), widget (QLabel, lTex)
 #: src/frontend/notebook/NotebookView.cpp:114
 #: src/frontend/ui/settingsworksheetpage.ui:65
-#: src/frontend/widgets/LabelWidget.cpp:480
+#: src/frontend/widgets/LabelWidget.cpp:488
 #, kde-format
 msgid "LaTeX"
 msgstr "LaTeX"
@@ -19436,19 +19446,19 @@ msgstr "Assistants"
 
 #: src/frontend/notebook/NotebookView.cpp:330
 #: src/frontend/ProjectExplorer.cpp:266
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:600
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:602
 #, kde-format
 msgid "Plot Data"
 msgstr "Tracer les données"
 
 #: src/frontend/notebook/NotebookView.cpp:334
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:632
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:634
 #, kde-format
 msgid "Statistical Analysis"
 msgstr "Analyse statistique"
 
 #: src/frontend/notebook/NotebookView.cpp:335
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:633
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:635
 #, kde-format
 msgid "Hypothesis Test"
 msgstr "Test d'hypothèses"
@@ -19474,7 +19484,7 @@ msgid "Ready"
 msgstr "Prêt"
 
 #: src/frontend/notebook/NotebookView.cpp:419
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:915
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:919
 #, kde-format
 msgid "Hypothesis Test for %1"
 msgstr "Test d'hypothèse pour %1"
@@ -19593,7 +19603,7 @@ msgid "Search/Filter Options"
 msgstr "Options de recherche / filtrage"
 
 #: src/frontend/ProjectExplorer.cpp:305 src/frontend/ProjectExplorer.cpp:463
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:1056
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:1060
 #, kde-format
 msgid "Columns"
 msgstr "Colonnes"
@@ -20399,7 +20409,7 @@ msgid "Does Not Contain"
 msgstr "Ne contient pas"
 
 #: src/frontend/spreadsheet/DropValuesDialog.cpp:72
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:357
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:358
 #, kde-format
 msgid "&Mask"
 msgstr "&Masque"
@@ -20954,6 +20964,77 @@ msgid_plural "%1: fill columns with non-uniform random numbers"
 msgstr[0] "%1 : remplir la colonne avec des nombres aléatoires non-uniformes"
 msgstr[1] "%1 : remplir les colonnes avec des nombres aléatoires non-uniformes"
 
+#: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:46
+#: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:47
+#, kde-format
+msgctxt "@label:spinbox"
+msgid "%v time"
+msgid_plural "%v times"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:49
+#, kde-format
+msgid ""
+"Number of times every value is repeated, e.g. the values a, b, c replicated "
+"two times result in a, a, b, b, c, c."
+msgstr ""
+
+#: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:53
+#, kde-format
+msgid ""
+"Number of times the whole sequence of values is repeated, e.g. the values a, "
+"b, c replicated two times result in a, b, c, a, b, c."
+msgstr ""
+
+#: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:60
+#, fuzzy, kde-format
+#| msgid "&Replace"
+msgid "&Replicate"
+msgstr "&Remplacer"
+
+#: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:61
+#, fuzzy, kde-format
+#| msgid "Sample values in the selected spreadsheet columns"
+msgid "Replicate the values in the selected spreadsheet columns"
+msgstr ""
+"Les valeurs d'échantillon dans des colonnes spécifiques de la feuille de "
+"calcul"
+
+#: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:62
+#, fuzzy, kde-format
+#| msgctxt "@title:window"
+#| msgid "Sample Values"
+msgctxt "@title:window"
+msgid "Replicate Values"
+msgstr "Échantillonner les valeurs"
+
+#: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:190
+#, kde-format
+msgid ""
+"The number of replicated values (%1) is too large. Please reduce the number "
+"of replications."
+msgstr ""
+
+#: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:191
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:377
+#, fuzzy, kde-format
+#| msgid "Sample Values"
+msgid "Replicate Values"
+msgstr "Échantillonner les valeurs"
+
+#: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:207
+#, fuzzy, kde-format
+#| msgid "%1: replace values"
+msgid "%1: replicate values"
+msgstr "%1 : remplacer les valeurs"
+
+#: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:210
+#, fuzzy, kde-format
+#| msgid "Flatten of %1"
+msgid "Replicate of %1"
+msgstr "Aplatir de %1"
+
 #: src/frontend/spreadsheet/RescaleDialog.cpp:31
 #, kde-format
 msgctxt "@title:window"
@@ -21237,24 +21318,24 @@ msgstr "Trier les colonnes sélectionnées"
 msgid "Sort"
 msgstr "Trier"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:129
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:134
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:130
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:135
 #, fuzzy, kde-format
 #| msgid "Zoom View"
 msgid "Zoom level"
 msgstr "Affichage en zoom"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:358
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:359
 #, kde-format
 msgid "&Unmask"
 msgstr "&Démasquer"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:359
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:360
 #, kde-format
 msgid "&Reverse"
 msgstr "Inverse&r"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:360
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:361
 #, kde-format
 msgid "Clea&r Content"
 msgstr "Efface&r le contenu"
@@ -21262,403 +21343,403 @@ msgstr "Efface&r le contenu"
 #. i18n("Assign &Formula"), this);
 #. action_recalculate = new QAction(QIcon::fromTheme(QString()), i18n("Recalculate"), this);
 #. action_fill_sel_row_numbers = new QAction(QIcon::fromTheme(QString()), i18n("Row Numbers"), this);
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:368
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:369
 #, kde-format
 msgid "Row Numbers"
 msgstr "Numéros de ligne"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:369
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:370
 #, kde-format
 msgid "Uniform Random Values"
 msgstr "Valeurs aléatoires uniformes"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:370
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:371
 #, kde-format
 msgid "Random Values"
 msgstr "Valeurs aléatoires"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:371
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:372
 #, kde-format
 msgid "Equidistant Values"
 msgstr "Valeurs équidistantes"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:372
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:373
 #, kde-format
 msgid "Equidistant Date&Time Values"
 msgstr "Valeurs de dates et de d'heures équidistantes"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:375
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:376
 #, kde-format
 msgid "Sample Values"
 msgstr "Échantillonner les valeurs"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:376
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:378
 #, kde-format
 msgid "Flatten Columns"
 msgstr "Aplatir les colonnes"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:379
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:1165
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:1571
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:381
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:1169
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:1575
 #, kde-format
 msgid "Show Comments"
 msgstr "Afficher les commentaires"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:380
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:1176
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:1576
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:382
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:1180
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:1580
 #, kde-format
 msgid "Show Sparklines"
 msgstr "Afficher les sparklines"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:382
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:384
 #, kde-format
 msgid "Clear Spreadsheet"
 msgstr "Effacer la feuille de calcul"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:383
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:385
 #, kde-format
 msgid "Clear Masks"
 msgstr "Effacer les masques"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:384
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:386
 #, kde-format
 msgid "Transpose"
 msgstr "Transposer"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:386
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:388
 #, kde-format
 msgid "&Search"
 msgstr "&Rechercher"
 
 #. i18n: ectx: property (text), widget (QPushButton, bReplaceNext)
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:388
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:390
 #: src/frontend/ui/spreadsheet/searchreplacewidget.ui:225
 #, kde-format
 msgid "&Replace"
 msgstr "&Remplacer"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:390
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:536
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:392
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:538
 #, kde-format
 msgid "Column Statistics..."
 msgstr "Statistiques de la colonne..."
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:392
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:394
 #, fuzzy, kde-format
 #| msgid "Column Statistics Spreadsheet"
 msgid "Columns Statistics Spreadsheet"
 msgstr "Feuille de calcul de statistiques de colonne"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:398
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:400
 #, kde-format
 msgid "Insert Multiple Columns Left"
 msgstr "Insérer plusieurs colonnes à gauche"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:399
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:401
 #, kde-format
 msgid "Insert Multiple Columns Right"
 msgstr "Insérer plusieurs colonnes à droite"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:402
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:1677
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:404
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:1681
 #, kde-format
 msgid "Freeze Column"
 msgstr "Geler la colonne"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:437
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:439
 #, kde-format
 msgid "Add"
 msgstr "Ajouter"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:439
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:441
 #, kde-format
 msgid "Subtract"
 msgstr "Soustraire"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:441
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:443
 #, kde-format
 msgid "Multiply"
 msgstr "Multiplier"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:443
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:445
 #, kde-format
 msgid "Divide"
 msgstr "Diviser"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:445
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:447
 #, kde-format
 msgid "Drop Values"
 msgstr "Ignorer des valeurs"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:446
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:448
 #, kde-format
 msgid "Mask Values"
 msgstr "Masquer des valeurs"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:448
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:450
 #, kde-format
 msgid "Reverse"
 msgstr "Inverser"
 
 #. i18n("Join"), this);
 #. algorithms - baseline subtraction, outliar removal, etc.
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:452
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:454
 #, kde-format
 msgid "Subtract Baseline"
 msgstr "Soustraire la référence"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:458
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:460
 #, kde-format
 msgid "Divide by Sum"
 msgstr "Diviser par la somme"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:461
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:463
 #, kde-format
 msgid "Divide by Min"
 msgstr "Diviser par le minima"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:464
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:466
 #, kde-format
 msgid "Divide by Max"
 msgstr "Diviser par le maxima"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:467
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:469
 #, kde-format
 msgid "Divide by Count"
 msgstr "Diviser par numéro"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:470
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:472
 #, kde-format
 msgid "Divide by Mean"
 msgstr "Diviser par la moyenne"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:473
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:475
 #, kde-format
 msgid "Divide by Median"
 msgstr "Diviser par le milieu"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:476
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:478
 #, kde-format
 msgid "Divide by Mode"
 msgstr "Diviser par le mode"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:479
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:481
 #, kde-format
 msgid "Divide by Range"
 msgstr "Diviser par intervalle"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:482
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:484
 #, kde-format
 msgid "Divide by SD"
 msgstr "Diviser par « SD »"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:485
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:487
 #, kde-format
 msgid "Divide by MAD"
 msgstr "Diviser par « MAD »"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:488
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:490
 #, kde-format
 msgid "Divide by IQR"
 msgstr "Diviser par « IQR »"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:491
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:493
 #, kde-format
 msgid "(x-Mean)/SD"
 msgstr "(x-Moyenne) / SD"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:494
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:496
 #, kde-format
 msgid "(x-Median)/MAD"
 msgstr "(x-Médiane) / MAD"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:497
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:499
 #, kde-format
 msgid "(x-Median)/IQR"
 msgstr "(x-Médiane) / IQR"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:500
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:502
 #, kde-format
 msgid "Rescale to [a, b]"
 msgstr "Réaliser à [a, b]"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:539
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:541
 #, kde-format
 msgid "Heatmap"
 msgstr "Heatmap"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:545
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:547
 #, kde-format
 msgid "Insert Multiple Rows Above"
 msgstr "Insérer plusieurs lignes au-dessus"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:546
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:548
 #, kde-format
 msgid "Insert Multiple Rows Below"
 msgstr "Insérer plusieurs lignes au-dessous"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:548
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:550
 #, kde-format
 msgid "Delete Rows With Missing Values"
 msgstr "Supprimer les lignes ayant des valeurs absentes"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:549
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:551
 #, kde-format
 msgid "Mask Rows With Missing Values"
 msgstr "Masquer les lignes ayant des valeurs absentes"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:550
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:552
 #, kde-format
 msgid "Row Statisti&cs"
 msgstr "Statistiques de la ligne"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:558
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:2348
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:560
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:2353
 #, kde-format
 msgid "Seasonal Decomposition"
 msgstr "Décomposition saisonnière"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:604
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:606
 #, kde-format
 msgid "Conditional Formatting"
 msgstr "Formatage conditionnel"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:619
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:621
 #, kde-format
 msgctxt "Curve fitting"
 msgid "Fit Distribution"
 msgstr "Ajuster à la distribution"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:624
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:626
 #, kde-format
 msgid "Analyze and Plot Data"
 msgstr "Analyser et tracer les données"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:639
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:641
 #, kde-format
 msgid "Time Series Analysis"
 msgstr "Analyse temporelle de série"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:648
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:650
 #, kde-format
 msgid "Set Column As"
 msgstr "Définir la colonne comme"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:717
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:720
 #, kde-format
 msgid "Normalize"
 msgstr "Normaliser"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:740
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:743
 #, kde-format
 msgid "Ladder of Powers"
 msgstr "Échelle de puissance"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:1163
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:1569
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:1167
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:1573
 #, kde-format
 msgid "Hide Comments"
 msgstr "Cacher les commentaires"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:1174
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:1574
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:1178
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:1578
 #, kde-format
 msgid "Hide Sparklines"
 msgstr "Masquer les sparklines"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:1681
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:1685
 #, kde-format
 msgid "Unfreeze Column"
 msgstr "Libérer la colonne"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:1957
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:1962
 #, fuzzy, kde-format
 #| msgid "Import as:"
 msgid "Import Headers"
 msgstr "Importer en tant que :"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:1958
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:1963
 #, kde-format
 msgid "Do you want to use the first row as column headers?"
 msgstr ""
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:2121
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:2126
 #, kde-format
 msgid "Not enough memory to finalize this operation."
 msgstr "Pas assez de mémoire pour terminer cette opération."
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:2135
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:2140
 #, kde-format
 msgid "%1: mask selected cells"
 msgstr "%1 : masquer les cellules sélectionnées"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:2182
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:2187
 #, kde-format
 msgid "%1: unmask selected cells"
 msgstr "%1 : démasquer les cellules sélectionnées"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:2356
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:2367
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:2361
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:2372
 #, kde-format
 msgid "Seasonal Decomposition for %1"
 msgstr "Décomposition saisonnière pour %1"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:2388
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:2393
 #, kde-format
 msgid "%1: fill cells with row numbers"
 msgstr "%1 : remplir les cellules avec les numéros de ligne"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:2452
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:2457
 #, kde-format
 msgid "%1: fill column with row numbers"
 msgid_plural "%1: fill columns with row numbers"
 msgstr[0] "%1 : remplir la colonne avec les numéros de ligne"
 msgstr[1] "%1 : remplir les colonnes avec les numéros de ligne"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:2495
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:2500
 #, kde-format
 msgid "%1: fill cells with random values"
 msgstr "%1 : remplir les cellules avec des valeurs aléatoires"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:2620
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:2625
 #, kde-format
 msgid "%1: fill cells with const values"
 msgstr "%1 : remplir les cellules avec des valeurs constantes"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:2630
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:2651
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:2668
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:2684
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:2635
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:2656
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:2673
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:2689
 #, kde-format
 msgid "Fill the selection with constant value"
 msgstr "Remplir la sélection avec une valeur constante"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:2763
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:2801
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:2768
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:2806
 #, kde-format
 msgid "Insert empty columns"
 msgstr "Insérer des colonnes vides"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:2764
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:2802
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:2769
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:2807
 #, kde-format
 msgid "Enter the number of columns to insert"
 msgstr "Saisir le nombre de colonnes à insérer"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:2835
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:2840
 #, kde-format
 msgid "%1: remove selected columns"
 msgstr "%1 : supprimer les colonnes sélectionnées"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:2932
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:2937
 #, kde-format
 msgid "%1: reverse column"
 msgid_plural "%1: reverse columns"
 msgstr[0] "%1 : inverser une colonne"
 msgstr[1] "%1 : inverser les colonnes"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3004
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3019
 #, kde-format
 msgid ""
 "The selected columns have different data types and cannot be flattened "
@@ -21667,234 +21748,234 @@ msgstr ""
 "Les colonnes sélectionnées ont des types différents de données et ne peuvent "
 "être mises à plat pour cette raison."
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3018
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3033
 #, kde-format
 msgid "The spreadsheet has %1 rows. Do you really want to transpose it?"
 msgstr ""
 "La feuille de calcule possède %1 lignes. Voulez-vous vraiment la transposer ?"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3019
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3034
 #, kde-format
 msgid "Transpose Spreadsheet"
 msgstr "Transposer la feuille de calcul"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3055
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3070
 #, kde-format
 msgid "%1: normalize columns"
 msgstr "%1 : normaliser les colonnes"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3075
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3090
 #, kde-format
 msgid "Sum = 0"
 msgstr "Somme = 0"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3086
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3101
 #, kde-format
 msgid "Min = 0"
 msgstr "Min = 0"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3097
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3112
 #, kde-format
 msgid "Max = 0"
 msgstr "Max = 0"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3108
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3123
 #, kde-format
 msgid "Count = 0"
 msgstr "Compteur = 0"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3119
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3134
 #, kde-format
 msgid "Mean = 0"
 msgstr "Moyenne = 0"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3130
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3145
 #, kde-format
 msgid "Median = 0"
 msgstr "Médiane = 0"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3142
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3157
 #, kde-format
 msgid "Mode = 0"
 msgstr "Mode = 0"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3144
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3159
 #, kde-format
 msgid "'Mode not defined'"
 msgstr "« Mode non défini »"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3155
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3170
 #, kde-format
 msgid "Range = 0"
 msgstr "Intervalle = 0"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3166
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3200
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3181
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3215
 #, kde-format
 msgid "SD = 0"
 msgstr "Écart-type = 0"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3177
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3212
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3192
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3227
 #, kde-format
 msgid "MAD = 0"
 msgstr "MAD = 0"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3188
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3224
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3203
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3239
 #, kde-format
 msgid "IQR = 0"
 msgstr "IQR = 0"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3236
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3251
 #, kde-format
 msgid "Max - Min = 0"
 msgstr "Max - Min = 0"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3255
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3270
 #, kde-format
 msgid "Normalization not possible"
 msgstr "Normalisation impossible"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3267
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3282
 #, kde-format
 msgid "%1: power transform columns"
 msgstr "%1 : faire fonctionner les colonnes de transformation"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3383
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3398
 #, kde-format
 msgid "%1: column statistics"
 msgstr "%1 : statistiques de la colonne"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3414
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3429
 #, kde-format
 msgid "Selection in %1"
 msgstr "Sélection dans %1"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3457
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3472
 #, kde-format
 msgid "%1: row statistics"
 msgstr "%1 : statistiques de la ligne"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3467
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3482
 #, kde-format
 msgid "Row %1"
 msgstr "Ligne %1"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3492
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3528
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3507
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3543
 #, kde-format
 msgid "Insert multiple rows"
 msgstr "Insérer des colonnes multiples"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3493
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3529
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3508
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3544
 #, kde-format
 msgid "Enter the number of rows to insert"
 msgstr "Saisissez le nombre de lignes à insérer"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3564
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3579
 #, kde-format
 msgid "%1: remove selected rows"
 msgstr "%1 : supprimer les lignes sélectionnés"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3619
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3634
 #, kde-format
 msgid "%1: clear selected cells"
 msgstr "%1 : effacer les cellules sélectionnées"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3887
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3902
 #, kde-format
 msgid "Selected 1: %1 rows, %2 columns"
 msgstr "Sélection 1 : %1 lignes, %2 colonnes "
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3896
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3911
 #, kde-format
 msgid "Selected: %1 cells"
 msgstr "Sélection : %1 cellules"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3915
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3930
 #, kde-format
 msgid "row"
 msgid_plural "rows"
 msgstr[0] "Ligne"
 msgstr[1] "Flèche"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3916
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3931
 #, kde-format
 msgid "column"
 msgid_plural "columns"
 msgstr[0] "Colonne"
 msgstr[1] "Colonnes"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3917
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3932
 #, kde-format
 msgid "cells"
 msgstr "Cellules"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3918
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3933
 #, kde-format
 msgid "masked value"
 msgstr "Valeurs masquées"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3918
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3933
 #, kde-format
 msgid "masked values"
 msgstr "Valeurs masquées"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3919
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3934
 #, kde-format
 msgid "missing value"
 msgstr "Valeur manquante"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3919
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3934
 #, kde-format
 msgid "missing values"
 msgstr "Valeurs manquantes"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3920
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3935
 #, kde-format
 msgid " , "
 msgstr " , "
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3920
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3921
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3935
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3936
 #, kde-format
 msgid "%1"
 msgstr "%1"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3921
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3936
 #, kde-format
 msgid ", "
 msgstr ", "
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3925
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3940
 #, kde-format
 msgid "Selected: %1 %2, %3 %4%5 %6 %7 %8"
 msgstr "Sélectionné : %1 %2, %3 %4 %5 %6 %7 %8"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3935
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3950
 #, kde-format
 msgid "Selected: %1 %2%3 %4 %5 %6"
 msgstr "Sélectionné : %1 %2 %3 %4 %5 %6"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:4014
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:4029
 #, kde-format
 msgctxt "@title:window"
 msgid "Print Spreadsheet"
 msgstr "Imprimer la feuille de calcul"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:4629
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:4644
 #, kde-format
 msgid "Couldn't create the SQLite database %1."
 msgstr "Impossible de créer la base de données « SQL » %1."
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:4661
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:4676
 #, kde-format
 msgid "Failed to create table in the SQLite database %1."
 msgstr "Impossible de créer une table dans la base de données « SQLite » %1."
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:4739
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:4754
 #, kde-format
 msgid "Failed to insert values into the table."
 msgstr "Impossible d'insérer les valeurs dans la table."
@@ -22231,7 +22312,7 @@ msgstr "Type d'erreur en Y :"
 #: src/frontend/ui/dockwidgets/xylinesimplificationcurvedockgeneraltab.ui:356
 #: src/frontend/ui/dockwidgets/xypiecewiselinearfitcurvedockgeneraltab.ui:63
 #: src/frontend/ui/dockwidgets/xysmoothcurvedockgeneraltab.ui:454
-#: src/frontend/ui/labelwidget.ui:222
+#: src/frontend/ui/labelwidget.ui:206
 #, kde-format
 msgid "Name:"
 msgstr "Nom :"
@@ -22259,7 +22340,7 @@ msgstr "Symboles"
 #: src/frontend/ui/datapickercurvewidget.ui:191
 #: src/frontend/ui/dockwidgets/barplotdock.ui:428
 #: src/frontend/ui/dockwidgets/histogramdock.ui:445
-#: src/frontend/ui/dockwidgets/xycurvedock.ui:248
+#: src/frontend/ui/dockwidgets/xycurvedock.ui:254
 #, kde-format
 msgid "Error Bars"
 msgstr "Barres d'erreurs"
@@ -22280,8 +22361,8 @@ msgstr "Barres d'erreurs"
 #: src/frontend/ui/dockwidgets/cartesianplotdock.ui:1086
 #: src/frontend/ui/dockwidgets/cartesianplotdock.ui:1211
 #: src/frontend/ui/dockwidgets/linewidget.ui:78
-#: src/frontend/ui/symbolwidget.ui:45 src/frontend/ui/symbolwidget.ui:201
-#: src/frontend/ui/symbolwidget.ui:257 src/frontend/worksheet/GridDialog.cpp:41
+#: src/frontend/ui/symbolwidget.ui:44 src/frontend/ui/symbolwidget.ui:196
+#: src/frontend/ui/symbolwidget.ui:251 src/frontend/worksheet/GridDialog.cpp:41
 #, kde-format
 msgid "Style:"
 msgstr "Style : "
@@ -22299,7 +22380,7 @@ msgstr "Style : "
 #: src/frontend/ui/dockwidgets/cartesianplotlegenddock.ui:303
 #: src/frontend/ui/dockwidgets/linewidget.ui:92
 #: src/frontend/ui/dockwidgets/valuewidget.ui:320
-#: src/frontend/ui/symbolwidget.ui:211 src/frontend/ui/symbolwidget.ui:267
+#: src/frontend/ui/symbolwidget.ui:206 src/frontend/ui/symbolwidget.ui:261
 #: src/frontend/widgets/BackgroundWidget.cpp:218
 #: src/frontend/widgets/BackgroundWidget.cpp:242
 #: src/frontend/widgets/BackgroundWidget.cpp:273
@@ -22318,7 +22399,7 @@ msgstr "Couleur : "
 #: src/frontend/ui/dockwidgets/axisdock.ui:543
 #: src/frontend/ui/dockwidgets/boxplotdock.ui:681
 #: src/frontend/ui/dockwidgets/worksheetdock.ui:183
-#: src/frontend/ui/labelwidget.ui:339 src/frontend/ui/symbolwidget.ui:78
+#: src/frontend/ui/labelwidget.ui:323 src/frontend/ui/symbolwidget.ui:77
 #, kde-format
 msgid "Size:"
 msgstr "Taille : "
@@ -22483,9 +22564,9 @@ msgstr "Taille : "
 #: src/frontend/ui/dockwidgets/xybaselinecorrectioncurvedockgeneraltab.ui:346
 #: src/frontend/ui/dockwidgets/xyconvolutioncurvedockgeneraltab.ui:235
 #: src/frontend/ui/dockwidgets/xycorrelationcurvedockgeneraltab.ui:77
-#: src/frontend/ui/dockwidgets/xycurvedock.ui:355
-#: src/frontend/ui/dockwidgets/xycurvedock.ui:371
-#: src/frontend/ui/dockwidgets/xycurvedock.ui:387
+#: src/frontend/ui/dockwidgets/xycurvedock.ui:361
+#: src/frontend/ui/dockwidgets/xycurvedock.ui:377
+#: src/frontend/ui/dockwidgets/xycurvedock.ui:393
 #: src/frontend/ui/dockwidgets/xyfourierfiltercurvedockgeneraltab.ui:202
 #: src/frontend/ui/dockwidgets/xyfourierfiltercurvedockgeneraltab.ui:340
 #: src/frontend/ui/dockwidgets/xyinterpolationcurvedockgeneraltab.ui:320
@@ -22497,10 +22578,10 @@ msgstr "Taille : "
 #: src/frontend/ui/dockwidgets/xysmoothcurvedockgeneraltab.ui:222
 #: src/frontend/ui/dockwidgets/xysmoothcurvedockgeneraltab.ui:257
 #: src/frontend/ui/fitoptionswidget.ui:119 src/frontend/ui/labelwidget.ui:126
-#: src/frontend/ui/labelwidget.ui:181 src/frontend/ui/labelwidget.ui:212
-#: src/frontend/ui/labelwidget.ui:352 src/frontend/ui/labelwidget.ui:399
-#: src/frontend/ui/labelwidget.ui:665 src/frontend/ui/symbolwidget.ui:310
-#: src/frontend/ui/symbolwidget.ui:329
+#: src/frontend/ui/labelwidget.ui:181 src/frontend/ui/labelwidget.ui:196
+#: src/frontend/ui/labelwidget.ui:336 src/frontend/ui/labelwidget.ui:383
+#: src/frontend/ui/labelwidget.ui:649 src/frontend/ui/symbolwidget.ui:304
+#: src/frontend/ui/symbolwidget.ui:323
 #, kde-format
 msgid "Spinbox for numbers."
 msgstr "Boite à cocher pour les nombres."
@@ -22539,8 +22620,8 @@ msgstr "Boite à cocher pour les nombres."
 #: src/frontend/ui/dockwidgets/kdeplotdock.ui:455
 #: src/frontend/ui/dockwidgets/linewidget.ui:146
 #: src/frontend/ui/dockwidgets/valuewidget.ui:356
-#: src/frontend/ui/labelwidget.ui:129 src/frontend/ui/labelwidget.ui:355
-#: src/frontend/ui/symbolwidget.ui:313 src/frontend/ui/symbolwidget.ui:332
+#: src/frontend/ui/labelwidget.ui:129 src/frontend/ui/labelwidget.ui:339
+#: src/frontend/ui/symbolwidget.ui:307 src/frontend/ui/symbolwidget.ui:326
 #, kde-format
 msgid " pt"
 msgstr " pt"
@@ -22600,7 +22681,7 @@ msgstr "x + y + z ="
 #: src/frontend/ui/dockwidgets/cartesianplotlegenddock.ui:357
 #: src/frontend/ui/dockwidgets/imagedock.ui:87
 #: src/frontend/ui/dockwidgets/valuewidget.ui:108
-#: src/frontend/ui/labelwidget.ui:655 src/frontend/ui/symbolwidget.ui:85
+#: src/frontend/ui/labelwidget.ui:639 src/frontend/ui/symbolwidget.ui:84
 #, kde-format
 msgid "Rotation:"
 msgstr "Rotation :"
@@ -22619,7 +22700,7 @@ msgstr "Segments"
 #: src/frontend/ui/dockwidgets/cartesianplotlegenddock.ui:68
 #: src/frontend/ui/dockwidgets/imagedock.ui:390
 #: src/frontend/ui/dockwidgets/valuewidget.ui:121
-#: src/frontend/ui/labelwidget.ui:603 src/frontend/ui/symbolwidget.ui:101
+#: src/frontend/ui/labelwidget.ui:587 src/frontend/ui/symbolwidget.ui:100
 #, kde-format
 msgid "°"
 msgstr "°"
@@ -22740,7 +22821,7 @@ msgstr "Emplacement relatif"
 #: src/frontend/ui/dockwidgets/worksheetdock.ui:305
 #: src/frontend/ui/dockwidgets/xyconvolutioncurvedockgeneraltab.ui:194
 #: src/frontend/ui/dockwidgets/xycorrelationcurvedockgeneraltab.ui:116
-#: src/frontend/ui/dockwidgets/xycurvedock.ui:42
+#: src/frontend/ui/dockwidgets/xycurvedock.ui:48
 #: src/frontend/ui/dockwidgets/xyequationcurvedockgeneraltab.ui:289
 #: src/frontend/ui/dockwidgets/xyfourierfiltercurvedockgeneraltab.ui:299
 #: src/frontend/ui/dockwidgets/xyinterpolationcurvedockgeneraltab.ui:433
@@ -22788,7 +22869,7 @@ msgstr "Intensité :"
 #: src/frontend/ui/dockwidgets/custompointdock.ui:290
 #: src/frontend/ui/dockwidgets/imagedock.ui:133
 #: src/frontend/ui/dockwidgets/imagedock.ui:313
-#: src/frontend/ui/labelwidget.ui:383 src/frontend/ui/labelwidget.ui:619
+#: src/frontend/ui/labelwidget.ui:367 src/frontend/ui/labelwidget.ui:603
 #, kde-format
 msgid "Vertical position relative to label's parent"
 msgstr "Position verticale par rapport au parent de l'étiquette"
@@ -22988,6 +23069,7 @@ msgstr "Créer une colonne d'index"
 #. i18n: ectx: property (windowTitle), widget (QWidget, ScriptEditorWidget)
 #. i18n: ectx: property (windowTitle), widget (QWidget, SampleValuesWidget)
 #. i18n: ectx: property (windowTitle), widget (QWidget, FlattenColumnsWidget)
+#. i18n: ectx: property (windowTitle), widget (QWidget, ReplicateValuesWidget)
 #. i18n: ectx: property (windowTitle), widget (QWidget, SearchReplaceWidget)
 #. i18n: ectx: property (windowTitle), widget (QWidget, SettingsScriptingPage)
 #. i18n: ectx: property (windowTitle), widget (QWidget, BackgroundWidget)
@@ -23022,6 +23104,7 @@ msgstr "Créer une colonne d'index"
 #: src/frontend/ui/settingsnotebookpage.ui:14
 #: src/frontend/ui/settingsscriptingpage.ui:14
 #: src/frontend/ui/spreadsheet/flattencolumnswidget.ui:14
+#: src/frontend/ui/spreadsheet/replicatevalueswidget.ui:18
 #: src/frontend/ui/spreadsheet/samplevalueswidget.ui:14
 #: src/frontend/ui/spreadsheet/searchreplacewidget.ui:14
 #: src/frontend/ui/worksheet/worksheetpreviewwidget.ui:14
@@ -23899,7 +23982,7 @@ msgstr "Intervalle :"
 #: src/frontend/ui/dockwidgets/referencelinedock.ui:160
 #: src/frontend/ui/dockwidgets/referencerangedock.ui:173
 #: src/frontend/ui/dockwidgets/worksheetdock.ui:107
-#: src/frontend/ui/dockwidgets/xycurvedock.ui:317
+#: src/frontend/ui/dockwidgets/xycurvedock.ui:323
 #, kde-format
 msgid "Orientation:"
 msgstr "Orientation :"
@@ -23919,7 +24002,7 @@ msgstr "Flèche"
 #: src/frontend/ui/dockwidgets/imagedock.ui:462
 #: src/frontend/ui/dockwidgets/linewidget.ui:105
 #: src/frontend/ui/dockwidgets/valuewidget.ui:150
-#: src/frontend/ui/symbolwidget.ui:133
+#: src/frontend/ui/symbolwidget.ui:132
 #, kde-format
 msgid ""
 "The opacity ranges from 0 to 100, where 0 is fully transparent and 100 is "
@@ -24041,7 +24124,7 @@ msgstr ""
 #: src/frontend/ui/dockwidgets/boxplotdock.ui:816
 #: src/frontend/ui/dockwidgets/histogramdock.ui:457
 #: src/frontend/ui/dockwidgets/kdeplotdock.ui:372
-#: src/frontend/ui/dockwidgets/xycurvedock.ui:296
+#: src/frontend/ui/dockwidgets/xycurvedock.ui:302
 #, kde-format
 msgid "Length:"
 msgstr "Longueur :"
@@ -24115,7 +24198,7 @@ msgstr "Position"
 #: src/frontend/ui/dockwidgets/notedock.ui:75
 #: src/frontend/ui/dockwidgets/processbehaviorchartdock.ui:551
 #: src/frontend/ui/dockwidgets/valuewidget.ui:310
-#: src/frontend/ui/labelwidget.ui:629
+#: src/frontend/ui/labelwidget.ui:613
 #, kde-format
 msgid "Font:"
 msgstr "Police :"
@@ -24136,7 +24219,7 @@ msgstr "Suffixe : "
 #: src/frontend/ui/dockwidgets/cartesianplotdock.ui:1519
 #: src/frontend/ui/dockwidgets/histogramdock.ui:519
 #: src/frontend/ui/dockwidgets/kdeplotdock.ui:436
-#: src/frontend/ui/dockwidgets/xycurvedock.ui:303
+#: src/frontend/ui/dockwidgets/xycurvedock.ui:309
 #, kde-format
 msgid "Offset:"
 msgstr "Décalage : "
@@ -24148,7 +24231,7 @@ msgstr "Décalage : "
 #: src/frontend/ui/dockwidgets/imagedock.ui:126
 #: src/frontend/ui/dockwidgets/linewidget.ui:127
 #: src/frontend/ui/dockwidgets/valuewidget.ui:137
-#: src/frontend/ui/symbolwidget.ui:120 src/frontend/worksheet/GridDialog.cpp:73
+#: src/frontend/ui/symbolwidget.ui:119 src/frontend/worksheet/GridDialog.cpp:73
 #, kde-format
 msgid "Opacity:"
 msgstr "Opacité :"
@@ -24180,7 +24263,7 @@ msgstr "Format :"
 #: src/frontend/ui/dockwidgets/imagedock.ui:465
 #: src/frontend/ui/dockwidgets/linewidget.ui:108
 #: src/frontend/ui/dockwidgets/valuewidget.ui:153
-#: src/frontend/ui/symbolwidget.ui:136 src/frontend/worksheet/GridDialog.cpp:81
+#: src/frontend/ui/symbolwidget.ui:135 src/frontend/worksheet/GridDialog.cpp:81
 #, no-c-format, kde-format
 msgid " %"
 msgstr " % "
@@ -24236,7 +24319,7 @@ msgstr "Grille principale"
 #: src/frontend/ui/dockwidgets/histogramdock.ui:493
 #: src/frontend/ui/dockwidgets/kdeplotdock.ui:336
 #: src/frontend/ui/dockwidgets/processbehaviorchartdock.ui:641
-#: src/frontend/ui/dockwidgets/xycurvedock.ui:273
+#: src/frontend/ui/dockwidgets/xycurvedock.ui:279
 #: src/frontend/ui/mqttwillsettingswidget.ui:346
 #, kde-format
 msgid "Enabled:"
@@ -24313,7 +24396,7 @@ msgstr "Données :"
 #: src/frontend/ui/dockwidgets/custompointdock.ui:277
 #: src/frontend/ui/dockwidgets/custompointdock.ui:293
 #: src/frontend/ui/dockwidgets/lollipopplotdock.ui:50
-#: src/frontend/ui/labelwidget.ui:622
+#: src/frontend/ui/labelwidget.ui:606
 #, kde-format
 msgid "y:"
 msgstr "y :"
@@ -24339,8 +24422,8 @@ msgstr "Barres"
 #: src/frontend/ui/dockwidgets/paretochartdock.ui:229
 #: src/frontend/ui/dockwidgets/processbehaviorchartdock.ui:673
 #: src/frontend/ui/dockwidgets/referencerangedock.ui:303
-#: src/frontend/ui/labelwidget.ui:303 src/frontend/ui/symbolwidget.ui:250
-#: src/frontend/widgets/SymbolWidget.cpp:137
+#: src/frontend/ui/labelwidget.ui:287 src/frontend/ui/symbolwidget.ui:244
+#: src/frontend/widgets/SymbolWidget.cpp:142
 #, kde-format
 msgid "Border"
 msgstr "Bordure"
@@ -24353,8 +24436,8 @@ msgstr "Bordure"
 #: src/frontend/ui/dockwidgets/histogramdock.ui:425
 #: src/frontend/ui/dockwidgets/kdeplotdock.ui:281
 #: src/frontend/ui/dockwidgets/paretochartdock.ui:190
-#: src/frontend/ui/dockwidgets/xycurvedock.ui:228
-#: src/frontend/ui/symbolwidget.ui:194
+#: src/frontend/ui/dockwidgets/xycurvedock.ui:234
+#: src/frontend/ui/symbolwidget.ui:189
 #, kde-format
 msgid "Filling"
 msgstr "Remplissage"
@@ -24375,8 +24458,9 @@ msgstr "%"
 
 #. i18n: ectx: property (text), widget (QLabel, lNotches)
 #: src/frontend/ui/dockwidgets/boxplotdock.ui:30
-#, kde-format
-msgid "Notches"
+#, fuzzy, kde-format
+#| msgid "Notches"
+msgid "Notches:"
 msgstr "Coches"
 
 #. i18n: ectx: property (text), widget (QLabel, lOrdering)
@@ -24472,7 +24556,7 @@ msgstr "Pointe"
 #: src/frontend/ui/dockwidgets/histogramdock.ui:451
 #: src/frontend/ui/dockwidgets/kdeplotdock.ui:318
 #: src/frontend/ui/dockwidgets/worksheetdock.ui:363
-#: src/frontend/ui/dockwidgets/xycurvedock.ui:254
+#: src/frontend/ui/dockwidgets/xycurvedock.ui:260
 #, kde-format
 msgid "Margins"
 msgstr "Marges"
@@ -24481,7 +24565,7 @@ msgstr "Marges"
 #: src/frontend/ui/dockwidgets/boxplotdock.ui:773
 #: src/frontend/ui/dockwidgets/histogramdock.ui:512
 #: src/frontend/ui/dockwidgets/kdeplotdock.ui:329
-#: src/frontend/ui/dockwidgets/xycurvedock.ui:329
+#: src/frontend/ui/dockwidgets/xycurvedock.ui:335
 #, kde-format
 msgid "Rug Plot"
 msgstr "Tracé de la couverture"
@@ -24497,8 +24581,8 @@ msgstr "Tracé de la couverture"
 #: src/frontend/ui/dockwidgets/kdeplotdock.ui:404
 #: src/frontend/ui/dockwidgets/linewidget.ui:71
 #: src/frontend/ui/dockwidgets/worksheetdock.ui:114
-#: src/frontend/ui/dockwidgets/xycurvedock.ui:310
-#: src/frontend/ui/symbolwidget.ui:284
+#: src/frontend/ui/dockwidgets/xycurvedock.ui:316
+#: src/frontend/ui/symbolwidget.ui:278
 #, kde-format
 msgid "Width:"
 msgstr "Largeur :"
@@ -25245,21 +25329,21 @@ msgstr "Position Y :"
 
 #. i18n: ectx: property (text), widget (QLabel, lPositionYLogical)
 #: src/frontend/ui/dockwidgets/imagedock.ui:189
-#: src/frontend/ui/labelwidget.ui:675
+#: src/frontend/ui/labelwidget.ui:659
 #, kde-format
 msgid "Y:"
 msgstr "Y :"
 
 #. i18n: ectx: property (text), widget (QLabel, lPositionXLogical)
 #: src/frontend/ui/dockwidgets/imagedock.ui:215
-#: src/frontend/ui/labelwidget.ui:705
+#: src/frontend/ui/labelwidget.ui:689
 #, kde-format
 msgid "X:"
 msgstr "X :"
 
 #. i18n: ectx: property (text), widget (QCheckBox, chbBindLogicalPos)
 #: src/frontend/ui/dockwidgets/imagedock.ui:222
-#: src/frontend/ui/labelwidget.ui:698
+#: src/frontend/ui/labelwidget.ui:682
 #, kde-format
 msgid "Logical Coordinates"
 msgstr "Coordonnées logiques"
@@ -25458,7 +25542,7 @@ msgstr "Couleur du texte : "
 #. i18n: ectx: property (text), widget (QLabel, label)
 #. i18n: ectx: property (text), widget (QLabel, lMode)
 #: src/frontend/ui/dockwidgets/notedock.ui:122
-#: src/frontend/ui/labelwidget.ui:246
+#: src/frontend/ui/labelwidget.ui:230
 #, kde-format
 msgid "Mode:"
 msgstr "Mode :"
@@ -26017,37 +26101,37 @@ msgid "Correlation"
 msgstr "Corrélation"
 
 #. i18n: ectx: property (toolTip), widget (QSpinBox, sbLineInterpolationPointsCount)
-#: src/frontend/ui/dockwidgets/xycurvedock.ui:78
+#: src/frontend/ui/dockwidgets/xycurvedock.ui:84
 #, kde-format
 msgid "intermediate points to evaluate between each two points"
 msgstr "Les points intermédiaires à évaluer entre chaque doublet de points"
 
 #. i18n: ectx: property (text), widget (QLabel, lDropLines)
-#: src/frontend/ui/dockwidgets/xycurvedock.ui:122
+#: src/frontend/ui/dockwidgets/xycurvedock.ui:128
 #, kde-format
 msgid "Drop lines"
 msgstr "Lignes de projection"
 
 #. i18n: ectx: property (text), widget (QLabel, lLineInterpolationPointsCount)
-#: src/frontend/ui/dockwidgets/xycurvedock.ui:132
+#: src/frontend/ui/dockwidgets/xycurvedock.ui:138
 #, kde-format
 msgid "Interm. points:"
 msgstr "Points intermédiaires :"
 
 #. i18n: ectx: property (text), widget (QLabel, lLineSkipGaps)
-#: src/frontend/ui/dockwidgets/xycurvedock.ui:139
+#: src/frontend/ui/dockwidgets/xycurvedock.ui:145
 #, kde-format
 msgid "Ignore Gaps:"
 msgstr "Ignorer les écarts :"
 
 #. i18n: ectx: property (text), widget (QLabel, lValuesGeneral_2)
-#: src/frontend/ui/dockwidgets/xycurvedock.ui:151
+#: src/frontend/ui/dockwidgets/xycurvedock.ui:157
 #, kde-format
 msgid "Connection"
 msgstr "Connexion"
 
 #. i18n: ectx: property (text), widget (QLabel, lLineIncreasingXOnly)
-#: src/frontend/ui/dockwidgets/xycurvedock.ui:158
+#: src/frontend/ui/dockwidgets/xycurvedock.ui:164
 #, kde-format
 msgid "Monoton incr. X:"
 msgstr "Incrément monotone en X :"
@@ -26819,26 +26903,26 @@ msgid "Close File"
 msgstr "Fermer le fichier"
 
 #. i18n: ectx: property (text), widget (QLabel, lVerticalAlignment)
-#: src/frontend/ui/labelwidget.ui:229
+#: src/frontend/ui/labelwidget.ui:213
 #, kde-format
 msgid "Vert. Alignment:"
 msgstr "Alignement vertical :"
 
 #. i18n: ectx: property (toolTip), widget (QLabel, lOffsetX)
 #. i18n: ectx: property (toolTip), widget (QLabel, lOffsetY)
-#: src/frontend/ui/labelwidget.ui:236 src/frontend/ui/labelwidget.ui:712
+#: src/frontend/ui/labelwidget.ui:220 src/frontend/ui/labelwidget.ui:696
 #, kde-format
 msgid "Distance to the axis tick labels"
 msgstr "Distance des étiquettes des graduations à l'axe"
 
 #. i18n: ectx: property (text), widget (QLabel, lOffsetX)
-#: src/frontend/ui/labelwidget.ui:239
+#: src/frontend/ui/labelwidget.ui:223
 #, kde-format
 msgid "Offset X:"
 msgstr "Décalage X :"
 
 #. i18n: ectx: property (html), widget (ResizableTextEdit, teLabel)
-#: src/frontend/ui/labelwidget.ui:275
+#: src/frontend/ui/labelwidget.ui:259
 #, kde-format
 msgid ""
 "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0//EN\" \"http://www.w3.org/TR/"
@@ -26870,31 +26954,31 @@ msgstr ""
 "\"><br /></p></body></html>"
 
 #. i18n: ectx: property (text), widget (QLabel, lFontTeX)
-#: src/frontend/ui/labelwidget.ui:368
+#: src/frontend/ui/labelwidget.ui:352
 #, kde-format
 msgid "Main font:"
 msgstr "Police principale :"
 
 #. i18n: ectx: property (text), widget (QCheckBox, chbShowPlaceholderText)
-#: src/frontend/ui/labelwidget.ui:411
+#: src/frontend/ui/labelwidget.ui:395
 #, kde-format
 msgid "Show Placeholder Text (editable)"
 msgstr "Afficher le texte de remplacement (modifiable)"
 
 #. i18n: ectx: property (text), widget (QLabel, lText)
-#: src/frontend/ui/labelwidget.ui:593
+#: src/frontend/ui/labelwidget.ui:577
 #, kde-format
 msgid "Text:"
 msgstr "Texte :"
 
 #. i18n: ectx: property (text), widget (QLabel, lHorizontalAlignment)
-#: src/frontend/ui/labelwidget.ui:682
+#: src/frontend/ui/labelwidget.ui:666
 #, kde-format
 msgid "Hor. Alignment:"
 msgstr "Alignement horizontal :"
 
 #. i18n: ectx: property (text), widget (QLabel, lOffsetY)
-#: src/frontend/ui/labelwidget.ui:715
+#: src/frontend/ui/labelwidget.ui:699
 #, kde-format
 msgid "Offset Y:"
 msgstr "Décalage Y :"
@@ -27781,6 +27865,19 @@ msgstr ""
 msgid "Seed:"
 msgstr "Flux :"
 
+#. i18n: ectx: property (text), widget (QLabel, lEachValue)
+#: src/frontend/ui/spreadsheet/replicatevalueswidget.ui:24
+#, kde-format
+msgid "Replicate Each Value:"
+msgstr ""
+
+#. i18n: ectx: property (text), widget (QLabel, lSequence)
+#: src/frontend/ui/spreadsheet/replicatevalueswidget.ui:47
+#, fuzzy, kde-format
+#| msgid "Duplicate Here"
+msgid "Replicate Sequence:"
+msgstr "Dupliquer ici"
+
 #. i18n: ectx: property (text), widget (QLabel, lMin)
 #: src/frontend/ui/spreadsheet/rescalewidget.ui:69
 #, kde-format
@@ -27917,15 +28014,9 @@ msgid "Descending"
 msgstr "Décroissant"
 
 #. i18n: ectx: property (text), widget (QLabel, lClip)
-#: src/frontend/ui/symbolwidget.ui:155
+#: src/frontend/ui/symbolwidget.ui:154
 #, kde-format
 msgid "Clip:"
-msgstr ""
-
-#. i18n: ectx: property (toolTip), widget (QCheckBox, chkClip)
-#: src/frontend/ui/symbolwidget.ui:162
-#, kde-format
-msgid "Clip symbols at the boundaries of the plot area"
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, lExportTo)
@@ -28461,7 +28552,7 @@ msgstr "Impossible de supprimer le mot clé obligatoire."
 msgid "Removing Keyword"
 msgstr "Suppression d'un mot clé en cours..."
 
-#: src/frontend/widgets/LabelWidget.cpp:526
+#: src/frontend/widgets/LabelWidget.cpp:534
 #, kde-format
 msgid ""
 "Use logical instead of absolute coordinates to specify the position on the "
@@ -28470,7 +28561,7 @@ msgstr ""
 "Utiliser des coordonnées logiques au lieu d'absolues pour spécifier la "
 "position sur le tracé."
 
-#: src/frontend/widgets/LabelWidget.cpp:531
+#: src/frontend/widgets/LabelWidget.cpp:539
 #, kde-format
 msgid ""
 "Text setting mode:<ul><li>Text - text setting using rich-text formatting</"
@@ -28483,7 +28574,7 @@ msgstr ""
 "est nécessaire,</li><li>Markdown - Configuration du texte par utilisation du "
 "langage à balises « Markdown ».</li></ul>"
 
-#: src/frontend/widgets/LabelWidget.cpp:539
+#: src/frontend/widgets/LabelWidget.cpp:547
 #, kde-format
 msgid ""
 "Text setting mode:<ul><li>Text - text setting using rich-text formatting</"
@@ -28495,69 +28586,69 @@ msgstr ""
 "du texte par utilisation du format « LaTeX ». L'installation de « LaTeX » "
 "est nécessaire,</li></ul>"
 
-#: src/frontend/widgets/LabelWidget.cpp:547
+#: src/frontend/widgets/LabelWidget.cpp:555
 #, kde-format
 msgid "Bold"
 msgstr "Gras"
 
-#: src/frontend/widgets/LabelWidget.cpp:548
+#: src/frontend/widgets/LabelWidget.cpp:556
 #, kde-format
 msgid "Italic"
 msgstr "Italique"
 
-#: src/frontend/widgets/LabelWidget.cpp:549
+#: src/frontend/widgets/LabelWidget.cpp:557
 #, kde-format
 msgid "Underline"
 msgstr "Souligner"
 
-#: src/frontend/widgets/LabelWidget.cpp:550
+#: src/frontend/widgets/LabelWidget.cpp:558
 #, kde-format
 msgid "Strike Out"
 msgstr "Barré"
 
-#: src/frontend/widgets/LabelWidget.cpp:551
+#: src/frontend/widgets/LabelWidget.cpp:559
 #, kde-format
 msgid "Super Script"
 msgstr "Super script"
 
-#: src/frontend/widgets/LabelWidget.cpp:552
+#: src/frontend/widgets/LabelWidget.cpp:560
 #, kde-format
 msgid "Sub-Script"
 msgstr "Sous-script"
 
-#: src/frontend/widgets/LabelWidget.cpp:553
+#: src/frontend/widgets/LabelWidget.cpp:561
 #, kde-format
 msgid "Left Align"
 msgstr "Alignement à gauche"
 
-#: src/frontend/widgets/LabelWidget.cpp:555
+#: src/frontend/widgets/LabelWidget.cpp:563
 #, kde-format
 msgid "Right Align"
 msgstr "Alignement à droite"
 
-#: src/frontend/widgets/LabelWidget.cpp:556
+#: src/frontend/widgets/LabelWidget.cpp:564
 #, kde-format
 msgid "Justify"
 msgstr "Justifier"
 
-#: src/frontend/widgets/LabelWidget.cpp:557
+#: src/frontend/widgets/LabelWidget.cpp:565
 #, kde-format
 msgid "Insert Symbol"
 msgstr "Insérer un symbole"
 
-#: src/frontend/widgets/LabelWidget.cpp:558
+#: src/frontend/widgets/LabelWidget.cpp:566
 #, kde-format
 msgid "Insert Date/Time"
 msgstr "Insérer une Date / Heure"
 
-#: src/frontend/widgets/LabelWidget.cpp:903
-#: src/frontend/widgets/LabelWidget.cpp:929
+#: src/frontend/widgets/LabelWidget.cpp:911
+#: src/frontend/widgets/LabelWidget.cpp:937
 #, kde-format
 msgid "Date"
 msgstr "Date"
 
-#: src/frontend/widgets/LabelWidget.cpp:911
-#: src/frontend/widgets/LabelWidget.cpp:937
+#: src/frontend/widgets/LabelWidget.cpp:919
+#: src/frontend/widgets/LabelWidget.cpp:945
 #, kde-format
 msgid "Date and Time"
 msgstr "Date et heure"
@@ -28641,6 +28732,11 @@ msgstr "Erreur non gérée"
 #, kde-format
 msgid "Invalid value entered. Valid value: %1"
 msgstr "Saisie d'une valeur non valable. Valeur valable : %1"
+
+#: src/frontend/widgets/SymbolWidget.cpp:47
+#, kde-format
+msgid "Clip symbols at the boundaries of the plot area,"
+msgstr ""
 
 #: src/frontend/widgets/TreeViewComboBox.cpp:56
 #, kde-format
