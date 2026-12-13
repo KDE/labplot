@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: labplot\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-10 00:57+0000\n"
+"POT-Creation-Date: 2026-12-13 03:40+0000\n"
 "PO-Revision-Date: 2026-06-09 01:31+0200\n"
 "Last-Translator: Shinjo Park <kde@peremen.name>\n"
 "Language-Team: Korean <kde-kr@kde.org>\n"
@@ -7927,9 +7927,10 @@ msgid "invalid cell (ignored in all operations)"
 msgstr ""
 
 #: src/backend/spreadsheet/SpreadsheetModel.cpp:304
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "%1: change comment"
 msgid "%1: change column type and set value"
-msgstr ""
+msgstr "%1: 주석 변경"
 
 #. i18n: ectx: property (text), widget (QCheckBox, cbCount)
 #: src/backend/spreadsheet/StatisticsSpreadsheet.cpp:61
@@ -8055,7 +8056,6 @@ msgstr ""
 msgid "One column is required."
 msgid_plural "%1 columns are required."
 msgstr[0] ""
-msgstr[1] ""
 
 #: src/backend/statistics/HypothesisTest.cpp:103
 #, kde-format
@@ -8400,9 +8400,10 @@ msgid "Mean Squares Residuals"
 msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:689
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Up"
 msgid "U"
-msgstr ""
+msgstr "위"
 
 #: src/backend/statistics/HypothesisTest.cpp:689
 #: src/backend/statistics/HypothesisTest.cpp:693
@@ -11754,11 +11755,11 @@ msgid "Change &Visibility"
 msgstr ""
 
 #: src/backend/worksheet/Worksheet.cpp:211
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "%1: change comment"
 msgid "%1: change visibility"
 msgid_plural "%1: change visibility of %2 elements"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1: 주석 변경"
 
 #: src/backend/worksheet/Worksheet.cpp:300
 #, kde-format
@@ -15724,7 +15725,6 @@ msgstr ""
 msgid "%1: apply column formula"
 msgid_plural "%1: apply column formula"
 msgstr[0] ""
-msgstr[1] ""
 
 #: src/frontend/dockwidgets/CursorDock.cpp:32
 #, kde-format
@@ -26481,9 +26481,10 @@ msgstr ""
 
 #. i18n: ectx: property (text), widget (QCheckBox, chbDeleteRows)
 #: src/frontend/ui/spreadsheet/dropvalueswidget.ui:274
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Delete"
 msgid "Delete Rows"
-msgstr ""
+msgstr "삭제"
 
 #. i18n: ectx: property (text), widget (QLabel, label)
 #: src/frontend/ui/spreadsheet/equidistantvalueswidget.ui:97

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: labplot\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-10 00:57+0000\n"
+"POT-Creation-Date: 2026-12-13 03:40+0000\n"
 "PO-Revision-Date: 2026-03-15 15:36+0000\n"
 "Last-Translator: Aindriú Mac Giolla Eoin <aindriu80@yahoo.com>\n"
 "Language-Team: Irish <http://weblate.amgelocalnet.duckdns.org/projects/kde-"
@@ -559,9 +559,9 @@ msgstr "%1: socraigh luachanna randamacha"
 
 #: src/backend/core/column/Column.cpp:1108
 #, fuzzy, kde-format
-#| msgid "CLI Path:"
+#| msgid "Ratio: %1"
 msgid "Path: %1"
-msgstr "Cosán CLI:"
+msgstr "Cóimheas: %1"
 
 #: src/backend/core/column/Column.cpp:1109
 #: src/frontend/datasources/ImportFileWidget.cpp:1741
@@ -597,21 +597,24 @@ msgstr "nuashonrú uathoibríoch: bréagach"
 
 #: src/backend/core/column/Column.cpp:1154
 #: src/backend/spreadsheet/Spreadsheet.cpp:232
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Used in"
 msgid "Used in Plots:"
-msgstr "Úsáidte i bPlotaí:"
+msgstr "Úsáidte i"
 
 #: src/backend/core/column/Column.cpp:1169
 #: src/backend/spreadsheet/Spreadsheet.cpp:249
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Used in"
 msgid "Used in Axes:"
-msgstr "Úsáidte in Aiseanna:"
+msgstr "Úsáidte i"
 
 #: src/backend/core/column/Column.cpp:1192
 #: src/backend/spreadsheet/Spreadsheet.cpp:270
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Save Calculations:"
 msgid "Used in Spreadsheet Calculations:"
-msgstr "Úsáidte i Ríomhanna Scarbhileog:"
+msgstr "Sábháil Ríomhanna:"
 
 #: src/backend/core/column/Column.cpp:1848
 #, kde-format
@@ -1258,14 +1261,16 @@ msgid "DateTime"
 msgstr "DátaAm"
 
 #: src/backend/datasources/filters/AsciiFilter.cpp:753
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Timestamp"
 msgid "Timestamp (Unix)"
-msgstr "Stampa Ama (Unix)"
+msgstr "Stampa Ama"
 
 #: src/backend/datasources/filters/AsciiFilter.cpp:754
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Timestamp"
 msgid "Timestamp (Windows)"
-msgstr "Stampa Ama (Windows)"
+msgstr "Stampa Ama"
 
 #: src/backend/datasources/filters/AsciiFilter.cpp:755
 #, kde-format
@@ -1345,9 +1350,6 @@ msgid ""
 "count >= %3. Check if the correct separator is used and the data contains "
 "same number of columns."
 msgstr ""
-"Líon neamhbhailí colún sonraí. Líon colún an chéad ró: %1. Líon colún %2th "
-">= %3. Seiceáil an bhfuil an deighilteoir ceart in úsáid agus go bhfuil an "
-"líon céanna colún sna sonraí."
 
 #: src/backend/datasources/filters/FITSFilter.cpp:246
 #, kde-format
@@ -2422,9 +2424,10 @@ msgid "Compression: %1"
 msgstr "Comhbhrú: %1"
 
 #: src/backend/datasources/filters/ReadStatFilter.cpp:167
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "End Time: %1"
 msgid "Endianness: %1"
-msgstr "Deireadhchríche: %1"
+msgstr "Am Deiridh: %1"
 
 #: src/backend/datasources/filters/ReadStatFilter.cpp:169
 #, kde-format
@@ -2647,9 +2650,10 @@ msgid "Device not available."
 msgstr "Níl an gléas ar fáil."
 
 #: src/backend/datasources/LiveDataSource.cpp:758
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "An error occurred."
 msgid "Timeout occurred."
-msgstr "Tharla an t-am críochnaithe."
+msgstr "Tharla earráid."
 
 #: src/backend/datasources/LiveDataSource.cpp:763
 #, kde-format
@@ -6747,9 +6751,9 @@ msgstr "%1: socraigh cló téacs"
 
 #: src/backend/note/Note.cpp:168
 #, fuzzy, kde-format
-#| msgid "%1: set method"
+#| msgid "%1: set image"
 msgid "%1: set mode"
-msgstr "%1: modh socraithe"
+msgstr "%1: socraigh íomhá"
 
 #: src/backend/note/Note.cpp:213
 #, kde-format
@@ -6781,15 +6785,17 @@ msgstr "Meán"
 
 #: src/backend/nsl/nsl_baseline.cpp:49
 #: src/frontend/dockwidgets/XYBaselineCorrectionCurveDock.cpp:184
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Points:"
 msgid "End Points"
-msgstr "Pointí Deiridh"
+msgstr "Pointí:"
 
 #: src/backend/nsl/nsl_baseline.cpp:49
 #: src/frontend/dockwidgets/XYBaselineCorrectionCurveDock.cpp:185
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Regular Expression"
 msgid "Linear Regression"
-msgstr "Aischéimniú Líneach"
+msgstr "Léiriú Rialta"
 
 #: src/backend/nsl/nsl_conv.c:19
 #, kde-format
@@ -7760,9 +7766,10 @@ msgstr "Theip ar pharsáil an chomhaid."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:276
 #: src/backend/script/python/PythonScriptRuntime.cpp:284
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Failed to load the selected plot template"
 msgid "Failed to read the embedded Python interpreter path."
-msgstr ""
+msgstr "Theip ar an teimpléad plota roghnaithe a luchtú"
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:292
 #, kde-format
@@ -7785,16 +7792,15 @@ msgid ""
 msgstr ""
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:461
-#, fuzzy, kde-format
-#| msgid "Failed to initialize %1."
+#, kde-format
 msgid "Failed to create Python logger object for output redirection."
-msgstr "Theip ar %1 a thosú."
+msgstr ""
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:470
 #, fuzzy, kde-format
-#| msgid "Failed to initialize %1."
+#| msgid "Failed to connect to the database '%1'."
 msgid "Failed to redirect Python stream %1."
-msgstr "Theip ar %1 a thosú."
+msgstr "Theip ar cheangal leis an mbunachar sonraí '%1'."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:503
 #, kde-format
@@ -7819,9 +7825,9 @@ msgstr ""
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:571
 #, fuzzy, kde-format
-#| msgid "Failed to run the script."
+#| msgid "Failed to execute the query for the preview"
 msgid "Failed to create execution context for Python script."
-msgstr "Theip ar an script a rith."
+msgstr "Theip ar an gceist a fhorghníomhú don réamhamharc"
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:578
 #, fuzzy, kde-format
@@ -7831,27 +7837,27 @@ msgstr "Theip ar chruthú an eolaire %1 chun an tacar sonraí a shábháil."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:587
 #, fuzzy, kde-format
-#| msgid "Failed to initialize %1."
+#| msgid "Failed to execute the query"
 msgid "Failed to redirect Python output."
-msgstr "Theip ar %1 a thosú."
+msgstr "Theip ar an gceist a fhorghníomhú"
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:604
 #, fuzzy, kde-format
-#| msgid "Failed to run the script."
+#| msgid "Failed to open the file."
 msgid "Failed to compile Python script."
-msgstr "Theip ar an script a rith."
+msgstr "Theip ar an gcomhad a oscailt."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:623
 #, fuzzy, kde-format
-#| msgid "Failed to run the script."
+#| msgid "Failed to execute the query"
 msgid "Failed to execute Python script."
-msgstr "Theip ar an script a rith."
+msgstr "Theip ar an gceist a fhorghníomhú"
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:634
 #, fuzzy, kde-format
-#| msgid "Failed to initialize %1."
+#| msgid "Failed to parse the file."
 msgid "Failed to restore Python output."
-msgstr "Theip ar %1 a thosú."
+msgstr "Theip ar pharsáil an chomhaid."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:642
 #, fuzzy, kde-format
@@ -7860,10 +7866,9 @@ msgid "Failed to fetch Python variables."
 msgstr "Theip ar an gcomhad a oscailt."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:667
-#, fuzzy, kde-format
-#| msgid "Failed to parse the file."
+#, kde-format
 msgid "Failed to import pylabplot module: %1"
-msgstr "Theip ar pharsáil an chomhaid."
+msgstr ""
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:676
 #, fuzzy, kde-format
@@ -7872,10 +7877,9 @@ msgid "Failed to import pylabplot module (no Python error available)."
 msgstr "Theip ar luachanna a chur isteach sa tábla."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:685
-#, fuzzy, kde-format
-#| msgid "Failed to run the script."
+#, kde-format
 msgid "Failed to get shiboken type for PythonLogger."
-msgstr "Theip ar an script a rith."
+msgstr ""
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:697
 #, kde-format
@@ -7889,15 +7893,14 @@ msgstr ""
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:707
 #, fuzzy, kde-format
-#| msgid "Failed to initialize %1."
+#| msgid "Failed to open project"
 msgid "Failed to get Python type for logger object."
-msgstr "Theip ar %1 a thosú."
+msgstr "Theip ar an tionscadal a oscailt"
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:715
-#, fuzzy, kde-format
-#| msgid "Failed to create the directory %1 to save the dataset."
+#, kde-format
 msgid "Failed to create Python wrapper for logger object."
-msgstr "Theip ar chruthú an eolaire %1 chun an tacar sonraí a shábháil."
+msgstr ""
 
 #: src/backend/script/Script.cpp:81
 #, kde-format
@@ -7905,14 +7908,16 @@ msgid "Unsupported scripting language: %1"
 msgstr ""
 
 #: src/backend/script/Script.cpp:123
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Text file (*.txt)"
 msgid "Python file (*.py)"
-msgstr "Comhad Python (*.py)"
+msgstr "Comhad téacs (*.txt)"
 
 #: src/backend/script/Script.cpp:187 src/backend/script/Script.cpp:393
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "no note element found"
 msgid "no script element found"
-msgstr "níor aimsíodh aon eilimint scripte"
+msgstr "níor aimsíodh aon eilimint nóta"
 
 #: src/backend/script/Script.cpp:195
 #, fuzzy, kde-format
@@ -7923,7 +7928,7 @@ msgstr "Theip ar %1 a thosú."
 #: src/backend/script/Script.cpp:259
 #, kde-format
 msgid "%1: run %2 script"
-msgstr "%1: rith script %2"
+msgstr ""
 
 #: src/backend/script/Script.cpp:357
 #, fuzzy, kde-format
@@ -7932,20 +7937,22 @@ msgid "Failed to initialize the %1 script runtime."
 msgstr "Theip ar %1 a thosú."
 
 #: src/backend/script/Script.cpp:372
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Failed to open the file."
 msgid "Failed to run the script."
-msgstr "Theip ar an script a rith."
+msgstr "Theip ar an gcomhad a oscailt."
 
 #: src/backend/script/Script.cpp:373 src/backend/script/Script.cpp:378
 #: src/frontend/MainWin.cpp:583 src/frontend/MainWin.cpp:1256
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "&Script"
 msgid "Script"
-msgstr "Script"
+msgstr "&Script"
 
 #: src/backend/script/Script.cpp:378
 #, kde-format
 msgid "A script is already running."
-msgstr "Tá script ag rith cheana féin."
+msgstr ""
 
 #: src/backend/script/Script.cpp:401
 #, fuzzy, kde-format
@@ -7959,32 +7966,37 @@ msgid "unsupported script runtime '%1'"
 msgstr ""
 
 #: src/backend/script/ScriptRuntime.cpp:99
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Name"
 msgctxt "@title:column"
 msgid "Name"
-msgstr "Ainm"
+msgstr "Name"
 
 #: src/backend/script/ScriptRuntime.cpp:101
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Value"
 msgctxt "@title:column"
 msgid "Value"
 msgstr "Luach"
 
 #: src/backend/script/ScriptRuntime.cpp:103
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Type"
 msgctxt "@title:column"
 msgid "Type"
-msgstr "Cineál"
+msgstr "Type"
 
 #: src/backend/spreadsheet/Spreadsheet.cpp:213
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Column %1"
 msgid "Columns: %1"
-msgstr "Colúin: %1"
+msgstr "Colún %1"
 
 #: src/backend/spreadsheet/Spreadsheet.cpp:214
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Rows:"
 msgid "Rows: %1"
-msgstr "Sraitheanna: %1"
+msgstr "Sraitheanna:"
 
 #: src/backend/spreadsheet/Spreadsheet.cpp:408
 #, kde-format
@@ -8272,21 +8284,21 @@ msgstr "Colún"
 #, kde-format
 msgid "One column is required."
 msgid_plural "%1 columns are required."
-msgstr[0] "Tá colún amháin ag teastáil."
-msgstr[1] "Tá %1 colúin riachtanach."
-msgstr[2] "Tá %1 colúin riachtanach."
-msgstr[3] "Tá %1 colúin riachtanach."
-msgstr[4] "Tá %1 colúin riachtanach."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
+msgstr[4] ""
 
 #: src/backend/statistics/HypothesisTest.cpp:103
 #, kde-format
 msgid "At least %1 and at most %2 columns are required."
-msgstr "Tá ar a laghad %1 agus ar a mhéad %2 colún ag teastáil."
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:111
 #, kde-format
 msgid "Column '%1' must be of numeric type."
-msgstr "Ní mór colún '%1' a bheith de chineál uimhriúil."
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:203
 #: src/frontend/worksheet/ExportWorksheetDialog.cpp:232
@@ -8298,231 +8310,242 @@ msgstr "Formáid Sonraí Iniompartha (*.pdf *.PDF)"
 #, kde-format
 msgctxt "@title:window"
 msgid "Hypothesis Test"
-msgstr "Tástáil Hipitéise"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:315
 #, kde-format
 msgid "No monotonic trend exists"
-msgstr "Níl aon treocht aonfhoirmeach ann"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:316
 #, kde-format
 msgid "A monotonic trend exists"
-msgstr "Tá treocht aonfhoirmeach ann"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:317
 #, kde-format
 msgid "A negative monotonic trend exists"
-msgstr "Tá treocht dhiúltach aonfhoirmeach ann"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:318
 #, kde-format
 msgid "A positive monotonic trend exists"
-msgstr "Tá treocht dhearfach aonfhoirmeach ann"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:321
 #: src/backend/statistics/HypothesisTest.cpp:327
 #, kde-format
 msgid "The process is stable (random)"
-msgstr "Tá an próiseas cobhsaí (randamach)"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:322
 #, kde-format
 msgid "The data are not randomly distributed"
-msgstr "Ní dháiltear na sonraí go randamach"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:323
 #: src/backend/statistics/HypothesisTest.cpp:330
 #, kde-format
 msgid "The process shows shifting or clustering"
-msgstr "Taispeánann an próiseas aistriú nó grúpáil"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:324
 #: src/backend/statistics/HypothesisTest.cpp:329
 #, kde-format
 msgid "The process shows oscillations or over-control"
-msgstr "Taispeánann an próiseas luaineachtaí nó ró-rialú"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:328
 #, kde-format
 msgid "The process is unstable (non-random)"
-msgstr "Tá an próiseas éagobhsaí (neamh-randamach)"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:392
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Sample Quantiles"
 msgid "One-Sample t-Test"
-msgstr "Tástáil t Aon-Shampla"
+msgstr "Cainníochtaí Samplacha"
 
 #: src/backend/statistics/HypothesisTest.cpp:394
 #, kde-format
 msgid "Independent Two-Sample t-Test"
-msgstr "Tástáil-t Neamhspleách Dhá-Shampla"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:396
 #, kde-format
 msgid "Paired Two-Sample t-Test"
-msgstr "Tástáil-t Péireáilte Dhá Shampla"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:398
 #, kde-format
 msgid "Mann-Whitney U Test"
-msgstr "Tástáil U Mann-Whitney"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:400
 #, kde-format
 msgid "Welch t-Test"
-msgstr "Tástáil-t Welch"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:402
 #, kde-format
 msgid "Wilcoxon Signed Rank Test"
-msgstr "Tástáil Ranga Sínithe Wilcoxon"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:404
 #, kde-format
 msgid "One-Way ANOVA Test"
-msgstr "Tástáil ANOVA Aontreo"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:406
 #, kde-format
 msgid "Kruskal-Wallis Test"
-msgstr "Tástáil Kruskal-Wallis"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:408
 #, kde-format
 msgid "Log-Rank Test"
-msgstr "Tástáil Log-Rang"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:410
 #, kde-format
 msgid "Friedman Test"
-msgstr "Tástáil Friedman"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:412
 #, kde-format
 msgid "Chi-Square Independence Test"
-msgstr "Tástáil Neamhspleáchais Chi-Chearnógach"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:414
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Goodness of fit"
 msgid "Chi-Square Goodness of Fit Test"
-msgstr "Tástáil Maithiúlachta Chi-Chearnógach"
+msgstr "Dea-oiriúnacht"
 
 #: src/backend/statistics/HypothesisTest.cpp:416
 #, kde-format
 msgid "One-Way ANOVA with Repeated Measures Test"
-msgstr "ANOVA Aontreo le Tástáil Tomhais Athdhéanta"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:418
 #, kde-format
 msgid "Mann-Kendall Test"
-msgstr "Tástáil Mann-Kendall"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:420
 #, kde-format
 msgid "Wald-Wolfowitz Runs Test"
-msgstr "Tástáil Rith Wald-Wolfowitz"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:422
 #, kde-format
 msgid "Ramirez-Runger Runs Test"
-msgstr "Tástáil Rith Ramirez-Runger"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:597
 #, kde-format
 msgid "<b>Reject the null hypothesis.</b>"
-msgstr "<b>Diúltaigh don hipitéis nialasach.</b>"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:601
 #, kde-format
 msgid "<b>Fail to reject the null hypothesis.</b>"
-msgstr "<b>Teip air an hipitéis nialasach a dhiúltú.</b>"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:605
 #, kde-format
 msgid "N/A"
-msgstr "N/B"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:609
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Device not available."
 msgid "Test result is not available."
-msgstr "Níl toradh na tástála ar fáil."
+msgstr "Níl an gléas ar fáil."
 
 #: src/backend/statistics/HypothesisTest.cpp:613
 #, kde-format
 msgid "Two columns are required for this test."
-msgstr "Tá dhá cholún ag teastáil don tástáil seo."
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:617
 #, kde-format
 msgid "At least two columns are required."
-msgstr "Tá dhá cholún ar a laghad ag teastáil."
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:621
 #, kde-format
 msgid "Column '%1' requires at least %2 samples."
-msgstr "Éilíonn colún '%1' %2 sampla ar a laghad."
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:625
 #, kde-format
 msgid "The size of each sample must be equal."
-msgstr "Caithfidh méid gach sampla a bheith comhionann."
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:629
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:82
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "StandardDeviation"
 msgid "Standard Deviation"
-msgstr "Diall Caighdeánach"
+msgstr "DiallCaighdeánach"
 
 #: src/backend/statistics/HypothesisTest.cpp:644
 #, kde-format
 msgid "Null Hypothesis"
-msgstr "Hipitéis Nialasach"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:645
 #, kde-format
 msgid "Alternate Hypothesis"
-msgstr "Hipitéis Mhalartach"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:647
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "t Statistic"
 msgid "Descriptive Statistics"
-msgstr "Staitisticí Tuairisciúla"
+msgstr "Staitisticí t"
 
 #: src/backend/statistics/HypothesisTest.cpp:648
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "t Statistic"
 msgid "Test Statistics"
-msgstr "Staitisticí Tástála"
+msgstr "Staitisticí t"
 
 #: src/backend/statistics/HypothesisTest.cpp:648
 #, kde-format
 msgid "Significance Level"
-msgstr "Leibhéal Suntasachta"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:649
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Value"
 msgid "p-Value"
-msgstr "Luach-p"
+msgstr "Luach"
 
 #: src/backend/statistics/HypothesisTest.cpp:652
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Degrees of Freedom"
 msgid "Degrees of Freedom Between Groups"
-msgstr "Céimeanna Saoirse Idir Grúpaí"
+msgstr "Céimeanna Saoirse"
 
 #: src/backend/statistics/HypothesisTest.cpp:653
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Degrees of Freedom"
 msgid "Degrees of Freedom Within Groups"
-msgstr "Céimeanna Saoirse Laistigh de Ghrúpaí"
+msgstr "Céimeanna Saoirse"
 
 #: src/backend/statistics/HypothesisTest.cpp:655
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Degrees of Freedom"
 msgid "Degrees of Freedom Treatment"
-msgstr "Céimeanna Saoirse Cóireála"
+msgstr "Céimeanna Saoirse"
 
 #: src/backend/statistics/HypothesisTest.cpp:656
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Degrees of Freedom"
 msgid "Degrees of Freedom Residuals"
-msgstr "Iarmhair Céimeanna Saoirse"
+msgstr "Céimeanna Saoirse"
 
 #. i18n: ectx: property (text), item, widget (QTableWidget, twLog)
 #: src/backend/statistics/HypothesisTest.cpp:659
@@ -8533,258 +8556,285 @@ msgid "Degrees of Freedom"
 msgstr "Céimeanna Saoirse"
 
 #: src/backend/statistics/HypothesisTest.cpp:659
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Degrees of Freedom"
 msgid "Effective Degrees of Freedom"
-msgstr "Céimeanna Saoirse Éifeachtacha"
+msgstr "Céimeanna Saoirse"
 
 #: src/backend/statistics/HypothesisTest.cpp:666
 #: src/backend/statistics/HypothesisTest.cpp:670
 #: src/backend/statistics/HypothesisTest.cpp:673
 #: src/backend/statistics/HypothesisTest.cpp:675
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Value"
 msgid "t-Value"
-msgstr "Luach-t"
+msgstr "Luach"
 
 #: src/backend/statistics/HypothesisTest.cpp:666
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Test"
 msgid "Test Mean"
-msgstr "Meán Tástála"
+msgstr "Tástáil"
 
 #: src/backend/statistics/HypothesisTest.cpp:667
 #: src/backend/statistics/HypothesisTest.cpp:671
 #: src/backend/statistics/HypothesisTest.cpp:673
 #: src/backend/statistics/HypothesisTest.cpp:675
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Difference"
 msgid "Mean Difference"
-msgstr "Difríocht Mheánach"
+msgstr "Difríocht"
 
 #: src/backend/statistics/HypothesisTest.cpp:670
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Variance"
 msgid "Pooled Variance"
-msgstr "Athraitheas Comhthiomsaithe"
+msgstr "Éagsúlacht"
 
 #: src/backend/statistics/HypothesisTest.cpp:671
 #: src/backend/statistics/HypothesisTest.cpp:676
 #, kde-format
 msgid "Mean Difference Standard Error"
-msgstr "Earráid Chaighdeánach Difríochta Meán"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:678
 #: src/backend/statistics/HypothesisTest.cpp:684
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Statistics"
 msgid "F-Statistic"
-msgstr "Staitisticí-F"
+msgstr "Staitisticí"
 
 #: src/backend/statistics/HypothesisTest.cpp:678
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Sum of squared residuals"
 msgid "Sum of Squares Between Groups"
-msgstr "Suim na gCearnóg idir Grúpaí"
+msgstr "Suim na n-iarmhar cearnógach"
 
 #: src/backend/statistics/HypothesisTest.cpp:679
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Sum of squared residuals"
 msgid "Sum of Squares Within Groups"
-msgstr "Suim na gCearnóg Laistigh de Ghrúpaí"
+msgstr "Suim na n-iarmhar cearnógach"
 
 #: src/backend/statistics/HypothesisTest.cpp:680
 #, kde-format
 msgid "Mean Squares Between Groups"
-msgstr "Cearnóga Meánacha Idir Grúpaí"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:681
 #, kde-format
 msgid "Mean Squares Within Groups"
-msgstr "Cearnóga Meánacha Laistigh de Ghrúpaí"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:684
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Sum of squared residuals"
 msgid "Sum of Squares Treatment"
-msgstr "Cóireáil Suim na gCearnóg"
+msgstr "Suim na n-iarmhar cearnógach"
 
 #: src/backend/statistics/HypothesisTest.cpp:685
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Sum of squared residuals"
 msgid "Sum of Squares Residuals"
-msgstr "Suim na gCearnóg Iarmharach"
+msgstr "Suim na n-iarmhar cearnógach"
 
 #: src/backend/statistics/HypothesisTest.cpp:686
 #, kde-format
 msgid "Sum of Squares Within Subjects"
-msgstr "Suim na gCearnóg Laistigh d'Ábhair"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:687
 #, kde-format
 msgid "Mean Squares Treatment"
-msgstr "Cóireáil Chearnóg Meánach"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:687
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Sum of squared residuals"
 msgid "Mean Squares Residuals"
-msgstr "Iarmhair Chearnógacha Meánacha"
+msgstr "Suim na n-iarmhar cearnógach"
 
 #: src/backend/statistics/HypothesisTest.cpp:689
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Up"
 msgid "U"
-msgstr "U"
+msgstr "Suas"
 
 #: src/backend/statistics/HypothesisTest.cpp:689
 #: src/backend/statistics/HypothesisTest.cpp:693
 #: src/backend/statistics/HypothesisTest.cpp:713
 #: src/backend/statistics/HypothesisTest.cpp:716
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Value"
 msgid "z-Value"
-msgstr "Luach-z"
+msgstr "Luach"
 
 #: src/backend/statistics/HypothesisTest.cpp:690
 #, kde-format
 msgid "Rank Sum 1"
-msgstr "Suim Ranga 1"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:690
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Mean = 0"
 msgid "Mean Rank 1"
-msgstr "Meánrang 1"
+msgstr "Meán = 0"
 
 #: src/backend/statistics/HypothesisTest.cpp:691
 #, kde-format
 msgid "Rank Sum 2"
-msgstr "Suim Ranga 2"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:691
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Mean = 0"
 msgid "Mean Rank 2"
-msgstr "Meánrang 2"
+msgstr "Meán = 0"
 
 #: src/backend/statistics/HypothesisTest.cpp:693
 #, kde-format
 msgid "W"
-msgstr "W"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:694
 #, kde-format
 msgid "Positive Rank Sum"
-msgstr "Suim Ranga Dearfach"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:694
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Positive Lookahead"
 msgid "Positive Rank Mean"
-msgstr "Meán Rang Dearfach"
+msgstr "Breathnú Dearfach Chun Cinn"
 
 #: src/backend/statistics/HypothesisTest.cpp:695
 #, kde-format
 msgid "Positive Rank Count"
-msgstr "Líon Rang Dearfach"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:695
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Negative Binomial"
 msgid "Negative Rank Sum"
-msgstr "Suim Ranga Dhiúltach"
+msgstr "Déthéarmach Diúltach"
 
 #: src/backend/statistics/HypothesisTest.cpp:696
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Negative lookahead"
 msgid "Negative Rank Mean"
-msgstr "Meán Ranga Diúltach"
+msgstr "Breathnú diúltach chun cinn"
 
 #: src/backend/statistics/HypothesisTest.cpp:696
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Nonnegative square root"
 msgid "Negative Rank Count"
-msgstr "Líon Ranga Diúltach"
+msgstr "Fréamh chearnach neamh-dhiúltach"
 
 #: src/backend/statistics/HypothesisTest.cpp:697
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Bin Count:"
 msgid "Tie Count"
-msgstr "Líon na gCeangail"
+msgstr "Líon na mBoscaí:"
 
 #: src/backend/statistics/HypothesisTest.cpp:699
 #: src/backend/statistics/HypothesisTest.cpp:707
 #, kde-format
 msgid "H"
-msgstr "H"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:701
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Qt"
 msgid "Q"
-msgstr "Q"
+msgstr "Qt"
 
 #: src/backend/statistics/HypothesisTest.cpp:703
 #: src/backend/statistics/HypothesisTest.cpp:705
 #, kde-format
 msgid "Chi2"
-msgstr "Chi2"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:707
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Sheet count: %1"
 msgid "Event Count 1"
-msgstr "Líon Imeachtaí 1"
+msgstr "Líon na mbileog: %1"
 
 #: src/backend/statistics/HypothesisTest.cpp:708
 #, kde-format
 msgid "Censored Count 1"
-msgstr "Líon Cinsireachta 1"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:708
 #, kde-format
 msgid "Total Count 1"
-msgstr "Líon Iomlán 1"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:709
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Set Column As"
 msgid "Event Count 2"
-msgstr "Líon Imeachtaí 2"
+msgstr "Socraigh Colún Mar"
 
 #: src/backend/statistics/HypothesisTest.cpp:709
 #, kde-format
 msgid "Censored Count 2"
-msgstr "Líon Cinsireachta 2"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:710
 #, kde-format
 msgid "Total Count 2"
-msgstr "Líon Iomlán 2"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:712
 #, kde-format
 msgid "S"
-msgstr "S"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:712
 #, kde-format
 msgid "Kendall's Tau"
-msgstr "Tau Kendall"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:713
 #, kde-format
 msgid "Sen's Slope"
-msgstr "Fána Sen"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:714
 #: src/backend/statistics/HypothesisTest.cpp:717
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Sample Size:"
 msgid "Sample Size"
-msgstr "Méid an tSampla"
+msgstr "Méid an tSampla:"
 
 #: src/backend/statistics/HypothesisTest.cpp:716
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Number of points:"
 msgid "Number of Runs"
-msgstr "Líon na Rith"
+msgstr "Líon na bpointí:"
 
 #: src/backend/statistics/HypothesisTest.cpp:720
 #, kde-format
 msgid "Stability Ratio"
-msgstr "Cóimheas Cobhsaíochta"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:720
 #, kde-format
 msgid "Average Successive Difference"
-msgstr "Meán-Difríocht Chomhleanúnach"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:723
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Statistical Plots"
 msgid "Statistical Conclusion"
-msgstr "Conclúid Staitistiúil"
+msgstr "Plotaí Staitistiúla"
 
 #: src/backend/statistics/HypothesisTest.cpp:735
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "No variable selected."
 msgid "No variable columns provided."
-msgstr "Níor soláthraíodh aon cholúin athróg."
+msgstr "Gan aon athróg roghnaithe."
 
 #: src/backend/statistics/HypothesisTest.cpp:1025
 #, kde-format
@@ -8792,8 +8842,6 @@ msgid ""
 "At the significance level %1, the population mean is significantly different "
 "from %2. %3"
 msgstr ""
-"Ag an leibhéal suntasachta %1, tá meán an daonra difriúil go suntasach ó %2. "
-"%3"
 
 #: src/backend/statistics/HypothesisTest.cpp:1030
 #, kde-format
@@ -8801,8 +8849,6 @@ msgid ""
 "At the significance level %1, the population mean is not significantly "
 "different from %2. %3"
 msgstr ""
-"Ag an leibhéal suntasachta %1, níl difríocht shuntasach idir meán an daonra "
-"agus %2. %3"
 
 #: src/backend/statistics/HypothesisTest.cpp:1115
 #: src/backend/statistics/HypothesisTest.cpp:1183
@@ -8811,8 +8857,6 @@ msgid ""
 "At the significance level %1, the population means are significantly "
 "different. %2"
 msgstr ""
-"Ag an leibhéal suntasachta %1, tá difríocht shuntasach idir meán an daonra. "
-"%2"
 
 #: src/backend/statistics/HypothesisTest.cpp:1118
 #: src/backend/statistics/HypothesisTest.cpp:1186
@@ -8821,8 +8865,6 @@ msgid ""
 "At the significance level %1, the population means are not significantly "
 "different. %2"
 msgstr ""
-"Ag an leibhéal suntasachta %1, níl difríocht shuntasach idir meán an daonra. "
-"%2"
 
 #: src/backend/statistics/HypothesisTest.cpp:1237
 #: src/backend/statistics/HypothesisTest.cpp:1298
@@ -8831,8 +8873,6 @@ msgid ""
 "At the significance level %1, at least one group mean is significantly "
 "different. %2"
 msgstr ""
-"Ag an leibhéal suntasachta %1, tá difríocht shuntasach idir meán grúpa "
-"amháin ar a laghad. %2"
 
 #: src/backend/statistics/HypothesisTest.cpp:1239
 #: src/backend/statistics/HypothesisTest.cpp:1300
@@ -8841,8 +8881,6 @@ msgid ""
 "At the significance level %1, no significant difference between group means. "
 "%2"
 msgstr ""
-"Ag an leibhéal suntasachta %1, níl aon difríocht shuntasach idir "
-"meánghrúpaí. %2"
 
 #: src/backend/statistics/HypothesisTest.cpp:1357
 #: src/backend/statistics/HypothesisTest.cpp:1415
@@ -8852,8 +8890,6 @@ msgid ""
 "At the significance level %1, at least one group distribution is "
 "significantly different. %2"
 msgstr ""
-"Ag an leibhéal suntasachta %1, tá difríocht shuntasach idir dáileadh grúpa "
-"amháin ar a laghad. %2"
 
 #: src/backend/statistics/HypothesisTest.cpp:1360
 #: src/backend/statistics/HypothesisTest.cpp:1418
@@ -8863,8 +8899,6 @@ msgid ""
 "At the significance level %1, no significant difference between group "
 "distributions. %2"
 msgstr ""
-"Ag an leibhéal suntasachta %1, níl aon difríocht shuntasach idir dáiltí "
-"grúpa. %2"
 
 #: src/backend/statistics/HypothesisTest.cpp:1537
 #, kde-format
@@ -8872,22 +8906,18 @@ msgid ""
 "At the significance level %1, at least one group is significantly different. "
 "%2"
 msgstr ""
-"Ag an leibhéal suntasachta %1, tá difríocht shuntasach idir grúpa amháin ar "
-"a laghad. %2"
 
 #: src/backend/statistics/HypothesisTest.cpp:1539
 #, kde-format
 msgid ""
 "At the significance level %1, no significant difference between groups. %2"
 msgstr ""
-"Ag an leibhéal suntasachta %1, níl aon difríocht shuntasach idir na grúpaí. "
-"%2"
 
 #: src/backend/statistics/HypothesisTest.cpp:1565
 #: src/backend/statistics/HypothesisTest.cpp:1632
 #, kde-format
 msgid "Column '%1' must be of integer type."
-msgstr "Ní mór don cholún '%1' a bheith de chineál slánuimhir."
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:1603
 #, kde-format
@@ -8895,8 +8925,6 @@ msgid ""
 "At the significance level %1, the observed frequencies do not follow the "
 "expected frequency distribution. %2"
 msgstr ""
-"Ag an leibhéal suntasachta %1, ní leanann na minicíochtaí breathnaithe an "
-"dáileadh minicíochta a bhfuiltear ag súil leis. %2"
 
 #: src/backend/statistics/HypothesisTest.cpp:1607
 #, kde-format
@@ -8904,74 +8932,68 @@ msgid ""
 "At the significance level %1, the observed frequencies follow the expected "
 "frequency distribution. %2"
 msgstr ""
-"Ag an leibhéal suntasachta %1, leanann na minicíochtaí breathnaithe an "
-"dáileadh minicíochta ionchais. %2"
 
 #: src/backend/statistics/HypothesisTest.cpp:1652
 #, kde-format
 msgid "The size of each column in the contingency table must be equal."
-msgstr "Caithfidh méid gach colúin sa tábla teagmhais a bheith comhionann."
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:1668
 #, kde-format
 msgid ""
 "At the significance level %1, both categorical variables are dependent. %2"
 msgstr ""
-"Ag an leibhéal suntasachta %1, tá an dá athróg chatagóireach spleách. %2"
 
 #: src/backend/statistics/HypothesisTest.cpp:1670
 #, kde-format
 msgid ""
 "At the significance level %1, both categorical variables are independent. %2"
 msgstr ""
-"Ag an leibhéal suntasachta %1, tá an dá athróg chatagóireach neamhspleách. %2"
 
 #: src/backend/statistics/HypothesisTest.cpp:1688
 #, kde-format
 msgid "Three columns are required."
-msgstr "Tá trí cholún ag teastáil."
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:1697
 #, kde-format
 msgid "Status column should be of integer type."
-msgstr "Ba chóir go mbeadh an colún stádais de chineál slánuimhir."
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:1702
 #, kde-format
 msgid "Group column should be of integer type."
-msgstr "Ba chóir go mbeadh colún grúpa de chineál slánuimhir."
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:1707
 #, kde-format
 msgid "Time, Status and Group columns should have equal size."
-msgstr "Ba chóir go mbeadh na colúin Am, Stádas agus Grúpa comhmhéide."
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:1726
 #, kde-format
 msgid "Status column values must be either 0 or 1."
-msgstr "Ní mór luachanna an cholúin stádais a bheith 0 nó 1."
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:1731
 #, kde-format
 msgid "Group column values must be either 0 or 1."
-msgstr "Ní mór luachanna colún grúpa a bheith 0 nó 1."
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:1747
 #, kde-format
 msgid "Time, Status and Group columns should have equal number of values."
 msgstr ""
-"Ba chóir go mbeadh líon comhionann luachanna sna colúin Am, Stádas agus "
-"Grúpa."
 
 #: src/backend/statistics/HypothesisTest.cpp:1755
 #, kde-format
 msgid "Group 1 requires at least %1 samples."
-msgstr "Éilíonn Grúpa 1 %1 sampla ar a laghad."
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:1760
 #, kde-format
 msgid "Group 2 requires at least %1 samples."
-msgstr "Éilíonn Grúpa 2 %1 sampla ar a laghad."
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:1770
 #, kde-format
@@ -8979,8 +9001,6 @@ msgid ""
 "At the significance level %1, the survival curves are significantly "
 "different. %2"
 msgstr ""
-"Ag an leibhéal suntasachta %1, tá difríocht shuntasach idir na cuartha "
-"marthanais. %2"
 
 #: src/backend/statistics/HypothesisTest.cpp:1773
 #, kde-format
@@ -8988,8 +9008,6 @@ msgid ""
 "At the significance level %1, no significant difference between survival "
 "curves. %2"
 msgstr ""
-"Ag an leibhéal suntasachta %1, níl aon difríocht shuntasach idir na cuartha "
-"marthanais. %2"
 
 #: src/backend/statistics/HypothesisTest.cpp:1813
 #, kde-format
@@ -8997,8 +9015,6 @@ msgid ""
 "At the significance level %1, there is a significant monotonic trend in the "
 "data. %2"
 msgstr ""
-"Ag an leibhéal suntasachta %1, tá treocht shuntasach aonfhoirmeach sna "
-"sonraí. %2"
 
 #: src/backend/statistics/HypothesisTest.cpp:1815
 #, kde-format
@@ -9006,8 +9022,6 @@ msgid ""
 "At the significance level %1, there is a significant positive monotonic "
 "trend. %2"
 msgstr ""
-"Ag an leibhéal suntasachta %1, tá treocht shuntasach dhearfach aontaobhach "
-"ann. %2"
 
 #: src/backend/statistics/HypothesisTest.cpp:1817
 #, kde-format
@@ -9015,21 +9029,17 @@ msgid ""
 "At the significance level %1, there is a significant negative monotonic "
 "trend. %2"
 msgstr ""
-"Ag an leibhéal suntasachta %1, tá treocht shuntasach dhiúltach aontaobhach "
-"ann. %2"
 
 #: src/backend/statistics/HypothesisTest.cpp:1819
 #, kde-format
 msgid ""
 "At the significance level %1, no significant monotonic trend detected. %2"
 msgstr ""
-"Ag leibhéal suntasachta %1, níor braitheadh aon treocht shuntasach "
-"aontaobhach. %2"
 
 #: src/backend/statistics/HypothesisTest.cpp:1855
 #, kde-format
 msgid "At the significance level %1, the data are not randomly distributed. %2"
-msgstr "Ag an leibhéal suntasachta %1, níl na sonraí dáilte go randamach. %2"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:1857
 #, kde-format
@@ -9037,8 +9047,6 @@ msgid ""
 "At the significance level %1, the data show clustering or trend (too few "
 "runs). %2"
 msgstr ""
-"Ag an leibhéal suntasachta %1, taispeánann na sonraí grúpáil nó treocht "
-"(rialuithe róbheag). %2"
 
 #: src/backend/statistics/HypothesisTest.cpp:1860
 #, kde-format
@@ -9046,24 +9054,18 @@ msgid ""
 "At the significance level %1, the data show oscillation or over-control (too "
 "many runs). %2"
 msgstr ""
-"Ag an leibhéal suntasachta %1, taispeánann na sonraí luaineacht nó ró-rialú "
-"(an iomarca ritheanna). %2"
 
 #: src/backend/statistics/HypothesisTest.cpp:1862
 #, kde-format
 msgid ""
 "At the significance level %1, the data appear to be randomly distributed. %2"
 msgstr ""
-"Ag an leibhéal suntasachta %1, is cosúil go bhfuil na sonraí dáilte go "
-"randamach. %2"
 
 #: src/backend/statistics/HypothesisTest.cpp:1896
 #, kde-format
 msgid ""
 "At the significance level %1, the process is unstable (non-homogeneous). %2"
 msgstr ""
-"Ag an leibhéal suntasachta %1, tá an próiseas neamhsheasmhach (neamh-"
-"aonchineálach). %2"
 
 #: src/backend/statistics/HypothesisTest.cpp:1898
 #, kde-format
@@ -9071,8 +9073,6 @@ msgid ""
 "At the significance level %1, the process shows oscillation or over-control. "
 "%2"
 msgstr ""
-"Ag an leibhéal suntasachta %1, taispeánann an próiseas luaineacht nó ró-"
-"rialú. %2"
 
 #: src/backend/statistics/HypothesisTest.cpp:1900
 #, kde-format
@@ -9080,8 +9080,6 @@ msgid ""
 "At the significance level %1, the process shows clustering, shifting, or "
 "trends. %2"
 msgstr ""
-"Ag an leibhéal suntasachta %1, taispeánann an próiseas grúpáil, aistriú, nó "
-"treochtaí. %2"
 
 #: src/backend/statistics/HypothesisTest.cpp:1902
 #, kde-format
@@ -9089,8 +9087,6 @@ msgid ""
 "At the significance level %1, the process appears to be stable "
 "(homogeneous). %2"
 msgstr ""
-"Ag an leibhéal suntasachta %1, is cosúil go bhfuil an próiseas cobhsaí "
-"(aonchineálach). %2"
 
 #: src/backend/statistics/HypothesisTest.cpp:1996
 #: src/frontend/dockwidgets/XYEquationCurveDock.cpp:153
@@ -9099,22 +9095,24 @@ msgid "Parametric"
 msgstr "Paraiméadrach"
 
 #: src/backend/statistics/HypothesisTest.cpp:2026
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Parametric"
 msgid "Non-Parametric"
-msgstr "Neamh-Pharaiméadrach"
+msgstr "Paraiméadrach"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:102
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:871
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Results:"
 msgid "Result"
-msgstr "Toradh"
+msgstr "Torthaí:"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:111
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:146
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:171
 #, kde-format
 msgid "Trend"
-msgstr "Treocht"
+msgstr ""
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:117
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:153
@@ -9124,7 +9122,7 @@ msgstr "Treocht"
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:727
 #, kde-format
 msgid "Seasonal"
-msgstr "Séasúrach"
+msgstr ""
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:123
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:160
@@ -9132,7 +9130,7 @@ msgstr "Séasúrach"
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:753
 #, kde-format
 msgid "Residual"
-msgstr "Iarmharach"
+msgstr ""
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:128
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:876
@@ -9145,29 +9143,34 @@ msgstr "Bileog Oibre"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:139
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:167
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Original Size"
 msgid "Original"
-msgstr "Bunaidh"
+msgstr "Méid Bunaidh"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:143
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Original Image"
 msgid "Original Data"
-msgstr "Sonraí Bunaidh"
+msgstr "Íomhá Bhunaidh"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:149
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Components:"
 msgid "Trend Component"
-msgstr "Comhpháirt Treochta"
+msgstr "Comhpháirteanna:"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:156
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Components:"
 msgid "Seasonal Component"
-msgstr "Comhpháirt Shéasúrach"
+msgstr "Comhpháirteanna:"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:163
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Residual mean square"
 msgid "Residual Component"
-msgstr "Comhpháirt Iarmharach"
+msgstr "Meán chearnóg iarmharach"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:281
 #: src/backend/worksheet/plots/cartesian/XYCurve.cpp:543
@@ -9182,174 +9185,193 @@ msgid "%1: y-data source changed"
 msgstr "%1: foinse sonraí-y athraithe"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:305
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "%1: set author"
 msgid "%1: set method"
-msgstr "%1: modh socraithe"
+msgstr "%1: socraigh údar"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:313
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "%1: set error bar size"
 msgid "%1: set period for STL"
-msgstr "%1: socraigh tréimhse le haghaidh STL"
+msgstr "%1: socraigh méid an bharra earráide"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:319
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "%1: set whiskers range parameter"
 msgid "%1: set robust parameter for STL"
-msgstr "%1: socraigh paraiméadar láidir le haghaidh STL"
+msgstr "%1: socraigh paraiméadar raon na bhfuíodóirí"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:325
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "%1: set axis scaling factor"
 msgid "%1: set seasonal length for STL"
-msgstr "%1: socraigh fad séasúrach do STL"
+msgstr "%1: socraigh fachtóir scálúcháin ais"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:331
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "%1: set text font"
 msgid "%1: set trend length for STL"
-msgstr "%1: socraigh fad treochta do STL"
+msgstr "%1: socraigh cló téacs"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:337
 #, kde-format
 msgid "%1: set trend auto-length for STL"
-msgstr "%1: socraigh fad uathoibríoch treochta le haghaidh STL"
+msgstr ""
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:343
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "%1: set major ticks length"
 msgid "%1: set low pass length for STL"
-msgstr "%1: socraigh fad pas íseal le haghaidh STL"
+msgstr "%1: socraigh fad na dticéad mór"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:349
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "%1: set labels datetime format"
 msgid "%1: set low pass auto-length for STL"
-msgstr "%1: socraigh fad uathoibríoch ísealpas le haghaidh STL"
+msgstr "%1: socraigh lipéid formáid dáta/ama"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:355
 #, kde-format
 msgid "%1: set seasonal degree for STL"
-msgstr "%1: socraigh céim shéasúrach do STL"
+msgstr ""
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:361
 #, kde-format
 msgid "%1: set trend degree for STL"
-msgstr "%1: socraigh céim treochta do STL"
+msgstr ""
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:367
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "%1: set labels datetime format"
 msgid "%1: set low pass degree for STL"
-msgstr "%1: socraigh céim ísealphas do STL"
+msgstr "%1: socraigh lipéid formáid dáta/ama"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:373
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "%1: set heatmap format"
 msgid "%1: set seasonal jump for STL"
-msgstr "%1: socraigh léim shéasúrach do STL"
+msgstr "%1: socraigh formáid léarscáile teasa"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:379
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "%1: set heatmap format"
 msgid "%1: set seasonal auto-jump for STL"
-msgstr "%1: socraigh léim uathoibríoch séasúrach do STL"
+msgstr "%1: socraigh formáid léarscáile teasa"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:385
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "%1: set heatmap format"
 msgid "%1: set trend jump for STL"
-msgstr "%1: léim treochta socraithe do STL"
+msgstr "%1: socraigh formáid léarscáile teasa"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:391
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "%1: set heatmap format"
 msgid "%1: set trend auto-jump for STL"
-msgstr "%1: socraigh léim uathoibríoch treochta do STL"
+msgstr "%1: socraigh formáid léarscáile teasa"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:397
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "%1: set labels format"
 msgid "%1: set low pass jump for STL"
-msgstr "%1: socraigh léim ísealphas le haghaidh STL"
+msgstr "%1: socraigh formáid na lipéid"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:403
 #, kde-format
 msgid "%1: set low pass auto-jump for STL"
-msgstr "%1: socraigh léim uathoibríoch ísealpas le haghaidh STL"
+msgstr ""
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:411
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "%1: set labels format"
 msgid "%1: set periods for MSTL"
-msgstr "%1: socraigh tréimhsí do MSTL"
+msgstr "%1: socraigh formáid na lipéid"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:417
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "%1: set heatmap format"
 msgid "%1: set Lambda for MSTL"
-msgstr "%1: socraigh Lambda do MSTL"
+msgstr "%1: socraigh formáid léarscáile teasa"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:423
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "%1: set orientation"
 msgid "%1: set iterations for MSTL"
-msgstr "%1: socraigh athrá le haghaidh MSTL"
+msgstr "%1: socraigh treoshuíomh"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:502
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Not enough data provided."
 msgid "No valid data provided."
-msgstr "Níor soláthraíodh aon sonraí bailí."
+msgstr "Níor cuireadh dóthain sonraí ar fáil."
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:527
 #, kde-format
 msgid "Seasonal Length must be odd and at least 3."
-msgstr "Ní mór don Fhad Séasúrach a bheith corr agus 3 ar a laghad."
+msgstr ""
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:532
 #, kde-format
 msgid "Trend Length must be odd and at least 3."
-msgstr "Ní mór don Fad Treochta a bheith corr agus 3 ar a laghad."
+msgstr ""
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:537
 #, kde-format
 msgid "Low-Pass Length must be odd and at least 3."
-msgstr "Ní mór don Fad Íseal-Phas a bheith corr agus 3 ar a laghad."
+msgstr ""
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:584
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Initialization failed: %1"
 msgid "STL decomposition failed: %1"
-msgstr "Theip ar dhíghrádú STL: %1"
+msgstr "Theip ar an túsú: %1"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:602
 #, kde-format
 msgid "No periods specified for MSTL."
-msgstr "Níl aon tréimhsí sonraithe do MSTL."
+msgstr ""
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:608
 #, kde-format
 msgid "Periods must be at least 2."
-msgstr "Ní mór go mbeadh dhá thréimhse ar a laghad ann."
+msgstr ""
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:612
 #, kde-format
 msgid "Time-series has less than two periods."
-msgstr "Tá níos lú ná dhá thréimhse i sraith ama."
+msgstr ""
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:618
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Iterations"
 msgid "Iterations must be > 0."
-msgstr "Ní mór d’athruithe a bheith > 0."
+msgstr "Athruithe"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:623
 #, kde-format
 msgid "Lambda must be between 0 and 1."
-msgstr "Caithfidh Lambda a bheith idir 0 agus 1."
+msgstr ""
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:633
 #, kde-format
 msgid "Box-Cox transformation requires strictly positive data."
-msgstr "Éilíonn claochlú Box-Cox sonraí dearfacha go hiomlán."
+msgstr ""
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:652
 #, kde-format
 msgid "MSTL decomposition failed: %1"
-msgstr "Theip ar dhíghrádú MSTL: %1"
+msgstr ""
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:744
 #, kde-format
 msgid "Seasonal Component (Period: %1)"
-msgstr "Comhpháirt Shéasúrach (Tréimhse: %1)"
+msgstr ""
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:745
 #, kde-format
 msgid "Seasonal, Period: %1"
-msgstr "Séasúrach, Tréimhse: %1"
+msgstr ""
 
 #: src/backend/worksheet/Background.cpp:218
 #, kde-format
@@ -9973,9 +9995,10 @@ msgid "%1: set whiskers cap size"
 msgstr "%1: socraigh méid caipín na bhfuasóg"
 
 #: src/backend/worksheet/plots/cartesian/BoxPlot.cpp:590
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "%1: filling changed"
 msgid "%1: jittering changed"
-msgstr "%1: athraíodh an crith"
+msgstr "%1: líonadh athraithe"
 
 #: src/backend/worksheet/plots/cartesian/BoxPlot.cpp:598
 #: src/backend/worksheet/plots/cartesian/Histogram.cpp:539
@@ -10106,14 +10129,16 @@ msgstr "Raon Tagartha"
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:479
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2506
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2528
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "As Plot Area"
 msgid "Inset Plot Area"
-msgstr "Limistéar Plota Ionsáite"
+msgstr "Mar Limistéar Plota"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:480
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "One Plot Area per Plot"
 msgid "Inset Plot Area with Data"
-msgstr "Limistéar Plota Ionsáite le Sonraí"
+msgstr "Achar Plota amháin in aghaidh an Phlota"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:499
 #: src/frontend/ActionsManager.cpp:891
@@ -10298,9 +10323,10 @@ msgstr "Cairt Iompraíochta Próisis"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:687
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2043
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Pareto Plot"
 msgid "Pareto Chart"
-msgstr ""
+msgstr "Plota Pareto"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:699
 #, kde-format
@@ -10380,15 +10406,17 @@ msgid "Convolute/Deconvolute"
 msgstr "Convolut/Díchonvolut"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:797
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Subtract Baseline"
 msgid "Correct Baseline"
-msgstr "Bonnlíne Cheart"
+msgstr "Bain an Bonnlíne"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:801
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2243
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Simplification"
 msgid "Line Simplification"
-msgstr "Simpliú Líne"
+msgstr "Simpliú"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:829
 #, kde-format
@@ -10486,9 +10514,10 @@ msgstr "%1: Cumasaigh Cúrsóir1"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1880
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1881
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "%1: use plot's color"
 msgid "%1: set plot color mode"
-msgstr "%1: socraigh mód datha plota"
+msgstr "%1: bain úsáid as dath an phlota"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1892
 #: src/backend/worksheet/Worksheet.cpp:892
@@ -10511,14 +10540,16 @@ msgstr "%1: socraigh téama"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1905
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1906
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "%1: use plot's color"
 msgid "%1: set plot color map"
-msgstr "%1: socraigh léarscáil datha plota"
+msgstr "%1: bain úsáid as dath an phlota"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1917
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "%1: set axis offset"
 msgid "%1: set y-offset"
-msgstr "%1: socraigh an fhritháireamh-y"
+msgstr "%1: socraigh an fhritháireamh ais"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1925
 #, kde-format
@@ -10550,9 +10581,10 @@ msgstr "Oiriúnaigh Dáileadh do '%1'"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2237
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:951
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Simplification"
 msgid "Simplification of '%1'"
-msgstr "Simpliú ar '%1'"
+msgstr "Simpliú"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2250
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:924
@@ -10597,12 +10629,13 @@ msgstr "Réidhiú '%1'"
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2302
 #, kde-format
 msgid "Baseline correction for '%1'"
-msgstr "Ceartú bunlíne do '%1'"
+msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2308
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Delete Connection"
 msgid "Baseline Correction"
-msgstr "Ceartú Bonnlíne"
+msgstr "Scrios an Ceangal"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2323
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2338
@@ -10637,14 +10670,16 @@ msgid "text"
 msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2505
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "%1: set layout"
 msgid "%1: add inset plot"
-msgstr "%1: cuir plota ionchuir leis"
+msgstr "%1: socraigh leagan amach"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2519
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "%1: set plot designation"
 msgid "%1: add inset plot with data"
-msgstr "%1: cuir plota ionchuir leis na sonraí"
+msgstr "%1: socraigh ainmniú plota"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2856
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:636
@@ -10952,9 +10987,10 @@ msgid "%1: legend visibility changed"
 msgstr "%1: athraíodh infheictheacht na finscéalta"
 
 #: src/backend/worksheet/plots/cartesian/ProcessBehaviorChart.cpp:561
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "%1: set limits metric"
 msgid "%1: set limits type"
-msgstr "%1: cineál teorainneacha socraithe"
+msgstr "%1: socraigh méadracht teorainneacha"
 
 #: src/backend/worksheet/plots/cartesian/ProcessBehaviorChart.cpp:568
 #, kde-format
@@ -10987,19 +11023,22 @@ msgid "%1: set minimal lower limit"
 msgstr "%1: socraigh an teorainn íosta"
 
 #: src/backend/worksheet/plots/cartesian/ProcessBehaviorChart.cpp:606
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "%1: set center metric"
 msgid "%1: set center specification"
-msgstr "%1: socraigh sonraíocht lárionaid"
+msgstr "%1: socraigh an mhéadracht lárnach"
 
 #: src/backend/worksheet/plots/cartesian/ProcessBehaviorChart.cpp:613
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "%1: set plot designation"
 msgid "%1: set upper limit specification"
-msgstr "%1: socraigh sonraíocht uasteorainn"
+msgstr "%1: socraigh ainmniú plota"
 
 #: src/backend/worksheet/plots/cartesian/ProcessBehaviorChart.cpp:620
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "%1: set plot designation"
 msgid "%1: set lower limit specification"
-msgstr "%1: socraigh sonraíocht teorann íochtarach"
+msgstr "%1: socraigh ainmniú plota"
 
 #: src/backend/worksheet/plots/cartesian/ProcessBehaviorChart.cpp:629
 #, kde-format
@@ -11059,9 +11098,10 @@ msgid "%1: set distribution"
 msgstr "%1: socraigh dáileadh"
 
 #: src/backend/worksheet/plots/cartesian/ReferenceLine.cpp:184
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Reference Line"
 msgid "Move Reference Line"
-msgstr ""
+msgstr "Líne Tagartha"
 
 #: src/backend/worksheet/plots/cartesian/ReferenceRange.cpp:145
 #, kde-format
@@ -11079,9 +11119,10 @@ msgid "%1: set end logical position"
 msgstr "%1: socraigh an suíomh loighciúil deiridh"
 
 #: src/backend/worksheet/plots/cartesian/ReferenceRange.cpp:466
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Reference Range"
 msgid "Move Reference Range"
-msgstr ""
+msgstr "Raon Tagartha"
 
 #: src/backend/worksheet/plots/cartesian/RunChart.cpp:285
 #, kde-format
@@ -11525,9 +11566,10 @@ msgid "%1: assign second y-data"
 msgstr "%1: sannadh dara sonraí-y"
 
 #: src/backend/worksheet/plots/cartesian/XYBaselineCorrectionCurve.cpp:55
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "%1: set options and perform the correlation"
 msgid "%1: set baseline options and perform correction"
-msgstr "%1: socraigh roghanna bunlíne agus déan ceartú"
+msgstr "%1: socraigh roghanna agus déan an comhghaolú"
 
 #: src/backend/worksheet/plots/cartesian/XYBaselineCorrectionCurve.cpp:94
 #, kde-format
@@ -11910,9 +11952,10 @@ msgstr ""
 "aontonach!"
 
 #: src/backend/worksheet/plots/cartesian/XYLineSimplificationCurve.cpp:69
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "%1: set options and perform the interpolation"
 msgid "%1: set options and perform the line simplification"
-msgstr "%1: socraigh roghanna agus déan an simpliú líne"
+msgstr "%1: socraigh roghanna agus déan an idirshuíomh"
 
 #: src/backend/worksheet/plots/cartesian/XYLineSimplificationCurve.cpp:119
 #, kde-format
@@ -11940,16 +11983,17 @@ msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:508
 #, fuzzy, kde-format
-#| msgid "Test result is not available."
+#| msgid "No column available"
 msgid "No results available yet"
-msgstr "Níl toradh na tástála ar fáil."
+msgstr "Níl aon cholún ar fáil"
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:514
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:520
 #: src/frontend/dockwidgets/XYLineSimplificationCurveDock.cpp:576
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "status: %1"
 msgid "Status: %1"
-msgstr "Stádas: %1"
+msgstr "stádas: %1"
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:521
 #, fuzzy, kde-format
@@ -12057,19 +12101,21 @@ msgid "%1: set border shape"
 msgstr "%1: socraigh cruth na teorann"
 
 #: src/backend/worksheet/Worksheet.cpp:171
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Window Visibility"
 msgid "Change &Visibility"
-msgstr "Athrú &Infheictheacht"
+msgstr "Infheictheacht Fuinneoige"
 
 #: src/backend/worksheet/Worksheet.cpp:211
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "%1: change size type"
 msgid "%1: change visibility"
 msgid_plural "%1: change visibility of %2 elements"
-msgstr[0] "%1: athraigh infheictheacht"
-msgstr[1] "%1: athraigh infheictheacht %2 eilimintí"
-msgstr[2] "%1: athraigh infheictheacht %2 eilimintí"
-msgstr[3] "%1: athraigh infheictheacht %2 eilimintí"
-msgstr[4] "%1: athraigh infheictheacht %2 eilimintí"
+msgstr[0] "%1: cineál méide a athrú"
+msgstr[1] "%1: cineál méide a athrú"
+msgstr[2] "%1: cineál méide a athrú"
+msgstr[3] "%1: cineál méide a athrú"
+msgstr[4] "%1: cineál méide a athrú"
 
 #: src/backend/worksheet/Worksheet.cpp:300
 #, kde-format
@@ -12312,7 +12358,7 @@ msgstr "ar iarraidh"
 #: src/frontend/AboutDialog.cpp:227
 #, kde-format
 msgid "Python scripting support"
-msgstr "Tacaíocht scriptithe Python"
+msgstr ""
 
 #: src/frontend/AboutDialog.cpp:233
 #, kde-format
@@ -12538,14 +12584,15 @@ msgstr "Cruthaíonn bileog oibre nua le haghaidh plota sonraí"
 
 #: src/frontend/ActionsManager.cpp:253
 #, fuzzy, kde-format
-#| msgid "Python scripting support"
+#| msgid "&Script"
 msgid "Python Script"
-msgstr "Tacaíocht scriptithe Python"
+msgstr "&Script"
 
 #: src/frontend/ActionsManager.cpp:254
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Creates a new note for arbitrary text"
 msgid "Creates a new Python script"
-msgstr "Cruthaíonn script Python nua"
+msgstr "Cruthaíonn nóta nua le haghaidh téacs treallach"
 
 #: src/frontend/ActionsManager.cpp:272 src/frontend/MainWin.cpp:1290
 #, kde-format
@@ -12568,9 +12615,11 @@ msgid "Creates a new folder to collect sheets and other elements"
 msgstr "Cruthaíonn sé fillteán nua chun bileoga agus eilimintí eile a bhailiú"
 
 #: src/frontend/ActionsManager.cpp:283
-#, kde-format
+#, fuzzy, kde-format
+#| msgctxt "@title:window"
+#| msgid "Properties: Live Data Source"
 msgid "From Live Data Source..."
-msgstr "Ó Fhoinse Sonraí Beo..."
+msgstr "Airíonna: Foinse Sonraí Beo"
 
 #: src/frontend/ActionsManager.cpp:284
 #, kde-format
@@ -12583,14 +12632,15 @@ msgid "Import data from a regular file"
 msgstr "Iompórtáil sonraí ó chomhad rialta"
 
 #: src/frontend/ActionsManager.cpp:297
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "From File..."
 msgid "From Directory..."
-msgstr "Ón Eolaire..."
+msgstr "Ó Chomhad..."
 
 #: src/frontend/ActionsManager.cpp:299
 #, kde-format
 msgid "Import multiple files from a directory"
-msgstr "Iompórtáil comhaid iolracha ó eolaire"
+msgstr ""
 
 #: src/frontend/ActionsManager.cpp:304
 #, kde-format
@@ -12764,15 +12814,17 @@ msgstr ""
 "atá ar fáil a mhodhnú nó cinn nua a chumasú"
 
 #: src/frontend/ActionsManager.cpp:518
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "What's new"
 msgid "What's New"
-msgstr ""
+msgstr "Cad atá nua"
 
 #: src/frontend/ActionsManager.cpp:547
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Plot Area"
 msgctxt "@action"
 msgid "New Plot Area"
-msgstr "Limistéar Plota Nua"
+msgstr "Limistéar na Plota"
 
 #: src/frontend/ActionsManager.cpp:563
 #: src/frontend/dockwidgets/WorksheetDock.cpp:281
@@ -12824,19 +12876,22 @@ msgid "Select and Zoom"
 msgstr "Roghnaigh agus Zúmáil"
 
 #: src/frontend/ActionsManager.cpp:602 src/frontend/ActionsManager.cpp:852
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Zoom"
 msgctxt "@action"
 msgid "Zoom"
-msgstr "Zúmáil"
+msgstr "Zoom"
 
 #: src/frontend/ActionsManager.cpp:608 src/frontend/ActionsManager.cpp:858
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Magnification"
 msgctxt "@action"
 msgid "Magnification"
 msgstr "Formhéadú"
 
 #: src/frontend/ActionsManager.cpp:621
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Add New"
 msgctxt "@action"
 msgid "Add New"
 msgstr "Cuir Nua leis"
@@ -13037,7 +13092,7 @@ msgstr "Sórtáil na colúin roghnaithe ar leithligh in ord íslitheach"
 #: src/frontend/ui/dockwidgets/livedatadock.ui:165
 #, kde-format
 msgid "Pause"
-msgstr "Sos"
+msgstr ""
 
 #. i18n: ectx: property (text), widget (QPushButton, bUpdateNow)
 #. i18n: ectx: property (text), widget (QLabel, lUpdate)
@@ -13150,9 +13205,10 @@ msgstr ""
 
 #: src/frontend/ActionsManager.cpp:1576
 #: src/frontend/dockwidgets/LiveDataDock.cpp:235
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Contains"
 msgid "Continue"
-msgstr "Lean ar aghaidh"
+msgstr "Tá"
 
 #: src/frontend/ActionsManager.cpp:1577
 #: src/frontend/dockwidgets/LiveDataDock.cpp:236
@@ -13471,9 +13527,10 @@ msgstr ""
 "aghaidh?"
 
 #: src/frontend/datapicker/DatapickerImageView.cpp:693
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "%1: set position X column"
 msgid "%1: change position of selected points"
-msgstr "%1: athraigh suíomh na bpointí roghnaithe"
+msgstr "%1: socraigh suíomh X sa cholún"
 
 #: src/frontend/datapicker/DatapickerImageView.cpp:742
 #, kde-format
@@ -13558,20 +13615,6 @@ msgid ""
 "%6</td><td>Number of 100-nanosecond intervals since January 1, 1601 (UTC), "
 "converted to DateTime.</td></tr><tr><td>%7</td><td>A text.</td></tr></table>"
 msgstr ""
-"Mura bhfuil sé folamh, ní mór líon na gcolún a bheith mar an gcéanna le líon "
-"ainmneacha na gcolún má chuirtear ar fáil iad agus ní mór dó a bheith mar an "
-"gcéanna le líon na gcolún sa chomhad allmhairithe.<br>Cineálacha Sonraí:"
-"<table><tr><td>%1</td><td>Uimhir shlánuimhir le méid 32 giotán "
-"(−2.147.483.648 .. 2.147.483.647).</td></tr><tr><td>%2</td><td>Uimhir "
-"shlánuimhir le méid 64 giotán (−9.223.372.036.854.775.808 .. "
-"9.223.372.036.854.775.807).</td></tr><tr><td>%3</td><td>Uimhir snámhphointe "
-"le méid 64 giotán. Taifeach de thart ar 16 dhigit.</td></tr><tr><td>%4</"
-"td><td>Dáta/am leis an bhformáid ón mbosca téacs dáta/am mura bhfuil sé "
-"folamh, cinnfear go huathoibríoch é ar shlí eile.</td></tr><tr><td>%5</"
-"td><td>Líon na soicind ó 1 Eanáir, 1970 (UTC), tiontaithe go Dáta/Am.</td></"
-"tr><tr><td>%6</td><td>Líon na n-eatramh 100 nana-soicind ó 1 Eanáir, 1601 "
-"(UTC), tiontaithe go Dáta/Am.</td></tr><tr><td>%7</td><td>Téacs.</td></tr></"
-"table>"
 
 #: src/frontend/datasources/AsciiOptionsWidget.cpp:88
 #, kde-format
@@ -13581,7 +13624,7 @@ msgstr "%1 nó %2"
 #: src/frontend/datasources/AsciiOptionsWidget.cpp:199
 #, kde-format
 msgid "Invalid data type '%1'"
-msgstr "Cineál sonraí neamhbhailí '%1'"
+msgstr ""
 
 #: src/frontend/datasources/BinaryOptionsWidget.cpp:29
 #, kde-format
@@ -13926,9 +13969,10 @@ msgid "Matrix name:"
 msgstr "Ainm maitrís:"
 
 #: src/frontend/datasources/ImportDialog.cpp:148
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Add new folder"
 msgid "Add a new Folder"
-msgstr "Cuir Fillteán Nua leis"
+msgstr "Cuir fillteán nua leis"
 
 #: src/frontend/datasources/ImportDialog.cpp:149
 #: src/frontend/datasources/ImportProjectDialog.cpp:512
@@ -13937,9 +13981,10 @@ msgid "Folder name:"
 msgstr "Ainm an fhillteáin:"
 
 #: src/frontend/datasources/ImportDialog.cpp:181
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Folder"
 msgid "New Folder"
-msgstr "Fillteán Nua"
+msgstr "Fillteán"
 
 #: src/frontend/datasources/ImportDialog.cpp:185
 #: src/frontend/datasources/ImportDialog.cpp:189
@@ -14013,14 +14058,16 @@ msgid "File %1 imported in %2 seconds."
 msgstr "Iompórtáladh an comhad %1 i %2 soicind."
 
 #: src/frontend/datasources/ImportFileDialog.cpp:203
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "The project file %1 doesn't exist."
 msgid "The directory %1 doesn't exist."
-msgstr "Níl an eolaire %1 ann."
+msgstr "Níl an comhad tionscadail %1 ann."
 
 #: src/frontend/datasources/ImportFileDialog.cpp:233
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "File %1 imported in %2 seconds."
 msgid "%1 files imported in %2 seconds."
-msgstr "%1 comhad allmhairithe i %2 soicind."
+msgstr "Iompórtáladh an comhad %1 i %2 soicind."
 
 #: src/frontend/datasources/ImportFileDialog.cpp:403
 #: src/frontend/datasources/ImportSQLDatabaseDialog.cpp:149
@@ -14321,10 +14368,12 @@ msgid ""
 msgstr "Ríomhtar líon na sraitheanna ó luachanna an chluaisín cuid sonraí"
 
 #: src/frontend/datasources/ImportFileWidget.cpp:1080
-#, kde-format
+#, fuzzy, kde-format
+#| msgctxt "@title:window"
+#| msgid "Select the File Data Source"
 msgctxt "@title:window"
 msgid "Select the Directory Data Source"
-msgstr "Roghnaigh an Foinse Sonraí Eolaire"
+msgstr "Roghnaigh an Foinse Sonraí Comhaid"
 
 #: src/frontend/datasources/ImportFileWidget.cpp:1082
 #, kde-format
@@ -14523,14 +14572,16 @@ msgid "Could not open file %1 for reading."
 msgstr "Níorbh fhéidir an comhad %1 a oscailt le haghaidh léite."
 
 #: src/frontend/datasources/ImportFileWidget.cpp:1844
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Number of records: %1"
 msgid "Number of sub-directories: %1"
-msgstr "Líon na bhfo-eolaire: %1"
+msgstr "Líon na dtaifead: %1"
 
 #: src/frontend/datasources/ImportFileWidget.cpp:1847
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Couldn't read the project file %1."
 msgid "Couldn't read the directory %1."
-msgstr "Níorbh fhéidir an eolaire %1 a léamh."
+msgstr "Níorbh fhéidir an comhad tionscadail %1 a léamh."
 
 #: src/frontend/datasources/ImportFileWidget.cpp:1936
 #, kde-format
@@ -15222,9 +15273,6 @@ msgid ""
 "ticks for nice looking values. The number of ticks might be different than "
 "the number previously set."
 msgstr ""
-"Más cumasaithe: Úsáid an príomhuimhir tic mar bhunús chun líon nua na dtic a "
-"chinneadh le haghaidh luachanna deasa. D’fhéadfadh líon na dtic a bheith "
-"difriúil ón líon a socraíodh roimhe seo."
 
 #: src/frontend/dockwidgets/AxisDock.cpp:259
 #, kde-format
@@ -15337,14 +15385,16 @@ msgstr "Spásáil"
 #: src/frontend/dockwidgets/AxisDock.cpp:283
 #: src/frontend/dockwidgets/AxisDock.cpp:299
 #: src/frontend/dockwidgets/AxisDock.cpp:309
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Custom Column"
 msgid "Custom Column Values"
-msgstr "Luachanna Colún Saincheaptha"
+msgstr "Colún Saincheaptha"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:284
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Custom Column"
 msgid "Custom Column Labels"
-msgstr "Lipéid Cholún Saincheaptha"
+msgstr "Colún Saincheaptha"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:287
 #, kde-format
@@ -15362,9 +15412,10 @@ msgid "No labels"
 msgstr "Gan lipéid"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:308
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Const Values"
 msgid "Position Values"
-msgstr "Luachanna Seasamh"
+msgstr "Luachanna Tairisceana"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:313
 #, kde-format
@@ -15404,7 +15455,7 @@ msgstr "Iolraithe de π"
 #: src/frontend/dockwidgets/AxisDock.cpp:320
 #, kde-format
 msgid "Angle (DMS)"
-msgstr "Uillinn (DMS)"
+msgstr ""
 
 #: src/frontend/dockwidgets/AxisDock.cpp:323
 #, kde-format
@@ -15422,14 +15473,6 @@ msgid ""
 "provided below.</li><li>Custom Column Labels - positions are determined by "
 "the value labels in the custom column provided below.</li></ul></ul>"
 msgstr ""
-"Sainmhíníonn sé conas agus cá háit le na príomhthiceanna a shuíomh ar an ais:"
-"<ul><li>Uimhir - cuirtear na ticeanna go cothrom óna chéile, agus cinntear "
-"an spásáil eatarthu de réir an líon socraithe ticeanna a sholáthraítear.</"
-"li><li>Spásáil - cuirtear na ticeanna go cothrom óna chéile leis an spásáil "
-"a sholáthraítear eatarthu.</li><li>Luachanna Colún Saincheaptha - cinntear "
-"suíomhanna de réir na luachanna sa cholún saincheaptha a sholáthraítear "
-"thíos.</li><li>Lipéid Cholún Saincheaptha - cinntear suíomhanna de réir na "
-"lipéid luacha sa cholún saincheaptha a sholáthraítear thíos.</li></ul></ul>"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:347
 #, kde-format
@@ -15439,18 +15482,15 @@ msgid ""
 "li><li>Offset - the first tick is positioned at the offset relatively to the "
 "beginning of the axis range.</li></ul></ul>"
 msgstr ""
-"Sainmhíníonn sé seo cá háit le suíomh an chéad phríomhthic:<ul><li>Luach "
-"Absalóideach - tá an chéad thic suite ag an luach absalóideach a "
-"sholáthraítear thíos.</li><li>Fritháireamh - tá an chéad thic suite ag an "
-"bhfritháireamh i gcoibhneas le tús an raoin ais.</li></ul></ul>"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:356
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Line in the file that should be used to determine the column names."
 msgid ""
 "Column with the values that should be used as the positions of the major "
 "ticks."
 msgstr ""
-"Colún leis na luachanna ba chóir a úsáid mar shuíomhanna na bpríomhthiceanna."
+"Líne sa chomhad ar cheart a úsáid chun ainmneacha na gcolún a chinneadh."
 
 #: src/frontend/dockwidgets/AxisDock.cpp:360
 #, kde-format
@@ -15460,19 +15500,15 @@ msgid ""
 "Column Values - values in the custom column provided below are used as text "
 "labels.</li></ul></ul>"
 msgstr ""
-"Sainmhíníonn sé seo cé na lipéid téacs atá le taispeáint do na príomh-"
-"thiceanna:<ul><li>Luachanna Suímh - úsáidtear suíomhanna na dticeanna mar "
-"lipéid téacs.</li><li>Luachanna Colún Saincheaptha - úsáidtear luachanna sa "
-"cholún saincheaptha thíos mar lipéid téacs.</li></ul></ul>"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:369
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Line in the file that should be used to determine the column names."
 msgid ""
 "Column with the values that should be used as the text labels for the major "
 "ticks."
 msgstr ""
-"Colún leis na luachanna ba chóir a úsáid mar lipéid téacs do na "
-"príomhthiceanna."
+"Líne sa chomhad ar cheart a úsáid chun ainmneacha na gcolún a chinneadh."
 
 #: src/frontend/dockwidgets/AxisDock.cpp:375
 #, kde-format
@@ -15484,21 +15520,15 @@ msgid ""
 "Values - positions are determined by the values in the custom column "
 "provided below.</li></ul></ul>"
 msgstr ""
-"Sainmhíníonn sé conas agus cá háit le cur na ticeanna beaga ar an ais:"
-"<ul><li>Uimhir - cuirtear ticeanna go cothrom óna chéile, agus cinntear an "
-"spásáil eatarthu de réir an líon socraithe ticeanna a sholáthraítear.</"
-"li><li>Spásáil - cuirtear ticeanna go cothrom óna chéile leis an spásáil a "
-"sholáthraítear eatarthu.</li><li>Luachanna Colún Saincheaptha - cinntear "
-"suíomhanna de réir na luachanna sa cholún saincheaptha a sholáthraítear "
-"thíos.</li></ul></ul>"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:385
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Line in the file that should be used to determine the column names."
 msgid ""
 "Column with the values that should be used as the positions of the minor "
 "ticks."
 msgstr ""
-"Colún leis na luachanna ba chóir a úsáid mar shuíomhanna na dticéad beag."
+"Líne sa chomhad ar cheart a úsáid chun ainmneacha na gcolún a chinneadh."
 
 #: src/frontend/dockwidgets/AxisDock.cpp:635
 #, kde-format
@@ -15766,7 +15796,7 @@ msgstr "%1 plotaí bosca: luchtaíodh teimpléad \"%2\""
 #: src/frontend/widgets/LabelWidget.cpp:1019
 #, kde-format
 msgid "%v cm"
-msgstr "%v cm"
+msgstr ""
 
 #: src/frontend/dockwidgets/CartesianPlotDock.cpp:148
 #: src/frontend/dockwidgets/CartesianPlotDock.cpp:587
@@ -15785,7 +15815,7 @@ msgstr "%v cm"
 #: src/frontend/widgets/LabelWidget.cpp:1021
 #, kde-format
 msgid "%v in"
-msgstr "%v orlach"
+msgstr ""
 
 #: src/frontend/dockwidgets/CartesianPlotDock.cpp:259
 #, kde-format
@@ -15874,9 +15904,10 @@ msgid "Sloped"
 msgstr "Claonta"
 
 #: src/frontend/dockwidgets/CartesianPlotDock.cpp:934
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Color Map:"
 msgid "Color Map"
-msgstr "Léarscáil Dathanna"
+msgstr "Léarscáil Dathanna:"
 
 #: src/frontend/dockwidgets/CartesianPlotDock.cpp:940
 #, kde-format
@@ -15903,10 +15934,6 @@ msgid ""
 "the current theme apply to plot area</li><li>Color Map - colors are taken "
 "from the specified color map</li></ul>"
 msgstr ""
-"Sainmhíníonn sé cé na dathanna atá le húsáid le haghaidh plotaí:"
-"<ul><li>Téama - tógtar na dathanna ón téama reatha agus cuirtear i bhfeidhm "
-"iad ar limistéar an phlota</li><li>Léarscáil Datha - tógtar na dathanna ón "
-"léarscáil dathanna shonraithe</li></ul>"
 
 #: src/frontend/dockwidgets/CartesianPlotDock.cpp:1231
 #, kde-format
@@ -16041,7 +16068,7 @@ msgstr ""
 #, kde-format
 msgctxt "@label:spinbox Suffix for the X position in %"
 msgid "%v%"
-msgstr "%v%"
+msgstr ""
 
 #: src/frontend/dockwidgets/CartesianPlotLegendDock.cpp:407
 #: src/frontend/dockwidgets/CartesianPlotLegendDock.cpp:630
@@ -16052,7 +16079,7 @@ msgstr "%v%"
 #, kde-format
 msgctxt "@label:spinbox Suffix for the Y position in %"
 msgid "%v%"
-msgstr "%v%"
+msgstr ""
 
 #: src/frontend/dockwidgets/CartesianPlotLegendDock.cpp:812
 #, kde-format
@@ -16246,9 +16273,9 @@ msgstr ""
 
 #: src/frontend/dockwidgets/ColumnDock.cpp:636
 #, fuzzy, kde-format
-#| msgid "No variable columns provided."
+#| msgid "No valid variable selected."
 msgid "Invalid variable name provided"
-msgstr "Níor soláthraíodh aon cholúin athróg."
+msgstr "Níl aon athróg bhailí roghnaithe."
 
 #: src/frontend/dockwidgets/ColumnDock.cpp:642
 #, kde-format
@@ -16266,9 +16293,10 @@ msgid "Select a valid column"
 msgstr "Roghnaigh colún bailí"
 
 #: src/frontend/dockwidgets/ColumnDock.cpp:675
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Formula:"
 msgid "Apply Formula"
-msgstr "Cuir Foirmle i bhFeidhm"
+msgstr "Foirmle:"
 
 #: src/frontend/dockwidgets/ColumnDock.cpp:812
 #: src/frontend/dockwidgets/XYFunctionCurveDock.cpp:214
@@ -16277,14 +16305,15 @@ msgid "Delete variable"
 msgstr "Scrios an athróg"
 
 #: src/frontend/dockwidgets/ColumnDock.cpp:889
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "%1: set cell formula"
 msgid "%1: apply column formula"
 msgid_plural "%1: apply column formula"
-msgstr[0] "%1: cuir foirmle an cholúin i bhfeidhm"
-msgstr[1] "%1: cuir foirmlí colún i bhfeidhm"
-msgstr[2] "%1: cuir foirmlí colún i bhfeidhm"
-msgstr[3] "%1: cuir foirmlí colún i bhfeidhm"
-msgstr[4] "%1: cuir foirmlí colún i bhfeidhm"
+msgstr[0] "%1: socraigh foirmle na cille"
+msgstr[1] "%1: socraigh foirmle na cille"
+msgstr[2] "%1: socraigh foirmle na cille"
+msgstr[3] "%1: socraigh foirmle na cille"
+msgstr[4] "%1: socraigh foirmle na cille"
 
 #: src/frontend/dockwidgets/CursorDock.cpp:32
 #, kde-format
@@ -16420,16 +16449,6 @@ msgid ""
 "li><li><b>%7</b> - tests differences in medians between two independent "
 "groups</li>"
 msgstr ""
-"<ul><li><b>%1</b> - déanann tástáil an bhfuil difríocht shuntasach idir meán "
-"samplach agus meán daonra aitheanta</li><li><b>%2</b> - déanann tástáil an "
-"bhfuil an meán céanna ag dhá shampla neamhspleácha</li><li><b>%3</b> - "
-"déanann tástáil an bhfuil an difríocht idir dhá shampla gaolmhara náid</"
-"li><li><b>%4</b> - déanann tástáil an bhfuil an meán céanna ag dhá shampla "
-"neamhspleácha a bhfuil athraitheas míchothrom acu</li><li><b>%5</b> - "
-"déanann tástáil an bhfuil an meán céanna ag trí shampla neamhspleácha nó "
-"níos mó</li><li><b>%6</b> - déanann tástáil an bhfuil an meán céanna ag trí "
-"thomhas gaolmhara/athdhéanta nó níos mó</li><li><b>%7</b> - déanann tástáil "
-"ar dhifríochtaí i airmheánach idir dhá ghrúpa neamhspleácha</li>"
 
 #: src/frontend/dockwidgets/HypothesisTestDock.cpp:141
 #, kde-format
@@ -16446,26 +16465,11 @@ msgid ""
 "each other</li><li><b>%9</b> - tests if observed data follows a specified "
 "theoretical distribution</li></ul>"
 msgstr ""
-"<li><b>%1</b> - déanann tástáil an bhfuil an difríocht airmheánach idir dhá "
-"shampla gaolmhara cothrom le nialas</li><li><b>%2</b> - déanann tástáil ar "
-"dhifríochtaí i airmheánach i measc trí ghrúpa neamhspleácha nó níos mó</"
-"li><li><b>%3</b> - déanann tástáil ar dhifríochtaí i airmheánach i measc trí "
-"thomhas gaolmhar/athdhéanta nó níos mó</li><li><b>%4</b> - déanann tástáil "
-"ar dhifríochtaí i ndáiltí marthanais idir dhá ghrúpa nó níos mó</li><li><b>"
-"%5</b> - déanann tástáil ar threocht i sonraí le himeacht ama</li><li><b>%6</"
-"b> - déanann tástáil ar randamacht i seicheamh breathnóireachtaí</li><li><b>"
-"%7</b> - déanann tástáil ar phatrúin neamh-randamacha i sonraí rialaithe "
-"próisis ag baint úsáide as ritheanna os cionn/faoi bhun an airmheánach</"
-"li><li><b>%8</b> - déanann tástáil an bhfuil dhá athróg chatagóireach "
-"neamhspleách ar a chéile</li><li><b>%9</b> - déanann tástáil an leanann "
-"sonraí breathnaithe dáileadh teoiriciúil sonraithe</li></ul>"
 
 #: src/frontend/dockwidgets/HypothesisTestDock.cpp:330
 #, kde-format
 msgid "Selected test requires at least %1 and at most %2 non-empty variables."
 msgstr ""
-"Éilíonn an tástáil roghnaithe %1 ar a laghad agus %2 athróg neamhfholamh ar "
-"a mhéad."
 
 #: src/frontend/dockwidgets/InfoElementDock.cpp:230
 #, kde-format
@@ -16589,14 +16593,16 @@ msgid "Markdown"
 msgstr "Markdown"
 
 #: src/frontend/dockwidgets/ProcessBehaviorChartDock.cpp:227
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Statistics"
 msgid "Statistical"
-msgstr "Staitistiúil"
+msgstr "Staitisticí"
 
 #: src/frontend/dockwidgets/ProcessBehaviorChartDock.cpp:228
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Simplification"
 msgid "Specification"
-msgstr "Sonraíocht"
+msgstr "Simpliú"
 
 #: src/frontend/dockwidgets/ProcessBehaviorChartDock.cpp:231
 #: src/frontend/dockwidgets/RunChartDock.cpp:146
@@ -16717,10 +16723,6 @@ msgid ""
 "properties of the sample.</li><li>Specification - custom user-defined values "
 "are used.</li></ul>"
 msgstr ""
-"Cinntigh cé na luachanna atá le húsáid do na línte lár agus teorann:"
-"<ul><li>Staitisticiúil - ríomhtar luachanna bunaithe ar airíonna "
-"staitistiúla an tsampla.</li><li>Sonraíocht - úsáidtear luachanna "
-"saincheaptha atá sainithe ag an úsáideoir.</li></ul>"
 
 #: src/frontend/dockwidgets/ProcessBehaviorChartDock.cpp:291
 #, kde-format
@@ -16777,14 +16779,16 @@ msgstr ""
 "na sonraí a cuireadh ar fáil"
 
 #: src/frontend/dockwidgets/ReferenceLineDock.cpp:126
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "%1 reference lines: template \"%2\" loaded"
 msgid "%1 reference lines: orientation changed"
-msgstr ""
+msgstr "%1 línte tagartha: luchtaíodh teimpléad \"%2\""
 
 #: src/frontend/dockwidgets/ReferenceLineDock.cpp:128
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "%1: precision changed"
 msgid "%1: orientation changed"
-msgstr ""
+msgstr "%1: athraíodh an cruinneas"
 
 #: src/frontend/dockwidgets/ReferenceLineDock.cpp:248
 #, kde-format
@@ -16813,19 +16817,22 @@ msgid "Match Complete Word"
 msgstr "Meaitseáil Focal Iomlán"
 
 #: src/frontend/dockwidgets/ScriptDock.cpp:53
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Day Names"
 msgid "Copy Name"
-msgstr "Cóip Ainm"
+msgstr "Ainmneacha Laethanta"
 
 #: src/frontend/dockwidgets/ScriptDock.cpp:54
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Drop Values"
 msgid "Copy Value"
-msgstr "Cóipeáil Luach"
+msgstr "Luachanna Titim"
 
 #: src/frontend/dockwidgets/ScriptDock.cpp:55
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Uniform Random Values"
 msgid "Copy Name and Value"
-msgstr "Cóipeáil Ainm agus Luach"
+msgstr "Luachanna Randamacha Aonfhoirmeacha"
 
 #: src/frontend/dockwidgets/SeasonalDecompositionDock.cpp:168
 #, kde-format
@@ -16834,10 +16841,6 @@ msgid ""
 "Seasonal-trend decomposition based on LOESS (\"Locally Estimated Scatterplot "
 "Smoothing\")</li><li>MSTL - STL for multiple seasonalities</li></ul>"
 msgstr ""
-"Modh a úsáidtear chun an dianscaoileadh treochta séasúrach a dhéanamh:"
-"<ul><li>STL - Dianscaoileadh treochta séasúrach bunaithe ar LOESS (\"Lally "
-"Estimated Scatterplot Smoothing\")</li><li>MSTL - STL do shéasúrachtaí "
-"iolracha</li></ul>"
 
 #: src/frontend/dockwidgets/SeasonalDecompositionDock.cpp:179
 #, kde-format
@@ -16845,8 +16848,6 @@ msgid ""
 "If enabled, uses a data-dependent weighting function to get more robust "
 "result if the data has outliers."
 msgstr ""
-"Más cumasaithe é, úsáideann sé feidhm ualaithe atá ag brath ar shonraí chun "
-"toradh níos láidre a fháil má tá eisceachtaí sna sonraí."
 
 #: src/frontend/dockwidgets/SeasonalDecompositionDock.cpp:184
 #, kde-format
@@ -16858,23 +16859,16 @@ msgid ""
 "seasonality</li><li>12 - for monthly data with yearly seasonality (12 "
 "months)</li></ul>"
 msgstr ""
-"Tréimhse na comhpháirte séasúraí. Samplaí:<ul><li>24 - do shonraí in aghaidh "
-"na huaire le séasúracht laethúil (24h)</li><li>168 - do shonraí in aghaidh "
-"na huaire le séasúracht sheachtainiúil (7 * 24h = 168h)</li><li>7 - do "
-"shonraí laethúla le séasúracht sheachtainiúil (7 days)</li><li>365 - do "
-"shonraí laethúla le séasúracht (365 lá) bhliantúil</li><li>12 - do shonraí "
-"míosúla le séasúracht bhliantúil (12 mhí)</li></ul>"
 
 #: src/frontend/dockwidgets/SeasonalDecompositionDock.cpp:196
 #, kde-format
 msgid "Length of the seasonal smoother, must be odd and at least 3."
 msgstr ""
-"Fad an réidhitheora séasúraigh, ní mór dó a bheith corr agus 3 ar a laghad."
 
 #: src/frontend/dockwidgets/SeasonalDecompositionDock.cpp:200
 #, kde-format
 msgid "Length of the trend smoother, must be odd and at least 3."
-msgstr "Fad an treochta níos míne, ní mór dó a bheith corr agus ar a laghad 3."
+msgstr ""
 
 #: src/frontend/dockwidgets/SeasonalDecompositionDock.cpp:203
 #, kde-format
@@ -16882,76 +16876,72 @@ msgid ""
 "If enabled, uses the smallest odd integer greater than 1.5 * \"Period\" / (1 "
 "- 1.5 / \"Seasonal Length\")."
 msgstr ""
-"Más cumasaithe é, úsáidtear an slánuimhir corr is lú atá níos mó ná 1.5 * "
-"\"Tréimhse\" / (1 - 1.5 / \"Fad Séasúrach\")."
 
 #: src/frontend/dockwidgets/SeasonalDecompositionDock.cpp:205
 #, kde-format
 msgid "Length of the low-pass filter, must be odd and at least 3."
-msgstr "Fad an scagaire ísealpas, ní mór dó a bheith corr agus ar a laghad 3."
+msgstr ""
 
 #: src/frontend/dockwidgets/SeasonalDecompositionDock.cpp:208
 #, kde-format
 msgid "If enabled, uses the smallest odd integer greater than \"Period\"."
 msgstr ""
-"Más cumasaithe, úsáidtear an slánuimhir corr is lú atá níos mó ná \"Péiread"
-"\"."
 
 #: src/frontend/dockwidgets/SeasonalDecompositionDock.cpp:211
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Constant"
 msgid "0 - Constant"
-msgstr "0 - Tairiseach"
+msgstr "Tairiseach"
 
 #: src/frontend/dockwidgets/SeasonalDecompositionDock.cpp:212
 #, kde-format
 msgid "1 - Constant and Trend"
-msgstr "1 - Tairiseach agus Treocht"
+msgstr ""
 
 #: src/frontend/dockwidgets/SeasonalDecompositionDock.cpp:225
 #, kde-format
 msgid "The degree of locally-fitted polynomial for the seasonal component."
 msgstr ""
-"An méid polainéime atá feistithe go háitiúil don chomhpháirt shéasúrach."
 
 #: src/frontend/dockwidgets/SeasonalDecompositionDock.cpp:229
 #, kde-format
 msgid "The degree of locally-fitted polynomial for the trend component."
-msgstr "An méid polainéime atá feistithe go háitiúil don chomhpháirt treochta."
+msgstr ""
 
 #: src/frontend/dockwidgets/SeasonalDecompositionDock.cpp:233
 #, kde-format
 msgid "The degree of locally-fitted polynomial for the low-pass component."
-msgstr "An méid polainéime atá feistithe go háitiúil don chomhpháirt ísealpas."
+msgstr ""
 
 #: src/frontend/dockwidgets/SeasonalDecompositionDock.cpp:238
 #, kde-format
 msgid "The number of jumps to include in the seasonal component."
-msgstr "Líon na léimeanna le cur san áireamh sa chomhpháirt shéasúrach."
+msgstr ""
 
 #: src/frontend/dockwidgets/SeasonalDecompositionDock.cpp:241
 #, kde-format
 msgid "If enabled, uses \"Seasonal Length\" / 10."
-msgstr "Más cumasaithe é, úsáideann sé \"Fad Séasúrach\" / 10."
+msgstr ""
 
 #: src/frontend/dockwidgets/SeasonalDecompositionDock.cpp:243
 #, kde-format
 msgid "The number of jumps to include in the trend component."
-msgstr "Líon na léimeanna le cur san áireamh sa chomhpháirt treochta."
+msgstr ""
 
 #: src/frontend/dockwidgets/SeasonalDecompositionDock.cpp:246
 #, kde-format
 msgid "If enabled, uses \"Trend Length\" / 10."
-msgstr "Más cumasaithe é, úsáideann sé \"Fad Treochta\" / 10."
+msgstr ""
 
 #: src/frontend/dockwidgets/SeasonalDecompositionDock.cpp:248
 #, kde-format
 msgid "The number of jumps to include in the low-pass component."
-msgstr "Líon na léimeanna le cur san áireamh sa chomhpháirt ísealpas."
+msgstr ""
 
 #: src/frontend/dockwidgets/SeasonalDecompositionDock.cpp:251
 #, kde-format
 msgid "If enabled, uses \"Low-Pass Length\" / 10."
-msgstr "Más cumasaithe é, úsáideann sé \"Fad Íseal-Phas\" / 10."
+msgstr ""
 
 #: src/frontend/dockwidgets/SeasonalDecompositionDock.cpp:254
 #, kde-format
@@ -16961,11 +16951,6 @@ msgid ""
 "168h) seasonality</li><li>7, 365 - for daily data with weekly (7 days) and "
 "yearly (365 days) seasonality</li></ul>"
 msgstr ""
-"Tréimhsí na gcomhpháirteanna séasúracha, luachanna scartha le camóg. Samplaí:"
-"<ul><li>24, 168 - do shonraí in aghaidh na huaire le séasúracht laethúil "
-"(24h) agus seachtainiúil (7 * 24h = 168h) seasonality</li><li>7, 365 - do "
-"shonraí laethúla le séasúracht (7 lá) sheachtainiúil agus (365 lá) "
-"bhliantúil</li></ul>"
 
 #: src/frontend/dockwidgets/SeasonalDecompositionDock.cpp:262
 #, kde-format
@@ -16973,19 +16958,18 @@ msgid ""
 "The lambda parameter for the Box-Cox transformation applied prior to "
 "decomposition."
 msgstr ""
-"An paraiméadar lambda don chlaochlú Box-Cox a cuireadh i bhfeidhm roimh an "
-"dianscaoileadh."
 
 #: src/frontend/dockwidgets/SeasonalDecompositionDock.cpp:266
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Number of iterations to perform."
 msgid "Number of iterations used to refine the seasonal component."
-msgstr ""
-"Líon na n-athruithe a úsáidtear chun an chomhpháirt shéasúrach a bheachtú."
+msgstr "Líon na n-athrá le déanamh."
 
 #: src/frontend/dockwidgets/SeasonalDecompositionDock.cpp:646
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "%1 custom points: template \"%2\" loaded"
 msgid "%1 seasonal decompositions: template \"%2\" loaded"
-msgstr "%1 dianscaoileadh séasúrach: luchtaíodh teimpléad \"%2\""
+msgstr "%1 pointe saincheaptha: luchtaíodh teimpléad \"%2\""
 
 #: src/frontend/dockwidgets/SpreadsheetDock.cpp:49
 #, kde-format
@@ -16993,9 +16977,10 @@ msgid "Spreadsheet to synchronize the number of rows with"
 msgstr "Scarbhileog chun líon na sraitheanna a shioncrónú le"
 
 #: src/frontend/dockwidgets/SpreadsheetDock.cpp:53
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Column Statistics"
 msgid "Show Columns Statistics Spreadsheet"
-msgstr "Taispeáin Scarbhileog Staitisticí Colúin"
+msgstr "Staitisticí na Colún"
 
 #: src/frontend/dockwidgets/SpreadsheetDock.cpp:233
 #, kde-format
@@ -17078,14 +17063,6 @@ msgid ""
 "interpolation using first and last point and subtract it.</li><li>Linear "
 "Regression - do a linear regression to the data and subtract it.</li></ul>"
 msgstr ""
-"Modh a úsáidtear chun an ceartú bonnlíne a ríomh:<ul><li>arPLS - modh "
-"cearnógach is lú pionósaithe athmheáchain go neamhshiméadrach.</"
-"li><li>Íosmhéid - bain an t-íosmhéid de na sonraí.</li><li>Uasmhéid - bain "
-"an t-uasmhéid de na sonraí.</li><li>Meán - bain meán na sonraí.</"
-"li><li>Airmheánach - bain airmheánach na sonraí.</li><li>Pointí Deiridh - "
-"déan idirshuíomh líneach ag baint úsáide as an gcéad phointe agus an pointe "
-"deireanach agus bain é.</li><li>Aischéimniú Líneach - déan aischéimniú "
-"líneach ar na sonraí agus bain é.</li></ul>"
 
 #: src/frontend/dockwidgets/XYBaselineCorrectionCurveDock.cpp:202
 #: src/frontend/spreadsheet/AddSubtractValueDialog.cpp:163
@@ -17114,9 +17091,10 @@ msgid "Number of iterations to perform."
 msgstr "Líon na n-athrá le déanamh."
 
 #: src/frontend/dockwidgets/XYBaselineCorrectionCurveDock.cpp:307
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Correlation status: %1"
 msgid "Baseline correction status: %1"
-msgstr "Stádas ceartúcháin bonnlíne: %1"
+msgstr "Stádas comhghaolmhaireachta: %1"
 
 #. i18n: ectx: property (text), widget (QLabel, lKernel)
 #: src/frontend/dockwidgets/XYConvolutionCurveDock.cpp:174
@@ -17315,14 +17293,15 @@ msgstr "Samhail:"
 
 #: src/frontend/dockwidgets/XYFitCurveDock.cpp:818
 #: src/frontend/GuiTools.cpp:742
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Description"
 msgid "Description:"
-msgstr "Cur síos:"
+msgstr "Cur síos"
 
 #: src/frontend/dockwidgets/XYFitCurveDock.cpp:819
 #, kde-format
 msgid "User defined model"
-msgstr "Múnla sainithe ag an úsáideoir"
+msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, lDegree)
 #: src/frontend/dockwidgets/XYFitCurveDock.cpp:863
@@ -17378,7 +17357,7 @@ msgstr "Scoith níos airde:"
 #, kde-format
 msgctxt "@label:spinbox Suffix for the frequency"
 msgid "%v Hz"
-msgstr "%v Hz"
+msgstr ""
 
 #: src/frontend/dockwidgets/XYFourierFilterCurveDock.cpp:421
 #, kde-format
@@ -17475,23 +17454,6 @@ msgid ""
 "distance apart and ensuring no point deviates more than a set tolerance from "
 "the simplified line.</li></ul>"
 msgstr ""
-"Modh chun an líne a shimpliú:<ul><li>Douglas-Peucker - roinneann sé an líne "
-"go hathchúrsach agus ní choinníonn sé ach na pointí sin a imíonn níos mó ná "
-"tairseach shonraithe ón mírlíne idir na pointí tosaigh agus deiridh.</"
-"li><li>Visvalingam-Whyatt - baintear go hathchleachtach an pointe a "
-"chuireann an limistéar is lú éifeachtach le cruth an pholagáin go dtí go "
-"sroichtear líon inmhianaithe pointí nó tairseach achair.</li><li>Fad "
-"Ingearach - tomhaiseann sé an fad ingearach ó gach pointe ó líne tagartha "
-"agus ní choinníonn sé ach na pointí a sháraíonn tairseach.</li><li>n-ú "
-"Pointe - coinníonn sé gach n-ú pointe amháin.</li><li>Fad Gathach - "
-"tomhaiseann sé achar gach pointe ón bpointe coinnithe roimhe seo agus ní "
-"choinníonn sé ach na pointí a sháraíonn tairseach.</li><li>Idirshuíomh.</"
-"li><li>Opheim - úsáideann sé caoinfhulaingt achair agus uilleach araon chun "
-"línte a shimpliú. Ní choinníonn sé pointí ach amháin má thiteann siad "
-"lasmuigh d'achar sonraithe agus tairseach uilleach ón bpointe coinnithe "
-"roimhe seo.</li><li>Tang - coinníonn sé pointí atá achar sonraithe ar a "
-"laghad óna chéile agus cinntíonn sé nach n-imíonn aon phointe níos mó ná "
-"lamháltas socraithe ón líne shimplithe.</li></ul>"
 
 #: src/frontend/dockwidgets/XYLineSimplificationCurveDock.cpp:214
 #: src/frontend/dockwidgets/XYLineSimplificationCurveDock.cpp:218
@@ -17505,17 +17467,17 @@ msgstr "Caoinfhulaingt (fad):"
 #: src/frontend/dockwidgets/XYLineSimplificationCurveDock.cpp:215
 #, kde-format
 msgid "Maximum perpendicular distance from the connecting line segment"
-msgstr "An fad uasta ingearach ón deighleog líne nasctha"
+msgstr ""
 
 #: src/frontend/dockwidgets/XYLineSimplificationCurveDock.cpp:219
 #, kde-format
 msgid "Maximum radial distance from the previous retained point"
-msgstr "An fad gathach uasta ón bpointe coinnithe roimhe seo"
+msgstr ""
 
 #: src/frontend/dockwidgets/XYLineSimplificationCurveDock.cpp:224
 #, kde-format
 msgid "Maximum perpendicular distance from the line segment"
-msgstr "An fad uasta ingearach ón mírlíne"
+msgstr ""
 
 #: src/frontend/dockwidgets/XYLineSimplificationCurveDock.cpp:227
 #, kde-format
@@ -17523,9 +17485,10 @@ msgid "Number of points:"
 msgstr "Líon na bpointí:"
 
 #: src/frontend/dockwidgets/XYLineSimplificationCurveDock.cpp:228
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "The number of vectors in the file"
 msgid "Target number of points in the simplified line"
-msgstr "Líon spriocphointí sa líne shimplithe"
+msgstr "Líon na veicteoirí sa chomhad"
 
 #: src/frontend/dockwidgets/XYLineSimplificationCurveDock.cpp:231
 #, kde-format
@@ -17535,7 +17498,7 @@ msgstr "Méid céime:"
 #: src/frontend/dockwidgets/XYLineSimplificationCurveDock.cpp:232
 #, kde-format
 msgid "Keep every n-th point (n is the step size)"
-msgstr "Coinnigh gach n-ú pointe (is é n méid na céime)"
+msgstr ""
 
 #: src/frontend/dockwidgets/XYLineSimplificationCurveDock.cpp:236
 #, kde-format
@@ -17545,12 +17508,13 @@ msgstr "Athdhéantar:"
 #: src/frontend/dockwidgets/XYLineSimplificationCurveDock.cpp:237
 #, kde-format
 msgid "Maximum perpendicular distance from the reference line"
-msgstr "An fad uasta ingearach ón líne tagartha"
+msgstr ""
 
 #: src/frontend/dockwidgets/XYLineSimplificationCurveDock.cpp:238
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Number of iterations to perform."
 msgid "Number of iterations to apply the simplification"
-msgstr "Líon na n-athruithe chun an simpliú a chur i bhfeidhm"
+msgstr "Líon na n-athrá le déanamh."
 
 #: src/frontend/dockwidgets/XYLineSimplificationCurveDock.cpp:241
 #, kde-format
@@ -17560,7 +17524,7 @@ msgstr "Caoinfhulaingt (limistéar):"
 #: src/frontend/dockwidgets/XYLineSimplificationCurveDock.cpp:242
 #, kde-format
 msgid "Minimum area contribution threshold for retaining points"
-msgstr "Tairseach íosta ranníocaíochta limistéir le haghaidh pointí coinneála"
+msgstr ""
 
 #: src/frontend/dockwidgets/XYLineSimplificationCurveDock.cpp:245
 #, kde-format
@@ -17575,12 +17539,12 @@ msgstr "Uasmhéid lamháltais:"
 #: src/frontend/dockwidgets/XYLineSimplificationCurveDock.cpp:247
 #, kde-format
 msgid "Minimum distance threshold from retained point"
-msgstr "Tairseach íosta achair ón bpointe coinnithe"
+msgstr ""
 
 #: src/frontend/dockwidgets/XYLineSimplificationCurveDock.cpp:248
 #, kde-format
 msgid "Maximum distance threshold from retained point"
-msgstr "Tairseach uasta an achair ón bpointe coinnithe"
+msgstr ""
 
 #: src/frontend/dockwidgets/XYLineSimplificationCurveDock.cpp:252
 #, kde-format
@@ -17590,12 +17554,12 @@ msgstr "Réigiún cuardaigh:"
 #: src/frontend/dockwidgets/XYLineSimplificationCurveDock.cpp:253
 #, kde-format
 msgid "Minimum point spacing distance"
-msgstr "Fad spásála íosta pointe"
+msgstr ""
 
 #: src/frontend/dockwidgets/XYLineSimplificationCurveDock.cpp:254
 #, kde-format
 msgid "Search region size in units of points"
-msgstr "Méid an réigiúin cuardaigh in aonaid phointí"
+msgstr ""
 
 #: src/frontend/dockwidgets/XYLineSimplificationCurveDock.cpp:591
 #, kde-format
@@ -17614,9 +17578,9 @@ msgstr "earráid achair: %1"
 
 #: src/frontend/dockwidgets/XYPiecewiseLinearFitCurveDock.cpp:388
 #, fuzzy, kde-format
-#| msgid "Continue"
+#| msgid "Contains"
 msgid "Continuous"
-msgstr "Lean ar aghaidh"
+msgstr "Tá"
 
 #: src/frontend/dockwidgets/XYPiecewiseLinearFitCurveDock.cpp:389
 #, kde-format
@@ -17695,9 +17659,9 @@ msgstr ""
 
 #: src/frontend/dockwidgets/XYSmoothCurveDock.cpp:211
 #, fuzzy, kde-format
-#| msgid "Target number of points in the simplified line"
+#| msgid "Number of seconds in 1 minute"
 msgid "Number of points in the moving window"
-msgstr "Líon spriocphointí sa líne shimplithe"
+msgstr "Líon na soicindí i nóiméad amháin"
 
 #: src/frontend/dockwidgets/XYSmoothCurveDock.cpp:215
 #, kde-format
@@ -17839,10 +17803,12 @@ msgid "Properties: Function Curve"
 msgstr "Airíonna: Cuar Feidhme"
 
 #: src/frontend/GuiObserver.cpp:300
-#, kde-format
+#, fuzzy, kde-format
+#| msgctxt "@title:window"
+#| msgid "Properties: Interpolation"
 msgctxt "@title:window"
 msgid "Properties: Line Simplification"
-msgstr "Airíonna: Simpliú Líne"
+msgstr "Airíonna: Idirshuíomh"
 
 #: src/frontend/GuiObserver.cpp:305
 #, kde-format
@@ -17907,10 +17873,12 @@ msgid "Properties: Convolution/Deconvolution"
 msgstr "Airíonna: Comhthionól/Díchonthionól"
 
 #: src/frontend/GuiObserver.cpp:355
-#, kde-format
+#, fuzzy, kde-format
+#| msgctxt "@title:window"
+#| msgid "Properties: Integration"
 msgctxt "@title:window"
 msgid "Properties: Baseline Correction"
-msgstr "Airíonna: Ceartú Bonnlíne"
+msgstr "Airíonna: Comhtháthú"
 
 #: src/frontend/GuiObserver.cpp:360
 #, kde-format
@@ -17967,10 +17935,11 @@ msgid "Run Chart"
 msgstr "Cairt Rith"
 
 #: src/frontend/GuiObserver.cpp:408
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Pareto Plot"
 msgctxt "@title:window"
 msgid "Pareto Chart"
-msgstr ""
+msgstr "Plota Pareto"
 
 #: src/frontend/GuiObserver.cpp:413
 #, kde-format
@@ -18015,16 +17984,20 @@ msgid "Properties: Data Extractor"
 msgstr "Airíonna: Eastóscóir Sonraí"
 
 #: src/frontend/GuiObserver.cpp:455
-#, kde-format
+#, fuzzy, kde-format
+#| msgctxt "@title:window"
+#| msgid "Properties: Notes"
 msgctxt "@title:window"
 msgid "Properties: Hypothesis Test"
-msgstr "Airíonna: Tástáil Hipitéise"
+msgstr "Airíonna: Nótaí"
 
 #: src/frontend/GuiObserver.cpp:462
-#, kde-format
+#, fuzzy, kde-format
+#| msgctxt "@title:window"
+#| msgid "Properties: Interpolation"
 msgctxt "@title:window"
 msgid "Properties: Seasonal Decomposition"
-msgstr "Airíonna: Dianscaoileadh Séasúrach"
+msgstr "Airíonna: Idirshuíomh"
 
 #: src/frontend/GuiObserver.cpp:468
 #, kde-format
@@ -18082,10 +18055,12 @@ msgid "Properties: Workbook"
 msgstr "Airíonna: Leabhar Oibre"
 
 #: src/frontend/GuiObserver.cpp:545
-#, kde-format
+#, fuzzy, kde-format
+#| msgctxt "@title:window"
+#| msgid "Properties: Fit"
 msgctxt "@title:window"
 msgid "Properties: Script"
-msgstr "Airíonna: Script"
+msgstr "Airíonna: Oiriúnach"
 
 #: src/frontend/GuiTools.cpp:82 src/frontend/GuiTools.cpp:126
 #: src/frontend/GuiTools.cpp:155 src/frontend/GuiTools.cpp:217
@@ -18326,19 +18301,20 @@ msgid "Images (%1)"
 msgstr "Íomhánna (%1)"
 
 #: src/frontend/GuiTools.cpp:624
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Select predefined function"
 msgid "Select file to load function definition"
-msgstr "Roghnaigh comhad chun sainmhíniú feidhme a luchtú"
+msgstr "Roghnaigh feidhm réamhshainithe"
 
 #: src/frontend/GuiTools.cpp:641 src/frontend/GuiTools.cpp:731
 #, kde-format
 msgid "LabPlot Function Definition"
-msgstr "Sainmhíniú Feidhme LabPlot"
+msgstr ""
 
 #: src/frontend/GuiTools.cpp:715
 #, kde-format
 msgid "Select file to save function definition"
-msgstr "Roghnaigh comhad chun sainmhíniú feidhme a shábháil"
+msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, lComment)
 #. i18n: ectx: property (text), widget (QLabel, label_9)
@@ -18581,9 +18557,10 @@ msgstr "Barra Uirlisí Scarbhileog"
 
 #. i18n: ectx: ToolBar (live_data_toolbar)
 #: src/frontend/labplotui.rc:79
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Live data source%1"
 msgid "Live Data Source Toolbar"
-msgstr "Barra Uirlisí Foinse Sonraí Beo"
+msgstr "Foinse sonraí beo %1"
 
 #. i18n: ectx: ToolBar (notebook_toolbar)
 #: src/frontend/labplotui.rc:85
@@ -18747,10 +18724,9 @@ msgid "Jupyter Notebooks (*.ipynb)"
 msgstr "Leabhair Nótaí Jupyter (*.ipynb)"
 
 #: src/frontend/MainWin.cpp:743
-#, fuzzy, kde-format
-#| msgid "Python file (*.py)"
+#, kde-format
 msgid "Python Scripts (*.py)"
-msgstr "Comhad Python (*.py)"
+msgstr ""
 
 #: src/frontend/MainWin.cpp:750
 #, kde-format
@@ -18821,9 +18797,10 @@ msgstr ""
 "Níorbh fhéidir an comhad sealadach a oscailt le haghaidh scríbhneoireachta."
 
 #: src/frontend/MainWin.cpp:1025
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Loading %1..."
 msgid "Saving %1..."
-msgstr "Ag sábháil %1..."
+msgstr "Ag lódáil %1..."
 
 #: src/frontend/MainWin.cpp:1103
 #, kde-format
@@ -18841,9 +18818,10 @@ msgid "Couldn't open the file '%1' for writing."
 msgstr "Níorbh fhéidir an comhad '%1' a oscailt le haghaidh scríbhneoireachta."
 
 #: src/frontend/MainWin.cpp:1133
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Project successfully opened (in %1 seconds)."
 msgid "Project successfully saved (in %1 seconds)."
-msgstr "Sábháladh an tionscadal go rathúil (i %1 soicind)."
+msgstr "Osclaíodh an tionscadal go rathúil (i %1 soicind)."
 
 #: src/frontend/MainWin.cpp:1187 src/frontend/MainWin.cpp:1199
 #, kde-format
@@ -19271,15 +19249,16 @@ msgstr "Sonraí Plota"
 
 #: src/frontend/notebook/NotebookView.cpp:334
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:632
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Statistical Plots"
 msgid "Statistical Analysis"
-msgstr "Anailís Staitistiúil"
+msgstr "Plotaí Staitistiúla"
 
 #: src/frontend/notebook/NotebookView.cpp:335
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:633
 #, kde-format
 msgid "Hypothesis Test"
-msgstr "Tástáil Hipitéise"
+msgstr ""
 
 #: src/frontend/notebook/NotebookView.cpp:341
 #, kde-format
@@ -19305,7 +19284,7 @@ msgstr "Réidh"
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:915
 #, kde-format
 msgid "Hypothesis Test for %1"
-msgstr "Tástáil Hipitéise do %1"
+msgstr ""
 
 #: src/frontend/notebook/NotebookView.cpp:433
 #, kde-format
@@ -19358,9 +19337,9 @@ msgstr "Roghnaigh cosán cuardaigh teimpléid"
 
 #: src/frontend/PlotTemplateDialog.cpp:164
 #, fuzzy, kde-format
-#| msgid "No valid data provided."
+#| msgid "No templates found."
 msgid "No template path provided."
-msgstr "Níor soláthraíodh aon sonraí bailí."
+msgstr "Níor aimsíodh aon teimpléid."
 
 #: src/frontend/PlotTemplateDialog.cpp:171
 #, kde-format
@@ -19591,9 +19570,9 @@ msgstr "Aiseolas Úsáideora"
 
 #: src/frontend/SettingsDialog.cpp:102
 #, fuzzy, kde-format
-#| msgid "Script"
+#| msgid "&Script"
 msgid "Scripting"
-msgstr "Script"
+msgstr "&Script"
 
 #: src/frontend/SettingsDialog.cpp:107
 #, fuzzy, kde-format
@@ -19621,15 +19600,16 @@ msgstr ""
 
 #: src/frontend/SettingsEditorPage.cpp:28
 #, fuzzy, kde-format
-#| msgid "Save Data in Project file:"
+#| msgid "importing Origin OPJ project files"
 msgid "Save script output in project files"
-msgstr "Sábháil Sonraí i gcomhad Tionscadail:"
+msgstr "comhaid tionscadail Origin OPJ a allmhairiú"
 
 #: src/frontend/SettingsGeneralPage.cpp:27
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "x, min"
 msgctxt "@label:spinbox Suffix for the auto save interval"
 msgid "%v min"
-msgstr "%v nóim"
+msgstr "x, íosmhéid"
 
 #: src/frontend/SettingsGeneralPage.cpp:216
 #, kde-format
@@ -19662,10 +19642,9 @@ msgid "With Notebook"
 msgstr "Le Leabhar Nótaí"
 
 #: src/frontend/SettingsGeneralPage.cpp:228
-#, fuzzy, kde-format
-#| msgid "Python scripting support"
+#, kde-format
 msgid "With Python Script"
-msgstr "Tacaíocht scriptithe Python"
+msgstr ""
 
 #: src/frontend/SettingsGeneralPage.cpp:231
 #, kde-format
@@ -19815,8 +19794,6 @@ msgstr ""
 #, kde-format
 msgid "If enabled spreadsheet and matrix data is saved in the project file"
 msgstr ""
-"Má tá sé cumasaithe, sábhálfar sonraí scarbhileog agus maitrís sa chomhad "
-"tionscadail"
 
 #: src/frontend/SettingsNotebookPage.cpp:35
 #, kde-format
@@ -19875,11 +19852,10 @@ msgid "%1 (Python: %2) -  Default"
 msgstr ""
 
 #: src/frontend/SettingsScriptingPage.cpp:85
-#, fuzzy, kde-format
-#| msgid " Select the image file"
+#, kde-format
 msgctxt "@title:window"
 msgid "Select the Virtual Environment Folder"
-msgstr " Roghnaigh an comhad íomhá"
+msgstr ""
 
 #: src/frontend/SettingsScriptingPage.cpp:227
 #, kde-format
@@ -20260,7 +20236,6 @@ msgstr "Luachanna Titim"
 #, kde-format
 msgid "Delete entire rows in the spreadsheet if the condition is met."
 msgstr ""
-"Scrios sraitheanna iomlána sa scarbhileog má chomhlíontar an coinníoll."
 
 #: src/frontend/spreadsheet/DropValuesDialog.cpp:1031
 #: src/frontend/spreadsheet/DropValuesDialog.cpp:1038
@@ -20332,25 +20307,21 @@ msgstr "Luach tosaigh neamhbhailí"
 #, kde-format
 msgid "Invalid end value, must be greater than the start value"
 msgstr ""
-"Luach deiridh neamhbhailí, ní mór dó a bheith níos mó ná an luach tosaigh"
 
 #: src/frontend/spreadsheet/EquidistantValuesDialog.cpp:307
 #, kde-format
 msgid "The number of values to be generated must be greater than one"
 msgstr ""
-"Ní mór líon na luachanna atá le giniúint a bheith níos mó ná ceann amháin"
 
 #: src/frontend/spreadsheet/EquidistantValuesDialog.cpp:324
 #, kde-format
 msgid "Invalid numeric increment value, must be greater than zero"
 msgstr ""
-"Luach méadaithe uimhriúil neamhbhailí, ní mór dó a bheith níos mó ná náid"
 
 #: src/frontend/spreadsheet/EquidistantValuesDialog.cpp:333
 #, kde-format
 msgid "Invalid Date&Time increment value, must be greater than zero"
 msgstr ""
-"Luach méadaithe Dáta&Ama neamhbhailí, ní mór dó a bheith níos mó ná náid"
 
 #: src/frontend/spreadsheet/EquidistantValuesDialog.cpp:486
 #, kde-format
@@ -20630,29 +20601,34 @@ msgid "Fourier Filter of '%1'"
 msgstr "Scagaire Fourier de '%1'"
 
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:939
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Fourier Transform"
 msgid "Fourier Transform of '%1'"
-msgstr "Claochlú Fourier de '%1'"
+msgstr "Claochlú Fourier"
 
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:942
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Hilbert Transform"
 msgid "Hilbert Transform of '%1'"
-msgstr "Claochlú Hilbert de '%1'"
+msgstr "Claochlú Hilbert"
 
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:945
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Interpolation of '%1'"
 msgid "Convolution of '%1'"
-msgstr "Conbhlúireacht '%1'"
+msgstr "Idirshuíomh '%1'"
 
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:948
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Interpolation of '%1'"
 msgid "Correlation of '%1'"
-msgstr "Comhghaol '%1'"
+msgstr "Idirshuíomh '%1'"
 
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:954
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Function of '%1'"
 msgid "Baseline Correction of '%1'"
-msgstr "Ceartú Bonnlíne '%1'"
+msgstr "Feidhm '%1'"
 
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:985
 #, kde-format
@@ -20693,24 +20669,24 @@ msgstr "Sampla"
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:1340
 #, kde-format
 msgid "New Plot Area in an Existing Worksheet"
-msgstr "Limistéar Plota Nua i mBileog Oibre atá ann cheana"
+msgstr ""
 
 #. i18n: ectx: property (text), widget (QRadioButton, rbPlotPlacementNewWorksheet)
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:1341
 #: src/frontend/ui/spreadsheet/plotdatawidget.ui:202
 #, kde-format
 msgid "New Plot Area in a New Worksheet"
-msgstr "Limistéar Plota Nua i mBileog Oibre Nua"
+msgstr ""
 
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:1348
 #, kde-format
 msgid "New Plot Areas in an Existing Worksheet"
-msgstr "Limistéir Phlota Nua i mBileog Oibre atá ann cheana"
+msgstr ""
 
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:1349
 #, kde-format
 msgid "New Plot Areas in a New Worksheet"
-msgstr "Limistéir Phlota Nua i mBileog Oibre Nua"
+msgstr ""
 
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:1376
 #, kde-format
@@ -21108,7 +21084,9 @@ msgid "Equidistant Values"
 msgstr "Luachanna Comhfhad"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:372
-#, kde-format
+#, fuzzy, kde-format
+#| msgctxt "@title:window"
+#| msgid "Equidistant Date&Time Values"
 msgid "Equidistant Date&Time Values"
 msgstr "Luachanna Dáta&Am Comhfhad"
 
@@ -21147,9 +21125,10 @@ msgid "Clear Masks"
 msgstr "Mascanna Glan"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:384
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "&Transpose"
 msgid "Transpose"
-msgstr "Traschur"
+msgstr "&Traschur"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:386
 #, kde-format
@@ -21170,9 +21149,10 @@ msgid "Column Statistics..."
 msgstr "Staitisticí colún..."
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:392
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Column Statistics"
 msgid "Columns Statistics Spreadsheet"
-msgstr "Scarbhileog Staitisticí Colúin"
+msgstr "Staitisticí na Colún"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:398
 #, kde-format
@@ -21341,7 +21321,7 @@ msgstr "Staitisti&cí Ró"
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:2348
 #, kde-format
 msgid "Seasonal Decomposition"
-msgstr "Dianscaoileadh Séasúrach"
+msgstr ""
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:604
 #, kde-format
@@ -21362,7 +21342,7 @@ msgstr "Anailís agus Plota Sonraí"
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:639
 #, kde-format
 msgid "Time Series Analysis"
-msgstr "Anailís Sraith Ama"
+msgstr ""
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:648
 #, kde-format
@@ -21426,7 +21406,7 @@ msgstr "%1: dímhasc na gcealla roghnaithe"
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:2367
 #, kde-format
 msgid "Seasonal Decomposition for %1"
-msgstr "Dianscaoileadh Séasúrach do %1"
+msgstr ""
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:2388
 #, kde-format
@@ -21498,16 +21478,19 @@ msgstr ""
 "leacú mar gheall air seo. "
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:3018
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "The file already exists. Do you really want to overwrite it?"
 msgid "The spreadsheet has %1 rows. Do you really want to transpose it?"
 msgstr ""
-"Tá %1 sraitheanna sa scarbhileog. An bhfuil tú cinnte gur mhaith leat é a "
-"thraschur?"
+"Tá an comhad ann cheana féin. An bhfuil tú cinnte gur mhaith leat é a "
+"athscríobh?"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:3019
-#, kde-format
+#, fuzzy, kde-format
+#| msgctxt "@title:window"
+#| msgid "Print Spreadsheet"
 msgid "Transpose Spreadsheet"
-msgstr "Scarbhileog Traschur"
+msgstr "Priontáil Scarbhileog"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:3055
 #, kde-format
@@ -21744,24 +21727,28 @@ msgid "Location Measures"
 msgstr "Bearta Suímh"
 
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:68
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "ArithmeticMean"
 msgid "Arithmetic Mean"
-msgstr "Meán Uimhríochta"
+msgstr "MeánUimhríochta"
 
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:69
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "GeometricMean"
 msgid "Geometric Mean"
-msgstr "Meán Geoiméadrach"
+msgstr "MeánGeoiméadrach"
 
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:70
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "HarmonicMean"
 msgid "Harmonic Mean"
-msgstr "Meán Armónach"
+msgstr "MeánArmónach"
 
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:71
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "ContraharmonicMean"
 msgid "Contraharmonic Mean"
-msgstr "Meán Contraharmonic"
+msgstr "MeánContraharmonic"
 
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:73
 #, kde-format
@@ -21781,24 +21768,27 @@ msgid "Dispersion Measures"
 msgstr "Bearta Scaipthe"
 
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:83
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Mean absolute deviation around mean"
 msgid "Mean Absolute Deviation Around Mean"
-msgstr "Diall Absalóideach Meánach Timpeall an Mheán"
+msgstr "Meán-diall absalóideach timpeall an mheáin"
 
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:84
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Mean absolute deviation around median"
 msgid "Mean Absolute Deviation Around Median"
-msgstr "Meán-Diall Absalóideach Timpeall an Airmheánach"
+msgstr "Meán-diall absalóideach timpeall an airmheánach"
 
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:85
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Median absolute deviation"
 msgid "Median Absolute Deviation"
-msgstr "Diall Absalóideach Airmheánach"
+msgstr "Diall absalóideach airmheánach"
 
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:87
 #, kde-format
 msgid "Average 2-Period Moving Range"
-msgstr "Meán-Raon Bogtha 2 Thréimhse"
+msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, label_3)
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:90
@@ -22533,9 +22523,10 @@ msgstr "Íomhá:"
 
 #. i18n: ectx: property (text), widget (QCheckBox, cbFileEmbedd)
 #: src/frontend/ui/datapickerimagewidget.ui:701
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Embedded:"
 msgid "Embed"
-msgstr "Leabaigh"
+msgstr "Leabaithe:"
 
 #. i18n: ectx: property (text), widget (QCheckBox, cbFileRelativePath)
 #: src/frontend/ui/datapickerimagewidget.ui:708
@@ -23829,9 +23820,10 @@ msgstr "Colún Lipéid:"
 #. i18n: ectx: property (text), widget (QLabel, lMajorTicksColumn)
 #: src/frontend/ui/dockwidgets/axisdock.ui:808
 #: src/frontend/ui/dockwidgets/axisdock.ui:1116
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Position Y:"
 msgid "Position Column:"
-msgstr "Colún Seasamh:"
+msgstr "Seasamh Y:"
 
 #. i18n: ectx: property (text), widget (QLabel, lPosition)
 #. i18n: ectx: property (text), widget (QLabel, lOrientation)
@@ -24339,9 +24331,10 @@ msgstr "Leithead:"
 
 #. i18n: ectx: property (text), widget (QLabel, lPlotColorMode)
 #: src/frontend/ui/dockwidgets/cartesianplotdock.ui:48
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Plot's Color:"
 msgid "Plot Colors:"
-msgstr "Dathanna Plota:"
+msgstr "Dath an phlota:"
 
 #. i18n: ectx: property (toolTip), widget (QTableWidget, twPlotRanges)
 #: src/frontend/ui/dockwidgets/cartesianplotdock.ui:68
@@ -24688,9 +24681,10 @@ msgstr "Ga na Cúinne:"
 
 #. i18n: ectx: attribute (title), widget (QWidget, tabStack)
 #: src/frontend/ui/dockwidgets/cartesianplotdock.ui:1506
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Stacked"
 msgid "Stack"
-msgstr "Cruach"
+msgstr "Cruachta"
 
 #. i18n: ectx: property (text), widget (QLabel, label_2)
 #: src/frontend/ui/dockwidgets/cartesianplotlegenddock.ui:87
@@ -24756,9 +24750,10 @@ msgstr "Ga cúinne:"
 #. i18n: ectx: property (text), widget (QLabel, lFormulaAutoUpdate)
 #: src/frontend/ui/dockwidgets/columndock.ui:65
 #: src/frontend/ui/dockwidgets/xylinesimplificationcurvedockgeneraltab.ui:407
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Update"
 msgid "Auto-Update"
-msgstr "Nuashonrú Uathoibríoch"
+msgstr "Nuashonrú"
 
 #. i18n: ectx: property (toolTip), widget (QToolButton, tbConstants)
 #. i18n: ectx: property (toolTip), widget (QToolButton, tbConstants1)
@@ -24780,9 +24775,10 @@ msgstr "Tairiseacha"
 #: src/frontend/ui/dockwidgets/xyequationcurvedockgeneraltab.ui:254
 #: src/frontend/ui/dockwidgets/xyfitcurvedockgeneraltab.ui:1197
 #: src/frontend/ui/spreadsheet/functionvalueswidget.ui:83
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Clausen function"
 msgid "Load a custom function"
-msgstr "Luchtaigh feidhm saincheaptha"
+msgstr "Feidhm Clausen"
 
 #. i18n: ectx: property (toolTip), widget (QToolButton, tbFunctions)
 #. i18n: ectx: property (toolTip), widget (QToolButton, tbFunctions1)
@@ -24804,15 +24800,17 @@ msgstr "Feidhmeanna"
 #: src/frontend/ui/dockwidgets/xyequationcurvedockgeneraltab.ui:267
 #: src/frontend/ui/dockwidgets/xyfitcurvedockgeneraltab.ui:1210
 #: src/frontend/ui/spreadsheet/functionvalueswidget.ui:96
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Clausen function"
 msgid "Save a custom function"
-msgstr "Sábháil feidhm saincheaptha"
+msgstr "Feidhm Clausen"
 
 #. i18n: ectx: property (text), widget (QLabel, lFormulaAutoResize)
 #: src/frontend/ui/dockwidgets/columndock.ui:261
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Auto-save:"
 msgid "Auto-Resize"
-msgstr "Athraigh Méid go hUathoibríoch"
+msgstr "Uath-shábháil:"
 
 #. i18n: ectx: property (text), widget (QLabel, lFunction)
 #: src/frontend/ui/dockwidgets/columndock.ui:273
@@ -24830,9 +24828,10 @@ msgstr "Ainmniú Plota:"
 
 #. i18n: ectx: property (text), widget (QLabel, lFormula)
 #: src/frontend/ui/dockwidgets/columndock.ui:370
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Formula:"
 msgid "Formula"
-msgstr "Foirmle"
+msgstr "Foirmle:"
 
 #. i18n: ectx: property (text), widget (QPushButton, bApply)
 #. i18n: ectx: property (text), widget (QPushButton, pbApply)
@@ -25016,13 +25015,13 @@ msgstr "Cruth"
 #: src/frontend/ui/dockwidgets/hypothesistestdock.ui:20
 #, kde-format
 msgid "Test Mean μ₀:"
-msgstr "Meán Tástála μ₀:"
+msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, lSignificanceLevel)
 #: src/frontend/ui/dockwidgets/hypothesistestdock.ui:50
 #, kde-format
 msgid "Significance Level α:"
-msgstr "Leibhéal Suntasachta α:"
+msgstr ""
 
 #. i18n: ectx: property (text), widget (QPushButton, pbRecalculate)
 #: src/frontend/ui/dockwidgets/hypothesistestdock.ui:95
@@ -25048,25 +25047,27 @@ msgstr "Athríomh"
 #: src/frontend/ui/dockwidgets/hypothesistestdock.ui:111
 #, kde-format
 msgid "Null:"
-msgstr "Nialas:"
+msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, lH1)
 #: src/frontend/ui/dockwidgets/hypothesistestdock.ui:121
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Derivative:"
 msgid "Alternative:"
-msgstr "Rogha eile:"
+msgstr "Díorthach:"
 
 #. i18n: ectx: property (text), widget (QLabel, lHypothesis)
 #: src/frontend/ui/dockwidgets/hypothesistestdock.ui:276
 #, kde-format
 msgid "Hypotheses"
-msgstr "Hipitéisí"
+msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, lTest)
 #: src/frontend/ui/dockwidgets/hypothesistestdock.ui:296
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Test"
 msgid "Test:"
-msgstr "Tástáil:"
+msgstr "Tástáil"
 
 #. i18n: ectx: property (text), widget (QLabel, lPositionY)
 #: src/frontend/ui/dockwidgets/imagedock.ui:136
@@ -25207,9 +25208,10 @@ msgstr "Topaicí"
 
 #. i18n: ectx: property (text), widget (QPushButton, bWillUpdateNow)
 #: src/frontend/ui/dockwidgets/livedatadock.ui:344
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Own Message"
 msgid "Update Message"
-msgstr "Nuashonraigh Teachtaireacht"
+msgstr "Teachtaireacht Féin"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, cbReadingType)
 #: src/frontend/ui/dockwidgets/livedatadock.ui:371
@@ -25319,21 +25321,24 @@ msgstr "Uasteorainn Uasta:"
 
 #. i18n: ectx: property (text), widget (QLabel, lUpperLimitSpecification)
 #: src/frontend/ui/dockwidgets/processbehaviorchartdock.ui:186
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Upper Limit"
 msgid "Upper Limit:"
-msgstr "Teorainn Uachtarach:"
+msgstr "Teorainn Uachtarach"
 
 #. i18n: ectx: property (text), widget (QLabel, lLowerLimitSpecification)
 #: src/frontend/ui/dockwidgets/processbehaviorchartdock.ui:200
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Lower Limit"
 msgid "Lower Limit:"
-msgstr "Teorainn Íochtarach:"
+msgstr "Teorainn Íochtarach"
 
 #. i18n: ectx: property (text), widget (QLabel, lLimitsType)
 #: src/frontend/ui/dockwidgets/processbehaviorchartdock.ui:230
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Center/Limits Lines"
 msgid "Center/Limits:"
-msgstr "Lár/Teorainneacha:"
+msgstr "Línte Láir/Teorainneacha"
 
 #. i18n: ectx: property (text), widget (QLabel, lExactLimits)
 #: src/frontend/ui/dockwidgets/processbehaviorchartdock.ui:269
@@ -25426,9 +25431,10 @@ msgstr "Leagan:"
 
 #. i18n: ectx: property (text), widget (QLabel, label_3)
 #: src/frontend/ui/dockwidgets/projectdock.ui:214
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Compressed"
 msgid "Compress File:"
-msgstr "Comhbhrúigh an Comhad:"
+msgstr "Comhbhrúite"
 
 #. i18n: ectx: property (text), widget (QLabel, label_2)
 #: src/frontend/ui/dockwidgets/projectdock.ui:237
@@ -25461,7 +25467,7 @@ msgstr "Sábháil Ríomhanna:"
 #: src/frontend/ui/dockwidgets/projectdock.ui:305
 #, kde-format
 msgid "Save Data in File:"
-msgstr "Sábháil Sonraí i gComhad:"
+msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, lDistribution)
 #: src/frontend/ui/dockwidgets/qqplotdock.ui:113
@@ -25566,15 +25572,16 @@ msgstr "Roghanna"
 
 #. i18n: ectx: property (text), widget (QLabel, lMSTLPeriods)
 #: src/frontend/ui/dockwidgets/seasonaldecompositiondock.ui:163
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Period:"
 msgid "Periods:"
-msgstr "Tréimhsí:"
+msgstr "Tréimhse:"
 
 #. i18n: ectx: property (text), widget (QLabel, lMSTLLambda)
 #: src/frontend/ui/dockwidgets/seasonaldecompositiondock.ui:173
 #, kde-format
 msgid "Lambda:"
-msgstr "Lambda:"
+msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, lBaselineParameter3)
 #. i18n: ectx: property (text), widget (QLabel, lARPLSIterations)
@@ -25590,63 +25597,71 @@ msgstr "Athruithe:"
 
 #. i18n: ectx: property (text), widget (QLabel, lSTLRobust)
 #: src/frontend/ui/dockwidgets/seasonaldecompositiondock.ui:218
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Robust fit:"
 msgid "Robust:"
-msgstr "Láidir:"
+msgstr "Feistiú láidir:"
 
 #. i18n: ectx: property (text), widget (QLabel, lSTLSeasonalLength)
 #: src/frontend/ui/dockwidgets/seasonaldecompositiondock.ui:248
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Min. Length:"
 msgid "Seasonal Length:"
-msgstr "Fad Séasúrach:"
+msgstr "Fad Íosta:"
 
 #. i18n: ectx: property (text), widget (QLabel, lSTLTrendLength)
 #: src/frontend/ui/dockwidgets/seasonaldecompositiondock.ui:265
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Min. Length:"
 msgid "Trend Length:"
-msgstr "Fad Treochta:"
+msgstr "Fad Íosta:"
 
 #. i18n: ectx: property (text), widget (QLabel, lSTLLowPassLength)
 #: src/frontend/ui/dockwidgets/seasonaldecompositiondock.ui:299
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Length:"
 msgid "Low-Pass Length:"
-msgstr "Fad Íseal-Phas:"
+msgstr "Fad:"
 
 #. i18n: ectx: property (text), widget (QLabel, lSTLSeasonalDegree)
 #: src/frontend/ui/dockwidgets/seasonaldecompositiondock.ui:349
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Degree:"
 msgid "Seasonal Degree:"
-msgstr "Céim Shéasúrach:"
+msgstr "Céim:"
 
 #. i18n: ectx: property (text), widget (QLabel, lSTLTrendDegree)
 #: src/frontend/ui/dockwidgets/seasonaldecompositiondock.ui:359
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Degree:"
 msgid "Trend Degree:"
-msgstr "Céim Treochta:"
+msgstr "Céim:"
 
 #. i18n: ectx: property (text), widget (QLabel, lSTLLowPassDegree)
 #: src/frontend/ui/dockwidgets/seasonaldecompositiondock.ui:369
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Degree:"
 msgid "Low-Pass Degree:"
-msgstr "Céim Íseal-Phas:"
+msgstr "Céim:"
 
 #. i18n: ectx: property (text), widget (QLabel, lSTLSeasonalJump)
 #: src/frontend/ui/dockwidgets/seasonaldecompositiondock.ui:395
 #, kde-format
 msgid "Seasonal Jump:"
-msgstr "Léim Séasúrach:"
+msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, lSTLTrendJump)
 #: src/frontend/ui/dockwidgets/seasonaldecompositiondock.ui:429
 #, kde-format
 msgid "Trend Jump:"
-msgstr "Léim Treochta:"
+msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, lSTLLowPassJump)
 #: src/frontend/ui/dockwidgets/seasonaldecompositiondock.ui:463
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Low Pass"
 msgid "Low-Pass Jump:"
-msgstr "Léim Íseal-Phas:"
+msgstr "Ísealphas"
 
 #. i18n: ectx: property (text), widget (QLabel, lShowComments)
 #: src/frontend/ui/dockwidgets/spreadsheetdock.ui:113
@@ -25676,9 +25691,10 @@ msgstr "Ceanntásc"
 
 #. i18n: ectx: property (text), widget (QLabel, lStatisticsSpreadsheet)
 #: src/frontend/ui/dockwidgets/spreadsheetdock.ui:239
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Statistics"
 msgid "Statistics:"
-msgstr "Staitisticí:"
+msgstr "Staitisticí"
 
 #. i18n: ectx: property (text), widget (QCheckBox, cbMeanDeviation)
 #: src/frontend/ui/dockwidgets/statisticsspreadsheetdock.ui:190
@@ -25740,9 +25756,10 @@ msgstr "X-Raon:"
 
 #. i18n: ectx: property (text), widget (QLabel, lSubtraction)
 #: src/frontend/ui/dockwidgets/xybaselinecorrectioncurvedockgeneraltab.ui:287
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Subtract"
 msgid "Subtraction"
-msgstr "Dealú"
+msgstr "Dealaigh"
 
 #. i18n: ectx: property (text), widget (QLabel, lBaselineParameter1)
 #. i18n: ectx: property (text), widget (QLabel, lARPLSSmoothness)
@@ -26393,10 +26410,9 @@ msgstr "Línte Trasnaithe"
 
 #. i18n: ectx: property (toolTip), widget (NumberSpinBox, sbDelta)
 #: src/frontend/ui/dockwidgets/xysmoothcurvedockgeneraltab.ui:27
-#, fuzzy, kde-format
-#| msgid "Minimum distance threshold from retained point"
+#, kde-format
 msgid "Distance threshold for optimization (0 = compute all points)"
-msgstr "Tairseach íosta achair ón bpointe coinnithe"
+msgstr ""
 
 #. i18n: ectx: property (toolTip), widget (QLabel, lSpan)
 #: src/frontend/ui/dockwidgets/xysmoothcurvedockgeneraltab.ui:98
@@ -27099,15 +27115,12 @@ msgid ""
 "opened in LabPlot versions older than 2.9 and are useful for version "
 "controlled projects</p></body></html>"
 msgstr ""
-"<html><head/><body><p>Sábháil tionscadail i bhformáid xml neamh-chomhbhrúite "
-"is féidir a oscailt i leaganacha LabPlot níos sine ná 2.9 agus atá úsáideach "
-"do thionscadail rialaithe leaganacha</p></body></html>"
 
 #. i18n: ectx: property (text), widget (QCheckBox, chkCompressed)
 #: src/frontend/ui/settingsgeneralpage.ui:276
 #, kde-format
 msgid "Save in compressed format"
-msgstr "Sábháil i bhformáid chomhbhrúite"
+msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, lTracing)
 #: src/frontend/ui/settingsgeneralpage.ui:283
@@ -27117,9 +27130,10 @@ msgstr "Rianú:"
 
 #. i18n: ectx: property (text), widget (QLabel, lSaveCalculations)
 #: src/frontend/ui/settingsgeneralpage.ui:290
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Compression"
 msgid "Compression:"
-msgstr "Comhbhrú:"
+msgstr "Comhbhrú"
 
 #. i18n: ectx: property (text), widget (QLabel, lUnits)
 #: src/frontend/ui/settingsgeneralpage.ui:329
@@ -27161,9 +27175,10 @@ msgstr "Suíomh Giuirléid Duga:"
 
 #. i18n: ectx: property (text), widget (QLabel, lSaveData)
 #: src/frontend/ui/settingsgeneralpage.ui:453
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Open a project file."
 msgid "Save Data in Project file:"
-msgstr "Sábháil Sonraí i gcomhad Tionscadail:"
+msgstr "Oscail comhad tionscadail."
 
 #. i18n: ectx: property (text), widget (QLabel, label)
 #. i18n: ectx: property (text), widget (QLabel, lPresenterMode_2)
@@ -27383,9 +27398,10 @@ msgstr "Luachanna DátaAm"
 
 #. i18n: ectx: property (text), widget (QCheckBox, chbDeleteRows)
 #: src/frontend/ui/spreadsheet/dropvalueswidget.ui:274
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Delete"
 msgid "Delete Rows"
-msgstr "Scrios Sraitheanna"
+msgstr "Scrios"
 
 #. i18n: ectx: property (text), widget (QLabel, label)
 #: src/frontend/ui/spreadsheet/equidistantvalueswidget.ui:97
@@ -27548,13 +27564,13 @@ msgstr "Cruthaigh Plota le haghaidh Sonraí Bunaidh"
 #: src/frontend/ui/spreadsheet/plotdatawidget.ui:229
 #, kde-format
 msgid "&New Plot Area in an Existing Worksheet"
-msgstr "Limistéar Plota &Nua i mBileog Oibre atá ann cheana"
+msgstr ""
 
 #. i18n: ectx: property (text), widget (QRadioButton, rbPlotPlacementNewWorksheets)
 #: src/frontend/ui/spreadsheet/plotdatawidget.ui:236
 #, kde-format
 msgid "New Plot Areas in Multiple New Worksheets"
-msgstr "Limistéir Phlota Nua i mBileoga Oibre Ilghnéitheacha Nua"
+msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, lParameter2)
 #: src/frontend/ui/spreadsheet/randomvalueswidget.ui:41
@@ -27769,9 +27785,11 @@ msgid "Resolution:"
 msgstr "Rún:"
 
 #: src/frontend/WhatsNewDialog.cpp:36
-#, kde-format
+#, fuzzy, kde-format
+#| msgctxt "%1 is the LabPlot version"
+#| msgid "Welcome to LabPlot %1"
 msgid "What's New in LabPlot %1"
-msgstr ""
+msgstr "Fáilte go LabPlot %1"
 
 #: src/frontend/WhatsNewDialog.cpp:54
 #, kde-format
@@ -28858,33 +28876,20 @@ msgstr "theip ar an bpróiseas tiontaithe, cód scoir ="
 msgid "Unable to open file:"
 msgstr "Ní féidir an comhad a oscailt:"
 
-#, fuzzy
-#~| msgid "Failed to run the script."
-#~ msgid "Failed to get Python %1 stream."
-#~ msgstr "Theip ar an script a rith."
+#~ msgid "%1: set linking"
+#~ msgstr "%1: socraigh nascadh"
 
-#, fuzzy
-#~| msgid "Failed to initialize %1."
-#~ msgid "Failed to get write method from Python logger."
-#~ msgstr "Theip ar %1 a thosú."
+#~ msgid "Not sufficient weight data points provided!"
+#~ msgstr "Níor soláthraíodh dóthain pointí sonraí meáchain!"
 
-#, fuzzy
-#~| msgid "Failed to initialize %1."
-#~ msgid "Failed to set write method on Python %1."
-#~ msgstr "Theip ar %1 a thosú."
+#~ msgid ""
+#~ "Enable linking to synchronize the number of rows with another spreadsheet"
+#~ msgstr ""
+#~ "Cumasaigh nascadh chun líon na sraitheanna a shioncrónú le scarbhileog "
+#~ "eile"
 
-#, fuzzy
-#~| msgid " Select the image file"
-#~ msgid "Select the path to a Python virtual environment."
-#~ msgstr " Roghnaigh an comhad íomhá"
-
-#, fuzzy
-#~| msgid "Save Default"
-#~ msgid "System Default"
-#~ msgstr "Sábháil Réamhshocraithe"
-
-#~ msgid "Script Toolbar"
-#~ msgstr "Barra Uirlisí Scripte"
+#~ msgid "Interpolation status: %1"
+#~ msgstr "Stádas idirshuíomh: %1"
 
 #~ msgid ""
 #~ "Couldn't open the examples collections file %1. Please check your "
@@ -28893,26 +28898,14 @@ msgstr "Ní féidir an comhad a oscailt:"
 #~ "Níorbh fhéidir comhad na mbailiúchán samplaí %1 a oscailt. Seiceáil do "
 #~ "shuiteáil le do thoil."
 
-#~ msgid "Not sufficient weight data points provided!"
-#~ msgstr "Níor soláthraíodh dóthain pointí sonraí meáchain!"
-
-#~ msgid "Interpolation status: %1"
-#~ msgstr "Stádas idirshuíomh: %1"
-
-#~ msgid "Open a project file."
-#~ msgstr "Oscail comhad tionscadail."
-
-#~ msgid "No templates found."
-#~ msgstr "Níor aimsíodh aon teimpléid."
-
 #~ msgid "XML error: No cartesianPlot found"
 #~ msgstr "Earráid XML: Níor aimsíodh cartesianPlot"
+
+#~ msgid "Linking"
+#~ msgstr "Ag nascadh"
 
 #~ msgid "Padding Mode:"
 #~ msgstr "Mód Líonta:"
 
 #~ msgid "Polynom Order:"
 #~ msgstr "Ordú Polainóm:"
-
-#~ msgid "Script Editor"
-#~ msgstr "Eagarthóir Scripte"

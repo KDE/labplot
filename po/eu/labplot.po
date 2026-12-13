@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: labplot\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-10 00:57+0000\n"
+"POT-Creation-Date: 2026-12-13 03:40+0000\n"
 "PO-Revision-Date: 2026-02-01 00:20+0100\n"
 "Last-Translator: Iñigo Salvador Azurmendi <xalba@ni.eus>\n"
 "Language-Team: Basque <kde-i18n-eu@kde.org>\n"
@@ -553,9 +553,8 @@ msgstr "%1: ezarri ausazko balioak"
 
 #: src/backend/core/column/Column.cpp:1108
 #, fuzzy, kde-format
-#| msgid "CLI Path:"
 msgid "Path: %1"
-msgstr "CLI bide-izena:"
+msgstr "Biraketa:"
 
 #: src/backend/core/column/Column.cpp:1109
 #: src/frontend/datasources/ImportFileWidget.cpp:1741
@@ -606,7 +605,7 @@ msgstr "Hemen erabilia"
 #: src/backend/core/column/Column.cpp:1192
 #: src/backend/spreadsheet/Spreadsheet.cpp:270
 #, fuzzy, kde-format
-#| msgid "Save  Calculations:"
+#| msgid "Save Calculations:"
 msgid "Used in Spreadsheet Calculations:"
 msgstr "Gorde kalkuluak:"
 
@@ -2184,7 +2183,6 @@ msgstr "Orri-indize baliogabea."
 
 #: src/backend/datasources/filters/ParquetFilter.cpp:61
 #, fuzzy, kde-format
-#| msgid "could not open device"
 msgid "Could not open file."
 msgstr "Ezin izan du gailua ireki"
 
@@ -2201,8 +2199,9 @@ msgstr "Bertsioa:"
 
 #: src/backend/datasources/filters/ParquetFilter.cpp:74
 #, fuzzy, kde-format
+#| msgid "Created:"
 msgid "Created by: %1"
-msgstr "Sortua"
+msgstr "Sorrera:"
 
 #: src/backend/datasources/filters/ParquetFilter.cpp:78
 #: src/backend/datasources/filters/ParquetFilter.cpp:101
@@ -2241,7 +2240,6 @@ msgstr "Lerro-kopurua: %1"
 
 #: src/backend/datasources/filters/ParquetFilter.cpp:214
 #, fuzzy, kde-format
-#| msgid "could not open device"
 msgid "Could not open file: %1"
 msgstr "Ezin izan du gailua ireki"
 
@@ -3790,7 +3788,6 @@ msgstr ""
 
 #: src/backend/gsl/functions.cpp:263
 #, fuzzy, kde-format
-#| msgid "Periodically"
 msgid "Period sample"
 msgstr "Aldizka"
 
@@ -4941,7 +4938,6 @@ msgstr "Gamma funtzioaren logaritmoa"
 
 #: src/backend/gsl/functions.cpp:532
 #, fuzzy, kde-format
-#| msgid "Logarithm of the beta function"
 msgid "Logarithm naturalis of the gamma function"
 msgstr "Beta funtzioaren logaritmoa"
 
@@ -5293,13 +5289,11 @@ msgstr ""
 
 #: src/backend/gsl/functions.cpp:627
 #, fuzzy, kde-format
-#| msgid "Mathieu Functions"
 msgid "Angular Mathieu functions ce_n(q, x)"
 msgstr "Mathieu-ren funtzioak"
 
 #: src/backend/gsl/functions.cpp:628
 #, fuzzy, kde-format
-#| msgid "Mathieu Functions"
 msgid "Angular Mathieu functions se_n(q, x)"
 msgstr "Mathieu-ren funtzioak"
 
@@ -5360,25 +5354,21 @@ msgstr "Sinkrotroiaren bigarren funtzioa"
 
 #: src/backend/gsl/functions.cpp:649
 #, fuzzy, kde-format
-#| msgid "Transport Functions"
 msgid "Transport function J2"
 msgstr "Garraio funtzioak"
 
 #: src/backend/gsl/functions.cpp:650
 #, fuzzy, kde-format
-#| msgid "Transport Functions"
 msgid "Transport function J3"
 msgstr "Garraio funtzioak"
 
 #: src/backend/gsl/functions.cpp:651
 #, fuzzy, kde-format
-#| msgid "Transport Functions"
 msgid "Transport function J4"
 msgstr "Garraio funtzioak"
 
 #: src/backend/gsl/functions.cpp:652
 #, fuzzy, kde-format
-#| msgid "Transport Functions"
 msgid "Transport function J5"
 msgstr "Garraio funtzioak"
 
@@ -5526,13 +5516,11 @@ msgstr "Hiru osagailu hipotenusa funtzioa"
 
 #: src/backend/gsl/functions.cpp:685
 #, fuzzy, kde-format
-#| msgid "restrict to [-pi,pi]"
 msgid "restrict to [-pi, pi]"
 msgstr "murriztu honetara [-pi,pi]"
 
 #: src/backend/gsl/functions.cpp:686
 #, fuzzy, kde-format
-#| msgid "restrict to [0,2 pi]"
 msgid "restrict to [0, 2 pi]"
 msgstr "murriztu honetara [0,2 pi]"
 
@@ -5585,8 +5573,9 @@ msgstr ""
 
 #: src/backend/gsl/functions.cpp:698
 #, fuzzy, kde-format
+#| msgid "Hypotenuse function"
 msgid "Heaviside step function"
-msgstr "Ezarri letra-tipoa"
+msgstr "Hipotenusa funtzioa"
 
 #: src/backend/gsl/functions.cpp:699
 #, kde-format
@@ -5715,7 +5704,6 @@ msgstr "Ausazko zenbaki binomialak"
 
 #: src/backend/gsl/functions.cpp:732
 #, fuzzy, kde-format
-#| msgid "Landau random numbers"
 msgid "Triangular random numbers"
 msgstr "Landau ausazko zenbakiak"
 
@@ -5856,13 +5844,11 @@ msgstr ""
 
 #: src/backend/gsl/functions.cpp:772
 #, fuzzy, kde-format
-#| msgid "Cauchy Distribution"
 msgid "Cumulative Cauchy distribution function P"
 msgstr "Cauchy-ren banaketa"
 
 #: src/backend/gsl/functions.cpp:773
 #, fuzzy, kde-format
-#| msgid "Cauchy Distribution"
 msgid "Cumulative Cauchy distribution function Q"
 msgstr "Cauchy-ren banaketa"
 
@@ -5883,13 +5869,11 @@ msgstr ""
 
 #: src/backend/gsl/functions.cpp:779
 #, fuzzy, kde-format
-#| msgid "Rayleigh Distribution"
 msgid "Cumulative Rayleigh distribution function P"
 msgstr "Rayleigh-en banaketa"
 
 #: src/backend/gsl/functions.cpp:780
 #, fuzzy, kde-format
-#| msgid "Rayleigh Distribution"
 msgid "Cumulative Rayleigh distribution function Q"
 msgstr "Rayleigh-en banaketa"
 
@@ -6120,13 +6104,11 @@ msgstr ""
 
 #: src/backend/gsl/functions.cpp:846
 #, fuzzy, kde-format
-#| msgid "Pareto Distribution"
 msgid "Cumulative Pareto distribution function P"
 msgstr "Pareto-ren banaketa"
 
 #: src/backend/gsl/functions.cpp:847
 #, fuzzy, kde-format
-#| msgid "Pareto Distribution"
 msgid "Cumulative Pareto distribution function Q"
 msgstr "Pareto-ren banaketa"
 
@@ -6147,13 +6129,11 @@ msgstr ""
 
 #: src/backend/gsl/functions.cpp:853
 #, fuzzy, kde-format
-#| msgid "Weibull Distribution"
 msgid "Cumulative Weibull distribution function P"
 msgstr "Weibull-en banaketa"
 
 #: src/backend/gsl/functions.cpp:854
 #, fuzzy, kde-format
-#| msgid "Weibull Distribution"
 msgid "Cumulative Weibull distribution function Q"
 msgstr "Weibull-en banaketa"
 
@@ -6274,13 +6254,11 @@ msgstr ""
 
 #: src/backend/gsl/functions.cpp:888
 #, fuzzy, kde-format
-#| msgid "Pascal Distribution"
 msgid "Cumulative Pascal distribution function P"
 msgstr "Pascal-en banaketa"
 
 #: src/backend/gsl/functions.cpp:889
 #, fuzzy, kde-format
-#| msgid "Pascal Distribution"
 msgid "Cumulative Pascal distribution function Q"
 msgstr "Pascal-en banaketa"
 
@@ -6291,13 +6269,11 @@ msgstr ""
 
 #: src/backend/gsl/functions.cpp:893
 #, fuzzy, kde-format
-#| msgid "Hypergeometric Distribution"
 msgid "Cumulative geometric distribution function P"
 msgstr "Banaketa hipergeometrikoa"
 
 #: src/backend/gsl/functions.cpp:894
 #, fuzzy, kde-format
-#| msgid "Hypergeometric Distribution"
 msgid "Cumulative geometric distribution function Q"
 msgstr "Banaketa hipergeometrikoa"
 
@@ -6308,13 +6284,11 @@ msgstr ""
 
 #: src/backend/gsl/functions.cpp:898
 #, fuzzy, kde-format
-#| msgid "Hypergeometric Distribution"
 msgid "Cumulative hypergeometric distribution function P"
 msgstr "Banaketa hipergeometrikoa"
 
 #: src/backend/gsl/functions.cpp:899
 #, fuzzy, kde-format
-#| msgid "Hypergeometric Distribution"
 msgid "Cumulative hypergeometric distribution function Q"
 msgstr "Banaketa hipergeometrikoa"
 
@@ -6330,19 +6304,16 @@ msgstr ""
 
 #: src/backend/gsl/functions.cpp:907
 #, fuzzy, kde-format
-#| msgid "Landau Distribution"
 msgid "Cumulative triangular distribution function P"
 msgstr "Landau-ren banaketa"
 
 #: src/backend/gsl/functions.cpp:908
 #, fuzzy, kde-format
-#| msgid "Landau Distribution"
 msgid "Cumulative triangular distribution function Q"
 msgstr "Landau-ren banaketa"
 
 #: src/backend/gsl/functions.cpp:909
 #, fuzzy, kde-format
-#| msgid "Landau Distribution"
 msgid "p-th quantile for triangular distribution"
 msgstr "Landau-ren banaketa"
 
@@ -6360,7 +6331,6 @@ msgstr "baldintza"
 
 #: src/backend/gsl/functions.cpp:1230
 #, fuzzy, kde-format
-#| msgid "Value"
 msgid "trueValue"
 msgstr "Balioa"
 
@@ -6657,9 +6627,9 @@ msgstr "%1: ezarri testuaren letra-tipoa"
 
 #: src/backend/note/Note.cpp:168
 #, fuzzy, kde-format
-#| msgid "%1: set author"
+#| msgid "%1: set image"
 msgid "%1: set mode"
-msgstr "%1: ezarri egilea"
+msgstr "%1: ezarri irudia"
 
 #: src/backend/note/Note.cpp:213
 #, kde-format
@@ -6822,7 +6792,6 @@ msgstr ""
 
 #: src/backend/nsl/nsl_conv.c:25
 #, fuzzy, kde-format
-#| msgid "triangular"
 msgid "Triangular Smooth"
 msgstr "triangeluarra"
 
@@ -7128,7 +7097,6 @@ msgstr "Sasi-Voigt (zabalera bera)"
 
 #: src/backend/nsl/nsl_fit.c:44
 #, fuzzy, kde-format
-#| msgid "Inverse tangent"
 msgid "Inverse Tangent"
 msgstr "Arku tangentea"
 
@@ -7145,13 +7113,11 @@ msgstr ""
 
 #: src/backend/nsl/nsl_fit.c:47
 #, fuzzy, kde-format
-#| msgid "Logistic Distribution"
 msgid "Logistic Function"
 msgstr "Banaketa logistikoa"
 
 #: src/backend/nsl/nsl_fit.c:48
 #, fuzzy, kde-format
-#| msgid "Error Functions"
 msgid "Error Function (erf)"
 msgstr "Errore funtzioak"
 
@@ -7280,14 +7246,11 @@ msgstr ""
 
 #: src/backend/nsl/nsl_interp.c:24
 #, fuzzy, kde-format
-#| msgid "Zeta Functions"
 msgid "Rational Functions"
 msgstr "Zeta funtzioak"
 
 #: src/backend/nsl/nsl_interp.c:25
 #, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Preferences"
 msgid "Finite Differences"
 msgstr "Hobespenak"
 
@@ -7298,7 +7261,6 @@ msgstr "Catmull-Rom"
 
 #: src/backend/nsl/nsl_interp.c:25
 #, fuzzy, kde-format
-#| msgid "cardinal"
 msgid "Cardinal"
 msgstr "kardinala"
 
@@ -7309,7 +7271,6 @@ msgstr "Kochanek-Bartels (TCB)"
 
 #: src/backend/nsl/nsl_interp.c:26
 #, fuzzy, kde-format
-#| msgid "Interactive"
 msgid "Derivative"
 msgstr "Elkarreragilea"
 
@@ -7362,7 +7323,6 @@ msgstr "Landau"
 
 #: src/backend/nsl/nsl_sf_stats.c:22
 #, fuzzy, kde-format
-#| msgid "Levy alpha-stable random numbers"
 msgid "Levy Alpha-stable"
 msgstr "Levy alpha-stable ausazko zenbakiak"
 
@@ -7383,7 +7343,6 @@ msgstr "uniformea"
 
 #: src/backend/nsl/nsl_sf_stats.c:26
 #, fuzzy, kde-format
-#| msgid "Normalization:"
 msgid "Log-Normal (Galton)"
 msgstr "Normalizatzea:"
 
@@ -7502,19 +7461,16 @@ msgstr ""
 
 #: src/backend/nsl/nsl_sf_window.c:17
 #, fuzzy, kde-format
-#| msgid "triangular II (Bartlett)"
 msgid "Triangular II (Bartlett)"
 msgstr "triangular II (Bartlett)"
 
 #: src/backend/nsl/nsl_sf_window.c:18
 #, fuzzy, kde-format
-#| msgid "triangular III (Parzen)"
 msgid "Triangular III (Parzen)"
 msgstr "triangular III (Parzen)"
 
 #: src/backend/nsl/nsl_sf_window.c:19
 #, fuzzy, kde-format
-#| msgid "Welch (parabolic)"
 msgid "Welch (Parabolic)"
 msgstr "Welch (parabolikoa)"
 
@@ -7590,13 +7546,11 @@ msgstr "Interpolatzea"
 
 #: src/backend/nsl/nsl_smooth.c:27
 #, fuzzy, kde-format
-#| msgid "mirror"
 msgid "Mirror"
 msgstr "ispilua"
 
 #: src/backend/nsl/nsl_smooth.c:27
 #, fuzzy, kde-format
-#| msgid "nearest"
 msgid "Nearest"
 msgstr "gertukoena"
 
@@ -7628,7 +7582,6 @@ msgstr ""
 
 #: src/backend/nsl/nsl_smooth.c:33 src/frontend/dockwidgets/KDEPlotDock.cpp:163
 #, fuzzy, kde-format
-#| msgid "Height:"
 msgid "Triweight"
 msgstr "Altuera:"
 
@@ -7688,9 +7641,10 @@ msgstr "Fitxategi prozesatzea huts egin du."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:276
 #: src/backend/script/python/PythonScriptRuntime.cpp:284
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Failed to load the selected plot template"
 msgid "Failed to read the embedded Python interpreter path."
-msgstr ""
+msgstr "Hautatutako grafiko-txantiloia zamatzea huts egin du"
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:292
 #, kde-format
@@ -7713,22 +7667,20 @@ msgid ""
 msgstr ""
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:461
-#, fuzzy, kde-format
-#| msgid "Failed to initialize %1."
+#, kde-format
 msgid "Failed to create Python logger object for output redirection."
-msgstr "%1 hasieratzea huts egin du."
+msgstr ""
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:470
 #, fuzzy, kde-format
-#| msgid "Failed to initialize %1."
+#| msgid "Failed to read the file."
 msgid "Failed to redirect Python stream %1."
-msgstr "%1 hasieratzea huts egin du."
+msgstr "Fitxategia irakurtzea huts egin du."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:503
-#, fuzzy, kde-format
-#| msgid "Filter not initialized"
+#, kde-format
 msgid "Cannot redirect output: Python interpreter is not initialized."
-msgstr "Iragazkia ez dago hasieratuta"
+msgstr ""
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:505
 #, kde-format
@@ -7737,10 +7689,9 @@ msgid ""
 msgstr ""
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:561
-#, fuzzy, kde-format
-#| msgid "Filter not initialized"
+#, kde-format
 msgid "Python interpreter is not initialized."
-msgstr "Iragazkia ez dago hasieratuta"
+msgstr ""
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:563
 #, kde-format
@@ -7749,9 +7700,8 @@ msgstr ""
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:571
 #, fuzzy, kde-format
-#| msgid "Failed to open the file."
 msgid "Failed to create execution context for Python script."
-msgstr "Fitxategia irekitzea huts egin du."
+msgstr "'%1' fitxategiko edukia prozesatzea huts egin du."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:578
 #, fuzzy, kde-format
@@ -7761,9 +7711,8 @@ msgstr "Datu-multzoa gordetzeko %1 direktorioa sortzea huts egin du."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:587
 #, fuzzy, kde-format
-#| msgid "Failed to initialize %1."
 msgid "Failed to redirect Python output."
-msgstr "%1 hasieratzea huts egin du."
+msgstr "Memoria alokatzea huts egin du"
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:604
 #, fuzzy, kde-format
@@ -7773,15 +7722,14 @@ msgstr "Fitxategia irekitzea huts egin du."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:623
 #, fuzzy, kde-format
-#| msgid "Failed to open the file."
 msgid "Failed to execute Python script."
-msgstr "Fitxategia irekitzea huts egin du."
+msgstr "Memoria alokatzea huts egin du"
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:634
 #, fuzzy, kde-format
-#| msgid "Failed to initialize %1."
+#| msgid "Failed to parse the file."
 msgid "Failed to restore Python output."
-msgstr "%1 hasieratzea huts egin du."
+msgstr "Fitxategi prozesatzea huts egin du."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:642
 #, fuzzy, kde-format
@@ -7790,28 +7738,24 @@ msgid "Failed to fetch Python variables."
 msgstr "Fitxategia irekitzea huts egin du."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:667
-#, fuzzy, kde-format
-#| msgid "Failed to parse the file."
+#, kde-format
 msgid "Failed to import pylabplot module: %1"
-msgstr "Fitxategi prozesatzea huts egin du."
+msgstr ""
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:676
-#, fuzzy, kde-format
-#| msgid "Failed to parse the file."
+#, kde-format
 msgid "Failed to import pylabplot module (no Python error available)."
-msgstr "Fitxategi prozesatzea huts egin du."
+msgstr ""
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:685
-#, fuzzy, kde-format
-#| msgid "Failed to open the file."
+#, kde-format
 msgid "Failed to get shiboken type for PythonLogger."
-msgstr "Fitxategia irekitzea huts egin du."
+msgstr ""
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:697
-#, fuzzy, kde-format
-#| msgid "Filter not initialized"
+#, kde-format
 msgid "Cannot convert to Python object: interpreter not initialized."
-msgstr "Iragazkia ez dago hasieratuta"
+msgstr ""
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:699
 #, kde-format
@@ -7820,15 +7764,14 @@ msgstr ""
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:707
 #, fuzzy, kde-format
-#| msgid "Failed to initialize %1."
+#| msgid "Failed to open project"
 msgid "Failed to get Python type for logger object."
-msgstr "%1 hasieratzea huts egin du."
+msgstr "Proiektua irekitzea huts egin du"
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:715
-#, fuzzy, kde-format
-#| msgid "Failed to create the directory %1 to save the dataset."
+#, kde-format
 msgid "Failed to create Python wrapper for logger object."
-msgstr "Datu-multzoa gordetzeko %1 direktorioa sortzea huts egin du."
+msgstr ""
 
 #: src/backend/script/Script.cpp:81
 #, kde-format
@@ -7933,19 +7876,16 @@ msgstr ""
 
 #: src/backend/spreadsheet/Spreadsheet.cpp:426
 #, fuzzy, kde-format
-#| msgid "%1: fill matrix with function values"
 msgid "%1: mask rows with missing values"
 msgstr "%1: bete matrizea funtzioaren balioekin"
 
 #: src/backend/spreadsheet/Spreadsheet.cpp:483
 #, fuzzy, kde-format
-#| msgid "%1: change comment"
 msgid "%1: toggle comments header"
 msgstr "%1: Aldatu iruzkina"
 
 #: src/backend/spreadsheet/Spreadsheet.cpp:491
 #, fuzzy, kde-format
-#| msgid "Unable to parse header"
 msgid "%1: toggle sparklines header"
 msgstr "Ez da goiburua prozesatzeko gai"
 
@@ -8078,13 +8018,11 @@ msgstr "Zenbatu"
 
 #: src/backend/spreadsheet/StatisticsSpreadsheet.cpp:65
 #, fuzzy, kde-format
-#| msgid "Arithmetic mean"
 msgid "ArithmeticMean"
 msgstr "Batezbesteko aritmetikoa"
 
 #: src/backend/spreadsheet/StatisticsSpreadsheet.cpp:66
 #, fuzzy, kde-format
-#| msgid "Geometric mean"
 msgid "GeometricMean"
 msgstr "Batezbesteko geometrikoa"
 
@@ -8149,31 +8087,26 @@ msgstr "Pertzentila: "
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:80
 #: src/frontend/ui/dockwidgets/statisticsspreadsheetdock.ui:163
 #, fuzzy, kde-format
-#| msgid "Range:"
 msgid "Range"
 msgstr "Barrutia:"
 
 #: src/backend/spreadsheet/StatisticsSpreadsheet.cpp:83
 #, fuzzy, kde-format
-#| msgid "Standard deviation"
 msgid "StandardDeviation"
 msgstr "Desbideratze estandarra"
 
 #: src/backend/spreadsheet/StatisticsSpreadsheet.cpp:84
 #, fuzzy, kde-format
-#| msgid "Mean deviation"
 msgid "MeanDeviation"
 msgstr "Batezbesteko desbideratzea"
 
 #: src/backend/spreadsheet/StatisticsSpreadsheet.cpp:85
 #, fuzzy, kde-format
-#| msgid "Mean deviation around median"
 msgid "MeanDeviationAroundMedian"
 msgstr "Batezbesteko desbideratzea medianaren inguruan "
 
 #: src/backend/spreadsheet/StatisticsSpreadsheet.cpp:86
 #, fuzzy, kde-format
-#| msgid "Median deviation"
 msgid "MedianDeviation"
 msgstr "Medianaren desbideratzea"
 
@@ -8242,10 +8175,9 @@ msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:321
 #: src/backend/statistics/HypothesisTest.cpp:327
-#, fuzzy, kde-format
-#| msgid "Iterative process is out of control"
+#, kde-format
 msgid "The process is stable (random)"
-msgstr "Iterazio-prozesua kontrolik gabe dago"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:322
 #, kde-format
@@ -8254,23 +8186,20 @@ msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:323
 #: src/backend/statistics/HypothesisTest.cpp:330
-#, fuzzy, kde-format
-#| msgid "Iterative process is out of control"
+#, kde-format
 msgid "The process shows shifting or clustering"
-msgstr "Iterazio-prozesua kontrolik gabe dago"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:324
 #: src/backend/statistics/HypothesisTest.cpp:329
-#, fuzzy, kde-format
-#| msgid "Iterative process is out of control"
+#, kde-format
 msgid "The process shows oscillations or over-control"
-msgstr "Iterazio-prozesua kontrolik gabe dago"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:328
-#, fuzzy, kde-format
-#| msgid "Iterative process is out of control"
+#, kde-format
 msgid "The process is unstable (non-random)"
-msgstr "Iterazio-prozesua kontrolik gabe dago"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:392
 #, fuzzy, kde-format
@@ -8397,7 +8326,6 @@ msgstr ""
 #: src/backend/statistics/HypothesisTest.cpp:629
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:82
 #, fuzzy, kde-format
-#| msgid "Standard deviation"
 msgid "Standard Deviation"
 msgstr "Desbideratze estandarra"
 
@@ -8727,7 +8655,6 @@ msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:723
 #, fuzzy, kde-format
-#| msgid "Statistics"
 msgid "Statistical Conclusion"
 msgstr "Estatistikak"
 
@@ -9045,13 +8972,15 @@ msgstr "Lan-orria"
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:139
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:167
 #, fuzzy, kde-format
+#| msgid "Original Size"
 msgid "Original"
 msgstr "Jatorrizko neurria"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:143
 #, fuzzy, kde-format
+#| msgid "Original Image"
 msgid "Original Data"
-msgstr "Jatorrizko neurria"
+msgstr "Jatorrizko irudia"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:149
 #, fuzzy, kde-format
@@ -9097,7 +9026,6 @@ msgstr "%1: ezarri errore-barraren neurria"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:319
 #, fuzzy, kde-format
-#| msgid "%1: set value for row %2"
 msgid "%1: set robust parameter for STL"
 msgstr "%1: ezarri %2 errenkadako balioa"
 
@@ -9108,9 +9036,9 @@ msgstr ""
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:331
 #, fuzzy, kde-format
-#| msgid "%1: set text for row %2"
+#| msgid "%1: set text font"
 msgid "%1: set trend length for STL"
-msgstr "%1: ezarri %2 errenkadako testua"
+msgstr "%1: ezarri testuaren letra-tipoa"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:337
 #, kde-format
@@ -9199,7 +9127,6 @@ msgstr "%1: orientazioa ezarri"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:502
 #, fuzzy, kde-format
-#| msgid "Not enough data points available."
 msgid "No valid data provided."
 msgstr "Ez dago datu nahikorik erabilgarri."
 
@@ -9220,7 +9147,6 @@ msgstr ""
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:584
 #, fuzzy, kde-format
-#| msgid "Factorization failed"
 msgid "STL decomposition failed: %1"
 msgstr "Faktorizazioak huts egin du"
 
@@ -9372,7 +9298,6 @@ msgstr "Ikurra"
 
 #: src/backend/worksheet/InfoElement.cpp:854
 #, fuzzy, kde-format
-#| msgid "%1: set plot designation"
 msgid "%1: set gluepoint index"
 msgstr "%1: ezarri diagramaren izendapena"
 
@@ -9404,7 +9329,6 @@ msgstr "%1: ezarri edukiontziaren zabalera"
 
 #: src/backend/worksheet/Line.cpp:143
 #, fuzzy, kde-format
-#| msgid "%1: set formula"
 msgid "%1: set line color"
 msgstr "%1: ezarri formula"
 
@@ -9567,19 +9491,16 @@ msgstr "%1: ezarri eskala"
 
 #: src/backend/worksheet/plots/cartesian/Axis.cpp:660
 #, fuzzy, kde-format
-#| msgid "%1: set plot designation"
 msgid "%1: set major tick start type"
 msgstr "%1: ezarri diagramaren izendapena"
 
 #: src/backend/worksheet/plots/cartesian/Axis.cpp:667
 #, fuzzy, kde-format
-#| msgid "%1: set plot designation"
 msgid "%1: set major tick start offset"
 msgstr "%1: ezarri diagramaren izendapena"
 
 #: src/backend/worksheet/plots/cartesian/Axis.cpp:675
 #, fuzzy, kde-format
-#| msgid "%1: set plot designation"
 msgid "%1: set major tick start value"
 msgstr "%1: ezarri diagramaren izendapena"
 
@@ -9815,7 +9736,6 @@ msgstr "%1: orientazioa ezarri"
 #: src/backend/worksheet/plots/cartesian/BarPlot.cpp:336
 #: src/backend/worksheet/plots/cartesian/BoxPlot.cpp:553
 #, fuzzy, kde-format
-#| msgid "%1: set formula"
 msgid "%1: width factor changed"
 msgstr "%1: ezarri formula"
 
@@ -9844,7 +9764,6 @@ msgstr "Mediana"
 
 #: src/backend/worksheet/plots/cartesian/BoxPlot.cpp:309
 #, fuzzy, kde-format
-#| msgid "%1: set value for row %2"
 msgid "whiskers min"
 msgstr "%1: ezarri %2 errenkadako balioa"
 
@@ -9870,7 +9789,6 @@ msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/BoxPlot.cpp:532
 #, fuzzy, kde-format
-#| msgid "%1: insert %2 before end"
 msgid "%1: set ordering"
 msgstr "%1: txertatu %2 bukaera baino lehen"
 
@@ -9881,7 +9799,6 @@ msgstr "%1: aldagaiaren zabalera aldatu da"
 
 #: src/backend/worksheet/plots/cartesian/BoxPlot.cpp:560
 #, fuzzy, kde-format
-#| msgid "%1: change comment"
 msgid "%1: changed notches"
 msgstr "%1: Aldatu iruzkina"
 
@@ -9892,19 +9809,16 @@ msgstr "Ezarri letra-tipoa"
 
 #: src/backend/worksheet/plots/cartesian/BoxPlot.cpp:575
 #, fuzzy, kde-format
-#| msgid "%1: set value for row %2"
 msgid "%1: set whiskers range parameter"
 msgstr "%1: ezarri %2 errenkadako balioa"
 
 #: src/backend/worksheet/plots/cartesian/BoxPlot.cpp:582
 #, fuzzy, kde-format
-#| msgid "%1: set value for row %2"
 msgid "%1: set whiskers cap size"
 msgstr "%1: ezarri %2 errenkadako balioa"
 
 #: src/backend/worksheet/plots/cartesian/BoxPlot.cpp:590
 #, fuzzy, kde-format
-#| msgid "%1: set formula"
 msgid "%1: jittering changed"
 msgstr "%1: ezarri formula"
 
@@ -9912,7 +9826,6 @@ msgstr "%1: ezarri formula"
 #: src/backend/worksheet/plots/cartesian/Histogram.cpp:539
 #: src/backend/worksheet/plots/cartesian/XYCurve.cpp:597
 #, fuzzy, kde-format
-#| msgid "%1: change cell values"
 msgid "%1: change rug enabled"
 msgstr "%1: aldatu gelaxken balioak"
 
@@ -9920,7 +9833,6 @@ msgstr "%1: aldatu gelaxken balioak"
 #: src/backend/worksheet/plots/cartesian/Histogram.cpp:546
 #: src/backend/worksheet/plots/cartesian/XYCurve.cpp:611
 #, fuzzy, kde-format
-#| msgid "%1: change column type"
 msgid "%1: change rug width"
 msgstr "%1: aldatu zutabe mota"
 
@@ -9928,7 +9840,6 @@ msgstr "%1: aldatu zutabe mota"
 #: src/backend/worksheet/plots/cartesian/Histogram.cpp:553
 #: src/backend/worksheet/plots/cartesian/XYCurve.cpp:618
 #, fuzzy, kde-format
-#| msgid "%1: change comment"
 msgid "%1: change rug length"
 msgstr "%1: Aldatu iruzkina"
 
@@ -9936,7 +9847,6 @@ msgstr "%1: Aldatu iruzkina"
 #: src/backend/worksheet/plots/cartesian/Histogram.cpp:560
 #: src/backend/worksheet/plots/cartesian/XYCurve.cpp:625
 #, fuzzy, kde-format
-#| msgid "%1: change comment"
 msgid "%1: change rug offset"
 msgstr "%1: Aldatu iruzkina"
 
@@ -10049,7 +9959,7 @@ msgstr "Grafikaren &area..."
 #, fuzzy, kde-format
 #| msgid "One Plot Area per Plot"
 msgid "Inset Plot Area with Data"
-msgstr "Diagrama-eremu bakarra diagramako"
+msgstr "Grafiko-eremu bakarra grafiko bakoitzeko"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:499
 #: src/frontend/ActionsManager.cpp:891
@@ -10062,7 +9972,6 @@ msgstr "Gehitu berria"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:508
 #, fuzzy, kde-format
-#| msgid "Formula:"
 msgid "Formula Plot"
 msgstr "Formula:"
 
@@ -10102,7 +10011,6 @@ msgstr "Gaia"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:588
 #, fuzzy, kde-format
-#| msgid "Plots"
 msgid "Line Plots"
 msgstr "Diagramak"
 
@@ -10113,13 +10021,11 @@ msgstr "Horizontala"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:598
 #, fuzzy, kde-format
-#| msgid "Vertical Line"
 msgid "Vertical Step"
 msgstr "Lerro bertikala"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:602
 #, fuzzy, kde-format
-#| msgid "Sampling Interval:"
 msgid "Spline Interpolated"
 msgstr "Laginketa tartea:"
 
@@ -10130,7 +10036,6 @@ msgstr "Marraztu"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:611
 #, fuzzy, kde-format
-#| msgid "Pattern"
 msgid "Scatter"
 msgstr "Eredua"
 
@@ -10148,25 +10053,21 @@ msgstr "XY errorea"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:626
 #, fuzzy, kde-format
-#| msgid "Line+Symbol Width:"
 msgid "Line and Symbol Plots"
 msgstr "Lerroa+Ikurraren zabalera:"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:628
 #, fuzzy, kde-format
-#| msgid "Line+Symbol Width:"
 msgid "Line + Symbol"
 msgstr "Lerroa+Ikurraren zabalera:"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:632
 #, fuzzy, kde-format
-#| msgid "Segments"
 msgid "2 Point Segment"
 msgstr "Segmentuak"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:636
 #, fuzzy, kde-format
-#| msgid "Segments"
 msgid "3 Point Segment"
 msgstr "Segmentuak"
 
@@ -10192,7 +10093,6 @@ msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:656
 #, fuzzy, kde-format
-#| msgid "Statistics"
 msgid "Statistical Plots"
 msgstr "Estatistikak"
 
@@ -10215,7 +10115,6 @@ msgstr "Kutxa-diagrama"
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:666
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2021
 #, fuzzy, kde-format
-#| msgid "Plot"
 msgid "Q-Q Plot"
 msgstr "Diagrama"
 
@@ -10234,7 +10133,6 @@ msgstr ""
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:679
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2040
 #, fuzzy, kde-format
-#| msgid "Char"
 msgid "Run Chart"
 msgstr "Karakterea"
 
@@ -10330,8 +10228,6 @@ msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:797
 #, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Subtract Value"
 msgid "Correct Baseline"
 msgstr "Kendu balioa"
 
@@ -10344,7 +10240,6 @@ msgstr "Sinplifikazioa"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:829
 #, fuzzy, kde-format
-#| msgid "Normalization:"
 msgid "Log-normal"
 msgstr "Normalizatzea:"
 
@@ -10383,31 +10278,26 @@ msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1325
 #, fuzzy, kde-format
-#| msgid "%1: change comment"
 msgid "%1: change %2-range %3 format"
 msgstr "%1: Aldatu iruzkina"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1415
 #, fuzzy, kde-format
-#| msgid "%1: change cell values"
 msgid "%1: change %2-range %3 auto scaling"
 msgstr "%1: aldatu gelaxken balioak"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1495
 #, fuzzy, kde-format
-#| msgid "%1: change comment"
 msgid "%1: change %2-range %3"
 msgstr "%1: Aldatu iruzkina"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1672
 #, fuzzy, kde-format
-#| msgid "%1: change cell values"
 msgid "%1: change x-range %2 scale"
 msgstr "%1: aldatu gelaxken balioak"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1800
 #, fuzzy, kde-format
-#| msgid "%1: set formula"
 msgid "%1: set default plot range"
 msgstr "%1: ezarri formula"
 
@@ -10482,7 +10372,6 @@ msgstr "%1: ezarri ardatzaren desplazamendua"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1925
 #, fuzzy, kde-format
-#| msgid "%1: insert %2 before end"
 msgid "%1: border type changed"
 msgstr "%1: txertatu %2 bukaera baino lehen"
 
@@ -10501,7 +10390,6 @@ msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2189
 #, fuzzy, kde-format
-#| msgid "%1: set numeric format to '%2'"
 msgid "%1: distribution fit to '%2'"
 msgstr "%1: ezarri zenbakizko formatua '%2'-ra"
 
@@ -10571,7 +10459,6 @@ msgstr "&Ezabatu konexioa"
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2338
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:913
 #, fuzzy, kde-format
-#| msgid "Function"
 msgctxt "Curve fitting"
 msgid "Fit to '%1'"
 msgstr "Funtzioa"
@@ -10602,15 +10489,15 @@ msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2505
 #, fuzzy, kde-format
-#| msgid "%1: add new point"
+#| msgid "%1: set layout"
 msgid "%1: add inset plot"
-msgstr "%1: gehitu puntu berria"
+msgstr "%1: antolaera ezarri"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2519
 #, fuzzy, kde-format
-#| msgid "%1: add new point"
+#| msgid "%1: set plot designation"
 msgid "%1: add inset plot with data"
-msgstr "%1: gehitu puntu berria"
+msgstr "%1: ezarri grafikoaren izendapena"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2856
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:636
@@ -10777,7 +10664,6 @@ msgstr "%1: errore-zutabea ezarri"
 
 #: src/backend/worksheet/plots/cartesian/ErrorBar.cpp:235
 #, fuzzy, kde-format
-#| msgid "%1: x-error type changed"
 msgid "%1: error bar type changed"
 msgstr "%1: x-errore mota aldatu da"
 
@@ -10889,9 +10775,6 @@ msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/Histogram.cpp:864
 #, fuzzy, kde-format
-#| msgid ""
-#| "Calculation of the histogram not possible. The max value must be bigger "
-#| "then the min value."
 msgid ""
 "Calculation of the histogram not possible. The max value must be bigger than "
 "the min value."
@@ -10916,7 +10799,6 @@ msgstr "%1: ezarri edukiontziaren zabalera"
 
 #: src/backend/worksheet/plots/cartesian/Plot.cpp:112
 #, fuzzy, kde-format
-#| msgid "%1: insert %2 before end"
 msgid "%1: legend visibility changed"
 msgstr "%1: txertatu %2 bukaera baino lehen"
 
@@ -10932,31 +10814,26 @@ msgstr "Ezarri lerrokatze bertikala"
 
 #: src/backend/worksheet/plots/cartesian/ProcessBehaviorChart.cpp:575
 #, fuzzy, kde-format
-#| msgid "%1: set symbol size"
 msgid "%1: set sample size"
 msgstr "%1: ezarri ikur-neurria"
 
 #: src/backend/worksheet/plots/cartesian/ProcessBehaviorChart.cpp:583
 #, fuzzy, kde-format
-#| msgid "%1: change comment"
 msgid "%1: enable exact limits"
 msgstr "%1: Aldatu iruzkina"
 
 #: src/backend/worksheet/plots/cartesian/ProcessBehaviorChart.cpp:583
 #, fuzzy, kde-format
-#| msgid "%1: change comment"
 msgid "%1: disable exact limits"
 msgstr "%1: Aldatu iruzkina"
 
 #: src/backend/worksheet/plots/cartesian/ProcessBehaviorChart.cpp:592
 #, fuzzy, kde-format
-#| msgid "%1: set axis position"
 msgid "%1: set maximal upper limit"
 msgstr "%1: ardatzaren kokalekua ezarri"
 
 #: src/backend/worksheet/plots/cartesian/ProcessBehaviorChart.cpp:599
 #, fuzzy, kde-format
-#| msgid "%1: change comment"
 msgid "%1: set minimal lower limit"
 msgstr "%1: Aldatu iruzkina"
 
@@ -10984,51 +10861,43 @@ msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/ProcessBehaviorChart.cpp:629
 #, fuzzy, kde-format
-#| msgid "%1: set label offset"
 msgid "%1: disable control labels"
 msgstr "%1: etiketaren desplazamendua ezarri"
 
 #: src/backend/worksheet/plots/cartesian/ProcessBehaviorChart.cpp:651
 #, fuzzy, kde-format
-#| msgid "%1: insert %2 before end"
 msgid "%1: set labels border shape"
 msgstr "%1: txertatu %2 bukaera baino lehen"
 
 #: src/backend/worksheet/plots/cartesian/ProcessBehaviorChart.cpp:666
 #, fuzzy, kde-format
-#| msgid "%1: set label font"
 msgid "%1: set labels font"
 msgstr "%1: etiketaren letra-tipoa ezarri"
 
 #: src/backend/worksheet/plots/cartesian/ProcessBehaviorChart.cpp:701
 #: src/backend/worksheet/plots/cartesian/ProcessBehaviorChart.cpp:733
 #, fuzzy, kde-format
-#| msgid "%1: set label background color"
 msgid "%1: set labels background color"
 msgstr "%1: etiketaren atzeko planoaren kolorea ezarri"
 
 #: src/backend/worksheet/plots/cartesian/ProcessBehaviorChart.cpp:791
 #, fuzzy, kde-format
-#| msgid "%1: set labels text type"
 msgid "%1: set labels border style"
 msgstr "%1: etiketen testu mota ezarri"
 
 #: src/backend/worksheet/plots/cartesian/ProcessBehaviorChart.cpp:802
 #, fuzzy, kde-format
-#| msgid "%1: set labels format"
 msgid "%1: set labels border width"
 msgstr "%1: etiketen formatua ezarri"
 
 #: src/backend/worksheet/plots/cartesian/ProcessBehaviorChart.cpp:813
 #: src/backend/worksheet/plots/cartesian/ProcessBehaviorChart.cpp:824
 #, fuzzy, kde-format
-#| msgid "%1: set label color"
 msgid "%1: set labels border color"
 msgstr "%1: etiketaren kolorea ezarri"
 
 #: src/backend/worksheet/plots/cartesian/ProcessBehaviorChart.cpp:918
 #, fuzzy, kde-format
-#| msgid "Not enough data points available."
 msgid "Not enough data provided."
 msgstr "Ez dago datu nahikorik erabilgarri."
 
@@ -11039,7 +10908,6 @@ msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/QQPlot.cpp:289
 #, fuzzy, kde-format
-#| msgid "%1: set position"
 msgid "%1: set distribution"
 msgstr "%1: ezarri posizioa"
 
@@ -11050,19 +10918,16 @@ msgstr "Erreferentziaren lerroa"
 
 #: src/backend/worksheet/plots/cartesian/ReferenceRange.cpp:145
 #, fuzzy, kde-format
-#| msgid "Border"
 msgid "Border Line"
 msgstr "Ertza"
 
 #: src/backend/worksheet/plots/cartesian/ReferenceRange.cpp:221
 #, fuzzy, kde-format
-#| msgid "%1: set plot designation"
 msgid "%1: set start logical position"
 msgstr "%1: ezarri diagramaren izendapena"
 
 #: src/backend/worksheet/plots/cartesian/ReferenceRange.cpp:228
 #, fuzzy, kde-format
-#| msgid "%1: set plot designation"
 msgid "%1: set end logical position"
 msgstr "%1: ezarri diagramaren izendapena"
 
@@ -11088,7 +10953,6 @@ msgstr "%1: ezarri ikur-neurria"
 
 #: src/backend/worksheet/plots/cartesian/Symbol.cpp:164
 #, fuzzy, kde-format
-#| msgid "%1: set symbol style"
 msgid "%1: set symbol color"
 msgstr "%1: ezarri ikur-estiloa"
 
@@ -11514,10 +11378,9 @@ msgid "%1: assign second y-data"
 msgstr "%1: bigarren y-datuak ezarri"
 
 #: src/backend/worksheet/plots/cartesian/XYBaselineCorrectionCurve.cpp:55
-#, fuzzy, kde-format
-#| msgid "%1: set plot designation"
+#, kde-format
 msgid "%1: set baseline options and perform correction"
-msgstr "%1: ezarri grafikoaren izendapena"
+msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/XYBaselineCorrectionCurve.cpp:94
 #, kde-format
@@ -11570,7 +11433,6 @@ msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/XYCurve.cpp:604
 #, fuzzy, kde-format
-#| msgid "%1: set plot designation"
 msgid "%1: set rug orientation"
 msgstr "%1: ezarri diagramaren izendapena"
 
@@ -11632,7 +11494,6 @@ msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1830
 #, fuzzy, kde-format
-#| msgid "Results:"
 msgctxt "Curve fitting"
 msgid "Fit Results"
 msgstr "Emaitzak:"
@@ -11705,13 +11566,11 @@ msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1965
 #, fuzzy, kde-format
-#| msgid "Residual mean square"
 msgid "Residuals mean square"
 msgstr "Hondarreko batezbesteko koadratikoa"
 
 #: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1966
 #, fuzzy, kde-format
-#| msgid "Root mean square deviation (RMSD, SD)"
 msgid "Root mean square deviation"
 msgstr "Batez besteko desbideratze koadratikoa (RMSD, SD)"
 
@@ -11741,25 +11600,21 @@ msgstr "Proba"
 
 #: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1970
 #, fuzzy, kde-format
-#| msgid "Test"
 msgid "F-Test"
 msgstr "Proba"
 
 #: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1972
 #, fuzzy, kde-format
-#| msgid "Mean absolute error (MAE)"
 msgid "Mean absolute error"
 msgstr "Batez besteko errore absolutua (MAE)"
 
 #: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1973
 #, fuzzy, kde-format
-#| msgid "Akaike information criterion (AIC)"
 msgid "Akaike information criterion"
 msgstr "Akaike informazioaren irizpidea (AIC)"
 
 #: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1974
 #, fuzzy, kde-format
-#| msgid "Bayesian information criterion (BIC)"
 msgid "Bayesian information criterion"
 msgstr "Informazio bayesiarraren irizpidea (BIC)"
 
@@ -11777,7 +11632,6 @@ msgstr ""
 #: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:2426
 #: src/frontend/dockwidgets/XYFitCurveDock.cpp:374
 #, fuzzy, kde-format
-#| msgid "No column available"
 msgid "No X data available!"
 msgstr "Ez dago zutaberik erabilgarri"
 
@@ -11790,13 +11644,11 @@ msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:2444
 #, fuzzy, kde-format
-#| msgid "'Mode not defined'"
 msgid "Fit model not specified!"
 msgstr "'Modua definitu gabe'"
 
 #: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:3205
 #, fuzzy, kde-format
-#| msgid "Results:"
 msgctxt "Curve Fitting"
 msgid "Fit Results"
 msgstr "Emaitzak:"
@@ -11901,10 +11753,9 @@ msgid ""
 msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/XYLineSimplificationCurve.cpp:69
-#, fuzzy, kde-format
-#| msgid "%1: set plot designation"
+#, kde-format
 msgid "%1: set options and perform the line simplification"
-msgstr "%1: ezarri grafikoaren izendapena"
+msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/XYLineSimplificationCurve.cpp:119
 #, kde-format
@@ -11913,14 +11764,12 @@ msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:120
 #, fuzzy, kde-format
-#| msgid "%1: set plot designation"
 msgid "%1: toggle changepoint lines"
 msgstr "%1: ezarri diagramaren izendapena"
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:293
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:753
 #, fuzzy, kde-format
-#| msgid "Results:"
 msgid "Fit Results"
 msgstr "Emaitzak:"
 
@@ -11931,9 +11780,9 @@ msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:508
 #, fuzzy, kde-format
-#| msgid "Device not available."
+#| msgid "No column available"
 msgid "No results available yet"
-msgstr "Gailua ez dago erabilgarri."
+msgstr "Ez dago zutabe erabilgarririk"
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:514
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:520
@@ -11966,9 +11815,9 @@ msgid "Overall SSE: %1"
 msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:528
-#, kde-format
+#, fuzzy, kde-format
 msgid "Changepoint Positions (X-values)"
-msgstr ""
+msgstr "Posizioa"
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:538
 #, fuzzy, kde-format
@@ -11995,13 +11844,11 @@ msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:564
 #, fuzzy, kde-format
-#| msgid "Statistics"
 msgid "Statistical Tests:"
 msgstr "Estatistikak"
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:571
 #, fuzzy, kde-format
-#| msgid "Akaike information criterion (AIC)"
 msgid "Information Criteria:"
 msgstr "Akaike informazioaren irizpidea (AIC)"
 
@@ -12207,7 +12054,6 @@ msgstr ""
 
 #: src/frontend/AboutDialog.cpp:107
 #, fuzzy, kde-format
-#| msgid "Copy Selection"
 msgid "Copy Citation"
 msgstr "Kopiatu hautapena"
 
@@ -12218,7 +12064,6 @@ msgstr "Egin dohaintza"
 
 #: src/frontend/AboutDialog.cpp:127
 #, fuzzy, kde-format
-#| msgid "Clipboard"
 msgid "Copy to Clipboard"
 msgstr "Arbela"
 
@@ -12229,7 +12074,6 @@ msgstr ""
 
 #: src/frontend/AboutDialog.cpp:155
 #, fuzzy, kde-format
-#| msgid "Debug build "
 msgid "Debug build"
 msgstr "Arazteko eraikina"
 
@@ -12240,7 +12084,6 @@ msgstr "Sistema:"
 
 #: src/frontend/AboutDialog.cpp:192
 #, fuzzy, kde-format
-#| msgid "Locale: "
 msgid "Locale:"
 msgstr "Tokikoak: "
 
@@ -12248,7 +12091,6 @@ msgstr "Tokikoak: "
 #. i18n: ectx: property (text), widget (QLabel, lNumberFormat)
 #: src/frontend/AboutDialog.cpp:194 src/frontend/ui/settingsgeneralpage.ui:183
 #, fuzzy, kde-format
-#| msgid "Number format:"
 msgid "Number Format:"
 msgstr "Zenbaki-formatua:"
 
@@ -12315,7 +12157,6 @@ msgstr "Matematika aplikazioetarako aurrealdekoa"
 
 #: src/frontend/AboutDialog.cpp:239
 #, fuzzy, kde-format
-#| msgid "Flexible Image Transport System Data Format (FITS)"
 msgid ""
 "Support data files in FITS (Flexible Image Transport System) data format"
 msgstr ""
@@ -12334,7 +12175,6 @@ msgstr "Aljebra linealerako C++ liburutegia"
 
 #: src/frontend/AboutDialog.cpp:257
 #, fuzzy, kde-format
-#| msgid "Properties Explorer"
 msgid "Fastest Fourier Transform in the West"
 msgstr "Propietateen esploratzailea"
 
@@ -12360,14 +12200,11 @@ msgstr "Erabiltzaileen atzeraelikadura biltzeko euskarria"
 
 #: src/frontend/AboutDialog.cpp:282
 #, fuzzy, kde-format
-#| msgid "Error Functions and Related Functions"
 msgid "Complex error and related functions"
 msgstr "Errore-funtzioak eta horiekin lotutako funtzioak"
 
 #: src/frontend/AboutDialog.cpp:288
 #, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Open Project"
 msgid "importing Origin OPJ project files"
 msgstr "Ireki proiektua"
 
@@ -12383,14 +12220,11 @@ msgstr ""
 
 #: src/frontend/AboutDialog.cpp:306
 #, fuzzy, kde-format
-#| msgid "Network Common Data Format (NetCDF)"
 msgid "Network Common Data Form"
 msgstr "Sareko datuen formatu komuna (NetCDF - Network Common Data Format)"
 
 #: src/frontend/AboutDialog.cpp:312
 #, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Plot Spreadsheet Data"
 msgid "Import ODS (Open Document Spreadsheet) files"
 msgstr "Trazatu kalkulu-orriko datuak"
 
@@ -12411,7 +12245,6 @@ msgstr ""
 
 #: src/frontend/AboutDialog.cpp:331
 #, fuzzy, kde-format
-#| msgid "Import data from a regular file"
 msgid "Support data from MQTT brokers"
 msgstr "Inportatu datuak fitxategi arrunt batetik"
 
@@ -12472,9 +12305,6 @@ msgstr ""
 
 #: src/frontend/AboutDialog.cpp:406
 #, fuzzy, kde-format
-#| msgid ""
-#| "LabPlot is a FREE, open-source and cross-platform Data Visualization and "
-#| "Analysis software accessible to everyone."
 msgid ""
 "LabPlot Team (%1), LabPlot: A FREE, open source, cross-platform Data "
 "Visualization and Analysis software accessible to everyone, (Version %2) "
@@ -12543,9 +12373,9 @@ msgstr "Lan-orri berri bat sortzen du, datuak trazatzeko"
 
 #: src/frontend/ActionsManager.cpp:253
 #, fuzzy, kde-format
-#| msgid "Settings"
+#| msgid "&Script"
 msgid "Python Script"
-msgstr "Ezarpenak"
+msgstr "&Gidoia"
 
 #: src/frontend/ActionsManager.cpp:254
 #, fuzzy, kde-format
@@ -12604,13 +12434,11 @@ msgstr ""
 
 #: src/frontend/ActionsManager.cpp:304
 #, fuzzy, kde-format
-#| msgid "From File..."
 msgid "From kaggle.com..."
 msgstr "Fitxategitik..."
 
 #: src/frontend/ActionsManager.cpp:305
 #, fuzzy, kde-format
-#| msgid "Import data from a regular file"
 msgid "Import data from kaggle.com"
 msgstr "Inportatu datuak fitxategi arrunt batetik"
 
@@ -12626,7 +12454,6 @@ msgstr "Datu-multzo bildumatik..."
 
 #: src/frontend/ActionsManager.cpp:315
 #, fuzzy, kde-format
-#| msgid "Imports data from an online dataset"
 msgid "Import data from an online dataset"
 msgstr "Datuak inportatzen ditu lerroko datu-multzo batetik"
 
@@ -12785,7 +12612,7 @@ msgstr ""
 #| msgid "Plot Area"
 msgctxt "@action"
 msgid "New Plot Area"
-msgstr "Trazuaren azalera"
+msgstr "Grafikoaren eremua"
 
 #: src/frontend/ActionsManager.cpp:563
 #: src/frontend/dockwidgets/WorksheetDock.cpp:281
@@ -12838,13 +12665,13 @@ msgstr "Hautatu eta zoom egin"
 
 #: src/frontend/ActionsManager.cpp:602 src/frontend/ActionsManager.cpp:852
 #, fuzzy, kde-format
+#| msgid "Zoom"
 msgctxt "@action"
 msgid "Zoom"
 msgstr "Zoom"
 
 #: src/frontend/ActionsManager.cpp:608 src/frontend/ActionsManager.cpp:858
 #, fuzzy, kde-format
-#| msgid "Mean deviation"
 msgctxt "@action"
 msgid "Magnification"
 msgstr "Batezbesteko desbideratzea"
@@ -12989,7 +12816,6 @@ msgstr "Txertatu errenkada azpian"
 #: src/frontend/ActionsManager.cpp:729
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:547
 #, fuzzy, kde-format
-#| msgid "%1: remove selected rows"
 msgid "Remo&ve Selected Row(s)"
 msgstr "%1: kendu hautatutako errenkadak"
 
@@ -13008,7 +12834,6 @@ msgstr "Txertatu zutabea eskuinean"
 #: src/frontend/ActionsManager.cpp:739
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:400
 #, fuzzy, kde-format
-#| msgid "%1: remove selected columns"
 msgid "Delete Selected Column(s)"
 msgstr "%1: kendu hautatutako zutabeak"
 
@@ -13076,7 +12901,6 @@ msgstr "Bilatu"
 #: src/frontend/notebook/NotebookView.cpp:77
 #: src/frontend/ui/dockwidgets/notebookdock.ui:113
 #, fuzzy, kde-format
-#| msgid "star"
 msgid "Restart"
 msgstr "izarra"
 
@@ -13147,7 +12971,6 @@ msgstr "Kolore-antolaera"
 
 #: src/frontend/ActionsManager.cpp:1380
 #, fuzzy, kde-format
-#| msgid "Creates a new note for arbitrary text"
 msgid "Creates a new %1 notebook"
 msgstr "Testu arbitrariorako ohar berri bat sortzen du"
 
@@ -13158,7 +12981,6 @@ msgstr ""
 
 #: src/frontend/ActionsManager.cpp:1418
 #, fuzzy, kde-format
-#| msgid "Project saved"
 msgid "Project shared successfully"
 msgstr "Proiektua gorde da"
 
@@ -13283,7 +13105,6 @@ msgstr ""
 
 #: src/frontend/CLIProcessor.cpp:275
 #, fuzzy, kde-format
-#| msgid " Select the image file"
 msgid "Set the plot title."
 msgstr " Hautatu irudi-fitxategia"
 
@@ -13356,7 +13177,6 @@ msgstr "Urdina"
 
 #: src/frontend/colormaps/ColorMapsWidget.cpp:189
 #, fuzzy, kde-format
-#| msgid "Hue:"
 msgid "Hue"
 msgstr "Ñabardura:"
 
@@ -13581,10 +13401,9 @@ msgid "%1 or %2"
 msgstr ""
 
 #: src/frontend/datasources/AsciiOptionsWidget.cpp:199
-#, fuzzy, kde-format
-#| msgid "Invalid metadata file"
+#, kde-format
 msgid "Invalid data type '%1'"
-msgstr "Metadatu fitxategi baliogabea"
+msgstr ""
 
 #: src/frontend/datasources/BinaryOptionsWidget.cpp:29
 #, fuzzy, kde-format
@@ -13763,7 +13582,6 @@ msgstr ""
 
 #: src/frontend/datasources/ImportDatasetDialog.cpp:55
 #, fuzzy, kde-format
-#| msgid "From SQL Database"
 msgctxt "@title:window"
 msgid "Import from Dataset Collection"
 msgstr "SQL datu-basetik"
@@ -13998,7 +13816,6 @@ msgstr ""
 
 #: src/frontend/datasources/ImportFileDialog.cpp:175
 #, fuzzy, kde-format
-#| msgid "No data set selected"
 msgid "No target data container selected"
 msgstr "Ez da datu-multzorik hautatu"
 
@@ -14037,7 +13854,6 @@ msgstr ""
 
 #: src/frontend/datasources/ImportFileDialog.cpp:453
 #, fuzzy, kde-format
-#| msgid "The project file is empty."
 msgid "The provided file doesn't exist."
 msgstr "Proiektuaren fitxategia hutsik dago."
 
@@ -14097,8 +13913,6 @@ msgstr ""
 
 #: src/frontend/datasources/ImportFileWidget.cpp:120
 #, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Plot Spreadsheet Data"
 msgid "OpenDocument Spreadsheet (ODS)"
 msgstr "Trazatu kalkulu-orriko datuak"
 
@@ -14153,7 +13967,6 @@ msgstr ""
 
 #: src/frontend/datasources/ImportFileWidget.cpp:146
 #, fuzzy, kde-format
-#| msgid "Copy Data"
 msgid "MCAP Data"
 msgstr "Kopiatu datuak"
 
@@ -14212,7 +14025,6 @@ msgstr "Amaieratik"
 
 #: src/frontend/datasources/ImportFileWidget.cpp:186
 #, fuzzy, kde-format
-#| msgid "Till the End"
 msgid "Till End"
 msgstr "Amaiera arte"
 
@@ -14303,7 +14115,6 @@ msgstr ""
 
 #: src/frontend/datasources/ImportFileWidget.cpp:1112
 #, fuzzy, kde-format
-#| msgid " Select the image file"
 msgctxt "@title:window"
 msgid "Select the DBC file"
 msgstr " Hautatu irudi-fitxategia"
@@ -14506,26 +14317,22 @@ msgstr ""
 
 #: src/frontend/datasources/ImportFileWidget.cpp:1947
 #, fuzzy, kde-format
-#| msgid "Factorization failed"
 msgid "Initialization failed: %1"
 msgstr "Faktorizazioak huts egin du"
 
 #: src/frontend/datasources/ImportFileWidget.cpp:1972
 #, fuzzy, kde-format
-#| msgid "Couldn't open the file '%1' for writing."
 msgid "Failed to connect to the local socket: %1"
 msgstr "Ezin izan du '%1' fitxategia irakurtzeko ireki."
 
 #: src/frontend/datasources/ImportFileWidget.cpp:1989
 #, fuzzy, kde-format
-#| msgid "Couldn't open the file '%1' for writing."
 msgid "Failed to connect to the TCP socket. %1"
 msgstr "Ezin izan du '%1' fitxategia irakurtzeko ireki."
 
 #: src/frontend/datasources/ImportFileWidget.cpp:1995
 #: src/frontend/datasources/ImportFileWidget.cpp:2024
 #, fuzzy, kde-format
-#| msgid "The device timed out."
 msgid "Socket operation timed out."
 msgstr "Gailuak denbora muga gainditu du."
 
@@ -14536,7 +14343,6 @@ msgstr ""
 
 #: src/frontend/datasources/ImportFileWidget.cpp:2028
 #, fuzzy, kde-format
-#| msgid "Unable to open file:"
 msgid "Unable to bind: "
 msgstr "Ez da fitxategia irekitzeko gai:"
 
@@ -14552,7 +14358,6 @@ msgstr ""
 
 #: src/frontend/datasources/ImportFileWidget.cpp:2051
 #, fuzzy, kde-format
-#| msgid "Failed to open the file '%1'."
 msgid "Failed to open serial port. error: %1"
 msgstr "'%1' fitxategia irekitzea huts egin du."
 
@@ -14568,7 +14373,6 @@ msgstr ""
 
 #: src/frontend/datasources/ImportFileWidget.cpp:2414
 #, fuzzy, kde-format
-#| msgid "Reading from file %1 failed."
 msgid "Parsing ODS file %1 failed."
 msgstr "%1 fitxategitik irakurtzea huts egin du."
 
@@ -14579,7 +14383,6 @@ msgstr ""
 
 #: src/frontend/datasources/ImportFileWidget.cpp:2834
 #, fuzzy, kde-format
-#| msgid "Couldn't open the file '%1' for writing."
 msgid "Failed to connect to '%1'. Error %2."
 msgstr "Ezin izan du '%1' fitxategia irakurtzeko ireki."
 
@@ -14631,7 +14434,6 @@ msgstr ""
 
 #: src/frontend/datasources/ImportKaggleDatasetDialog.cpp:36
 #, fuzzy, kde-format
-#| msgid "Filter Options"
 msgid "Toggle Options"
 msgstr "Iragazte aukerak"
 
@@ -14670,19 +14472,16 @@ msgstr ""
 
 #: src/frontend/datasources/ImportKaggleDatasetWidget.cpp:250
 #, fuzzy, kde-format
-#| msgid "could not open device"
 msgid "Could not open %1"
 msgstr "Ezin izan du gailua ireki"
 
 #: src/frontend/datasources/ImportKaggleDatasetWidget.cpp:267
 #, fuzzy, kde-format
-#| msgid "Couldn't save the file '%1'."
 msgid "Could not create %1"
 msgstr "Ezin izan du '%1' fitxategia gorde."
 
 #: src/frontend/datasources/ImportKaggleDatasetWidget.cpp:296
 #, fuzzy, kde-format
-#| msgid "Couldn't save the file '%1'."
 msgid "Could not find .csv files in %1"
 msgstr "Ezin izan du '%1' fitxategia gorde."
 
@@ -14715,7 +14514,6 @@ msgstr "Grafikaren &area..."
 #: src/frontend/datasources/ImportOriginLayersDialog.cpp:39
 #: src/frontend/datasources/ImportProjectDialog.cpp:160
 #, fuzzy, kde-format
-#| msgid "Logical Coordinates"
 msgid "As Coordinate System"
 msgstr "Koordenatu logikoak"
 
@@ -14813,15 +14611,12 @@ msgstr ""
 
 #: src/frontend/datasources/ImportProjectDialog.cpp:442
 #, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Open Project"
 msgctxt "@title:window"
 msgid "Open Origin OPJ Project"
 msgstr "Ireki proiektua"
 
 #: src/frontend/datasources/ImportProjectDialog.cpp:444
 #, fuzzy, kde-format
-#| msgid "Origin Project (OPJ)..."
 msgid "Origin OPJ Projects (%1)"
 msgstr "«Origin» proiektua (OPJ)..."
 
@@ -14844,8 +14639,6 @@ msgstr "Taula"
 
 #: src/frontend/datasources/ImportSQLDatabaseWidget.cpp:36
 #, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Custom Grid"
 msgid "Custom Query"
 msgstr "Norberak finkatutako sareta"
 
@@ -14869,7 +14662,6 @@ msgstr ""
 #: src/frontend/datasources/ImportSQLDatabaseWidget.cpp:265
 #: src/frontend/datasources/ImportSQLDatabaseWidget.cpp:267
 #, fuzzy, kde-format
-#| msgid "Failed to process the content of the file '%1'."
 msgid "Failed to execute the query for the preview"
 msgstr "'%1' fitxategiko edukia prozesatzea huts egin du."
 
@@ -14886,7 +14678,6 @@ msgstr ""
 #: src/frontend/datasources/ImportSQLDatabaseWidget.cpp:465
 #: src/frontend/datasources/ImportSQLDatabaseWidget.cpp:467
 #, fuzzy, kde-format
-#| msgid "Failed to allocate memory"
 msgid "Failed to execute the query"
 msgstr "Memoria alokatzea huts egin du"
 
@@ -15042,7 +14833,6 @@ msgstr "Balioak"
 
 #: src/frontend/datasources/OdsOptionsWidget.cpp:19
 #, fuzzy, kde-format
-#| msgid "Datasets"
 msgid "Data sheets"
 msgstr "Datu multzoak"
 
@@ -15270,8 +15060,6 @@ msgstr "Tartea"
 #: src/frontend/dockwidgets/AxisDock.cpp:299
 #: src/frontend/dockwidgets/AxisDock.cpp:309
 #, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Custom Grid"
 msgid "Custom Column Values"
 msgstr "Norberak finkatutako sareta"
 
@@ -15409,13 +15197,11 @@ msgstr ""
 
 #: src/frontend/dockwidgets/AxisDock.cpp:635
 #, fuzzy, kde-format
-#| msgid "%1: set formula"
 msgid "%1: set axis color"
 msgstr "%1: ezarri formula"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:637
 #, fuzzy, kde-format
-#| msgid "%1: clear column"
 msgid "%1 axes: set color"
 msgstr "%1: garbitu zutabea"
 
@@ -16097,9 +15883,9 @@ msgstr ""
 
 #: src/frontend/dockwidgets/ColumnDock.cpp:636
 #, fuzzy, kde-format
-#| msgid "No variable selected."
+#| msgid "No valid variable selected."
 msgid "Invalid variable name provided"
-msgstr "Ez da aldagairik hautatu."
+msgstr "Ez da aldagai baliodunik hautatu."
 
 #: src/frontend/dockwidgets/ColumnDock.cpp:642
 #, kde-format
@@ -16239,7 +16025,6 @@ msgstr ""
 
 #: src/frontend/dockwidgets/HistogramDock.cpp:574
 #, fuzzy, kde-format
-#| msgid "%1 matrices: template \"%2\" loaded"
 msgid "%1 histograms: template \"%2\" loaded"
 msgstr "%1 matrizeak: \"%2\" txantiloia zamatuta"
 
@@ -16461,28 +16246,24 @@ msgstr "Kuboidea"
 #: src/frontend/dockwidgets/ProcessBehaviorChartDock.cpp:243
 #: src/frontend/widgets/LabelWidget.cpp:518
 #, fuzzy, kde-format
-#| msgid "Up Pointing rectangle"
 msgid "Up pointing rectangle"
 msgstr "Gorantz seinalatzen duen laukizuzena"
 
 #: src/frontend/dockwidgets/ProcessBehaviorChartDock.cpp:244
 #: src/frontend/widgets/LabelWidget.cpp:519
 #, fuzzy, kde-format
-#| msgid "Down Pointing rectangle"
 msgid "Down pointing rectangle"
 msgstr "Beherantz seinalatzen duen laukizuzena"
 
 #: src/frontend/dockwidgets/ProcessBehaviorChartDock.cpp:245
 #: src/frontend/widgets/LabelWidget.cpp:520
 #, fuzzy, kde-format
-#| msgid "Left Pointing rectangle"
 msgid "Left pointing rectangle"
 msgstr "Ezkerrerantz seinalatzen duen laukizuzena"
 
 #: src/frontend/dockwidgets/ProcessBehaviorChartDock.cpp:246
 #: src/frontend/widgets/LabelWidget.cpp:521
 #, fuzzy, kde-format
-#| msgid "Right Pointing rectangle"
 msgid "Right pointing rectangle"
 msgstr "Eskuinerantz seinalatzen duen laukizuzena"
 
@@ -16555,7 +16336,6 @@ msgstr ""
 
 #: src/frontend/dockwidgets/ReferenceLineDock.cpp:126
 #, fuzzy, kde-format
-#| msgid "%1 matrices: template \"%2\" loaded"
 msgid "%1 reference lines: orientation changed"
 msgstr "%1 matrizeak: \"%2\" txantiloia zamatuta"
 
@@ -16567,7 +16347,6 @@ msgstr "%1: doitasuna aldatu da"
 
 #: src/frontend/dockwidgets/ReferenceLineDock.cpp:248
 #, fuzzy, kde-format
-#| msgid "%1 matrices: template \"%2\" loaded"
 msgid "%1 reference lines: template \"%2\" loaded"
 msgstr "%1 matrizeak: \"%2\" txantiloia zamatuta"
 
@@ -16733,7 +16512,6 @@ msgstr ""
 
 #: src/frontend/dockwidgets/SeasonalDecompositionDock.cpp:266
 #, fuzzy, kde-format
-#| msgid "Number of seconds in 1 hour"
 msgid "Number of iterations used to refine the seasonal component."
 msgstr "Segundo kopurua ordu 1ean"
 
@@ -16750,7 +16528,6 @@ msgstr ""
 
 #: src/frontend/dockwidgets/SpreadsheetDock.cpp:53
 #, fuzzy, kde-format
-#| msgid "Column Statistics"
 msgid "Show Columns Statistics Spreadsheet"
 msgstr "Zutabe-estatistikak"
 
@@ -16852,7 +16629,6 @@ msgstr ""
 #: src/frontend/dockwidgets/XYBaselineCorrectionCurveDock.cpp:210
 #: src/frontend/spreadsheet/AddSubtractValueDialog.cpp:171
 #, fuzzy, kde-format
-#| msgid "Number of seconds in 1 hour"
 msgid "Number of iterations to perform."
 msgstr "Segundo kopurua ordu 1ean"
 
@@ -17015,7 +16791,6 @@ msgstr "Ez da Y zutaberik zehaztu!"
 
 #: src/frontend/dockwidgets/XYFitCurveDock.cpp:376
 #, fuzzy, kde-format
-#| msgid "No column available"
 msgid "No Y data available!"
 msgstr "Ez dago zutaberik erabilgarri"
 
@@ -17079,7 +16854,6 @@ msgstr "Gailur kopurua:"
 
 #: src/frontend/dockwidgets/XYFitCurveDock.cpp:1331
 #, fuzzy, kde-format
-#| msgid "status: %1"
 msgctxt "Curve fitting"
 msgid "Fit status: %1"
 msgstr "egoera: %1"
@@ -17268,7 +17042,6 @@ msgstr ""
 
 #: src/frontend/dockwidgets/XYLineSimplificationCurveDock.cpp:238
 #, fuzzy, kde-format
-#| msgid "Number of seconds in 1 hour"
 msgid "Number of iterations to apply the simplification"
 msgstr "Segundo kopurua ordu 1ean"
 
@@ -17339,9 +17112,9 @@ msgid "Continuous"
 msgstr "Hau du,"
 
 #: src/frontend/dockwidgets/XYPiecewiseLinearFitCurveDock.cpp:389
-#, fuzzy, kde-format
+#, kde-format
 msgid "Discontinuous"
-msgstr "Deskonektatuta"
+msgstr ""
 
 #: src/frontend/dockwidgets/XYPiecewiseLinearFitCurveDock.cpp:392
 #, kde-format
@@ -17415,9 +17188,9 @@ msgstr ""
 
 #: src/frontend/dockwidgets/XYSmoothCurveDock.cpp:211
 #, fuzzy, kde-format
-#| msgid "The number of vectors in the file"
+#| msgid "Number of seconds in 1 minute"
 msgid "Number of points in the moving window"
-msgstr "Fitxategiko bektore kopurua"
+msgstr "Segundo kopurua minutu 1ean"
 
 #: src/frontend/dockwidgets/XYSmoothCurveDock.cpp:215
 #, kde-format
@@ -17604,7 +17377,6 @@ msgstr "Propietateak: Erreferentzia-lerroa"
 
 #: src/frontend/GuiObserver.cpp:335
 #, fuzzy, kde-format
-#| msgid "Properties Explorer"
 msgctxt "@title:window"
 msgid "Properties: Fourier Transform"
 msgstr "Propietateen esploratzailea"
@@ -17617,7 +17389,6 @@ msgstr ""
 
 #: src/frontend/GuiObserver.cpp:345
 #, fuzzy, kde-format
-#| msgid "Properties Explorer"
 msgctxt "@title:window"
 msgid "Properties: Fourier Filter"
 msgstr "Propietateen esploratzailea"
@@ -17642,7 +17413,6 @@ msgstr "Korrelazioa"
 
 #: src/frontend/GuiObserver.cpp:365
 #, fuzzy, kde-format
-#| msgid "Properties Explorer"
 msgctxt "@title:window"
 msgid "Properties: Histogram"
 msgstr "Propietateen esploratzailea"
@@ -17808,10 +17578,10 @@ msgid "Properties: Workbook"
 msgstr "Propietateak: Ariketa-liburua"
 
 #: src/frontend/GuiObserver.cpp:545
-#, kde-format
+#, fuzzy, kde-format
 msgctxt "@title:window"
 msgid "Properties: Script"
-msgstr "Propietateak: Gidoia"
+msgstr "Propietateak"
 
 #: src/frontend/GuiTools.cpp:82 src/frontend/GuiTools.cpp:126
 #: src/frontend/GuiTools.cpp:155 src/frontend/GuiTools.cpp:217
@@ -18052,19 +17822,20 @@ msgid "Images (%1)"
 msgstr "Irudiak (%1)"
 
 #: src/frontend/GuiTools.cpp:624
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Select predefined function"
 msgid "Select file to load function definition"
-msgstr "Hautatu funtzio-definizioa zamatzeko fitxategia"
+msgstr "Hautatu aurrez definitutako funtzioa"
 
 #: src/frontend/GuiTools.cpp:641 src/frontend/GuiTools.cpp:731
 #, kde-format
 msgid "LabPlot Function Definition"
-msgstr "LabPlot funtzio-definizioa"
+msgstr ""
 
 #: src/frontend/GuiTools.cpp:715
 #, kde-format
 msgid "Select file to save function definition"
-msgstr "Hautatu funtzio-definizioa gordetzeko fitxategia"
+msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, lComment)
 #. i18n: ectx: property (text), widget (QLabel, label_9)
@@ -18473,10 +18244,9 @@ msgid "Jupyter Notebooks (*.ipynb)"
 msgstr "Jupyter koadernoak (*.ipynb)"
 
 #: src/frontend/MainWin.cpp:743
-#, fuzzy, kde-format
-#| msgid "Text file (*.txt)"
+#, kde-format
 msgid "Python Scripts (*.py)"
-msgstr "Testu fitxategia (*.txt)"
+msgstr ""
 
 #: src/frontend/MainWin.cpp:750
 #, kde-format
@@ -18994,7 +18764,6 @@ msgstr "Grafikoaren datuak"
 #: src/frontend/notebook/NotebookView.cpp:334
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:632
 #, fuzzy, kde-format
-#| msgid "Statistics"
 msgid "Statistical Analysis"
 msgstr "Estatistikak"
 
@@ -19081,9 +18850,9 @@ msgstr "Hautatu txantiloiak bilatzeko bide-izena"
 
 #: src/frontend/PlotTemplateDialog.cpp:164
 #, fuzzy, kde-format
-#| msgid "Not enough data points available."
+#| msgid "No templates found."
 msgid "No template path provided."
-msgstr "Ez dago datu nahikorik erabilgarri."
+msgstr "Ez da txantiloirik aurkitu."
 
 #: src/frontend/PlotTemplateDialog.cpp:171
 #, kde-format
@@ -19312,8 +19081,9 @@ msgstr "&Gidoia"
 
 #: src/frontend/SettingsDialog.cpp:107
 #, fuzzy, kde-format
+#| msgid "&Edit"
 msgid "Editor"
-msgstr "Editatu"
+msgstr "&Editatu"
 
 #: src/frontend/SettingsDialog.cpp:170
 #, kde-format
@@ -19335,9 +19105,8 @@ msgstr ""
 
 #: src/frontend/SettingsEditorPage.cpp:28
 #, fuzzy, kde-format
-#| msgid "Open a project file."
 msgid "Save script output in project files"
-msgstr "Ireki proiektu-fitxategi bat."
+msgstr "Ireki proiektua"
 
 #: src/frontend/SettingsGeneralPage.cpp:27
 #, fuzzy, kde-format
@@ -19377,10 +19146,9 @@ msgid "With Notebook"
 msgstr "Koadernoarekin"
 
 #: src/frontend/SettingsGeneralPage.cpp:228
-#, fuzzy, kde-format
-#| msgid "Settings"
+#, kde-format
 msgid "With Python Script"
-msgstr "Ezarpenak"
+msgstr ""
 
 #: src/frontend/SettingsGeneralPage.cpp:231
 #, kde-format
@@ -19449,11 +19217,6 @@ msgstr ""
 
 #: src/frontend/SettingsGeneralPage.cpp:268
 #, fuzzy, kde-format
-#| msgid ""
-#| "<html><head/><body><p>Use terms compliant with the <a href=\"http://www."
-#| "bipm.org/utils/common/documents/jcgm/JCGM_100_2008_E.pdf\"><span style=\" "
-#| "text-decoration: underline; color:#2980b9;\">Guide to the Expression of "
-#| "Uncertainty in Measurement (GUM)</span></a></p></body></html>"
 msgid ""
 "Use terms compliant with the <a href=\"http://www.bipm.org/utils/common/"
 "documents/jcgm/JCGM_100_2008_E.pdf\">Guide to the Expression of Uncertainty "
@@ -19575,11 +19338,10 @@ msgid "%1 (Python: %2) -  Default"
 msgstr ""
 
 #: src/frontend/SettingsScriptingPage.cpp:85
-#, fuzzy, kde-format
-#| msgid " Select the image file"
+#, kde-format
 msgctxt "@title:window"
 msgid "Select the Virtual Environment Folder"
-msgstr " Hautatu irudi-fitxategia"
+msgstr ""
 
 #: src/frontend/SettingsScriptingPage.cpp:227
 #, kde-format
@@ -19679,7 +19441,6 @@ msgstr "Kendu balioa"
 #: src/frontend/spreadsheet/AddSubtractValueDialog.cpp:106
 #: src/frontend/spreadsheet/AddSubtractValueDialog.cpp:111
 #, fuzzy, kde-format
-#| msgid "Subtract"
 msgid "Subtract:"
 msgstr "Kendu"
 
@@ -19691,8 +19452,6 @@ msgstr "&Kendu"
 
 #: src/frontend/spreadsheet/AddSubtractValueDialog.cpp:110
 #, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Subtract Value"
 msgctxt "@title:window"
 msgid "Subtract Baseline"
 msgstr "Kendu balioa"
@@ -19721,8 +19480,6 @@ msgstr "&Zatitu"
 
 #: src/frontend/spreadsheet/AddSubtractValueDialog.cpp:139
 #, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Custom Grid"
 msgid "Custom Value"
 msgstr "Norberak finkatutako sareta"
 
@@ -19743,7 +19500,6 @@ msgstr "datu gordinak"
 
 #: src/frontend/spreadsheet/AddSubtractValueDialog.cpp:571
 #, fuzzy, kde-format
-#| msgid "Dash line"
 msgid "baseline"
 msgstr "Marratxo lerroa"
 
@@ -19754,7 +19510,6 @@ msgstr "emaitza"
 
 #: src/frontend/spreadsheet/AddSubtractValueDialog.cpp:659
 #, fuzzy, kde-format
-#| msgid "Rotation:"
 msgid "Ratio: %1"
 msgstr "Biraketa:"
 
@@ -19782,7 +19537,6 @@ msgstr "%1: kendu %2 zutabeko balioetatik"
 
 #: src/frontend/spreadsheet/AddSubtractValueDialog.cpp:1250
 #, fuzzy, kde-format
-#| msgid "%1: subtract %2 from column values"
 msgid "%1: subtract baseline from column values"
 msgstr "%1: kendu %2 zutabeko balioetatik"
 
@@ -20012,24 +19766,18 @@ msgstr "Hilabeteak"
 
 #: src/frontend/spreadsheet/EquidistantValuesDialog.cpp:199
 #, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Equidistant Values"
 msgctxt "@title:window"
 msgid "Equidistant Numeric and Date&Time Values"
 msgstr "Balio distantziakideak"
 
 #: src/frontend/spreadsheet/EquidistantValuesDialog.cpp:204
 #, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Equidistant Values"
 msgctxt "@title:window"
 msgid "Equidistant Numeric Values"
 msgstr "Balio distantziakideak"
 
 #: src/frontend/spreadsheet/EquidistantValuesDialog.cpp:206
 #, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Equidistant Values"
 msgctxt "@title:window"
 msgid "Equidistant Date&Time Values"
 msgstr "Balio distantziakideak"
@@ -20328,7 +20076,6 @@ msgstr "%1 grafiko-eremua"
 
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:921
 #, fuzzy, kde-format
-#| msgid "%1: set numeric format to '%2'"
 msgctxt "Curve fitting"
 msgid "Piecewise Linear Fit to '%1'"
 msgstr "%1: ezarri zenbakizko formatua '%2'-ra"
@@ -20356,23 +20103,23 @@ msgstr "'%1'(e)ren funtzioa"
 
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:948
 #, fuzzy, kde-format
+#| msgid "Correlation"
 msgid "Correlation of '%1'"
-msgstr "&Ezabatu konexioa"
+msgstr "Korrelazioa"
 
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:954
 #, fuzzy, kde-format
+#| msgid "Function of '%1'"
 msgid "Baseline Correction of '%1'"
-msgstr "&Ezabatu konexioa"
+msgstr "'%1'(e)ren funtzioa"
 
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:985
 #, fuzzy, kde-format
-#| msgid "Probability Density"
 msgid "Probability Density of '%1'"
 msgstr "Probabilitate dentsitatea"
 
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:991
 #, fuzzy, kde-format
-#| msgid "%1: set numeric format to '%2'"
 msgctxt "Curve fitting"
 msgid "Distribution Fit to '%1'"
 msgstr "%1: ezarri zenbakizko formatua '%2'-ra"
@@ -20471,11 +20218,6 @@ msgstr ""
 
 #: src/frontend/spreadsheet/RandomValuesDialog.cpp:94
 #, fuzzy, kde-format
-#| msgid ""
-#| "<html><head/><body><p>Random number distributions as defined in <a href="
-#| "\"https://www.gnu.org/software/gsl/doc/html/randist.html\"><span style=\" "
-#| "text-decoration: underline; color:#2980b9;\">GSL documentation</span></"
-#| "a></p></body></html>"
 msgid ""
 "Random number distributions as defined in <a href=\"https://www.gnu.org/"
 "software/gsl/doc/html/randist.html\">GSL documentation</a>"
@@ -20813,8 +20555,6 @@ msgstr ""
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:372
 #, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Equidistant Values"
 msgid "Equidistant Date&Time Values"
 msgstr "Balio distantziakideak"
 
@@ -20878,7 +20618,6 @@ msgstr "Zutabe-estatistikak..."
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:392
 #, fuzzy, kde-format
-#| msgid "Column Statistics"
 msgid "Columns Statistics Spreadsheet"
 msgstr "Zutabe-estatistikak"
 
@@ -20925,8 +20664,6 @@ msgstr "%1   (baliorik gabe)"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:446
 #, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Mask Values"
 msgid "Mask Values"
 msgstr "Maskaratu balioak"
 
@@ -20939,8 +20676,6 @@ msgstr "Alderantzikatu"
 #. algorithms - baseline subtraction, outliar removal, etc.
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:452
 #, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Subtract Value"
 msgid "Subtract Baseline"
 msgstr "Kendu balioa"
 
@@ -21006,13 +20741,11 @@ msgstr ""
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:494
 #, fuzzy, kde-format
-#| msgid "Median"
 msgid "(x-Median)/MAD"
 msgstr "Mediana"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:497
 #, fuzzy, kde-format
-#| msgid "Median"
 msgid "(x-Median)/IQR"
 msgstr "Mediana"
 
@@ -21038,7 +20771,6 @@ msgstr "Txertatu errenkada anizkoitzak azpian"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:548
 #, fuzzy, kde-format
-#| msgid "%1: fill matrix with function values"
 msgid "Delete Rows With Missing Values"
 msgstr "%1: bete matrizea funtzioaren balioekin"
 
@@ -21065,7 +20797,6 @@ msgstr "Baldintzapeko formatua"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:619
 #, fuzzy, kde-format
-#| msgid "Beta Distribution"
 msgctxt "Curve fitting"
 msgid "Fit Distribution"
 msgstr "Beta banaketa"
@@ -21076,10 +20807,9 @@ msgid "Analyze and Plot Data"
 msgstr "Datuak analizatu eta trazatu"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:639
-#, fuzzy, kde-format
-#| msgid "Statistics"
+#, kde-format
 msgid "Time Series Analysis"
-msgstr "Estatistikak"
+msgstr ""
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:648
 #, kde-format
@@ -21301,7 +21031,6 @@ msgstr ""
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:3267
 #, fuzzy, kde-format
-#| msgid "%1: clear column"
 msgid "%1: power transform columns"
 msgstr "%1: garbitu zutabea"
 
@@ -21452,13 +21181,11 @@ msgstr "Posizioa"
 
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:68
 #, fuzzy, kde-format
-#| msgid "Arithmetic mean"
 msgid "Arithmetic Mean"
 msgstr "Batezbesteko aritmetikoa"
 
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:69
 #, fuzzy, kde-format
-#| msgid "Geometric mean"
 msgid "Geometric Mean"
 msgstr "Batezbesteko geometrikoa"
 
@@ -21491,13 +21218,11 @@ msgstr ""
 
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:83
 #, fuzzy, kde-format
-#| msgid "Mean deviation around median"
 msgid "Mean Absolute Deviation Around Mean"
 msgstr "Batezbesteko desbideratzea medianaren inguruan "
 
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:84
 #, fuzzy, kde-format
-#| msgid "Mean deviation around median"
 msgid "Mean Absolute Deviation Around Median"
 msgstr "Batezbesteko desbideratzea medianaren inguruan "
 
@@ -22245,7 +21970,6 @@ msgstr "Irudia:"
 #. i18n: ectx: property (text), widget (QCheckBox, cbFileEmbedd)
 #: src/frontend/ui/datapickerimagewidget.ui:701
 #, fuzzy, kde-format
-#| msgid "Embedded:"
 msgid "Embed"
 msgstr "Kapsulatuta:"
 
@@ -22367,7 +22091,6 @@ msgstr "Lehen planoa:"
 #. i18n: ectx: property (text), widget (QCheckBox, chbSkipEmptyParts)
 #: src/frontend/ui/datasources/asciioptionswidget.ui:23
 #, fuzzy, kde-format
-#| msgid "Skip empty parts"
 msgid "Skip empty Parts"
 msgstr "Saihestu zati hutsak"
 
@@ -22439,7 +22162,6 @@ msgstr "Kendu kakotxak"
 #. i18n: ectx: property (text), widget (QLabel, label)
 #: src/frontend/ui/datasources/asciioptionswidget.ui:130
 #, fuzzy, kde-format
-#| msgid "Zero Baseline"
 msgid "Year Base:"
 msgstr "Zero oinarri-lerroa"
 
@@ -23141,7 +22863,6 @@ msgstr "Grafikoaren geruzak:"
 #. i18n: ectx: property (text), widget (QLabel, lUnusedObjects)
 #: src/frontend/ui/datasources/importprojectwidget.ui:82
 #, fuzzy, kde-format
-#| msgid "Import unused object"
 msgid "Unused Objects:"
 msgstr "Inportatu erabili gabeko objektua"
 
@@ -23176,7 +22897,6 @@ msgstr "Itauna"
 #. i18n: ectx: property (windowTitle), widget (QDialog, ImportWarningsDialog)
 #: src/frontend/ui/datasources/importwarningsdialog.ui:14
 #, fuzzy, kde-format
-#| msgid "Import as:"
 msgid "Import Warnings"
 msgstr "Inportatu honela:"
 
@@ -23397,7 +23117,6 @@ msgstr "Eskala:"
 #. i18n: ectx: property (text), widget (QLabel, lZeroOffset)
 #: src/frontend/ui/dockwidgets/axisdock.ui:174
 #, fuzzy, kde-format
-#| msgid "Offset:"
 msgid "Zero Offset:"
 msgstr "Desplazamendua:"
 
@@ -23986,7 +23705,6 @@ msgstr ""
 #. i18n: ectx: property (text), widget (QRadioButton, rbWhiskerEnd)
 #: src/frontend/ui/dockwidgets/boxplotdock.ui:553
 #, fuzzy, kde-format
-#| msgid "%1: set value for row %2"
 msgid "Whisker End"
 msgstr "%1: ezarri %2 errenkadako balioa"
 
@@ -24469,9 +24187,9 @@ msgstr "Izkinaren erradioa:"
 #: src/frontend/ui/dockwidgets/columndock.ui:65
 #: src/frontend/ui/dockwidgets/xylinesimplificationcurvedockgeneraltab.ui:407
 #, fuzzy, kde-format
-#| msgid "auto update"
+#| msgid "Update"
 msgid "Auto-Update"
-msgstr "automatikoki eguneratu"
+msgstr "Eguneratu"
 
 #. i18n: ectx: property (toolTip), widget (QToolButton, tbConstants)
 #. i18n: ectx: property (toolTip), widget (QToolButton, tbConstants1)
@@ -24729,10 +24447,9 @@ msgstr "Forma"
 
 #. i18n: ectx: property (text), widget (QLabel, lTestMean)
 #: src/frontend/ui/dockwidgets/hypothesistestdock.ui:20
-#, fuzzy, kde-format
-#| msgid "Test"
+#, kde-format
 msgid "Test Mean μ₀:"
-msgstr "Proba"
+msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, lSignificanceLevel)
 #: src/frontend/ui/dockwidgets/hypothesistestdock.ui:50
@@ -24769,8 +24486,9 @@ msgstr ""
 #. i18n: ectx: property (text), widget (QLabel, lH1)
 #: src/frontend/ui/dockwidgets/hypothesistestdock.ui:121
 #, fuzzy, kde-format
+#| msgid "Interactive"
 msgid "Alternative:"
-msgstr "Iragazki-izena:"
+msgstr "Elkarreragilea"
 
 #. i18n: ectx: property (text), widget (QLabel, lHypothesis)
 #: src/frontend/ui/dockwidgets/hypothesistestdock.ui:276
@@ -25014,14 +24732,12 @@ msgstr "Modua:"
 #. i18n: ectx: property (text), widget (QLabel, lMinLowerLimit)
 #: src/frontend/ui/dockwidgets/processbehaviorchartdock.ui:46
 #, fuzzy, kde-format
-#| msgid "Lower limit"
 msgid "Min. Lower Limit:"
 msgstr "Beheko muga"
 
 #. i18n: ectx: property (text), widget (QLabel, lData2Column)
 #: src/frontend/ui/dockwidgets/processbehaviorchartdock.ui:112
 #, fuzzy, kde-format
-#| msgid "Sample Size:"
 msgid "Sample Sizes:"
 msgstr "Laginaren neurria:"
 
@@ -25034,28 +24750,24 @@ msgstr ""
 #. i18n: ectx: property (text), widget (QLabel, lMaxUpperLimit)
 #: src/frontend/ui/dockwidgets/processbehaviorchartdock.ui:136
 #, fuzzy, kde-format
-#| msgid "Upper limit"
 msgid "Max. Upper Limit:"
 msgstr "Goiko muga"
 
 #. i18n: ectx: property (text), widget (QLabel, lUpperLimitSpecification)
 #: src/frontend/ui/dockwidgets/processbehaviorchartdock.ui:186
 #, fuzzy, kde-format
-#| msgid "Upper limit"
 msgid "Upper Limit:"
 msgstr "Goiko muga"
 
 #. i18n: ectx: property (text), widget (QLabel, lLowerLimitSpecification)
 #: src/frontend/ui/dockwidgets/processbehaviorchartdock.ui:200
 #, fuzzy, kde-format
-#| msgid "Lower limit"
 msgid "Lower Limit:"
 msgstr "Beheko muga"
 
 #. i18n: ectx: property (text), widget (QLabel, lLimitsType)
 #: src/frontend/ui/dockwidgets/processbehaviorchartdock.ui:230
 #, fuzzy, kde-format
-#| msgid "DateTime Values"
 msgid "Center/Limits:"
 msgstr "Data/Ordu balioak"
 
@@ -25090,7 +24802,6 @@ msgstr ""
 #: src/frontend/ui/dockwidgets/processbehaviorchartdock.ui:406
 #: src/frontend/widgets/FitParametersWidget.cpp:195
 #, fuzzy, kde-format
-#| msgid "Upper limit"
 msgid "Upper Limit"
 msgstr "Goiko muga"
 
@@ -25098,14 +24809,12 @@ msgstr "Goiko muga"
 #: src/frontend/ui/dockwidgets/processbehaviorchartdock.ui:450
 #: src/frontend/widgets/FitParametersWidget.cpp:195
 #, fuzzy, kde-format
-#| msgid "Lower limit"
 msgid "Lower Limit"
 msgstr "Beheko muga"
 
 #. i18n: ectx: attribute (title), widget (QWidget, tabControlLimitLabels)
 #: src/frontend/ui/dockwidgets/processbehaviorchartdock.ui:487
 #, fuzzy, kde-format
-#| msgid "DateTime Values"
 msgid "Center/Limit Values"
 msgstr "Data/Ordu balioak"
 
@@ -25229,7 +24938,6 @@ msgstr "Hasierako x:"
 #. i18n: ectx: attribute (title), widget (QWidget, tabCenterLine)
 #: src/frontend/ui/dockwidgets/runchartdock.ui:227
 #, fuzzy, kde-format
-#| msgid "Center Tiled"
 msgid "Center Line"
 msgstr "Teilakatu erdiratua"
 
@@ -25394,7 +25102,6 @@ msgstr "Iruzkinak:"
 #. i18n: ectx: property (text), widget (QLabel, lShowSparklines)
 #: src/frontend/ui/dockwidgets/spreadsheetdock.ui:180
 #, fuzzy, kde-format
-#| msgid "Column Separator:"
 msgid "Sparklines:"
 msgstr "Zutabe bereizlea:"
 
@@ -25497,7 +25204,6 @@ msgstr "Leuntasuna (10en berretura):"
 #: src/frontend/ui/dockwidgets/xybaselinecorrectioncurvedockgeneraltab.ui:330
 #: src/frontend/ui/spreadsheet/addsubtractvaluewidget.ui:162
 #, fuzzy, kde-format
-#| msgid "Orientation:"
 msgid "Termination Ratio:"
 msgstr "Orientazioa:"
 
@@ -25555,7 +25261,6 @@ msgstr ""
 #. i18n: ectx: property (text), widget (QLabel, lY2Column)
 #: src/frontend/ui/dockwidgets/xyconvolutioncurvedockgeneraltab.ui:430
 #, fuzzy, kde-format
-#| msgid "Data Range:"
 msgid "Y-Data Response:"
 msgstr "Datu-barrutia:"
 
@@ -26114,7 +25819,6 @@ msgstr ""
 #. i18n: ectx: property (text), widget (QLabel, lMinSegmentSize)
 #: src/frontend/ui/dockwidgets/xypiecewiselinearfitcurvedockgeneraltab.ui:234
 #, fuzzy, kde-format
-#| msgid "Segments"
 msgid "Min Segment Size:"
 msgstr "Segmentuak"
 
@@ -26397,17 +26101,6 @@ msgstr "X jatorri-aldaketa:"
 #. i18n: ectx: property (html), widget (ResizableTextEdit, teLabel)
 #: src/frontend/ui/labelwidget.ui:275
 #, fuzzy, kde-format
-#| msgid ""
-#| "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0//EN\" \"http://www.w3.org/TR/"
-#| "REC-html40/strict.dtd\">\n"
-#| "<html><head><meta name=\"qrichtext\" content=\"1\" /><style type=\"text/"
-#| "css\">\n"
-#| "p, li { white-space: pre-wrap; }\n"
-#| "</style></head><body style=\" font-family:'Noto Sans'; font-size:10pt; "
-#| "font-weight:400; font-style:normal;\">\n"
-#| "<p style=\"-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; "
-#| "margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"
-#| "\"><br /></p></body></html>"
 msgid ""
 "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0//EN\" \"http://www.w3.org/TR/"
 "REC-html40/strict.dtd\">\n"
@@ -26860,7 +26553,6 @@ msgstr "Gorde formatu bateragarrian"
 #. i18n: ectx: property (text), widget (QLabel, lTracing)
 #: src/frontend/ui/settingsgeneralpage.ui:283
 #, fuzzy, kde-format
-#| msgid "Spacing:"
 msgid "Tracing:"
 msgstr "Tartea:"
 
@@ -26880,7 +26572,6 @@ msgstr "Unitateak:"
 #. i18n: ectx: property (text), widget (QLabel, lNumberOptions)
 #: src/frontend/ui/settingsgeneralpage.ui:336
 #, fuzzy, kde-format
-#| msgid "Number options:"
 msgid "Number Options:"
 msgstr "Zenbakien aukerak:"
 
@@ -28035,10 +27726,6 @@ msgstr ""
 
 #: src/frontend/widgets/LabelWidget.cpp:539
 #, fuzzy, kde-format
-#| msgid ""
-#| "Text setting mode:<ul><li>Text - text setting using rich-text formatting</"
-#| "li><li>LaTeX - text setting using LaTeX, installation of LaTeX required</"
-#| "li><li>Markdown - text setting using Markdown markup language</li></ul>"
 msgid ""
 "Text setting mode:<ul><li>Text - text setting using rich-text formatting</"
 "li><li>LaTeX - text setting using LaTeX, installation of LaTeX required</"
@@ -28183,7 +27870,6 @@ msgstr "Balioak ez du zenbaki baliodunik adierazten"
 
 #: src/frontend/widgets/NumberSpinBox.cpp:59
 #, fuzzy, kde-format
-#| msgid "Random number generator"
 msgid "No number entered"
 msgstr "Auzazko zenbaki sortzailea"
 
@@ -28287,7 +27973,6 @@ msgstr "Arbela"
 
 #: src/frontend/worksheet/ExportWorksheetDialog.cpp:81
 #, fuzzy, kde-format
-#| msgid "Object's Bounding Box"
 msgid "Bounding Box"
 msgstr "Objektuak mugatzeko kaxa"
 
@@ -28602,141 +28287,13 @@ msgstr "«convert» prozesuak huts egin du, irteera kodea ="
 msgid "Unable to open file:"
 msgstr "Ez da fitxategia irekitzeko gai:"
 
-#, fuzzy
-#~| msgid "Failed to open the file."
-#~ msgid "Failed to get Python %1 stream."
-#~ msgstr "Fitxategia irekitzea huts egin du."
+#~ msgctxt "NAME OF TRANSLATORS"
+#~ msgid "Your names"
+#~ msgstr "Iñigo Salvador Azurmendi"
 
-#, fuzzy
-#~| msgid "Failed to initialize %1."
-#~ msgid "Failed to get write method from Python logger."
-#~ msgstr "%1 hasieratzea huts egin du."
-
-#, fuzzy
-#~| msgid "Failed to initialize %1."
-#~ msgid "Failed to set write method on Python %1."
-#~ msgstr "%1 hasieratzea huts egin du."
-
-#, fuzzy
-#~| msgid " Select the image file"
-#~ msgid "Select the path to a Python virtual environment."
-#~ msgstr " Hautatu irudi-fitxategia"
-
-#, fuzzy
-#~| msgid "Save Default"
-#~ msgid "System Default"
-#~ msgstr "Gorde lehenetsia"
-
-#~ msgid "Script Toolbar"
-#~ msgstr "Gidoien tresna-barra"
-
-#, fuzzy
-#~| msgid "How to weight the data points"
-#~ msgid "Not sufficient weight data points provided!"
-#~ msgstr "Datu-puntuak nola ponderatu"
-
-#~ msgid "Open a project file."
-#~ msgstr "Ireki proiektu-fitxategi bat."
-
-#~ msgid "No templates found."
-#~ msgstr "Ez da txantiloirik aurkitu."
-
-#~ msgid "XML error: No cartesianPlot found"
-#~ msgstr "XML errorea: Ez da grafiko-kartesiarrik (cartesianPlot) aurkitu "
-
-#~ msgid "Padding Mode:"
-#~ msgstr "Betegarri modua:"
-
-#~ msgid "Polynom Order:"
-#~ msgstr "Polinomioen ordena:"
-
-#, fuzzy
-#~| msgid "Text Editor"
-#~ msgid "Script Editor"
-#~ msgstr "Testu-editorea"
-
-#, fuzzy
-#~ msgid "%1: set linking"
-#~ msgstr "Ezarri lerrokatze bertikala"
-
-#, fuzzy
-#~ msgid "Linking"
-#~ msgstr "Esteka"
-
-#, fuzzy
-#~ msgid "%1: simplify '%2'"
-#~ msgstr "Leundu"
-
-#, fuzzy
-#~| msgid "%1: add function curve"
-#~ msgid "%1: add line simplification curve"
-#~ msgstr "%1: funtzio kurba gehitu"
-
-#, fuzzy
-#~ msgid "%1: smooth '%2'"
-#~ msgstr "Leundu"
-
-#, fuzzy
-#~| msgid "%1: add function of '%2'"
-#~ msgid "%1: baseline correction for '%2'"
-#~ msgstr "%1: '%2'(e)ren funtzioa gehitu"
-
-#, fuzzy
-#~| msgid "%1: add function curve"
-#~ msgid "%1: add baseline correction curve"
-#~ msgstr "%1: funtzio kurba gehitu"
-
-#~ msgid "%1: add function of '%2'"
-#~ msgstr "%1: '%2'(e)ren funtzioa gehitu"
-
-#~ msgid "%1: add function curve"
-#~ msgstr "%1: funtzio kurba gehitu"
-
-#, fuzzy
-#~| msgid "Sample Size:"
-#~ msgid "Effective Sample Size"
-#~ msgstr "Laginaren neurria:"
-
-#~ msgid "Update Now"
-#~ msgstr "Eguneratu orain"
-
-#~ msgid "%1: cut selected cells"
-#~ msgstr "%1: ebaki hautatutako gelaxkak"
-
-#, fuzzy
-#~| msgid "rank %1 not supported yet"
-#~ msgid "Datatype not found: %1"
-#~ msgstr "%1 maila oraindik ez da onartzen"
-
-#~ msgid "Column Header"
-#~ msgstr "Zutabearen goiburua"
-
-#, fuzzy
-#~| msgid "Solid Line"
-#~ msgid "Simplify Line"
-#~ msgstr "Lerro solidoa"
-
-#~ msgid "%1: fill column with function values"
-#~ msgid_plural "%1: fill columns with function values"
-#~ msgstr[0] "%1: bete zutabea funtzioaren balioekin"
-#~ msgstr[1] "%1: bete zutabeak funtzioaren balioekin"
-
-#~ msgid "Labels:"
-#~ msgstr "Etiketak:"
-
-#, fuzzy
-#~ msgid "%1: reduce '%2'"
-#~ msgstr "Txikitu"
-
-#, fuzzy
-#~| msgid "Variable Statistics..."
-#~ msgid "Friedman Test Statistics"
-#~ msgstr "Aldagai estatistikak..."
-
-#, fuzzy
-#~| msgid "Column Statistics"
-#~ msgid "Log-Rank Test Statistics"
-#~ msgstr "Zutabe-estatistikak"
+#~ msgctxt "EMAIL OF TRANSLATORS"
+#~ msgid "Your emails"
+#~ msgstr "xalba@ni.eus"
 
 #~ msgid "Device at end"
 #~ msgstr "Bukaerako gailua"
@@ -28814,18 +28371,71 @@ msgstr "Ez da fitxategia irekitzeko gai:"
 #~ msgid "Unhandled case"
 #~ msgstr "Tratatu gabeko kasua"
 
+#, fuzzy
+#~ msgid "%1: set linking"
+#~ msgstr "Ezarri lerrokatze bertikala"
+
+#, fuzzy
+#~ msgid "%1: reduce '%2'"
+#~ msgstr "Txikitu"
+
+#, fuzzy
+#~ msgid "%1: smooth '%2'"
+#~ msgstr "Leundu"
+
+#~ msgid "%1: add function of '%2'"
+#~ msgstr "%1: '%2'(e)ren funtzioa gehitu"
+
+#~ msgid "%1: add function curve"
+#~ msgstr "%1: funtzio kurba gehitu"
+
+#, fuzzy
+#~ msgid "Not sufficient weight data points provided!"
+#~ msgstr "Datu-puntuak nola ponderatu"
+
+#, fuzzy
+#~ msgid "Datatype not found: %1"
+#~ msgstr "%1 maila oraindik ez da onartzen"
+
+#, fuzzy
+#~ msgid "Restart Backend"
+#~ msgstr "Berrabiarazi 'backend'"
+
+#~ msgid "XML error: No cartesianPlot found"
+#~ msgstr "XML errorea: Ez da grafiko-kartesiarrik (cartesianPlot) aurkitu "
+
+#~ msgid "%1: fill column with function values"
+#~ msgid_plural "%1: fill columns with function values"
+#~ msgstr[0] "%1: bete zutabea funtzioaren balioekin"
+#~ msgstr[1] "%1: bete zutabeak funtzioaren balioekin"
+
+#~ msgid "%1: cut selected cells"
+#~ msgstr "%1: ebaki hautatutako gelaxkak"
+
+#~ msgid "Labels:"
+#~ msgstr "Etiketak:"
+
+#~ msgid "Update Now"
+#~ msgstr "Eguneratu orain"
+
+#~ msgid "Column Header"
+#~ msgstr "Zutabearen goiburua"
+
+#, fuzzy
+#~ msgid "Linking"
+#~ msgstr "Esteka"
+
+#~ msgid "Padding Mode:"
+#~ msgstr "Betegarri modua:"
+
+#~ msgid "Polynom Order:"
+#~ msgstr "Polinomioen ordena:"
+
 #~ msgid "Compatibility:"
 #~ msgstr "Bateragarritasuna:"
 
-#, fuzzy
-#~| msgid "Output:"
-#~ msgid "Output Font:"
-#~ msgstr "Irteera:"
-
-#, fuzzy
-#~| msgid "Theme:"
-#~ msgid "Editor Theme:"
-#~ msgstr "Gaia:"
+#~ msgid "Close"
+#~ msgstr "Itxi"
 
 #~ msgid "%1: insert empty column"
 #~ msgid_plural "%1: insert empty columns"
@@ -28836,1088 +28446,3 @@ msgstr "Ez da fitxategia irekitzeko gai:"
 #~ msgid_plural "%1: insert empty rows"
 #~ msgstr[0] "%1: txertatu errenkada hutsa"
 #~ msgstr[1] "%1: txertatu errenkada hutsak"
-
-#, fuzzy
-#~ msgid "Restart Backend"
-#~ msgstr "Berrabiarazi 'backend'"
-
-#~ msgctxt "NAME OF TRANSLATORS"
-#~ msgid "Your names"
-#~ msgstr "Iñigo Salvador Azurmendi"
-
-#~ msgctxt "EMAIL OF TRANSLATORS"
-#~ msgid "Your emails"
-#~ msgstr "xalba@ni.eus"
-
-#~ msgid "Close"
-#~ msgstr "Itxi"
-
-#, fuzzy
-#~ msgid "Show SparkLines"
-#~ msgstr "Era&kutsi aukerak"
-
-#~ msgid "Current Selection"
-#~ msgstr "Uneko hautapena"
-
-#~ msgid "Complete Worksheet"
-#~ msgstr "Lan-orri osoa"
-
-#~ msgid "Uncertainty,%"
-#~ msgstr "Ziurgabetasuna,%"
-
-#, fuzzy
-#~| msgid "%1: change comment"
-#~ msgid "%1: enable negative lower limit"
-#~ msgstr "%1: Aldatu iruzkina"
-
-#, fuzzy
-#~| msgid "Lower limit"
-#~ msgid "Lower Limit < 0:"
-#~ msgstr "Beheko muga"
-
-#~ msgid "%1: set border"
-#~ msgstr "%1: ezarri ertza"
-
-#~ msgid "Start value"
-#~ msgstr "Hasierako balioa"
-
-#~ msgid "Lower limit"
-#~ msgstr "Beheko muga"
-
-#~ msgid "Upper limit"
-#~ msgstr "Goiko muga"
-
-#~ msgid "No line"
-#~ msgstr "Lerrorik ez"
-
-#~ msgid "Solid line"
-#~ msgstr "Lerro solidoa"
-
-#~ msgid "Dash line"
-#~ msgstr "Marratxo lerroa"
-
-#~ msgid "Dot line"
-#~ msgstr "Puntu lerroa"
-
-#~ msgid "Dash dot line"
-#~ msgstr "Marratxo-puntu lerroa"
-
-#~ msgid "Dash dot dot line"
-#~ msgstr "marratxo-puntu-puntu lerroa"
-
-#~ msgid "Decimal point "
-#~ msgstr "Puntu hamartarra "
-
-#~ msgid "Group separator "
-#~ msgstr "Talde-bereizlea"
-
-#~ msgid "Exponential "
-#~ msgstr "Esponentziala"
-
-#~ msgid "Zero digit "
-#~ msgstr "Zero digitua "
-
-#~ msgid "Percent "
-#~ msgstr "Ehunekoa"
-
-#~ msgid "Positive/Negative sign "
-#~ msgstr "Zeinu positiboa/negatiboa"
-
-#~ msgid "Number Settings:"
-#~ msgstr "Zenbaki-ezarpenak:"
-
-#~ msgid "Copy Info"
-#~ msgstr "Kopiatu informazioa"
-
-#~ msgid "Custom Names:"
-#~ msgstr "Neurrira ipinitako izenak:"
-
-#~ msgid "Data Type:"
-#~ msgstr "Datu-mota:"
-
-#~ msgid "Dot (.)"
-#~ msgstr "Puntua (.)"
-
-#~ msgid "Comma (,)"
-#~ msgstr "Koma (,)"
-
-#~ msgid "Arabic (٫)"
-#~ msgstr "Arabiera (,)"
-
-#, fuzzy
-#~ msgid "Analysis Curve"
-#~ msgstr "Analyse"
-
-#, fuzzy
-#~ msgid "Executable Path:"
-#~ msgstr "Exekutagarria:"
-
-#, fuzzy
-#~| msgid "User Feedback"
-#~ msgid "KUserfeedback"
-#~ msgstr "Erabiltzaileen erreakzioa"
-
-#, fuzzy
-#~| msgid "Syntax Highlighting"
-#~ msgid "KSyntaxHighlighting"
-#~ msgstr "Sintaxia nabarmentzea"
-
-#, fuzzy
-#~| msgid "Serial Port"
-#~ msgid "Qt SerialPort"
-#~ msgstr "Serieko ataka"
-
-#, fuzzy
-#~ msgid "ReadStat"
-#~ msgstr "Prest"
-
-#, fuzzy
-#~| msgid "Equation"
-#~ msgid "Matio"
-#~ msgstr "Ekuazioa"
-
-#, fuzzy
-#~| msgid "Copy Data"
-#~ msgid "MCAP"
-#~ msgstr "Kopiatu datuak"
-
-#, fuzzy
-#~| msgid "Vectors:"
-#~ msgid "Vector BLF"
-#~ msgstr "Bektoreak:"
-
-#, fuzzy
-#~| msgid "Number of seconds in 1 hour"
-#~ msgid "Number of elements in vector x"
-#~ msgstr "Segundo kopurua ordu 1ean"
-
-#~ msgid "Value %1"
-#~ msgstr "%1 balioa"
-
-#, fuzzy
-#~| msgid "Failed to open the device."
-#~ msgid "Failed to prepare device/file: %1"
-#~ msgstr "Gailua irekitzea huts egin du."
-
-#~ msgid "Continue reading"
-#~ msgstr "Jarraitu irakurtzen"
-
-#~ msgid "Pause reading"
-#~ msgstr "Eten irakurketa"
-
-#, fuzzy
-#~| msgid "%1: set symbol size"
-#~ msgid "%1: set subgroup size"
-#~ msgstr "%1: ezarri ikur-neurria"
-
-#, fuzzy
-#~| msgid "Sample Size:"
-#~ msgid "Subgroup Size:"
-#~ msgstr "Laginaren neurria:"
-
-#~ msgid "Evaluate Worksheet"
-#~ msgstr "Ebaluatu lan-orria"
-
-#~ msgid "Couldn't find panel plugins. Please check your installation."
-#~ msgstr ""
-#~ "Ezin izan ditu paneleko pluginak aurkitu. Mesedez, egiaztatu zure "
-#~ "instalazioa."
-
-#~ msgid ""
-#~ "Couldn't find the dynamic library 'cantorpart'. Please check your "
-#~ "installation."
-#~ msgstr ""
-#~ "Ezin izan du 'cantorpart' liburutegi dinamikoa aurkitu. Mesedez, "
-#~ "egiaztatu zure instalazioa."
-
-#~ msgid "Failed to open the device."
-#~ msgstr "Gailua irekitzea huts egin du."
-
-#~ msgid "Failed to read data. The device is removed."
-#~ msgstr "Datuak irakurtzea huts egin du. Gailua kenduta dago."
-
-#, fuzzy
-#~| msgctxt "@title:window"
-#~| msgid "Preferences"
-#~ msgctxt "@title:window"
-#~ msgid "CAS Preferences"
-#~ msgstr "Hobespenak"
-
-#~ msgid "No Cantor backends found. Please install the ones you want to use."
-#~ msgstr ""
-#~ "Ez da aurkitu Cantor-ren bizkarraldekorik. Mesedez, instalatu erabili "
-#~ "nahi dituzunak."
-
-#~ msgid "Excel"
-#~ msgstr "Excel"
-
-#~ msgid "ROOT (CERN) Histograms"
-#~ msgstr "ROOT (CERN) histogramak"
-
-#, fuzzy
-#~ msgid "Add %1"
-#~ msgstr "Erantsi %1"
-
-#, fuzzy
-#~ msgid "%1 name:"
-#~ msgstr "Izena"
-
-#~ msgid "CartesianPlot"
-#~ msgstr "Diagrama kartesiarra"
-
-#, fuzzy
-#~ msgid "p-th quantile"
-#~ msgstr "karratu"
-
-#~ msgid "%1: copy %2"
-#~ msgstr "%1: kopiatu %2"
-
-#, fuzzy
-#~ msgid "Column Format"
-#~ msgstr "Konexioa"
-
-#, fuzzy
-#~ msgid "test"
-#~ msgstr "Probatu"
-
-#, fuzzy
-#~| msgid "Output:"
-#~ msgid "Debug Output:"
-#~ msgstr "Irteera:"
-
-#~ msgid "Specify the name of the file to import."
-#~ msgstr "Zehaztu inportatu beharreko fitxategiaren izena."
-
-#~ msgid "%1: move down"
-#~ msgstr "%1: eraman behera"
-
-#~ msgid "Failed to download the dataset"
-#~ msgstr "Datu-multzoa zama-jaistea huts egin du"
-
-#~ msgid "Failed to save the dataset"
-#~ msgstr "Datu-multzoa gordetzea huts egin du"
-
-#~ msgid "Variable contains no data"
-#~ msgstr "Aldagaiak ez du daturik"
-
-#~ msgid "Not implemented yet"
-#~ msgstr "Oraindik inplementatu gabe"
-
-#~ msgid "Invalid dbc file"
-#~ msgstr "«dbc» fitxategi baliogabea"
-
-#, fuzzy
-#~ msgid "Show SparkLine"
-#~ msgstr "Era&kutsi aukerak"
-
-#~ msgid "Column Comments:"
-#~ msgstr "Zutabeetako iruzkinak:"
-
-#, fuzzy
-#~| msgid "%1: x-error type changed"
-#~ msgid "%1: error bar style type changed"
-#~ msgstr "%1: x-errore mota aldatu da"
-
-#~ msgid "XY-Curves"
-#~ msgstr "XY-Kurbak"
-
-#~ msgid "Do Nothing"
-#~ msgstr "Ez egin ezer"
-
-#~ msgid "Create New Project with Worksheet"
-#~ msgstr "Sortu proiektu berria lan-orriarekin"
-
-#~ msgid "Create New Project with Spreadsheet"
-#~ msgstr "Sortu proiektu berria kalkulu-orriarekin"
-
-#, fuzzy
-#~| msgid "Create New Project with Worksheet"
-#~ msgid "Create New Project with Notebook"
-#~ msgstr "Sortu proiektu berria lan-orriarekin"
-
-#~ msgid "number should be bigger than number of data points"
-#~ msgstr "zenbakia, datu-puntu kopurua baino handiagoa beharko luze"
-
-#~ msgid "%1: clear selected rows"
-#~ msgstr "%1: garbitu hautatutako errenkadak"
-
-#~ msgid "Remove"
-#~ msgstr "Kendu"
-
-#~ msgid "Add Histogram to"
-#~ msgstr "Gehitu histograma honi"
-
-#~ msgid "Add Box Plot to"
-#~ msgstr "Gehitu kutxa-diagrama honi"
-
-#~ msgid "Add Bar Plot to"
-#~ msgstr "Gehitu barra-diagrama honi"
-
-#~ msgid "All histograms in one plot area"
-#~ msgstr "Histograma guztiak diagrama-eremu bakarrean"
-
-#~ msgid "One plot area per histogram"
-#~ msgstr "Diagrama-eremu bat histogramako"
-
-#~ msgid "Add Histograms to"
-#~ msgstr "Gehitu histogramak honi"
-
-#~ msgid "All box plots in one plot area"
-#~ msgstr "Kutxa-diagrama guztiak diagrama-eremu bakarrean"
-
-#~ msgid "One plot area per box plot"
-#~ msgstr "Diagrama-eremu bat kutxa-diagramako"
-
-#~ msgid "Add Box Plots to"
-#~ msgstr "Gehitu kutxa-diagramak honi"
-
-#~ msgid "All bar plots in one plot area"
-#~ msgstr "Barra-diagrama guztiak diagrama-eremu bakarrean"
-
-#~ msgid "One plot area per bar plot"
-#~ msgstr "Diagrama-eremu bat barra-diagramako"
-
-#~ msgid "Add Bar Plots to"
-#~ msgstr "Gehitu barra-diagramak honi"
-
-#~ msgid "new plot in an existing worksheet"
-#~ msgstr "diagrama berria aurretik dagoen lan-orri batean"
-
-#~ msgid "new plot in a new worksheet"
-#~ msgstr "diagrama berria lan-orri berri batean"
-
-#~ msgid "new plots in an existing worksheet"
-#~ msgstr "diagrama berriak aurretik dagoen lan-orri batean"
-
-#~ msgid "new plots in a new worksheet"
-#~ msgstr "diagrama berriak lan-orri berri batean"
-
-#~ msgid "GUI configuration file not found"
-#~ msgstr "GUI konfigurazio-fitxategia ez da aurkitu"
-
-#~ msgid "%1 file was not found. Please check your installation."
-#~ msgstr "Ez du %1 fitxategia aurkitu. Mesedez, egiaztatu zure instalazioa."
-
-#, fuzzy
-#~| msgid "Condition:"
-#~ msgid "Conditions"
-#~ msgstr "Baldintza:"
-
-#~ msgid "Separately"
-#~ msgstr "Banatuta"
-
-#~ msgid "Together"
-#~ msgstr "Batera"
-
-#~ msgid "Leading column:"
-#~ msgstr "Aurreneko zutabea:"
-
-#, fuzzy
-#~ msgid "new filter"
-#~ msgstr "-Iragazki berria-"
-
-#, fuzzy
-#~ msgid "Manage filters"
-#~ msgstr "Kudeatu iragazkiak"
-
-#~ msgid "Remove Columns"
-#~ msgstr "Kendu zutabeak"
-
-#, fuzzy
-#~ msgid "Drop"
-#~ msgstr "Ezabatu"
-
-#, fuzzy
-#~ msgid "Mask"
-#~ msgstr "Maskara"
-
-#, fuzzy
-#~ msgid "Auto/Cross Correlation"
-#~ msgstr "Korrelazioa"
-
-#~ msgid "&Analysis"
-#~ msgstr "&Analisia"
-
-#, fuzzy
-#~ msgid "End Search"
-#~ msgstr "Iragazkia"
-
-#, fuzzy
-#~| msgid "Point separation:"
-#~ msgid "Point Separation:"
-#~ msgstr "Puntuen bereizketa:"
-
-#~ msgid "Reference Points"
-#~ msgstr "Erreferentzia puntuak"
-
-#, fuzzy
-#~ msgid "No Data"
-#~ msgstr "Marraztu datuak"
-
-#~ msgid "&Restore"
-#~ msgstr "&Lehengoratu"
-
-#~ msgid "Mi&nimize"
-#~ msgstr "Iko&notu"
-
-#~ msgid "Ma&ximize"
-#~ msgstr "Ma&ximizatu"
-
-#, fuzzy
-#~ msgctxt "@title:window"
-#~ msgid "Spreadsheet"
-#~ msgstr "Kalkulu-orria"
-
-#, fuzzy
-#~ msgctxt "@title:window"
-#~ msgid "Column"
-#~ msgstr "Zutabea"
-
-#, fuzzy
-#~ msgctxt "@title:window"
-#~ msgid "Matrix"
-#~ msgstr "Matrizea"
-
-#, fuzzy
-#~ msgctxt "@title:window"
-#~ msgid "Worksheet"
-#~ msgstr "&Lan-orria"
-
-#, fuzzy
-#~ msgctxt "@title:window"
-#~ msgid "Plot Area"
-#~ msgstr "Grafikaren &area..."
-
-#, fuzzy
-#~ msgctxt "@title:window"
-#~ msgid "Legend"
-#~ msgstr "Legenda"
-
-#, fuzzy
-#~| msgid "XY-Curve"
-#~ msgctxt "@title:window"
-#~ msgid "XY-Curve"
-#~ msgstr "XY-kurba"
-
-#, fuzzy
-#~ msgctxt "@title:window"
-#~ msgid "Differentiation"
-#~ msgstr "Diferentziazioa"
-
-#, fuzzy
-#~ msgctxt "@title:window"
-#~ msgid "Integration"
-#~ msgstr "Bateratzea"
-
-#, fuzzy
-#~ msgctxt "@title:window"
-#~ msgid "Interpolation"
-#~ msgstr "Interpolazioa"
-
-#, fuzzy
-#~ msgctxt "@title:window"
-#~ msgid "Smoothing"
-#~ msgstr "Leuntzea"
-
-#, fuzzy
-#~ msgctxt "@title:window"
-#~ msgid "Fit"
-#~ msgstr "Doitu"
-
-#, fuzzy
-#~ msgctxt "@title:window"
-#~ msgid "Histogram"
-#~ msgstr "Histograma"
-
-#, fuzzy
-#~ msgctxt "@title:window"
-#~ msgid "Bar Plot"
-#~ msgstr "Marraztu"
-
-#~ msgctxt "@title:window"
-#~ msgid "Box Plot"
-#~ msgstr "Kutxa-diagrama"
-
-#, fuzzy
-#~ msgctxt "@title:window"
-#~ msgid "Text Label"
-#~ msgstr "Testu-etiketa"
-
-#, fuzzy
-#~ msgctxt "@title:window"
-#~ msgid "Image"
-#~ msgstr "Irudia"
-
-#, fuzzy
-#~ msgctxt "@title:window"
-#~ msgid "Reference Line"
-#~ msgstr "Erreferentziaren lerroa"
-
-#, fuzzy
-#~ msgctxt "@title:window"
-#~ msgid "Project"
-#~ msgstr "Proiektua"
-
-#, fuzzy
-#~ msgctxt "@title:window"
-#~ msgid "Notebook"
-#~ msgstr "koadernoa"
-
-#, fuzzy
-#~ msgctxt "@title:window"
-#~ msgid "Notes"
-#~ msgstr "Oharrak"
-
-#, fuzzy
-#~ msgctxt "@title:window"
-#~ msgid "Folder"
-#~ msgstr "Karpeta"
-
-#~ msgid "&Tile"
-#~ msgstr "&Teilakatu"
-
-#~ msgid "Tile the windows"
-#~ msgstr "Leihoak teilakatu"
-
-#~ msgid "&Cascade"
-#~ msgstr "T&urrustan"
-
-#~ msgid "Cascade the windows"
-#~ msgstr "Leihoak turrustan ipini"
-
-#~ msgid "Sub-window View"
-#~ msgstr "Azpi-leiho ikuspegia"
-
-#~ msgid "Tabbed View"
-#~ msgstr "Fitxadun ikuspegia"
-
-#~ msgid "Show Windows of the Current Folder Only"
-#~ msgstr "Erakutsi uneko karpetako leihoak bakarrik"
-
-#~ msgid "Show Windows of the Current Folder and its Subfolders Only"
-#~ msgstr "Erakutsi uneko karpetako eta bere azpi-karpetetako leihoak bakarrik"
-
-#~ msgid "Show all Windows"
-#~ msgstr "Erakutsi leiho guztiak"
-
-#~ msgid "Tab position:"
-#~ msgstr "Fitxaren kokapena:"
-
-#~ msgid "Interface:"
-#~ msgstr "Interfazea:"
-
-#~ msgid "Sub-window visibility:"
-#~ msgstr "Azpi-leihoaren ikusgaitasuna:"
-
-#, fuzzy
-#~| msgid "Dash line"
-#~ msgid "Baseline"
-#~ msgstr "Marratxo lerroa"
-
-#, fuzzy
-#~| msgid "Weight:"
-#~ msgid "Weighting:"
-#~ msgstr "Pisua:"
-
-#~ msgid "Add the specified value to column values"
-#~ msgstr "Gehitu zehaztutako balioa zutabeko balioetara"
-
-#~ msgid "Subtract the specified value from column values"
-#~ msgstr "Kendu zehaztutako balioa zutabeko balioetatik"
-
-#~ msgid "Multiply column values by the specified value"
-#~ msgstr "Biderkatu zutabeko balioak zehaztutako balioarekin"
-
-#~ msgid "Divide column values by the specified value"
-#~ msgstr "Zatitu zutabeko balioak zehaztutako balioarekin"
-
-#~ msgid "Add the specified value to matrix values"
-#~ msgstr "Gehitu zehaztutako balioa matrizeko balioetara"
-
-#~ msgid "Subtract the specified value from matrix values"
-#~ msgstr "Kendu zehaztutako balioa matrizeko balioetatik"
-
-#~ msgid "Multiply matrix values by the specified value"
-#~ msgstr "Biderkatu matrizeko balioak zehaztutako balioarekin"
-
-#~ msgid "Divide matrix values by the specified value"
-#~ msgstr "Zatitu matrizeko balioak zehaztutako balioarekin"
-
-#~ msgid "Column Statisti&cs"
-#~ msgstr "Zutabe-estatisti&kak"
-
-#~ msgid "Advanced"
-#~ msgstr "Aurreratua"
-
-#~ msgid "X-data:"
-#~ msgstr "X-datuak:"
-
-#~ msgid "Y-data:"
-#~ msgstr "Y-datuak:"
-
-#~ msgid "Add plots to"
-#~ msgstr "Gehitu diagrama honi"
-
-#~ msgid "X-error"
-#~ msgstr "X-errorea"
-
-#~ msgid "Y-error"
-#~ msgstr "Y-errorea"
-
-#, fuzzy
-#~ msgid "auto"
-#~ msgstr "auto"
-
-#, fuzzy
-#~ msgid "maximum"
-#~ msgstr "Gehienekoa"
-
-#~ msgid "imaginary part"
-#~ msgstr "Zati irudikaria"
-
-#~ msgid "linear"
-#~ msgstr "lineala"
-
-#~ msgid "polynomial"
-#~ msgstr "polinomiala"
-
-#~ msgid "cosine"
-#~ msgstr "kosinua"
-
-#, fuzzy
-#~ msgid "exponential"
-#~ msgstr "Esponentziala:"
-
-#~ msgid "function"
-#~ msgstr "funtzioa"
-
-#, fuzzy
-#~ msgid "percentile"
-#~ msgstr "Pertzentila: "
-
-#~ msgid "constant"
-#~ msgstr "konstantea"
-
-#, fuzzy
-#~ msgid "periodic"
-#~ msgstr "Aldizkakoa"
-
-#~ msgid "x-Range:"
-#~ msgstr "x-barrutia:"
-
-#, fuzzy
-#~ msgid "Plot ranges:"
-#~ msgstr "Data barrutia"
-
-#~ msgid "x-data:"
-#~ msgstr "x-datuak:"
-
-#~ msgid "y-data:"
-#~ msgstr "y-datuak:"
-
-#~ msgid "y-Data:"
-#~ msgstr "y-datuak:"
-
-#~ msgid "y-Weight:"
-#~ msgstr "y-pisua:"
-
-#, fuzzy
-#~| msgid "%1: set value for row %2"
-#~ msgid "%1: set whiskers cap pen"
-#~ msgstr "%1: ezarri %2 errenkadako balioa"
-
-#, fuzzy
-#~ msgid "%1: set whiskers cap opacity"
-#~ msgstr "Ezarri opakutasuna"
-
-#~ msgid "Font"
-#~ msgstr "Letra-tipoa"
-
-#~ msgid "x-Range"
-#~ msgstr "x-barrutia"
-
-#~ msgid "Font color:"
-#~ msgstr "Letra-tipoaren kolorea:"
-
-#, fuzzy
-#~ msgid "%1: set vertical line style"
-#~ msgstr "Ezarri lerrokatze bertikala"
-
-#, fuzzy
-#~ msgid "%1: set vertical line opacity"
-#~ msgstr "Ezarri lerrokatze bertikala"
-
-#, fuzzy
-#~ msgid "%1: set connection line style"
-#~ msgstr "Ezarri letra-tipoa"
-
-#, fuzzy
-#~ msgid "%1: set connection line opacity"
-#~ msgstr "Ezarri letra-tipoa"
-
-#~ msgid "Error bars"
-#~ msgstr "Errore-barrak"
-
-#~ msgid "Error type:"
-#~ msgstr "Errore-mota:"
-
-#~ msgid "y-error"
-#~ msgstr "y-errorea"
-
-#~ msgid "x-error"
-#~ msgstr "x-errorea"
-
-#~ msgid "cm"
-#~ msgstr "cm"
-
-#~ msgid "Statistical Methods (of column)"
-#~ msgstr "Metodo estatistikoak (zutabekoak)"
-
-#, fuzzy
-#~| msgid "Solid line"
-#~ msgid "SolidLine"
-#~ msgstr "Lerro solidoa"
-
-#, fuzzy
-#~| msgid "Dash line"
-#~ msgid "DashLine"
-#~ msgstr "Marratxo lerroa"
-
-#, fuzzy
-#~ msgid "DotLine"
-#~ msgstr "Lerroa"
-
-#, fuzzy
-#~| msgid "Dash dot line"
-#~ msgid "DashDotLine"
-#~ msgstr "Marratxo-puntu lerroa"
-
-#, fuzzy
-#~| msgid "Dash dot dot line"
-#~ msgid "DashDotDotLine"
-#~ msgstr "marratxo-puntu-puntu lerroa"
-
-#, fuzzy
-#~ msgid "%1: set median line pen"
-#~ msgstr "Ezarri lerrokatze bertikala"
-
-#, fuzzy
-#~ msgid "%1: set median line opacity"
-#~ msgstr "Ezarri lerrokatze bertikala"
-
-#, fuzzy
-#~| msgid "%1: set value for row %2"
-#~ msgid "%1: set whiskers pen"
-#~ msgstr "%1: ezarri %2 errenkadako balioa"
-
-#, fuzzy
-#~ msgid "%1: set whiskers opacity"
-#~ msgstr "Ezarri opakutasuna"
-
-#, fuzzy
-#~ msgid "Bar"
-#~ msgstr "Barrak"
-
-#, fuzzy
-#~ msgid "Top margin:"
-#~ msgstr "Goiko marjina"
-
-#, fuzzy
-#~ msgid "Bottom margin:"
-#~ msgstr "Beheko marjina"
-
-#, fuzzy
-#~ msgid "Margin"
-#~ msgstr "Marjina"
-
-#, fuzzy
-#~ msgid "Plot - %1"
-#~ msgstr "Marraztu"
-
-#, fuzzy
-#~ msgid "Plot %1"
-#~ msgstr "Marraztu"
-
-#, fuzzy
-#~ msgid "Cartesian Plot"
-#~ msgstr "Grafika kartesiarra"
-
-#, fuzzy
-#~ msgctxt "@title:window"
-#~ msgid "Cartesian Plot"
-#~ msgstr "Grafika kartesiarra"
-
-#, fuzzy
-#~ msgid "Data, +-"
-#~ msgstr "Datuak"
-
-#, fuzzy
-#~ msgid "Data, +"
-#~ msgstr "Datuak"
-
-#, fuzzy
-#~ msgid "Tick Type:"
-#~ msgstr "Mota:"
-
-#, fuzzy
-#~ msgid "Automatic:"
-#~ msgstr "Automatikoa"
-
-#, fuzzy
-#~ msgid "Error:"
-#~ msgstr "Errorea"
-
-#, fuzzy
-#~ msgid "Box Plot Data"
-#~ msgstr "Marraztu datuak"
-
-#, fuzzy
-#~ msgid "%1: set opacity"
-#~ msgstr "Ezarri opakutasuna"
-
-#~ msgid "c"
-#~ msgstr "c"
-
-#, fuzzy
-#~ msgid "Foreground color:"
-#~ msgstr "Aurrealdeko kolorea:"
-
-#~ msgid "%1: replace the texts for rows %2 to %3"
-#~ msgstr "%1: ordezkatu %2-tik %3-ra arteko errenkaden testuak"
-
-#, fuzzy
-#~ msgid "Z"
-#~ msgstr "Z"
-
-#, fuzzy
-#~ msgid "Animate Worksheet"
-#~ msgstr "Ebaluatu lan-orria"
-
-#, fuzzy
-#~ msgid "Insert Command Entry"
-#~ msgstr "Txertatu komando sarrera"
-
-#, fuzzy
-#~ msgid "Insert Text Entry"
-#~ msgstr "Txertatu testu sarrera"
-
-#, fuzzy
-#~ msgid "Insert LaTeX Entry"
-#~ msgstr "Txertatu Latex sarrera"
-
-#, fuzzy
-#~ msgid "CAS Worksheet"
-#~ msgstr "CAS lan-orria"
-
-#, fuzzy
-#~ msgid "&CAS Worksheet"
-#~ msgstr "CAS lan-orria"
-
-#, fuzzy
-#~ msgid ""
-#~ "LabPlot2 is a KDE-application for interactive graphing and analysis of "
-#~ "scientific data."
-#~ msgstr ""
-#~ "LabPlot datu zientifikoak modu elkarreragilean grafikatu eta aztertzeko "
-#~ "KDE aplikazio bat da"
-
-#, fuzzy
-#~ msgid "Offset x:"
-#~ msgstr "DU desplazamendua:"
-
-#, fuzzy
-#~ msgid "Offset y:"
-#~ msgstr "DU desplazamendua:"
-
-#, fuzzy
-#~ msgid "Error, %"
-#~ msgstr "Errorea"
-
-#, fuzzy
-#~| msgid "no PanelPluginHandle found for the Cantor Part."
-#~ msgid "No PanelPluginHandle found for the Cantor Part."
-#~ msgstr "ez da aurkitu Cantor «Part»erako «PanelPluginHandle»."
-
-#, fuzzy
-#~ msgid "Date/Time"
-#~ msgstr "Data/Ordua"
-
-#, fuzzy
-#~| msgid "%1: set formula"
-#~ msgid "%1: set y range"
-#~ msgstr "%1: ezarri formula"
-
-#, fuzzy
-#~ msgid "Notes:"
-#~ msgstr "Oharrak:"
-
-#, fuzzy
-#~ msgid "Variables: "
-#~ msgstr "Aldagaiak:"
-
-#, fuzzy
-#~ msgid "%1: set outliers symbol style"
-#~ msgstr "Ezarri letra-tipoa"
-
-#, fuzzy
-#~ msgid "%1: set mean symbol style"
-#~ msgstr "Ezarri lerrokatze bertikala"
-
-#, fuzzy
-#~ msgid "Levels:"
-#~ msgstr "Mailak"
-
-#, fuzzy
-#~ msgctxt "@title:window"
-#~ msgid "File Information"
-#~ msgstr "Fitxategi-informazioa"
-
-#, fuzzy
-#~ msgid "2/98 percentiles"
-#~ msgstr "Pertzentila: "
-
-#~ msgid ""
-#~ "This project has Cantor content but no Cantor plugins were found. Please "
-#~ "check your installation. The project will be closed."
-#~ msgstr ""
-#~ "Proiektu honek Cantor edukia dauka baino ez da Cantor pluginik aurkitu. "
-#~ "Begiratu zure instalazioa. Proiektua itxi egingo da."
-
-#, fuzzy
-#~ msgid "log(x)"
-#~ msgstr "LOG10(x)"
-
-#, fuzzy
-#~ msgid "log2(x)"
-#~ msgstr "LOG10(x)"
-
-#, fuzzy
-#~ msgid "ln(x)"
-#~ msgstr "LN(x)"
-
-#, fuzzy
-#~ msgid "log(|x|)"
-#~ msgstr "LOG10(x)"
-
-#, fuzzy
-#~ msgid "log2(|x|)"
-#~ msgstr "LOG10(x)"
-
-#, fuzzy
-#~ msgid "Scaling:"
-#~ msgstr "Eskala"
-
-#, fuzzy
-#~ msgctxt "@title:window %1 is a Cantor backend"
-#~ msgid "%1 Properties"
-#~ msgstr "%1(r)en propietateak"
-
-#, fuzzy
-#~ msgctxt "@title:window"
-#~ msgid "Marker"
-#~ msgstr "Markatzaileak"
-
-#, fuzzy
-#~ msgid "AvailableCurves"
-#~ msgstr "Erabilgarri"
-
-#, fuzzy
-#~ msgid "Marker position:"
-#~ msgstr "Fitxaren posizioa:"
-
-#, fuzzy
-#~ msgid "%1: set vertical line color"
-#~ msgstr "Ezarri lerrokatze bertikala"
-
-#, fuzzy
-#~ msgid "%1: set connection line color"
-#~ msgstr "Ezarri atzeko planoaren kolorea"
-
-#, fuzzy
-#~ msgid "Enable vertical line"
-#~ msgstr "Ezarri lerrokatze bertikala"
-
-#, fuzzy
-#~ msgid "Linewidth"
-#~ msgstr "Lerroaren zabalera:"
-
-#, fuzzy
-#~ msgid "Linecolor"
-#~ msgstr "Marra-kolorea"
-
-#, fuzzy
-#~ msgid "Number format"
-#~ msgstr "Zenbaki-formatua"
-
-#, fuzzy
-#~ msgid "P > "
-#~ msgstr "P"
-
-#, fuzzy
-#~ msgid "status:"
-#~ msgstr "Egoera"
-
-#, fuzzy
-#~ msgid "tolerance:"
-#~ msgstr "Torrance"
-
-#, fuzzy
-#~ msgid "degrees of freedom:"
-#~ msgstr "Askatasun-graduak 1"
-
-#, fuzzy
-#~ msgid "parameters:"
-#~ msgstr "Parametroak:"
-
-#, fuzzy
-#~ msgid "F"
-#~ msgstr "O"
-
-#, fuzzy
-#~ msgid "BIC"
-#~ msgstr "BIC"
-
-#, fuzzy
-#~ msgid "pt"
-#~ msgstr " pt"
-
-#, fuzzy
-#~ msgid "Divide by std"
-#~ msgstr "Zatitu"
-
-#~ msgid "%1: change hidden status"
-#~ msgstr "%1: aldatu ezkutuko egoera"
-
-#, fuzzy
-#~ msgid "Plot/Curve"
-#~ msgstr "Kurba"
-
-#~ msgid "%1: add new point %2"
-#~ msgstr "%1: gehitu puntu berria %2"
-
-#~ msgid "%1 Point"
-#~ msgstr "%1 puntua"
-
-#~ msgid "Project file name missing."
-#~ msgstr "Proiektuaren fitxategi-izena falta da."
-
-#, fuzzy
-#~| msgid "Lines"
-#~ msgid "Linestyle"
-#~ msgstr "Lerroak"
-
-#, fuzzy
-#~ msgid "Reload"
-#~ msgstr "Birkargatu"
-
-#, fuzzy
-#~| msgid "Column"
-#~ msgid "The column"
-#~ msgstr "Zutabea"
-
-#~ msgid "missing or invalid format attribute"
-#~ msgstr "formatu atributua falta da edo baliogabea da"
-
-#, fuzzy
-#~ msgid "&New"
-#~ msgstr "&Berria"

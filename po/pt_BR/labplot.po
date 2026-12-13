@@ -12,8 +12,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: labplot2\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-10 00:57+0000\n"
-"PO-Revision-Date: 2026-12-09 05:43-0300\n"
+"POT-Creation-Date: 2026-12-13 03:40+0000\n"
+"PO-Revision-Date: 2026-09-27 08:22-0300\n"
 "Last-Translator: Marcus Gama <marcus.gama@kde.org>\n"
 "Language-Team: Brazilian Portuguese <kde-i18n-pt_BR@kde.org>\n"
 "Language: pt_BR\n"
@@ -21,7 +21,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"X-Generator: Lokalize 26.08.3\n"
+"X-Generator: Lokalize 26.08.1\n"
 
 #: src/backend/core/AbstractAspect.cpp:240
 #, kde-format
@@ -555,9 +555,10 @@ msgid "%1: set random values"
 msgstr "%1: definir valores aleatórios"
 
 #: src/backend/core/column/Column.cpp:1108
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Path:"
 msgid "Path: %1"
-msgstr "Caminho: %1"
+msgstr "Caminho:"
 
 #: src/backend/core/column/Column.cpp:1109
 #: src/frontend/datasources/ImportFileWidget.cpp:1741
@@ -2396,7 +2397,8 @@ msgid "Compression: %1"
 msgstr "Compressão: %1"
 
 #: src/backend/datasources/filters/ReadStatFilter.cpp:167
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Endianess: %1"
 msgid "Endianness: %1"
 msgstr "Endianismo: %1"
 
@@ -2622,7 +2624,8 @@ msgid "Device not available."
 msgstr "O dispositivo não está disponível."
 
 #: src/backend/datasources/LiveDataSource.cpp:758
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Timeout occured."
 msgid "Timeout occurred."
 msgstr "Tempo limite atingido."
 
@@ -3830,37 +3833,39 @@ msgstr "Amostra aleatória"
 #: src/backend/gsl/functions.cpp:265
 #, kde-format
 msgid "Unwrap phase angles"
-msgstr "Desembrulhar ângulos de fase"
+msgstr ""
 
 #: src/backend/gsl/functions.cpp:266
 #, kde-format
 msgid "Unwrap with custom period"
-msgstr "Desembrulhar com período personalizado"
+msgstr ""
 
 #: src/backend/gsl/functions.cpp:267
 #, kde-format
 msgid "Difference from previous row"
-msgstr "Diferença em relação à linha anterior"
+msgstr ""
 
 #: src/backend/gsl/functions.cpp:268
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Cumulative Histogram"
 msgid "Cumulative sum"
-msgstr "Soma acumulada"
+msgstr "Histograma acumulado"
 
 #: src/backend/gsl/functions.cpp:269
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Cumulative Percentage"
 msgid "Cumulative product"
-msgstr "Produto acumulado"
+msgstr "Porcentagem cumulativa"
 
 #: src/backend/gsl/functions.cpp:270
 #, kde-format
 msgid "Value from n rows before"
-msgstr "Valor de n linhas anteriores"
+msgstr ""
 
 #: src/backend/gsl/functions.cpp:271
 #, kde-format
 msgid "Value from n rows after"
-msgstr "Valor de n linhas posteriores"
+msgstr ""
 
 #: src/backend/gsl/functions.cpp:273
 #, kde-format
@@ -4234,7 +4239,8 @@ msgid "equal"
 msgstr "igual"
 
 #: src/backend/gsl/functions.cpp:351
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Not a number"
 msgid "Not a Number"
 msgstr "Não é um número"
 
@@ -5598,64 +5604,67 @@ msgid "restrict to [0, 2 pi]"
 msgstr "restrição a [0,2 pi]"
 
 #: src/backend/gsl/functions.cpp:687
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Degrees of Freedom"
 msgid "Degrees to radians"
-msgstr "Graus para radianos"
+msgstr "Graus de liberdade"
 
 #: src/backend/gsl/functions.cpp:688
 #, kde-format
 msgid "Radians to degrees"
-msgstr "Radianos para graus"
+msgstr ""
 
 #: src/backend/gsl/functions.cpp:691
 #, kde-format
 msgid "Clip value to range [min, max]"
-msgstr "Limitar o valor ao intervalo [min, max]"
+msgstr ""
 
 #: src/backend/gsl/functions.cpp:692
 #, kde-format
 msgid "Floor (largest integer <= x)"
-msgstr "Piso (maior inteiro <= x)"
+msgstr ""
 
 #: src/backend/gsl/functions.cpp:693
 #, kde-format
 msgid "2^x"
-msgstr "2^x"
+msgstr ""
 
 #: src/backend/gsl/functions.cpp:694
 #, kde-format
 msgid "Floating-point remainder of x/y"
-msgstr "Resto de x/y em ponto flutuante"
+msgstr ""
 
 #: src/backend/gsl/functions.cpp:695
 #, kde-format
 msgid "IEEE remainder of x/y"
-msgstr "Resto de x/y IEEE"
+msgstr ""
 
 #: src/backend/gsl/functions.cpp:696
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "square x"
 msgid "Square (x^2)"
-msgstr "Quadrado (x^2)"
+msgstr "quadrado x"
 
 #: src/backend/gsl/functions.cpp:697
 #, kde-format
 msgid "Reciprocal (1/x)"
-msgstr "Recíproco (1/x)"
+msgstr ""
 
 #: src/backend/gsl/functions.cpp:698
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Heavyside theta function"
 msgid "Heaviside step function"
-msgstr "Função degrau de Heaviside"
+msgstr "Função teta do lado pesado"
 
 #: src/backend/gsl/functions.cpp:699
 #, kde-format
 msgid "Greatest common divisor"
-msgstr "Máximo divisor comum"
+msgstr ""
 
 #: src/backend/gsl/functions.cpp:700
 #, kde-format
 msgid "Least common multiple"
-msgstr "Mínimo múltiplo comum"
+msgstr ""
 
 #: src/backend/gsl/functions.cpp:703
 #, kde-format
@@ -7663,8 +7672,6 @@ msgid ""
 "Failed to initialize Python. Check the Python interpreter in the scripting "
 "settings."
 msgstr ""
-"Falha ao inicializar o Python. Verifique o interpretador Python nas "
-"configurações de script."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:130
 #, kde-format
@@ -7673,9 +7680,6 @@ msgid ""
 "\n"
 "Restart LabPlot after correcting the Python configuration."
 msgstr ""
-"\n"
-"\n"
-"Reinicie o LabPlot após corrigir a configuração do Python."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:164
 #, kde-format
@@ -7684,9 +7688,6 @@ msgid ""
 "exists. Recreate the virtual environment using Python %3, or select a valid "
 "Python %3 interpreter in the scripting settings."
 msgstr ""
-"O interpretador Python configurado '%1' aponta para '%2', que não existe "
-"mais. Recrie o ambiente virtual usando o Python %3 ou selecione um "
-"interpretador Python %3 válido nas configurações de script."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:170
 #, kde-format
@@ -7694,14 +7695,12 @@ msgid ""
 "The configured Python interpreter '%1' does not exist or is not executable. "
 "Select a valid interpreter in the scripting settings."
 msgstr ""
-"O interpretador Python '%1' configurado não existe ou não é executável. "
-"Selecione um interpretador válido nas configurações de script."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:181
 #: src/backend/script/python/PythonScriptRuntime.cpp:184
 #, kde-format
 msgid "Could not determine the Python version of '%1': %2"
-msgstr "Não foi possível determinar a versão do Python de '%1': %2"
+msgstr ""
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:189
 #, kde-format
@@ -7709,19 +7708,19 @@ msgid ""
 "The configured interpreter '%1' uses Python %2, but LabPlot requires Python "
 "%3. Select a compatible interpreter in the scripting settings."
 msgstr ""
-"O interpretador configurado '%1' utiliza o Python %2, mas o LabPlot requer o "
-"Python %3. Selecione um interpretador compatível nas configurações de script."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:219
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Failed to parse the file."
 msgid "Failed to register the pylabplot module."
-msgstr "Falha ao registrar o módulo pylabplot."
+msgstr "Falha ao analisar o arquivo."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:276
 #: src/backend/script/python/PythonScriptRuntime.cpp:284
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Failed to load the selected plot template"
 msgid "Failed to read the embedded Python interpreter path."
-msgstr "Falha ao ler o caminho do interpretador Python incorporado."
+msgstr "Falha ao carregar o modelo de plotagem selecionado"
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:292
 #, kde-format
@@ -7729,13 +7728,12 @@ msgid ""
 "The embedded Python interpreter does not match the configured interpreter "
 "'%1'."
 msgstr ""
-"O interpretador Python incorporado não corresponde ao interpretador "
-"configurado '%1'."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:306
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Failed to initialize %1."
 msgid "Failed to initialize the Python interpreter."
-msgstr "Falha ao inicializar o interpretador Python."
+msgstr "Falha ao inicializar %1."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:395
 #, kde-format
@@ -7743,123 +7741,124 @@ msgid ""
 "Failed to initialize the pylabplot module. Check the Python interpreter and "
 "PySide6 installation in the scripting settings."
 msgstr ""
-"Falha ao inicializar o módulo pylabplot. Verifique o interpretador Python e "
-"a instalação do PySide6 nas configurações de script."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:461
 #, kde-format
 msgid "Failed to create Python logger object for output redirection."
-msgstr "Falha ao criar objeto de log do Python para redirecionamento de saída."
+msgstr ""
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:470
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Failed to read Parquet table: %1"
 msgid "Failed to redirect Python stream %1."
-msgstr "Falha ao redirecionar o fluxo Python %1."
+msgstr "Falha ao ler a tabela Parquet: %1"
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:503
 #, kde-format
 msgid "Cannot redirect output: Python interpreter is not initialized."
 msgstr ""
-"Não é possível redirecionar a saída: o interpretador Python não foi "
-"inicializado."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:505
 #, kde-format
 msgid ""
 "Cannot redirect output: Python scripting module (pylabplot) is not ready."
 msgstr ""
-"Não é possível redirecionar a saída: o módulo de script Python (pylabplot) "
-"não está pronto."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:561
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Failed to open"
 msgid "Python interpreter is not initialized."
-msgstr "O interpretador Python não foi inicializado."
+msgstr "Falha ao abrir"
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:563
 #, kde-format
 msgid "Python scripting module (pylabplot) failed to initialize."
-msgstr "O módulo de script em Python (pylabplot) falhou ao inicializar."
+msgstr ""
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:571
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Failed to run the script."
 msgid "Failed to create execution context for Python script."
-msgstr "Falha ao criar contexto de execução para o script Python."
+msgstr "Falha ao executar o script."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:578
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Failed to create the directory %1 to save the dataset."
 msgid "Failed to create local dictionary for Python script."
-msgstr "Falha ao criar dicionário local para o script Python."
+msgstr "Falha ao criar a pasta %1 para salvar o conjunto de dados."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:587
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Failed to execute the query"
 msgid "Failed to redirect Python output."
-msgstr "Falha ao redirecionar a saída do Python."
+msgstr "Falha ao executar a consulta"
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:604
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Failed to run the script."
 msgid "Failed to compile Python script."
-msgstr "Falha ao compilar o script Python."
+msgstr "Falha ao executar o script."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:623
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Failed to run the script."
 msgid "Failed to execute Python script."
-msgstr "Falha ao executar o script Python."
+msgstr "Falha ao executar o script."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:634
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Failed to run the script."
 msgid "Failed to restore Python output."
-msgstr "Falha ao restaurar a saída do Python."
+msgstr "Falha ao executar o script."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:642
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Failed to open the file."
 msgid "Failed to fetch Python variables."
-msgstr "Falha ao obter variáveis ​​Python."
+msgstr "Falha ao abrir o arquivo."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:667
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Failed to open"
 msgid "Failed to import pylabplot module: %1"
-msgstr "Falha ao importar o módulo pylabplot: %1"
+msgstr "Falha ao abrir"
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:676
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Failed to insert values into the table."
 msgid "Failed to import pylabplot module (no Python error available)."
-msgstr ""
-"Falha ao importar o módulo pylabplot (nenhum erro do Python disponível)."
+msgstr "Falha ao inserir valores na tabela."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:685
 #, kde-format
 msgid "Failed to get shiboken type for PythonLogger."
-msgstr "Falha ao obter o tipo Shiboken para PythonLogger."
+msgstr ""
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:697
 #, kde-format
 msgid "Cannot convert to Python object: interpreter not initialized."
 msgstr ""
-"Não é possível converter para um objeto Python: o interpretador não foi "
-"inicializado."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:699
 #, kde-format
 msgid "Cannot convert to Python object: pylabplot module not ready."
 msgstr ""
-"Não é possível converter para um objeto Python: o módulo pylabplot não está "
-"pronto."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:707
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Failed to open project"
 msgid "Failed to get Python type for logger object."
-msgstr "Falha ao obter o tipo Python para o objeto de log."
+msgstr "Falha ao abrir o projeto"
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:715
 #, kde-format
 msgid "Failed to create Python wrapper for logger object."
-msgstr "Falha ao criar wrapper em Python para o objeto de log."
+msgstr ""
 
 #: src/backend/script/Script.cpp:81
 #, kde-format
 msgid "Unsupported scripting language: %1"
-msgstr "Linguagem de script não suportada: %1"
+msgstr ""
 
 #: src/backend/script/Script.cpp:123
 #, kde-format
@@ -7872,9 +7871,10 @@ msgid "no script element found"
 msgstr "nenhum elemento de script encontrado"
 
 #: src/backend/script/Script.cpp:195
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Failed to initialize %1."
 msgid "Failed to initialize the script runtime '%1': %2"
-msgstr "Falha ao inicializar o ambiente de execução de script '%1': %2"
+msgstr "Falha ao inicializar %1."
 
 #: src/backend/script/Script.cpp:259
 #, kde-format
@@ -7882,9 +7882,10 @@ msgid "%1: run %2 script"
 msgstr "%1: executar script %2"
 
 #: src/backend/script/Script.cpp:357
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Failed to initialize %1."
 msgid "Failed to initialize the %1 script runtime."
-msgstr "Falha ao inicializar o ambiente de execução de script %1."
+msgstr "Falha ao inicializar %1."
 
 #: src/backend/script/Script.cpp:372
 #, kde-format
@@ -7903,14 +7904,15 @@ msgid "A script is already running."
 msgstr "Um script já está em execução."
 
 #: src/backend/script/Script.cpp:401
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Attribute 'name' is missing or empty."
 msgid "attribute 'runtime' is missing or empty"
-msgstr "Falta o atributo 'runtime' ou está em branco"
+msgstr "Falta o atributo 'name' ou está em branco."
 
 #: src/backend/script/Script.cpp:406
 #, kde-format
 msgid "unsupported script runtime '%1'"
-msgstr "ambiente de execução de script '%1' não suportado"
+msgstr ""
 
 #: src/backend/script/ScriptRuntime.cpp:99
 #, kde-format
@@ -9897,7 +9899,8 @@ msgid "%1: set whiskers cap size"
 msgstr "%1: definir o tamanho do extremo dos bigodes"
 
 #: src/backend/worksheet/plots/cartesian/BoxPlot.cpp:590
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "%1: jitterring changed"
 msgid "%1: jittering changed"
 msgstr "%1: tremulação alterada"
 
@@ -11447,7 +11450,6 @@ msgstr "%1: definir as opções e efetuar correção"
 #, kde-format
 msgid "Baseline correction requires at least 1 point, none provided."
 msgstr ""
-"A correção da linha de base requer pelo menos 1 ponto; nenhum foi fornecido."
 
 #: src/backend/worksheet/plots/cartesian/XYConvolutionCurve.cpp:69
 #, kde-format
@@ -11460,8 +11462,6 @@ msgid ""
 "Convolution requires at least 1 point per input. Signal has %1 points, "
 "response has %2 points."
 msgstr ""
-"A convolução requer pelo menos 1 ponto por entrada. O sinal tem %1 pontos, a "
-"resposta tem %2 pontos."
 
 #: src/backend/worksheet/plots/cartesian/XYCorrelationCurve.cpp:69
 #, kde-format
@@ -11474,8 +11474,6 @@ msgid ""
 "Correlation requires at least 1 point per signal. Signal 1 has %1 points, "
 "signal 2 has %2 points."
 msgstr ""
-"A correlação requer pelo menos 1 ponto por sinal. O sinal 1 tem %1 pontos; o "
-"sinal 2 tem %2 pontos."
 
 #: src/backend/worksheet/plots/cartesian/XYCurve.cpp:269
 #, kde-format
@@ -11530,7 +11528,7 @@ msgstr "%1: definir as opções e efetuar a diferenciação"
 #: src/backend/worksheet/plots/cartesian/XYDifferentiationCurve.cpp:112
 #, kde-format
 msgid "Differentiation requires at least 3 points, only %1 provided."
-msgstr "A diferenciação requer pelo menos 3 pontos; apenas %1 foi fornecido."
+msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/XYEquationCurve.cpp:95
 #, kde-format
@@ -11694,8 +11692,6 @@ msgstr "O modelo não tem parâmetros!"
 msgid ""
 "Insufficient weight data points. X has %1 points, y-error has %2 points."
 msgstr ""
-"Pontos de dados de peso insuficientes. X tem %1 pontos, o erro em y tem %2 "
-"pontos."
 
 #: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:2426
 #: src/frontend/dockwidgets/XYFitCurveDock.cpp:374
@@ -11704,7 +11700,10 @@ msgid "No X data available!"
 msgstr "Não há dados de X disponíveis!"
 
 #: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:2435
-#, kde-format
+#, fuzzy, kde-format
+#| msgid ""
+#| "The number of data points (%1) must be greater than or equal to the "
+#| "number of parameters (%2)!"
 msgid ""
 "Number of data points (%1) must be greater than or equal to the number of "
 "parameters (%2)."
@@ -11800,7 +11799,7 @@ msgstr "%1: definir as opções e efetuar a integração"
 #: src/backend/worksheet/plots/cartesian/XYIntegrationCurve.cpp:111
 #, kde-format
 msgid "Integration requires at least 2 points, only %1 provided."
-msgstr "A integração requer pelo menos 2 pontos; apenas %1 foi fornecido."
+msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/XYInterpolationCurve.cpp:69
 #, kde-format
@@ -11818,13 +11817,15 @@ msgid "Not enough data points available."
 msgstr "Não há pontos de dados suficientes."
 
 #: src/backend/worksheet/plots/cartesian/XYInterpolationCurve.cpp:150
-#, kde-format
+#, fuzzy, kde-format
+#| msgid ""
+#| "interpolation failed since x data is not strictly monotonic increasing!"
 msgid ""
 "interpolation failed since x data is not strictly monotonic increasing at x_"
 "%1 = %2 (previous x_%3 = %4)."
 msgstr ""
-"A interpolação falhou, pois os dados não são estritamente monótonos "
-"crescentes em x_%1 = %2 (x_%3 anterior = %4)."
+"A interpolação falhou, pois os dados de x não são estritamente monótonos "
+"crescentes!"
 
 #: src/backend/worksheet/plots/cartesian/XYLineSimplificationCurve.cpp:69
 #, kde-format
@@ -11835,8 +11836,6 @@ msgstr "%1: definir as opções e efetuar a simplificação de linha"
 #, kde-format
 msgid "Line simplification requires at least 2 points, only %1 provided."
 msgstr ""
-"A simplificação de linhas requer pelo menos 2 pontos; apenas %1 foi "
-"fornecido."
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:120
 #, kde-format
@@ -11929,18 +11928,17 @@ msgid "%1: set options and perform the smooth"
 msgstr "%1: definir as opções e efetuar a suavização"
 
 #: src/backend/worksheet/plots/cartesian/XYSmoothCurve.cpp:115
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Number of x and y data points must be equal."
 msgid ""
 "Number of x and y data points must be equal. x has %1 points, y has %2 "
 "points."
-msgstr ""
-"O número de pontos dos dados x e y deve ser igual. x tem %1 pontos, y tem %2 "
-"pontos."
+msgstr "O número de pontos dos dados x e y deve ser igual."
 
 #: src/backend/worksheet/plots/cartesian/XYSmoothCurve.cpp:142
 #, kde-format
 msgid "Smoothing requires at least 2 points, only %1 provided."
-msgstr "A suavização requer pelo menos 2 pontos; apenas %1 foi fornecido."
+msgstr ""
 
 #: src/backend/worksheet/TextLabel.cpp:318
 #: src/backend/worksheet/TextLabel.cpp:333
@@ -12474,9 +12472,10 @@ msgid "Creates a new folder to collect sheets and other elements"
 msgstr "Cria uma nova pasta para coletar planilhas e outros elementos"
 
 #: src/frontend/ActionsManager.cpp:283
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Live Data Source..."
 msgid "From Live Data Source..."
-msgstr "Da fonte de dados ao vivo..."
+msgstr "Fonte de dados ao vivo..."
 
 #: src/frontend/ActionsManager.cpp:284
 #, kde-format
@@ -13083,14 +13082,16 @@ msgid "Template file"
 msgstr "Arquivo de modelo"
 
 #: src/frontend/CLIProcessor.cpp:264
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Disable splash screen"
 msgid "Disable splash screen (GUI mode only)."
-msgstr "Desabilitar a tela de apresentação (somente no modo gráfico)."
+msgstr "Desabilitar a tela de apresentação"
 
 #: src/frontend/CLIProcessor.cpp:265
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Start in the presenter mode"
 msgid "Start in presenter mode (GUI mode only)."
-msgstr "Iniciar no modo de apresentação (somente no modo gráfico)."
+msgstr "Iniciar no modo de apresentação"
 
 #: src/frontend/CLIProcessor.cpp:266
 #, kde-format
@@ -13370,7 +13371,8 @@ msgstr ""
 "Todos os pontos de referência disponíveis serão removidos. Deseja continuar?"
 
 #: src/frontend/datapicker/DatapickerImageView.cpp:693
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "%1: change position of selected DatapickerPoints."
 msgid "%1: change position of selected points"
 msgstr "%1: alterar a posição dos pontos selecionados."
 
@@ -13442,7 +13444,18 @@ msgid "Custom column data types, comma separated"
 msgstr "Tipos de dados de coluna personalizados, separados por vírgula"
 
 #: src/frontend/datasources/AsciiOptionsWidget.cpp:70
-#, kde-format
+#, fuzzy, kde-format
+#| msgid ""
+#| "If not empty, the number of columns must match the number of column names "
+#| "if provided and it must match the number of columns in the imported file."
+#| "<br>Data Types:<table><tr><td>%1</td><td>Integer number with 32bit size "
+#| "(−2.147.483.648 .. 2.147.483.647).</td></tr><tr><td>%2</td><td>Integer "
+#| "number with 64bit size (−9.223.372.036.854.775.808 .. "
+#| "9.223.372.036.854.775.807).</td></tr><tr><td>%3</td><td>Floating point "
+#| "number 64bit size. Resolution of around 16 digits.</td></tr><tr><td>%4</"
+#| "td><td>Datetime with the format from the datetime text box if not empty, "
+#| "otherwise automatically determined.</td></tr><tr><td>%5</td><td>A text.</"
+#| "td></tr></table>"
 msgid ""
 "If not empty, the number of columns must match the number of column names if "
 "provided and it must match the number of columns in the imported file."
@@ -13466,11 +13479,8 @@ msgstr ""
 "%3</td><td>Número de ponto flutuante com tamanho de 64 bits. Resolução de "
 "cerca de 16 dígitos.</td></tr><tr><td>%4</td><td>Data e hora com o formato "
 "da caixa de texto de data e hora, se não estiver vazia, caso contrário, será "
-"determinada automaticamente.</td></tr><tr><td>%5</td><td>Número de segundos "
-"desde 1º de janeiro de 1970 (UTC), convertido para DateTime.</td></"
-"tr><tr><td>%6</td><td>Número de intervalos de 100 nanossegundos desde 1º de "
-"janeiro de 1601 (UTC), convertido para DateTime.</td></tr><tr><td>%7</"
-"td><td>Um texto.</td></tr></table>"
+"determinada automaticamente.</td></tr><tr><td>%5</td><td>Um texto.</td></"
+"tr></table>"
 
 #: src/frontend/datasources/AsciiOptionsWidget.cpp:88
 #, kde-format
@@ -14395,7 +14405,7 @@ msgstr[1] "%1 cBytes"
 #: src/frontend/datasources/ImportFileWidget.cpp:1747
 #, kde-format
 msgid "SHA-256: %1"
-msgstr "SHA-256: %1"
+msgstr ""
 
 #: src/frontend/datasources/ImportFileWidget.cpp:1750
 #: src/frontend/datasources/ImportFileWidget.cpp:1842
@@ -15238,7 +15248,8 @@ msgid "No labels"
 msgstr "Sem legendas"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:308
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Position values"
 msgid "Position Values"
 msgstr "Valores de posição"
 
@@ -16075,31 +16086,36 @@ msgstr ""
 "controlado pela planilha vinculada."
 
 #: src/frontend/dockwidgets/ColumnDock.cpp:600
-#, kde-format
+#, fuzzy, kde-format
+#| msgid ""
+#| "Provided variable name is already reserved for a name of a constant. "
+#| "Please use another name."
 msgid ""
 "The variable name '%1' is already reserved for the constant '%1' (%2). "
 "Please use another name."
 msgstr ""
-"O nome de variável '%1' já está reservado para a constante '%1' (%2). Por "
-"favor, use outro nome."
+"O nome da variável fornecida já está reservado para o nome de uma constante. "
+"Use outro nome."
 
 #: src/frontend/dockwidgets/ColumnDock.cpp:605
-#, kde-format
+#, fuzzy, kde-format
+#| msgid ""
+#| "Provided variable name is already reserved for a name of a function. "
+#| "Please use another name."
 msgid ""
 "The variable name '%1' is already reserved for the function '%1' (%2). "
 "Please use another name."
 msgstr ""
-"O nome de variável '%1' já está reservado para a função '%1' (%2). Por "
-"favor, use outro nome."
+"O nome da variável fornecida já está reservado para o nome de uma função. "
+"Use outro nome."
 
 #: src/frontend/dockwidgets/ColumnDock.cpp:610
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "The variable name 'i' is reserved for the index of the column row."
 msgid ""
 "The variable name 'i' is reserved for the index of the column row. Please "
 "use another name."
-msgstr ""
-"O nome de variável 'i' está reservado para o índice da linha da coluna. Por "
-"favor, use outro nome."
+msgstr "O nome da variável 'i' é reservado para o índice da linha da coluna."
 
 #: src/frontend/dockwidgets/ColumnDock.cpp:613
 #, kde-format
@@ -18017,9 +18033,10 @@ msgid "Dash-dot-dot Line"
 msgstr "Linha com traço, ponto e ponto"
 
 #: src/frontend/GuiTools.cpp:132 src/frontend/GuiTools.cpp:161
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Dot Line"
 msgid "Round Dot Line"
-msgstr "Linha pontilhada arredondada"
+msgstr "Linha pontilhada"
 
 #: src/frontend/GuiTools.cpp:272
 #, kde-format
@@ -19263,9 +19280,10 @@ msgstr "Não foi possível ler o arquivo"
 #: src/frontend/PlotTemplateDialog.cpp:214
 #: src/frontend/PlotTemplateDialog.cpp:232
 #: src/frontend/PlotTemplateDialog.cpp:241
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Failed to load the selected plot template"
 msgid "Failed to load the plot template"
-msgstr "Falha ao carregar o modelo de gráfico"
+msgstr "Falha ao carregar o modelo de plotagem selecionado"
 
 #. i18n: ectx: property (placeholderText), widget (QLineEdit, leFilter)
 #: src/frontend/ProjectExplorer.cpp:71
@@ -19367,7 +19385,7 @@ msgstr[1] "Explorador de projeto: excluir %1 objetos selecionados"
 #: src/frontend/script/FloatingToolBar.cpp:31
 #, kde-format
 msgid "Drag to move the toolbar"
-msgstr "Arraste para mover a barra de ferramentas"
+msgstr ""
 
 #: src/frontend/SettingsDatasetsPage.cpp:27
 #, kde-format
@@ -19734,10 +19752,10 @@ msgid "Ask for confirmation when restarting the backend system."
 msgstr "Pede confirmação ao reiniciar o sistema de infraestrutura."
 
 #: src/frontend/SettingsScriptingPage.cpp:39
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "The selected virtual environment does not contain a pyvenv.cfg file."
 msgid "Select a virtual environment folder containing pyvenv.cfg."
-msgstr ""
-"Selecione uma pasta de ambiente virtual que contenha o arquivo pyvenv.cfg."
+msgstr "O ambiente virtual selecionado não contém um arquivo pyvenv.cfg."
 
 #: src/frontend/SettingsScriptingPage.cpp:45
 #, kde-format
@@ -19745,20 +19763,19 @@ msgid ""
 "Installation path of the Python interpreter currently running. Virtual "
 "environments using the same Python installation share this path."
 msgstr ""
-"Caminho de instalação do interpretador Python em execução no momento. "
-"Ambientes virtuais que utilizam a mesma instalação do Python compartilham "
-"esse caminho."
 
 #: src/frontend/SettingsScriptingPage.cpp:76
 #, kde-format
 msgid "%1 (Python: %2) -  Default"
-msgstr "%1 (Python: %2) -  Padrão"
+msgstr ""
 
 #: src/frontend/SettingsScriptingPage.cpp:85
-#, kde-format
+#, fuzzy, kde-format
+#| msgctxt "@title:window"
+#| msgid "Select the Virtual Environment"
 msgctxt "@title:window"
 msgid "Select the Virtual Environment Folder"
-msgstr "Selecionar a pasta do ambiente virtual"
+msgstr "Selecionar o ambiente virtual"
 
 #: src/frontend/SettingsScriptingPage.cpp:227
 #, kde-format
@@ -19766,16 +19783,17 @@ msgid ""
 "The selected environment differs from the saved one. Save and restart "
 "LabPlot for the change to take effect."
 msgstr ""
-"O ambiente selecionado difere do ambiente salvo. Salve e reinicie o LabPlot "
-"para que a alteração entre em vigor."
 
 #: src/frontend/SettingsScriptingPage.cpp:303
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "%1 (System, %2)"
 msgid "%1 (Python: %2)"
-msgstr "%1 (Python: %2)"
+msgstr "%1 (Sistema, %2)"
 
 #: src/frontend/SettingsScriptingPage.cpp:308
-#, kde-format
+#, fuzzy, kde-format
+#| msgid ""
+#| "The selected virtual environment does not contain a python executable."
 msgid "The selected virtual environment does not contain a Python executable."
 msgstr "O ambiente virtual selecionado não contém um executável do Python."
 
@@ -19786,7 +19804,10 @@ msgstr "O ambiente virtual selecionado não contém um arquivo pyvenv.cfg."
 
 #: src/frontend/SettingsScriptingPage.cpp:342
 #: src/frontend/SettingsScriptingPage.cpp:373
-#, kde-format
+#, fuzzy, kde-format
+#| msgid ""
+#| "The selected virtual environment python version does not match the "
+#| "application python version."
 msgid ""
 "The selected virtual environment Python version does not match the "
 "application Python version."
@@ -20208,22 +20229,26 @@ msgid "Invalid start value"
 msgstr "Valor inicial inválido"
 
 #: src/frontend/spreadsheet/EquidistantValuesDialog.cpp:264
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Invalid end value, must be bigger than the start value"
 msgid "Invalid end value, must be greater than the start value"
 msgstr "Valor final inválido, deve ser maior que o valor inicial"
 
 #: src/frontend/spreadsheet/EquidistantValuesDialog.cpp:307
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "The number of values to be generated must be bigger than one"
 msgid "The number of values to be generated must be greater than one"
 msgstr "O número de valores a serem gerados deve ser maior que um"
 
 #: src/frontend/spreadsheet/EquidistantValuesDialog.cpp:324
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Invalid numeric increment value, must be bigger than zero"
 msgid "Invalid numeric increment value, must be greater than zero"
 msgstr "Valor de incremento numérico inválido, deve ser maior que zero"
 
 #: src/frontend/spreadsheet/EquidistantValuesDialog.cpp:333
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Invalid Date&Time increment value, must be bigger than zero"
 msgid "Invalid Date&Time increment value, must be greater than zero"
 msgstr "Valor de incremento de data e hora inválido, deve ser maior que zero"
 
@@ -20567,9 +20592,10 @@ msgstr "Nova área de plotagem em uma folha de trabalho existente"
 #. i18n: ectx: property (text), widget (QRadioButton, rbPlotPlacementNewWorksheet)
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:1341
 #: src/frontend/ui/spreadsheet/plotdatawidget.ui:202
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "New Plot Areas in a New Worksheet"
 msgid "New Plot Area in a New Worksheet"
-msgstr "Nova área de plotagem em uma nova folha de trabalho"
+msgstr "Novas áreas de plotagem em uma nova folha de trabalho"
 
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:1348
 #, kde-format
@@ -21029,9 +21055,10 @@ msgid "Column Statistics..."
 msgstr "Estatísticas de coluna..."
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:392
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Column Statistics Spreadsheet"
 msgid "Columns Statistics Spreadsheet"
-msgstr "Colunas de estatísticas da planilha"
+msgstr "Planilha de estatísticas de colunas"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:398
 #, kde-format
@@ -22377,7 +22404,8 @@ msgstr "Imagem:"
 
 #. i18n: ectx: property (text), widget (QCheckBox, cbFileEmbedd)
 #: src/frontend/ui/datapickerimagewidget.ui:701
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Embedd"
 msgid "Embed"
 msgstr "Embutido"
 
@@ -25046,9 +25074,10 @@ msgstr "Tópicos"
 
 #. i18n: ectx: property (text), widget (QPushButton, bWillUpdateNow)
 #: src/frontend/ui/dockwidgets/livedatadock.ui:344
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Update Will Message"
 msgid "Update Message"
-msgstr "Atualizar mensagem"
+msgstr "Atualizar mensagem de testamento"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, cbReadingType)
 #: src/frontend/ui/dockwidgets/livedatadock.ui:371
@@ -26927,21 +26956,24 @@ msgstr "Salvamento automático:"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, chkCompressed)
 #: src/frontend/ui/settingsgeneralpage.ui:273
-#, kde-format
+#, fuzzy, kde-format
+#| msgid ""
+#| "<html><head/><body><p>Save projects in a compatible format that can be "
+#| "opened in LabPlot versions older than 2.9.</p></body></html>"
 msgid ""
 "<html><head/><body><p>Save projects in a uncompressed xml format that can be "
 "opened in LabPlot versions older than 2.9 and are useful for version "
 "controlled projects</p></body></html>"
 msgstr ""
-"<html><head/><body><p>Salva projetos em um formato XML descompactado que "
-"pode ser aberto em versões do LabPlot anteriores à 2.9 e é útil para "
-"projetos controlados por versão</p></body></html>"
+"<html><head/><body><p>Salva projetos em um formato compatível que possa ser "
+"aberto em versões do LabPlot anteriores à 2.9.</p></body></html>"
 
 #. i18n: ectx: property (text), widget (QCheckBox, chkCompressed)
 #: src/frontend/ui/settingsgeneralpage.ui:276
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Save in compatible format"
 msgid "Save in compressed format"
-msgstr "Salvar em formato comprimido"
+msgstr "Salvar em formato compatível"
 
 #. i18n: ectx: property (text), widget (QLabel, lTracing)
 #: src/frontend/ui/settingsgeneralpage.ui:283
@@ -27377,9 +27409,10 @@ msgstr "Criar gráfico para os dados originais"
 
 #. i18n: ectx: property (text), widget (QRadioButton, rbPlotPlacementExistingWorksheet)
 #: src/frontend/ui/spreadsheet/plotdatawidget.ui:229
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "New Plot Area in an Existing Worksheet"
 msgid "&New Plot Area in an Existing Worksheet"
-msgstr "&Nova área de plotagem em uma folha de trabalho existente"
+msgstr "Nova área de plotagem em uma folha de trabalho existente"
 
 #. i18n: ectx: property (text), widget (QRadioButton, rbPlotPlacementNewWorksheets)
 #: src/frontend/ui/spreadsheet/plotdatawidget.ui:236
@@ -28278,9 +28311,10 @@ msgid "Search/Filter text"
 msgstr "Texto de pesquisa/filtro"
 
 #: src/frontend/widgets/TreeViewComboBox.cpp:62
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Clea&r Selection"
 msgid "Clear selection"
-msgstr "Limpar seleção"
+msgstr "Limpa&r seleção"
 
 #: src/frontend/widgets/TreeViewComboBox.cpp:421
 #, kde-format
@@ -28676,78 +28710,119 @@ msgstr "processo do convert falhou, código de saída ="
 msgid "Unable to open file:"
 msgstr "Não foi possível abrir o arquivo:"
 
-#~| msgid "Failed to execute Python script."
-#~ msgid "Failed to get Python %1 stream."
-#~ msgstr "Falha ao obter o fluxo do Python %1."
+#~ msgctxt "NAME OF TRANSLATORS"
+#~ msgid "Your names"
+#~ msgstr "André Marcelo Alvarenga, Marcus Gama, Elton Carvalho"
 
-#~| msgid "Failed to restore Python output."
-#~ msgid "Failed to get write method from Python logger."
-#~ msgstr "Falha ao obter o método de escrita do logger do Python."
+#~ msgctxt "EMAIL OF TRANSLATORS"
+#~ msgid "Your emails"
+#~ msgstr "alvarenga@kde.org, marcus.gama@kde.org, elton.carvalho@ufrn.br"
 
-#~| msgid "Failed to restore Python output."
-#~ msgid "Failed to set write method on Python %1."
-#~ msgstr "Falha ao definir o método de escrita no Python %1."
+#~ msgid "Device at end"
+#~ msgstr "Dispositivo chegou ao fim"
 
-#~ msgid "Select the path to a Python virtual environment."
-#~ msgstr "Selecione o caminho para um ambiente virtual Python."
+#~ msgid "Not enough rows selected. Increase number of rows."
+#~ msgstr "Não há linhas suficientes selecionadas. Aumente o número de linhas."
 
-#~ msgid "System Default"
-#~ msgstr "Padrão do sistema"
+#~ msgid "Unable to open device"
+#~ msgstr "Não foi possível abrir o dispositivo"
 
-#~ msgid "Script Toolbar"
-#~ msgstr "Barra de ferramentas de script"
+#~ msgid "No new line detected"
+#~ msgstr "Nova linha detectada"
+
+#~ msgid "Unable to determine the separator"
+#~ msgstr "Não foi possível determinar o separador"
+
+#~ msgid "Invalid number of data columns"
+#~ msgstr "Número inválido de colunas de dados"
+
+#~ msgid "Invalid number of column names"
+#~ msgstr "Número inválido de nomes de colunas"
+
+#~ msgid "Matrix: Unsupported column mode"
+#~ msgstr "Matriz: Modo de coluna não suportado"
+
+#~ msgid "Insufficient memory (RAM)"
+#~ msgstr "Memória (RAM) insuficiente"
+
+#~ msgid "Unable to parse header"
+#~ msgstr "Não foi possível analisar o cabeçalho"
+
+#~ msgid "Unsupported data source"
+#~ msgstr "Fonte de dados não suportada"
+
+#~ msgid "Live: No column separator selected"
+#~ msgstr "Ao vivo: Nenhum separador de coluna selecionado"
+
+#~ msgid "Live: No column modes set"
+#~ msgstr "Ao vivo: Nenhum modo de coluna definido"
+
+#~ msgid "Datetime column found, but no Datetime format provided"
+#~ msgstr ""
+#~ "Coluna de data e hora encontrada, mas nenhum formato de data e hora "
+#~ "fornecido"
+
+#~ msgid "Header reading from device not allowed"
+#~ msgstr "Leitura de cabeçalho do dispositivo não permitida"
+
+#~ msgid "Separator detection not allowed"
+#~ msgstr "Detecção de separador não permitida"
+
+#~ msgid "Invalid separator"
+#~ msgstr "Separador inválido"
+
+#~ msgid "Serial device must be initialized before reading data from it"
+#~ msgstr ""
+#~ "O dispositivo serial deve ser inicializado antes da leitura dos dados dele"
+
+#~ msgid "Wrong end column. Is it smaller than start column?"
+#~ msgstr "Coluna final errada. Ela é menor que a coluna inicial?"
+
+#~ msgid "Wrong end row. Is it smaller than start row?"
+#~ msgstr "Linha final errada. É menor que a linha inicial?"
+
+#~ msgid "No data destination set"
+#~ msgstr "Nenhum destino de dados definido"
+
+#~ msgid "No columns"
+#~ msgstr "Nenhuma coluna"
 
 #~ msgid ""
-#~ "Couldn't open the examples collections file %1. Please check your "
-#~ "installation."
+#~ "Unable to determine column modes. Check if they are correctly written"
 #~ msgstr ""
-#~ "Não foi possível abrir o arquivo de coleções de exemplos %1. Verifique "
-#~ "sua instalação."
+#~ "Não foi possível determinar os modos das colunas. Verifique se estão "
+#~ "escritos corretamente."
 
-#~ msgid "Not sufficient weight data points provided!"
-#~ msgstr "Não foram fornecidos pontos de dados de ponderação suficientes!"
+#~ msgid "UTF16 encoding is not supported"
+#~ msgstr "A codificação UTF16 não é suportada"
 
-#~ msgid "Interpolation status: %1"
-#~ msgstr "Status de interpolação: %1"
-
-#~ msgid "Method for detecting changepoints."
-#~ msgstr "Método para detectar pontos de mudança."
-
-#~ msgid "Open a project file."
-#~ msgstr "Abre um arquivo de projeto."
-
-#~ msgid "No templates found."
-#~ msgstr "Nenhum modelo encontrado."
-
-#~ msgid "XML error: No cartesianPlot found"
-#~ msgstr "Erro XML: Nenhum cartesianPlot encontrado"
-
-#~ msgid "Padding Mode:"
-#~ msgstr "Modo de preenchimento:"
-
-#~ msgid "Polynom Order:"
-#~ msgstr "Ordem dos polinômios:"
-
-#~ msgid "Script Editor"
-#~ msgstr "Editor de script"
+#~ msgid "Unhandled case"
+#~ msgstr "Caso não tratado"
 
 #~ msgid "%1: set linking"
 #~ msgstr "%1: definir vinculação"
 
+#~ msgid "Data Reduction"
+#~ msgstr "Redução de dados"
+
 #~ msgid ""
-#~ "Enable linking to synchronize the number of rows with another spreadsheet"
+#~ "Add a new xy-curve that is defined as a function of other xy-curves "
+#~ "(scaled, shifted, etc.)"
 #~ msgstr ""
-#~ "Habilita a vinculação para sincronizar o número de linhas com outra "
-#~ "planilha"
+#~ "Adiciona uma nova curva xy que seja definida como uma função de outras "
+#~ "curvas xy (escalonadas, deslocadas, etc.)"
 
-#~ msgid "Linking"
-#~ msgstr "Vinculação"
+#~ msgid "Inverse exponential"
+#~ msgstr "Exponencial inversa"
 
-#~ msgid "%1: simplify '%2'"
-#~ msgstr "%1: simplifica '%2'"
+#~ msgid "%1: reduce '%2'"
+#~ msgstr "%1: reduzir '%2'"
 
-#~ msgid "%1: add line simplification curve"
-#~ msgstr "%1: adicionar curva de simplificação de linha"
+#~ msgid "Reduction of '%1'"
+#~ msgstr "Redução de '%1'"
+
+#~ msgid "%1: add data reduction curve"
+#~ msgstr "%1: adicionar curva de redução de dados"
 
 #~ msgid "%1: differentiate '%2'"
 #~ msgstr "%1: diferenciar '%2'"
@@ -28773,12 +28848,6 @@ msgstr "Não foi possível abrir o arquivo:"
 #~ msgid "%1: add smoothing curve"
 #~ msgstr "%1: adicionar curva de suavização"
 
-#~ msgid "%1: baseline correction for '%2'"
-#~ msgstr "%1: correção de linha base para '%2'"
-
-#~ msgid "%1: add baseline correction curve"
-#~ msgstr "%1: adicionar curva de correção de linha base"
-
 #~ msgid "%1: fit to '%2'"
 #~ msgstr "%1: ajustar a '%2'"
 
@@ -28797,69 +28866,11 @@ msgstr "Não foi possível abrir o arquivo:"
 #~ msgid "%1: add function curve"
 #~ msgstr "%1: adicionar curva de função"
 
-#~ msgid "The data are randomly distributed"
-#~ msgstr "Os dados estão distribuídos aleatoriamente"
+#~ msgid "%1: set options and perform the data reduction"
+#~ msgstr "%1: definir as opções e efetuar a redução de dados"
 
-#~ msgid "The data show clustering (too few runs)"
-#~ msgstr "Os dados mostram agrupamento (poucas execuções)"
-
-#~ msgid "The data show excessive alternation (too many runs)"
-#~ msgstr "Os dados mostram alternância excessiva (muitas execuções)"
-
-#~ msgid "Expected Runs"
-#~ msgstr "Execuções esperadas"
-
-#~ msgid "Effective Sample Size"
-#~ msgstr "Tamanho efetivo da amostra"
-
-#~ msgid ""
-#~ "At the significance level %1, the population mean is not significantly "
-#~ "different from %2. Fail to reject the null hypothesis."
-#~ msgstr ""
-#~ "No nível de significância %1, a média populacional não é "
-#~ "significativamente diferente de %2. Não é possível rejeitar a hipótese "
-#~ "nula."
-
-#~ msgid ""
-#~ "At the significance level %1, the population means are not significantly "
-#~ "different. Fail to reject the null Hypothesis"
-#~ msgstr ""
-#~ "No nível de significância %1, as médias populacionais não são "
-#~ "significativamente diferentes. Não é possível rejeitar a hipótese nula."
-
-#~ msgid ""
-#~ "At the significance level %1, the observed frequencies follow the "
-#~ "expected frequency distribution. Fail to reject the null Hypothesis"
-#~ msgstr ""
-#~ "No nível de significância %1, as frequências observadas seguem a "
-#~ "distribuição de frequências esperada. Não é possível rejeitar a hipótese "
-#~ "nula."
-
-#~ msgid ""
-#~ "At the significance level %1, both categorical variables are independent. "
-#~ "Fail to reject the null Hypothesis"
-#~ msgstr ""
-#~ "No nível de significância %1, ambas as variáveis categóricas são "
-#~ "independentes. Falha ao rejeitar a hipótese nula."
-
-#~ msgid ""
-#~ "At the significance level %1, the data show excessive alternation (too "
-#~ "many runs). Reject the null hypothesis."
-#~ msgstr ""
-#~ "Ao nível de significância %1, os dados mostram alternância excessiva "
-#~ "(muitas execuções). Rejeita-se a hipótese nula."
-
-#~ msgid "Update Now"
-#~ msgstr "Atualizar agora"
-
-#~ msgid "%1: cut selected cells"
-#~ msgstr "%1: recortar as células selecionadas"
-
-#~ msgid "No negative monotonic trend exists"
-#~ msgstr "Não existe uma tendência monotônica negativa"
-
-#~ msgid "No positive monotonic trend exists"
-#~ msgstr "Não existe uma tendência monotônica positiva"
+#~ msgid "Not sufficient weight data points provided!"
+#~ msgstr "Não foram fornecidos pontos de dados de ponderação suficientes!"
 
 #~ msgid "%1: toggle clipping"
 #~ msgstr "%1: alternar o recorte"
@@ -28869,61 +28880,6 @@ msgstr "Não foi possível abrir o arquivo:"
 
 #~ msgid "Datatype not found: %1"
 #~ msgstr "Tipo de dados não encontrado: %1"
-
-#~ msgid "Column Header"
-#~ msgstr "Cabeçalho da coluna"
-
-#~ msgid ""
-#~ "Add a new xy-curve that is defined as a function of other xy-curves "
-#~ "(scaled, shifted, etc.)"
-#~ msgstr ""
-#~ "Adiciona uma nova curva xy que seja definida como uma função de outras "
-#~ "curvas xy (escalonadas, deslocadas, etc.)"
-
-#~ msgid "Inverse exponential"
-#~ msgstr "Exponencial inversa"
-
-#~ msgid "Simplify Line"
-#~ msgstr "Simplificar linha"
-
-#~ msgid "Custom column"
-#~ msgstr "Coluna personalizada"
-
-#~ msgid "Column labels"
-#~ msgstr "Legendas personalizadas"
-
-#~ msgid "%1: fill column with function values"
-#~ msgid_plural "%1: fill columns with function values"
-#~ msgstr[0] "%1: preencher a coluna com os valores da função"
-#~ msgstr[1] "%1: preencher as colunas com os valores da função"
-
-#~ msgid "Labels:"
-#~ msgstr "Legendas:"
-
-#~ msgid "Data Reduction"
-#~ msgstr "Redução de dados"
-
-#~ msgid "%1: reduce '%2'"
-#~ msgstr "%1: reduzir '%2'"
-
-#~ msgid "Reduction of '%1'"
-#~ msgstr "Redução de '%1'"
-
-#~ msgid "%1: add data reduction curve"
-#~ msgstr "%1: adicionar curva de redução de dados"
-
-#~ msgid "%1: set options and perform the data reduction"
-#~ msgstr "%1: definir as opções e efetuar a redução de dados"
-
-#~ msgid "Data reduction status: %1"
-#~ msgstr "Status de redução de dados: %1"
-
-#~ msgctxt "@title:window"
-#~ msgid "Properties: Data Reduction"
-#~ msgstr "Propriedades: Redução de dados"
-
-#~ msgid "Reduce Data"
-#~ msgstr "Reduzir dados"
 
 #~ msgid ""
 #~ "For 'C Format', a period is used for the decimal point character and "
@@ -29013,6 +28969,173 @@ msgstr "Não foi possível abrir o arquivo:"
 #~ "table><br><br>Exemplos são:<table><tr><td>dd.MM.aaaa</td><td>20.07.1969</"
 #~ "td></tr><tr><td>ddd MMMM d aa</td><td>Domingo, 20 de julho de 69</td></"
 #~ "tr><tr><td>'O dia é' dddd</td><td>O dia é Domingo</td></tr></table>"
+
+#~ msgid "Custom column"
+#~ msgstr "Coluna personalizada"
+
+#~ msgid "Column labels"
+#~ msgstr "Legendas personalizadas"
+
+#~ msgid ""
+#~ "Enable linking to synchronize the number of rows with another spreadsheet"
+#~ msgstr ""
+#~ "Habilita a vinculação para sincronizar o número de linhas com outra "
+#~ "planilha"
+
+#~ msgid "Data reduction status: %1"
+#~ msgstr "Status de redução de dados: %1"
+
+#~ msgid "Interpolation status: %1"
+#~ msgstr "Status de interpolação: %1"
+
+#~ msgid ""
+#~ "Couldn't open the examples collections file %1. Please check your "
+#~ "installation."
+#~ msgstr ""
+#~ "Não foi possível abrir o arquivo de coleções de exemplos %1. Verifique "
+#~ "sua instalação."
+
+#~ msgctxt "@title:window"
+#~ msgid "Properties: Data Reduction"
+#~ msgstr "Propriedades: Redução de dados"
+
+#~ msgid "Open a project file."
+#~ msgstr "Abre um arquivo de projeto."
+
+#~ msgid "Restart Backend"
+#~ msgstr "Reiniciar infraestrutura"
+
+#~ msgid "No templates found."
+#~ msgstr "Nenhum modelo encontrado."
+
+#~ msgid "XML error: No cartesianPlot found"
+#~ msgstr "Erro XML: Nenhum cartesianPlot encontrado"
+
+#~ msgid "%1: fill column with function values"
+#~ msgid_plural "%1: fill columns with function values"
+#~ msgstr[0] "%1: preencher a coluna com os valores da função"
+#~ msgstr[1] "%1: preencher as colunas com os valores da função"
+
+#~ msgid "Reduce Data"
+#~ msgstr "Reduzir dados"
+
+#~ msgid "%1: cut selected cells"
+#~ msgstr "%1: recortar as células selecionadas"
+
+#~ msgid "Labels:"
+#~ msgstr "Legendas:"
+
+#~ msgid "Update Now"
+#~ msgstr "Atualizar agora"
+
+#~ msgid "Column Header"
+#~ msgstr "Cabeçalho da coluna"
+
+#~ msgid "Linking"
+#~ msgstr "Vinculação"
+
+#~ msgid "Padding Mode:"
+#~ msgstr "Modo de preenchimento:"
+
+#~ msgid "Polynom Order:"
+#~ msgstr "Ordem dos polinômios:"
+
+#~ msgid "Compatibility:"
+#~ msgstr "Compatibilidade:"
+
+#~ msgid "&New Plot Area in an existing Worksheet"
+#~ msgstr "&Nova área de plotagem em uma folha de trabalho existente"
+
+#~ msgid "New Plot Area in a new Worksheet"
+#~ msgstr "Nova área de plotagem em uma nova folha de trabalho"
+
+#~ msgid "Script Toolbar"
+#~ msgstr "Barra de ferramentas de script"
+
+#~ msgid "Select the path to a python virtual environment."
+#~ msgstr "Selecione o caminho para um ambiente virtual Python."
+
+#~ msgid "System Default"
+#~ msgstr "Padrão do sistema"
+
+#~ msgid "Method for detecting changepoints."
+#~ msgstr "Método para detectar pontos de mudança."
+
+#~ msgid "Script Editor"
+#~ msgstr "Editor de script"
+
+#~ msgid "%1: simplify '%2'"
+#~ msgstr "%1: simplifica '%2'"
+
+#~ msgid "%1: add line simplification curve"
+#~ msgstr "%1: adicionar curva de simplificação de linha"
+
+#~ msgid "%1: baseline correction for '%2'"
+#~ msgstr "%1: correção de linha base para '%2'"
+
+#~ msgid "%1: add baseline correction curve"
+#~ msgstr "%1: adicionar curva de correção de linha base"
+
+#~ msgid "The data are randomly distributed"
+#~ msgstr "Os dados estão distribuídos aleatoriamente"
+
+#~ msgid "The data show clustering (too few runs)"
+#~ msgstr "Os dados mostram agrupamento (poucas execuções)"
+
+#~ msgid "The data show excessive alternation (too many runs)"
+#~ msgstr "Os dados mostram alternância excessiva (muitas execuções)"
+
+#~ msgid "Expected Runs"
+#~ msgstr "Execuções esperadas"
+
+#~ msgid "Effective Sample Size"
+#~ msgstr "Tamanho efetivo da amostra"
+
+#~ msgid ""
+#~ "At the significance level %1, the population mean is not significantly "
+#~ "different from %2. Fail to reject the null hypothesis."
+#~ msgstr ""
+#~ "No nível de significância %1, a média populacional não é "
+#~ "significativamente diferente de %2. Não é possível rejeitar a hipótese "
+#~ "nula."
+
+#~ msgid ""
+#~ "At the significance level %1, the population means are not significantly "
+#~ "different. Fail to reject the null Hypothesis"
+#~ msgstr ""
+#~ "No nível de significância %1, as médias populacionais não são "
+#~ "significativamente diferentes. Não é possível rejeitar a hipótese nula."
+
+#~ msgid ""
+#~ "At the significance level %1, the observed frequencies follow the "
+#~ "expected frequency distribution. Fail to reject the null Hypothesis"
+#~ msgstr ""
+#~ "No nível de significância %1, as frequências observadas seguem a "
+#~ "distribuição de frequências esperada. Não é possível rejeitar a hipótese "
+#~ "nula."
+
+#~ msgid ""
+#~ "At the significance level %1, both categorical variables are independent. "
+#~ "Fail to reject the null Hypothesis"
+#~ msgstr ""
+#~ "No nível de significância %1, ambas as variáveis categóricas são "
+#~ "independentes. Falha ao rejeitar a hipótese nula."
+
+#~ msgid ""
+#~ "At the significance level %1, the data show excessive alternation (too "
+#~ "many runs). Reject the null hypothesis."
+#~ msgstr ""
+#~ "Ao nível de significância %1, os dados mostram alternância excessiva "
+#~ "(muitas execuções). Rejeita-se a hipótese nula."
+
+#~ msgid "No negative monotonic trend exists"
+#~ msgstr "Não existe uma tendência monotônica negativa"
+
+#~ msgid "No positive monotonic trend exists"
+#~ msgstr "Não existe uma tendência monotônica positiva"
+
+#~ msgid "Simplify Line"
+#~ msgstr "Simplificar linha"
 
 #~ msgid "One-Way ANOVA Test Statistics"
 #~ msgstr "Estatísticas do teste ANOVA de uma via"
@@ -29105,98 +29228,6 @@ msgstr "Não foi possível abrir o arquivo:"
 
 #~ msgid "Column '%1' must be of type integer."
 #~ msgstr "A coluna '%1' deve ser do tipo inteiro."
-
-#~ msgctxt "NAME OF TRANSLATORS"
-#~ msgid "Your names"
-#~ msgstr "André Marcelo Alvarenga, Marcus Gama"
-
-#~ msgctxt "EMAIL OF TRANSLATORS"
-#~ msgid "Your emails"
-#~ msgstr "alvarenga@kde.org, marcus.gama@kde.org"
-
-#~ msgid "Device at end"
-#~ msgstr "Dispositivo chegou ao fim"
-
-#~ msgid "Not enough rows selected. Increase number of rows."
-#~ msgstr "Não há linhas suficientes selecionadas. Aumente o número de linhas."
-
-#~ msgid "Unable to open device"
-#~ msgstr "Não foi possível abrir o dispositivo"
-
-#~ msgid "No new line detected"
-#~ msgstr "Nova linha detectada"
-
-#~ msgid "Unable to determine the separator"
-#~ msgstr "Não foi possível determinar o separador"
-
-#~ msgid "Invalid number of data columns"
-#~ msgstr "Número inválido de colunas de dados"
-
-#~ msgid "Invalid number of column names"
-#~ msgstr "Número inválido de nomes de colunas"
-
-#~ msgid "Matrix: Unsupported column mode"
-#~ msgstr "Matriz: Modo de coluna não suportado"
-
-#~ msgid "Insufficient memory (RAM)"
-#~ msgstr "Memória (RAM) insuficiente"
-
-#~ msgid "Unable to parse header"
-#~ msgstr "Não foi possível analisar o cabeçalho"
-
-#~ msgid "Unsupported data source"
-#~ msgstr "Fonte de dados não suportada"
-
-#~ msgid "Live: No column separator selected"
-#~ msgstr "Ao vivo: Nenhum separador de coluna selecionado"
-
-#~ msgid "Live: No column modes set"
-#~ msgstr "Ao vivo: Nenhum modo de coluna definido"
-
-#~ msgid "Datetime column found, but no Datetime format provided"
-#~ msgstr ""
-#~ "Coluna de data e hora encontrada, mas nenhum formato de data e hora "
-#~ "fornecido"
-
-#~ msgid "Header reading from device not allowed"
-#~ msgstr "Leitura de cabeçalho do dispositivo não permitida"
-
-#~ msgid "Separator detection not allowed"
-#~ msgstr "Detecção de separador não permitida"
-
-#~ msgid "Serial device must be initialized before reading data from it"
-#~ msgstr ""
-#~ "O dispositivo serial deve ser inicializado antes da leitura dos dados dele"
-
-#~ msgid "Wrong end column. Is it smaller than start column?"
-#~ msgstr "Coluna final errada. Ela é menor que a coluna inicial?"
-
-#~ msgid "Wrong end row. Is it smaller than start row?"
-#~ msgstr "Linha final errada. É menor que a linha inicial?"
-
-#~ msgid "No data destination set"
-#~ msgstr "Nenhum destino de dados definido"
-
-#~ msgid "No columns"
-#~ msgstr "Nenhuma coluna"
-
-#~ msgid ""
-#~ "Unable to determine column modes. Check if they are correctly written"
-#~ msgstr ""
-#~ "Não foi possível determinar os modos das colunas. Verifique se estão "
-#~ "escritos corretamente."
-
-#~ msgid "UTF16 encoding is not supported"
-#~ msgstr "A codificação UTF16 não é suportada"
-
-#~ msgid "Unhandled case"
-#~ msgstr "Caso não tratado"
-
-#~ msgid "Restart Backend"
-#~ msgstr "Reiniciar infraestrutura"
-
-#~ msgid "Compatibility:"
-#~ msgstr "Compatibilidade:"
 
 #, fuzzy
 #~| msgid "Apply"
@@ -29373,11 +29404,6 @@ msgstr "Não foi possível abrir o arquivo:"
 
 #~ msgid "Value %1"
 #~ msgstr "Valor %1"
-
-#, fuzzy
-#~| msgid "Failed to open"
-#~ msgid "Failed to prepare device/file: %1"
-#~ msgstr "Falha ao abrir"
 
 #, fuzzy
 #~| msgid "Continuity"

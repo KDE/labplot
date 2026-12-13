@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: labplot\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-10 00:57+0000\n"
+"POT-Creation-Date: 2026-12-13 03:40+0000\n"
 "PO-Revision-Date: 2025-02-09 08:30+0100\n"
 "Last-Translator: Łukasz Wojniłowicz <lukasz.wojnilowicz@gmail.com>\n"
 "Language-Team: Polish <kde-i18n-doc@kde.org>\n"
@@ -551,9 +551,9 @@ msgstr "%1: ustaw losowe wartości"
 
 #: src/backend/core/column/Column.cpp:1108
 #, fuzzy, kde-format
-#| msgid "CLI Path:"
+#| msgid "Ratio: %1"
 msgid "Path: %1"
-msgstr "Ścieżka wiersza poleceń:"
+msgstr "Stosunek: %1"
 
 #: src/backend/core/column/Column.cpp:1109
 #: src/frontend/datasources/ImportFileWidget.cpp:1741
@@ -604,7 +604,7 @@ msgstr "Używany w"
 #: src/backend/core/column/Column.cpp:1192
 #: src/backend/spreadsheet/Spreadsheet.cpp:270
 #, fuzzy, kde-format
-#| msgid "Save  Calculations:"
+#| msgid "Save Calculations:"
 msgid "Used in Spreadsheet Calculations:"
 msgstr "Zapisz obliczenia:"
 
@@ -2249,16 +2249,16 @@ msgstr "Wersja:"
 
 #: src/backend/datasources/filters/ParquetFilter.cpp:74
 #, fuzzy, kde-format
-#| msgid "Created: %1"
+#| msgid "Created:"
 msgid "Created by: %1"
-msgstr "Utworzony: %1"
+msgstr "Utworzony:"
 
 #: src/backend/datasources/filters/ParquetFilter.cpp:78
 #: src/backend/datasources/filters/ParquetFilter.cpp:101
 #, fuzzy, kde-format
-#| msgid "Number of rows:"
+#| msgid "Number of groups: %1"
 msgid "Number of rows: %1"
-msgstr "Liczba wierszy:"
+msgstr "Liczba grup: %1"
 
 #: src/backend/datasources/filters/ParquetFilter.cpp:80
 #, fuzzy, kde-format
@@ -2278,10 +2278,9 @@ msgid "Number of record batches: %1"
 msgstr "Liczba rekordów: %1"
 
 #: src/backend/datasources/filters/ParquetFilter.cpp:99
-#, fuzzy, kde-format
-#| msgid "Format type:"
+#, kde-format
 msgid "Format: Apache ORC"
-msgstr "Rodzaj formatu:"
+msgstr ""
 
 #: src/backend/datasources/filters/ParquetFilter.cpp:103
 #, fuzzy, kde-format
@@ -6738,9 +6737,9 @@ msgstr "%1: ustaw czcionkę tekstu"
 
 #: src/backend/note/Note.cpp:168
 #, fuzzy, kde-format
-#| msgid "%1: set author"
+#| msgid "%1: set image"
 msgid "%1: set mode"
-msgstr "%1: ustaw autora"
+msgstr "%1: ustaw obraz"
 
 #: src/backend/note/Note.cpp:213
 #, kde-format
@@ -7750,9 +7749,10 @@ msgstr "Nie udało się przetworzyć pliku."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:276
 #: src/backend/script/python/PythonScriptRuntime.cpp:284
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Failed to load the selected plot template"
 msgid "Failed to read the embedded Python interpreter path."
-msgstr ""
+msgstr "Nie udało się wczytać zaznaczonego wzorca wykresu"
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:292
 #, kde-format
@@ -7775,22 +7775,20 @@ msgid ""
 msgstr ""
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:461
-#, fuzzy, kde-format
-#| msgid "Failed to initialize %1."
+#, kde-format
 msgid "Failed to create Python logger object for output redirection."
-msgstr "Nie udało się przygotować %1."
+msgstr ""
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:470
 #, fuzzy, kde-format
-#| msgid "Failed to initialize %1."
+#| msgid "Failed to connect to the database '%1'."
 msgid "Failed to redirect Python stream %1."
-msgstr "Nie udało się przygotować %1."
+msgstr "Nie udało się połączyć z bazą danych '%1'."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:503
-#, fuzzy, kde-format
-#| msgid "Filter not initialized"
+#, kde-format
 msgid "Cannot redirect output: Python interpreter is not initialized."
-msgstr "Nie przygotowano filtra"
+msgstr ""
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:505
 #, kde-format
@@ -7799,10 +7797,9 @@ msgid ""
 msgstr ""
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:561
-#, fuzzy, kde-format
-#| msgid "Filter not initialized"
+#, kde-format
 msgid "Python interpreter is not initialized."
-msgstr "Nie przygotowano filtra"
+msgstr ""
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:563
 #, kde-format
@@ -7811,9 +7808,9 @@ msgstr ""
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:571
 #, fuzzy, kde-format
-#| msgid "Failed to open the file."
+#| msgid "Failed to execute the query for the preview"
 msgid "Failed to create execution context for Python script."
-msgstr "Nie udało się otworzyć pliku."
+msgstr "Nie udało się wykonać zapytania dla podglądu"
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:578
 #, fuzzy, kde-format
@@ -7823,9 +7820,9 @@ msgstr "Nie udało się utworzyć katalogu %1 do zapisania zestawu danych."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:587
 #, fuzzy, kde-format
-#| msgid "Failed to initialize %1."
+#| msgid "Failed to execute the query"
 msgid "Failed to redirect Python output."
-msgstr "Nie udało się przygotować %1."
+msgstr "Nie udało się wykonać zapytania"
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:604
 #, fuzzy, kde-format
@@ -7835,15 +7832,15 @@ msgstr "Nie udało się otworzyć pliku."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:623
 #, fuzzy, kde-format
-#| msgid "Failed to open the file."
+#| msgid "Failed to execute the query"
 msgid "Failed to execute Python script."
-msgstr "Nie udało się otworzyć pliku."
+msgstr "Nie udało się wykonać zapytania"
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:634
 #, fuzzy, kde-format
-#| msgid "Failed to initialize %1."
+#| msgid "Failed to parse the file."
 msgid "Failed to restore Python output."
-msgstr "Nie udało się przygotować %1."
+msgstr "Nie udało się przetworzyć pliku."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:642
 #, fuzzy, kde-format
@@ -7852,10 +7849,9 @@ msgid "Failed to fetch Python variables."
 msgstr "Nie udało się otworzyć pliku."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:667
-#, fuzzy, kde-format
-#| msgid "Failed to parse the file."
+#, kde-format
 msgid "Failed to import pylabplot module: %1"
-msgstr "Nie udało się przetworzyć pliku."
+msgstr ""
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:676
 #, fuzzy, kde-format
@@ -7864,16 +7860,14 @@ msgid "Failed to import pylabplot module (no Python error available)."
 msgstr "Nie udało wstawić wartości w tabeli."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:685
-#, fuzzy, kde-format
-#| msgid "Failed to open the file."
+#, kde-format
 msgid "Failed to get shiboken type for PythonLogger."
-msgstr "Nie udało się otworzyć pliku."
+msgstr ""
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:697
-#, fuzzy, kde-format
-#| msgid "Filter not initialized"
+#, kde-format
 msgid "Cannot convert to Python object: interpreter not initialized."
-msgstr "Nie przygotowano filtra"
+msgstr ""
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:699
 #, kde-format
@@ -7882,15 +7876,14 @@ msgstr ""
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:707
 #, fuzzy, kde-format
-#| msgid "Failed to initialize %1."
+#| msgid "Failed to open project"
 msgid "Failed to get Python type for logger object."
-msgstr "Nie udało się przygotować %1."
+msgstr "Nie udało się otworzyć projektu"
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:715
-#, fuzzy, kde-format
-#| msgid "Failed to create the directory %1 to save the dataset."
+#, kde-format
 msgid "Failed to create Python wrapper for logger object."
-msgstr "Nie udało się utworzyć katalogu %1 do zapisania zestawu danych."
+msgstr ""
 
 #: src/backend/script/Script.cpp:81
 #, kde-format
@@ -7905,9 +7898,9 @@ msgstr "Plik tekstowy (*.txt)"
 
 #: src/backend/script/Script.cpp:187 src/backend/script/Script.cpp:393
 #, fuzzy, kde-format
-#| msgid "no matrix element found"
+#| msgid "no note element found"
 msgid "no script element found"
-msgstr "nie znaleziono elementu macierzy"
+msgstr "nie znaleziono elementu notatki"
 
 #: src/backend/script/Script.cpp:195
 #, fuzzy, kde-format
@@ -7999,16 +7992,14 @@ msgid "%1: mask rows with missing values"
 msgstr "%1: wypełnij wiersze, gdzie brakuje wartości"
 
 #: src/backend/spreadsheet/Spreadsheet.cpp:483
-#, fuzzy, kde-format
-#| msgid "%1: change comment"
+#, kde-format
 msgid "%1: toggle comments header"
-msgstr "%1: zmień komentarz"
+msgstr ""
 
 #: src/backend/spreadsheet/Spreadsheet.cpp:491
-#, fuzzy, kde-format
-#| msgid "Unable to parse header"
+#, kde-format
 msgid "%1: toggle sparklines header"
-msgstr "Nie udało się przetworzyć nagłówka"
+msgstr ""
 
 #: src/backend/spreadsheet/Spreadsheet.cpp:554
 #: src/backend/spreadsheet/Spreadsheet.cpp:556
@@ -8306,10 +8297,9 @@ msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:321
 #: src/backend/statistics/HypothesisTest.cpp:327
-#, fuzzy, kde-format
-#| msgid "Iterative process is out of control"
+#, kde-format
 msgid "The process is stable (random)"
-msgstr "Proces iteracyjny jest poza kontrolą"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:322
 #, kde-format
@@ -8318,29 +8308,26 @@ msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:323
 #: src/backend/statistics/HypothesisTest.cpp:330
-#, fuzzy, kde-format
-#| msgid "Iterative process is out of control"
+#, kde-format
 msgid "The process shows shifting or clustering"
-msgstr "Proces iteracyjny jest poza kontrolą"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:324
 #: src/backend/statistics/HypothesisTest.cpp:329
-#, fuzzy, kde-format
-#| msgid "Iterative process is out of control"
+#, kde-format
 msgid "The process shows oscillations or over-control"
-msgstr "Proces iteracyjny jest poza kontrolą"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:328
-#, fuzzy, kde-format
-#| msgid "Iterative process is out of control"
+#, kde-format
 msgid "The process is unstable (non-random)"
-msgstr "Proces iteracyjny jest poza kontrolą"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:392
 #, fuzzy, kde-format
-#| msgid "Sample rate: "
+#| msgid "Sample Quantiles"
 msgid "One-Sample t-Test"
-msgstr "Próbkowanie: "
+msgstr "Przykładowe kwantyle"
 
 #: src/backend/statistics/HypothesisTest.cpp:394
 #, kde-format
@@ -8450,10 +8437,9 @@ msgid "At least two columns are required."
 msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:621
-#, fuzzy, kde-format
-#| msgid "Plugin '%1' is not a %2 plugin."
+#, kde-format
 msgid "Column '%1' requires at least %2 samples."
-msgstr "Wtyczka '%1' nie jest wtyczką %2."
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:625
 #, kde-format
@@ -8594,16 +8580,14 @@ msgid "Sum of Squares Within Groups"
 msgstr "Suma kwadratów reziduów"
 
 #: src/backend/statistics/HypothesisTest.cpp:680
-#, fuzzy, kde-format
-#| msgid "Mean square error"
+#, kde-format
 msgid "Mean Squares Between Groups"
-msgstr "Błąd średni kwadratowy"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:681
-#, fuzzy, kde-format
-#| msgid "Mean square error"
+#, kde-format
 msgid "Mean Squares Within Groups"
-msgstr "Błąd średni kwadratowy"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:684
 #, fuzzy, kde-format
@@ -8623,10 +8607,9 @@ msgid "Sum of Squares Within Subjects"
 msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:687
-#, fuzzy, kde-format
-#| msgid "Mean square error"
+#, kde-format
 msgid "Mean Squares Treatment"
-msgstr "Błąd średni kwadratowy"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:687
 #, fuzzy, kde-format
@@ -9129,9 +9112,9 @@ msgstr "Rozmiar pierwotny"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:143
 #, fuzzy, kde-format
-#| msgid "Original Size"
+#| msgid "Original Image"
 msgid "Original Data"
-msgstr "Rozmiar pierwotny"
+msgstr "Pierwotny obraz"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:149
 #, fuzzy, kde-format
@@ -9189,9 +9172,9 @@ msgstr "%1: ustaw współczynnik skalowania osi"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:331
 #, fuzzy, kde-format
-#| msgid "%1: set text for row %2"
+#| msgid "%1: set text font"
 msgid "%1: set trend length for STL"
-msgstr "%1: ustaw tekst dla wiersza %2"
+msgstr "%1: ustaw czcionkę tekstu"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:337
 #, kde-format
@@ -9281,9 +9264,9 @@ msgstr "%1: ustaw kierunek"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:502
 #, fuzzy, kde-format
-#| msgid "Not enough data points available."
+#| msgid "No valid variable selected."
 msgid "No valid data provided."
-msgstr "Brak punktów danych."
+msgstr "Nie zaznaczono prawidłowej zmiennej."
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:527
 #, kde-format
@@ -9301,10 +9284,9 @@ msgid "Low-Pass Length must be odd and at least 3."
 msgstr ""
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:584
-#, fuzzy, kde-format
-#| msgid "Preview: Initialization failed: %1"
+#, kde-format
 msgid "STL decomposition failed: %1"
-msgstr "Podgląd: Nie udało się przygotować: %1"
+msgstr ""
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:602
 #, kde-format
@@ -10650,15 +10632,15 @@ msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2505
 #, fuzzy, kde-format
-#| msgid "%1: add new point"
+#| msgid "%1: set layout"
 msgid "%1: add inset plot"
-msgstr "%1: dodaj nowy punkt"
+msgstr "%1: ustaw układ"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2519
 #, fuzzy, kde-format
-#| msgid "%1: add new point"
+#| msgid "%1: set plot designation"
 msgid "%1: add inset plot with data"
-msgstr "%1: dodaj nowy punkt"
+msgstr "%1: ustaw przeznaczenie wykresu"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2856
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:636
@@ -10668,15 +10650,15 @@ msgstr "Procent Skumulowany"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:3472
 #, fuzzy, kde-format
-#| msgid "zoom in"
+#| msgid "%1: set bottom padding"
 msgid "%1: zoom in"
-msgstr "zbliż"
+msgstr "%1: ustaw wypełnienie od dołu"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:3487
 #, fuzzy, kde-format
-#| msgid "zoom out"
+#| msgid "%1: set layout"
 msgid "%1: zoom out"
-msgstr "oddal"
+msgstr "%1: ustaw układ"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:3518
 #, fuzzy, kde-format
@@ -10692,9 +10674,9 @@ msgstr "Liczba"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:3518
 #, fuzzy, kde-format
-#| msgid "%1: %2 %3"
+#| msgid "%1: move %2 to %3."
 msgid "%1: zoom %2 %3"
-msgstr "%1: %2 %3"
+msgstr "%1: przenieś %2 do %3."
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4381
 #, kde-format
@@ -10726,9 +10708,9 @@ msgstr "%1: wklejone"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4654
 #, fuzzy, kde-format
-#| msgid "%1: normalize selection"
+#| msgid "%1: set function"
 msgid "%1: zoom selection"
-msgstr "%1: znormalizuj zaznaczenie"
+msgstr "%1: ustaw funkcję"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4777
 #, fuzzy, kde-format
@@ -10982,28 +10964,24 @@ msgid "%1: set sample size"
 msgstr "%1: ustaw rozmiar próbki"
 
 #: src/backend/worksheet/plots/cartesian/ProcessBehaviorChart.cpp:583
-#, fuzzy, kde-format
-#| msgid "%1: change exact limits"
+#, kde-format
 msgid "%1: enable exact limits"
-msgstr "%1: zmień dokładne granice"
+msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/ProcessBehaviorChart.cpp:583
-#, fuzzy, kde-format
-#| msgid "%1: change exact limits"
+#, kde-format
 msgid "%1: disable exact limits"
-msgstr "%1: zmień dokładne granice"
+msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/ProcessBehaviorChart.cpp:592
-#, fuzzy, kde-format
-#| msgid "%1: set axis zero offset"
+#, kde-format
 msgid "%1: set maximal upper limit"
-msgstr "%1: ustaw przesunięcie zerowe osi"
+msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/ProcessBehaviorChart.cpp:599
-#, fuzzy, kde-format
-#| msgid "%1: change negative lower limit"
+#, kde-format
 msgid "%1: set minimal lower limit"
-msgstr "%1: zmień ujemną niższą granicę"
+msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/ProcessBehaviorChart.cpp:606
 #, fuzzy, kde-format
@@ -11029,54 +11007,46 @@ msgid "%1: enable control labels"
 msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/ProcessBehaviorChart.cpp:629
-#, fuzzy, kde-format
-#| msgid "%1: disable theming"
+#, kde-format
 msgid "%1: disable control labels"
-msgstr "%1: wyłącz wygląd"
+msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/ProcessBehaviorChart.cpp:651
-#, fuzzy, kde-format
-#| msgid "%1: set border shape"
+#, kde-format
 msgid "%1: set labels border shape"
-msgstr "%1: ustaw kształt obramowania"
+msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/ProcessBehaviorChart.cpp:666
-#, fuzzy, kde-format
-#| msgid "%1: set label font"
+#, kde-format
 msgid "%1: set labels font"
-msgstr "%1: ustaw czcionkę etykiety"
+msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/ProcessBehaviorChart.cpp:701
 #: src/backend/worksheet/plots/cartesian/ProcessBehaviorChart.cpp:733
-#, fuzzy, kde-format
-#| msgid "%1: set label background color"
+#, kde-format
 msgid "%1: set labels background color"
-msgstr "%1: ustaw barwę tła etykiet"
+msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/ProcessBehaviorChart.cpp:791
-#, fuzzy, kde-format
-#| msgid "%1: set border style"
+#, kde-format
 msgid "%1: set labels border style"
-msgstr "%1: ustaw styl obramowania"
+msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/ProcessBehaviorChart.cpp:802
-#, fuzzy, kde-format
-#| msgid "%1: set labels format"
+#, kde-format
 msgid "%1: set labels border width"
-msgstr "%1: ustaw format etykiet"
+msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/ProcessBehaviorChart.cpp:813
 #: src/backend/worksheet/plots/cartesian/ProcessBehaviorChart.cpp:824
-#, fuzzy, kde-format
-#| msgid "%1: set label color"
+#, kde-format
 msgid "%1: set labels border color"
-msgstr "%1: ustaw kolor etykiety"
+msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/ProcessBehaviorChart.cpp:918
-#, fuzzy, kde-format
-#| msgid "Not enough data points available."
+#, kde-format
 msgid "Not enough data provided."
-msgstr "Brak punktów danych."
+msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/ProcessBehaviorChart.cpp:1021
 #, kde-format
@@ -11972,9 +11942,9 @@ msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:508
 #, fuzzy, kde-format
-#| msgid "Device not available."
+#| msgid "No column available"
 msgid "No results available yet"
-msgstr "Urządzenie nie jest dostępne."
+msgstr "Brak kolumn"
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:514
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:520
@@ -12007,9 +11977,10 @@ msgid "Overall SSE: %1"
 msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:528
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Position values"
 msgid "Changepoint Positions (X-values)"
-msgstr ""
+msgstr "Wartości położenia"
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:538
 #, fuzzy, kde-format
@@ -12031,9 +12002,9 @@ msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:554
 #, fuzzy, kde-format
-#| msgid "Goodness of fit:"
+#| msgid "Goodness of fit"
 msgid "Goodness of Fit:"
-msgstr "Dobroć dopasowania:"
+msgstr "Dobroć dopasowania"
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:564
 #, fuzzy, kde-format
@@ -12250,10 +12221,9 @@ msgid "Copy Environment"
 msgstr ""
 
 #: src/frontend/AboutDialog.cpp:107
-#, fuzzy, kde-format
-#| msgid "Copy Selection"
+#, kde-format
 msgid "Copy Citation"
-msgstr "Skopiuj zaznaczenie"
+msgstr ""
 
 #: src/frontend/AboutDialog.cpp:111
 #, kde-format
@@ -12261,22 +12231,19 @@ msgid "Donate"
 msgstr "Darowizna"
 
 #: src/frontend/AboutDialog.cpp:127
-#, fuzzy, kde-format
-#| msgid "Clipboard"
+#, kde-format
 msgid "Copy to Clipboard"
-msgstr "Schowek"
+msgstr ""
 
 #: src/frontend/AboutDialog.cpp:153
-#, fuzzy, kde-format
-#| msgid "Release build "
+#, kde-format
 msgid "Release build"
-msgstr "Budowa wydania "
+msgstr ""
 
 #: src/frontend/AboutDialog.cpp:155
-#, fuzzy, kde-format
-#| msgid "Debug build "
+#, kde-format
 msgid "Debug build"
-msgstr "Budowa diagnostyczna "
+msgstr ""
 
 #: src/frontend/AboutDialog.cpp:191
 #, kde-format
@@ -12504,17 +12471,12 @@ msgid "KDE Frameworks"
 msgstr ""
 
 #: src/frontend/AboutDialog.cpp:406
-#, fuzzy, kde-format
-#| msgid ""
-#| "LabPlot is a FREE, open-source and cross-platform Data Visualization and "
-#| "Analysis software accessible to everyone."
+#, kde-format
 msgid ""
 "LabPlot Team (%1), LabPlot: A FREE, open source, cross-platform Data "
 "Visualization and Analysis software accessible to everyone, (Version %2) "
 "[Computer software]. %3."
 msgstr ""
-"LabPlot jest oprogramowaniem darmowym, o otwartym kodzie, wieloplatformowym "
-"do obrazowania i analizy danych, który jest dostępny dla każdego."
 
 #: src/frontend/ActionsManager.cpp:196
 #, kde-format
@@ -12576,15 +12538,15 @@ msgstr "Tworzy nowy arkusz pracy do wyrysowania danych"
 
 #: src/frontend/ActionsManager.cpp:253
 #, fuzzy, kde-format
-#| msgid "Settings"
+#| msgid "&Script"
 msgid "Python Script"
-msgstr "Ustawienia"
+msgstr "&Skrypt"
 
 #: src/frontend/ActionsManager.cpp:254
 #, fuzzy, kde-format
-#| msgid "Creates a new %1 notebook"
+#| msgid "Creates a new note for arbitrary text"
 msgid "Creates a new Python script"
-msgstr "Utwórz nowy zeszyt %1"
+msgstr "Tworzy nową uwagę do dowolnego tekstu"
 
 #: src/frontend/ActionsManager.cpp:272 src/frontend/MainWin.cpp:1290
 #, kde-format
@@ -13583,24 +13545,12 @@ msgid "Custom column names, comma separated. E.g. \"x, y\""
 msgstr "Własne nazwy kolumn, oddzielone przecinkami, np. \"x, y\""
 
 #: src/frontend/datasources/AsciiOptionsWidget.cpp:63
-#, fuzzy, kde-format
-#| msgid "Custom column modes, comma separated"
+#, kde-format
 msgid "Custom column data types, comma separated"
-msgstr "Własne nazwy kolumn, oddzielone przecinkami"
+msgstr ""
 
 #: src/frontend/datasources/AsciiOptionsWidget.cpp:70
-#, fuzzy, kde-format
-#| msgid ""
-#| "If not empty, the number of columns must match the number of column names "
-#| "if provided and it must match the number of columns in the imported file."
-#| "<br>Datatypes:<table><tr><td>%1</td><td>Integer number with 32bit size "
-#| "(−2.147.483.648 .. 2.147.483.647).</td></tr><tr><td>%2</td><td>Integer "
-#| "number with 64bit size (−9.223.372.036.854.775.808 .. "
-#| "9.223.372.036.854.775.807).</td></tr><tr><td>%3</td><td>Floating point "
-#| "number 64bit size. Resolution of around 16 digits.</td></tr><tr><td>%4</"
-#| "td><td>Datetime with the format from the datetime text box if not empty, "
-#| "otherwise automatically determined.</td></tr><tr><td>%5</td><td>A text.</"
-#| "td></tr></table>"
+#, kde-format
 msgid ""
 "If not empty, the number of columns must match the number of column names if "
 "provided and it must match the number of columns in the imported file."
@@ -13615,16 +13565,6 @@ msgid ""
 "%6</td><td>Number of 100-nanosecond intervals since January 1, 1601 (UTC), "
 "converted to DateTime.</td></tr><tr><td>%7</td><td>A text.</td></tr></table>"
 msgstr ""
-"Jeśli niepuste, to liczba kolumn musi być równa liczbie kolumn nazw, jeśli "
-"ją podano i liczbie kolumn w importowanym pliku.<br>Rodzaje danych:"
-"<table><tr><td>%1</td><td>Liczba całkowita o długości 32 bitów "
-"(−2.147.483.648 .. 2.147.483.647).</td></tr><tr><td>%2</td><td>Liczba "
-"całkowita o długości 64 bitów (−9.223.372.036.854.775.808 .. "
-"9.223.372.036.854.775.807).</td></tr><tr><td>%3</td><td>Liczba rzeczywista o "
-"długości 64 bitów. Rozdzielczość około 16 cyfr.</td></tr><tr><td>%4</"
-"td><td>Data i czas o zapisie z pola daty i czasu, jeśli niepuste, a jeśli "
-"puste to o zapisie samowykrytym.</td></tr><tr><td>%5</td><td>Tekst.</td></"
-"tr></table>"
 
 #: src/frontend/datasources/AsciiOptionsWidget.cpp:88
 #, kde-format
@@ -13632,10 +13572,9 @@ msgid "%1 or %2"
 msgstr "%1 lub %2"
 
 #: src/frontend/datasources/AsciiOptionsWidget.cpp:199
-#, fuzzy, kde-format
-#| msgid "Invalid metadata file"
+#, kde-format
 msgid "Invalid data type '%1'"
-msgstr "Nieprawidłowy plik metadanych"
+msgstr ""
 
 #: src/frontend/datasources/BinaryOptionsWidget.cpp:29
 #, kde-format
@@ -14589,41 +14528,35 @@ msgstr ""
 "początkowy'. 'Wiersz końcowy' musi być większy niż 'Wiersz początkowy' lub -1"
 
 #: src/frontend/datasources/ImportFileWidget.cpp:1947
-#, fuzzy, kde-format
-#| msgid "Preview: Initialization failed: %1"
+#, kde-format
 msgid "Initialization failed: %1"
-msgstr "Podgląd: Nie udało się przygotować: %1"
+msgstr ""
 
 #: src/frontend/datasources/ImportFileWidget.cpp:1972
-#, fuzzy, kde-format
-#| msgid "Preview: Failed to connect to local socket %1 - %2"
+#, kde-format
 msgid "Failed to connect to the local socket: %1"
-msgstr "Podgląd: Nie udało się połączyć do gniazda lokalnego %1 - %2"
+msgstr ""
 
 #: src/frontend/datasources/ImportFileWidget.cpp:1989
-#, fuzzy, kde-format
-#| msgid "Preview: Failed to connect to TCP socket - %1"
+#, kde-format
 msgid "Failed to connect to the TCP socket. %1"
-msgstr "Podgląd: Nie udało się połączyć do gniazda TCP - %1"
+msgstr ""
 
 #: src/frontend/datasources/ImportFileWidget.cpp:1995
 #: src/frontend/datasources/ImportFileWidget.cpp:2024
-#, fuzzy, kde-format
-#| msgid "The device timed out."
+#, kde-format
 msgid "Socket operation timed out."
-msgstr "Czas oczekiwania na urządzenie upłynął."
+msgstr ""
 
 #: src/frontend/datasources/ImportFileWidget.cpp:2009
-#, fuzzy, kde-format
-#| msgid "ERROR: not ready for read after 2 sec"
+#, kde-format
 msgid "Not ready for read after 2s:"
-msgstr "BŁĄD: niegotowy do odczytu po 2 sekundach"
+msgstr ""
 
 #: src/frontend/datasources/ImportFileWidget.cpp:2028
-#, fuzzy, kde-format
-#| msgid "Unable to open file:"
+#, kde-format
 msgid "Unable to bind: "
-msgstr "Nie można otworzyć pliku:"
+msgstr ""
 
 #: src/frontend/datasources/ImportFileWidget.cpp:2045
 #, kde-format
@@ -14631,16 +14564,14 @@ msgid "Parse Error: %1"
 msgstr "Błąd przetwarzania: %1"
 
 #: src/frontend/datasources/ImportFileWidget.cpp:2047
-#, fuzzy, kde-format
-#| msgid "ERROR: not ready for read after 2 sec"
+#, kde-format
 msgid "Not ready for read after 2 sec"
-msgstr "BŁĄD: niegotowy do odczytu po 2 sekundach"
+msgstr ""
 
 #: src/frontend/datasources/ImportFileWidget.cpp:2051
-#, fuzzy, kde-format
-#| msgid "ERROR: failed to open serial port. error: %1"
+#, kde-format
 msgid "Failed to open serial port. error: %1"
-msgstr "BŁĄD: nie udało się otworzyć portu szeregowego. błąd: %1"
+msgstr ""
 
 #: src/frontend/datasources/ImportFileWidget.cpp:2070
 #, kde-format
@@ -16239,9 +16170,9 @@ msgstr ""
 
 #: src/frontend/dockwidgets/ColumnDock.cpp:636
 #, fuzzy, kde-format
-#| msgid "No variable selected."
+#| msgid "No valid variable selected."
 msgid "Invalid variable name provided"
-msgstr "Nie zaznaczono żadnej zmiennej."
+msgstr "Nie zaznaczono prawidłowej zmiennej."
 
 #: src/frontend/dockwidgets/ColumnDock.cpp:642
 #, kde-format
@@ -16606,48 +16537,30 @@ msgstr "Kuboid"
 
 #: src/frontend/dockwidgets/ProcessBehaviorChartDock.cpp:243
 #: src/frontend/widgets/LabelWidget.cpp:518
-#, fuzzy, kde-format
-#| msgid "Up Pointing rectangle"
+#, kde-format
 msgid "Up pointing rectangle"
-msgstr "Prostokąt wskazujący do góry"
+msgstr ""
 
 #: src/frontend/dockwidgets/ProcessBehaviorChartDock.cpp:244
 #: src/frontend/widgets/LabelWidget.cpp:519
-#, fuzzy, kde-format
-#| msgid "Down Pointing rectangle"
+#, kde-format
 msgid "Down pointing rectangle"
-msgstr "Prostokąt wskazujący do dołu"
+msgstr ""
 
 #: src/frontend/dockwidgets/ProcessBehaviorChartDock.cpp:245
 #: src/frontend/widgets/LabelWidget.cpp:520
-#, fuzzy, kde-format
-#| msgid "Left Pointing rectangle"
+#, kde-format
 msgid "Left pointing rectangle"
-msgstr "Prostokąt wskazujący na lewo"
+msgstr ""
 
 #: src/frontend/dockwidgets/ProcessBehaviorChartDock.cpp:246
 #: src/frontend/widgets/LabelWidget.cpp:521
-#, fuzzy, kde-format
-#| msgid "Right Pointing rectangle"
+#, kde-format
 msgid "Right pointing rectangle"
-msgstr "Prostokąt wskazujący na prawo"
+msgstr ""
 
 #: src/frontend/dockwidgets/ProcessBehaviorChartDock.cpp:256
-#, fuzzy, kde-format
-#| msgid ""
-#| "The supported chart types are grouped according to the plotted statistics "
-#| "and to the metric defining the limits.<br><br>Individual Values and "
-#| "Moving Ranges, Limits Based on the Average or Median Moving Range:"
-#| "<ul><li>X (XmR) - plot the <b>individual values</b>.</li><li>mR - plot "
-#| "the <b>moving ranges</b>.</li></ul>Averages and Ranges, Limits based on "
-#| "the Average or Median Range:<ul><li>X̅  (X̅R) - plot the <b>averages for "
-#| "each sample</b> .</li><li>R (X̅R) - plot the <b>ranges for each sample</b>."
-#| "</li></ul>Averages and Standard Deviations, Limits Based on the Standard "
-#| "Deviations:<ul><li>X̅  (X̅S) - plot the <b>averages for each sample</b>.</"
-#| "li><li>S (X̅S) - plot the <b>standard deviations for each sample</b>.</"
-#| "li></ul>Attributes:<ul><li>P - plot <b>binomial proportions</b>.</"
-#| "li><li>NP - plot <b>binomial counts</b>.</li><li>C - plot <b>Poisson "
-#| "counts</b>.</li><li>U - plot <b>Poisson rates</b>.</li></ul>"
+#, kde-format
 msgid ""
 "The supported chart types are grouped according to the plotted statistics "
 "and to the metric defining the limits.<br><br>Individual Values and Moving "
@@ -16663,20 +16576,6 @@ msgid ""
 "li><li>C - plot <b>Poisson counts</b>.</li><li>U - plot <b>Poisson rates</b>."
 "</li></ul>"
 msgstr ""
-"Obsługiwane rodzaje wykresów są pogrupowane zgodnie z narysowanymi "
-"statystykami i metrykami określającymi granice.<br><br>Wartości indywidualne "
-"oraz kroczące zakresy, granice oparte na średniej lub medianie kroczących "
-"zakresów:<ul><li>X (XmR) - narysuj <b>wartości indywidualne</b>.</li><li>mR "
-"- narysuj <b>kroczące zakresy</b>.</li></ul>Średnie i zakresy, granice "
-"oparte na średniej lub medianie kroczących:<ul><li>X̅  (X̅R) - narysuj "
-"<b>średnie dla każdej próbki</b> .</li><li>R (X̅R) - narysuj <b>zakresy dla "
-"każdej próbki</b>.</li></ul> Średnie i odchylenia standardowe, granice "
-"oparte na odchyleniach standardowych:<ul><li>X̅  (X̅S) - narysuj  <b>średnie "
-"dla każdej próbki</b>.</li><li>S (X̅S) - narysuj  <b>odchylenia standardowe "
-"dla każdej próbki</b>.</li></ul> Atrybuty:<ul><li>P - wykres <b>dwumianowe "
-"proporcje</b>.</li><li>NP - wykres <b>dwumianowe zliczanie</b>.</li><li>C - "
-"wykres <b>zliczanie Poisson</b>.</li><li>U - wykres <b>stosunki Poisson</b>."
-"</li></ul>"
 
 #: src/frontend/dockwidgets/ProcessBehaviorChartDock.cpp:283
 #, kde-format
@@ -16788,9 +16687,9 @@ msgstr "Odrzuć wartości"
 
 #: src/frontend/dockwidgets/ScriptDock.cpp:55
 #, fuzzy, kde-format
-#| msgid "Drop Values"
+#| msgid "Uniform Random Values"
 msgid "Copy Name and Value"
-msgstr "Odrzuć wartości"
+msgstr "Ujednolicone losowe wartości"
 
 #: src/frontend/dockwidgets/SeasonalDecompositionDock.cpp:168
 #, kde-format
@@ -17537,10 +17436,9 @@ msgid "Continuous"
 msgstr "Zawiera"
 
 #: src/frontend/dockwidgets/XYPiecewiseLinearFitCurveDock.cpp:389
-#, fuzzy, kde-format
-#| msgid "outliers count"
+#, kde-format
 msgid "Discontinuous"
-msgstr "liczba odstających"
+msgstr ""
 
 #: src/frontend/dockwidgets/XYPiecewiseLinearFitCurveDock.cpp:392
 #, kde-format
@@ -17614,9 +17512,9 @@ msgstr ""
 
 #: src/frontend/dockwidgets/XYSmoothCurveDock.cpp:211
 #, fuzzy, kde-format
-#| msgid "The number of vectors in the file"
+#| msgid "Number of seconds in 1 minute"
 msgid "Number of points in the moving window"
-msgstr "Liczba wektorów w pliku"
+msgstr "Liczba sekund w 1 minucie"
 
 #: src/frontend/dockwidgets/XYSmoothCurveDock.cpp:215
 #, kde-format
@@ -18375,10 +18273,9 @@ msgstr ""
 "do obrazowania i analizy danych, który jest dostępny dla każdego."
 
 #: src/frontend/LabPlot.cpp:67
-#, fuzzy, kde-format
-#| msgid "(c) 2007-2025 LabPlot authors"
+#, kde-format
 msgid "(c) 2007-%1 LabPlot Team"
-msgstr "(c) 2007-2025 Autorzy LabPlot"
+msgstr ""
 
 #: src/frontend/LabPlot.cpp:68
 #, kde-format
@@ -18445,12 +18342,10 @@ msgid "Fábián Kristóf-Szabolcs"
 msgstr "Fábián Kristóf-Szabolcs"
 
 #: src/frontend/LabPlot.cpp:83
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Open FITS File"
+#, kde-format
 msgctxt "@info:credit"
 msgid "FITS Filter"
-msgstr "Otwórz plik FITS"
+msgstr ""
 
 #: src/frontend/LabPlot.cpp:84
 #, kde-format
@@ -18682,10 +18577,9 @@ msgid "Jupyter Notebooks (*.ipynb)"
 msgstr "Notatniki Jupyter (*ipynb)"
 
 #: src/frontend/MainWin.cpp:743
-#, fuzzy, kde-format
-#| msgid "Text file (*.txt)"
+#, kde-format
 msgid "Python Scripts (*.py)"
-msgstr "Plik tekstowy (*.txt)"
+msgstr ""
 
 #: src/frontend/MainWin.cpp:750
 #, kde-format
@@ -18792,10 +18686,9 @@ msgid "%1 printed"
 msgstr "Wydrukowano %1"
 
 #: src/frontend/MainWin.cpp:1996
-#, fuzzy, kde-format
-#| msgid "Running Kaggle CLI tool failed"
+#, kde-format
 msgid "Kaggle CLI tool not found"
-msgstr "Nie udało się uruchomić narzędzia Kaggle z wiersza poleceń"
+msgstr ""
 
 #: src/frontend/MainWin.cpp:1997
 #, kde-format
@@ -19292,9 +19185,9 @@ msgstr "Wskaż ścieżkę do poszukiwania wzorców"
 
 #: src/frontend/PlotTemplateDialog.cpp:164
 #, fuzzy, kde-format
-#| msgid "Not enough data points available."
+#| msgid "No templates found."
 msgid "No template path provided."
-msgstr "Brak punktów danych."
+msgstr "Nie znaleziono żadnego wzorca."
 
 #: src/frontend/PlotTemplateDialog.cpp:171
 #, kde-format
@@ -19527,9 +19420,9 @@ msgstr "&Skrypt"
 
 #: src/frontend/SettingsDialog.cpp:107
 #, fuzzy, kde-format
-#| msgid "Edit"
+#| msgid "&Edit"
 msgid "Editor"
-msgstr "Edytuj"
+msgstr "&Edycja"
 
 #: src/frontend/SettingsDialog.cpp:170
 #, kde-format
@@ -19551,9 +19444,9 @@ msgstr ""
 
 #: src/frontend/SettingsEditorPage.cpp:28
 #, fuzzy, kde-format
-#| msgid "Open a project file."
+#| msgid "importing Origin OPJ project files"
 msgid "Save script output in project files"
-msgstr "Otwórz pliku projektu."
+msgstr "importowanie plików projektów Origin OPJ"
 
 #: src/frontend/SettingsGeneralPage.cpp:27
 #, fuzzy, kde-format
@@ -19593,10 +19486,9 @@ msgid "With Notebook"
 msgstr "Z zeszytem"
 
 #: src/frontend/SettingsGeneralPage.cpp:228
-#, fuzzy, kde-format
-#| msgid "Settings"
+#, kde-format
 msgid "With Python Script"
-msgstr "Ustawienia"
+msgstr ""
 
 #: src/frontend/SettingsGeneralPage.cpp:231
 #, kde-format
@@ -19799,11 +19691,10 @@ msgid "%1 (Python: %2) -  Default"
 msgstr ""
 
 #: src/frontend/SettingsScriptingPage.cpp:85
-#, fuzzy, kde-format
-#| msgid " Select the image file"
+#, kde-format
 msgctxt "@title:window"
 msgid "Select the Virtual Environment Folder"
-msgstr " Wybierz plik obrazu"
+msgstr ""
 
 #: src/frontend/SettingsScriptingPage.cpp:227
 #, kde-format
@@ -20571,9 +20462,9 @@ msgstr "Interpolacja '%1'"
 
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:954
 #, fuzzy, kde-format
-#| msgid "Delete Connection"
+#| msgid "Function of '%1'"
 msgid "Baseline Correction of '%1'"
-msgstr "Usuń połączenie"
+msgstr "Funkcja '%1'"
 
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:985
 #, kde-format
@@ -21283,10 +21174,9 @@ msgid "Analyze and Plot Data"
 msgstr "Przeanalizuj i wykreśl dane"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:639
-#, fuzzy, kde-format
-#| msgid "Statistical Plots"
+#, kde-format
 msgid "Time Series Analysis"
-msgstr "Wykresy statystyczne"
+msgstr ""
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:648
 #, kde-format
@@ -22586,10 +22476,9 @@ msgstr "Pomiń puste części"
 
 #. i18n: ectx: property (text), widget (QLabel, lColumnMode)
 #: src/frontend/ui/datasources/asciioptionswidget.ui:33
-#, fuzzy, kde-format
-#| msgid "Column Datatypes:"
+#, kde-format
 msgid "Column Data Types:"
-msgstr "Rodzaje danych kolumn:"
+msgstr ""
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, chbSimplifyWhitespaces)
 #: src/frontend/ui/datasources/asciioptionswidget.ui:43
@@ -22640,10 +22529,9 @@ msgstr "Podstawa roku, gdy za rok podane są tylko 2 cyfry"
 
 #. i18n: ectx: property (text), widget (QLabel, lVectorNames)
 #: src/frontend/ui/datasources/asciioptionswidget.ui:116
-#, fuzzy, kde-format
-#| msgid "Column labels"
+#, kde-format
 msgid "Column Names:"
-msgstr "Etykiety kolumn"
+msgstr ""
 
 #. i18n: ectx: property (text), widget (QCheckBox, chbRemoveQuotes)
 #: src/frontend/ui/datasources/asciioptionswidget.ui:123
@@ -24684,9 +24572,9 @@ msgstr "Promień narożnika:"
 #: src/frontend/ui/dockwidgets/columndock.ui:65
 #: src/frontend/ui/dockwidgets/xylinesimplificationcurvedockgeneraltab.ui:407
 #, fuzzy, kde-format
-#| msgid "auto update"
+#| msgid "Update"
 msgid "Auto-Update"
-msgstr "samoczynne odświeżanie"
+msgstr "Uaktualnij"
 
 #. i18n: ectx: property (toolTip), widget (QToolButton, tbConstants)
 #. i18n: ectx: property (toolTip), widget (QToolButton, tbConstants1)
@@ -24741,9 +24629,9 @@ msgstr "Funkcje Clausen"
 #. i18n: ectx: property (text), widget (QLabel, lFormulaAutoResize)
 #: src/frontend/ui/dockwidgets/columndock.ui:261
 #, fuzzy, kde-format
-#| msgid "Resize"
+#| msgid "Auto-save:"
 msgid "Auto-Resize"
-msgstr "Zmień rozmiar"
+msgstr "Samozapis:"
 
 #. i18n: ectx: property (text), widget (QLabel, lFunction)
 #: src/frontend/ui/dockwidgets/columndock.ui:273
@@ -24946,10 +24834,9 @@ msgstr "Kształt"
 
 #. i18n: ectx: property (text), widget (QLabel, lTestMean)
 #: src/frontend/ui/dockwidgets/hypothesistestdock.ui:20
-#, fuzzy, kde-format
-#| msgid "Test"
+#, kde-format
 msgid "Test Mean μ₀:"
-msgstr "Próba"
+msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, lSignificanceLevel)
 #: src/frontend/ui/dockwidgets/hypothesistestdock.ui:50
@@ -24986,9 +24873,9 @@ msgstr ""
 #. i18n: ectx: property (text), widget (QLabel, lH1)
 #: src/frontend/ui/dockwidgets/hypothesistestdock.ui:121
 #, fuzzy, kde-format
-#| msgid "Filter name:"
+#| msgid "Derivative:"
 msgid "Alternative:"
-msgstr "Nazwa filtru:"
+msgstr "Pochodna:"
 
 #. i18n: ectx: property (text), widget (QLabel, lHypothesis)
 #: src/frontend/ui/dockwidgets/hypothesistestdock.ui:276
@@ -25231,10 +25118,9 @@ msgstr "Tryb:"
 
 #. i18n: ectx: property (text), widget (QLabel, lMinLowerLimit)
 #: src/frontend/ui/dockwidgets/processbehaviorchartdock.ui:46
-#, fuzzy, kde-format
-#| msgid "Lower Limit"
+#, kde-format
 msgid "Min. Lower Limit:"
-msgstr "Dolna granica"
+msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, lData2Column)
 #: src/frontend/ui/dockwidgets/processbehaviorchartdock.ui:112
@@ -25250,10 +25136,9 @@ msgstr "Granice oparte na:"
 
 #. i18n: ectx: property (text), widget (QLabel, lMaxUpperLimit)
 #: src/frontend/ui/dockwidgets/processbehaviorchartdock.ui:136
-#, fuzzy, kde-format
-#| msgid "Upper Limit"
+#, kde-format
 msgid "Max. Upper Limit:"
-msgstr "Górna granica"
+msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, lUpperLimitSpecification)
 #: src/frontend/ui/dockwidgets/processbehaviorchartdock.ui:186
@@ -25319,10 +25204,9 @@ msgstr "Dolna granica"
 
 #. i18n: ectx: attribute (title), widget (QWidget, tabControlLimitLabels)
 #: src/frontend/ui/dockwidgets/processbehaviorchartdock.ui:487
-#, fuzzy, kde-format
-#| msgid "Center/Limits Lines"
+#, kde-format
 msgid "Center/Limit Values"
-msgstr "Linie środkowe/graniczne"
+msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, lBorderShape)
 #. i18n: ectx: property (text), widget (QLabel, lLabelsBorderShape)
@@ -26612,18 +26496,7 @@ msgstr "Przesunięcie X:"
 
 #. i18n: ectx: property (html), widget (ResizableTextEdit, teLabel)
 #: src/frontend/ui/labelwidget.ui:275
-#, fuzzy, kde-format
-#| msgid ""
-#| "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0//EN\" \"http://www.w3.org/TR/"
-#| "REC-html40/strict.dtd\">\n"
-#| "<html><head><meta name=\"qrichtext\" content=\"1\" /><style type=\"text/"
-#| "css\">\n"
-#| "p, li { white-space: pre-wrap; }\n"
-#| "</style></head><body style=\" font-family:'Noto Sans'; font-size:10pt; "
-#| "font-weight:400; font-style:normal;\">\n"
-#| "<p style=\"-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; "
-#| "margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"
-#| "\"><br /></p></body></html>"
+#, kde-format
 msgid ""
 "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0//EN\" \"http://www.w3.org/TR/"
 "REC-html40/strict.dtd\">\n"
@@ -26639,16 +26512,6 @@ msgid ""
 "margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"
 "\"><br /></p></body></html>"
 msgstr ""
-"<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0//EN\" \"http://www.w3.org/TR/"
-"REC-html40/strict.dtd\">\n"
-"<html><head><meta name=\"qrichtext\" content=\"1\" /><style type=\"text/css"
-"\">\n"
-"p, li { white-space: pre-wrap; }\n"
-"</style></head><body style=\" font-family:'Noto Sans'; font-size:10pt; font-"
-"weight:400; font-style:normal;\">\n"
-"<p style=\"-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; "
-"margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"
-"\"><br /></p></body></html>"
 
 #. i18n: ectx: property (text), widget (QLabel, lFontTeX)
 #: src/frontend/ui/labelwidget.ui:368
@@ -27252,10 +27115,9 @@ msgstr ""
 
 #. i18n: ectx: property (text), widget (QCheckBox, chkDoubleBuffering)
 #: src/frontend/ui/settingsworksheetpage.ui:164
-#, fuzzy, kde-format
-#| msgid "Enable double buffering"
+#, kde-format
 msgid "Double buffering"
-msgstr "Włącz podwójne buforowanie"
+msgstr ""
 
 #. i18n: ectx: property (text), widget (QCheckBox, chkPresenterModeInteractive)
 #: src/frontend/ui/settingsworksheetpage.ui:178
@@ -28064,10 +27926,9 @@ msgid "Invalid expression"
 msgstr "Nieprawidłowy rozdzielacz"
 
 #: src/frontend/widgets/FitParametersWidget.cpp:195
-#, fuzzy, kde-format
-#| msgid "Start Value:"
+#, kde-format
 msgid "Start Value"
-msgstr "Wartość początkowa:"
+msgstr ""
 
 #: src/frontend/widgets/FitParametersWidget.cpp:195
 #, kde-format
@@ -28498,10 +28359,9 @@ msgid "Clipboard"
 msgstr "Schowek"
 
 #: src/frontend/worksheet/ExportWorksheetDialog.cpp:81
-#, fuzzy, kde-format
-#| msgid "Object's Bounding Box"
+#, kde-format
 msgid "Bounding Box"
-msgstr "Pole ograniczające obiekt"
+msgstr ""
 
 #: src/frontend/worksheet/ExportWorksheetDialog.cpp:86
 #, kde-format
@@ -28809,90 +28669,107 @@ msgstr "convert zakończył niepowodzeniem z kodem wyjścia ="
 msgid "Unable to open file:"
 msgstr "Nie można otworzyć pliku:"
 
-#, fuzzy
-#~| msgid "Failed to open the file."
-#~ msgid "Failed to get Python %1 stream."
-#~ msgstr "Nie udało się otworzyć pliku."
+#~ msgctxt "NAME OF TRANSLATORS"
+#~ msgid "Your names"
+#~ msgstr "Łukasz Wojniłowicz"
 
-#, fuzzy
-#~| msgid "Failed to initialize %1."
-#~ msgid "Failed to get write method from Python logger."
-#~ msgstr "Nie udało się przygotować %1."
+#~ msgctxt "EMAIL OF TRANSLATORS"
+#~ msgid "Your emails"
+#~ msgstr "lukasz.wojnilowicz@gmail.com"
 
-#, fuzzy
-#~| msgid "Failed to initialize %1."
-#~ msgid "Failed to set write method on Python %1."
-#~ msgstr "Nie udało się przygotować %1."
+#~ msgid "Device at end"
+#~ msgstr "Urządzenie na końcu"
 
-#, fuzzy
-#~| msgid " Select the image file"
-#~ msgid "Select the path to a Python virtual environment."
-#~ msgstr " Wybierz plik obrazu"
+#~ msgid "Not enough rows selected. Increase number of rows."
+#~ msgstr "Zaznaczono niewystarczająco wierszy. Zaznacz ich więcej."
 
-#, fuzzy
-#~| msgid "Save Default"
-#~ msgid "System Default"
-#~ msgstr "Zapisz domyślne"
+#~ msgid "Unable to open device"
+#~ msgstr "Nie można otworzyć urządzenia"
 
-#, fuzzy
-#~| msgid "Project Toolbar"
-#~ msgid "Script Toolbar"
-#~ msgstr "Pasek narzędzi projektu"
+#~ msgid "Unable to determine the separator"
+#~ msgstr "Nie udało się ustalić znaku rozdzielającego"
+
+#~ msgid "Invalid number of data columns"
+#~ msgstr "Nieprawidłowa liczba kolumn danych"
+
+#~ msgid "Invalid number of column names"
+#~ msgstr "Nieprawidłowa liczba kolumn nazw"
+
+#~ msgid "Matrix: Unsupported column mode"
+#~ msgstr "Macierz: Nieobsługiwany tryb kolumn"
+
+#~ msgid "Insufficient memory (RAM)"
+#~ msgstr "Niewystarczająco pamięci (RAM)"
+
+#~ msgid "Unable to parse header"
+#~ msgstr "Nie udało się przetworzyć nagłówka"
+
+#~ msgid "Unsupported data source"
+#~ msgstr "Nieobsługiwany rodzaj danych"
+
+#~ msgid "Live: No column separator selected"
+#~ msgstr "Na żywo: Nie wybrano rozdzielacza kolumn"
+
+#~ msgid "Live: No column modes set"
+#~ msgstr "Na żywo: Nie ustawiono trybu kolumn"
+
+#~ msgid "Datetime column found, but no Datetime format provided"
+#~ msgstr "Znaleziono kolumnę daty i czasu, lecz nie podano jej zapisu"
+
+#~ msgid "Header reading from device not allowed"
+#~ msgstr "Odczyt nagłówka z urządzenia jest niedozwolony"
+
+#~ msgid "Separator detection not allowed"
+#~ msgstr "Wykrywanie rozdzielacza jest jest niedozwolone"
+
+#~ msgid "Wrong end column. Is it smaller than start column?"
+#~ msgstr "Zła kolumna końcowa. Czy nie jest czasami mniejsza niż początkowa?"
+
+#~ msgid "Wrong end row. Is it smaller than start row?"
+#~ msgstr "Zły wiersz końcowy. Czy nie jest czasami mniejszy niż początkowy?"
+
+#~ msgid "No data destination set"
+#~ msgstr "Nie wybrano docelowego zestawu danych"
+
+#~ msgid "No columns"
+#~ msgstr "Brak kolumn"
 
 #~ msgid ""
-#~ "Couldn't open the examples collections file %1. Please check your "
-#~ "installation."
+#~ "Unable to determine column modes. Check if they are correctly written"
 #~ msgstr ""
-#~ "Nie można otworzyć pliku przykładowych zestawów danych '%1'. Sprawdź "
-#~ "swoją instalację."
+#~ "Nie można określić trybów kolumn. Upewnij się, że zostały poprawnie "
+#~ "zapisane"
 
-#~ msgid "Not sufficient weight data points provided!"
-#~ msgstr "Nie podano wystarczająco danych punktów wag!"
+#~ msgid "UTF16 encoding is not supported"
+#~ msgstr "Kodowanie UTF16 nie jest obsługiwane"
 
-#~ msgid "Interpolation status: %1"
-#~ msgstr "Stan interpolacji: %1"
-
-#~ msgid "Open a project file."
-#~ msgstr "Otwórz pliku projektu."
-
-#~ msgid "No templates found."
-#~ msgstr "Nie znaleziono żadnego wzorca."
-
-#~ msgid "XML error: No cartesianPlot found"
-#~ msgstr "Błąd XML: Nie znaleziono żadnego cartesianPlot"
-
-#~ msgid "Padding Mode:"
-#~ msgstr "Tryb wypełniania:"
-
-#~ msgid "Polynom Order:"
-#~ msgstr "Rząd wielomianu:"
-
-#, fuzzy
-#~| msgid "Text position"
-#~ msgid "Script Editor"
-#~ msgstr "Położenie tekstu"
+#~ msgid "Unhandled case"
+#~ msgstr "Nieobsługiwany przypadek"
 
 #~ msgid "%1: set linking"
 #~ msgstr "%1: ustaw dowiązanie"
 
+#~ msgid "Data Reduction"
+#~ msgstr "Ograniczenie danych"
+
 #~ msgid ""
-#~ "Enable linking to synchronize the number of rows with another spreadsheet"
+#~ "Add a new xy-curve that is defined as a function of other xy-curves "
+#~ "(scaled, shifted, etc.)"
 #~ msgstr ""
-#~ "Włącz dowiązywanie, aby synchronizować liczbę wierszy z innym arkuszem "
-#~ "kalkulacyjnym"
+#~ "Dodaj nową krzywą xy określoną funkcją lub innymi krzywymi xy "
+#~ "(przeskalowaną, przesuniętą, itp.)"
 
-#~ msgid "Linking"
-#~ msgstr "Dowiązywanie"
+#~ msgid "Inverse exponential"
+#~ msgstr "Odwrotny wykładniczy"
 
-#, fuzzy
-#~| msgid "%1: smooth '%2'"
-#~ msgid "%1: simplify '%2'"
-#~ msgstr "%1: wygładzenie '%2'"
+#~ msgid "%1: reduce '%2'"
+#~ msgstr "%1: redukcja '%2'"
 
-#, fuzzy
-#~| msgid "%1: add interpolation curve"
-#~ msgid "%1: add line simplification curve"
-#~ msgstr "%1: dodaj krzywą interpolacji"
+#~ msgid "Reduction of '%1'"
+#~ msgstr "Redukcja '%1'"
+
+#~ msgid "%1: add data reduction curve"
+#~ msgstr "%1: dodaj krzywą redukcji danych"
 
 #~ msgid "%1: differentiate '%2'"
 #~ msgstr "%1: różniczkowanie '%2'"
@@ -28918,16 +28795,6 @@ msgstr "Nie można otworzyć pliku:"
 #~ msgid "%1: add smoothing curve"
 #~ msgstr "%1: dodaj krzywą wygładzania"
 
-#, fuzzy
-#~| msgid "%1: add function of '%2'"
-#~ msgid "%1: baseline correction for '%2'"
-#~ msgstr "%1: dodaj funkcję '%2'"
-
-#, fuzzy
-#~| msgid "%1: add integration curve"
-#~ msgid "%1: add baseline correction curve"
-#~ msgstr "%1: dodaj krzywą całkowania"
-
 #~ msgid "%1: fit to '%2'"
 #~ msgstr "%1: dopasowanie do '%2'"
 
@@ -28946,16 +28813,11 @@ msgstr "Nie można otworzyć pliku:"
 #~ msgid "%1: add function curve"
 #~ msgstr "%1: dodaj krzywą funkcji"
 
-#, fuzzy
-#~| msgid "Sample Size:"
-#~ msgid "Effective Sample Size"
-#~ msgstr "Rozmiar próbki:"
+#~ msgid "%1: set options and perform the data reduction"
+#~ msgstr "%1: określ ustawienia i wykonaj redukcję danych"
 
-#~ msgid "Update Now"
-#~ msgstr "Uaktualnij teraz"
-
-#~ msgid "%1: cut selected cells"
-#~ msgstr "%1: wytnij wybrane komórki"
+#~ msgid "Not sufficient weight data points provided!"
+#~ msgstr "Nie podano wystarczająco danych punktów wag!"
 
 #~ msgid "%1: toggle clipping"
 #~ msgstr "%1: przełącz obcinanie"
@@ -28965,64 +28827,6 @@ msgstr "Nie można otworzyć pliku:"
 
 #~ msgid "Datatype not found: %1"
 #~ msgstr "Nie znaleziono rodzaju danych: %1"
-
-#~ msgid "Column Header"
-#~ msgstr "Nagłówka kolumny"
-
-#~ msgid ""
-#~ "Add a new xy-curve that is defined as a function of other xy-curves "
-#~ "(scaled, shifted, etc.)"
-#~ msgstr ""
-#~ "Dodaj nową krzywą xy określoną funkcją lub innymi krzywymi xy "
-#~ "(przeskalowaną, przesuniętą, itp.)"
-
-#~ msgid "Inverse exponential"
-#~ msgstr "Odwrotny wykładniczy"
-
-#, fuzzy
-#~| msgid "Solid Line"
-#~ msgid "Simplify Line"
-#~ msgstr "Linia ciągła"
-
-#~ msgid "Custom column"
-#~ msgstr "Własna kolumna"
-
-#~ msgid "Column labels"
-#~ msgstr "Etykiety kolumn"
-
-#~ msgid "%1: fill column with function values"
-#~ msgid_plural "%1: fill columns with function values"
-#~ msgstr[0] "%1: wypełnij kolumnę wartościami z funkcji"
-#~ msgstr[1] "%1: wypełnij kolumny wartościami z funkcji"
-#~ msgstr[2] "%1: wypełnij kolumny wartościami z funkcji"
-
-#~ msgid "Labels:"
-#~ msgstr "Etykiety:"
-
-#~ msgid "Data Reduction"
-#~ msgstr "Ograniczenie danych"
-
-#~ msgid "%1: reduce '%2'"
-#~ msgstr "%1: redukcja '%2'"
-
-#~ msgid "Reduction of '%1'"
-#~ msgstr "Redukcja '%1'"
-
-#~ msgid "%1: add data reduction curve"
-#~ msgstr "%1: dodaj krzywą redukcji danych"
-
-#~ msgid "%1: set options and perform the data reduction"
-#~ msgstr "%1: określ ustawienia i wykonaj redukcję danych"
-
-#~ msgid "Data reduction status: %1"
-#~ msgstr "Stan ograniczania danych: %1"
-
-#~ msgctxt "@title:window"
-#~ msgid "Properties: Data Reduction"
-#~ msgstr "Właściwości: Ograniczenie danych"
-
-#~ msgid "Reduce Data"
-#~ msgstr "Ogranicz dane"
 
 #~ msgid ""
 #~ "For 'C Format', a period is used for the decimal point character and "
@@ -29115,112 +28919,72 @@ msgstr "Nie można otworzyć pliku:"
 #~ "td></tr><tr><td>'Dzień to' dddd</td><td>Dzień to Niedziela</td></tr></"
 #~ "table>"
 
-#, fuzzy
-#~| msgid "Will statistics:"
-#~ msgid "Kruskal-Wallis Test Statistics"
-#~ msgstr "Statystyka woli:"
+#~ msgid "Custom column"
+#~ msgstr "Własna kolumna"
 
-#, fuzzy
-#~| msgid "Variable Statistics..."
-#~ msgid "Friedman Test Statistics"
-#~ msgstr "Statystyka zmiennej..."
-
-#, fuzzy
-#~| msgid "Column Statistics"
-#~ msgid "Log-Rank Test Statistics"
-#~ msgstr "Statystyki Kolumn"
-
-#, fuzzy
-#~| msgid "Goodness of fit"
-#~ msgid "Chi-square Goodness of Fit Test"
-#~ msgstr "Dobroć dopasowania"
-
-#~ msgid "Device at end"
-#~ msgstr "Urządzenie na końcu"
-
-#~ msgid "Not enough rows selected. Increase number of rows."
-#~ msgstr "Zaznaczono niewystarczająco wierszy. Zaznacz ich więcej."
-
-#~ msgid "Unable to open device"
-#~ msgstr "Nie można otworzyć urządzenia"
-
-#, fuzzy
-#~| msgid "No sheet selected."
-#~ msgid "No new line detected"
-#~ msgstr "Nie wybrano żadnego arkusza."
-
-#~ msgid "Unable to determine the separator"
-#~ msgstr "Nie udało się ustalić znaku rozdzielającego"
-
-#~ msgid "Invalid number of data columns"
-#~ msgstr "Nieprawidłowa liczba kolumn danych"
-
-#~ msgid "Invalid number of column names"
-#~ msgstr "Nieprawidłowa liczba kolumn nazw"
-
-#~ msgid "Matrix: Unsupported column mode"
-#~ msgstr "Macierz: Nieobsługiwany tryb kolumn"
-
-#~ msgid "Insufficient memory (RAM)"
-#~ msgstr "Niewystarczająco pamięci (RAM)"
-
-#~ msgid "Unable to parse header"
-#~ msgstr "Nie udało się przetworzyć nagłówka"
-
-#~ msgid "Unsupported data source"
-#~ msgstr "Nieobsługiwany rodzaj danych"
-
-#~ msgid "Live: No column separator selected"
-#~ msgstr "Na żywo: Nie wybrano rozdzielacza kolumn"
-
-#~ msgid "Live: No column modes set"
-#~ msgstr "Na żywo: Nie ustawiono trybu kolumn"
-
-#~ msgid "Datetime column found, but no Datetime format provided"
-#~ msgstr "Znaleziono kolumnę daty i czasu, lecz nie podano jej zapisu"
-
-#~ msgid "Header reading from device not allowed"
-#~ msgstr "Odczyt nagłówka z urządzenia jest niedozwolony"
-
-#~ msgid "Separator detection not allowed"
-#~ msgstr "Wykrywanie rozdzielacza jest jest niedozwolone"
-
-#~ msgid "Wrong end column. Is it smaller than start column?"
-#~ msgstr "Zła kolumna końcowa. Czy nie jest czasami mniejsza niż początkowa?"
-
-#~ msgid "Wrong end row. Is it smaller than start row?"
-#~ msgstr "Zły wiersz końcowy. Czy nie jest czasami mniejszy niż początkowy?"
-
-#~ msgid "No data destination set"
-#~ msgstr "Nie wybrano docelowego zestawu danych"
-
-#~ msgid "No columns"
-#~ msgstr "Brak kolumn"
+#~ msgid "Column labels"
+#~ msgstr "Etykiety kolumn"
 
 #~ msgid ""
-#~ "Unable to determine column modes. Check if they are correctly written"
+#~ "Enable linking to synchronize the number of rows with another spreadsheet"
 #~ msgstr ""
-#~ "Nie można określić trybów kolumn. Upewnij się, że zostały poprawnie "
-#~ "zapisane"
+#~ "Włącz dowiązywanie, aby synchronizować liczbę wierszy z innym arkuszem "
+#~ "kalkulacyjnym"
 
-#~ msgid "UTF16 encoding is not supported"
-#~ msgstr "Kodowanie UTF16 nie jest obsługiwane"
+#~ msgid "Data reduction status: %1"
+#~ msgstr "Stan ograniczania danych: %1"
 
-#~ msgid "Unhandled case"
-#~ msgstr "Nieobsługiwany przypadek"
+#~ msgid "Interpolation status: %1"
+#~ msgstr "Stan interpolacji: %1"
+
+#~ msgid ""
+#~ "Couldn't open the examples collections file %1. Please check your "
+#~ "installation."
+#~ msgstr ""
+#~ "Nie można otworzyć pliku przykładowych zestawów danych '%1'. Sprawdź "
+#~ "swoją instalację."
+
+#~ msgid "Restart Backend"
+#~ msgstr "Ponownie uruchom silnik"
+
+#~ msgid "XML error: No cartesianPlot found"
+#~ msgstr "Błąd XML: Nie znaleziono żadnego cartesianPlot"
+
+#~ msgid "%1: fill column with function values"
+#~ msgid_plural "%1: fill columns with function values"
+#~ msgstr[0] "%1: wypełnij kolumnę wartościami z funkcji"
+#~ msgstr[1] "%1: wypełnij kolumny wartościami z funkcji"
+#~ msgstr[2] "%1: wypełnij kolumny wartościami z funkcji"
+
+#~ msgid "Reduce Data"
+#~ msgstr "Ogranicz dane"
+
+#~ msgid "%1: cut selected cells"
+#~ msgstr "%1: wytnij wybrane komórki"
+
+#~ msgid "Labels:"
+#~ msgstr "Etykiety:"
+
+#~ msgid "Update Now"
+#~ msgstr "Uaktualnij teraz"
+
+#~ msgid "Column Header"
+#~ msgstr "Nagłówka kolumny"
+
+#~ msgid "Linking"
+#~ msgstr "Dowiązywanie"
+
+#~ msgid "Padding Mode:"
+#~ msgstr "Tryb wypełniania:"
+
+#~ msgid "Polynom Order:"
+#~ msgstr "Rząd wielomianu:"
 
 #~ msgid "Compatibility:"
 #~ msgstr "Zgodność:"
 
-#, fuzzy
-#~| msgid "Output:"
-#~ msgid "Output Font:"
-#~ msgstr "Wyjście:"
-
-#, fuzzy
-#~| msgid "Theme:"
-#~ msgid "Editor Theme:"
-#~ msgstr "Wygląd:"
+#~ msgid "Close"
+#~ msgstr "Zamknij"
 
 #~ msgid "%1: insert empty column"
 #~ msgid_plural "%1: insert empty columns"
@@ -29233,3065 +28997,3 @@ msgstr "Nie można otworzyć pliku:"
 #~ msgstr[0] "&Wstaw pusty wiersz"
 #~ msgstr[1] "%1: wstaw puste wiersze"
 #~ msgstr[2] "%1: wstaw puste wiersze"
-
-#~ msgid "Restart Backend"
-#~ msgstr "Ponownie uruchom silnik"
-
-#~ msgctxt "NAME OF TRANSLATORS"
-#~ msgid "Your names"
-#~ msgstr "Łukasz Wojniłowicz"
-
-#~ msgctxt "EMAIL OF TRANSLATORS"
-#~ msgid "Your emails"
-#~ msgstr "lukasz.wojnilowicz@gmail.com"
-
-#~ msgid "Close"
-#~ msgstr "Zamknij"
-
-#~ msgid ""
-#~ "Please follow the instructions on <a href=\"https://www.kaggle.com/docs/"
-#~ "api\">\"How to Use Kaggle\"</a> to setup the Kaggle CLI tool."
-#~ msgstr ""
-#~ "Po więcej szczegółów nt. ustawienia i narzędzia wiersza poleceń Kaggle "
-#~ "odwiedź <a href=\"https://www.kaggle.com/docs/api\">\"Jak używać Kaggle"
-#~ "\"</a>."
-
-#~ msgid "Show SparkLines"
-#~ msgstr "Pokaż MigocząceLinie"
-
-#~ msgid "Current Selection"
-#~ msgstr "Bieżące zaznaczenie"
-
-#~ msgid "Complete Worksheet"
-#~ msgstr "Ukończ arkusz pracy"
-
-#~ msgid "Uncertainty,%"
-#~ msgstr "Niepewność,%"
-
-#, fuzzy
-#~| msgid "%1: change negative lower limit"
-#~ msgid "%1: enable negative lower limit"
-#~ msgstr "%1: zmień ujemną niższą granicę"
-
-#~ msgid "Allow negative values for the lower limit."
-#~ msgstr "Zezwól na wartości ujemne dla dolnej granicy."
-
-#~ msgid "Lower Limit < 0:"
-#~ msgstr "Granica dolna < 0:"
-
-#~ msgid "%1: set border"
-#~ msgstr "%1: ustaw obramowanie"
-
-#~ msgid "Start value"
-#~ msgstr "Wartość początkowa"
-
-#~ msgid "Lower limit"
-#~ msgstr "Granica dolna"
-
-#~ msgid "Upper limit"
-#~ msgstr "Granica górna"
-
-#~ msgid "No line"
-#~ msgstr "Bez linii"
-
-#~ msgid "Solid line"
-#~ msgstr "Linia ciągła"
-
-#~ msgid "Dash line"
-#~ msgstr "Linia kreskowana"
-
-#~ msgid "Dot line"
-#~ msgstr "Linia kropkowana"
-
-#~ msgid "Dash dot line"
-#~ msgstr "Linia kreska-kropka"
-
-#~ msgid "Dash dot dot line"
-#~ msgstr "Linia kreska kropka-kropka"
-
-#~ msgid "Decimal point "
-#~ msgstr "Rozdzielacz dziesiętny "
-
-#~ msgid "Group separator "
-#~ msgstr "Rozdzielacz grupy "
-
-#~ msgid "Exponential "
-#~ msgstr "Wykładniczy "
-
-#~ msgid "Zero digit "
-#~ msgstr "Cyfra zero "
-
-#~ msgid "Percent "
-#~ msgstr "Procent "
-
-#~ msgid "Positive/Negative sign "
-#~ msgstr "Znak licz ujemnych/dodatnich "
-
-#~ msgid "Number Settings:"
-#~ msgstr "Ustawienia liczbowe:"
-
-#~ msgid "Copy Info"
-#~ msgstr "Skopiuj szczegóły"
-
-#~ msgid "Custom Names:"
-#~ msgstr "Własne nazwy:"
-
-#~ msgid "Data Type:"
-#~ msgstr "Rodzaj danych:"
-
-#~ msgid "Dot (.)"
-#~ msgstr "Kropka (.)"
-
-#~ msgid "Comma (,)"
-#~ msgstr "Przecinek (,)"
-
-#~ msgid "Arabic (٫)"
-#~ msgstr "Arabski (,)"
-
-#~ msgid "xy-curve"
-#~ msgstr "krzywa-xy"
-
-#~ msgid "xy-curve from a Formula"
-#~ msgstr "Krzywa-xy z równania"
-
-#~ msgid "Analysis Curve"
-#~ msgstr "Krzywa analizy"
-
-#, fuzzy
-#~| msgid "Executable: %1"
-#~ msgid "Executable Path:"
-#~ msgstr "Wykonywalny: %1"
-
-#, fuzzy
-#~| msgid "User Feedback"
-#~ msgid "KUserfeedback"
-#~ msgstr "Informacja zwrotna"
-
-#, fuzzy
-#~| msgid "Syntax Highlighting"
-#~ msgid "KSyntaxHighlighting"
-#~ msgstr "Podświetlanie składni"
-
-#, fuzzy
-#~| msgid "Serial Port"
-#~ msgid "Qt SerialPort"
-#~ msgstr "Port szeregowy "
-
-#, fuzzy
-#~| msgid "Ready"
-#~ msgid "ReadStat"
-#~ msgstr "Gotowe"
-
-#, fuzzy
-#~| msgid "Equation"
-#~ msgid "Matio"
-#~ msgstr "Równanie"
-
-#, fuzzy
-#~| msgid "MCAP Data"
-#~ msgid "MCAP"
-#~ msgstr "Dane MCAP"
-
-#, fuzzy
-#~| msgid "Vectors:"
-#~ msgid "Vector BLF"
-#~ msgstr "Wektory:"
-
-#, fuzzy
-#~| msgid "Number of seconds in 1 hour"
-#~ msgid "Number of elements in vector x"
-#~ msgstr "Liczba sekund w 1 godzinie"
-
-#~ msgid "Value %1"
-#~ msgstr "Wartość %1"
-
-#~ msgid "Failed to prepare device/file: %1"
-#~ msgstr "Nie udało się przygotować urządzenia/pliku: %1"
-
-#~ msgid "Continue reading"
-#~ msgstr "Kontynuuj odczyt"
-
-#~ msgid "Pause reading"
-#~ msgstr "Wstrzymaj odczyt"
-
-#, fuzzy
-#~| msgid "%1: set symbol size"
-#~ msgid "%1: set subgroup size"
-#~ msgstr "%1: ustaw rozmiar symbolu"
-
-#, fuzzy
-#~| msgid "Sample Size:"
-#~ msgid "Subgroup Size:"
-#~ msgstr "Rozmiar próbki:"
-
-#~ msgid "Evaluate Worksheet"
-#~ msgstr "Oblicz arkusz roboczy"
-
-#~ msgid "Couldn't find panel plugins. Please check your installation."
-#~ msgstr "Nie można znaleźć wtyczek paneli. Sprawdź swoją instalację."
-
-#~ msgid ""
-#~ "Couldn't find the dynamic library 'cantorpart'. Please check your "
-#~ "installation."
-#~ msgstr ""
-#~ "Nie można znaleźć biblioteki dynamicznej 'cantorpart'. Sprawdź swoją "
-#~ "instalację."
-
-#~ msgid "Failed to open the device."
-#~ msgstr "Nie udało się otworzyć urządzenia."
-
-#~ msgid "Failed to read data. The device is removed."
-#~ msgstr "Nie udało się odczytać danych. Urządzenie zostało usunięte."
-
-#~ msgid "Could not connect to the provided serial port."
-#~ msgstr "Nie można podłączyć do podanego portu szeregowego."
-
-#~ msgctxt "@title:window"
-#~ msgid "CAS Preferences"
-#~ msgstr "Ustawienia CAS"
-
-#~ msgid "No Cantor backends found. Please install the ones you want to use."
-#~ msgstr ""
-#~ "Nie znaleziono silników Cantor. Zalecamy wgranie tych, których chcesz "
-#~ "użyć."
-
-#~ msgid "Excel"
-#~ msgstr "Excel"
-
-#~ msgid "ROOT (CERN) Histograms"
-#~ msgstr "Histogramy ROOT (CERN)"
-
-#~ msgid "Add %1"
-#~ msgstr "Dodaj %1"
-
-#~ msgid "%1 name:"
-#~ msgstr "%1 nazwa:"
-
-#, fuzzy
-#~| msgid "LaTeX typesetting not possible. Please check the settings."
-#~ msgid "Fit not possible. Please check if data is given."
-#~ msgstr "Pisanie LaTeXem jest niemożliwe. Sprawdź ustawienia."
-
-#~ msgid "CartesianPlot"
-#~ msgstr "Wykres kartezjański"
-
-#~ msgid "cumulative distribution function P"
-#~ msgstr "Kumulatywna funkcja rozkładu P"
-
-#, fuzzy
-#~| msgid "1st quartile"
-#~ msgid "p-th quantile"
-#~ msgstr "1-szy kwartyl"
-
-#~ msgid "%1: copy %2"
-#~ msgstr "%1: kopiuj %2"
-
-#, fuzzy
-#~| msgid "Column Major"
-#~ msgid "Column Format"
-#~ msgstr "Kolumna głównych"
-
-#~ msgid "test"
-#~ msgstr "próba"
-
-#, fuzzy
-#~| msgid "Output:"
-#~ msgid "Debug Output:"
-#~ msgstr "Wyjście:"
-
-#~ msgid "Specify the name of the file to import."
-#~ msgstr "Podaj nazwę pliku do zaimportowania."
-
-#~ msgid "%1: move down"
-#~ msgstr "%1: przesuń w dół"
-
-#~ msgid "%1: move behind %2."
-#~ msgstr "%1: przenieś za %2."
-
-#~ msgid "%1: move in front of %2."
-#~ msgstr "%1: przenieś przed %2."
-
-#~ msgid "Failed to download the dataset"
-#~ msgstr "Nie udało się pobrać zestawu danych"
-
-#~ msgid "Failed to save the dataset"
-#~ msgstr "Nie udało się zapisać zestawu danych"
-
-#~ msgid "Variable contains no data"
-#~ msgstr "Zmienna nie zawiera żadnych danych"
-
-#~ msgid "Not implemented yet"
-#~ msgstr "Jeszcze niezaimplementowane"
-
-#~ msgid "Invalid dbc file"
-#~ msgstr "Nieprawidłowy plik dbc"
-
-#~ msgid "Parse Errors"
-#~ msgstr "Błędy przetwarzania"
-
-#, fuzzy
-#~| msgid "Somewhat Sparse"
-#~ msgid "Show SparkLine"
-#~ msgstr "W pewnym sensie rzadko"
-
-#~ msgid "Column Comments:"
-#~ msgstr "Uwagi do kolumn:"
-
-#, fuzzy
-#~| msgid "%1: error bar type changed"
-#~ msgid "%1: error bar style type changed"
-#~ msgstr "%1: zmieniono rodzaj słupka błędu"
-
-#~ msgid "%1 CustomPoints: visibility changed"
-#~ msgstr "%1 własne punkty: zmieniono widoczność"
-
-#~ msgid "%1: set x-error column"
-#~ msgstr "%1: ustaw kolumnę błędu x"
-
-#~ msgid "%1: y-error type changed"
-#~ msgstr "%1: zmieniono rodzaj błędu y"
-
-#~ msgid "%1: set y-error column"
-#~ msgstr "%1: ustaw kolumnę błędu y"
-
-#~ msgid "XY-Curves"
-#~ msgstr "Krzywe-XY"
-
-#~ msgid "Do Nothing"
-#~ msgstr "Nic nie rób"
-
-#~ msgid "Create New Project with Worksheet"
-#~ msgstr "Utwórz nowy projekt z arkuszem pracy"
-
-#~ msgid "Create New Project with Spreadsheet"
-#~ msgstr "Utwórz nowy projekt z arkuszem pracy"
-
-#~ msgid "Create New Project with Notebook"
-#~ msgstr "Utwórz nowy projekt z zeszytem"
-
-#, fuzzy
-#~| msgid "Linking"
-#~ msgid "Locking"
-#~ msgstr "Dowiązywanie"
-
-#~ msgid "number should be bigger than number of data points"
-#~ msgstr "liczba powinna być większa niż liczba punktów danych"
-
-#~ msgid "%1: clear selected rows"
-#~ msgstr "%1: wyczyść wybrane wiersze"
-
-#~ msgctxt "@title:window"
-#~ msgid "Equidistant Values"
-#~ msgstr "Równoodległe wartości"
-
-#~ msgid "Remove"
-#~ msgstr "Usuń"
-
-#~ msgid "xy-Curve"
-#~ msgstr "Krzywa-xy"
-
-#~ msgid "Add Histogram to"
-#~ msgstr "Dodaj histogram do"
-
-#~ msgid "Add Box Plot to"
-#~ msgstr "Dodaj wykres polowy do"
-
-#~ msgid "Add Bar Plot to"
-#~ msgstr "Dodaj wykres słupkowy do"
-
-#~ msgid "All histograms in one plot area"
-#~ msgstr "Wszystkie histogramy na jednym obszarze wykresu"
-
-#~ msgid "One plot area per histogram"
-#~ msgstr "Jeden obszar wykresu na histogram"
-
-#~ msgid "Add Histograms to"
-#~ msgstr "Dodaj histogramy do"
-
-#~ msgid "All box plots in one plot area"
-#~ msgstr "Wszystkie wykresy polowe na jednym obszarze wykresu"
-
-#~ msgid "One plot area per box plot"
-#~ msgstr "Jeden obszar wykres na wykres polowy"
-
-#~ msgid "Add Box Plots to"
-#~ msgstr "Dodaj wykresy polowe do"
-
-#~ msgid "All bar plots in one plot area"
-#~ msgstr "Wszystkie wykresy słupkowe na jednym obszarze wykresie"
-
-#~ msgid "One plot area per bar plot"
-#~ msgstr "Jeden obszar wykresu na wykres słupkowy"
-
-#~ msgid "Add Bar Plots to"
-#~ msgstr "Dodaj wykresy słupkowe do"
-
-#~ msgid "new plot in an existing worksheet"
-#~ msgstr "nowy wykres w istniejącym akruszu roboczym"
-
-#~ msgid "new plot in a new worksheet"
-#~ msgstr "nowy wykres w nowym arkuszu roboczym"
-
-#~ msgid "new plots in an existing worksheet"
-#~ msgstr "nowe wykresy w istniejącym arkuszu roboczym"
-
-#~ msgid "new plots in a new worksheet"
-#~ msgstr "nowe wykresy w nowym arkuszu roboczym"
-
-#~ msgid "GUI configuration file not found"
-#~ msgstr "Nie znaleziono pliku ustawień interfejsu graficznego"
-
-#~ msgid "%1 file was not found. Please check your installation."
-#~ msgstr "Nie znaleziono pliku %1. Sprawdź swoją instalację."
-
-#, fuzzy
-#~| msgid "Connection:"
-#~ msgid "Conditions"
-#~ msgstr "Połączenie:"
-
-#~ msgid "Dawson integral"
-#~ msgstr "Całka Dawsona"
-
-#~ msgid "&Sort Spreadsheet"
-#~ msgstr "U&szereguj arkusz kalkulacyjny"
-
-#~ msgid "Separately"
-#~ msgstr "Osobno"
-
-#~ msgid "Together"
-#~ msgstr "Wspólnie"
-
-#~ msgid "Leading column:"
-#~ msgstr "Kolumna prowadząca:"
-
-#~ msgid "Save Filter Settings as"
-#~ msgstr "Zapisz ustawienia filtru jako"
-
-#~ msgid "new filter"
-#~ msgstr "nowy filtr"
-
-#~ msgid "Save the current filter settings"
-#~ msgstr "Zapisz bieżące ustawienia filtru"
-
-#~ msgid "Manage filters"
-#~ msgstr "Zarządzaj filtrami"
-
-#~ msgid "unknown cartesianPlot element '%1'"
-#~ msgstr "nieznany element cartesianPlot '%1'"
-
-#~ msgid "Remove Columns"
-#~ msgstr "Usuń kolumny"
-
-#~ msgid "Drop"
-#~ msgstr "Usuń"
-
-#~ msgid "Mask"
-#~ msgstr "Maska"
-
-#~ msgid "xy-Curve from a Formula"
-#~ msgstr "Krzywa-xy z równania"
-
-#~ msgid "Data Operation"
-#~ msgstr "Działania na danych"
-
-#~ msgid "Auto/Cross Correlation"
-#~ msgstr "Korelacja Auto/Krzyżowa"
-
-#~ msgid "Convolution/Deconvolution"
-#~ msgstr "Skręcenie/Odkręcenie"
-
-#~ msgid "Data Manipulation"
-#~ msgstr "Manipulacje na danych"
-
-#~ msgid "%1: Add curve to %2 plots"
-#~ msgstr "%1: Dodaj krzywą do %2 wykresów"
-
-#~ msgid "&Analysis"
-#~ msgstr "&Analiza"
-
-#, fuzzy
-#~| msgid "%1: set line style"
-#~ msgid "%1: set line pen"
-#~ msgstr "%1: ustaw styl linii"
-
-#~ msgid "End Search"
-#~ msgstr "Zakończ szukanie"
-
-#, fuzzy
-#~| msgid "Point separation:"
-#~ msgid "Point Separation:"
-#~ msgstr "Oddzielenie punktu:"
-
-#~ msgid "Reference Points"
-#~ msgstr "Punkty odniesienia"
-
-#~ msgid "%1: set axis scale"
-#~ msgstr "%1: ustaw podziałkę osi"
-
-#~ msgid "No Data"
-#~ msgstr "Brak danych"
-
-#~ msgid "&Restore"
-#~ msgstr "P&rzywróć"
-
-#~ msgid "Mi&nimize"
-#~ msgstr "Mi&nimalizuj"
-
-#~ msgid "Ma&ximize"
-#~ msgstr "Ma&ksymalizuj"
-
-#~ msgctxt "@title:window"
-#~ msgid "Spreadsheet"
-#~ msgstr "Arkusz kalkulacyjny"
-
-#~ msgctxt "@title:window"
-#~ msgid "Column"
-#~ msgstr "Kolumna"
-
-#~ msgctxt "@title:window"
-#~ msgid "Matrix"
-#~ msgstr "Macierz"
-
-#~ msgctxt "@title:window"
-#~ msgid "Worksheet"
-#~ msgstr "Arkusz roboczy"
-
-#, fuzzy
-#~| msgid "Plot Area"
-#~ msgctxt "@title:window"
-#~ msgid "Plot Area"
-#~ msgstr "Obszar wykresu"
-
-#~ msgctxt "@title:window"
-#~ msgid "Legend"
-#~ msgstr "Legenda"
-
-#~ msgctxt "@title:window"
-#~ msgid "Axis"
-#~ msgstr "Oś"
-
-#, fuzzy
-#~| msgid "XY-Curve"
-#~ msgctxt "@title:window"
-#~ msgid "XY-Curve"
-#~ msgstr "krzywa-XY"
-
-#~ msgctxt "@title:window"
-#~ msgid "Data Reduction"
-#~ msgstr "Ograniczenie danych"
-
-#~ msgctxt "@title:window"
-#~ msgid "Differentiation"
-#~ msgstr "Pochodna"
-
-#~ msgctxt "@title:window"
-#~ msgid "Integration"
-#~ msgstr "Integracja"
-
-#~ msgctxt "@title:window"
-#~ msgid "Interpolation"
-#~ msgstr "Interpolacja"
-
-#~ msgctxt "@title:window"
-#~ msgid "Smoothing"
-#~ msgstr "Wygładzanie"
-
-#~ msgctxt "@title:window"
-#~ msgid "Fit"
-#~ msgstr "Dopasuj"
-
-#~ msgctxt "@title:window"
-#~ msgid "Fourier Transform"
-#~ msgstr "Transformata Fouriera"
-
-#~ msgctxt "@title:window"
-#~ msgid "Hilbert Transform"
-#~ msgstr "Transformata Hilberta"
-
-#~ msgctxt "@title:window"
-#~ msgid "Fourier Filter"
-#~ msgstr "Filtr Fouriera"
-
-#~ msgctxt "@title:window"
-#~ msgid "Convolution/Deconvolution"
-#~ msgstr "Skręcenie/Odkręcenie"
-
-#~ msgctxt "@title:window"
-#~ msgid "Auto-/Cross-Correlation"
-#~ msgstr "Korelacja auto/krzyżowa"
-
-#, fuzzy
-#~| msgid "Histogram"
-#~ msgctxt "@title:window"
-#~ msgid "Histogram"
-#~ msgstr "Histogram"
-
-#, fuzzy
-#~| msgid "Box Plot"
-#~ msgctxt "@title:window"
-#~ msgid "Bar Plot"
-#~ msgstr "Wykres polowy"
-
-#~ msgctxt "@title:window"
-#~ msgid "Box Plot"
-#~ msgstr "Wykres polowy"
-
-#~ msgctxt "@title:window"
-#~ msgid "Text Label"
-#~ msgstr "Etykieta tekstowa"
-
-#~ msgctxt "@title:window"
-#~ msgid "Image"
-#~ msgstr "Obraz"
-
-#~ msgctxt "@title:window"
-#~ msgid "Custom Point"
-#~ msgstr "Własny punkt"
-
-#~ msgctxt "@title:window"
-#~ msgid "Reference Line"
-#~ msgstr "Linia odniesienia"
-
-#~ msgctxt "@title:window"
-#~ msgid "Project"
-#~ msgstr "Projekt"
-
-#~ msgctxt "@title:window"
-#~ msgid "Notebook"
-#~ msgstr "Zeszyt"
-
-#~ msgctxt "@title:window"
-#~ msgid "Notes"
-#~ msgstr "Uwagi"
-
-#~ msgctxt "@title:window"
-#~ msgid "Info Element"
-#~ msgstr "Element informacyjny"
-
-#~ msgctxt "@title:window"
-#~ msgid "Folder"
-#~ msgstr "Katalog"
-
-#~ msgctxt "@title:window"
-#~ msgid "Workbook"
-#~ msgstr "Arkusz pracy"
-
-#~ msgid "&Tile"
-#~ msgstr "&Kafelki"
-
-#~ msgid "Tile the windows"
-#~ msgstr "Okna w kafelkach"
-
-#~ msgid "&Cascade"
-#~ msgstr "&Kaskada"
-
-#~ msgid "Cascade the windows"
-#~ msgstr "Okna w kaskadzie"
-
-#~ msgid "Sub-window View"
-#~ msgstr "Widok podokna"
-
-#~ msgid "Tabbed View"
-#~ msgstr "Widok w kartach"
-
-#~ msgid "Show Windows of the Current Folder Only"
-#~ msgstr "Pokaż okna tylko dla bieżącego katalogu"
-
-#~ msgid "Show Windows of the Current Folder and its Subfolders Only"
-#~ msgstr "Pokaż okna tylko dla bieżącego katalogu i jego podkatalogów"
-
-#~ msgid "Show all Windows"
-#~ msgstr "Pokaż wszystkie okna"
-
-#~ msgid "Tab position:"
-#~ msgstr "Położenie karty:"
-
-#~ msgid "Interface:"
-#~ msgstr "Interfejs:"
-
-#~ msgid "Sub-window visibility:"
-#~ msgstr "Widoczność podokien:"
-
-#, fuzzy
-#~| msgid "Dash line"
-#~ msgid "Baseline"
-#~ msgstr "Linia kreskowana"
-
-#, fuzzy
-#~| msgid "Weight:"
-#~ msgid "Weighting:"
-#~ msgstr "Waga:"
-
-#~ msgid "Add the specified value to column values"
-#~ msgstr "Dodaj daną wartość od wartości w kolumnie"
-
-#~ msgid "Subtract the specified value from column values"
-#~ msgstr "Odejmij daną wartość od wartości w kolumnie"
-
-#~ msgid "Multiply column values by the specified value"
-#~ msgstr "Pomnóż wartości w kolumnie przez daną wartość"
-
-#~ msgid "Divide column values by the specified value"
-#~ msgstr "Podziel wartości w kolumnie przez daną wartość"
-
-#~ msgid "Add the specified value to matrix values"
-#~ msgstr "Dodaj daną wartość od wartości w macierzy"
-
-#~ msgid "Subtract the specified value from matrix values"
-#~ msgstr "Odejmij daną wartość od wartości w macierzy"
-
-#~ msgid "Multiply matrix values by the specified value"
-#~ msgstr "Pomnóż wartości w macierzy przez daną wartość"
-
-#~ msgid "Divide matrix values by the specified value"
-#~ msgstr "Podziel wartości w macierzy przez daną wartość"
-
-#~ msgid "Column Statisti&cs"
-#~ msgstr "&Statystyki kolumn"
-
-#~ msgid "Advanced"
-#~ msgstr "Rozszerzone"
-
-#~ msgid "X-data:"
-#~ msgstr "Dane x:"
-
-#~ msgid "Y-data:"
-#~ msgstr "Dane y:"
-
-#, fuzzy
-#~| msgid "Add Box Plots to"
-#~ msgid "Add plots to"
-#~ msgstr "Dodaj wykresy polowe do"
-
-#~ msgid "X-error"
-#~ msgstr "Błąd X"
-
-#~ msgid "Y-error"
-#~ msgstr "Błąd Y"
-
-#~ msgid "auto"
-#~ msgstr "samoczynna"
-
-#~ msgid "maximum"
-#~ msgstr "maksimum"
-
-#~ msgid "imaginary part"
-#~ msgstr "cześć urojona"
-
-#~ msgid "linear"
-#~ msgstr "liniowa"
-
-#~ msgid "polynomial"
-#~ msgstr "wielomianowy"
-
-#~ msgid "cubic spline (natural)"
-#~ msgstr "krzywa sklejania sześcienna (naturalna)"
-
-#~ msgid "cubic spline (periodic)"
-#~ msgstr "krzywa sklejania sześcienna (okresowa)"
-
-#~ msgid "Akima-spline (natural)"
-#~ msgstr "krzywa sklejania Akima (naturalna)"
-
-#~ msgid "Akima-spline (periodic)"
-#~ msgstr "krzywa sklejania Akima (okresowa)"
-
-#~ msgid "cosine"
-#~ msgstr "kosinus"
-
-#~ msgid "exponential"
-#~ msgstr "wykładniczy"
-
-#~ msgid "function"
-#~ msgstr "funkcja"
-
-#~ msgid "derivative"
-#~ msgstr "pochodna"
-
-#~ msgid "percentile"
-#~ msgstr "percentyl"
-
-#~ msgid "constant"
-#~ msgstr "stale"
-
-#~ msgid "periodic"
-#~ msgstr "okresowo"
-
-#~ msgid "binomial"
-#~ msgstr "dumian"
-
-#~ msgid "y-Start:"
-#~ msgstr "Początek y:"
-
-#~ msgid "y-End:"
-#~ msgstr "Koniec y:"
-
-#~ msgid "x-Range:"
-#~ msgstr "Zakres x:"
-
-#~ msgid "Plot ranges:"
-#~ msgstr "Zakresy wykresu:"
-
-#~ msgid "x-data:"
-#~ msgstr "Dane x:"
-
-#~ msgid "y-data:"
-#~ msgstr "Dane y:"
-
-#~ msgid "y-Data:"
-#~ msgstr "Dane y:"
-
-#~ msgid "y-Weight:"
-#~ msgstr "Waga y:"
-
-#~ msgid "%1: set whiskers cap pen"
-#~ msgstr "%1: ustaw ograniczenie długopisu wąsów"
-
-#~ msgid "%1: set whiskers cap opacity"
-#~ msgstr "%1: ustaw ograniczenie nieprzezroczystości wąsów"
-
-#~ msgid "Select y-Region and Zoom In"
-#~ msgstr "Zaznacz obszar y i powiększ go"
-
-#~ msgid "Hilbert-Transform"
-#~ msgstr "Transformata Hilberta"
-
-#~ msgctxt "@title:window"
-#~ msgid "xy-Curve"
-#~ msgstr "Krzywa-xy"
-
-#~ msgctxt "@title:window"
-#~ msgid "xy-Equation"
-#~ msgstr "Równanie xy"
-
-#~ msgctxt "@title:window"
-#~ msgid "Histogram Properties"
-#~ msgstr "Właściwości histogramu"
-
-#~ msgid "Font"
-#~ msgstr "Czcionka"
-
-#~ msgid "x-Range"
-#~ msgstr "Zakres x"
-
-#~ msgid "Font color:"
-#~ msgstr "Kolor czcionki:"
-
-#~ msgid "%1: set vertical line style"
-#~ msgstr "%1: ustaw wygląd linii pionowej"
-
-#~ msgid "%1: set vertical line opacity"
-#~ msgstr "%1: ustaw nieprzezroczystość linii pionowej"
-
-#~ msgid "%1: set connection line style"
-#~ msgstr "%1: ustaw wygląd linii łączącej"
-
-#~ msgid "%1: set connection line opacity"
-#~ msgstr "%1: ustaw nieprzezroczystość linii łączącej"
-
-#~ msgid "Error bars"
-#~ msgstr "Słupki błędów"
-
-#~ msgid "Error type:"
-#~ msgstr "Rodzaj błędu:"
-
-#~ msgid "y-error"
-#~ msgstr "Błąd Y"
-
-#~ msgid "x-error"
-#~ msgstr "Błąd X"
-
-#~ msgid "%1: set major ticks style"
-#~ msgstr "%1: ustaw styl głównych kres"
-
-#~ msgid "%1: set major ticks opacity"
-#~ msgstr "%1: ustaw nieprzezroczystość głównych kres"
-
-#~ msgid "%1: set minor ticks style"
-#~ msgstr "%1: ustaw wzrastanie pośrednich kres"
-
-#~ msgid "%1: set minor ticks opacity"
-#~ msgstr "%1: ustaw nieprzezroczystość pośrednich kres"
-
-#~ msgid "%1: set plot area border"
-#~ msgstr "%1: ustaw obramowanie obszaru wykresu"
-
-#~ msgid "%1: set plot area border opacity"
-#~ msgstr "%1: ustaw nieprzezroczystość obramowania obszaru wykresu"
-
-#~ msgid ""
-#~ "The axes lower limit has a non-positive value. Default minimal value will "
-#~ "be used."
-#~ msgstr ""
-#~ "Dolna granica osi ma niedodatnie wartości. Zostanie użyta domyślna "
-#~ "najmniejsza wartość."
-
-#~ msgid "Wrong lower limit value"
-#~ msgstr "Zła dolna granica osi"
-
-#~ msgid ""
-#~ "The axes lower limit has a negative value. Default minimal value will be "
-#~ "used."
-#~ msgstr ""
-#~ "Dolna granica osi ma ujemne wartości. Zostanie użyta domyślna najmniejsza "
-#~ "wartość."
-
-#~ msgid "spacing between major ticks"
-#~ msgstr "odstępy większych kresek"
-
-#~ msgid "cm"
-#~ msgstr "cm"
-
-#, fuzzy
-#~| msgid "Statistics"
-#~ msgid "Statistical Methods (of column)"
-#~ msgstr "Statystyka"
-
-#~ msgid "Clear Matrix"
-#~ msgstr "Wyczyść macierz"
-
-#~ msgid "%1: set major grid style"
-#~ msgstr "%1: ustaw styl głównej siatki"
-
-#~ msgid "%1: set major grid opacity"
-#~ msgstr "%1: ustaw nieprzezroczystość głównej siatki"
-
-#~ msgid "%1: set minor grid style"
-#~ msgstr "%1: ustaw styl pośredniej siatki"
-
-#~ msgid "%1: set minor grid opacity"
-#~ msgstr "%1: ustaw nieprzezroczystość pośredniej siatki"
-
-#~ msgid "%1: set drop line style"
-#~ msgstr "%1: ustaw styl linii opadających"
-
-#~ msgid "%1: set drop line opacity"
-#~ msgstr "%1: ustaw nieprzezroczystość linii opadających"
-
-#~ msgid "NoPen"
-#~ msgstr "Bez rysika"
-
-#~ msgid "SolidLine"
-#~ msgstr "Linia ciągła"
-
-#~ msgid "DashLine"
-#~ msgstr "Linia kreskowana"
-
-#~ msgid "DotLine"
-#~ msgstr "Linia kropkowana "
-
-#~ msgid "DashDotLine"
-#~ msgstr "Linia kreska-kropka"
-
-#~ msgid "DashDotDotLine"
-#~ msgstr "Linia kreska kropka-kropka"
-
-#, fuzzy
-#~| msgid "Drop Values"
-#~ msgid "Drop Text Values"
-#~ msgstr "Odrzuć wartości"
-
-#~ msgid "%1: set border pen"
-#~ msgstr "%1: ustaw długopis obramowania"
-
-#~ msgid "%1: set median line pen"
-#~ msgstr "%1: ustaw długopis linii średniej"
-
-#~ msgid "%1: set median line opacity"
-#~ msgstr "%1: ustaw nieprzezroczystość linii mediany"
-
-#~ msgid "%1: set whiskers pen"
-#~ msgstr "%1: ustaw długopis wąsów"
-
-#~ msgid "%1: set whiskers opacity"
-#~ msgstr "%1: ustaw nieprzezroczystość wąsów"
-
-#~ msgid "%1: set error bar style"
-#~ msgstr "%1: ustaw styl słupka błędu"
-
-#~ msgid "%1: set error bar opacity"
-#~ msgstr "%1: ustaw nieprzezroczystość słupka błędu"
-
-#, fuzzy
-#~| msgid "Bars"
-#~ msgid "Bar"
-#~ msgstr "Słupki"
-
-#~ msgid "Top margin:"
-#~ msgstr "Górny margines:"
-
-#~ msgid "Bottom margin:"
-#~ msgstr "Dolny margines:"
-
-#~ msgid "Hor. spacing:"
-#~ msgstr "Odstępy w poz.:"
-
-#~ msgid "Ver. spacing:"
-#~ msgstr "Odstępy w pio.:"
-
-#~ msgid "Margin"
-#~ msgstr "Margines"
-
-#~ msgid "Plot - %1"
-#~ msgstr "Wykres - %1"
-
-#~ msgid "Plot %1"
-#~ msgstr "Narysuj %1"
-
-#~ msgid "xy-plot"
-#~ msgstr "wykres xy"
-
-#~ msgid "Cartesian Plot"
-#~ msgstr "Wykres kartezjański"
-
-#~ msgctxt "@title:window"
-#~ msgid "Cartesian Plot"
-#~ msgstr "Wykres kartezjański"
-
-#~ msgid "Add Curve to"
-#~ msgstr "Dodaj krzywą do"
-
-#~ msgid "One p&lot per curve"
-#~ msgstr "&Jeden wykres na krzywą"
-
-#~ msgid "Add Curves to"
-#~ msgstr "Dodaj krzywe do"
-
-#~ msgid "Drop values:"
-#~ msgstr "Odrzuć wartości:"
-
-#~ msgid "Data, +-"
-#~ msgstr "Dane, +-"
-
-#~ msgid "Data, +"
-#~ msgstr "Dane, +"
-
-#~ msgid "Tick Type:"
-#~ msgstr "Rodzaj kres:"
-
-#, fuzzy
-#~| msgid "Automatic"
-#~ msgid "Automatic:"
-#~ msgstr "Samoczynna"
-
-#~ msgid "Tick Column:"
-#~ msgstr "Kolumna kres:"
-
-#~ msgid ""
-#~ "Normalization of the column <i>%1</i> was not possible because of %2."
-#~ msgstr "Normalizacja kolumn <i>%1</i> nie była możliwa z powodu %2."
-
-#, fuzzy
-#~| msgid "Errors:"
-#~ msgid "Error:"
-#~ msgstr "Błędy:"
-
-#~ msgid "%1: change y-range %2 format"
-#~ msgstr "%1: zmień format zakresu y %2"
-
-#~ msgid "%1: change y-range %2 auto scaling"
-#~ msgstr "%1: zmień auto-skalowanie zakresu y %2"
-
-#~ msgid "Y-Ranges:"
-#~ msgstr "Zakresy y:"
-
-#~ msgid "Y range %1 is used in plot range %2. "
-#~ msgstr "Zakres y %1 jest używany w zakresie wykresu %2. "
-
-#~ msgid "Box Plot Data"
-#~ msgstr "Dane wykresu polowego"
-
-#~ msgid "Histogram Placement"
-#~ msgstr "Położenie histogramu"
-
-#~ msgid "%1: filling type changed"
-#~ msgstr "%1: zmieniono rodzaj wypełniania"
-
-#~ msgid "%1: filling color style changed"
-#~ msgstr "%1: zmieniono wygląd koloru wypełniania"
-
-#~ msgid "%1: filling image style changed"
-#~ msgstr "%1: zmieniono wygląd obrazu wypełniania"
-
-#~ msgid "%1: filling brush style changed"
-#~ msgstr "%1: zmieniono wygląd pędzla wypełniania"
-
-#~ msgid "%1: set filling first color"
-#~ msgstr "%1: ustaw pierwszy kolor wypełniania"
-
-#~ msgid "%1: set filling second color"
-#~ msgstr "%1: ustaw drugi kolor wypełniania"
-
-#~ msgid "%1: set filling image"
-#~ msgstr "%1: ustaw obraz wypełniania"
-
-#~ msgid "%1: set filling opacity"
-#~ msgstr "%1: ustaw nieprzezroczystość wypełniania"
-
-#~ msgid "%1: set opacity"
-#~ msgstr "%1: ustaw nieprzezroczystość"
-
-#~ msgid "%1: set plot area opacity"
-#~ msgstr "%1: ustaw nieprzezroczystość obszaru wykresu"
-
-#~ msgid "Horizontal Linear Gradient"
-#~ msgstr "Gradient liniowy w poziomie"
-
-#~ msgid "Vertical Linear Gradient"
-#~ msgstr "Gradient liniowy w pionie"
-
-#~ msgid "Diagonal Linear Gradient (Start From Top Left)"
-#~ msgstr "Gradient liniowy po przekątnej (z górnego lewego narożnika)"
-
-#~ msgid "Diagonal Linear Gradient (Start From Bottom Left)"
-#~ msgstr "Gradient liniowy po przekątnej (z lewego dolnego narożnika)"
-
-#~ msgid "c"
-#~ msgstr "c"
-
-#~ msgid "Datapicker"
-#~ msgstr "Wybieranie danych"
-
-#, fuzzy
-#~| msgid "Ngspice RAW ASCII"
-#~ msgid "Spice RAW ASCII"
-#~ msgstr "Ngspice RAW ASCII"
-
-#, fuzzy
-#~| msgid "Ngspice RAW Binary"
-#~ msgid "Spice RAW Binary"
-#~ msgstr "Ngspice RAW Dwójkowy"
-
-#~ msgid "TeX mode"
-#~ msgstr "Tryb TeX"
-
-#~ msgid "Show Placeholder"
-#~ msgstr "Pokaż tekst zastępczy"
-
-#~ msgid "Foreground color:"
-#~ msgstr "Kolor pierwszego planu:"
-
-#~ msgid "Bind to logical coordinate system"
-#~ msgstr "Powiąż z logicznym układem współrzędnych"
-
-#~ msgid "Vector names:"
-#~ msgstr "Wektor nazw:"
-
-#~ msgid "%1: replace the texts for rows %2 to %3"
-#~ msgstr "%1: zastąp teksty dla wierszy %2 na %3"
-
-#~ msgid "Show in Presenter Mode"
-#~ msgstr "Pokaż w trybie przedstawienia"
-
-#~ msgid "X-error minus"
-#~ msgstr "Błąd X minus"
-
-#~ msgid "X-error plus"
-#~ msgstr "Błąd X plus"
-
-#~ msgid "Y-error minus"
-#~ msgstr "Błąd Y minus"
-
-#~ msgid "Y-error plus"
-#~ msgstr "Błąd Y plus"
-
-#~ msgid "Z"
-#~ msgstr "Z"
-
-#~ msgctxt "@title:window"
-#~ msgid "Datapicker"
-#~ msgstr "Wybieranie danych"
-
-#~ msgid "&Datapicker"
-#~ msgstr "Wybieranie &danych"
-
-#~ msgid "Animate Worksheet"
-#~ msgstr "Animuj arkusz roboczy"
-
-#, fuzzy
-#~| msgid "Syntax Completion"
-#~ msgid "Show Completion"
-#~ msgstr "Uzupełnianie składni"
-
-#~ msgid "Insert Command Entry"
-#~ msgstr "Wstaw wpis polecenia"
-
-#~ msgid "Insert Text Entry"
-#~ msgstr "Wstaw wpis tekstu"
-
-#~ msgid "Insert Markdown Entry"
-#~ msgstr "Wstaw wiersz markdown"
-
-#~ msgid "Insert LaTeX Entry"
-#~ msgstr "Wstaw wpis LaTeX"
-
-#~ msgid "Insert Page Break"
-#~ msgstr "Wstaw podział strony"
-
-#~ msgctxt "@title:window"
-#~ msgid "CAS Properties"
-#~ msgstr "Właściwości CAS"
-
-#~ msgid "CAS Worksheet"
-#~ msgstr "Arkusz roboczy CAS"
-
-#~ msgid "&CAS Worksheet"
-#~ msgstr "Arkusz roboczy &CAS"
-
-#~ msgid ""
-#~ "LabPlot2 is a KDE-application for interactive graphing and analysis of "
-#~ "scientific data."
-#~ msgstr ""
-#~ "LabPlot2 jest aplikacją KDE do interaktywnego przestawiania graficznego i "
-#~ "analizy danych naukowych."
-
-#, fuzzy
-#~| msgid "<html><head/><body><p>Add a new x range</p></body></html>"
-#~ msgid ""
-#~ "<html><head/><body><p>Extend the plot range to nice values.</p></body></"
-#~ "html>"
-#~ msgstr "<html><head/><body><p>Dodaj nowy zakres x</p></body></html>"
-
-#~ msgid "Offset x:"
-#~ msgstr "Przesunięcie x:"
-
-#~ msgid "Offset y:"
-#~ msgstr "Przesunięcie y:"
-
-#~ msgid "xy-curve from a mathematical Equation"
-#~ msgstr "krzywa-xy z równania matematycznego"
-
-#~ msgid "Error, %"
-#~ msgstr "Błąd, %"
-
-#~ msgid "LabPlot version"
-#~ msgstr "Wersja LabPlot"
-
-#~ msgid "Apply Theme"
-#~ msgstr "Zastosuj wygląd"
-
-#~ msgid "Apply theme [active '%1']"
-#~ msgstr "Zastosuj wygląd [obecny '%1']"
-
-#~ msgid "No PanelPluginHandle found for the Cantor Part."
-#~ msgstr "Nie znaleziono PanelPluginHandle dla modułu Cantor."
-
-#~ msgid "Date/Time"
-#~ msgstr "Data/Czas"
-
-#~ msgid "%1: set x range"
-#~ msgstr "%1: ustaw zakres x"
-
-#~ msgid "%1: set y range"
-#~ msgstr "%1: ustaw zakres y"
-
-#~ msgid "Show &last"
-#~ msgstr "&Pokaż ostatni"
-
-#~ msgid "points"
-#~ msgstr "punkty"
-
-#~ msgid "Show f&irst"
-#~ msgstr "Pokaż p&ierwszy"
-
-#~ msgid "%1: set axis auto scaling"
-#~ msgstr "%1: ustaw samoczynne skalowanie osi"
-
-#~ msgid "Switch to TeX mode"
-#~ msgstr "Przełącz na tryb TeX"
-
-#~ msgid "Switch to text mode"
-#~ msgstr "Przełącz na tryb tekstowy"
-
-#~ msgid "rank 2 not implemented yet for type %1, size = %2"
-#~ msgstr "ranga 2 jeszcze niezaimplementowana dla rodzaju %1, rozmiar = %2"
-
-#~ msgid "%1: set point's style"
-#~ msgstr "%1: ustaw rodzaj punktu"
-
-#~ msgid "%1: set point's size"
-#~ msgstr "%1: ustaw rozmiar punktu"
-
-#~ msgid "%1: rotate point"
-#~ msgstr "%1: obróć punkt"
-
-#~ msgid "%1: set point's filling"
-#~ msgstr "%1: ustaw wypełnienie punktu"
-
-#~ msgid "%1: set outline style"
-#~ msgstr "%1: ustaw rodzaj zarysu"
-
-#~ msgid "%1: set point's opacity"
-#~ msgstr "%1: ustaw nieprzezroczystość punktu"
-
-#~ msgid "Error Bar"
-#~ msgstr "Słupek błędu"
-
-#~ msgid ""
-#~ "Position of the axis in the direction perpendicular to the axis in "
-#~ "logical units."
-#~ msgstr ""
-#~ "Położenie osi w kierunku prostopadłym do osi w jednostkach logicznych."
-
-#~ msgid "Notes:"
-#~ msgstr "Uwagi:"
-
-#~ msgid "Variables: "
-#~ msgstr "Zmienne: "
-
-#~ msgid "%1: set outliers symbol style"
-#~ msgstr "%1: ustaw wygląd symbolu wartości poza granicami"
-
-#~ msgid "%1: set mean symbol style"
-#~ msgstr "%1: ustaw wygląd symbolu średniej"
-
-#~ msgid "%1: set symbol opacity"
-#~ msgstr "%1: ustaw nieprzezroczystość symbolu"
-
-#~ msgid "%1 CustomPoints: style changed"
-#~ msgstr "%1 własne punkty: zmieniono rodzaj"
-
-#~ msgid "%1 CustomPoints: size changed"
-#~ msgstr "%1 własne punkty: zmieniono rozmiar"
-
-#~ msgid "%1 CustomPoints: rotation changed"
-#~ msgstr "%1 własne punkty: zmieniono obrót"
-
-#~ msgid "%1 CustomPoints: opacity changed"
-#~ msgstr "%1 własne punkty: zmieniono nieprzezroczystość"
-
-#~ msgid "%1 CustomPoints: filling style changed"
-#~ msgstr "%1 własne punkty: zmieniono rodzaj wypełnienia"
-
-#~ msgid "%1 CustomPoints: filling color changed"
-#~ msgstr "%1 własne punkty: zmieniono kolor wypełnienia"
-
-#~ msgid "%1 CustomPoints: border style changed"
-#~ msgstr "%1 własne punkty: zmieniono rodzaj obramowania"
-
-#~ msgid "%1 CustomPoints: border color changed"
-#~ msgstr "%1 własne punkty: zmieniono kolor obramowania"
-
-#~ msgid "%1 CustomPoints: border width changed"
-#~ msgstr "%1 własne punkty: zmieniono szerokość obramowania"
-
-#~ msgid "Show/Hide columns"
-#~ msgstr "Pokaż/ukryj kolumny"
-
-#~ msgid "Show Search/Filter Options"
-#~ msgstr "Pokaż opcje znajdź/odfiltruj"
-
-#, fuzzy
-#~| msgid "Levels"
-#~ msgid "Levels:"
-#~ msgstr "Poziomy"
-
-#~ msgctxt "@title:window"
-#~ msgid "File Information"
-#~ msgstr "Dane o pliku"
-
-#~ msgid "Multiply by Value"
-#~ msgstr "Pomnóż przez wartość"
-
-#~ msgid "Divide by Value"
-#~ msgstr "Podziel przez wartość"
-
-#~ msgid "Clea&r Selected Rows"
-#~ msgstr "Wyczyść wyb&rane wiersze"
-
-#, fuzzy
-#~| msgid "percentile"
-#~ msgid "2/98 percentiles"
-#~ msgstr "percentyl"
-
-#~ msgid ""
-#~ "This project has Cantor content but no Cantor plugins were found. Please "
-#~ "check your installation. The project will be closed."
-#~ msgstr ""
-#~ "Ten projekt zawiera treści Cantora, lecz nie znaleziono wtyczek Cantora. "
-#~ "Sprawdź swoją instalację. Projekt zostanie zamknięty."
-
-#~ msgid "log(x)"
-#~ msgstr "log(x)"
-
-#~ msgid "log2(x)"
-#~ msgstr "log2(x)"
-
-#~ msgid "ln(x)"
-#~ msgstr "ln(x)"
-
-#~ msgid "sqrt(x)"
-#~ msgstr "sqrt(x)"
-
-#~ msgid "x^2"
-#~ msgstr "x^2"
-
-#, fuzzy
-#~| msgid "log(x)"
-#~ msgid "log(|x|)"
-#~ msgstr "log(x)"
-
-#, fuzzy
-#~| msgid "log2(x)"
-#~ msgid "log2(|x|)"
-#~ msgstr "log2(x)"
-
-#~ msgid "%1: set min x"
-#~ msgstr "%1: ustaw min x"
-
-#~ msgid "%1: set max x"
-#~ msgstr "%1: ustaw maks x"
-
-#~ msgid "%1: set min y"
-#~ msgstr "%1: ustaw min y"
-
-#~ msgid "%1: set max y"
-#~ msgstr "%1: ustaw maks y"
-
-#~ msgid "%1: set y scale"
-#~ msgstr "%1: ustaw podziałkę y"
-
-#~ msgid "log(abs(x))"
-#~ msgstr "log(abs(x))"
-
-#~ msgid "log2(abs(x))"
-#~ msgstr "log2(abs(x))"
-
-#~ msgid "ln(abs(x))"
-#~ msgstr "ln(abs(x))"
-
-#~ msgid "log(y)"
-#~ msgstr "log(y)"
-
-#~ msgid "log2(y)"
-#~ msgstr "log2(y)"
-
-#~ msgid "ln(y)"
-#~ msgstr "ln(y)"
-
-#~ msgid "log(abs(y))"
-#~ msgstr "log(abs(y))"
-
-#~ msgid "log2(abs(y))"
-#~ msgstr "log2(abs(y))"
-
-#~ msgid "ln(abs(y))"
-#~ msgstr "ln(abs(y))"
-
-#~ msgid "Scaling:"
-#~ msgstr "Skalowanie:"
-
-#~ msgid "y-Range:"
-#~ msgstr "zakres y:"
-
-#, fuzzy
-#~| msgid ""
-#~| "The column \"%1\" is not available. If a new column at this path is "
-#~| "created, it is linked to this curve. If you wanna hold this column, "
-#~| "don't change anything in this combobox."
-#~ msgid ""
-#~ "The column \"%1\" is not available. If a new column at this path is "
-#~ "created, it will automatically be used again by this curve."
-#~ msgstr ""
-#~ "Kolumna \"%1\" jest niedostępna. Jeśli utworzono nową kolumnę na tej "
-#~ "ścieżce, to jest ona dowiązana do tej krzywej. Jeśli chcesz utrzymać tę "
-#~ "kolumnę, to nie zmieniaj nic w polu rozwijanym."
-
-#~ msgctxt "@title:window %1 is a Cantor backend"
-#~ msgid "%1 Properties"
-#~ msgstr "Właściwości %1"
-
-#, fuzzy
-#~| msgid "Markers"
-#~ msgctxt "@title:window"
-#~ msgid "Marker"
-#~ msgstr "Znaczniki"
-
-#, fuzzy
-#~| msgid "Please set a username."
-#~ msgid "Please Add Text here"
-#~ msgstr "Podaj nazwę użytkownika."
-
-#, fuzzy
-#~| msgid "Available"
-#~ msgid "AvailableCurves"
-#~ msgstr "Dostępny"
-
-#, fuzzy
-#~| msgid "Tab position:"
-#~ msgid "Marker position:"
-#~ msgstr "Położenie karty:"
-
-#, fuzzy
-#~| msgid "%1: set vertical alignment"
-#~ msgid "%1: set vertical line color"
-#~ msgstr "%1: ustaw wyrównanie w pionie"
-
-#, fuzzy
-#~| msgid "%1: set font color"
-#~ msgid "%1: set connection line color"
-#~ msgstr "%1: ustaw kolor czcionki"
-
-#, fuzzy
-#~| msgid "%1: set vertical alignment"
-#~ msgid "Enable vertical line"
-#~ msgstr "%1: ustaw wyrównanie w pionie"
-
-#, fuzzy
-#~| msgid "Manage connections"
-#~ msgid "Enable connection line"
-#~ msgstr "Zarządzaj połączeniami"
-
-#~ msgid "Linewidth"
-#~ msgstr "Szerokość linii"
-
-#~ msgid "Linecolor"
-#~ msgstr "Barwa linii"
-
-#, fuzzy
-#~| msgid "Connection String:"
-#~ msgid "Connect line to curve"
-#~ msgstr "Ciąg znaków połączenia:"
-
-#~ msgid "Not authorized"
-#~ msgstr "Nieuwierzytelniony"
-
-#~ msgid "(Disconnected)"
-#~ msgstr "(Rozłączony)"
-
-#~ msgid ""
-#~ "Disconnected from the broker '%1' before the connection was successful."
-#~ msgstr ""
-#~ "Rozłączono z brokerem '%1' przed pomyślnym ustanowieniem połączenia."
-
-#~ msgid "Connecting to the given broker timed out! Try changing the settings"
-#~ msgstr ""
-#~ "Upłynął czas na połączenie z danym brokerem! Spróbuj zmienić ustawienia"
-
-#~ msgid "Provide an existing file."
-#~ msgstr "Podaj istniejący plik."
-
-#~ msgid "Selected local socket does not exist."
-#~ msgstr "Wybrane lokalne gniazdo nie istnieje."
-
-#~ msgid "Show memory info:"
-#~ msgstr "Pokaż dane o pamięci:"
-
-#~ msgid "Number format"
-#~ msgstr "Format liczb"
-
-#~ msgid "DateTime format"
-#~ msgstr "Format daty i czasu"
-
-#, fuzzy
-#~| msgid "LabPlot version"
-#~ msgid "Debug version"
-#~ msgstr "Wersja LabPlot"
-
-#~ msgid "Fi&ll Selection With"
-#~ msgstr "&Wypełnij zaznaczenie przy użyciu"
-
-#~ msgid "&Mask Selection"
-#~ msgstr "Za&maskuj zaznaczenie"
-
-#~ msgid "&Unmask Selection"
-#~ msgstr "Odmask&uj zaznaczenie"
-
-#~ msgid "too small"
-#~ msgstr "zbyt małe"
-
-#~ msgid "Copy properties"
-#~ msgstr "Skopiuj właściwości"
-
-#~ msgid "Paste properties"
-#~ msgstr "Wklej właściwości"
-
-#~ msgid "&Normalize Selection"
-#~ msgstr "Z&normalizuj zaznaczenie"
-
-#~ msgid "t statistic:"
-#~ msgstr "Statystyka t:"
-
-#~ msgid "p value:"
-#~ msgstr "Wartość p:"
-
-#~ msgid "conf. interval:"
-#~ msgstr "ustawiony okres:"
-
-#~ msgid "sum of squared residuals"
-#~ msgstr "suma kwadratów reziduów"
-
-#~ msgid "reduced"
-#~ msgstr "zredukowany"
-
-#~ msgid "root mean square error"
-#~ msgstr "błąd średni kwadratowy spierwiastkowany"
-
-#~ msgid "coefficient of determination"
-#~ msgstr "współczynnik determinacji"
-
-#~ msgid "adj. coefficient of determination"
-#~ msgstr "Sąsiedni współczynnik determinancji"
-
-#~ msgid "P > "
-#~ msgstr "P > "
-
-#~ msgid "F statistic"
-#~ msgstr "Statystyka F"
-
-#~ msgid "status:"
-#~ msgstr "Stan:"
-
-#~ msgid "tolerance:"
-#~ msgstr "tolerancja:"
-
-#~ msgid "degrees of freedom:"
-#~ msgstr "stopnie swobody:"
-
-#, fuzzy
-#~| msgid "Parameters:"
-#~ msgid "parameters:"
-#~ msgstr "Parametry:"
-
-#~ msgid "Number without Leading Zero"
-#~ msgstr "Liczba bez poprzedzającego zera"
-
-#~ msgid "Number with Leading Zero"
-#~ msgstr "Liczba z poprzedzającym zerem"
-
-#~ msgid "Abbreviated Month Name"
-#~ msgstr "Skrócona nazwa miesiąca"
-
-#~ msgid "Full Month Name"
-#~ msgstr "Pełna nazwa miesiąca"
-
-#~ msgid "Abbreviated Day Name"
-#~ msgstr "Skrócona nazwa dnia"
-
-#~ msgid "Full Day Name"
-#~ msgstr "Pełna nazwa dnia"
-
-#~ msgid "Free ranges"
-#~ msgstr "Dowolne zakresy"
-
-#~ msgid "RMSE, SD"
-#~ msgstr "RMSE, SD"
-
-#~ msgid "Adj. coefficient of determ."
-#~ msgstr "Sąsiedni współczynnik determinancji"
-
-#~ msgid "F"
-#~ msgstr "F"
-
-#~ msgid "MAE"
-#~ msgstr "MAE"
-
-#~ msgid "AIC"
-#~ msgstr "AIC"
-
-#~ msgid "BIC"
-#~ msgstr "BIC"
-
-#~ msgid "Break Layout"
-#~ msgstr "Rozsyp układ"
-
-#~ msgid "numeric"
-#~ msgstr "numeryczny"
-
-#~ msgid "number of parameters:"
-#~ msgstr "liczba parametrów:"
-
-#, fuzzy
-#~| msgid "Origin Projects (%1)"
-#~ msgid ";;Origin Projects (%1)"
-#~ msgstr "Projekty Origin (%1)"
-
-#, fuzzy
-#~| msgid " pt"
-#~ msgid "pt"
-#~ msgstr " pkt"
-
-#~ msgid "Number of parameter"
-#~ msgstr "Liczba parametrów"
-
-#, fuzzy
-#~| msgid "Divide by Value"
-#~ msgid "Divide by std"
-#~ msgstr "Podziel przez wartość"
-
-#~ msgid "%1: set the increment for the major ticks"
-#~ msgstr "%1: ustaw wzrastanie głównych kres"
-
-#~ msgid "%1: set the increment for the minor ticks"
-#~ msgstr "%1: ustaw wzrastanie pośrednich kres"
-
-#~ msgid "Import from LabPlot Project"
-#~ msgstr "Importuj z projektu LabPlot"
-
-#~ msgid "Import from Origin Project (OPJ)"
-#~ msgstr "Importuj z projektu Origin (OPJ)"
-
-#~ msgid "LabPlot Projects (%1);;Origin Projects (%2)"
-#~ msgstr "Projekty LabPlot (%1);;Projekty Origin (%2)"
-
-#~ msgid " Select the image file to import"
-#~ msgstr " Wybierz plik obrazu do zaimportowania"
-
-#~ msgid "%1: change hidden status"
-#~ msgstr "%1: zmień stan ukrycia"
-
-#~ msgid "Cursor 1 enabled"
-#~ msgstr "Włączono kursor 1"
-
-#~ msgid "Cursor 2 enabled"
-#~ msgstr "Włączono kursor 2"
-
-#~ msgid "Plot/Curve"
-#~ msgstr "Rysunek/Krzywa"
-
-#~ msgid "Update Spreadsheet"
-#~ msgstr "Uaktualnij arkusz kalkulacyjny"
-
-#~ msgid "%1: update datasheet"
-#~ msgstr "%1: uaktualnij arkusz danych"
-
-#~ msgid "%1: add new point %2"
-#~ msgstr "%1: dodaj nowy punkt %2"
-
-#~ msgid "%1 Point"
-#~ msgstr "%1 Punkt"
-
-#~ msgid "Data Entry Mode"
-#~ msgstr "Rodzaj danych:"
-
-#~ msgid "Select and Move"
-#~ msgstr "Zaznacz i przenieś"
-
-#~ msgid "xy-curve from a Data Reduction"
-#~ msgstr "krzywa-xy z redukcji danych"
-
-#~ msgid "xy-curve from a Differentiation"
-#~ msgstr "krzywa-xy z różniczkowania"
-
-#~ msgid "xy-curve from an Integration"
-#~ msgstr "krzywa-xy z całkowania"
-
-#~ msgid "xy-curve from an Interpolation"
-#~ msgstr "krzywa-xy z interpolacji"
-
-#~ msgid "xy-curve from a Smooth"
-#~ msgstr "krzywa-xy z wygładzenia"
-
-#~ msgid "xy-curve from a Fourier Filter"
-#~ msgstr "krzywa-xy z filtra Fouriera"
-
-#~ msgid "xy-curve from a Fourier Transform"
-#~ msgstr "krzywa-xy z transformaty Fouriera"
-
-#~ msgid "xy-curve from a (De-)Convolution"
-#~ msgstr "krzywa-xy z (od|s)kręcenia"
-
-#~ msgid "xy-curve from a Auto-/Cross-Correlation"
-#~ msgstr "krzywa-xy z korelacji auto lub krzyżowej"
-
-#~ msgid "xy-curve from a Data Operation"
-#~ msgstr "Krzywa-xy z działań na danych"
-
-#~ msgid "xy-curve From an Interpolation"
-#~ msgstr "Krzywa-xy z interpolacji"
-
-#~ msgid "Data Fitting"
-#~ msgstr "Dopasowywanie danych"
-
-#~ msgid "Equation type:"
-#~ msgstr "Rodzaj równania:"
-
-#~ msgctxt "@info:credit"
-#~ msgid "Improve many plot details"
-#~ msgstr "Ulepsz wiele szczegółów wykresów"
-
-#~ msgid "Project file name missing."
-#~ msgstr "Brak nazwy pliku projektu."
-
-#~ msgid "Linestyle"
-#~ msgstr "Wygląd linii"
-
-#~ msgid "Reload"
-#~ msgstr "Wczytaj ponownie"
-
-#, fuzzy
-#~| msgid "Enter column"
-#~ msgid "The column"
-#~ msgstr "Wejdź do kolumny"
-
-#~ msgid "missing or invalid format attribute"
-#~ msgstr "brak lub nieprawidłowa atrybut formatu"
-
-#~ msgid "&New"
-#~ msgstr "&Nowy"
-
-#~ msgid "Skip gaps:"
-#~ msgstr "Pomijaj przerwy:"
-
-#~ msgid "You didn't select any item from the Tree Widget"
-#~ msgstr "Nie wybrano żadnego elementu z drzewa"
-
-#~| msgid "Connection"
-#~ msgctxt "@title:window"
-#~ msgid "Correlation"
-#~ msgstr "Korelacja"
-
-#, fuzzy
-#~| msgid "xy-curve from an integration"
-#~ msgid "xy-curvefFrom an Integration"
-#~ msgstr "krzywa-xy z całkowania"
-
-#~ msgid "xy-curve from a data reduction"
-#~ msgstr "krzywa-xy z redukcji danych"
-
-#~ msgid "xy-curve from a fit to data"
-#~ msgstr "krzywa-xy z dopasowania do danych"
-
-#, fuzzy
-#~| msgid "xy-curve from an interpolation"
-#~ msgid "xy-curve from a (de-)convolution"
-#~ msgstr "krzywa-xy z interpolacji"
-
-#, fuzzy
-#~| msgid "xy-curve from a mathematical equation"
-#~ msgid "xy-curve From a Mathematical Equation"
-#~ msgstr "krzywa-xy z równania matematycznego"
-
-#, fuzzy
-#~| msgid "xy-curve from a differentiation"
-#~ msgid "xy-curve From a Differentiation"
-#~ msgstr "krzywa-xy z różniczkowania"
-
-#, fuzzy
-#~| msgid "xy-curve from an interpolation"
-#~ msgid "xy-curve From a Correlation"
-#~ msgstr "krzywa-xy z interpolacji"
-
-#, fuzzy
-#~| msgid "xy-curve from a smooth"
-#~ msgid "xy-curve From a Smooth"
-#~ msgstr "krzywa-xy z wygładzenia"
-
-#, fuzzy
-#~| msgid "xy-curve from a Fourier filter"
-#~ msgid "xy-curve From a Fourier Filter"
-#~ msgstr "krzywa-xy z filtra Fouriera"
-
-#, fuzzy
-#~| msgid "xy-curve from a Fourier transform"
-#~ msgid "xy-curve From a Fourier Transform"
-#~ msgstr "krzywa-xy z transformaty Fouriera"
-
-#~ msgid "%1 Source (*.%2)"
-#~ msgstr "%1 Źródło (*.%2)"
-
-#, fuzzy
-#~| msgid "New connection"
-#~ msgid "Manage Will Settings:"
-#~ msgstr "Nowe połączenie"
-
-#~ msgid "Format Options"
-#~ msgstr "Opcje formatu"
-
-#, fuzzy
-#~| msgid "No data to import."
-#~ msgid "Data to import:"
-#~ msgstr "Brak danych do importu."
-
-#, fuzzy
-#~| msgid "Data source"
-#~ msgid "ODBC datasource:"
-#~ msgstr "Źródło danych"
-
-#~ msgid "%1: set TeX font color"
-#~ msgstr "%1: ustaw kolor czcionki TeX"
-
-#, fuzzy
-#~| msgid "%1: set values column"
-#~ msgid "%1: add value to column"
-#~ msgid_plural "%1: add value to columns"
-#~ msgstr[0] "%1: ustaw kolumnę wartości"
-#~ msgstr[1] "%1: ustaw kolumnę wartości"
-#~ msgstr[2] "%1: ustaw kolumnę wartości"
-
-#, fuzzy
-#~| msgid ""
-#~| "<html><head/><body><p>If selected, the fit function is evaluated for the "
-#~| "full range of data points and not only for the given x-range.</p></"
-#~| "body></html>"
-#~ msgid ""
-#~ "If selected, the fit function is evaluated for the full range of data "
-#~ "points and not only for the given x-range."
-#~ msgstr ""
-#~ "<html><head/><body><p>Jeśli wybrano, to funkcja dopasowania jest "
-#~ "obliczana dla pełnego zakresu punktów danych, a nie tylko dla danego "
-#~ "zakresu x.</p></body></html>"
-
-#~ msgid "Add curve to"
-#~ msgstr "Dodaj krzywą do"
-
-#, fuzzy
-#~| msgid "y-Data"
-#~ msgid "x-Data (optional):"
-#~ msgstr "Dane y"
-
-#, fuzzy
-#~| msgid "Connection"
-#~ msgid "Convolute"
-#~ msgstr "Połączenie"
-
-#, fuzzy
-#~| msgid "Connection:"
-#~ msgid "Connections:"
-#~ msgstr "Połączenie:"
-
-#, fuzzy
-#~| msgid "Update type"
-#~ msgid "Will update type:"
-#~ msgstr "Rodzaj uaktualnienia"
-
-#, fuzzy
-#~| msgid "Password"
-#~ msgid "Password"
-#~ msgstr "Hasło"
-
-#, fuzzy
-#~| msgid "Update type"
-#~ msgid "Will Update Type"
-#~ msgstr "Rodzaj uaktualnienia"
-
-#, fuzzy
-#~| msgid "Port"
-#~ msgid "Port"
-#~ msgstr "Port"
-
-#, fuzzy
-#~| msgid "Separating character"
-#~ msgid "Separating character:"
-#~ msgstr "Znak rozdzielający"
-
-#~ msgid "AvgShifted Histogram"
-#~ msgstr "Histogram z przesuniętą przeciętną"
-
-#~ msgid "%1: assign x values"
-#~ msgstr "%1: przypisz wartości x"
-
-#, fuzzy
-#~| msgid "Bins"
-#~ msgid "Bins:"
-#~ msgstr "Pojemniki"
-
-#~ msgid "no Cantor worksheet element found"
-#~ msgstr "nie znaleziono elementu arkusza roboczego Cantora"
-
-#~ msgid "no simple filter element found"
-#~ msgstr "nie znaleziono prostego elementu filtra"
-
-#~ msgid "no folder element found"
-#~ msgstr "nie znaleziono elementu katalogu"
-
-#~ msgid "no workbook element found"
-#~ msgstr "nie znaleziono elementu arkusza roboczego"
-
-#~ msgid "no datapicker element found"
-#~ msgstr "nie znaleziono elementu wybierania danych"
-
-#~ msgid "no dataPicker curve element found"
-#~ msgstr "nie znaleziono elementu wybierania danych"
-
-#~ msgid "no image element found"
-#~ msgstr "nie znaleziono elementu obrazu"
-
-#~ msgid "no datapicker-Point element found"
-#~ msgstr "nie znaleziono elementu wybierania danych punktu"
-
-#~ msgid "no ascii filter element found"
-#~ msgstr "nie znaleziono elementu filtra ascii"
-
-#~ msgid "no binary filter element found"
-#~ msgstr "nie znaleziono elementu filtra dwójkowego"
-
-#~ msgid "no hdf filter element found"
-#~ msgstr "nie znaleziono elementu filtra hdf"
-
-#, fuzzy
-#~| msgid "no ascii filter element found"
-#~ msgid "no json filter element found"
-#~ msgstr "nie znaleziono elementu filtra ascii"
-
-#~ msgid "no netcdf filter element found"
-#~ msgstr "nie znaleziono elementu filtra netcdf"
-
-#, fuzzy
-#~| msgid "no hdf filter element found"
-#~ msgid "no ROOT filter element found"
-#~ msgstr "nie znaleziono elementu filtra hdf"
-
-#~ msgid "no axis element found"
-#~ msgstr "nie znaleziono elementu osi"
-
-#~ msgid "no custom point element found"
-#~ msgstr "nie znaleziono elementu własnego punktu"
-
-#~ msgid "no xy-curve element found"
-#~ msgstr "nie znaleziono elementu krzywej xy"
-
-#~ msgid "no xy equation curve element found"
-#~ msgstr "nie znaleziono elementu równania krzywej xy"
-
-#~ msgid "no xy integration curve element found"
-#~ msgstr "nie znaleziono elementu xy krzywej całkowanej"
-
-#~ msgid "no plot area element found"
-#~ msgstr "nie znaleziono elementu obszaru wykresu"
-
-#~ msgid "no textLabel element found"
-#~ msgstr "nie znaleziono elementu etykiety tekstowej"
-
-#~ msgid "no worksheet element found"
-#~ msgstr "nie znaleziono elementu arkusza roboczego"
-
-#~ msgid "x-data"
-#~ msgstr "Dane x"
-
-#~ msgid "Histogram type:"
-#~ msgstr "Rodzaj histogramu:"
-
-#, fuzzy
-#~| msgid "Data type:"
-#~ msgid "Bars type:"
-#~ msgstr "Rodzaj danych:"
-
-#~ msgid "First Color"
-#~ msgstr "Pierwszy kolor"
-
-#~ msgid "Border:"
-#~ msgstr "Obramowanie:"
-
-#~ msgid "Filling:"
-#~ msgstr "Wypełnienie:"
-
-#~ msgid "Plot:"
-#~ msgstr "Wykres:"
-
-#~ msgid "Update interval"
-#~ msgstr "Okres uaktualniania"
-
-#~ msgid "Line:"
-#~ msgstr "Linia:"
-
-#~ msgid "Min"
-#~ msgstr "Min"
-
-#~ msgid "Max"
-#~ msgstr "Maks"
-
-#~ msgid "Background:"
-#~ msgstr "Tło:"
-
-#~ msgid "Dimensions:"
-#~ msgstr "Wymiary:"
-
-#~ msgid "Grid:"
-#~ msgstr "Siatka:"
-
-#~ msgid "Option"
-#~ msgstr "Opcje"
-
-#~ msgid "Differentiation:"
-#~ msgstr "Różniczka:"
-
-#~ msgid "Integration:"
-#~ msgstr "Całkowanie:"
-
-#~ msgid "Interpolation:"
-#~ msgstr "Interpolacja:"
-
-#~ msgid "Parameter"
-#~ msgstr "Parametr"
-
-#~ msgid "Weight"
-#~ msgstr "Waga"
-
-#~ msgid "Fix"
-#~ msgstr "Napraw"
-
-#~ msgid "Executive"
-#~ msgstr "Biurowy"
-
-#~ msgid "Folio"
-#~ msgstr "Folio"
-
-#~ msgid "Ledger"
-#~ msgstr "Ledger"
-
-#~ msgid "Legal"
-#~ msgstr "Urzędowy"
-
-#~ msgid "Tabloid"
-#~ msgstr "Tabloid"
-
-#~ msgid "US Common #10 Envelope"
-#~ msgstr "Powszechna amerykańska koperta #10"
-
-#, fuzzy
-#~| msgid "red"
-#~ msgid "end"
-#~ msgstr "czerwony"
-
-#~ msgid "Incorrect header type"
-#~ msgstr "Niepoprawny rodzaj nagłówka"
-
-#~ msgid "horizontal"
-#~ msgstr "w poziomie"
-
-#~ msgid "vertical"
-#~ msgstr "w pionie"
-
-#~ msgid "style"
-#~ msgstr "styl"
-
-#~ msgid "color"
-#~ msgstr "kolor"
-
-#~ msgid "text label"
-#~ msgstr "etykieta tekstowa"
-
-#~ msgid "custom point"
-#~ msgstr "własny punkt"
-
-#~ msgid "Fourier filter"
-#~ msgstr "nowy filtr"
-
-#~ msgid "shift left X"
-#~ msgstr "przesuń w lewo X"
-
-#~ msgid "shift right X"
-#~ msgstr "przesuń w prawo X"
-
-#~ msgid "shift up Y"
-#~ msgstr "przesuń w górę Y"
-
-#~ msgid "shift down Y"
-#~ msgstr "przesuń w dół Y"
-
-#~ msgid "Select all"
-#~ msgstr "Zaznacz wszystko"
-
-#~ msgid "no grid"
-#~ msgstr "brak siatki"
-
-#~ msgid "custom grid"
-#~ msgstr "własna siatka"
-
-#~ msgid "Select and edit"
-#~ msgstr "Wybierz i zmień"
-
-#~ msgid "Fourier transform"
-#~ msgstr "Transformata Fouriera"
-
-#~ msgid "top"
-#~ msgstr "do góry"
-
-#~ msgid "bottom"
-#~ msgstr "do dołu"
-
-#~ msgid "custom"
-#~ msgstr "własny"
-
-#~ msgid "left"
-#~ msgstr "do lewej"
-
-#~ msgid "right"
-#~ msgstr "do prawej"
-
-#~ msgid "both"
-#~ msgstr "po obu"
-
-#~ msgid "image"
-#~ msgstr "obraz"
-
-#~ msgid "pattern"
-#~ msgstr "wzorzec"
-
-#~ msgid "custom column"
-#~ msgstr "własna kolumna"
-
-#~ msgid "bars"
-#~ msgstr "słupki"
-
-#~ msgid "asymmetric"
-#~ msgstr "asymetryczne"
-
-#~ msgid "red"
-#~ msgstr "czerwony"
-
-#~ msgid "blue"
-#~ msgstr "niebieski"
-
-#~ msgid "cyan"
-#~ msgstr "cyjan"
-
-#~ msgid "light cyan"
-#~ msgstr "jasny cyjan "
-
-#~ msgid "grey"
-#~ msgstr "szary"
-
-#~ msgid "Project explorer"
-#~ msgstr "Przegląd projektu"
-
-#~ msgid "Equidistant values"
-#~ msgstr "Równoodległe wartości"
-
-#~ msgid "Random values"
-#~ msgstr "Losowe wartości"
-
-#~ msgid "new:"
-#~ msgstr "nowy:"
-
-#~ msgid "Apply theme"
-#~ msgstr "Zastosuj wygląd"
-
-#~ msgid "lines"
-#~ msgstr "linie"
-
-#~ msgid "dots"
-#~ msgstr "kropki"
-
-#~ msgid "no liveDataSource element found"
-#~ msgstr "nie znaleziono elementu liveDataSource"
-
-#~ msgid "no cartesian plot legend element found"
-#~ msgstr "nie znaleziono elementu legendy wykresu kartezjańskiego"
-
-#~ msgid "Tree options"
-#~ msgstr "Opcje drzewa"
-
-#, fuzzy
-#~| msgid "Theme"
-#~ msgid "&Themes"
-#~ msgstr "Wygląd"
-
-#~ msgid "Origin Projects (*.opj *.OPJ)"
-#~ msgstr "Porjekty Origin (*.opj *.OPJ)"
-
-#~ msgid ""
-#~ "File '%1' doesn't contain any LabPlot data. Click 'Continue' to proceed "
-#~ "starting or 'Cancel' to exit the application."
-#~ msgstr ""
-#~ "Plik '%1' nie zawiera danych LabPlot. Naciśnij 'Kontynuuj' aby "
-#~ "kontynuować uruchamianie lub 'Anuluj' aby wyjść z aplikacji."
-
-#~ msgid "&Add Column"
-#~ msgstr "Dod&aj kolumnę"
-
-#~ msgid "Main"
-#~ msgstr "Główny"
-
-#~ msgid "no xy dataReduction curve element found"
-#~ msgstr "nie znaleziono elementu xy krzywej redukcji danych"
-
-#~ msgid "no xy differentiation curve element found"
-#~ msgstr "nie znaleziono elementu xy krzywej różniczkowanej"
-
-#~ msgid "no xy fit curve element found"
-#~ msgstr "nie znaleziono elementu krzywej dopasowania xy"
-
-#~ msgid "no xy Fourier filter curve element found"
-#~ msgstr "nie znaleziono elementu krzywej dopasowania xy"
-
-#~ msgid "no xy Fourier transform curve element found"
-#~ msgstr "nie znaleziono elementu krzywej transformaty Fouriera xy"
-
-#~ msgid "no xy interpolation curve element found"
-#~ msgstr "nie znaleziono elementu xy krzywej interpolowanej"
-
-#~ msgid "no xy smooth curve element found"
-#~ msgstr "nie znaleziono elementu xy krzywej wygładzonej"
-
-#~ msgid "y-Data/Error"
-#~ msgstr "Dane y/Błąd"
-
-#~ msgid "x-Data/Error"
-#~ msgstr "Dane x/Błąd"
-
-#~ msgid "%1: Load theme %2."
-#~ msgstr "%1: Wczytaj wygląd %2."
-
-#~ msgid "New theme \"%1\" was saved."
-#~ msgstr "Nowy wygląd \"%1\" został zapisany."
-
-#~ msgid "iMax"
-#~ msgstr "iMaks"
-
-#~ msgid "iMin"
-#~ msgstr "iMin"
-
-#, fuzzy
-#~| msgid "Delete selected objects"
-#~ msgid "The remote host closed the connection."
-#~ msgstr "Usuń zaznaczone obiekty"
-
-#, fuzzy
-#~| msgid "LaTeX typesetting not possible. Please check the settings."
-#~ msgid ""
-#~ "The host was not found. Please check the host name and port settings."
-#~ msgstr "Pisanie LaTeXem jest niemożliwe. Sprawdź ustawienia."
-
-#~ msgid "File data source%1"
-#~ msgstr "Plik źródła danych %1"
-
-#~ msgid ""
-#~ "Specify the name for the data source. This name will be used in the "
-#~ "project explorer upon importing."
-#~ msgstr ""
-#~ "Podaj nazwę źródła danych. Nazwa ta zostanie użyta w przeglądzie projektu "
-#~ "po zaimportowaniu."
-
-#~ msgid ""
-#~ "If this option is checked, the file will be automatically reloaded on "
-#~ "changes."
-#~ msgstr ""
-#~ "Jeśli opcja ta jest zaznaczona, to plik zostanie samoczynni wczytany "
-#~ "ponownie przy jego zmianie."
-
-#, fuzzy
-#~| msgid "%1 exported"
-#~ msgid "%1 imported"
-#~ msgstr "Wyeksportowano %1"
-
-#, fuzzy
-#~| msgid "Data format"
-#~ msgid "C format"
-#~ msgstr "Format danych"
-
-#, fuzzy
-#~| msgid "Number"
-#~ msgid "Numbers"
-#~ msgstr "Liczba"
-
-#~ msgid ""
-#~ "Interchanges the role of the rows and the columns. Treats the rows as "
-#~ "data vectors, if selected."
-#~ msgstr ""
-#~ "Zmienia przeznaczenie wierzy i kolumn. Traktuje wiersze jako wektory "
-#~ "danych, jeśli wybrano."
-
-#, fuzzy
-#~| msgid "Date"
-#~ msgid "Dates"
-#~ msgstr "Data"
-
-#, fuzzy
-#~| msgid "Data type:"
-#~ msgid "Data type"
-#~ msgstr "Rodzaj danych:"
-
-#~ msgid "+delta_x"
-#~ msgstr "+delta_x"
-
-#~ msgid "-delta_x"
-#~ msgstr "-delta_x"
-
-#~ msgid "+delta_y"
-#~ msgstr "+delta_y"
-
-#~ msgid "-delta_y"
-#~ msgstr "-delta_y"
-
-#~ msgid "Type-2 Gumbel"
-#~ msgstr "Gumbel Typ-2"
-
-#~ msgid "Project %1 created"
-#~ msgstr "Utworzono projekt %1"
-
-#~ msgid "f(x)"
-#~ msgstr "f(x)"
-
-#~ msgid "="
-#~ msgstr "="
-
-#~ msgid "residual standard deviation:"
-#~ msgstr "resztkowe odchylenie standardowe:"
-
-#~ msgid "%1: add %2."
-#~ msgstr "%1: dodaj %2."
-
-#~ msgid "%1: remove %2."
-#~ msgstr "%1: usuń %2."
-
-#~ msgid "%1: assign y values"
-#~ msgstr "%1: przypisz wartości y"
-
-#~ msgid "&Ok"
-#~ msgstr "&Ok"
-
-#~ msgid "LabPlot2"
-#~ msgstr "LabPlot2"
-
-#, fuzzy
-#~| msgid "Ctrl+W"
-#~ msgid "Ctrl+C"
-#~ msgstr "Ctrl+W"
-
-#~ msgid "<u><b>%1:</b></u>"
-#~ msgstr "<u><b>%1:</b></u>"
-
-#~ msgid "log(1+x)"
-#~ msgstr "log(1+x)"
-
-#~ msgid "x^n"
-#~ msgstr "x^2"
-
-#~ msgid "x^3"
-#~ msgstr "x^3"
-
-#~ msgid "x^4"
-#~ msgstr "x^4"
-
-#~ msgid "x^5"
-#~ msgstr "x^5"
-
-#~ msgid "x^6"
-#~ msgstr "x^6"
-
-#~ msgid "x^7"
-#~ msgstr "x^7"
-
-#~ msgid "x^8"
-#~ msgstr "x^8"
-
-#~ msgid "x^9"
-#~ msgstr "x^9"
-
-#~ msgid "exp(x) - 1"
-#~ msgstr "exp(x) - 1"
-
-#, fuzzy
-#~| msgid "log(x)"
-#~ msgid "log(1+x) - x"
-#~ msgstr "log(x)"
-
-#~ msgid "log(cosh(x))"
-#~ msgstr "log(x)"
-
-#~ msgid "A0"
-#~ msgstr "A0"
-
-#~ msgid "A1"
-#~ msgstr "A1"
-
-#~ msgid "A2"
-#~ msgstr "A2"
-
-#~ msgid "A3"
-#~ msgstr "A3"
-
-#~ msgid "A4"
-#~ msgstr "A4"
-
-#~ msgid "A5"
-#~ msgstr "A5"
-
-#~ msgid "A6"
-#~ msgstr "A6"
-
-#~ msgid "A7"
-#~ msgstr "A7"
-
-#~ msgid "A8"
-#~ msgstr "A8"
-
-#~ msgid "A9"
-#~ msgstr "A9"
-
-#~ msgid "B0"
-#~ msgstr "B0"
-
-#~ msgid "B1"
-#~ msgstr "B1"
-
-#~ msgid "B2"
-#~ msgstr "B2"
-
-#~ msgid "B3"
-#~ msgstr "B3"
-
-#~ msgid "B4"
-#~ msgstr "B4"
-
-#~ msgid "B5"
-#~ msgstr "B5"
-
-#~ msgid "B6"
-#~ msgstr "B6"
-
-#~ msgid "B7"
-#~ msgstr "B7"
-
-#~ msgid "B8"
-#~ msgstr "B8"
-
-#~ msgid "B9"
-#~ msgstr "B9"
-
-#~ msgid "B10"
-#~ msgstr "B10"
-
-#~ msgid "C5E"
-#~ msgstr "C5E"
-
-#~ msgid "DLE"
-#~ msgstr "DLE"
-
-#~ msgid "Cl&ose"
-#~ msgstr "&Zamknij"
-
-#~ msgid "Extensions"
-#~ msgstr "Rozszerzenia"
-
-#, fuzzy
-#~| msgid "Headers"
-#~ msgid "FITS Headers"
-#~ msgstr "Nagłówki"
-
-#, fuzzy
-#~| msgid "greater then"
-#~ msgid "Enter the unit"
-#~ msgstr "większe niż"
-
-#, fuzzy
-#~| msgid "Specify the start column for import"
-#~ msgid "Specify the new unit"
-#~ msgstr "Podaj kolumnę początkową do importu"
-
-#, fuzzy
-#~| msgid "&Add Column"
-#~ msgid "&Add unit"
-#~ msgstr "Dodaj rozdział"
-
-#, fuzzy
-#~| msgid "Type-1 Gumbel Distribution"
-#~ msgid "Type-1 Gumbel"
-#~ msgstr "Rozkład Gumbel Typ-1"
-
-#~ msgid "Rayleigh Tail Distribution"
-#~ msgstr "Rozkład ogonowy Rayleigha"
-
-#~ msgid "sqrt(y)"
-#~ msgstr "sqrt(y)"
-
-#~ msgid "y^2"
-#~ msgstr "y^2"
-
-#~ msgid "x * 2^y"
-#~ msgstr "x * 2^y"
-
-#~ msgid "exp(x)-1"
-#~ msgstr "exp(x)-1"
-
-#~ msgid "sqrt(x^2+y^2)"
-#~ msgstr "sqrt(x)"
-
-#~ msgid "Arc cosine"
-#~ msgstr "Arcus cosinus"
-
-#~ msgid "sine"
-#~ msgstr "sinus"
-
-#, fuzzy
-#~| msgid "ln(x)"
-#~ msgid "sin(x)/x"
-#~ msgstr "ln(x)"
-
-#~ msgid "Sigmoid"
-#~ msgstr "Sigmoid"
-
-#~ msgid "invalid cell (ignored in all operations) (masked)"
-#~ msgstr ""
-#~ "nieprawidłowa komórka (pomijana we wszystkich operacjach) (zamaskowana)"
-
-#~ msgctxt "prefix for XML error messages"
-#~ msgid "XML reader error: "
-#~ msgstr "Błąd czytnika XML: "
-
-#~ msgctxt "postfix for XML error messages"
-#~ msgid " (loading failed)"
-#~ msgstr " (nieudane wczytanie)"
-
-#~ msgctxt "prefix for XML warning messages"
-#~ msgid "XML reader warning: "
-#~ msgstr "Ostrzeżenie czytnika XML: "
-
-#~ msgid "weights"
-#~ msgstr "wagi"
-
-#~ msgid "adjust to page size"
-#~ msgstr "dopasuj do rozmiaru strony"
-
-#~ msgid "Spreadsheet properties"
-#~ msgstr "Właściwości arkusza kalkulacyjnego"
-
-#~ msgid "Matrix properties"
-#~ msgstr "Właściwości macierzy"
-
-#~ msgid "Worksheet properties"
-#~ msgstr "Właściwości arkusza kalkulacyjnego"
-
-#~ msgid "Cartesian plot properties"
-#~ msgstr "Właściwości wykresu kartezjańskiego"
-
-#~ msgid "Cartesian plot legend properties"
-#~ msgstr "Właściwości legendy wykresu kartezjańskiego"
-
-#~ msgid "xy-curve properties"
-#~ msgstr "Właściwości krzywej xy"
-
-#~ msgid "xy-equation-curve properties"
-#~ msgstr "Właściwości równania krzywej xy"
-
-#~ msgid "xy-fit-curve properties"
-#~ msgstr "właściwości krzywej dopasowania xy"
-
-#, fuzzy
-#~| msgid "xy-fit-curve properties"
-#~ msgid "xy-fourier_filter-curve properties"
-#~ msgstr "właściwości krzywej dopasowania xy"
-
-#, fuzzy
-#~| msgid "xy-equation-curve properties"
-#~ msgid "xy-interpolation-curve properties"
-#~ msgstr "Właściwości równania krzywej xy"
-
-#, fuzzy
-#~| msgid "xy-fit-curve properties"
-#~ msgid "xy-smooth-curve properties"
-#~ msgstr "właściwości krzywej dopasowania xy"
-
-#~ msgid "Text label properties"
-#~ msgstr "Właściwości etykiety tekstowej"
-
-#~ msgid "Custom point properties"
-#~ msgstr "Właściwości własnego punktu"
-
-#~ msgid "DatapickerCurve properties"
-#~ msgstr "Właściwości krzywej wybierania danych"
-
-#~ msgid "Datapicker properties"
-#~ msgstr "Właściwości wybierania danych"
-
-#~ msgid "Project properties"
-#~ msgstr "Właściwości projektu"
-
-#, fuzzy
-#~| msgid "Paste properties"
-#~ msgid "Notes properties"
-#~ msgstr "Wklej właściwości"
-
-#, fuzzy
-#~| msgid "Parameters"
-#~ msgid "<b>Parameters:</b>"
-#~ msgstr "Parametry"
-
-#~ msgid "column mode missing"
-#~ msgstr "Brak trybu kolumny"
-
-#~ msgid "column plot designation invalid"
-#~ msgstr "Nieprawidłowe oznaczenie rysunkowe kolumny"
-
-#~ msgid "missing or invalid column width"
-#~ msgstr "Brak lub nieprawidłowa szerokość kolumny"
-
-#~ msgid "Folder %1"
-#~ msgstr "Katalog %1"
-
-#, fuzzy
-#~| msgid "%1: set x-scale breakings"
-#~ msgid "%1: set x-scale breaks"
-#~ msgstr "%1: ustaw załamania skali x"
-
-#~ msgid "%1: set y-scale breakings"
-#~ msgstr "%1: ustaw załamania skali y"
-
-#, fuzzy
-#~| msgid "Matrix properties"
-#~ msgid "Matrix options"
-#~ msgstr "Właściwości macierzy"
-
-#, fuzzy
-#~| msgid "Tree options"
-#~ msgid "LaTeX options"
-#~ msgstr "Opcje drzewa"
-
-#~ msgid "x scale breaking"
-#~ msgstr "załamania podziałki x"
-
-#~ msgid "y scale breaking"
-#~ msgstr "załamania podziałki y"
-
-#, fuzzy
-#~| msgid "cubic spline (natural)"
-#~ msgid "Cubic spline"
-#~ msgstr "krzywa sklejania sześcienna (naturalna)"
-
-#, fuzzy
-#~| msgid "cubic spline (periodic)"
-#~ msgid "Cubic spline - periodic"
-#~ msgstr "krzywa sklejania sześcienna (okresowa)"
-
-#, fuzzy
-#~| msgid "Akima-spline (natural)"
-#~ msgid "Akima spline"
-#~ msgstr "krzywa sklejania Akima (naturalna)"
-
-#, fuzzy
-#~| msgid "Akima-spline (periodic)"
-#~ msgid "Akima spline - periodic"
-#~ msgstr "krzywa sklejania Akima (okresowa)"
-
-#~ msgid "Spreadsheet printed"
-#~ msgstr "Arkusz kalkulacyjny został wydrukowany"
-
-#~ msgid "Options >>"
-#~ msgstr "Opcje >>"
-
-#~ msgid "Options <<"
-#~ msgstr "Opcje <<"
-
-#~ msgid "Image Menu"
-#~ msgstr "Menu obrazu"
-
-#~ msgid "DatapickerPoint properties"
-#~ msgstr "Właściwości punktu wybierania danych"
-
-#~ msgid "%1 DatapickerPoints: changed"
-#~ msgstr "%1 punkty wybierania danych: zmieniono"
-
-#~ msgid "%1 DatapickerPoints: style changed"
-#~ msgstr "%1 punkty wybierania danych: zmieniono rodzaj"
-
-#~ msgid "%1 DatapickerPoints: size changed"
-#~ msgstr "%1 punkty wybierania danych: zmieniono rozmiar"
-
-#~ msgid "%1 DatapickerPoints: error bar size changed"
-#~ msgstr "%1 punkty wybierania danych: zmieniono rozmiar słupków błędów"
-
-#~ msgid "%1 DatapickerPoints: rotation changed"
-#~ msgstr "%1 punkty wybierania danych: zmieniono obrót"
-
-#~ msgid "%1 DatapickerPoints: opacity changed"
-#~ msgstr "%1 punkty wybierania danych: zmieniono nieprzezroczystość"
-
-#~ msgid "%1 DatapickerPoints: filling style changed"
-#~ msgstr "%1 punkty wybierania danych: zmieniono rodzaj wypełnienia"
-
-#~ msgid "%1 DatapickerPoints: Error Bar filling style changed"
-#~ msgstr ""
-#~ "%1 punkty wybierania danych: zmieniono rodzaj wypełnienia słupków błędów"
-
-#~ msgid "%1 DatapickerPoints: filling color changed"
-#~ msgstr "%1 punkty wybierania danych: zmieniono kolor wypełnienia"
-
-#~ msgid "%1 DatapickerPoints: Error bar filling color changed"
-#~ msgstr ""
-#~ "%1 punkty wybierania danych: zmieniono kolor wypełnienia słupków błędów"
-
-#~ msgid "%1 DatapickerPoints: border style changed"
-#~ msgstr "%1 punkty wybierania danych: zmieniono rodzaj obramowania"
-
-#~ msgid "%1 DatapickerPoints: border color changed"
-#~ msgstr "%1 punkty wybierania danych: zmieniono kolor obramowania"
-
-#~ msgid "%1 DatapickerPoints: border width changed"
-#~ msgstr "%1 punkty wybierania danych: zmieniono szerokość obramowania"
-
-#~ msgid "%1 DatapickerPoints: visibility changed"
-#~ msgstr "%1 punkty wybierania danych: zmieniono widoczność"
-
-#~ msgid "%1 Datapicker-Point: template \"%2\" loaded"
-#~ msgstr "%1 punkty wybierania danych: wczytano szablon \"%2\""
-
-#~ msgid "symbol"
-#~ msgstr "symbol"
-
-#, fuzzy
-#~| msgid "%1: set labels position"
-#~ msgid "%1: set -delta X position"
-#~ msgstr "%1: ustaw położenie etykiet"
-
-#, fuzzy
-#~| msgid "%1: set labels position"
-#~ msgid "%1: set +delta Y position"
-#~ msgstr "%1: ustaw położenie etykiet"
-
-#, fuzzy
-#~| msgid "%1: set labels position"
-#~ msgid "%1: set -delta Y position"
-#~ msgstr "%1: ustaw położenie etykiet"
-
-#~ msgid "Join"
-#~ msgstr "Dołącz"
-
-#~ msgid "Assign &Formula"
-#~ msgstr "Przypisz &wzór"
-
-#~ msgctxt "import image as matrix"
-#~ msgid "&Import image"
-#~ msgstr "&Importuj obraz"
-
-#~ msgctxt "matrix size"
-#~ msgid "&Dimensions"
-#~ msgstr "&Wymiary"
-
-#~ msgid "Display &Format"
-#~ msgstr "&Format wyświetlania"
-
-#~ msgid "Set Matrix Dimensions"
-#~ msgstr "Ustaw wymiary macierzy"
-
-#~ msgid "Spreadsheet/Matrix"
-#~ msgstr "Arkusz kalkulacyjny/Macierz"
-
-#~ msgid "Add new spreadsheet"
-#~ msgstr "Dodaj nowy arkusz kalkulacyjny"
-
-#~ msgid "Add new matrix"
-#~ msgstr "Dodaj nową macierz"
-
-#~ msgid "invalid row or column count"
-#~ msgstr "Nieprawidłowa liczba wierszy lub kolumn"
-
-#~ msgid "invalid or missing numeric format"
-#~ msgstr "brak lub nieprawidłowy format liczb"
-
-#~ msgid "invalid or missing number of displayed digits"
-#~ msgstr "brak lub nieprawidłowa liczba wyświetlanych cyfr"
-
-#~ msgid "invalid x end value"
-#~ msgstr "Niewłaściwa wartość końcowa x"
-
-#~ msgid "invalid or missing column index"
-#~ msgstr "brak lub nieprawidłowy indeks kolumny"
-
-#~ msgid "invalid column width"
-#~ msgstr "nieprawidłowa szerokość kolumny"
-
-#~ msgid "invalid cell value"
-#~ msgstr "nieprawidłowa wartość komórki"
-
-#~ msgid "ASCII vector data"
-#~ msgstr "Wektor danych ASCII"
-
-#, fuzzy
-#~| msgid "ASCII vector data"
-#~ msgid "ASCII matrix data"
-#~ msgstr "Wektor danych ASCII"
-
-#, fuzzy
-#~| msgid "ASCII vector data"
-#~ msgid "BINARY vector data"
-#~ msgstr "Wektor danych ASCII"
-
-#, fuzzy
-#~| msgid "ASCII vector data"
-#~ msgid "BINARY matrix data"
-#~ msgstr "Wektor danych ASCII"
-
-#~ msgid "no plugin to load element '%1' found"
-#~ msgstr "nie znaleziono wtyczki do wczytania elementu '%1'"
-
-#~ msgctxt "clear selection"
-#~ msgid "Clea&r"
-#~ msgstr "&Wyczyść"
-
-#~ msgid "Ctrl+Return"
-#~ msgstr "Ctrl+Return"
-
-#~ msgid "Show/Hide Controls"
-#~ msgstr "Pokaż/ukryj elementy sterowania"
-
-#~ msgid "Ctrl+Alt+G"
-#~ msgstr "Ctrl+Alt+G"
-
-#~ msgid "Error importing image"
-#~ msgstr "Błąd przy importowaniu obrazu"
-
-#~ msgid "Import of image '%1' failed"
-#~ msgstr "Nieudane importowanie obrazu '%1'"
-
-#~ msgid "Hide Controls"
-#~ msgstr "Ukryj elementy sterowania"
-
-#~ msgid "SciDAVis - Import image..."
-#~ msgstr "SciDAVis - Importuj obraz..."
-
-#~ msgid "Color Style"
-#~ msgstr "Styl koloru"
-
-#~ msgid "Brush Style"
-#~ msgstr "Styl pędzla"
-
-#~ msgid "%1 (%2): %3 %4"
-#~ msgstr "%1 (%2): %3 %4"
-
-#~ msgid "byte"
-#~ msgstr "bajt"
-
-#~ msgid "short"
-#~ msgstr "krótka"
-
-#~ msgid "int"
-#~ msgstr "całkowita"
-
-#~ msgid "float"
-#~ msgstr "zmiennoprzecinkowa"
-
-#~ msgid "bogus"
-#~ msgstr "bezużyteczna"
-
-#~ msgid "UNLIMITED"
-#~ msgstr "NIEOGRANICZONA"
-
-#~ msgid "Select one or more files to open"
-#~ msgstr "Wybierz jeden lub więcej plików do otwarcia"
-
-#~ msgid "Sorry. Could not open file %1 for reading."
-#~ msgstr "Wybacz. Nie można otworzyć pliku %1 do odczytu."
-
-#~ msgid "Reading NETCDF data..."
-#~ msgstr "Czytanie danych NETCDF ..."
-
-#~ msgid "Reading CDF data..."
-#~ msgstr "Czytanie danych CDF ..."
-
-#~ msgid "Reading ASCII data..."
-#~ msgstr "Czytanie danych ASCII ..."
-
-#~ msgid "y-Axis"
-#~ msgstr "Oś y"
-
-#~ msgid "x2-Axis"
-#~ msgstr "Oś x2"
-
-#~ msgid "y2-Axis"
-#~ msgstr "Oś y2"
-
-#~ msgid "Area filling"
-#~ msgstr "Wypełnienie obszaru"
-
-#~ msgid "Equidistant numbers"
-#~ msgstr "Równoodległe liczby"
-
-#~ msgid "%1: change error source to %2."
-#~ msgstr "%1: zmień źródło błędu na %2."
-
-#~ msgid "associated"
-#~ msgstr "skojarzony"
-
-#~ msgid "user-supplied"
-#~ msgstr "podany przez użytkownika"
-
-#~ msgid "X, Plot Designation"
-#~ msgstr "X, Oznaczenie wykresu"
-
-#~ msgid "Y, Plot Designation"
-#~ msgstr "Y, Oznaczenie wykresu"
-
-#~ msgid "Z, Plot Designation"
-#~ msgstr "Z, Oznaczenie wykresu"
-
-#~ msgid "X Error, Plot Designation"
-#~ msgstr "Błąd X, Oznaczenie wykresu"
-
-#~ msgid "Y Error, Plot Designation"
-#~ msgstr "Błąd Y, Oznaczenie wykresu"
-
-#~ msgid "None, Plot Designation"
-#~ msgstr "Brak, Oznaczenie wykresu"
-
-#~ msgid "Undo"
-#~ msgstr "Cofnij"
-
-#~ msgid "Redo"
-#~ msgstr "Przywróć"
-
-#~ msgid "Non-Uniform Random Values"
-#~ msgstr "Nieujednolicone losowe wartości"
-
-#~ msgid "Add New 2D Function Plot"
-#~ msgstr "Dodaj nowy wykres funkcji 2D"
-
-#~ msgid "Add New 2D Surface Function Plot"
-#~ msgstr "Dodaj nowy wykres funkcji powierzchni 2D"
-
-#~ msgid "Add New 2D Polar Function Plot"
-#~ msgstr "Dodaj nowy wykres funkcji biegunowej 2D"
-
-#~ msgid "Add New 3D Function Plot"
-#~ msgstr "Dodaj nowy wykres funkcji 3D"
-
-#~ msgid ""
-#~ "Parse Error.\n"
-#~ "Please check the given function."
-#~ msgstr ""
-#~ "Błąd przetwarzania!\n"
-#~ " Proszę sprawdzić daną funkcję."
-
-#~ msgid "Spherical Vector Distributions"
-#~ msgstr "Rozkład wektorów sferycznych"
-
-#~| msgid "Direction"
-#~ msgid "Dirichlet Distribution"
-#~ msgstr "Rozkład Dirichleta"
-
-#~| msgid "Direction"
-#~ msgid "Multinomial Distribution"
-#~ msgstr "Rozkład wielomianowy"
-
-#~ msgid "implicit"
-#~ msgstr "bezwarunkowy"
-
-#~ msgid "Fit options:"
-#~ msgstr "Możliwości dopasowania:"
-
-#~ msgid "Project loading partly failed"
-#~ msgstr "Wczytywanie projektu po części nieudane"
-
-#~ msgid "New 2D Data Plot"
-#~ msgstr "Nowy wykres z danych 2D"
-
-#~ msgid "New 2D Surface Data Plot"
-#~ msgstr "Nowy wykres z danych powierzchni 2D"
-
-#~ msgid "New 2D Polar Data Plot"
-#~ msgstr "Nowy wykres z danych biegunowych 2D"
-
-#~ msgid "New 3D Data Plot"
-#~ msgstr "Nowy wykres z danych 3D"
-
-#~ msgid "Plugin '%1' successfully loaded."
-#~ msgstr "Wtyczkę '%1' wczytano pomyślnie."
-
-#~ msgid "Plugin '%1' was created for incompatible version: %2 %3.%4.x"
-#~ msgstr "Wtyczka '%1' został utworzona dla niezgodnej wersji: %2 %3.%4.x"
-
-#~ msgid "SciDAVis"
-#~ msgstr "SciDAVis"
-
-#~ msgid "(masked)"
-#~ msgstr "(zamaskowana)"
-
-#~ msgid "List of all performed steps/actions."
-#~ msgstr "Wykaz wszystkich wykonanych kroków/działań."
-
-#~ msgid " ) "
-#~ msgstr " ) "
-
-#~ msgid " : "
-#~ msgstr " : "
