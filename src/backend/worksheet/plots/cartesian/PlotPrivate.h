@@ -13,6 +13,8 @@
 
 #include "backend/worksheet/WorksheetElementPrivate.h"
 
+class TextLabel;
+
 class PlotPrivate : public WorksheetElementPrivate {
 public:
 	explicit PlotPrivate(Plot*);
@@ -21,6 +23,7 @@ public:
 
 	Plot* const q;
 	bool legendVisible{true};
+	TextLabel* legendText{nullptr};
 
 protected:
 	virtual void contextMenuEvent(QGraphicsSceneContextMenuEvent*) override;

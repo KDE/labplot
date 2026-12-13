@@ -35,6 +35,7 @@
 #include "frontend/spreadsheet/FlattenColumnsDialog.h"
 #include "frontend/spreadsheet/FormattingHeatmapDialog.h"
 #include "frontend/spreadsheet/RandomValuesDialog.h"
+#include "frontend/spreadsheet/ReplicateValuesDialog.h"
 #include "frontend/spreadsheet/RescaleDialog.h"
 #include "frontend/spreadsheet/SampleValuesDialog.h"
 #include "frontend/spreadsheet/SearchReplaceWidget.h"
@@ -373,6 +374,7 @@ void SpreadsheetView::initActions() {
 	action_fill_const = new QAction(QIcon::fromTheme(QString()), i18n("Const Values"), this);
 
 	action_sample_values = new QAction(QIcon::fromTheme(QStringLiteral("view-list-details")), i18n("Sample Values"), this);
+	action_replicate_values = new QAction(QIcon::fromTheme(QString()), i18n("Replicate Values"), this);
 	action_flatten_columns = new QAction(QIcon::fromTheme(QStringLiteral("gnumeric-object-list")), i18n("Flatten Columns"), this);
 
 	// spreadsheet related actions
@@ -672,6 +674,7 @@ void SpreadsheetView::initMenus() {
 		m_columnGenerateDataMenu->addAction(action_fill_random_nonuniform);
 		m_columnGenerateDataMenu->addSeparator();
 		m_columnGenerateDataMenu->addAction(action_sample_values);
+		m_columnGenerateDataMenu->addAction(action_replicate_values);
 		m_columnGenerateDataMenu->addAction(action_flatten_columns);
 
 		m_columnMenu->addSeparator();
@@ -863,6 +866,7 @@ void SpreadsheetView::connectActions() {
 	connect(action_drop_values, &QAction::triggered, this, &SpreadsheetView::dropColumnValues);
 	connect(action_mask_values, &QAction::triggered, this, &SpreadsheetView::maskColumnValues);
 	connect(action_sample_values, &QAction::triggered, this, &SpreadsheetView::sampleColumnValues);
+	connect(action_replicate_values, &QAction::triggered, this, &SpreadsheetView::replicateColumnValues);
 	connect(action_flatten_columns, &QAction::triggered, this, &SpreadsheetView::flattenColumns);
 
 	// algorithms
@@ -1710,6 +1714,7 @@ void SpreadsheetView::checkColumnMenus(const QVector<Column*>& columns) {
 	// TODO
 	action_fill_random_nonuniform->setEnabled(numeric);
 	action_sample_values->setEnabled(hasValues);
+	action_replicate_values->setEnabled(hasValues);
 	action_flatten_columns->setEnabled(hasValues);
 
 	// manipulate data is only possible for numeric and datetime and if there values.
@@ -2988,6 +2993,16 @@ void SpreadsheetView::sampleColumnValues() {
 		return;
 
 	auto* dlg = new SampleValuesDialog(m_spreadsheet, this);
+	dlg->setColumns(columns);
+	dlg->exec();
+}
+
+void SpreadsheetView::replicateColumnValues() {
+	const auto& columns = selectedColumns();
+	if (columns.isEmpty())
+		return;
+
+	auto* dlg = new ReplicateValuesDialog(m_spreadsheet, this);
 	dlg->setColumns(columns);
 	dlg->exec();
 }

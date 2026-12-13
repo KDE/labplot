@@ -19,6 +19,7 @@
 #include "frontend/TemplateHandler.h"
 #include "frontend/widgets/BackgroundWidget.h"
 #include "frontend/widgets/ErrorBarWidget.h"
+#include "frontend/widgets/LabelWidget.h"
 #include "frontend/widgets/LineWidget.h"
 #include "frontend/widgets/SymbolWidget.h"
 #include "frontend/widgets/TreeViewComboBox.h"
@@ -39,6 +40,14 @@
 XYCurveDock::XYCurveDock(QWidget* parent)
 	: BaseDock(parent) {
 	ui.setupUi(this);
+
+	// Tab "Legend"
+	auto* vLayoutLegend = qobject_cast<QVBoxLayout*>(ui.tabLegend->layout());
+	labelWidget = new LabelWidget(ui.tabLegend);
+	labelWidget->setGeometryAvailable(false);
+	labelWidget->setBorderAvailable(false);
+	labelWidget->setVisibleAvailable(false);
+	vLayoutLegend->addWidget(labelWidget);
 
 	// Tab "Line"
 	auto* gridLayout = qobject_cast<QGridLayout*>(ui.tabLine->layout());
@@ -363,6 +372,7 @@ void XYCurveDock::setSymbols(const QList<XYCurve*>& curves) {
 	QList<Line*> dropLines;
 	QList<ErrorBar*> errorBars;
 	QList<Value*> values;
+	QList<TextLabel*> labels;
 	for (auto* curve : curves) {
 		symbols << curve->symbol();
 		backgrounds << curve->background();
@@ -370,6 +380,7 @@ void XYCurveDock::setSymbols(const QList<XYCurve*>& curves) {
 		dropLines << curve->dropLine();
 		errorBars << curve->errorBar();
 		values << curve->value();
+		labels << curve->legendText();
 	}
 
 	symbolWidget->setSymbols(symbols);
@@ -380,6 +391,7 @@ void XYCurveDock::setSymbols(const QList<XYCurve*>& curves) {
 	valueWidget->setValues(values);
 	valueWidget->setXColumn(m_curve->xColumn());
 	valueWidget->setYColumn(m_curve->yColumn());
+	labelWidget->setLabels(labels);
 }
 
 void XYCurveDock::initGeneralTab() {
@@ -424,6 +436,12 @@ void XYCurveDock::updateLocale() {
 	symbolWidget->updateLocale();
 	errorBarWidget->updateLocale();
 	valueWidget->updateLocale();
+	labelWidget->updateLocale();
+}
+
+void XYCurveDock::updateUnits() {
+	BaseDock::updateUnits();
+	labelWidget->updateUnits();
 }
 
 //*************************************************************
@@ -431,6 +449,9 @@ void XYCurveDock::updateLocale() {
 //*************************************************************
 void XYCurveDock::retranslateUi() {
 	CONDITIONAL_LOCK_RETURN;
+
+	labelWidget->retranslateUi();
+	ui.tabWidget->setTabText(ui.tabWidget->indexOf(ui.tabLegend), i18n("Legend"));
 
 	// Line
 	ui.cbLineType->clear();

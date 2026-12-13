@@ -74,6 +74,7 @@ private Q_SLOTS:
 
 	// legend
 	void legendSingleInstance();
+	void legendCustomPlotText();
 
 	// PlotDataDialog with error columns
 	void testPlotDataWithErrorColumns();

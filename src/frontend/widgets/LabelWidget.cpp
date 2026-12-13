@@ -250,8 +250,9 @@ void LabelWidget::setLabels(QList<TextLabel*> labels) {
 
 	// hide the option "Visible" if the label is child of a InfoElement,
 	// the label is what the user identifies with the info element itself
-	visible = (m_label->parentAspect()->type() != AspectType::InfoElement);
+	visible = (m_label->parentAspect()->type() != AspectType::InfoElement) && m_visibleAvailable;
 	ui.chbVisible->setVisible(visible);
+	ui.chbLock->setVisible(m_geometryAvailable);
 
 	// resize the widget to take the minimal height
 	layout()->activate();
@@ -397,6 +398,7 @@ void LabelWidget::setFixedLabelMode(const bool b) {
  * Used when displaying legend's title label.
  */
 void LabelWidget::setGeometryAvailable(const bool b) {
+	m_geometryAvailable = b;
 	ui.lGeometry->setVisible(b);
 	ui.lPositionX->setVisible(b);
 	ui.cbPositionX->setVisible(b);
@@ -414,6 +416,12 @@ void LabelWidget::setGeometryAvailable(const bool b) {
 	ui.sbOffsetY->setVisible(b);
 	ui.lRotation->setVisible(b);
 	ui.sbRotation->setVisible(b);
+	ui.chbLock->setVisible(b);
+}
+
+void LabelWidget::setVisibleAvailable(const bool b) {
+	m_visibleAvailable = b;
+	ui.chbVisible->setVisible(b);
 }
 
 /*!

@@ -134,7 +134,8 @@ public:
 	Line* borderLine() const;
 
 	void setZoomFactor(double);
-	QRectF size();
+	QRectF size() const;
+	void render(QPainter* painter, const QPointF& pos) const;
 	QPointF findNearestGluePoint(QPointF scenePoint);
 	int gluePointCount();
 	struct GluePoint {

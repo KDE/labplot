@@ -21,6 +21,12 @@
        <string>General</string>
       </attribute>
      </widget>
+     <widget class="QWidget" name="tabLegend">
+      <attribute name="title">
+       <string>Legend</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="verticalLayout_Legend"/>
+     </widget>
      <widget class="QWidget" name="tabLine">
       <attribute name="title">
        <string>Line</string>

@@ -22,6 +22,7 @@
 class BackgroundWidget;
 class ErrorBarWidget;
 class LineWidget;
+class LabelWidget;
 class Column;
 class SymbolWidget;
 class ValueWidget;
@@ -36,6 +37,7 @@ public:
 
 	void setCurves(QList<XYCurve*>);
 	virtual void setupGeneral();
+	void updateUnits() override;
 	void updateLocale() override;
 	void retranslateUi() override;
 
@@ -63,6 +65,7 @@ protected:
 	SymbolWidget* symbolWidget{nullptr};
 	ErrorBarWidget* errorBarWidget{nullptr};
 	ValueWidget* valueWidget{nullptr};
+	LabelWidget* labelWidget{nullptr};
 	QList<XYCurve*> m_curvesList;
 	XYCurve* m_curve{nullptr};
 

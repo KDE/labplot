@@ -42,6 +42,11 @@ SymbolWidget::SymbolWidget(QWidget* parent)
 	connect(ui.cbBorderStyle, QOverload<int>::of(&QComboBox::currentIndexChanged), this, &SymbolWidget::borderStyleChanged);
 	connect(ui.kcbBorderColor, &KColorButton::changed, this, &SymbolWidget::borderColorChanged);
 	connect(ui.sbBorderWidth, QOverload<double>::of(&NumberSpinBox::valueChanged), this, &SymbolWidget::borderWidthChanged);
+
+	// tooltips texts (TODO: move all translatable strings in this class to retranslateUi)
+	QString info = i18n("Clip symbols at the boundaries of the plot area,");
+	ui.lClip->setToolTip(info);
+	ui.chkClip->setToolTip(info);
 }
 
 void SymbolWidget::setSymbols(const QList<Symbol*>& symbols) {
@@ -67,7 +72,7 @@ void SymbolWidget::showEvent(QShowEvent* event) {
 }
 
 /*!
- * this functions adjusts the width of the first column in the layout of BackgroundWidget
+ * this function adjusts the width of the first column in the layout of BackgroundWidget
  * to the width of the first column in the layout of the parent widget
  * which BackgroundWidget is being embedded into.
  */
