@@ -77,9 +77,9 @@ e8afdecbd79247da28278312d07a31b2bc111b15  labplot-3.0.0.tar.xz.sig
 
 7. When tarball is available:
 * Update blueprint @ [5]
-* Build Windows, AppImage, macOS x86+arm64 packages on CD (release/3.0 branch)
+* Build Windows, AppImage, macOS (arm64) packages on CD (release/3.0 branch)
 * Test packages and upload them
-	kdecp labplot-3.0.0-arm64.dmg labplot-3.0.0-x86_64.AppImage labplot-3.0.0-x86_64.dmg labplot-3.0.0-x86_64-setup.exe ftp://upload.kde.org/incoming
+	kdecp labplot-3.0.0-arm64.dmg labplot-3.0.0-x86_64.AppImage labplot-3.0.0-x86_64-setup.exe ftp://upload.kde.org/incoming
 * Fill another sysadmin ticket at https://go.kde.org/u/systickets including the checksums to upload the packages
 
 ################
@@ -90,17 +90,17 @@ Target: stable/labplot/
 SHA-256:
 
 ```
-b4ccf38806584755174c34ace9574261c96d1d6d19003296c6a9414bae046403  labplot-3.0.0-arm64.dmg
-1b534ef0f5ba0bf6ff41b32d2dd9f3f947087b5ae8f4b2067aad0d72ce7c70c7  labplot-3.0.0-x86_64.AppImage
-4a3f470f68f909ae55b90dd104e4d4e2aaf80d4a4fad00eb67040d05531bda93  labplot-3.0.0-x86_64-setup.exe
+dcdc3cb59fffd5f78531b4b1604df77062dee9b492534e1362202eb72ad2b5e8  labplot-3.0.0-arm64.dmg
+f1c35e1964d71027d2eb68b6b7ebcf9cf9385ff7fae173c9c4674b5e4d34f4cc  labplot-3.0.0-x86_64.AppImage
+4f9fae265a391fab972e358796353f4303ff7663012f6b8d163bc0c509dd8ad7  labplot-3.0.0-x86_64-setup.exe
 ```
 
 SHA-1:
 
 ```
-40792a5d473bb15f450ac4419eed3d9465449b44  labplot-3.0.0-arm64.dmg
-d64a4dc60902ee3176936e75d3be8339675fd200  labplot-3.0.0-x86_64.AppImage
-50410e15ba35dff53b488a7e35a3f44b36ddafd1  labplot-3.0.0-x86_64-setup.exe
+ab135677e0dee8edf89d29a230e7e9bbb62f1805  labplot-3.0.0-arm64.dmg
+8765be96bef18b550060135f3cb2a29a1cb9297e  labplot-3.0.0-x86_64.AppImage
+b9b9084327635f4520b23dbcf73a9d7e2b913087  labplot-3.0.0-x86_64-setup.exe
 ```
 ###############
 
@@ -112,8 +112,8 @@ d64a4dc60902ee3176936e75d3be8339675fd200  labplot-3.0.0-x86_64.AppImage
 
 
 9. Distribute packages:
-* Update package in MS Partner Center (appxupload) for Windows App Store https://partner.microsoft.com/en-us/dashboard
 * Update Flatpak @ https://github.com/flathub/org.kde.labplot/blob/master/org.kde.labplot.json (There may be already a MR)
+* Update package in MS Partner Center (appxupload) for Windows App Store https://partner.microsoft.com/en-us/dashboard
 * Upload tarball and packages to https://sourceforge.net/projects/labplot/ and update default downloads
 * Ping Scarlett Moore to update Snap and chtof to update Chocolatey package
 
