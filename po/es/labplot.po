@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: labplot\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-13 01:06+0000\n"
-"PO-Revision-Date: 2026-12-12 17:55+0100\n"
+"PO-Revision-Date: 2026-12-14 00:58+0100\n"
 "Last-Translator: Eloy Cuadra <ecuadra@eloihr.net>\n"
 "Language-Team: Spanish <kde-l10n-es@kde.org>\n"
 "Language: es\n"
@@ -15561,6 +15561,8 @@ msgstr ""
 msgid ""
 "If checked, narrowing of the box around the median (\"notch\") is drawn."
 msgstr ""
+"Si se marca, se dibuja un estrechamiento de la caja alrededor de la mediana "
+"(«muesca»)."
 
 #: src/frontend/dockwidgets/BoxPlotDock.cpp:240
 #, kde-format
@@ -20699,8 +20701,8 @@ msgstr[1] "%1: rellenar columnas con números aleatorios no uniformes"
 msgctxt "@label:spinbox"
 msgid "%v time"
 msgid_plural "%v times"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%v vez"
+msgstr[1] "%v veces"
 
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:49
 #, kde-format
@@ -20708,6 +20710,8 @@ msgid ""
 "Number of times every value is repeated, e.g. the values a, b, c replicated "
 "two times result in a, a, b, b, c, c."
 msgstr ""
+"Número de veces que se repite cada valor; por ejemplo, los valores a, b y c "
+"repetidos dos veces da como resultado a, a, b, b, c, c."
 
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:53
 #, kde-format
@@ -20715,26 +20719,25 @@ msgid ""
 "Number of times the whole sequence of values is repeated, e.g. the values a, "
 "b, c replicated two times result in a, b, c, a, b, c."
 msgstr ""
+"Número de veces que se repite la secuencia de valores completa; por ejemplo, "
+"los valores a, b y c repetidos dos veces dan como resultado a, b, c, a, b, c."
 
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:60
-#, fuzzy, kde-format
-#| msgid "&Replace"
+#, kde-format
 msgid "&Replicate"
-msgstr "&Sustituir"
+msgstr "&Replicar"
 
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:61
-#, fuzzy, kde-format
-#| msgid "Sample values in the selected spreadsheet columns"
+#, kde-format
 msgid "Replicate the values in the selected spreadsheet columns"
-msgstr "Valores de muestra en las columnas seleccionadas de la hoja de cálculo"
+msgstr ""
+"Replicar los valores de las columnas seleccionadas de la hoja de cálculo"
 
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:62
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Sample Values"
+#, kde-format
 msgctxt "@title:window"
 msgid "Replicate Values"
-msgstr "Valores de la muestra"
+msgstr "Replicar valores"
 
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:190
 #, kde-format
@@ -20742,25 +20745,24 @@ msgid ""
 "The number of replicated values (%1) is too large. Please reduce the number "
 "of replications."
 msgstr ""
+"El número de valores replicados (%1) es demasiado grande. Reduzca el número "
+"de replicaciones."
 
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:191
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:377
-#, fuzzy, kde-format
-#| msgid "Sample Values"
+#, kde-format
 msgid "Replicate Values"
-msgstr "Valores de la muestra"
+msgstr "Replicar valores"
 
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:207
-#, fuzzy, kde-format
-#| msgid "%1: replace values"
+#, kde-format
 msgid "%1: replicate values"
-msgstr "%1: sustituir valores"
+msgstr "%1: replicar valores"
 
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:210
-#, fuzzy, kde-format
-#| msgid "Flatten of %1"
+#, kde-format
 msgid "Replicate of %1"
-msgstr "Aplanar %1"
+msgstr "Replicado de %1"
 
 #: src/frontend/spreadsheet/RescaleDialog.cpp:31
 #, kde-format
@@ -24170,8 +24172,7 @@ msgstr "%"
 
 #. i18n: ectx: property (text), widget (QLabel, lNotches)
 #: src/frontend/ui/dockwidgets/boxplotdock.ui:30
-#, fuzzy, kde-format
-#| msgid "Notches"
+#, kde-format
 msgid "Notches:"
 msgstr "Muescas"
 
@@ -27566,14 +27567,13 @@ msgstr "Semilla:"
 #: src/frontend/ui/spreadsheet/replicatevalueswidget.ui:24
 #, kde-format
 msgid "Replicate Each Value:"
-msgstr ""
+msgstr "Replicar cada valor:"
 
 #. i18n: ectx: property (text), widget (QLabel, lSequence)
 #: src/frontend/ui/spreadsheet/replicatevalueswidget.ui:47
-#, fuzzy, kde-format
-#| msgid "Duplicate Here"
+#, kde-format
 msgid "Replicate Sequence:"
-msgstr "Duplicar aquí"
+msgstr "Replicar secuencia:"
 
 #. i18n: ectx: property (text), widget (QLabel, lMin)
 #: src/frontend/ui/spreadsheet/rescalewidget.ui:69
@@ -28419,10 +28419,9 @@ msgid "Invalid value entered. Valid value: %1"
 msgstr "Se ha introducido un valor no válido. Valor válido: %1"
 
 #: src/frontend/widgets/SymbolWidget.cpp:47
-#, fuzzy, kde-format
-#| msgid "Clip symbols at the boundaries of the plot area"
+#, kde-format
 msgid "Clip symbols at the boundaries of the plot area,"
-msgstr "Recortar símbolos en los límites del área del gráfico"
+msgstr "Recortar símbolos en los límites del área del gráfico,"
 
 #: src/frontend/widgets/TreeViewComboBox.cpp:56
 #, kde-format

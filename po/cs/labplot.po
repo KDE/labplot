@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-13 01:06+0000\n"
-"PO-Revision-Date: 2026-12-09 17:21+0100\n"
+"PO-Revision-Date: 2026-12-13 22:56+0100\n"
 "Last-Translator: Libor Filípek <libor.filipek@gmail.com>\n"
 "Language-Team: Czech <kde-i18n-doc@kde.org>\n"
 "Language: cs\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
-"X-Generator: Lokalize 26.08.3\n"
+"X-Generator: Lokalize 26.12.0\n"
 
 #: src/backend/core/AbstractAspect.cpp:240
 #, kde-format
@@ -11021,10 +11021,9 @@ msgid "%1: set symbols opacity"
 msgstr "%1: nastavit průhlednost symbolů"
 
 #: src/backend/worksheet/plots/cartesian/Symbol.cpp:201
-#, fuzzy, kde-format
-#| msgid "%1: set symbol filling"
+#, kde-format
 msgid "%1: set symbol clipping"
-msgstr "%1: nastavit vyplnění symbolu"
+msgstr "%1: nastavit oříznutí symbolů"
 
 #: src/backend/worksheet/plots/cartesian/Symbol.cpp:305
 #, kde-format
@@ -15499,6 +15498,8 @@ msgstr ""
 msgid ""
 "If checked, narrowing of the box around the median (\"notch\") is drawn."
 msgstr ""
+"Je-li tato možnost zaškrtnuta, nakreslí se zúžení rámečku kolem mediánu "
+"(\"ořez\")."
 
 #: src/frontend/dockwidgets/BoxPlotDock.cpp:240
 #, kde-format
@@ -20581,9 +20582,9 @@ msgstr[2] "%1: vyplnit sloupce nerovnoměrně rozloženými náhodnými čísly"
 msgctxt "@label:spinbox"
 msgid "%v time"
 msgid_plural "%v times"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "%v-krát"
+msgstr[1] "%v-krát"
+msgstr[2] "%v-krát"
 
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:49
 #, kde-format
@@ -20591,6 +20592,8 @@ msgid ""
 "Number of times every value is repeated, e.g. the values a, b, c replicated "
 "two times result in a, a, b, b, c, c."
 msgstr ""
+"Počet opakování každé hodnoty; např. hodnoty a, b, c zopakované dvakrát "
+"dávají výsledek a, a, b, b, c, c."
 
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:53
 #, kde-format
@@ -20598,26 +20601,24 @@ msgid ""
 "Number of times the whole sequence of values is repeated, e.g. the values a, "
 "b, c replicated two times result in a, b, c, a, b, c."
 msgstr ""
+"Počet opakování celé posloupnosti hodnot; např. hodnoty a, b, c zopakované "
+"dvakrát dávají posloupnost a, b, c, a, b, c."
 
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:60
-#, fuzzy, kde-format
-#| msgid "&Replace"
+#, kde-format
 msgid "&Replicate"
-msgstr "Nah&radit"
+msgstr "&Replikovat"
 
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:61
-#, fuzzy, kde-format
-#| msgid "Sample values in the selected spreadsheet columns"
+#, kde-format
 msgid "Replicate the values in the selected spreadsheet columns"
-msgstr "Vzorkové hodnoty ve vybraných sloupcích tabulky"
+msgstr "Replikovat hodnoty ve vybraných sloupcích tabulky"
 
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:62
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Sample Values"
+#, kde-format
 msgctxt "@title:window"
 msgid "Replicate Values"
-msgstr "Vzorkové hodnoty"
+msgstr "Replikovat hodnoty"
 
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:190
 #, kde-format
@@ -20625,25 +20626,24 @@ msgid ""
 "The number of replicated values (%1) is too large. Please reduce the number "
 "of replications."
 msgstr ""
+"Počet replikovaných hodnot (%1) je příliš vysoký. Snižte prosím počet "
+"replikací."
 
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:191
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:377
-#, fuzzy, kde-format
-#| msgid "Sample Values"
+#, kde-format
 msgid "Replicate Values"
-msgstr "Vzorkové hodnoty"
+msgstr "Replikovat hodnoty"
 
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:207
-#, fuzzy, kde-format
-#| msgid "%1: replace values"
+#, kde-format
 msgid "%1: replicate values"
-msgstr "%1: nahradit hodnoty"
+msgstr "%1: replikovat hodnoty"
 
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:210
-#, fuzzy, kde-format
-#| msgid "Flatten of %1"
+#, kde-format
 msgid "Replicate of %1"
-msgstr "Sloučení %1"
+msgstr "Replikovat %1"
 
 #: src/frontend/spreadsheet/RescaleDialog.cpp:31
 #, kde-format
@@ -24056,10 +24056,9 @@ msgstr "%"
 
 #. i18n: ectx: property (text), widget (QLabel, lNotches)
 #: src/frontend/ui/dockwidgets/boxplotdock.ui:30
-#, fuzzy, kde-format
-#| msgid "Notches"
+#, kde-format
 msgid "Notches:"
-msgstr "Značky"
+msgstr "Značky:"
 
 #. i18n: ectx: property (text), widget (QLabel, lOrdering)
 #: src/frontend/ui/dockwidgets/boxplotdock.ui:37
@@ -27443,14 +27442,13 @@ msgstr "Semínko:"
 #: src/frontend/ui/spreadsheet/replicatevalueswidget.ui:24
 #, kde-format
 msgid "Replicate Each Value:"
-msgstr ""
+msgstr "Replikovat každou hodnotu:"
 
 #. i18n: ectx: property (text), widget (QLabel, lSequence)
 #: src/frontend/ui/spreadsheet/replicatevalueswidget.ui:47
-#, fuzzy, kde-format
-#| msgid "Duplicate Here"
+#, kde-format
 msgid "Replicate Sequence:"
-msgstr "Zde duplikovat"
+msgstr "Replikovat sekvenci:"
 
 #. i18n: ectx: property (text), widget (QLabel, lMin)
 #: src/frontend/ui/spreadsheet/rescalewidget.ui:69
@@ -27591,7 +27589,7 @@ msgstr "Sestupně"
 #: src/frontend/ui/symbolwidget.ui:154
 #, kde-format
 msgid "Clip:"
-msgstr ""
+msgstr "Klip:"
 
 #. i18n: ectx: property (text), widget (QLabel, lExportTo)
 #: src/frontend/ui/worksheet/exportworksheetwidget.ui:73
@@ -28294,7 +28292,7 @@ msgstr "Zadána neplatná hodnota. Platná hodnota: %1"
 #: src/frontend/widgets/SymbolWidget.cpp:47
 #, kde-format
 msgid "Clip symbols at the boundaries of the plot area,"
-msgstr ""
+msgstr "Oříznout symboly na okrajích oblasti grafu"
 
 #: src/frontend/widgets/TreeViewComboBox.cpp:56
 #, kde-format

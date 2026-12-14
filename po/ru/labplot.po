@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-13 01:06+0000\n"
-"PO-Revision-Date: 2026-12-12 07:49+0200\n"
+"PO-Revision-Date: 2026-12-13 07:49+0200\n"
 "Last-Translator: Alexander Yavorsky <kekcuha@gmail.com>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
 "Language: ru\n"
@@ -15753,6 +15753,7 @@ msgstr ""
 msgid ""
 "If checked, narrowing of the box around the median (\"notch\") is drawn."
 msgstr ""
+"При включении параметра ящик рисуется с сужением («вырезом») вокруг медианы."
 
 #: src/frontend/dockwidgets/BoxPlotDock.cpp:240
 #, kde-format
@@ -19635,7 +19636,7 @@ msgstr "Перетащите, чтобы переместить панель и�
 #: src/frontend/SettingsDatasetsPage.cpp:27
 #, kde-format
 msgid "Clear downloaded files"
-msgstr "Удалить скачанные файлы"
+msgstr "Удалить загруженные файлы"
 
 #: src/frontend/SettingsDatasetsPage.cpp:30
 #, kde-format
@@ -19671,7 +19672,7 @@ msgstr "Кэш наборов данных"
 #: src/frontend/SettingsDatasetsPage.cpp:112
 #, kde-format
 msgid "Downloaded files successfully deleted."
-msgstr "Скачанные файлы удалены успешно."
+msgstr "Загруженные файлы удалены."
 
 #: src/frontend/SettingsDialog.cpp:48 src/frontend/SettingsDialog.cpp:166
 #: src/frontend/SettingsDialog.cpp:173
@@ -20932,10 +20933,10 @@ msgstr[3] "%1: заполнение столбца неравномерными 
 msgctxt "@label:spinbox"
 msgid "%v time"
 msgid_plural "%v times"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "%v раз"
+msgstr[1] "%v раза"
+msgstr[2] "%v раз"
+msgstr[3] "%v раз"
 
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:49
 #, kde-format
@@ -20943,6 +20944,8 @@ msgid ""
 "Number of times every value is repeated, e.g. the values a, b, c replicated "
 "two times result in a, a, b, b, c, c."
 msgstr ""
+"Сколько раз повторяется каждое значение. Например, из значений a, b, c при "
+"двух повторениях получится a, a, b, b, c, c."
 
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:53
 #, kde-format
@@ -20950,27 +20953,25 @@ msgid ""
 "Number of times the whole sequence of values is repeated, e.g. the values a, "
 "b, c replicated two times result in a, b, c, a, b, c."
 msgstr ""
+"Сколько раз повторяется вся последовательность значений. Например, из "
+"значений a, b, c при двух повторениях получится a, b, c, a, b, c."
 
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:60
-#, fuzzy, kde-format
-#| msgid "&Replace"
+#, kde-format
 msgid "&Replicate"
-msgstr "&Заменить"
+msgstr "&Повторить"
 
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:61
-#, fuzzy, kde-format
-#| msgid "Sample values in the selected spreadsheet columns"
+#, kde-format
 msgid "Replicate the values in the selected spreadsheet columns"
-msgstr "Значения выборки в выбранных столбцах таблицы"
+msgstr "Повторить значения в выбранных столбцах таблицы"
 
 # BUGME: please split --aspotashev
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:62
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Sample Values"
+#, kde-format
 msgctxt "@title:window"
 msgid "Replicate Values"
-msgstr "Значения выборки"
+msgstr "Повторение значений"
 
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:190
 #, kde-format
@@ -20978,26 +20979,24 @@ msgid ""
 "The number of replicated values (%1) is too large. Please reduce the number "
 "of replications."
 msgstr ""
+"Слишком много значений после повторения (%1). Уменьшите число повторений."
 
 # BUGME: please split --aspotashev
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:191
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:377
-#, fuzzy, kde-format
-#| msgid "Sample Values"
+#, kde-format
 msgid "Replicate Values"
-msgstr "Значения выборки"
+msgstr "Повторить значения"
 
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:207
-#, fuzzy, kde-format
-#| msgid "%1: replace values"
+#, kde-format
 msgid "%1: replicate values"
-msgstr "%1: замена значений"
+msgstr "%1: повторение значений"
 
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:210
-#, fuzzy, kde-format
-#| msgid "Flatten of %1"
+#, kde-format
 msgid "Replicate of %1"
-msgstr "Выравнивание %1"
+msgstr "Повторение значений %1"
 
 #: src/frontend/spreadsheet/RescaleDialog.cpp:31
 #, kde-format
@@ -24481,10 +24480,9 @@ msgstr "%"
 
 #. i18n: ectx: property (text), widget (QLabel, lNotches)
 #: src/frontend/ui/dockwidgets/boxplotdock.ui:30
-#, fuzzy, kde-format
-#| msgid "Notches"
+#, kde-format
 msgid "Notches:"
-msgstr "С вырезами"
+msgstr "Вырезы:"
 
 # BUGME: please split to allow translation "Порядок сортировки:" --aspotashev
 #. i18n: ectx: property (text), widget (QLabel, lOrdering)
@@ -27942,14 +27940,13 @@ msgstr "Начальное значение:"
 #: src/frontend/ui/spreadsheet/replicatevalueswidget.ui:24
 #, kde-format
 msgid "Replicate Each Value:"
-msgstr ""
+msgstr "Повторять каждое значение:"
 
 #. i18n: ectx: property (text), widget (QLabel, lSequence)
 #: src/frontend/ui/spreadsheet/replicatevalueswidget.ui:47
-#, fuzzy, kde-format
-#| msgid "Duplicate Here"
+#, kde-format
 msgid "Replicate Sequence:"
-msgstr "Дублировать здесь"
+msgstr "Повторять последовательность:"
 
 #. i18n: ectx: property (text), widget (QLabel, lMin)
 #: src/frontend/ui/spreadsheet/rescalewidget.ui:69
@@ -28808,8 +28805,7 @@ msgid "Invalid value entered. Valid value: %1"
 msgstr "Введено недопустимое значение. Допустимое значение: %1"
 
 #: src/frontend/widgets/SymbolWidget.cpp:47
-#, fuzzy, kde-format
-#| msgid "Clip symbols at the boundaries of the plot area"
+#, kde-format
 msgid "Clip symbols at the boundaries of the plot area,"
 msgstr "Обрезать символы по границам области графика"
 

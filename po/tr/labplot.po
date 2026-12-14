@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: labplot2\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-13 01:06+0000\n"
-"PO-Revision-Date: 2026-12-12 17:14+0300\n"
+"PO-Revision-Date: 2026-12-13 14:34+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -15433,13 +15433,14 @@ msgid ""
 "If checked, the box width is made proportional to the square root of the "
 "number of data points."
 msgstr ""
-"İşaretlenmişse kutu genişliği veri noktalarının kareköküne orantısal yapılır."
+"İşaretlenirse kutu genişliği veri noktalarının kareköküne orantısal yapılır."
 
 #: src/frontend/dockwidgets/BoxPlotDock.cpp:236
 #, kde-format
 msgid ""
 "If checked, narrowing of the box around the median (\"notch\") is drawn."
 msgstr ""
+"İşaretlenirse ortanca (“çentik”) etrafındaki kutunun daralması çizilir."
 
 #: src/frontend/dockwidgets/BoxPlotDock.cpp:240
 #, kde-format
@@ -20522,8 +20523,8 @@ msgstr[1] "%1: Sütunları tekdüze olmayan rastgele sayılarla doldur"
 msgctxt "@label:spinbox"
 msgid "%v time"
 msgid_plural "%v times"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%v kez"
+msgstr[1] "%v kez"
 
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:49
 #, kde-format
@@ -20531,6 +20532,8 @@ msgid ""
 "Number of times every value is repeated, e.g. the values a, b, c replicated "
 "two times result in a, a, b, b, c, c."
 msgstr ""
+"Her değerin yinelenme sayısı; ör. a, b, c değerlerinin iki kez yinelenmesi "
+"a, a, b, b, c, c ile sonuçlanır."
 
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:53
 #, kde-format
@@ -20538,26 +20541,24 @@ msgid ""
 "Number of times the whole sequence of values is repeated, e.g. the values a, "
 "b, c replicated two times result in a, b, c, a, b, c."
 msgstr ""
+"Tüm değer dizisinin yinelenme sayısı; ör. a, b, c değerlerinin iki kez "
+"yinelenmesi a, b, c, a, b, c ile sonuçlanır."
 
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:60
-#, fuzzy, kde-format
-#| msgid "&Replace"
+#, kde-format
 msgid "&Replicate"
-msgstr "&Değiştir"
+msgstr "&Çoğalt"
 
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:61
-#, fuzzy, kde-format
-#| msgid "Sample values in the selected spreadsheet columns"
+#, kde-format
 msgid "Replicate the values in the selected spreadsheet columns"
-msgstr "Seçili hesap tablosu sütunlarında değerler örnekle"
+msgstr "Seçili hesap tablosu sütunlarında değerlerin aynısını yinele"
 
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:62
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Sample Values"
+#, kde-format
 msgctxt "@title:window"
 msgid "Replicate Values"
-msgstr "Örnek Değerler"
+msgstr "Değerleri Çoğalt"
 
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:190
 #, kde-format
@@ -20565,25 +20566,23 @@ msgid ""
 "The number of replicated values (%1) is too large. Please reduce the number "
 "of replications."
 msgstr ""
+"Çoğaltılan değerlerin sayısı (%1) çok fazla. Lütfen kopya sayısını azaltın."
 
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:191
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:377
-#, fuzzy, kde-format
-#| msgid "Sample Values"
+#, kde-format
 msgid "Replicate Values"
-msgstr "Örnek Değerler"
+msgstr "Değerleri Çoğalt"
 
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:207
-#, fuzzy, kde-format
-#| msgid "%1: replace values"
+#, kde-format
 msgid "%1: replicate values"
-msgstr "%1: Değerleri değiştir"
+msgstr "%1: Değerleri çoğalt"
 
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:210
-#, fuzzy, kde-format
-#| msgid "Flatten of %1"
+#, kde-format
 msgid "Replicate of %1"
-msgstr "%1 Düzleştirmesi"
+msgstr "%1 Çoğaltımı"
 
 #: src/frontend/spreadsheet/RescaleDialog.cpp:31
 #, kde-format
@@ -23988,10 +23987,9 @@ msgstr "%"
 
 #. i18n: ectx: property (text), widget (QLabel, lNotches)
 #: src/frontend/ui/dockwidgets/boxplotdock.ui:30
-#, fuzzy, kde-format
-#| msgid "Notches"
+#, kde-format
 msgid "Notches:"
-msgstr "Çentikler"
+msgstr "Çentikler:"
 
 #. i18n: ectx: property (text), widget (QLabel, lOrdering)
 #: src/frontend/ui/dockwidgets/boxplotdock.ui:37
@@ -27375,14 +27373,13 @@ msgstr "Besleme:"
 #: src/frontend/ui/spreadsheet/replicatevalueswidget.ui:24
 #, kde-format
 msgid "Replicate Each Value:"
-msgstr ""
+msgstr "Her bir değeri çoğalt:"
 
 #. i18n: ectx: property (text), widget (QLabel, lSequence)
 #: src/frontend/ui/spreadsheet/replicatevalueswidget.ui:47
-#, fuzzy, kde-format
-#| msgid "Duplicate Here"
+#, kde-format
 msgid "Replicate Sequence:"
-msgstr "Burada Çoğalt"
+msgstr "Diziyi çoğalt:"
 
 #. i18n: ectx: property (text), widget (QLabel, lMin)
 #: src/frontend/ui/spreadsheet/rescalewidget.ui:69
@@ -28233,10 +28230,9 @@ msgid "Invalid value entered. Valid value: %1"
 msgstr "Geçersiz değer girildi. Geçerli değer: %1"
 
 #: src/frontend/widgets/SymbolWidget.cpp:47
-#, fuzzy, kde-format
-#| msgid "Clip symbols at the boundaries of the plot area"
+#, kde-format
 msgid "Clip symbols at the boundaries of the plot area,"
-msgstr "Çizim alanının sınırlarında sembolleri kırp"
+msgstr "Çizim alanının sınırlarında sembolleri kırp,"
 
 #: src/frontend/widgets/TreeViewComboBox.cpp:56
 #, kde-format
