@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: labplot\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-13 03:40+0000\n"
-"PO-Revision-Date: 2026-04-19 02:06+0200\n"
+"PO-Revision-Date: 2026-12-14 08:03+0100\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <kde-i18n-doc@kde.org>\n"
 "Language: ka\n"
@@ -16,7 +16,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.9\n"
+"X-Generator: Poedit 3.10\n"
 
 #: src/backend/core/AbstractAspect.cpp:240
 #, kde-format
@@ -535,7 +535,7 @@ msgstr "გამოთვლები"
 #: src/frontend/dockwidgets/ColumnDock.cpp:471
 #, kde-format
 msgid "%1: change column type"
-msgstr "%1: სვეტის ტიპის სეცვლა"
+msgstr "%1: სვეტის ტიპის შეცვლა"
 
 #: src/backend/core/column/Column.cpp:472
 #: src/backend/core/column/columncommands.cpp:590
@@ -549,10 +549,9 @@ msgid "%1: set random values"
 msgstr "%1: შემთხვევითი მნიშვნელობების დაყენება"
 
 #: src/backend/core/column/Column.cpp:1108
-#, fuzzy, kde-format
-#| msgid "Ratio: %1"
+#, kde-format
 msgid "Path: %1"
-msgstr "პროპორცია: %1"
+msgstr "ბილიკი: %1"
 
 #: src/backend/core/column/Column.cpp:1109
 #: src/frontend/datasources/ImportFileWidget.cpp:1741
@@ -588,24 +587,21 @@ msgstr "ავტომატური განახლება: არა"
 
 #: src/backend/core/column/Column.cpp:1154
 #: src/backend/spreadsheet/Spreadsheet.cpp:232
-#, fuzzy, kde-format
-#| msgid "Used in"
+#, kde-format
 msgid "Used in Plots:"
-msgstr "გამოყენებული"
+msgstr "გამოიყენება გრაფიკებში:"
 
 #: src/backend/core/column/Column.cpp:1169
 #: src/backend/spreadsheet/Spreadsheet.cpp:249
-#, fuzzy, kde-format
-#| msgid "Used in"
+#, kde-format
 msgid "Used in Axes:"
-msgstr "გამოყენებული"
+msgstr "გამოყენებული ღერძებში:"
 
 #: src/backend/core/column/Column.cpp:1192
 #: src/backend/spreadsheet/Spreadsheet.cpp:270
-#, fuzzy, kde-format
-#| msgid "Save Calculations:"
+#, kde-format
 msgid "Used in Spreadsheet Calculations:"
-msgstr "გამოთვლების შენახვა:"
+msgstr "გამოიყენება ელცხრილის გამოთვლებში:"
 
 #: src/backend/core/column/Column.cpp:1848
 #, kde-format
@@ -1215,16 +1211,14 @@ msgid "DateTime"
 msgstr "თარიღი და დრო"
 
 #: src/backend/datasources/filters/AsciiFilter.cpp:753
-#, fuzzy, kde-format
-#| msgid "Timestamp"
+#, kde-format
 msgid "Timestamp (Unix)"
-msgstr "დროის შტამპი"
+msgstr "დროის შტამპი (Unix)"
 
 #: src/backend/datasources/filters/AsciiFilter.cpp:754
-#, fuzzy, kde-format
-#| msgid "Timestamp"
+#, kde-format
 msgid "Timestamp (Windows)"
-msgstr "დროის შტამპი"
+msgstr "დროის შტამპი (Windows)"
 
 #: src/backend/datasources/filters/AsciiFilter.cpp:755
 #, kde-format
@@ -1304,6 +1298,9 @@ msgid ""
 "count >= %3. Check if the correct separator is used and the data contains "
 "same number of columns."
 msgstr ""
+"მონაცემთა სვეტების არასწორი რაოდენობა. პირველი მწკრივის სვეტების რაოდენობა: "
+"%1. %2-ე მწკრივის სვეტების რაოდენობა >= %3. შეამოწმეთ, რომ გამოიყენება სწორი "
+"გამყოფი და რომ მონაცემები იგივე რაოდენობის სვეტებს შეიცავს."
 
 #: src/backend/datasources/filters/FITSFilter.cpp:246
 #, kde-format
@@ -2194,124 +2191,107 @@ msgid "Invalid sheet index."
 msgstr "არასწორი ფურცლის ინდექსი."
 
 #: src/backend/datasources/filters/ParquetFilter.cpp:61
-#, fuzzy, kde-format
-#| msgid "Could not open %1"
+#, kde-format
 msgid "Could not open file."
-msgstr "%1-ის გახსნა შეუძლებელია"
+msgstr "ფაილის გახსნის შეცდომა."
 
 #: src/backend/datasources/filters/ParquetFilter.cpp:70
 #, kde-format
 msgid "Format: Apache Parquet"
-msgstr ""
+msgstr "ფორმატი: Apache Parquet"
 
 #: src/backend/datasources/filters/ParquetFilter.cpp:72
-#, fuzzy, kde-format
-#| msgid "Version:"
+#, kde-format
 msgid "Version: %1"
-msgstr "ვერსია:"
+msgstr "ვერსია: %1"
 
 #: src/backend/datasources/filters/ParquetFilter.cpp:74
-#, fuzzy, kde-format
-#| msgid "Created:"
+#, kde-format
 msgid "Created by: %1"
-msgstr "შექმნილია:"
+msgstr "ავტორი: %1"
 
 #: src/backend/datasources/filters/ParquetFilter.cpp:78
 #: src/backend/datasources/filters/ParquetFilter.cpp:101
-#, fuzzy, kde-format
-#| msgid "Number of groups: %1"
+#, kde-format
 msgid "Number of rows: %1"
-msgstr "ჯგუფების რაოდენობა: %1"
+msgstr "მწკრივების რაოდენობა: %1"
 
 #: src/backend/datasources/filters/ParquetFilter.cpp:80
-#, fuzzy, kde-format
-#| msgid "Number of groups: %1"
+#, kde-format
 msgid "Number of row groups: %1"
-msgstr "ჯგუფების რაოდენობა: %1"
+msgstr "მწკრივის ჯგუფების რაოდენობა: %1"
 
 #: src/backend/datasources/filters/ParquetFilter.cpp:87
 #, kde-format
 msgid "Format: Arrow IPC (Feather)"
-msgstr ""
+msgstr "ფორმატი: Arrow IPC (Feather)"
 
 #: src/backend/datasources/filters/ParquetFilter.cpp:91
-#, fuzzy, kde-format
-#| msgid "Number of records: %1"
+#, kde-format
 msgid "Number of record batches: %1"
-msgstr "ჩანაწერების რაოდენობა: %1"
+msgstr "ჩანაწერის პაკეტების რაოდენობა: %1"
 
 #: src/backend/datasources/filters/ParquetFilter.cpp:99
 #, kde-format
 msgid "Format: Apache ORC"
-msgstr ""
+msgstr "ფორმატი: Apache ORC"
 
 #: src/backend/datasources/filters/ParquetFilter.cpp:103
-#, fuzzy, kde-format
-#| msgid "Number of lines: %1"
+#, kde-format
 msgid "Number of stripes: %1"
-msgstr "ხაზების რაოდენობა: %1"
+msgstr "ზოლების რაოდენობა: %1"
 
 #: src/backend/datasources/filters/ParquetFilter.cpp:214
-#, fuzzy, kde-format
-#| msgid "Could not open %1"
+#, kde-format
 msgid "Could not open file: %1"
-msgstr "%1-ის გახსნა შეუძლებელია"
+msgstr "ფაილის გახსნის შეცდომა: %1"
 
 #: src/backend/datasources/filters/ParquetFilter.cpp:226
-#, fuzzy, kde-format
-#| msgid "Failed to open the file '%1'."
+#, kde-format
 msgid "Failed to open Parquet file: %1"
-msgstr "ფაილის (\"%1\") გახსნის შეცდომა."
+msgstr "Parquet-ის ფაილის წაკითხვა ჩავარდა: %1"
 
 #: src/backend/datasources/filters/ParquetFilter.cpp:237
 #: src/backend/datasources/filters/ParquetFilter.cpp:246
-#, fuzzy, kde-format
-#| msgid "Failed to read image data"
+#, kde-format
 msgid "Failed to read Parquet table: %1"
-msgstr "გამოსახულების მონაცემების წაკითხვს შეცდომა"
+msgstr "Parquet-ის ცხრილის წაკითხვა ჩავარდა: %1"
 
 #: src/backend/datasources/filters/ParquetFilter.cpp:256
-#, fuzzy, kde-format
-#| msgid "Failed to open the file '%1'."
+#, kde-format
 msgid "Failed to open Arrow IPC file: %1"
-msgstr "ფაილის (\"%1\") გახსნის შეცდომა."
+msgstr "Arrow IPC ფაილის გახსნა ჩავარდა: %1"
 
 #: src/backend/datasources/filters/ParquetFilter.cpp:267
-#, fuzzy, kde-format
-#| msgid "Failed to read data."
+#, kde-format
 msgid "Failed to read record batch %1: %2"
-msgstr "მონაცემების წაკითხვის შეცდომა."
+msgstr "ჩანაწერების ნაკრების %1 წაკითხვა ჩავარდა: %2"
 
 #: src/backend/datasources/filters/ParquetFilter.cpp:274
-#, fuzzy, kde-format
-#| msgid "Failed to initialize %1."
+#, kde-format
 msgid "Failed to assemble table: %1"
-msgstr "%1-ის ინიციალიზაცია ჩავარდა."
+msgstr "ცხრილის აწყობა ჩავარდა: %1"
 
 #: src/backend/datasources/filters/ParquetFilter.cpp:284
-#, fuzzy, kde-format
-#| msgid "Failed to open the file '%1'."
+#, kde-format
 msgid "Failed to open ORC file: %1"
-msgstr "ფაილის (\"%1\") გახსნის შეცდომა."
+msgstr "ORC ფაილის გახსნა ჩავარდა: %1"
 
 #: src/backend/datasources/filters/ParquetFilter.cpp:294
 #: src/backend/datasources/filters/ParquetFilter.cpp:302
-#, fuzzy, kde-format
-#| msgid "Failed to read data."
+#, kde-format
 msgid "Failed to read ORC table: %1"
-msgstr "მონაცემების წაკითხვის შეცდომა."
+msgstr "ORC ცხრილის წაკითხვა ჩავარდა: %1"
 
 #: src/backend/datasources/filters/ParquetFilter.cpp:311
-#, fuzzy, kde-format
-#| msgid "unsupported float type for rank 1"
+#, kde-format
 msgid "Unsupported file format."
-msgstr "მხარდაუჭერელი მცურავმძიმიანი ტიპი რანგისთვის 1"
+msgstr "ფაილის მხარდაუჭერელი ფორმატი."
 
 #: src/backend/datasources/filters/ParquetFilter.cpp:400
-#, fuzzy, kde-format
-#| msgid "No file provided for import."
+#, kde-format
 msgid "The file has no data to import."
-msgstr "შემოსატანად ფაილი მითითებული არაა."
+msgstr "ფალში შემოსატანი მონაცემები აღმოჩენილი არაა."
 
 #: src/backend/datasources/filters/QJsonModel.cpp:135
 #: src/frontend/widgets/FITSHeaderEditWidget.cpp:62
@@ -2377,10 +2357,9 @@ msgid "Compression: %1"
 msgstr "შეკუმშვა: %1"
 
 #: src/backend/datasources/filters/ReadStatFilter.cpp:167
-#, fuzzy, kde-format
-#| msgid "Endianess: %1"
+#, kde-format
 msgid "Endianness: %1"
-msgstr "ბოლოიანობა: %1"
+msgstr "ბიტური რიგი: %1"
 
 #: src/backend/datasources/filters/ReadStatFilter.cpp:169
 #, kde-format
@@ -2603,8 +2582,7 @@ msgid "Device not available."
 msgstr "მოწყობილობა ხელმისაწვდომი არაა."
 
 #: src/backend/datasources/LiveDataSource.cpp:758
-#, fuzzy, kde-format
-#| msgid "Timeout occured."
+#, kde-format
 msgid "Timeout occurred."
 msgstr "მოლოდინის დრო ამოიწურა."
 
@@ -3464,10 +3442,9 @@ msgid "Logical Functions"
 msgstr "ლოგიკური ფუნქცია"
 
 #: src/backend/gsl/functions.cpp:69
-#, fuzzy, kde-format
-#| msgid "Mathieu Functions"
+#, kde-format
 msgid "Datetime Functions"
-msgstr "მათიეს ფუნქციები"
+msgstr "თარიღისა და დროის ფუნქციები"
 
 #: src/backend/gsl/functions.cpp:71
 #: src/backend/spreadsheet/StatisticsSpreadsheet.cpp:28
@@ -3813,34 +3790,32 @@ msgstr "შემთხვევითი სემპლები"
 #: src/backend/gsl/functions.cpp:265
 #, kde-format
 msgid "Unwrap phase angles"
-msgstr ""
+msgstr "ფაზის კუთხეების გაშლა"
 
 #: src/backend/gsl/functions.cpp:266
 #, kde-format
 msgid "Unwrap with custom period"
-msgstr ""
+msgstr "გაშლა მორგებული პერიოდით"
 
 #: src/backend/gsl/functions.cpp:267
 #, kde-format
 msgid "Difference from previous row"
-msgstr ""
+msgstr "სხვაობა წინა მწკრივიდან"
 
 #: src/backend/gsl/functions.cpp:268
-#, fuzzy, kde-format
-#| msgid "Cumulative Histogram"
+#, kde-format
 msgid "Cumulative sum"
-msgstr "კუმულატიური ჰისტოგრამა"
+msgstr "კუმულატიური ჯამი"
 
 #: src/backend/gsl/functions.cpp:269
-#, fuzzy, kde-format
-#| msgid "Cumulative Percentage"
+#, kde-format
 msgid "Cumulative product"
-msgstr "კუმულატიური პროცენტულობა"
+msgstr "კუმულატიური ნამრავლი"
 
 #: src/backend/gsl/functions.cpp:270
 #, kde-format
 msgid "Value from n rows before"
-msgstr ""
+msgstr "მნიშვნელობა n მწკრივით ადრე"
 
 #: src/backend/gsl/functions.cpp:271
 #, kde-format
@@ -4216,8 +4191,7 @@ msgid "equal"
 msgstr "ტოლი"
 
 #: src/backend/gsl/functions.cpp:351
-#, fuzzy, kde-format
-#| msgid "Not a number"
+#, kde-format
 msgid "Not a Number"
 msgstr "რიცხვი არაა"
 
@@ -4283,80 +4257,77 @@ msgstr "არ"
 #: src/backend/gsl/functions.cpp:366
 #, kde-format
 msgid "today"
-msgstr ""
+msgstr "დღეს"
 
 #: src/backend/gsl/functions.cpp:367
-#, fuzzy, kde-format
-#| msgid "no"
+#, kde-format
 msgid "now"
-msgstr "არა"
+msgstr "ახლა"
 
 #: src/backend/gsl/functions.cpp:368
 #, kde-format
 msgid "date(year; month; day)"
-msgstr ""
+msgstr "date(წელი; თვე; დღე)"
 
 #: src/backend/gsl/functions.cpp:369
 #, kde-format
 msgid "datedif(start_date; end_date; unit)"
-msgstr ""
+msgstr "datedif(საწყისი_თარიღი; დასრულების_თარიღი; ერთეული)"
 
 #: src/backend/gsl/functions.cpp:370
 #, kde-format
 msgid "eomonth(start_date; months)"
-msgstr ""
+msgstr "eomonth(საწყისი_თარიღი; თვეები)"
 
 #: src/backend/gsl/functions.cpp:371
 #, kde-format
 msgid "weekday(date)"
-msgstr ""
+msgstr "weekday(თარიღი)"
 
 #: src/backend/gsl/functions.cpp:372
 #, kde-format
 msgid "networkdays(start_date; end_date)"
-msgstr ""
+msgstr "networkdays(საწყისი_თარიღი; დასრულების_თარიღი)"
 
 #: src/backend/gsl/functions.cpp:373
 #, kde-format
 msgid "year(date)"
-msgstr ""
+msgstr "year(თარიღი)"
 
 #: src/backend/gsl/functions.cpp:374
-#, fuzzy, kde-format
-#| msgid "month"
+#, kde-format
 msgid "month(date)"
-msgstr "თვე"
+msgstr "month(თარიღი)"
 
 #: src/backend/gsl/functions.cpp:375
 #, kde-format
 msgid "day(date)"
-msgstr ""
+msgstr "day(თარიღი)"
 
 #: src/backend/gsl/functions.cpp:376
 #, kde-format
 msgid "weeknum(date)"
-msgstr ""
+msgstr "weeknum(თარიღი)"
 
 #: src/backend/gsl/functions.cpp:377
-#, fuzzy, kde-format
-#| msgid "DateTime"
+#, kde-format
 msgid "hour(dateTime)"
-msgstr "თარიღი და დრო"
+msgstr "hour(თარიღი და დრო)"
 
 #: src/backend/gsl/functions.cpp:378
 #, kde-format
 msgid "minute(dateTime)"
-msgstr ""
+msgstr "minute(თარიღი და დრო)"
 
 #: src/backend/gsl/functions.cpp:379
 #, kde-format
 msgid "second(dateTime)"
-msgstr ""
+msgstr "second(თარიღი და დრო)"
 
 #: src/backend/gsl/functions.cpp:380
 #, kde-format
 msgid "time(hour; minute; second)"
-msgstr ""
+msgstr "time(საათი; წუთი; წამი)"
 
 #: src/backend/gsl/functions.cpp:384
 #, kde-format
@@ -5578,67 +5549,64 @@ msgid "restrict to [0, 2 pi]"
 msgstr "[0,2 pi]-ზე სეზღუდვა"
 
 #: src/backend/gsl/functions.cpp:687
-#, fuzzy, kde-format
-#| msgid "Degrees of Freedom"
+#, kde-format
 msgid "Degrees to radians"
-msgstr "თავისუფლების ხარისხები"
+msgstr "გრადუსები რადიანებში"
 
 #: src/backend/gsl/functions.cpp:688
 #, kde-format
 msgid "Radians to degrees"
-msgstr ""
+msgstr "რადიანები გრადუსებში"
 
 #: src/backend/gsl/functions.cpp:691
 #, kde-format
 msgid "Clip value to range [min, max]"
-msgstr ""
+msgstr "კლიპის მნიშვნელობა დიაპაზონამდე [მინ, მაქს]"
 
 #: src/backend/gsl/functions.cpp:692
 #, kde-format
 msgid "Floor (largest integer <= x)"
-msgstr ""
+msgstr "ძირი (უდიდესი მთელი რიცხვი <= x)"
 
 #: src/backend/gsl/functions.cpp:693
 #, kde-format
 msgid "2^x"
-msgstr ""
+msgstr "2^x"
 
 #: src/backend/gsl/functions.cpp:694
 #, kde-format
 msgid "Floating-point remainder of x/y"
-msgstr ""
+msgstr "x/y-ის მცურავმძიმიანი ნაშთი"
 
 #: src/backend/gsl/functions.cpp:695
 #, kde-format
 msgid "IEEE remainder of x/y"
-msgstr ""
+msgstr "x/y-ის IEEE ნაშთი"
 
 #: src/backend/gsl/functions.cpp:696
-#, fuzzy, kde-format
-#| msgid "square x"
+#, kde-format
 msgid "Square (x^2)"
-msgstr "x კვადრატში"
+msgstr "კვადრატი (x^2)"
 
 #: src/backend/gsl/functions.cpp:697
 #, kde-format
 msgid "Reciprocal (1/x)"
-msgstr ""
+msgstr "შებრუნებული (1/x)"
 
 #: src/backend/gsl/functions.cpp:698
-#, fuzzy, kde-format
-#| msgid "Heavyside theta function"
+#, kde-format
 msgid "Heaviside step function"
-msgstr "ჰევისაიდის თეტა ფუნქცია"
+msgstr "ჰევისაიდის ნაბიჯის ფუნქცია"
 
 #: src/backend/gsl/functions.cpp:699
 #, kde-format
 msgid "Greatest common divisor"
-msgstr ""
+msgstr "უდიდესი საერთო გამყოფი"
 
 #: src/backend/gsl/functions.cpp:700
 #, kde-format
 msgid "Least common multiple"
-msgstr ""
+msgstr "უმცირესი საერთო მამრავლი"
 
 #: src/backend/gsl/functions.cpp:703
 #, kde-format
@@ -6679,10 +6647,9 @@ msgid "%1: set text font"
 msgstr "%1: ტექსტის ფონტის დაყენება"
 
 #: src/backend/note/Note.cpp:168
-#, fuzzy, kde-format
-#| msgid "%1: set image"
+#, kde-format
 msgid "%1: set mode"
-msgstr "%1: გამოსახულების დაყენება"
+msgstr "%1: რეჟიმის დაყენება"
 
 #: src/backend/note/Note.cpp:213
 #, kde-format
@@ -6712,17 +6679,15 @@ msgstr "მნიშვნელობა"
 
 #: src/backend/nsl/nsl_baseline.cpp:49
 #: src/frontend/dockwidgets/XYBaselineCorrectionCurveDock.cpp:184
-#, fuzzy, kde-format
-#| msgid "Points:"
+#, kde-format
 msgid "End Points"
-msgstr "წერტილები:"
+msgstr "ბოლო წერტილები"
 
 #: src/backend/nsl/nsl_baseline.cpp:49
 #: src/frontend/dockwidgets/XYBaselineCorrectionCurveDock.cpp:185
-#, fuzzy, kde-format
-#| msgid "Regular Expression"
+#, kde-format
 msgid "Linear Regression"
-msgstr "რეგულარული ექსპრესია"
+msgstr "წრფივი რეგრესია"
 
 #: src/backend/nsl/nsl_conv.c:19
 #, kde-format
@@ -7211,7 +7176,7 @@ msgstr "რეუმან-ვიტკამის ალგორითმი"
 #: src/backend/nsl/nsl_geom_linesim.c:20
 #, kde-format
 msgid "Perpendicular Distance"
-msgstr ""
+msgstr "პერპენდიკულარული მანძილი"
 
 #: src/backend/nsl/nsl_geom_linesim.c:21
 #, kde-format
@@ -7591,7 +7556,7 @@ msgstr "სავიცკი-გოლეის"
 #: src/backend/nsl/nsl_smooth.c:26
 #, kde-format
 msgid "LOWESS"
-msgstr ""
+msgstr "ლოუესი"
 
 #: src/backend/nsl/nsl_smooth.c:27
 #, kde-format
@@ -7650,6 +7615,8 @@ msgid ""
 "Failed to initialize Python. Check the Python interpreter in the scripting "
 "settings."
 msgstr ""
+"Python-ის ინიციალიზაცია ჩავარდა. შეამოწმეთ Python-ის ინტერპრეტატორი "
+"სკრიპტინგის პარამეტრებში."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:130
 #, kde-format
@@ -7658,6 +7625,9 @@ msgid ""
 "\n"
 "Restart LabPlot after correcting the Python configuration."
 msgstr ""
+"\n"
+"\n"
+"გადატვირთეთ LabPlot Python-ის კონფიგურაციის შესწორების შემდეგ."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:164
 #, kde-format
@@ -7666,6 +7636,9 @@ msgid ""
 "exists. Recreate the virtual environment using Python %3, or select a valid "
 "Python %3 interpreter in the scripting settings."
 msgstr ""
+"მორგებული Python-ის ინტერპრეტატორი '%1' უკავშირდება '%2'-ს, რომელიც აღარ "
+"არსებობს. შექმენით ვირტუალური გარემო Python %3-ით, ან აირჩიეთ Python %3-"
+"სწორი ინტერპრეტატორი სკრიპტინგის პარამეტრებში."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:170
 #, kde-format
@@ -7673,12 +7646,14 @@ msgid ""
 "The configured Python interpreter '%1' does not exist or is not executable. "
 "Select a valid interpreter in the scripting settings."
 msgstr ""
+"მორგებული Python-ის ინტერპრეტატორი '%1' არ არსებობს ან გაშვებადი არა. "
+"აირჩიეთ სწორი ინტერპრეტატორი სკრიპტინგის პარამეტრებში."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:181
 #: src/backend/script/python/PythonScriptRuntime.cpp:184
 #, kde-format
 msgid "Could not determine the Python version of '%1': %2"
-msgstr ""
+msgstr "'%1'-ის Python-ის ვერსიის დადგენა შეუძლებელია: %2"
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:189
 #, kde-format
@@ -7686,19 +7661,19 @@ msgid ""
 "The configured interpreter '%1' uses Python %2, but LabPlot requires Python "
 "%3. Select a compatible interpreter in the scripting settings."
 msgstr ""
+"მორგებული ინტერპრეტატორი '%1' იყენებს Python-ს %2, მაგრამ LabPlot-ს სჭირდება "
+"Python %3. აირჩიეთ თავსებადი ინტერპრეტატორი სკრიპტინგის პარამეტრებში."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:219
-#, fuzzy, kde-format
-#| msgid "Failed to parse the file."
+#, kde-format
 msgid "Failed to register the pylabplot module."
-msgstr "ფაილის დამუშავება ჩავარდა."
+msgstr "pylabplot მოდულის რეგისტრაცია ჩავარდა."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:276
 #: src/backend/script/python/PythonScriptRuntime.cpp:284
-#, fuzzy, kde-format
-#| msgid "Failed to load the selected plot template"
+#, kde-format
 msgid "Failed to read the embedded Python interpreter path."
-msgstr "მონიშნული გრაფიკის ნიმუშის ჩატვირთვა ჩავარდა"
+msgstr "ჩაშენებული Python-ის ინტერპრეტატორის ბილიკის წაკითხვა ჩავარდა."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:292
 #, kde-format
@@ -7706,12 +7681,12 @@ msgid ""
 "The embedded Python interpreter does not match the configured interpreter "
 "'%1'."
 msgstr ""
+"ჩაშენებული Python-ის ინტერპრეტატორი არ ემთხვევა მორგებულ ინტერპრეტატორს '%1'."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:306
-#, fuzzy, kde-format
-#| msgid "Failed to initialize %1."
+#, kde-format
 msgid "Failed to initialize the Python interpreter."
-msgstr "%1-ის ინიციალიზაცია ჩავარდა."
+msgstr "Python ინტერპრეტატორის ინიციალიზაცია ჩავარდა."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:395
 #, kde-format
@@ -7719,33 +7694,39 @@ msgid ""
 "Failed to initialize the pylabplot module. Check the Python interpreter and "
 "PySide6 installation in the scripting settings."
 msgstr ""
+"მოდულის 'pylabplot' ინიციალიზაცია ჩავარდა. შეამოწმეთ Python-ის "
+"ინტერპრეტატორი და PySide6-ს ფაილები სკრიპტინგის პარამეტრებში."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:461
 #, kde-format
 msgid "Failed to create Python logger object for output redirection."
 msgstr ""
+"ჩავარდა Python-ის ჟურნალის ობიექტის შექმნა გამოტანის გადამისამართებისთვის."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:470
-#, fuzzy, kde-format
-#| msgid "Failed to connect to the database '%1'."
+#, kde-format
 msgid "Failed to redirect Python stream %1."
-msgstr "'%1' ბაზასთან კავშირის მცდელობა ჩავარდა."
+msgstr "Python-ის ნაკადის %1 გადამისამართება ჩავარდა."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:503
 #, kde-format
 msgid "Cannot redirect output: Python interpreter is not initialized."
 msgstr ""
+"გამონატანის გადამისამართება შეუძლებელია: Python-ის ინტერპრეტატორი "
+"ინიციალიზებული არაა."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:505
 #, kde-format
 msgid ""
 "Cannot redirect output: Python scripting module (pylabplot) is not ready."
 msgstr ""
+"გამონატანის გადამისამართება შეუძლებელია: Python-ის სკრიპტინგის მოდულის "
+"(pylabplot) მზად არაა."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:561
 #, kde-format
 msgid "Python interpreter is not initialized."
-msgstr ""
+msgstr "Python-ის ინტერპრეტატორი ინიციალიზებული არაა."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:563
 #, kde-format
@@ -7753,179 +7734,160 @@ msgid "Python scripting module (pylabplot) failed to initialize."
 msgstr ""
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:571
-#, fuzzy, kde-format
-#| msgid "Failed to execute the query for the preview"
+#, kde-format
 msgid "Failed to create execution context for Python script."
-msgstr "მინიატურისთვის საჭირო მოთხოვნის შესრულება ჩავარდა"
+msgstr "Python-ის სკრიპტისთვის შესრულების კონტექსტის შექმნა ჩავარდა."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:578
-#, fuzzy, kde-format
-#| msgid "Failed to create the directory %1 to save the dataset."
+#, kde-format
 msgid "Failed to create local dictionary for Python script."
-msgstr "ჩავარდა შექმნა საქაღალდისთვის %1 მონაცემების ნაკრების შესანახად."
+msgstr "Python სკრიპტისთვის ადგილობრივი ლექსიკონის შექმნა ჩავარდა."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:587
-#, fuzzy, kde-format
-#| msgid "Failed to execute the query"
+#, kde-format
 msgid "Failed to redirect Python output."
-msgstr "მოთხოვნის შესრულება ჩავარდა"
+msgstr "Python-ის გამონატანის გადამისამართება ჩავარდა."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:604
-#, fuzzy, kde-format
-#| msgid "Failed to open the file."
+#, kde-format
 msgid "Failed to compile Python script."
-msgstr "ფაილის გახსნის შეცდომა."
+msgstr "Python სკრიპტის კომპილაცია ჩავარდა."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:623
-#, fuzzy, kde-format
-#| msgid "Failed to execute the query"
+#, kde-format
 msgid "Failed to execute Python script."
-msgstr "მოთხოვნის შესრულება ჩავარდა"
+msgstr "Python სკრიპტის შესრულება ჩავარდა."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:634
-#, fuzzy, kde-format
-#| msgid "Failed to parse the file."
+#, kde-format
 msgid "Failed to restore Python output."
-msgstr "ფაილის დამუშავება ჩავარდა."
+msgstr "Python-ის გამონატანის აღდგენა ჩავარდა."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:642
-#, fuzzy, kde-format
-#| msgid "Failed to open the file."
+#, kde-format
 msgid "Failed to fetch Python variables."
-msgstr "ფაილის გახსნის შეცდომა."
+msgstr "Python ცვლადების მიღება ჩავარდა."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:667
 #, kde-format
 msgid "Failed to import pylabplot module: %1"
-msgstr ""
+msgstr "მოდულის pylabplot შემოტანა ჩავარდა: %1"
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:676
-#, fuzzy, kde-format
-#| msgid "Failed to insert values into the table."
+#, kde-format
 msgid "Failed to import pylabplot module (no Python error available)."
-msgstr "ცხრილში მნიშვნელობების ჩასმა ჩავარდა."
+msgstr ""
+"მოდულის pylabplot შემოტანა ჩავარდა (Python-ის შეცდომა ხელმისაწვდომი არაა)."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:685
 #, kde-format
 msgid "Failed to get shiboken type for PythonLogger."
-msgstr ""
+msgstr "PytonLogger-ისთვის shiboken-ის ტიპის მიღება ჩავარდა."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:697
 #, kde-format
 msgid "Cannot convert to Python object: interpreter not initialized."
 msgstr ""
+"Python-ის ობიექტში გადაყვანა შეუძლებელია: ინტერპრეტატორი ინიციალიზებული არაა."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:699
 #, kde-format
 msgid "Cannot convert to Python object: pylabplot module not ready."
-msgstr ""
+msgstr "Python-ის ობიექტის გადაყვანა შეუძლებელია: მოდული pylabplot მზად არაა."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:707
-#, fuzzy, kde-format
-#| msgid "Failed to open project"
+#, kde-format
 msgid "Failed to get Python type for logger object."
-msgstr "პროექტის გახსნის შეცდომა"
+msgstr "ჩავარდა Python-ის ტიპის მიღება ჟურნალის ობიექტისთვის."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:715
 #, kde-format
 msgid "Failed to create Python wrapper for logger object."
-msgstr ""
+msgstr "ჩავარდა Python-ის wrapper-ის შექმნა ჟურნალის ობიექტისთვის."
 
 #: src/backend/script/Script.cpp:81
 #, kde-format
 msgid "Unsupported scripting language: %1"
-msgstr ""
+msgstr "მხარდაუჭერელი სკრიპტინგის ენა: %1"
 
 #: src/backend/script/Script.cpp:123
-#, fuzzy, kde-format
-#| msgid "Text file (*.txt)"
+#, kde-format
 msgid "Python file (*.py)"
-msgstr "ტექსტური ფაილი (*.txt)"
+msgstr "Python-ის ფაილი (*.py)"
 
 #: src/backend/script/Script.cpp:187 src/backend/script/Script.cpp:393
-#, fuzzy, kde-format
-#| msgid "no note element found"
+#, kde-format
 msgid "no script element found"
-msgstr "ელემენტი note აღმოჩენილი არაა"
+msgstr "სკრიპტის ელემენტი აღმოჩენილი არაა"
 
 #: src/backend/script/Script.cpp:195
-#, fuzzy, kde-format
-#| msgid "Failed to initialize %1."
+#, kde-format
 msgid "Failed to initialize the script runtime '%1': %2"
-msgstr "%1-ის ინიციალიზაცია ჩავარდა."
+msgstr "ინიციალიზაციის შეცდომა სკრიპტის გაშვების გარემოსთვის '%1': %2"
 
 #: src/backend/script/Script.cpp:259
 #, kde-format
 msgid "%1: run %2 script"
-msgstr ""
+msgstr "%1: %2 სკრიპტის გაშვება"
 
 #: src/backend/script/Script.cpp:357
-#, fuzzy, kde-format
-#| msgid "Failed to initialize %1."
+#, kde-format
 msgid "Failed to initialize the %1 script runtime."
-msgstr "%1-ის ინიციალიზაცია ჩავარდა."
+msgstr "ინიციალიზაციის შეცდომა სკრიპტის '%1' გაშვების გარემოსთვის."
 
 #: src/backend/script/Script.cpp:372
-#, fuzzy, kde-format
-#| msgid "Failed to open the file."
+#, kde-format
 msgid "Failed to run the script."
-msgstr "ფაილის გახსნის შეცდომა."
+msgstr "სკრიპტის გაშვება ჩავარდა."
 
 #: src/backend/script/Script.cpp:373 src/backend/script/Script.cpp:378
 #: src/frontend/MainWin.cpp:583 src/frontend/MainWin.cpp:1256
-#, fuzzy, kde-format
-#| msgid "&Script"
+#, kde-format
 msgid "Script"
-msgstr "&სკრიპტი"
+msgstr "სკრიპტი"
 
 #: src/backend/script/Script.cpp:378
 #, kde-format
 msgid "A script is already running."
-msgstr ""
+msgstr "სკრიპტი უკვე გაშვებულია."
 
 #: src/backend/script/Script.cpp:401
-#, fuzzy, kde-format
-#| msgid "Attribute 'name' is missing or empty."
+#, kde-format
 msgid "attribute 'runtime' is missing or empty"
-msgstr "ატრიბუტი \"name\" აკლია ან ცარიელია."
+msgstr "ატრიბუტი \"runtime\" აკლია ან ცარიელია"
 
 #: src/backend/script/Script.cpp:406
 #, kde-format
 msgid "unsupported script runtime '%1'"
-msgstr ""
+msgstr "მხარდაუჭერელი სკრიპტის გაშვების გარემო '%1'"
 
 #: src/backend/script/ScriptRuntime.cpp:99
-#, fuzzy, kde-format
-#| msgid "Name"
+#, kde-format
 msgctxt "@title:column"
 msgid "Name"
-msgstr "სახელი"
+msgstr "სახელით"
 
 #: src/backend/script/ScriptRuntime.cpp:101
-#, fuzzy, kde-format
-#| msgid "Value"
+#, kde-format
 msgctxt "@title:column"
 msgid "Value"
 msgstr "მნიშვნელობა"
 
 #: src/backend/script/ScriptRuntime.cpp:103
-#, fuzzy, kde-format
-#| msgid "Type"
+#, kde-format
 msgctxt "@title:column"
 msgid "Type"
 msgstr "ტიპი"
 
 #: src/backend/spreadsheet/Spreadsheet.cpp:213
-#, fuzzy, kde-format
-#| msgid "Column %1"
+#, kde-format
 msgid "Columns: %1"
-msgstr "სვეტი %1"
+msgstr "სვეტები: %1"
 
 #: src/backend/spreadsheet/Spreadsheet.cpp:214
-#, fuzzy, kde-format
-#| msgid "Rows:"
+#, kde-format
 msgid "Rows: %1"
-msgstr "სტრიქონები:"
+msgstr "მწკრივები: %1"
 
 #: src/backend/spreadsheet/Spreadsheet.cpp:408
 #, kde-format
@@ -8058,10 +8020,9 @@ msgid "invalid cell (ignored in all operations)"
 msgstr "არასწორი უჯრედი (გამოტოვებულია ყველა ოპერაციაში)"
 
 #: src/backend/spreadsheet/SpreadsheetModel.cpp:304
-#, fuzzy, kde-format
-#| msgid "%1: change column type"
+#, kde-format
 msgid "%1: change column type and set value"
-msgstr "%1: სვეტის ტიპის სეცვლა"
+msgstr "%1: სვეტის ტიპის შეცვლა და მნიშვნელობის დაყენება"
 
 #. i18n: ectx: property (text), widget (QCheckBox, cbCount)
 #: src/backend/spreadsheet/StatisticsSpreadsheet.cpp:61
@@ -8186,18 +8147,18 @@ msgstr "სვეტი"
 #, kde-format
 msgid "One column is required."
 msgid_plural "%1 columns are required."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "აუცილებელია 1 სვეტი."
+msgstr[1] "აუცილებელია %1 სვეტი."
 
 #: src/backend/statistics/HypothesisTest.cpp:103
 #, kde-format
 msgid "At least %1 and at most %2 columns are required."
-msgstr ""
+msgstr "საჭიროა სულ ცოტა %1 და მაქს %2 სვეტი."
 
 #: src/backend/statistics/HypothesisTest.cpp:111
 #, kde-format
 msgid "Column '%1' must be of numeric type."
-msgstr ""
+msgstr "სვეტი '%1' რიცხვითი ტიპის უნდა იყოს."
 
 #: src/backend/statistics/HypothesisTest.cpp:203
 #: src/frontend/worksheet/ExportWorksheetDialog.cpp:232
@@ -8209,50 +8170,50 @@ msgstr "მონაცემების პორტატული ფორ�
 #, kde-format
 msgctxt "@title:window"
 msgid "Hypothesis Test"
-msgstr ""
+msgstr "ჰიპოთეზის შემოწმება"
 
 #: src/backend/statistics/HypothesisTest.cpp:315
 #, kde-format
 msgid "No monotonic trend exists"
-msgstr ""
+msgstr "მონოტონური ტენდენცია არ არსებობს"
 
 #: src/backend/statistics/HypothesisTest.cpp:316
 #, kde-format
 msgid "A monotonic trend exists"
-msgstr ""
+msgstr "მონოტონური ტენდენცია არსებობს"
 
 #: src/backend/statistics/HypothesisTest.cpp:317
 #, kde-format
 msgid "A negative monotonic trend exists"
-msgstr ""
+msgstr "უარყოფითი მონოტონური ტენდენცია არსებობს"
 
 #: src/backend/statistics/HypothesisTest.cpp:318
 #, kde-format
 msgid "A positive monotonic trend exists"
-msgstr ""
+msgstr "დადებითი მონოტონური ტენდენცია არსებობს"
 
 #: src/backend/statistics/HypothesisTest.cpp:321
 #: src/backend/statistics/HypothesisTest.cpp:327
 #, kde-format
 msgid "The process is stable (random)"
-msgstr ""
+msgstr "პროცესი სტაბილურია (შემთხვევითი)"
 
 #: src/backend/statistics/HypothesisTest.cpp:322
 #, kde-format
 msgid "The data are not randomly distributed"
-msgstr ""
+msgstr "მონაცემები შემთხვევით არაა განაწილებული"
 
 #: src/backend/statistics/HypothesisTest.cpp:323
 #: src/backend/statistics/HypothesisTest.cpp:330
 #, kde-format
 msgid "The process shows shifting or clustering"
-msgstr ""
+msgstr "პროცესი აჩვენებს შეკვრებს, ან წანაცვლებას"
 
 #: src/backend/statistics/HypothesisTest.cpp:324
 #: src/backend/statistics/HypothesisTest.cpp:329
 #, kde-format
 msgid "The process shows oscillations or over-control"
-msgstr ""
+msgstr "პროცესი არჩვენებს ცვლილებას, ან ზედმეტი კონტროლს"
 
 #: src/backend/statistics/HypothesisTest.cpp:328
 #, kde-format
@@ -8260,116 +8221,114 @@ msgid "The process is unstable (non-random)"
 msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:392
-#, fuzzy, kde-format
-#| msgid "Sample Quantiles"
+#, kde-format
 msgid "One-Sample t-Test"
-msgstr "მაგალითი კვანტილები"
+msgstr "ერთსინჯიანი t-შემოწმება"
 
 #: src/backend/statistics/HypothesisTest.cpp:394
 #, kde-format
 msgid "Independent Two-Sample t-Test"
-msgstr ""
+msgstr "დამოუკიდებელი ორნიმუშიანი t-შემოწმება"
 
 #: src/backend/statistics/HypothesisTest.cpp:396
 #, kde-format
 msgid "Paired Two-Sample t-Test"
-msgstr ""
+msgstr "დაწყვილებული ორნიმუშიანი t-შემოწმება"
 
 #: src/backend/statistics/HypothesisTest.cpp:398
 #, kde-format
 msgid "Mann-Whitney U Test"
-msgstr ""
+msgstr "მან-უიტნის U შემოწმება"
 
 #: src/backend/statistics/HypothesisTest.cpp:400
 #, kde-format
 msgid "Welch t-Test"
-msgstr ""
+msgstr "უელჩის t-შემოწმება"
 
 #: src/backend/statistics/HypothesisTest.cpp:402
 #, kde-format
 msgid "Wilcoxon Signed Rank Test"
-msgstr ""
+msgstr "უილკოქსონის ნიშნიანი რანგის შემოწმება"
 
 #: src/backend/statistics/HypothesisTest.cpp:404
 #, kde-format
 msgid "One-Way ANOVA Test"
-msgstr ""
+msgstr "ერთმხრივი ANOVA შემოწმება"
 
 #: src/backend/statistics/HypothesisTest.cpp:406
 #, kde-format
 msgid "Kruskal-Wallis Test"
-msgstr ""
+msgstr "კრისკალ-უოლისის შემოწმება"
 
 #: src/backend/statistics/HypothesisTest.cpp:408
 #, kde-format
 msgid "Log-Rank Test"
-msgstr ""
+msgstr "ლოგ-რანგის შემოწმება"
 
 #: src/backend/statistics/HypothesisTest.cpp:410
 #, kde-format
 msgid "Friedman Test"
-msgstr ""
+msgstr "ფრიდმანის შემოწმება"
 
 #: src/backend/statistics/HypothesisTest.cpp:412
 #, kde-format
 msgid "Chi-Square Independence Test"
-msgstr ""
+msgstr "ხიკვადრატის დამოუკიდებლობის შემოწმება"
 
 #: src/backend/statistics/HypothesisTest.cpp:414
 #, kde-format
 msgid "Chi-Square Goodness of Fit Test"
-msgstr ""
+msgstr "ჩატევის შემოწმების ხიკვადრატის სიკეთე"
 
 #: src/backend/statistics/HypothesisTest.cpp:416
 #, kde-format
 msgid "One-Way ANOVA with Repeated Measures Test"
-msgstr ""
+msgstr "ერთმხრივი ANOVA გამეორებული გაზომვის შემოწმებით"
 
 #: src/backend/statistics/HypothesisTest.cpp:418
 #, kde-format
 msgid "Mann-Kendall Test"
-msgstr ""
+msgstr "მან-კენდალის შემოწმება"
 
 #: src/backend/statistics/HypothesisTest.cpp:420
 #, kde-format
 msgid "Wald-Wolfowitz Runs Test"
-msgstr ""
+msgstr "ვოლდ-ვოლფოვიცი უშვებს შემოწმებას"
 
 #: src/backend/statistics/HypothesisTest.cpp:422
 #, kde-format
 msgid "Ramirez-Runger Runs Test"
-msgstr ""
+msgstr "რამირეს-რუნგერი უშვებს ტესტს"
 
 #: src/backend/statistics/HypothesisTest.cpp:597
 #, kde-format
 msgid "<b>Reject the null hypothesis.</b>"
-msgstr ""
+msgstr "<b>ნულოვანი ჰიპოთეზის უარყოფა.</b>"
 
 #: src/backend/statistics/HypothesisTest.cpp:601
 #, kde-format
 msgid "<b>Fail to reject the null hypothesis.</b>"
-msgstr ""
+msgstr "<b>ნულოვანი ჰიპოთეზის უარყოფა ჩავარდა.</b>"
 
 #: src/backend/statistics/HypothesisTest.cpp:605
 #, kde-format
 msgid "N/A"
-msgstr ""
+msgstr "ა/მ"
 
 #: src/backend/statistics/HypothesisTest.cpp:609
-#, fuzzy, kde-format
-#| msgid "Device not available."
+#, kde-format
 msgid "Test result is not available."
-msgstr "მოწყობილობა ხელმისაწვდომი არაა."
+msgstr "შემოწმების შედეგი ხელმისაწვდომი არაა."
 
 #: src/backend/statistics/HypothesisTest.cpp:613
 #, kde-format
 msgid "Two columns are required for this test."
-msgstr ""
+msgstr "ამ შემოწმებისთვის აუცილებელია ორი სვეტი."
 
 #: src/backend/statistics/HypothesisTest.cpp:617
 #, kde-format
 msgid "At least two columns are required."
-msgstr ""
+msgstr "საჭიროა, სულ ცოტა ორი სვეტი."
 
 #: src/backend/statistics/HypothesisTest.cpp:621
 #, kde-format
@@ -8379,71 +8338,63 @@ msgstr ""
 #: src/backend/statistics/HypothesisTest.cpp:625
 #, kde-format
 msgid "The size of each sample must be equal."
-msgstr ""
+msgstr "თითოეული სინჯის ზომა ტოლი უნდა იყოს."
 
 #: src/backend/statistics/HypothesisTest.cpp:629
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:82
-#, fuzzy, kde-format
-#| msgid "StandardDeviation"
+#, kde-format
 msgid "Standard Deviation"
-msgstr "სტანდარტული აცდენა"
+msgstr "სტანდარტული გადახრა"
 
 #: src/backend/statistics/HypothesisTest.cpp:644
 #, kde-format
 msgid "Null Hypothesis"
-msgstr ""
+msgstr "ნულოვანი ჰიპოთეზა"
 
 #: src/backend/statistics/HypothesisTest.cpp:645
 #, kde-format
 msgid "Alternate Hypothesis"
-msgstr ""
+msgstr "ალტერნატიული ჰიპოთეზა"
 
 #: src/backend/statistics/HypothesisTest.cpp:647
-#, fuzzy, kde-format
-#| msgid "t Statistic"
+#, kde-format
 msgid "Descriptive Statistics"
-msgstr "t-სტატისტიკა"
+msgstr "აღწერითი სტატისტიკა"
 
 #: src/backend/statistics/HypothesisTest.cpp:648
-#, fuzzy, kde-format
-#| msgid "t Statistic"
+#, kde-format
 msgid "Test Statistics"
-msgstr "t-სტატისტიკა"
+msgstr "შემოწმების სტატისტიკა"
 
 #: src/backend/statistics/HypothesisTest.cpp:648
 #, kde-format
 msgid "Significance Level"
-msgstr ""
+msgstr "მნიშვნელობის დონე"
 
 #: src/backend/statistics/HypothesisTest.cpp:649
-#, fuzzy, kde-format
-#| msgid "Value"
+#, kde-format
 msgid "p-Value"
-msgstr "მნიშვნელობა"
+msgstr "p-მნიშვნელობა"
 
 #: src/backend/statistics/HypothesisTest.cpp:652
-#, fuzzy, kde-format
-#| msgid "Degrees of Freedom"
+#, kde-format
 msgid "Degrees of Freedom Between Groups"
-msgstr "თავისუფლების ხარისხები"
+msgstr "თავისუფლების ხარისხი ჯგუფებს შორის"
 
 #: src/backend/statistics/HypothesisTest.cpp:653
-#, fuzzy, kde-format
-#| msgid "Degrees of Freedom"
+#, kde-format
 msgid "Degrees of Freedom Within Groups"
-msgstr "თავისუფლების ხარისხები"
+msgstr "თავისუფლების ხარისხი ჯგუფებში"
 
 #: src/backend/statistics/HypothesisTest.cpp:655
-#, fuzzy, kde-format
-#| msgid "Degrees of Freedom"
+#, kde-format
 msgid "Degrees of Freedom Treatment"
-msgstr "თავისუფლების ხარისხები"
+msgstr "თავისუფლების ხარისხის დამუშავება"
 
 #: src/backend/statistics/HypothesisTest.cpp:656
-#, fuzzy, kde-format
-#| msgid "Degrees of Freedom"
+#, kde-format
 msgid "Degrees of Freedom Residuals"
-msgstr "თავისუფლების ხარისხები"
+msgstr "თავისუფლების ხარისხის ნარჩენები"
 
 #. i18n: ectx: property (text), item, widget (QTableWidget, twLog)
 #: src/backend/statistics/HypothesisTest.cpp:659
@@ -8454,268 +8405,243 @@ msgid "Degrees of Freedom"
 msgstr "თავისუფლების ხარისხები"
 
 #: src/backend/statistics/HypothesisTest.cpp:659
-#, fuzzy, kde-format
-#| msgid "Degrees of Freedom"
+#, kde-format
 msgid "Effective Degrees of Freedom"
-msgstr "თავისუფლების ხარისხები"
+msgstr "ეფექტური თავისუფლების ხარისხები"
 
 #: src/backend/statistics/HypothesisTest.cpp:666
 #: src/backend/statistics/HypothesisTest.cpp:670
 #: src/backend/statistics/HypothesisTest.cpp:673
 #: src/backend/statistics/HypothesisTest.cpp:675
-#, fuzzy, kde-format
-#| msgid "Value"
+#, kde-format
 msgid "t-Value"
-msgstr "მნიშვნელობა"
+msgstr "t-მნიშვნელობა"
 
 #: src/backend/statistics/HypothesisTest.cpp:666
-#, fuzzy, kde-format
-#| msgid "Test"
+#, kde-format
 msgid "Test Mean"
-msgstr "შემოწმება"
+msgstr "შემოწმების საშუალო"
 
 #: src/backend/statistics/HypothesisTest.cpp:667
 #: src/backend/statistics/HypothesisTest.cpp:671
 #: src/backend/statistics/HypothesisTest.cpp:673
 #: src/backend/statistics/HypothesisTest.cpp:675
-#, fuzzy, kde-format
-#| msgid "Difference"
+#, kde-format
 msgid "Mean Difference"
-msgstr "სხვაობა"
+msgstr "საშუალო სხვაობა"
 
 #: src/backend/statistics/HypothesisTest.cpp:670
-#, fuzzy, kde-format
-#| msgid "Variance"
+#, kde-format
 msgid "Pooled Variance"
-msgstr "დისპერსია"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:671
 #: src/backend/statistics/HypothesisTest.cpp:676
 #, kde-format
 msgid "Mean Difference Standard Error"
-msgstr ""
+msgstr "საშუალო სხვაობის სტანდარტული გადახრა"
 
 #: src/backend/statistics/HypothesisTest.cpp:678
 #: src/backend/statistics/HypothesisTest.cpp:684
-#, fuzzy, kde-format
-#| msgid "Statistics"
+#, kde-format
 msgid "F-Statistic"
-msgstr "სტატისტიკა"
+msgstr "F-სტატისტიკა"
 
 #: src/backend/statistics/HypothesisTest.cpp:678
-#, fuzzy, kde-format
-#| msgid "Sum of squared residuals"
+#, kde-format
 msgid "Sum of Squares Between Groups"
-msgstr "ნაშთის კვადრატები ჯამი"
+msgstr "კვადრატები ჯამი ჯგუფებს შორის"
 
 #: src/backend/statistics/HypothesisTest.cpp:679
-#, fuzzy, kde-format
-#| msgid "Sum of squared residuals"
+#, kde-format
 msgid "Sum of Squares Within Groups"
-msgstr "ნაშთის კვადრატები ჯამი"
+msgstr "კვადრატები ჯამი ჯგუფებში"
 
 #: src/backend/statistics/HypothesisTest.cpp:680
 #, kde-format
 msgid "Mean Squares Between Groups"
-msgstr ""
+msgstr "საშუალო კვადრატები ჯგუფებს შორის"
 
 #: src/backend/statistics/HypothesisTest.cpp:681
 #, kde-format
 msgid "Mean Squares Within Groups"
-msgstr ""
+msgstr "საშუალო კვადრატები ჯგუფებში"
 
 #: src/backend/statistics/HypothesisTest.cpp:684
-#, fuzzy, kde-format
-#| msgid "Sum of squared residuals"
+#, kde-format
 msgid "Sum of Squares Treatment"
-msgstr "ნაშთის კვადრატები ჯამი"
+msgstr "კვადრატები ჯამის დამუშავება"
 
 #: src/backend/statistics/HypothesisTest.cpp:685
-#, fuzzy, kde-format
-#| msgid "Sum of squared residuals"
+#, kde-format
 msgid "Sum of Squares Residuals"
-msgstr "ნაშთის კვადრატები ჯამი"
+msgstr "კვადრატების ნაშთების ჯამი"
 
 #: src/backend/statistics/HypothesisTest.cpp:686
 #, kde-format
 msgid "Sum of Squares Within Subjects"
-msgstr ""
+msgstr "კვადრატების ჯამი სუბიექტებს შორის"
 
 #: src/backend/statistics/HypothesisTest.cpp:687
 #, kde-format
 msgid "Mean Squares Treatment"
-msgstr ""
+msgstr "საშუალო კვადრატების დამუშავება"
 
 #: src/backend/statistics/HypothesisTest.cpp:687
-#, fuzzy, kde-format
-#| msgid "Sum of squared residuals"
+#, kde-format
 msgid "Mean Squares Residuals"
-msgstr "ნაშთის კვადრატები ჯამი"
+msgstr "საშუალო კვადრატების ნაშთი"
 
 #: src/backend/statistics/HypothesisTest.cpp:689
-#, fuzzy, kde-format
-#| msgid "Up"
+#, kde-format
 msgid "U"
-msgstr "მაღლა"
+msgstr "U"
 
 #: src/backend/statistics/HypothesisTest.cpp:689
 #: src/backend/statistics/HypothesisTest.cpp:693
 #: src/backend/statistics/HypothesisTest.cpp:713
 #: src/backend/statistics/HypothesisTest.cpp:716
-#, fuzzy, kde-format
-#| msgid "Value"
+#, kde-format
 msgid "z-Value"
-msgstr "მნიშვნელობა"
+msgstr "z-მნიშვნელობა"
 
 #: src/backend/statistics/HypothesisTest.cpp:690
 #, kde-format
 msgid "Rank Sum 1"
-msgstr ""
+msgstr "რანგის ჯამი 1"
 
 #: src/backend/statistics/HypothesisTest.cpp:690
-#, fuzzy, kde-format
-#| msgid "Mean = 0"
+#, kde-format
 msgid "Mean Rank 1"
-msgstr "საშუალო = 0"
+msgstr "საშუალო რანგი 1"
 
 #: src/backend/statistics/HypothesisTest.cpp:691
 #, kde-format
 msgid "Rank Sum 2"
-msgstr ""
+msgstr "რანგის ჯამი 2"
 
 #: src/backend/statistics/HypothesisTest.cpp:691
-#, fuzzy, kde-format
-#| msgid "Mean = 0"
+#, kde-format
 msgid "Mean Rank 2"
-msgstr "საშუალო = 0"
+msgstr "საშუალო რანგი 2"
 
 #: src/backend/statistics/HypothesisTest.cpp:693
 #, kde-format
 msgid "W"
-msgstr ""
+msgstr "ვტ"
 
 #: src/backend/statistics/HypothesisTest.cpp:694
 #, kde-format
 msgid "Positive Rank Sum"
-msgstr ""
+msgstr "დადებითი რანგის ჯამი"
 
 #: src/backend/statistics/HypothesisTest.cpp:694
-#, fuzzy, kde-format
-#| msgid "Positive Lookahead"
+#, kde-format
 msgid "Positive Rank Mean"
-msgstr "დადებითი წინმჭვრეტელი"
+msgstr "დადებითი რანგის საშუალო"
 
 #: src/backend/statistics/HypothesisTest.cpp:695
 #, kde-format
 msgid "Positive Rank Count"
-msgstr ""
+msgstr "დადებითი რანგების რაოდენობა"
 
 #: src/backend/statistics/HypothesisTest.cpp:695
-#, fuzzy, kde-format
-#| msgid "Negative Binomial"
+#, kde-format
 msgid "Negative Rank Sum"
-msgstr "უარყოფითი ბინომური"
+msgstr "უარყოფითი რანგების ჯამი"
 
 #: src/backend/statistics/HypothesisTest.cpp:696
-#, fuzzy, kde-format
-#| msgid "Negative lookahead"
+#, kde-format
 msgid "Negative Rank Mean"
-msgstr "უარყოფითი წინმჭვრეტელი"
+msgstr "უარყოფითი რანგის საშუალო"
 
 #: src/backend/statistics/HypothesisTest.cpp:696
-#, fuzzy, kde-format
-#| msgid "Nonnegative square root"
+#, kde-format
 msgid "Negative Rank Count"
-msgstr "არაუარყოფითი კვადრატული ფესვი"
+msgstr "უარყოფითი რანგების რაოდენობა"
 
 #: src/backend/statistics/HypothesisTest.cpp:697
-#, fuzzy, kde-format
-#| msgid "Bin Count:"
+#, kde-format
 msgid "Tie Count"
-msgstr "ინტერვალების რაოდენობა:"
+msgstr "ფრეების რაოდენობა"
 
 #: src/backend/statistics/HypothesisTest.cpp:699
 #: src/backend/statistics/HypothesisTest.cpp:707
 #, kde-format
 msgid "H"
-msgstr ""
+msgstr "სიგ"
 
 #: src/backend/statistics/HypothesisTest.cpp:701
-#, fuzzy, kde-format
-#| msgid "Qt"
+#, kde-format
 msgid "Q"
-msgstr "Qt"
+msgstr "Q"
 
 #: src/backend/statistics/HypothesisTest.cpp:703
 #: src/backend/statistics/HypothesisTest.cpp:705
 #, kde-format
 msgid "Chi2"
-msgstr ""
+msgstr "ხიკვადრატი"
 
 #: src/backend/statistics/HypothesisTest.cpp:707
-#, fuzzy, kde-format
-#| msgid "Sheet count: %1"
+#, kde-format
 msgid "Event Count 1"
-msgstr "ფურცლების რაოდენობა: %1"
+msgstr "მოვლენების რაოდენობა 1"
 
 #: src/backend/statistics/HypothesisTest.cpp:708
 #, kde-format
 msgid "Censored Count 1"
-msgstr ""
+msgstr "დაცენზორებული რაოდენობა 1"
 
 #: src/backend/statistics/HypothesisTest.cpp:708
 #, kde-format
 msgid "Total Count 1"
-msgstr ""
+msgstr "სულ რაოდენობა 1"
 
 #: src/backend/statistics/HypothesisTest.cpp:709
-#, fuzzy, kde-format
-#| msgid "Set Column As"
+#, kde-format
 msgid "Event Count 2"
-msgstr "სვეტის დაყენება, როგორც"
+msgstr "მოვლენების რაოდენობა 2"
 
 #: src/backend/statistics/HypothesisTest.cpp:709
 #, kde-format
 msgid "Censored Count 2"
-msgstr ""
+msgstr "დაცენზორებული რაოდენობა 2"
 
 #: src/backend/statistics/HypothesisTest.cpp:710
 #, kde-format
 msgid "Total Count 2"
-msgstr ""
+msgstr "სულ რაოდენობა 2"
 
 #: src/backend/statistics/HypothesisTest.cpp:712
 #, kde-format
 msgid "S"
-msgstr ""
+msgstr "შაბ"
 
 #: src/backend/statistics/HypothesisTest.cpp:712
 #, kde-format
 msgid "Kendall's Tau"
-msgstr ""
+msgstr "კენდალის ტაუ"
 
 #: src/backend/statistics/HypothesisTest.cpp:713
 #, kde-format
 msgid "Sen's Slope"
-msgstr ""
+msgstr "სენის დახრა"
 
 #: src/backend/statistics/HypothesisTest.cpp:714
 #: src/backend/statistics/HypothesisTest.cpp:717
-#, fuzzy, kde-format
-#| msgid "Sample Size:"
+#, kde-format
 msgid "Sample Size"
-msgstr "მაგალითის ზომა:"
+msgstr "სემპლის ზომა"
 
 #: src/backend/statistics/HypothesisTest.cpp:716
-#, fuzzy, kde-format
-#| msgid "Number of points:"
+#, kde-format
 msgid "Number of Runs"
-msgstr "წერტილების რაოდენობა:"
+msgstr "გაშვებების რაოდენობა"
 
 #: src/backend/statistics/HypothesisTest.cpp:720
 #, kde-format
 msgid "Stability Ratio"
-msgstr ""
+msgstr "სტაბილურობის კოეფიციენტი"
 
 #: src/backend/statistics/HypothesisTest.cpp:720
 #, kde-format
@@ -8723,16 +8649,14 @@ msgid "Average Successive Difference"
 msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:723
-#, fuzzy, kde-format
-#| msgid "Statistical Plots"
+#, kde-format
 msgid "Statistical Conclusion"
-msgstr "სტატისტიკური გრაფიკები"
+msgstr "სტატისტიკური დასკვნა"
 
 #: src/backend/statistics/HypothesisTest.cpp:735
-#, fuzzy, kde-format
-#| msgid "No variable selected."
+#, kde-format
 msgid "No variable columns provided."
-msgstr "ცვლადი არჩეული არაა."
+msgstr "ცვლადის სვეტები მითითებული არაა."
 
 #: src/backend/statistics/HypothesisTest.cpp:1025
 #, kde-format
@@ -8740,6 +8664,8 @@ msgid ""
 "At the significance level %1, the population mean is significantly different "
 "from %2. %3"
 msgstr ""
+"მნიშვნელობის დონეზე %1 პოპულაციის საშუალო მნიშვნელოვნად განსხვავდება %2-"
+"ისგან. %3"
 
 #: src/backend/statistics/HypothesisTest.cpp:1030
 #, kde-format
@@ -8747,6 +8673,8 @@ msgid ""
 "At the significance level %1, the population mean is not significantly "
 "different from %2. %3"
 msgstr ""
+"მნიშვნელობის დონეზე %1 პოპულაციის საშუალო მნიშვნელოვნად განსხვავდება %2-"
+"სგან. %3"
 
 #: src/backend/statistics/HypothesisTest.cpp:1115
 #: src/backend/statistics/HypothesisTest.cpp:1183
@@ -8755,6 +8683,7 @@ msgid ""
 "At the significance level %1, the population means are significantly "
 "different. %2"
 msgstr ""
+"მნიშვნელობის დონეზე %1 პოპულაციის საშუალოები მნიშვნელოვნად განსხვავდება. %2"
 
 #: src/backend/statistics/HypothesisTest.cpp:1118
 #: src/backend/statistics/HypothesisTest.cpp:1186
@@ -8763,6 +8692,7 @@ msgid ""
 "At the significance level %1, the population means are not significantly "
 "different. %2"
 msgstr ""
+"მნიშვნელობის დონეზე %1 პოპულაციის საშუალოები მნიშვნელოვნად განსხვავდება. %2"
 
 #: src/backend/statistics/HypothesisTest.cpp:1237
 #: src/backend/statistics/HypothesisTest.cpp:1298
@@ -8771,6 +8701,8 @@ msgid ""
 "At the significance level %1, at least one group mean is significantly "
 "different. %2"
 msgstr ""
+"მნიშვნელობის დონეზე %1 სულ ცოტა 1 ჯგუფის საშუალო მნიშვნელოვნად განსხვავდება. "
+"%2"
 
 #: src/backend/statistics/HypothesisTest.cpp:1239
 #: src/backend/statistics/HypothesisTest.cpp:1300
@@ -8779,6 +8711,7 @@ msgid ""
 "At the significance level %1, no significant difference between group means. "
 "%2"
 msgstr ""
+"მნიშვნელობის დონეზე %1 ჯგუფის საშუალოები მნიშვნელოვნად არ განსხვავდება. %2"
 
 #: src/backend/statistics/HypothesisTest.cpp:1357
 #: src/backend/statistics/HypothesisTest.cpp:1415
@@ -8788,6 +8721,8 @@ msgid ""
 "At the significance level %1, at least one group distribution is "
 "significantly different. %2"
 msgstr ""
+"მნიშვნელობის დონეზე %1 სულ ცოტა 1 ჯგუფის განაწილება მნიშვნელოვნად "
+"განსხვავდება. %2"
 
 #: src/backend/statistics/HypothesisTest.cpp:1360
 #: src/backend/statistics/HypothesisTest.cpp:1418
@@ -8797,6 +8732,7 @@ msgid ""
 "At the significance level %1, no significant difference between group "
 "distributions. %2"
 msgstr ""
+"მნიშვნელობის დონეზე %1 ჯგუფების განაწილება მნიშვნელოვნად არ განსხვავდება. %2"
 
 #: src/backend/statistics/HypothesisTest.cpp:1537
 #, kde-format
@@ -8804,18 +8740,19 @@ msgid ""
 "At the significance level %1, at least one group is significantly different. "
 "%2"
 msgstr ""
+"მნიშვნელობის დონეზე %1 სულ ცოტა, 1 ჯგუფი მნიშვნელოვნად განსხვავდება. %2"
 
 #: src/backend/statistics/HypothesisTest.cpp:1539
 #, kde-format
 msgid ""
 "At the significance level %1, no significant difference between groups. %2"
-msgstr ""
+msgstr "მნიშვნელობის დონეზე %1 ჯგუფები მნიშვნელოვნად არ განსხვავდება. %2"
 
 #: src/backend/statistics/HypothesisTest.cpp:1565
 #: src/backend/statistics/HypothesisTest.cpp:1632
 #, kde-format
 msgid "Column '%1' must be of integer type."
-msgstr ""
+msgstr "სვეტი '%1' მთელი რიცხვის ტიპის უნდა იყოს."
 
 #: src/backend/statistics/HypothesisTest.cpp:1603
 #, kde-format
@@ -8823,6 +8760,8 @@ msgid ""
 "At the significance level %1, the observed frequencies do not follow the "
 "expected frequency distribution. %2"
 msgstr ""
+"მნიშვნელობის დონეზე %1 დაკვირვებული სიხშირეები არ მისდევენ სიხშირის "
+"განაწილებას. %2"
 
 #: src/backend/statistics/HypothesisTest.cpp:1607
 #, kde-format
@@ -8830,82 +8769,85 @@ msgid ""
 "At the significance level %1, the observed frequencies follow the expected "
 "frequency distribution. %2"
 msgstr ""
+"მნიშვნელობის დონეზე %1 დაკვირვებული სიხშირეები არ მისდევენ სიხშირის "
+"განაწილებას. %2"
 
 #: src/backend/statistics/HypothesisTest.cpp:1652
 #, kde-format
 msgid "The size of each column in the contingency table must be equal."
-msgstr ""
+msgstr "გაუთვალისწინებელ ცხრილში თითოეული სვეტის ზომა ტოლი უნდა იყოს."
 
 #: src/backend/statistics/HypothesisTest.cpp:1668
 #, kde-format
 msgid ""
 "At the significance level %1, both categorical variables are dependent. %2"
-msgstr ""
+msgstr "მნიშვნელობის დონეზე %1 ორივე კატეგორიული ცვლადი დამოკიდებულია. %2"
 
 #: src/backend/statistics/HypothesisTest.cpp:1670
 #, kde-format
 msgid ""
 "At the significance level %1, both categorical variables are independent. %2"
-msgstr ""
+msgstr "მნიშვნელობის დონეზე %1 ორივე კატეგორიული ცვლადი დამოკიდებულია.%2"
 
 #: src/backend/statistics/HypothesisTest.cpp:1688
 #, kde-format
 msgid "Three columns are required."
-msgstr ""
+msgstr "აუცილებელია სამი სვეტი."
 
 #: src/backend/statistics/HypothesisTest.cpp:1697
 #, kde-format
 msgid "Status column should be of integer type."
-msgstr ""
+msgstr "სტატუსის სვეტი მთელი რიცხვის ტიპის უნდა იყოს."
 
 #: src/backend/statistics/HypothesisTest.cpp:1702
 #, kde-format
 msgid "Group column should be of integer type."
-msgstr ""
+msgstr "ჯგუფის სვეტი მთელი რიცხვის ტიპის უნდა იყოს."
 
 #: src/backend/statistics/HypothesisTest.cpp:1707
 #, kde-format
 msgid "Time, Status and Group columns should have equal size."
-msgstr ""
+msgstr "დროის, სტატუსის და ჯგუფის სვეტებს ტოლი ზომა უნდა ჰქონდეთ."
 
 #: src/backend/statistics/HypothesisTest.cpp:1726
 #, kde-format
 msgid "Status column values must be either 0 or 1."
-msgstr ""
+msgstr "სტატუსის სვეტის მნიშვნელობები უნდა იყოს 0, ან 1."
 
 #: src/backend/statistics/HypothesisTest.cpp:1731
 #, kde-format
 msgid "Group column values must be either 0 or 1."
-msgstr ""
+msgstr "ჯგუფის სვეტის მნიშვნელობები უნდა იყოს 0, ან 1."
 
 #: src/backend/statistics/HypothesisTest.cpp:1747
 #, kde-format
 msgid "Time, Status and Group columns should have equal number of values."
 msgstr ""
+"დროის, სტატუსის და ჯგუფის სვეტებს ტოლი რაოდენობის მნიშვნელობები უნდა ჰქონდეთ."
 
 #: src/backend/statistics/HypothesisTest.cpp:1755
 #, kde-format
 msgid "Group 1 requires at least %1 samples."
-msgstr ""
+msgstr "ჯგუფს 1, სულ ცოტა, %1 სინჯი სჭირდება."
 
 #: src/backend/statistics/HypothesisTest.cpp:1760
 #, kde-format
 msgid "Group 2 requires at least %1 samples."
-msgstr ""
+msgstr "ჯგუფს 2, სულ ცოტა, %1 სინჯი სჭირდება."
 
 #: src/backend/statistics/HypothesisTest.cpp:1770
 #, kde-format
 msgid ""
 "At the significance level %1, the survival curves are significantly "
 "different. %2"
-msgstr ""
+msgstr "მნიშვნელობის დონეზე %1 გადარჩენის რკალები საკმაოდ განსხვავდება. %2"
 
 #: src/backend/statistics/HypothesisTest.cpp:1773
 #, kde-format
 msgid ""
 "At the significance level %1, no significant difference between survival "
 "curves. %2"
-msgstr ""
+msgstr "მნიშვნელობის დონეზე %1 გადარჩენის რკალები არ განსხვავდება. %2"
 
 #: src/backend/statistics/HypothesisTest.cpp:1813
 #, kde-format
@@ -8913,6 +8855,8 @@ msgid ""
 "At the significance level %1, there is a significant monotonic trend in the "
 "data. %2"
 msgstr ""
+"მნიშვნელობის დონეზე %1 მონაცემებში არსებობს მნიშვნელოვანი მონოტონური "
+"ტენდენცია. %2"
 
 #: src/backend/statistics/HypothesisTest.cpp:1815
 #, kde-format
@@ -8920,6 +8864,8 @@ msgid ""
 "At the significance level %1, there is a significant positive monotonic "
 "trend. %2"
 msgstr ""
+"მნიშვნელობის დონეზე %1 მნიშვნელოვანი დადებითი მონოტონური ტენდენცია არსებობს. "
+"%2"
 
 #: src/backend/statistics/HypothesisTest.cpp:1817
 #, kde-format
@@ -8927,17 +8873,20 @@ msgid ""
 "At the significance level %1, there is a significant negative monotonic "
 "trend. %2"
 msgstr ""
+"მნიშვნელობის დონეზე %1 მნიშვნელოვანი დადებითი უარყოფითი ტენდენცია არსებობს. "
+"%2"
 
 #: src/backend/statistics/HypothesisTest.cpp:1819
 #, kde-format
 msgid ""
 "At the significance level %1, no significant monotonic trend detected. %2"
 msgstr ""
+"მნიშვნელობის დონეზე %1 მნიშვნელოვანი მონოტონური ტენდენცია დადგენილი არაა. %2"
 
 #: src/backend/statistics/HypothesisTest.cpp:1855
 #, kde-format
 msgid "At the significance level %1, the data are not randomly distributed. %2"
-msgstr ""
+msgstr "მნიშვნელობის დონეზე %1 მონაცემები შემთხვევით განაწილებული არაა. %2"
 
 #: src/backend/statistics/HypothesisTest.cpp:1857
 #, kde-format
@@ -8945,6 +8894,8 @@ msgid ""
 "At the significance level %1, the data show clustering or trend (too few "
 "runs). %2"
 msgstr ""
+"მნიშვნელობის დონეზე %1 მონაცემები აჩვენებს ნაკრებებს, ან ტენდენციას "
+"(მეტისმეტად ცოტა გავლა). %2"
 
 #: src/backend/statistics/HypothesisTest.cpp:1860
 #, kde-format
@@ -8952,18 +8903,21 @@ msgid ""
 "At the significance level %1, the data show oscillation or over-control (too "
 "many runs). %2"
 msgstr ""
+"მნიშვნელობის დონეზე %1 პროცესი აჩვენებს მეტისმეტად ბევრ ცვლილებას "
+"(მეტისმეტად ბევრი გავლა). %2"
 
 #: src/backend/statistics/HypothesisTest.cpp:1862
 #, kde-format
 msgid ""
 "At the significance level %1, the data appear to be randomly distributed. %2"
 msgstr ""
+"მნიშვნელობის დონეზე %1 მონაცემები, როგორც ჩანს, შემთხვევითაა განაწილებული. %2"
 
 #: src/backend/statistics/HypothesisTest.cpp:1896
 #, kde-format
 msgid ""
 "At the significance level %1, the process is unstable (non-homogeneous). %2"
-msgstr ""
+msgstr "მნიშვნელობის დონეზე %1 პროცესი არასტაბილურია (არაერთგვაროვანია). %2"
 
 #: src/backend/statistics/HypothesisTest.cpp:1898
 #, kde-format
@@ -8971,6 +8925,8 @@ msgid ""
 "At the significance level %1, the process shows oscillation or over-control. "
 "%2"
 msgstr ""
+"მნიშვნელობის დონეზე %1 პროცესი აჩვენებს მეტისმეტად ბევრ ცვლილებას, ან ზედმეტ "
+"კონტროლს. %2"
 
 #: src/backend/statistics/HypothesisTest.cpp:1900
 #, kde-format
@@ -8978,6 +8934,8 @@ msgid ""
 "At the significance level %1, the process shows clustering, shifting, or "
 "trends. %2"
 msgstr ""
+"მნიშვნელობის დონეზე %1 პროცესი აჩვენებს ნაკრებებს, წანაცვლებას, ან "
+"ტენდენციებს. %2"
 
 #: src/backend/statistics/HypothesisTest.cpp:1902
 #, kde-format
@@ -8985,6 +8943,7 @@ msgid ""
 "At the significance level %1, the process appears to be stable "
 "(homogeneous). %2"
 msgstr ""
+"მნიშვნელობის დონეზე %1 პროცესი, როგორც ჩანს, სტაბილურია (ერთგვაროვანი). %2"
 
 #: src/backend/statistics/HypothesisTest.cpp:1996
 #: src/frontend/dockwidgets/XYEquationCurveDock.cpp:153
@@ -8993,24 +8952,22 @@ msgid "Parametric"
 msgstr "პარამეტრული"
 
 #: src/backend/statistics/HypothesisTest.cpp:2026
-#, fuzzy, kde-format
-#| msgid "Parametric"
+#, kde-format
 msgid "Non-Parametric"
-msgstr "პარამეტრული"
+msgstr "არაპარამეტრული"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:102
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:871
-#, fuzzy, kde-format
-#| msgid "Results:"
+#, kde-format
 msgid "Result"
-msgstr "შედეგები:"
+msgstr "შედეგი"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:111
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:146
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:171
 #, kde-format
 msgid "Trend"
-msgstr ""
+msgstr "ტრენდი"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:117
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:153
@@ -9020,7 +8977,7 @@ msgstr ""
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:727
 #, kde-format
 msgid "Seasonal"
-msgstr ""
+msgstr "სეზონური"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:123
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:160
@@ -9028,7 +8985,7 @@ msgstr ""
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:753
 #, kde-format
 msgid "Residual"
-msgstr ""
+msgstr "ნაშთი"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:128
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:876
@@ -9041,34 +8998,29 @@ msgstr "სამუშაო ფურცელი"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:139
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:167
-#, fuzzy, kde-format
-#| msgid "Original Size"
+#, kde-format
 msgid "Original"
-msgstr "საწყისი ზომა"
+msgstr "ორიგინალი"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:143
-#, fuzzy, kde-format
-#| msgid "Original Image"
+#, kde-format
 msgid "Original Data"
-msgstr "საწყისი გამოსახულება"
+msgstr "ორიგინალური მონაცემები"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:149
-#, fuzzy, kde-format
-#| msgid "Components:"
+#, kde-format
 msgid "Trend Component"
-msgstr "კომპონენტები:"
+msgstr "ტრენდის კომპონენტი"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:156
-#, fuzzy, kde-format
-#| msgid "Components:"
+#, kde-format
 msgid "Seasonal Component"
-msgstr "კომპონენტები:"
+msgstr "სეზონური კომპონენტი"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:163
-#, fuzzy, kde-format
-#| msgid "Components:"
+#, kde-format
 msgid "Residual Component"
-msgstr "კომპონენტები:"
+msgstr "ნაშთი კომპონენტი"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:281
 #: src/backend/worksheet/plots/cartesian/XYCurve.cpp:543
@@ -9083,152 +9035,134 @@ msgid "%1: y-data source changed"
 msgstr "%1: Y-მონაცემების წყარო შეიცვალა"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:305
-#, fuzzy, kde-format
-#| msgid "%1: set author"
+#, kde-format
 msgid "%1: set method"
-msgstr "%1 ავტორის დაყენება"
+msgstr "%1: მეთოდის დაყენება"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:313
-#, fuzzy, kde-format
-#| msgid "%1: set error bar size"
+#, kde-format
 msgid "%1: set period for STL"
-msgstr "%1: შეცდომის ზოლის ზომის დაყენება"
+msgstr "%1: პერიოდის დაყენება STL-ისთვის"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:319
-#, fuzzy, kde-format
-#| msgid "%1: set whiskers range parameter"
+#, kde-format
 msgid "%1: set robust parameter for STL"
-msgstr "%1: ულვაშის დიაპაზონის პარამეტრის დაყენება"
+msgstr "%1: სიძლიერის პარამეტრის დაყენება STL-ისთვის"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:325
-#, fuzzy, kde-format
-#| msgid "%1: set axis scaling factor"
+#, kde-format
 msgid "%1: set seasonal length for STL"
-msgstr "%1 ღერძის მასშტაბირების ფაქტორის დაყენება"
+msgstr "%1: სეზონური სიგრძის დაყენება STL-ისთვის"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:331
-#, fuzzy, kde-format
-#| msgid "%1: set text font"
+#, kde-format
 msgid "%1: set trend length for STL"
-msgstr "%1: ტექსტის ფონტის დაყენება"
+msgstr "%1: ტრენდის სიგრძის დაყენება STL-ისთვის"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:337
 #, kde-format
 msgid "%1: set trend auto-length for STL"
-msgstr ""
+msgstr "%1: ტრენდის ავტოსიგრძის დაყენება STL-ისთვის"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:343
-#, fuzzy, kde-format
-#| msgid "%1: set major ticks length"
+#, kde-format
 msgid "%1: set low pass length for STL"
-msgstr "%1: ძირითადი გაყოფის სიგრძის დაყენება"
+msgstr "%1: დაბალი გავლის სიგრძის დაყენება STL-ისთვის"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:349
-#, fuzzy, kde-format
-#| msgid "%1: set labels datetime format"
+#, kde-format
 msgid "%1: set low pass auto-length for STL"
-msgstr "%1: ჭდის თარიღისა და დროის ფორმატის დაყენება"
+msgstr "%1: დაბალი გავლის ავტოსიგრძის დაყენება STL-ისთვის"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:355
 #, kde-format
 msgid "%1: set seasonal degree for STL"
-msgstr ""
+msgstr "%1: სეზონური გრადუსის დაყენება STL-ისთვის"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:361
 #, kde-format
 msgid "%1: set trend degree for STL"
-msgstr ""
+msgstr "%1: ტრენდის გრადუსის დაყენება STL-ისთვის"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:367
-#, fuzzy, kde-format
-#| msgid "%1: set labels datetime format"
+#, kde-format
 msgid "%1: set low pass degree for STL"
-msgstr "%1: ჭდის თარიღისა და დროის ფორმატის დაყენება"
+msgstr "%1: დაბალი გავლის დონის დაყენება STL-ისთვის"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:373
-#, fuzzy, kde-format
-#| msgid "%1: set heatmap format"
+#, kde-format
 msgid "%1: set seasonal jump for STL"
-msgstr "%1: heatmap-ის ფორმატის დაყენება"
+msgstr "%1: სეზონური გადასვლის დაყენება STL-ისთვის"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:379
-#, fuzzy, kde-format
-#| msgid "%1: set heatmap format"
+#, kde-format
 msgid "%1: set seasonal auto-jump for STL"
-msgstr "%1: heatmap-ის ფორმატის დაყენება"
+msgstr "%1: სეზონური ავტოგადასვლის დაყენება STL-ისთვის"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:385
-#, fuzzy, kde-format
-#| msgid "%1: set heatmap format"
+#, kde-format
 msgid "%1: set trend jump for STL"
-msgstr "%1: heatmap-ის ფორმატის დაყენება"
+msgstr "%1: ტრენდის გადასვლის დაყენება STL-ისთვის"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:391
-#, fuzzy, kde-format
-#| msgid "%1: set heatmap format"
+#, kde-format
 msgid "%1: set trend auto-jump for STL"
-msgstr "%1: heatmap-ის ფორმატის დაყენება"
+msgstr "%1: ტრენდის ავტოგადასვლის დაყენება STL-ისთვის"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:397
-#, fuzzy, kde-format
-#| msgid "%1: set labels format"
+#, kde-format
 msgid "%1: set low pass jump for STL"
-msgstr "%1: ჭდის ფორმატის დაყენება"
+msgstr "%1: დაბალი გავლის გადასვლის დაყენება STL-ისთვის"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:403
 #, kde-format
 msgid "%1: set low pass auto-jump for STL"
-msgstr ""
+msgstr "%1: დაბალი გავლის ავტოგადასვლის დაყენება STL-ისთვის"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:411
-#, fuzzy, kde-format
-#| msgid "%1: set labels format"
+#, kde-format
 msgid "%1: set periods for MSTL"
-msgstr "%1: ჭდის ფორმატის დაყენება"
+msgstr "%1: პერიოდების დაყენება MSTL-ისთვის"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:417
-#, fuzzy, kde-format
-#| msgid "%1: set heatmap format"
+#, kde-format
 msgid "%1: set Lambda for MSTL"
-msgstr "%1: heatmap-ის ფორმატის დაყენება"
+msgstr "%1: ლამბდას დაყენება MSTL-ისთვის"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:423
-#, fuzzy, kde-format
-#| msgid "%1: set orientation"
+#, kde-format
 msgid "%1: set iterations for MSTL"
-msgstr "%1: ორიენტაციის დაყენება"
+msgstr "%1: იტერაციების დაყენება MSTL-ისთვის"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:502
-#, fuzzy, kde-format
-#| msgid "No valid variable selected."
+#, kde-format
 msgid "No valid data provided."
-msgstr "სწორი ცვლადი არჩეული არაა."
+msgstr "მიწოდებული მონაცემები არასწორია."
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:527
 #, kde-format
 msgid "Seasonal Length must be odd and at least 3."
-msgstr ""
+msgstr "სეზონური სიგრძე უნდა იყოს კენტი და მინიმუმ 3."
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:532
 #, kde-format
 msgid "Trend Length must be odd and at least 3."
-msgstr ""
+msgstr "ტრენდის სიგრძე უნდა იყოს კენტი და მინიმუმ 3."
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:537
 #, kde-format
 msgid "Low-Pass Length must be odd and at least 3."
-msgstr ""
+msgstr "დაბალი გავლის სიგრძე უნდა იყოს კენტი და მინიმუმ 3."
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:584
-#, fuzzy, kde-format
-#| msgid "Initialization failed: %1"
+#, kde-format
 msgid "STL decomposition failed: %1"
-msgstr "ინიციალიზაცია ჩავარდა: %1"
+msgstr "STL-ის დაშლა ჩავარდა: %1"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:602
 #, kde-format
 msgid "No periods specified for MSTL."
-msgstr ""
+msgstr "MSTL-ისთვის პერიოდები მითითებული არაა."
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:608
 #, kde-format
@@ -9241,10 +9175,9 @@ msgid "Time-series has less than two periods."
 msgstr ""
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:618
-#, fuzzy, kde-format
-#| msgid "Iterations"
+#, kde-format
 msgid "Iterations must be > 0."
-msgstr "იტერაციები"
+msgstr "იტერაციები > 0 უნდა იყოს."
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:623
 #, kde-format
@@ -9259,17 +9192,17 @@ msgstr ""
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:652
 #, kde-format
 msgid "MSTL decomposition failed: %1"
-msgstr ""
+msgstr "MSTL-ის დაშლა ჩავარდა: %1"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:744
 #, kde-format
 msgid "Seasonal Component (Period: %1)"
-msgstr ""
+msgstr "სეზონური კომპონენტი (პერიოდი: %1)"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:745
 #, kde-format
 msgid "Seasonal, Period: %1"
-msgstr ""
+msgstr "სეზონური, პერიოდი: %1"
 
 #: src/backend/worksheet/Background.cpp:218
 #, kde-format
@@ -9893,10 +9826,9 @@ msgid "%1: set whiskers cap size"
 msgstr "%1: ულვაშის ბოლოს მარკერების ზომის დაყენება"
 
 #: src/backend/worksheet/plots/cartesian/BoxPlot.cpp:590
-#, fuzzy, kde-format
-#| msgid "%1: jitterring changed"
+#, kde-format
 msgid "%1: jittering changed"
-msgstr "%1: შემთხვევითი ხმაური შეიცვალა"
+msgstr "%1: რყევა შეიცვალა"
 
 #: src/backend/worksheet/plots/cartesian/BoxPlot.cpp:598
 #: src/backend/worksheet/plots/cartesian/Histogram.cpp:539
@@ -10027,16 +9959,14 @@ msgstr "მიმართვის დიაპაზონი"
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:479
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2506
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2528
-#, fuzzy, kde-format
-#| msgid "As Plot Area"
+#, kde-format
 msgid "Inset Plot Area"
-msgstr "როგორც დასახაზი ადგილი"
+msgstr "გრაფიკის არეს ჩასმა"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:480
-#, fuzzy, kde-format
-#| msgid "One Plot Area per Plot"
+#, kde-format
 msgid "Inset Plot Area with Data"
-msgstr "ერთი სახაზავი ადგილი თითოეული ნახაზისთვის"
+msgstr "მონაცემების მქონე ჩართული გრაფიკის ალაგი"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:499
 #: src/frontend/ActionsManager.cpp:891
@@ -10222,15 +10152,14 @@ msgstr "ქცევის გრაფიკის დამუშავებ�
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:687
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2043
-#, fuzzy, kde-format
-#| msgid "Pareto Plot"
+#, kde-format
 msgid "Pareto Chart"
-msgstr "პარეტოს ნახაზი"
+msgstr "პარეტოს დიაგრამა"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:699
 #, kde-format
 msgid "Piecewise Linear"
-msgstr ""
+msgstr "ნაწილობრივ წრფივი"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:707
 #, kde-format
@@ -10305,17 +10234,15 @@ msgid "Convolute/Deconvolute"
 msgstr "კონვოლუცია/დეკონვოლუცია"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:797
-#, fuzzy, kde-format
-#| msgid "Subtract Baseline"
+#, kde-format
 msgid "Correct Baseline"
-msgstr "საბაზისო ხაზის გამოკლება"
+msgstr "საბაზისო ხაზის გასწორება"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:801
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2243
-#, fuzzy, kde-format
-#| msgid "Simplification"
+#, kde-format
 msgid "Line Simplification"
-msgstr "გამარტივება"
+msgstr "ხაზის გამარტივება"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:829
 #, kde-format
@@ -10328,10 +10255,9 @@ msgid "No curves inside the plot area."
 msgstr "რკალების გარეშე გრაფიკის ალაგის შიგნით."
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:979
-#, fuzzy, kde-format
-#| msgid "%1: set scale"
+#, kde-format
 msgid "%1: auto scale"
-msgstr "%1: მასშტაბის დაყენება"
+msgstr "%1: ავტომასშტაბი"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1224
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1258
@@ -10366,10 +10292,9 @@ msgid "%1: change %2-range %3 auto scaling"
 msgstr "%1: %2-დიაპაზონის %3 ავტომასშტაბის შეცვლა"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1495
-#, fuzzy, kde-format
-#| msgid "%1: change %2-range %3 format"
+#, kde-format
 msgid "%1: change %2-range %3"
-msgstr "%1: %2 დიაპაზონის შეცვლა %3 ფორმატი"
+msgstr "%1: %2 დიაპაზონის შეცვლა %3"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1672
 #, kde-format
@@ -10413,10 +10338,9 @@ msgstr "%1: Cursor1 -ის ჩართვა"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1880
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1881
-#, fuzzy, kde-format
-#| msgid "%1: use plot's color"
+#, kde-format
 msgid "%1: set plot color mode"
-msgstr "%1: გრაფიკის ფერის გამოყენება"
+msgstr "%1: გრაფიკის ფერის რეჟიმის დაყენება"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1892
 #: src/backend/worksheet/Worksheet.cpp:892
@@ -10439,16 +10363,14 @@ msgstr "%1: თემის დაყენება"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1905
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1906
-#, fuzzy, kde-format
-#| msgid "%1: use plot's color"
+#, kde-format
 msgid "%1: set plot color map"
-msgstr "%1: გრაფიკის ფერის გამოყენება"
+msgstr "%1: გრაფიკის ფერის რუკის დაყენება"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1917
-#, fuzzy, kde-format
-#| msgid "%1: set axis offset"
+#, kde-format
 msgid "%1: set y-offset"
-msgstr "%1: ღერძის წანაცვლების დაყენება"
+msgstr "%1: y-ღერძის წანაცვლების დაყენება"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1925
 #, kde-format
@@ -10480,10 +10402,9 @@ msgstr "განაწილების ჩატევა '%1'-ზე"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2237
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:951
-#, fuzzy, kde-format
-#| msgid "Simplification"
+#, kde-format
 msgid "Simplification of '%1'"
-msgstr "გამარტივება"
+msgstr "'%1'-ის გამარტივება"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2250
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:924
@@ -10528,13 +10449,12 @@ msgstr "'%1' - ს მოგლუვება"
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2302
 #, kde-format
 msgid "Baseline correction for '%1'"
-msgstr ""
+msgstr "საბაზისო ხაზის შესწორება '%1'-ისთვის"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2308
-#, fuzzy, kde-format
-#| msgid "Delete Connection"
+#, kde-format
 msgid "Baseline Correction"
-msgstr "შეერთების წაშლა"
+msgstr "საბაზისო ხაზის შესწორება"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2323
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2338
@@ -10566,19 +10486,17 @@ msgstr "ტექსტური ჭდე"
 #: src/frontend/worksheet/WorksheetView.cpp:1356
 #, kde-format
 msgid "text"
-msgstr ""
+msgstr "ტექსტი"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2505
-#, fuzzy, kde-format
-#| msgid "%1: set layout"
+#, kde-format
 msgid "%1: add inset plot"
-msgstr "%1: განლაგების დაყენება"
+msgstr "%1: ჩართული გრაფიკის დამატება"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2519
-#, fuzzy, kde-format
-#| msgid "%1: set plot designation"
+#, kde-format
 msgid "%1: add inset plot with data"
-msgstr "%1: გრაფიკის დანიშნულების დაყენება"
+msgstr "%1: მონაცემების მქონე ჩართული გრაფიკის დამატება"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2856
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:636
@@ -10587,34 +10505,29 @@ msgid "Cumulative Percentage"
 msgstr "კუმულატიური პროცენტულობა"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:3472
-#, fuzzy, kde-format
-#| msgid "%1: set bottom padding"
+#, kde-format
 msgid "%1: zoom in"
-msgstr "%1: ქვედა შევსების დაყენება"
+msgstr "%1: გადიდება"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:3487
-#, fuzzy, kde-format
-#| msgid "%1: set layout"
+#, kde-format
 msgid "%1: zoom out"
-msgstr "%1: განლაგების დაყენება"
+msgstr "%1: დაპატარავება"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:3518
-#, fuzzy, kde-format
-#| msgid "min"
+#, kde-format
 msgid "in"
-msgstr "წთ"
+msgstr "დუიმი"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:3518
-#, fuzzy, kde-format
-#| msgid "Count"
+#, kde-format
 msgid "out"
-msgstr "რაოდენობა"
+msgstr "გამოტანა"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:3518
-#, fuzzy, kde-format
-#| msgid "%1: move %2 to %3."
+#, kde-format
 msgid "%1: zoom %2 %3"
-msgstr "%1: %2-ის %3-ზე გადატანა."
+msgstr "%1: %2-ის გადიდება %3"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4381
 #, kde-format
@@ -10639,22 +10552,19 @@ msgid "x=%1"
 msgstr "x=%1"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4576
-#, fuzzy, kde-format
-#| msgid "%1: pasted"
+#, kde-format
 msgid "%1: pan"
-msgstr "%1: ჩასმულია"
+msgstr "%1: პანინგი"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4654
-#, fuzzy, kde-format
-#| msgid "%1: set function"
+#, kde-format
 msgid "%1: zoom selection"
-msgstr "%1: ფუნქციის დაყენება"
+msgstr "%1: მონიშნულის გადიდება"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4777
-#, fuzzy, kde-format
-#| msgid "%1: set label color"
+#, kde-format
 msgid "%1: wheel zoom"
-msgstr "%1: ჭდის ფერის დაყენება"
+msgstr "%1: ბორბლით გადიდება"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:200
 #, kde-format
@@ -10886,10 +10796,9 @@ msgid "%1: legend visibility changed"
 msgstr "%1: ახსნის ხილვადობა შეიცვალა"
 
 #: src/backend/worksheet/plots/cartesian/ProcessBehaviorChart.cpp:561
-#, fuzzy, kde-format
-#| msgid "%1: set limits metric"
+#, kde-format
 msgid "%1: set limits type"
-msgstr "%1: ლიმიტების მეტრიკის დაყენება"
+msgstr "%1: ლიმიტების ტიპის დაყენება"
 
 #: src/backend/worksheet/plots/cartesian/ProcessBehaviorChart.cpp:568
 #, kde-format
@@ -10922,22 +10831,19 @@ msgid "%1: set minimal lower limit"
 msgstr "%1: მინიმალური ქვედა ზღვრის დაყენება"
 
 #: src/backend/worksheet/plots/cartesian/ProcessBehaviorChart.cpp:606
-#, fuzzy, kde-format
-#| msgid "%1: set center metric"
+#, kde-format
 msgid "%1: set center specification"
-msgstr "%1: ცენტრული მეტრიკის დაყენება"
+msgstr "%1: ცენტრის სპეციფიკაციის დაყენება"
 
 #: src/backend/worksheet/plots/cartesian/ProcessBehaviorChart.cpp:613
-#, fuzzy, kde-format
-#| msgid "%1: set plot designation"
+#, kde-format
 msgid "%1: set upper limit specification"
-msgstr "%1: გრაფიკის დანიშნულების დაყენება"
+msgstr "%1: ზედა ლიმიტის სპეციფიკაციის დაყენება"
 
 #: src/backend/worksheet/plots/cartesian/ProcessBehaviorChart.cpp:620
-#, fuzzy, kde-format
-#| msgid "%1: set plot designation"
+#, kde-format
 msgid "%1: set lower limit specification"
-msgstr "%1: გრაფიკის დანიშნულების დაყენება"
+msgstr "%1: ქვედა ლიმიტის სპეციფიკაციის დაყენება"
 
 #: src/backend/worksheet/plots/cartesian/ProcessBehaviorChart.cpp:629
 #, kde-format
@@ -10997,10 +10903,9 @@ msgid "%1: set distribution"
 msgstr "%1: განაწილების დაყენება"
 
 #: src/backend/worksheet/plots/cartesian/ReferenceLine.cpp:184
-#, fuzzy, kde-format
-#| msgid "Reference Line"
+#, kde-format
 msgid "Move Reference Line"
-msgstr "საკონტროლო ხაზი"
+msgstr "მიმართვის ხაზის გადატანა"
 
 #: src/backend/worksheet/plots/cartesian/ReferenceRange.cpp:145
 #, kde-format
@@ -11018,10 +10923,9 @@ msgid "%1: set end logical position"
 msgstr "%1: დასასრულის ლოგიკური მდებარეობის დაყენება"
 
 #: src/backend/worksheet/plots/cartesian/ReferenceRange.cpp:466
-#, fuzzy, kde-format
-#| msgid "Reference Range"
+#, kde-format
 msgid "Move Reference Range"
-msgstr "მიმართვის დიაპაზონი"
+msgstr "მიმართვის დიაპაზონის გადატანა"
 
 #: src/backend/worksheet/plots/cartesian/RunChart.cpp:285
 #, kde-format
@@ -11241,7 +11145,7 @@ msgstr "სამკუთხედი კვადრატში"
 #: src/backend/worksheet/plots/cartesian/Symbol.cpp:364
 #, kde-format
 msgid "circle half"
-msgstr ""
+msgstr "ნახევარი წრე"
 
 #: src/backend/worksheet/plots/cartesian/Symbol.cpp:366
 #, kde-format
@@ -11276,7 +11180,7 @@ msgstr "ხაზი სამკუთხედში"
 #: src/backend/worksheet/plots/cartesian/Symbol.cpp:378
 #, kde-format
 msgid "half triangle"
-msgstr ""
+msgstr "ნახევარი სამკუთხედი"
 
 #: src/backend/worksheet/plots/cartesian/Symbol.cpp:380
 #, kde-format
@@ -11434,10 +11338,9 @@ msgid "%1: set values color"
 msgstr "%1: მნიშვნელობების ფერის დაყენება"
 
 #: src/backend/worksheet/plots/cartesian/XYAnalysisCurve.cpp:212
-#, fuzzy, kde-format
-#| msgid "%1: save calculation changed"
+#, kde-format
 msgid "%1: auto recalculate changed"
-msgstr "%1: შეცვლილი გამოთვლის შენახვა"
+msgstr "%1: შეცვლილის ავტომატური გამოთვლა თავიდან"
 
 #: src/backend/worksheet/plots/cartesian/XYAnalysisCurve.cpp:219
 #, kde-format
@@ -11465,15 +11368,15 @@ msgid "%1: assign second y-data"
 msgstr "%1: მეორე Y მონაცემების მინიჭება"
 
 #: src/backend/worksheet/plots/cartesian/XYBaselineCorrectionCurve.cpp:55
-#, fuzzy, kde-format
-#| msgid "%1: set options and perform the correlation"
+#, kde-format
 msgid "%1: set baseline options and perform correction"
-msgstr "%1: პარამეტრები დაყენება და კორელაციის შესრულება"
+msgstr "%1: საბაზისო ხაზის პარამეტრების დაყენება და შესწორების შესრულება"
 
 #: src/backend/worksheet/plots/cartesian/XYBaselineCorrectionCurve.cpp:94
 #, kde-format
 msgid "Baseline correction requires at least 1 point, none provided."
 msgstr ""
+"საბაზისო ხაზის კორექცია, მინიმუმ, 1 წერტილს მოითხოვს. მიწოდებულია არცერთი."
 
 #: src/backend/worksheet/plots/cartesian/XYConvolutionCurve.cpp:69
 #, kde-format
@@ -11498,6 +11401,8 @@ msgid ""
 "Correlation requires at least 1 point per signal. Signal 1 has %1 points, "
 "signal 2 has %2 points."
 msgstr ""
+"კორელაციას თითო სიგნალისთვის, მინიმუმ, 1 წერტილი სჭირდება. სიგნალ 1-ს ჰქონდა "
+"%1 წერტილი, სიგნალ 2-ს კი %2."
 
 #: src/backend/worksheet/plots/cartesian/XYCurve.cpp:269
 #, kde-format
@@ -11552,7 +11457,7 @@ msgstr "%1: დააყენეთ პარამეტრები და �
 #: src/backend/worksheet/plots/cartesian/XYDifferentiationCurve.cpp:112
 #, kde-format
 msgid "Differentiation requires at least 3 points, only %1 provided."
-msgstr ""
+msgstr "განსხვავება მოითხოვს, სულ ცოტა, 3 წერტილს. მიწოდებულია, მხოლოდ, %1."
 
 #: src/backend/worksheet/plots/cartesian/XYEquationCurve.cpp:95
 #, kde-format
@@ -11716,6 +11621,8 @@ msgstr "მოდელს არ აქვს პარამეტრები
 msgid ""
 "Insufficient weight data points. X has %1 points, y-error has %2 points."
 msgstr ""
+"წონის არასაკმარისი მონაცემთა წერტილები. X-ს აქვს %1 წერტილი, y-error-ს აქვს "
+"%2 წერტილი."
 
 #: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:2426
 #: src/frontend/dockwidgets/XYFitCurveDock.cpp:374
@@ -11724,16 +11631,13 @@ msgid "No X data available!"
 msgstr "X მონაცემები ხელმიუწვდომელია!"
 
 #: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:2435
-#, fuzzy, kde-format
-#| msgid ""
-#| "The number of data points (%1) must be greater than or equal to the "
-#| "number of parameters (%2)!"
+#, kde-format
 msgid ""
 "Number of data points (%1) must be greater than or equal to the number of "
 "parameters (%2)."
 msgstr ""
-"მონაცემის წერტილების რაოდენობა (%1) პარამეტრების რაოდენობაზე (%2) მეტი ან "
-"ტოლი უნდა იყოს!"
+"მონაცემის წერტილების რაოდენობა (%1) პარამეტრების რაოდენობაზე (%2) მეტი, ან "
+"ტოლი უნდა იყოს."
 
 #: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:2444
 #, kde-format
@@ -11821,7 +11725,7 @@ msgstr "%1: პარამეტრების დაყენება და
 #: src/backend/worksheet/plots/cartesian/XYIntegrationCurve.cpp:111
 #, kde-format
 msgid "Integration requires at least 2 points, only %1 provided."
-msgstr ""
+msgstr "ინტეგრაციისთვის საჭიროა, სულ ცოტა, 2 წერტილი. მოწოდებულია, მხოლოდ, %1."
 
 #: src/backend/worksheet/plots/cartesian/XYInterpolationCurve.cpp:69
 #, kde-format
@@ -11839,92 +11743,82 @@ msgid "Not enough data points available."
 msgstr "ხელმისაწვდომი მონაცემის წერტილები საკმარისი არაა."
 
 #: src/backend/worksheet/plots/cartesian/XYInterpolationCurve.cpp:150
-#, fuzzy, kde-format
-#| msgid ""
-#| "interpolation failed since x data is not strictly monotonic increasing!"
+#, kde-format
 msgid ""
 "interpolation failed since x data is not strictly monotonic increasing at x_"
 "%1 = %2 (previous x_%3 = %4)."
 msgstr ""
-"ინტერპოლაცია ჩავარდა, რადგან x მონაცემები ზუსტად მონოტონურად არ იზრდება!"
+"ინტერპოლაცია ჩავარდა, რადგან x მონაცემები ზუსტად მონოტონურად არ იზრდება "
+"მნიშვნელობასთან x_%1 = %2 (წინა x_%3 = %4)."
 
 #: src/backend/worksheet/plots/cartesian/XYLineSimplificationCurve.cpp:69
-#, fuzzy, kde-format
-#| msgid "%1: set options and perform the interpolation"
+#, kde-format
 msgid "%1: set options and perform the line simplification"
-msgstr "%1 პარამეტრების დაყენება და ინტერპოლაციის შესრულება"
+msgstr "%1 პარამეტრების დაყენება და ხაზის გამარტივების შესრულება"
 
 #: src/backend/worksheet/plots/cartesian/XYLineSimplificationCurve.cpp:119
 #, kde-format
 msgid "Line simplification requires at least 2 points, only %1 provided."
 msgstr ""
+"ხაზი გაფართოებას, სულ ცოტა, 2 წერტილი სჭირდება. მოწოდებულია, მხოლოდ, %1."
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:120
-#, fuzzy, kde-format
-#| msgid "%1: set gluepoint index"
+#, kde-format
 msgid "%1: toggle changepoint lines"
-msgstr "%1: შეერთების წერტილის ინდექსის დაყენება"
+msgstr "%1: ცვლილების წერტილის ხაზების გადართვა"
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:293
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:753
-#, fuzzy, kde-format
-#| msgctxt "Curve fitting"
-#| msgid "Fit Results"
+#, kde-format
 msgid "Fit Results"
 msgstr "შედეგების ჩატევა"
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:504
 #, kde-format
 msgid "Piecewise Linear Fit Results"
-msgstr ""
+msgstr "ნაწილობრივი წრფივი ჩატევის შედეგები"
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:508
-#, fuzzy, kde-format
-#| msgid "No column available"
+#, kde-format
 msgid "No results available yet"
-msgstr "სვეტი ხელმიუწვდომელია"
+msgstr "შედეგები ჯერ ხელმისაწვდომი არაა"
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:514
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:520
 #: src/frontend/dockwidgets/XYLineSimplificationCurveDock.cpp:576
-#, fuzzy, kde-format
-#| msgid "status: %1"
+#, kde-format
 msgid "Status: %1"
 msgstr "სტატუსი: %1"
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:521
-#, fuzzy, kde-format
-#| msgid "Number of Objects: %1"
+#, kde-format
 msgid "Number of Segments: %1"
-msgstr "ობიექტის რაოდენობა: %1"
+msgstr "სეგმენტების რაოდენობა: %1"
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:522
-#, fuzzy, kde-format
-#| msgid "number of points: %1"
+#, kde-format
 msgid "Number of Changepoints: %1"
-msgstr "წერტილების რაოდენობა: %1"
+msgstr "ცვლილების წერტილების რაოდენობა: %1"
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:523
 #, kde-format
 msgid "Overall R²: %1"
-msgstr ""
+msgstr "სულ R²: %1"
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:524
 #, kde-format
 msgid "Overall SSE: %1"
-msgstr ""
+msgstr "სულ SSE: %1"
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:528
-#, fuzzy, kde-format
-#| msgid "Position values"
+#, kde-format
 msgid "Changepoint Positions (X-values)"
-msgstr "მდებარეობის მნიშვნელობები"
+msgstr "ცვლილების წერტილის მდებარეობები (X-მნიშვნელობები)"
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:538
-#, fuzzy, kde-format
-#| msgid "Segments"
+#, kde-format
 msgid "Segment %1"
-msgstr "სეგმენტები"
+msgstr "სეგმენტი %1"
 
 #. i18n: ectx: property (text), widget (QToolButton, tbParameters)
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:542
@@ -11936,24 +11830,22 @@ msgstr "პარამეტრები:"
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:548
 #, kde-format
 msgid "Parameter Statistics (Slope):"
-msgstr ""
+msgstr "პარამეტრის სტატისტიკა (დახრა):"
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:554
 #, kde-format
 msgid "Goodness of Fit:"
-msgstr ""
+msgstr "ჩატევის სიკეთე:"
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:564
-#, fuzzy, kde-format
-#| msgid "Statistical Plots"
+#, kde-format
 msgid "Statistical Tests:"
-msgstr "სტატისტიკური გრაფიკები"
+msgstr "სტატისტიკური შემოწმებები:"
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:571
-#, fuzzy, kde-format
-#| msgid "Akaike information criterion"
+#, kde-format
 msgid "Information Criteria:"
-msgstr "აკაიკეს ინფორმაციის კრიტერიუმი"
+msgstr "ინფორმაციის პირობა:"
 
 #: src/backend/worksheet/plots/cartesian/XYSmoothCurve.cpp:74
 #, kde-format
@@ -11961,17 +11853,18 @@ msgid "%1: set options and perform the smooth"
 msgstr "%1: პარამეტრების დაყენება და მოგლუვების შესრულება"
 
 #: src/backend/worksheet/plots/cartesian/XYSmoothCurve.cpp:115
-#, fuzzy, kde-format
-#| msgid "Number of x and y data points must be equal."
+#, kde-format
 msgid ""
 "Number of x and y data points must be equal. x has %1 points, y has %2 "
 "points."
-msgstr "რაოდენობა x და y მონაცემის წერტილებისთვის ტოლი უნდა იყოს."
+msgstr ""
+"რაოდენობა x და y მონაცემის წერტილებისთვის ტოლი უნდა იყოს. x-ს აქვს %1 "
+"წერტილი, y-ს კი - %2."
 
 #: src/backend/worksheet/plots/cartesian/XYSmoothCurve.cpp:142
 #, kde-format
 msgid "Smoothing requires at least 2 points, only %1 provided."
-msgstr ""
+msgstr "მოგლუვებას, სულ ცოტა, 2 წერტილი სჭირდება. მოწოდებულია, მხოლოდ, %1."
 
 #: src/backend/worksheet/TextLabel.cpp:318
 #: src/backend/worksheet/TextLabel.cpp:333
@@ -11998,18 +11891,16 @@ msgid "%1: set border shape"
 msgstr "%1: საზღვრის ფორმის დაყენება"
 
 #: src/backend/worksheet/Worksheet.cpp:171
-#, fuzzy, kde-format
-#| msgid "Window Visibility"
+#, kde-format
 msgid "Change &Visibility"
-msgstr "ფანჯრის ხილვადობა"
+msgstr "ხილვადობის შეც&ვლა"
 
 #: src/backend/worksheet/Worksheet.cpp:211
-#, fuzzy, kde-format
-#| msgid "%1: change size type"
+#, kde-format
 msgid "%1: change visibility"
 msgid_plural "%1: change visibility of %2 elements"
-msgstr[0] "%1: ზომის ტიპის შეცვლა"
-msgstr[1] "%1: ზომის ტიპის შეცვლა"
+msgstr[0] "%1: ხილვადობის შეცვლა"
+msgstr[1] "%1: %2 ელემენტის ხილვადობის შეცვლა"
 
 #: src/backend/worksheet/Worksheet.cpp:300
 #, kde-format
@@ -12174,7 +12065,7 @@ msgstr "ბუფერში კოპირება"
 #: src/frontend/AboutDialog.cpp:153
 #, kde-format
 msgid "Release build"
-msgstr ""
+msgstr "გამოშვების აგება"
 
 #: src/frontend/AboutDialog.cpp:155
 #, kde-format
@@ -12252,7 +12143,7 @@ msgstr "აკლია"
 #: src/frontend/AboutDialog.cpp:227
 #, kde-format
 msgid "Python scripting support"
-msgstr ""
+msgstr "Python-ის სკრიპტების მხარდაჭერა"
 
 #: src/frontend/AboutDialog.cpp:233
 #, kde-format
@@ -12381,6 +12272,7 @@ msgstr "ბინარული ჟურნალის ფაილის (BL
 #, kde-format
 msgid "Apache Parquet, Arrow IPC (Feather) and Apache ORC file support"
 msgstr ""
+"Apache Parquet-ის, Arrow IPC-ის (Feather) და Apache ORC-ის ფაილის მხარდაჭერა"
 
 #: src/frontend/AboutDialog.cpp:370 src/frontend/AboutDialog.cpp:395
 #, kde-format
@@ -12423,7 +12315,7 @@ msgstr "&მაგალითის გახსნა"
 #: src/frontend/ActionsManager.cpp:202
 #, kde-format
 msgid "&Full Screen Mode"
-msgstr ""
+msgstr "&მთელი ეკრანის რეჟიმი"
 
 #: src/frontend/ActionsManager.cpp:224 src/frontend/MainWin.cpp:1220
 #, kde-format
@@ -12474,16 +12366,14 @@ msgid "Creates a new worksheet for data plotting"
 msgstr "ქმნის ახალ სამუშაო ფურცელს მონაცემების დასახატად"
 
 #: src/frontend/ActionsManager.cpp:253
-#, fuzzy, kde-format
-#| msgid "&Script"
+#, kde-format
 msgid "Python Script"
-msgstr "&სკრიპტი"
+msgstr "Python-ის სკრიპტი"
 
 #: src/frontend/ActionsManager.cpp:254
-#, fuzzy, kde-format
-#| msgid "Creates a new note for arbitrary text"
+#, kde-format
 msgid "Creates a new Python script"
-msgstr "ქმნის ახალ შენიშვნას ნებისმიერი ტექსტისთვის"
+msgstr "ქმნის ახალ Python-ის სკრიპტს"
 
 #: src/frontend/ActionsManager.cpp:272 src/frontend/MainWin.cpp:1290
 #, kde-format
@@ -12506,11 +12396,9 @@ msgid "Creates a new folder to collect sheets and other elements"
 msgstr ""
 
 #: src/frontend/ActionsManager.cpp:283
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Add New Live Data Source"
+#, kde-format
 msgid "From Live Data Source..."
-msgstr "ახალი ცოცხალი მონაცემების წყაროს დამატება"
+msgstr "მონაცემთა ცოცხალი წყაროდან..."
 
 #: src/frontend/ActionsManager.cpp:284
 #, kde-format
@@ -12525,15 +12413,14 @@ msgid "Import data from a regular file"
 msgstr "მონაცემების შემოტანა ჩვეულებრივი ფაილიდან"
 
 #: src/frontend/ActionsManager.cpp:297
-#, fuzzy, kde-format
-#| msgid "From File..."
+#, kde-format
 msgid "From Directory..."
-msgstr "ფაილიდან..."
+msgstr "საქაღალდიდან..."
 
 #: src/frontend/ActionsManager.cpp:299
 #, kde-format
 msgid "Import multiple files from a directory"
-msgstr ""
+msgstr "ერთზე მეტი ფაილის შემოტანა საქაღალდიდან"
 
 #: src/frontend/ActionsManager.cpp:304
 #, kde-format
@@ -12706,17 +12593,15 @@ msgstr ""
 "ხელმისაწვდომი სისტემები, ან დაამატოთ ახლები"
 
 #: src/frontend/ActionsManager.cpp:518
-#, fuzzy, kde-format
-#| msgid "What's new"
+#, kde-format
 msgid "What's New"
 msgstr "რა არის ახალი"
 
 #: src/frontend/ActionsManager.cpp:547
-#, fuzzy, kde-format
-#| msgid "Plot Area"
+#, kde-format
 msgctxt "@action"
 msgid "New Plot Area"
-msgstr "დასახაზი ადგილი"
+msgstr "ახალი დასახაზი არე"
 
 #: src/frontend/ActionsManager.cpp:563
 #: src/frontend/dockwidgets/WorksheetDock.cpp:281
@@ -12768,22 +12653,19 @@ msgid "Select and Zoom"
 msgstr "მონიშნეთ და გაადიდეთ"
 
 #: src/frontend/ActionsManager.cpp:602 src/frontend/ActionsManager.cpp:852
-#, fuzzy, kde-format
-#| msgid "Zoom"
+#, kde-format
 msgctxt "@action"
 msgid "Zoom"
 msgstr "მასშტაბი"
 
 #: src/frontend/ActionsManager.cpp:608 src/frontend/ActionsManager.cpp:858
-#, fuzzy, kde-format
-#| msgid "Magnification"
+#, kde-format
 msgctxt "@action"
 msgid "Magnification"
 msgstr "გადიდება"
 
 #: src/frontend/ActionsManager.cpp:621
-#, fuzzy, kde-format
-#| msgid "Add New"
+#, kde-format
 msgctxt "@action"
 msgid "Add New"
 msgstr "ახლის დამატება"
@@ -12984,7 +12866,7 @@ msgstr "მონიშნული სვეტების, სათითა
 #: src/frontend/ui/dockwidgets/livedatadock.ui:165
 #, kde-format
 msgid "Pause"
-msgstr ""
+msgstr "შეჩერება"
 
 #. i18n: ectx: property (text), widget (QPushButton, bUpdateNow)
 #. i18n: ectx: property (text), widget (QLabel, lUpdate)
@@ -13096,10 +12978,9 @@ msgstr "გაზიარებული პროექტის პოვნ�
 
 #: src/frontend/ActionsManager.cpp:1576
 #: src/frontend/dockwidgets/LiveDataDock.cpp:235
-#, fuzzy, kde-format
-#| msgid "Contains"
+#, kde-format
 msgid "Continue"
-msgstr "შეიცავს"
+msgstr "გაგრძელება"
 
 #: src/frontend/ActionsManager.cpp:1577
 #: src/frontend/dockwidgets/LiveDataDock.cpp:236
@@ -13114,44 +12995,41 @@ msgid "Pause Reading"
 msgstr "კითხვის შეჩერება"
 
 #: src/frontend/CLIProcessor.cpp:106
-#, fuzzy, kde-format
-#| msgid "Import Data"
+#, kde-format
 msgid "Imported Data"
-msgstr "მონაცემების შემოტანა"
+msgstr "შემოტანილი მონაცემები"
 
 #: src/frontend/CLIProcessor.cpp:144
-#, fuzzy, kde-format
-#| msgid "Empty file"
+#, kde-format
 msgid "Template file"
-msgstr "ცარიელი ფაილი"
+msgstr "ნიმუშის ფაილი"
 
 #: src/frontend/CLIProcessor.cpp:264
-#, fuzzy, kde-format
-#| msgid "Disable splash screen"
+#, kde-format
 msgid "Disable splash screen (GUI mode only)."
-msgstr "გაშვების ეკრანის გათიშვა"
+msgstr "გაშვების ეკრანის გათიშვა (მხოლოდ GUI რეჟიმი)."
 
 #: src/frontend/CLIProcessor.cpp:265
-#, fuzzy, kde-format
-#| msgid "Start in the presenter mode"
+#, kde-format
 msgid "Start in presenter mode (GUI mode only)."
-msgstr "გაშვება პრეზენტაციის რეჟიმში"
+msgstr "გაშვება პრეზენტაციის რეჟიმში (მხოლოდ GUI-ის რეჟიმში)."
 
 #: src/frontend/CLIProcessor.cpp:266
 #, kde-format
 msgid "Input data file (CSV, HDF5, etc.) or project file (.lml)."
 msgstr ""
+"შეყვანის მონაცემთა ფაილი (CSV, HDF5 და ა.შ.), ან პროექტის ფაილი (.lml)."
 
 #: src/frontend/CLIProcessor.cpp:266 src/frontend/CLIProcessor.cpp:267
 #: src/frontend/CLIProcessor.cpp:274
 #, kde-format
 msgid "file"
-msgstr ""
+msgstr "ფაილი"
 
 #: src/frontend/CLIProcessor.cpp:267
 #, kde-format
 msgid "Output file for export (PDF, PNG, SVG, EPS)."
-msgstr ""
+msgstr "გამოტანის ფაილი გასატანად (PDF, PNG, SVG, EPS)."
 
 #: src/frontend/CLIProcessor.cpp:268
 #, kde-format
@@ -13159,85 +13037,81 @@ msgid ""
 "Output format: pdf, png, svg, or eps (auto-detected from output extension if "
 "not specified)."
 msgstr ""
+"გამოტანის ფორმატი: pdf, png, svg, ან eps (თუ მითითებული არაა, დადგენა "
+"ავტომატურად ხდება ფაილის გაფართოების მიხედვით)."
 
 #: src/frontend/CLIProcessor.cpp:268
-#, fuzzy, kde-format
-#| msgid "data type"
+#, kde-format
 msgid "type"
-msgstr "მონაცემების ტიპი"
+msgstr "ტიპი"
 
 #: src/frontend/CLIProcessor.cpp:269
 #, kde-format
 msgid "Output resolution in DPI for raster formats (default: 300)."
 msgstr ""
+"გამოტანის გარჩევადობა DPI-ში რასტრული ფორმატებისთვის (ნაგულისხმევი: 300)."
 
 #: src/frontend/CLIProcessor.cpp:269
-#, fuzzy, kde-format
-#| msgid "Value"
+#, kde-format
 msgid "value"
 msgstr "მნიშვნელობა"
 
 #: src/frontend/CLIProcessor.cpp:270
 #, kde-format
 msgid "Run in headless mode without GUI, exit after operations complete."
-msgstr ""
+msgstr "გაშვება ინტერფეისის გარეშე და გასვლა ოპერაციის დასრულების შემდეგ."
 
 #: src/frontend/CLIProcessor.cpp:271
 #, kde-format
 msgid "Export a specific worksheet by name."
-msgstr ""
+msgstr "მითითებული სამუშაო ფურცლის გატანა მისი სახელით."
 
 #: src/frontend/CLIProcessor.cpp:272
 #, kde-format
 msgid "Export all worksheets and spreadsheets in the project."
-msgstr ""
+msgstr "პროექტის ყველა სამუშაო ფურცლის და ელცხრილის გატანა."
 
 #: src/frontend/CLIProcessor.cpp:273
 #, kde-format
 msgid "Output directory for multiple exported files (used with --export-all)."
 msgstr ""
+"გამოტანის გატანა ერზე მეტი გამოტანილი ფაილისთვის (გამოიყენება პარამეტრთან --"
+"export-all)."
 
 #: src/frontend/CLIProcessor.cpp:273
-#, fuzzy, kde-format
-#| msgid "Direct"
+#, kde-format
 msgid "directory"
-msgstr "პირდაპირი"
+msgstr "საქაღალდე"
 
 #: src/frontend/CLIProcessor.cpp:274
 #, kde-format
 msgid "Apply a plot style template file (.labplot_template)."
-msgstr ""
+msgstr "ნახაზის სტილის ნიმუშის ფაილის გადატარება (.labplot_template)."
 
 #: src/frontend/CLIProcessor.cpp:275
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Select the DBC file"
+#, kde-format
 msgid "Set the plot title."
-msgstr "აირჩიეთ DBC ფაილი"
+msgstr "გრაფიკის სათაურის დაყენება."
 
 #: src/frontend/CLIProcessor.cpp:276
-#, fuzzy, kde-format
-#| msgid "Distance to the axis tick labels"
+#, kde-format
 msgid "Set the X-axis label."
-msgstr "მანძილი ღერძის გაყოფის ჭდემდე"
+msgstr "X ღერძის ჭდის დაყენება."
 
 #: src/frontend/CLIProcessor.cpp:277
-#, fuzzy, kde-format
-#| msgid "Distance to the axis tick labels"
+#, kde-format
 msgid "Set the Y-axis label."
-msgstr "მანძილი ღერძის გაყოფის ჭდემდე"
+msgstr "Y ღერძის ჭდის დაყენება."
 
 #: src/frontend/CLIProcessor.cpp:278
-#, fuzzy, kde-format
-#| msgid "The project file %1 is already opened."
+#, kde-format
 msgid "Input project file or data file to open."
-msgstr "პროექტის ფაილი %1 უკვე ღიაა."
+msgstr "შეიყვანეთ გასახსნელი პროექტის, ან მონაცემების ფაილი."
 
 #: src/frontend/CLIProcessor.cpp:299
-#, fuzzy, kde-format
-#| msgid "Empty file"
+#, kde-format
 msgid "Input file"
-msgstr "ცარიელი ფაილი"
+msgstr "შეყვანის ფაილი"
 
 #: src/frontend/colormaps/ColorMapsDialog.cpp:39
 #, kde-format
@@ -13416,10 +13290,9 @@ msgid ""
 msgstr "ყველა მიმართვის წერტილი წაიშლება. გნებავთ, გააგრძელოთ?"
 
 #: src/frontend/datapicker/DatapickerImageView.cpp:693
-#, fuzzy, kde-format
-#| msgid "%1: change position of selected DatapickerPoints."
+#, kde-format
 msgid "%1: change position of selected points"
-msgstr "%1: მონიშნული DatapickerPoint ტიპის ელემენტების მდებარეობის შეცვლა."
+msgstr "%1: მონიშნული წერტილების მდებარეობის შეცვლა"
 
 #: src/frontend/datapicker/DatapickerImageView.cpp:742
 #, kde-format
@@ -13486,18 +13359,7 @@ msgid "Custom column data types, comma separated"
 msgstr "მორგებული სვეტის მონაცემის ტიპები, მძიმით გამოყოფილი"
 
 #: src/frontend/datasources/AsciiOptionsWidget.cpp:70
-#, fuzzy, kde-format
-#| msgid ""
-#| "If not empty, the number of columns must match the number of column names "
-#| "if provided and it must match the number of columns in the imported file."
-#| "<br>Data Types:<table><tr><td>%1</td><td>Integer number with 32bit size "
-#| "(−2.147.483.648 .. 2.147.483.647).</td></tr><tr><td>%2</td><td>Integer "
-#| "number with 64bit size (−9.223.372.036.854.775.808 .. "
-#| "9.223.372.036.854.775.807).</td></tr><tr><td>%3</td><td>Floating point "
-#| "number 64bit size. Resolution of around 16 digits.</td></tr><tr><td>%4</"
-#| "td><td>Datetime with the format from the datetime text box if not empty, "
-#| "otherwise automatically determined.</td></tr><tr><td>%5</td><td>A text.</"
-#| "td></tr></table>"
+#, kde-format
 msgid ""
 "If not empty, the number of columns must match the number of column names if "
 "provided and it must match the number of columns in the imported file."
@@ -13512,16 +13374,6 @@ msgid ""
 "%6</td><td>Number of 100-nanosecond intervals since January 1, 1601 (UTC), "
 "converted to DateTime.</td></tr><tr><td>%7</td><td>A text.</td></tr></table>"
 msgstr ""
-"თუ ცარიელი არ არის, სვეტების რაოდენობა უნდა შეესაბამებოდეს სვეტის სახელების "
-"რაოდენობას, თუ ეს მოცემულია და ის უნდა შეესაბამებოდეს იმპორტირებულ ფაილში "
-"სვეტების რაოდენობას.<br>მონაცემთა ტიპები:<table><tr><td>%1</td><td>მთელი "
-"რიცხვი 32 ბიტიანი ზომით (−2.147.483.648 .. 2.147.483.647).</td></tr><tr><td>"
-"%2</td><td>მთელი რიცხვი 64 ბიტიანი ზომით (−9.223.372.036.854.775.808 .. "
-"9.223.372.036.854.775.807).</td></tr><tr><td>%3</td><td>მცურავი წერტილის "
-"ნომერი 64 ბიტიანი ზომა. დაახლოებით 16 ციფრის რეზოლუცია.</td></tr><tr><td>%4</"
-"td><td>თარიღი თარიღი ფორმატით თარიღის ტექსტის ყუთიდან, თუ არ არის ცარიელი, "
-"წინააღმდეგ შემთხვევაში ავტომატურად განისაზღვრება.</td></tr><tr><td>%5</"
-"td><td>ტექსტი.</td></tr></table>"
 
 #: src/frontend/datasources/AsciiOptionsWidget.cpp:88
 #, kde-format
@@ -13531,7 +13383,7 @@ msgstr "%1 ან %2"
 #: src/frontend/datasources/AsciiOptionsWidget.cpp:199
 #, kde-format
 msgid "Invalid data type '%1'"
-msgstr ""
+msgstr "არასწორი მონაცემთა ტიპი '%1'"
 
 #: src/frontend/datasources/BinaryOptionsWidget.cpp:29
 #, kde-format
@@ -13876,8 +13728,7 @@ msgid "Matrix name:"
 msgstr "მატრიცის სახელი:"
 
 #: src/frontend/datasources/ImportDialog.cpp:148
-#, fuzzy, kde-format
-#| msgid "Add new folder"
+#, kde-format
 msgid "Add a new Folder"
 msgstr "ახალი საქაღალდის დამატება"
 
@@ -13888,10 +13739,9 @@ msgid "Folder name:"
 msgstr "საქაღალდის სახელი:"
 
 #: src/frontend/datasources/ImportDialog.cpp:181
-#, fuzzy, kde-format
-#| msgid "Folder"
+#, kde-format
 msgid "New Folder"
-msgstr "საქაღალდე"
+msgstr "ახალი საქაღალდე"
 
 #: src/frontend/datasources/ImportDialog.cpp:185
 #: src/frontend/datasources/ImportDialog.cpp:189
@@ -13965,16 +13815,14 @@ msgid "File %1 imported in %2 seconds."
 msgstr "ფაილი %1 შემოტანილია %2 წამში."
 
 #: src/frontend/datasources/ImportFileDialog.cpp:203
-#, fuzzy, kde-format
-#| msgid "The project file %1 doesn't exist."
+#, kde-format
 msgid "The directory %1 doesn't exist."
-msgstr "პროექტის ფაილი %1 არ არსებობს."
+msgstr "საქაღალდე %1 არ არსებობს."
 
 #: src/frontend/datasources/ImportFileDialog.cpp:233
-#, fuzzy, kde-format
-#| msgid "File %1 imported in %2 seconds."
+#, kde-format
 msgid "%1 files imported in %2 seconds."
-msgstr "ფაილი %1 შემოტანილია %2 წამში."
+msgstr "%1 ფაილი შემოტანილია %2 წამში."
 
 #: src/frontend/datasources/ImportFileDialog.cpp:403
 #: src/frontend/datasources/ImportSQLDatabaseDialog.cpp:149
@@ -14116,17 +13964,17 @@ msgstr ""
 #: src/frontend/datasources/ImportFileWidget.cpp:149
 #, kde-format
 msgid "Apache Parquet"
-msgstr ""
+msgstr "Apache Parquet"
 
 #: src/frontend/datasources/ImportFileWidget.cpp:150
 #, kde-format
 msgid "Arrow IPC (Feather)"
-msgstr ""
+msgstr "Arrow IPC (Feather)"
 
 #: src/frontend/datasources/ImportFileWidget.cpp:152
 #, kde-format
 msgid "Apache ORC"
-msgstr ""
+msgstr "Apache ORC"
 
 #: src/frontend/datasources/ImportFileWidget.cpp:162
 #, kde-format
@@ -14264,11 +14112,10 @@ msgstr ""
 "მნიშვნელობებიდან"
 
 #: src/frontend/datasources/ImportFileWidget.cpp:1080
-#, fuzzy, kde-format
-#| msgid " Select the file to import"
+#, kde-format
 msgctxt "@title:window"
 msgid "Select the Directory Data Source"
-msgstr " აირჩიეთ შემოსატანი ფაილი"
+msgstr "აირჩიეთ საქაღალდის მონაცემთა წყარო"
 
 #: src/frontend/datasources/ImportFileWidget.cpp:1082
 #, kde-format
@@ -14464,16 +14311,14 @@ msgid "Could not open file %1 for reading."
 msgstr "ფაილის (\"%1\") წასაკითხად გახსნის შეცდომა."
 
 #: src/frontend/datasources/ImportFileWidget.cpp:1844
-#, fuzzy, kde-format
-#| msgid "Number of records: %1"
+#, kde-format
 msgid "Number of sub-directories: %1"
-msgstr "ჩანაწერების რაოდენობა: %1"
+msgstr "ქვესაქაღლდეების რაოდენობა: %1"
 
 #: src/frontend/datasources/ImportFileWidget.cpp:1847
-#, fuzzy, kde-format
-#| msgid "Couldn't read the project file %1."
+#, kde-format
 msgid "Couldn't read the directory %1."
-msgstr "პროექტის ფაილის %1 წაკითხვა შეუძლებელია."
+msgstr "საქაღალდის %1 წაკითხვა შეუძლებელია."
 
 #: src/frontend/datasources/ImportFileWidget.cpp:1936
 #, kde-format
@@ -15244,16 +15089,14 @@ msgstr "გამოტოვება"
 #: src/frontend/dockwidgets/AxisDock.cpp:283
 #: src/frontend/dockwidgets/AxisDock.cpp:299
 #: src/frontend/dockwidgets/AxisDock.cpp:309
-#, fuzzy, kde-format
-#| msgid "Custom Column"
+#, kde-format
 msgid "Custom Column Values"
-msgstr "მორგებული სვეტი"
+msgstr "მორგებული სვეტის მნიშვნელობები"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:284
-#, fuzzy, kde-format
-#| msgid "Custom Column"
+#, kde-format
 msgid "Custom Column Labels"
-msgstr "მორგებული სვეტი"
+msgstr "მორგებული სვეტის ჭდეები"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:287
 #, kde-format
@@ -15271,8 +15114,7 @@ msgid "No labels"
 msgstr "ჭდის გარეშე"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:308
-#, fuzzy, kde-format
-#| msgid "Position values"
+#, kde-format
 msgid "Position Values"
 msgstr "მდებარეობის მნიშვნელობები"
 
@@ -15314,7 +15156,7 @@ msgstr "გამრავლებული π-ზე"
 #: src/frontend/dockwidgets/AxisDock.cpp:320
 #, kde-format
 msgid "Angle (DMS)"
-msgstr ""
+msgstr "კუთხე (DMS)"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:323
 #, kde-format
@@ -15332,6 +15174,15 @@ msgid ""
 "provided below.</li><li>Custom Column Labels - positions are determined by "
 "the value labels in the custom column provided below.</li></ul></ul>"
 msgstr ""
+"განსაზღვრავს ღერძზე მთავარი დანაყოფების პოზიციონირების წესსა და "
+"ადგილმდებარეობას:<ul><li>რაოდენობა - დანაყოფები თავსდება თანაბარი "
+"ინტერვალებით, მათ შორის დაშორება კი განისაზღვრება მითითებული ფიქსირებული "
+"რაოდენობის მიხედვით.</li><li>ბიჯი - დანაყოფები თავსდება თანაბარი "
+"ინტერვალებით, მათ შორის მითითებული დაშორების შესაბამისად.</"
+"li><li>მნიშვნელობები მორგებული სვეტიდან - პოზიციები განისაზღვრება ქვემოთ "
+"მითითებულ მორგებულ სვეტში არსებული მნიშვნელობების მიხედვით.</li><li>ჭდეები "
+"მორგებული სვეტიდან - პოზიციები განისაზღვრება ქვემოთ მითითებულ მორგებულ "
+"სვეტში არსებული მნიშვნელობების ჭდეების მიხედვით.</li></ul></ul>"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:347
 #, kde-format
@@ -15343,12 +15194,13 @@ msgid ""
 msgstr ""
 
 #: src/frontend/dockwidgets/AxisDock.cpp:356
-#, fuzzy, kde-format
-#| msgid "Line in the file that should be used to determine the column names."
+#, kde-format
 msgid ""
 "Column with the values that should be used as the positions of the major "
 "ticks."
-msgstr "ხაზი ფაილში, რომელიც სვეტის სახელების დასადგენად იქნება გამოყენებული."
+msgstr ""
+"სვეტი მნიშვნელობები, რომელიც ძირითადი გაყოფების მდებარეობებისთვის იქნება "
+"გამოყენებული."
 
 #: src/frontend/dockwidgets/AxisDock.cpp:360
 #, kde-format
@@ -15358,14 +15210,20 @@ msgid ""
 "Column Values - values in the custom column provided below are used as text "
 "labels.</li></ul></ul>"
 msgstr ""
+"განსაზღვრავს, რომელი ტექსტური ჭდეები გამოჩნდეს მთავარი დანაყოფებისთვის:"
+"<ul><li>პოზიციის მნიშვნელობები - ტექსტურ ჭდეებად გამოიყენება დანაყოფების "
+"პოზიციები.</li><li>მნიშვნელობები მორგებული სვეტიდან - ტექსტურ ჭდეებად "
+"გამოიყენება ქვემოთ მითითებულ მორგებულ სვეტში არსებული მნიშვნელობები.</li></"
+"ul></ul>"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:369
-#, fuzzy, kde-format
-#| msgid "Line in the file that should be used to determine the column names."
+#, kde-format
 msgid ""
 "Column with the values that should be used as the text labels for the major "
 "ticks."
-msgstr "ხაზი ფაილში, რომელიც სვეტის სახელების დასადგენად იქნება გამოყენებული."
+msgstr ""
+"სვეტი მნიშვნელობები, რომელიც ძირითადი გაყოფების ტექსტის ჭდეებისთვის იქნება "
+"გამოყენებული."
 
 #: src/frontend/dockwidgets/AxisDock.cpp:375
 #, kde-format
@@ -15379,12 +15237,13 @@ msgid ""
 msgstr ""
 
 #: src/frontend/dockwidgets/AxisDock.cpp:385
-#, fuzzy, kde-format
-#| msgid "Line in the file that should be used to determine the column names."
+#, kde-format
 msgid ""
 "Column with the values that should be used as the positions of the minor "
 "ticks."
-msgstr "ხაზი ფაილში, რომელიც სვეტის სახელების დასადგენად იქნება გამოყენებული."
+msgstr ""
+"სვეტი მნიშვნელობები, რომელიც დამხმარე გაყოფების მდებარეობებისთვის იქნება "
+"გამოყენებული."
 
 #: src/frontend/dockwidgets/AxisDock.cpp:635
 #, kde-format
@@ -15646,7 +15505,7 @@ msgstr "%1 ყუთი გრაფიკები: ნიმუში \"%2\" �
 #: src/frontend/widgets/LabelWidget.cpp:1019
 #, kde-format
 msgid "%v cm"
-msgstr ""
+msgstr "%v სმ"
 
 #: src/frontend/dockwidgets/CartesianPlotDock.cpp:148
 #: src/frontend/dockwidgets/CartesianPlotDock.cpp:587
@@ -15665,7 +15524,7 @@ msgstr ""
 #: src/frontend/widgets/LabelWidget.cpp:1021
 #, kde-format
 msgid "%v in"
-msgstr ""
+msgstr "%v ინ"
 
 #: src/frontend/dockwidgets/CartesianPlotDock.cpp:259
 #, kde-format
@@ -15754,10 +15613,9 @@ msgid "Sloped"
 msgstr "დახრილი"
 
 #: src/frontend/dockwidgets/CartesianPlotDock.cpp:934
-#, fuzzy, kde-format
-#| msgid "Color Map:"
+#, kde-format
 msgid "Color Map"
-msgstr "ფერების რუკა:"
+msgstr "ფერთა რუკა"
 
 #: src/frontend/dockwidgets/CartesianPlotDock.cpp:940
 #, kde-format
@@ -15779,6 +15637,10 @@ msgid ""
 "the current theme apply to plot area</li><li>Color Map - colors are taken "
 "from the specified color map</li></ul>"
 msgstr ""
+"განსაზღვრავს, რომელი ფერები გამოიყენება გრაფიკებისთვის:<ul><li>თემა - "
+"გრაფიკის არეზე გამოსაყენებელი ფერების აღება მიმდინარე თემიდან ხდება</"
+"li><li>ფერების რუკა - ფერების აღება მითითებული ფერების რუკიდან ხდება</li></"
+"ul>"
 
 #: src/frontend/dockwidgets/CartesianPlotDock.cpp:1231
 #, kde-format
@@ -16063,36 +15925,28 @@ msgstr ""
 "იმართება."
 
 #: src/frontend/dockwidgets/ColumnDock.cpp:600
-#, fuzzy, kde-format
-#| msgid ""
-#| "Provided variable name is already reserved for a name of a constant. "
-#| "Please use another name."
+#, kde-format
 msgid ""
 "The variable name '%1' is already reserved for the constant '%1' (%2). "
 "Please use another name."
 msgstr ""
-"შეყვანილი ცვლადის სახელი უკვე დაცულია, როგორც მუდმივის სახელი. გამოიყენეთ "
-"სხვა."
+"ცვლადის სახელი '%1' უკვე დაცულია კონსტანტისთვის '%1' (%2). გამოიყენეთ სხვა."
 
 #: src/frontend/dockwidgets/ColumnDock.cpp:605
-#, fuzzy, kde-format
-#| msgid ""
-#| "Provided variable name is already reserved for a name of a function. "
-#| "Please use another name."
+#, kde-format
 msgid ""
 "The variable name '%1' is already reserved for the function '%1' (%2). "
 "Please use another name."
 msgstr ""
-"შეყვანილი ცვლადის სახელი უკვე დაცულია, როგორც ფუნქციის სახელი. გამოიყენეთ "
-"სხვა."
+"ცვლადის სახელი '%1' უკვე დაცულია ფუნქციისთვის '%1' (%2). გამოიყენეთ სხვა."
 
 #: src/frontend/dockwidgets/ColumnDock.cpp:610
-#, fuzzy, kde-format
-#| msgid "The variable name 'i' is reserved for the index of the column row."
+#, kde-format
 msgid ""
 "The variable name 'i' is reserved for the index of the column row. Please "
 "use another name."
-msgstr "ცვლადის სახელი \"i\" დაცულია სვეტის მწკრივის ინდექსისთვის."
+msgstr ""
+"ცვლადის სახელი \"i\" დაცულია სვეტის მწკრივის ინდექსისთვის. გამოიყენეთ სხვა."
 
 #: src/frontend/dockwidgets/ColumnDock.cpp:613
 #, kde-format
@@ -16112,10 +15966,9 @@ msgstr ""
 "მაგრამ, მხოლოდ, ასოთი შეიძლება, იწყებოდეს"
 
 #: src/frontend/dockwidgets/ColumnDock.cpp:636
-#, fuzzy, kde-format
-#| msgid "No valid variable selected."
+#, kde-format
 msgid "Invalid variable name provided"
-msgstr "სწორი ცვლადი არჩეული არაა."
+msgstr "მოწოდებულია არასწორი ცვლადის სახელი"
 
 #: src/frontend/dockwidgets/ColumnDock.cpp:642
 #, kde-format
@@ -16133,10 +15986,9 @@ msgid "Select a valid column"
 msgstr "მონიშნეთ სწორი სვეტი"
 
 #: src/frontend/dockwidgets/ColumnDock.cpp:675
-#, fuzzy, kde-format
-#| msgid "Formula:"
+#, kde-format
 msgid "Apply Formula"
-msgstr "ფორმულა:"
+msgstr "ფორმულის გადატარება"
 
 #: src/frontend/dockwidgets/ColumnDock.cpp:812
 #: src/frontend/dockwidgets/XYFunctionCurveDock.cpp:214
@@ -16145,12 +15997,11 @@ msgid "Delete variable"
 msgstr "ცვლადის წაშლა"
 
 #: src/frontend/dockwidgets/ColumnDock.cpp:889
-#, fuzzy, kde-format
-#| msgid "%1: set cell formula"
+#, kde-format
 msgid "%1: apply column formula"
 msgid_plural "%1: apply column formula"
-msgstr[0] "%1; უჯრედის ფორმულის დაყენება"
-msgstr[1] "%1; უჯრედის ფორმულის დაყენება"
+msgstr[0] "%1: სვეტის ფორმულის გადატარება"
+msgstr[1] "%1: სვეტის ფორმულის გადატარება"
 
 #: src/frontend/dockwidgets/CursorDock.cpp:32
 #, kde-format
@@ -16271,6 +16122,16 @@ msgid ""
 "li><li><b>%7</b> - tests differences in medians between two independent "
 "groups</li>"
 msgstr ""
+"<ul><li><b>%1</b> - ამოწმებს, განსხვავდება თუ არა საგრძნობლად სინჯი ცნობილი "
+"პოპულაციის საშუალოსგან</li><li><b>%2</b> - ამოწმებს, აქვს თუ არა ორ "
+"დამოუკიდებელ სინჯს ტოლი საშუალო</li><li><b>%3</b> - ამოწმებს, არის თუ არა "
+"ორი დაკავშირებული სინჯის საშუალო სხვაობა ნულის ტოლი</li><li><b>%4</b> - "
+"ამოწმებს ორ დამოუკიდებელ სინჯს, რომლებსაც არატოლი სხვაობა აქვთ, აქვთ თუ არა "
+"ტოლი საშუალო</li><li><b>%5</b> - ამოწმებს, აქვს თუ არა სამ ან მეტ "
+"დამოუკიდებელ სინჯს ტოლი საშუალო</li><li><b>%6</b> - ამოწმებს, აქვს თუ არა "
+"სამ ან მეტ დაკავშირებულ/გამეორებულ გაზომილ მნიშვნელობას ტოლი საშუალო</"
+"li><li><b>%7</b> - ამოწმებს სხვაობას მედიანებში ორ დამოუკიდებელ ჯგუფს შორის</"
+"li>"
 
 #: src/frontend/dockwidgets/HypothesisTestDock.cpp:141
 #, kde-format
@@ -16287,11 +16148,23 @@ msgid ""
 "each other</li><li><b>%9</b> - tests if observed data follows a specified "
 "theoretical distribution</li></ul>"
 msgstr ""
+"<li><b>%1</b> - ამოწმებს, არის თუ არა საშუალო სხვაობა ორ დაკავშირებულ ნიმუშს "
+"შორის ნულის ტოლი</li><li><b>%2</b> - ამოწმებს მედიანების განსხვავებებს სამ "
+"ან მეტ დამოუკიდებელ ჯგუფს შორის</li><li><b>%3</b> - ამოწმებს მედიანების "
+"განსხვავებებს სამ ან მეტ დაკავშირებულ/განმეორებით გაზომვას შორის</li><li><b>"
+"%4</b> - ამოწმებს გადარჩენადობის განაწილების განსხვავებებს ორ ან მეტ ჯგუფს "
+"შორის</li><li><b>%5</b> - ამოწმებს მონაცემთა ტენდენციას დროთა განმავლობაში</"
+"li><li><b>%6</b> - შემთხვევითობის ტესტები დაკვირვებების თანმიმდევრობით</"
+"li><li><b>%7</b> - ტესტები არაშემთხვევითი შაბლონებისთვის პროცესის კონტროლის "
+"მონაცემებში მედიანის ზემოთ/ქვემოთ გაშვების გამოყენებით</li><li><b>%8</b> - "
+"ტესტირები, თუ ორი კატეგორიული ცვლადი ერთმანეთისგან დამოუკიდებელია</li><li><b>"
+"%9</b> - ტესტები, თუ დაკვირვებული მონაცემები მიჰყვება მითითებულ თეორიულ "
+"განაწილებას</li>"
 
 #: src/frontend/dockwidgets/HypothesisTestDock.cpp:330
 #, kde-format
 msgid "Selected test requires at least %1 and at most %2 non-empty variables."
-msgstr ""
+msgstr "არჩეულ შემოწმებას, სულ ცოტა %1 და მაქს %2 არაცარიელი ცვლადი სჭირდება."
 
 #: src/frontend/dockwidgets/InfoElementDock.cpp:230
 #, kde-format
@@ -16403,7 +16276,7 @@ msgstr "ფაილის ბრაუზერი"
 #: src/frontend/dockwidgets/NoteDock.cpp:27
 #, kde-format
 msgid "Plain Text"
-msgstr ""
+msgstr "უბრალო ტექსტი"
 
 #: src/frontend/dockwidgets/NoteDock.cpp:28
 #: src/frontend/notebook/NotebookView.cpp:110
@@ -16413,16 +16286,14 @@ msgid "Markdown"
 msgstr "Markdown"
 
 #: src/frontend/dockwidgets/ProcessBehaviorChartDock.cpp:227
-#, fuzzy, kde-format
-#| msgid "Statistics"
+#, kde-format
 msgid "Statistical"
-msgstr "სტატისტიკა"
+msgstr "სტატისტიკური"
 
 #: src/frontend/dockwidgets/ProcessBehaviorChartDock.cpp:228
-#, fuzzy, kde-format
-#| msgid "Simplification"
+#, kde-format
 msgid "Specification"
-msgstr "გამარტივება"
+msgstr "სპეფიციკაცია"
 
 #: src/frontend/dockwidgets/ProcessBehaviorChartDock.cpp:231
 #: src/frontend/dockwidgets/RunChartDock.cpp:146
@@ -16542,6 +16413,10 @@ msgid ""
 "properties of the sample.</li><li>Specification - custom user-defined values "
 "are used.</li></ul>"
 msgstr ""
+"განსაზღვრეთ, რომელი მნიშვნელობები იქნება გამოყენებული ცენტრის და ლიმიტის "
+"ხაზებისთვის:<ul><li>სტატისტიკური - მნიშვნელობების გამოითვლება სინჯის "
+"სტატისტიკურ თვისებებზე დამოკიდებულებით.<li><li>სპეციფიკაცია - გამოიყენება "
+"მომხმარებლის მიერ განსაზღვრული მნიშვნელობა.</li></ul>"
 
 #: src/frontend/dockwidgets/ProcessBehaviorChartDock.cpp:291
 #, kde-format
@@ -16599,16 +16474,14 @@ msgstr ""
 "მონაცემების პროცენტულობასთან შესადარებლად"
 
 #: src/frontend/dockwidgets/ReferenceLineDock.cpp:126
-#, fuzzy, kde-format
-#| msgid "%1 reference lines: template \"%2\" loaded"
+#, kde-format
 msgid "%1 reference lines: orientation changed"
-msgstr "%1 მიმართვის ხაზი: ნიმუში \"%2\" ჩაიტვირთა"
+msgstr "%1 მიმართვის ხაზი: ორიენტაცია შეიცვალა"
 
 #: src/frontend/dockwidgets/ReferenceLineDock.cpp:128
-#, fuzzy, kde-format
-#| msgid "%1: precision changed"
+#, kde-format
 msgid "%1: orientation changed"
-msgstr "%1: სიზუსტე შეიცვალა"
+msgstr "%1: ორიენტაცია შეიცვალა"
 
 #: src/frontend/dockwidgets/ReferenceLineDock.cpp:248
 #, kde-format
@@ -16637,22 +16510,19 @@ msgid "Match Complete Word"
 msgstr "სიტყვის სრული დამთხვევა"
 
 #: src/frontend/dockwidgets/ScriptDock.cpp:53
-#, fuzzy, kde-format
-#| msgid "Day Names"
+#, kde-format
 msgid "Copy Name"
-msgstr "დღის სახელები"
+msgstr "სახელის კოპირება"
 
 #: src/frontend/dockwidgets/ScriptDock.cpp:54
-#, fuzzy, kde-format
-#| msgid "Drop Values"
+#, kde-format
 msgid "Copy Value"
-msgstr "მნიშვნელობის მოცილება"
+msgstr "მნიშვნელობის კოპირება"
 
 #: src/frontend/dockwidgets/ScriptDock.cpp:55
-#, fuzzy, kde-format
-#| msgid "Uniform Random Values"
+#, kde-format
 msgid "Copy Name and Value"
-msgstr "ერთვაროვანი შემთხვევითი მნიშვნელობები"
+msgstr "სახელისა და მნიშვნელობის კოპირება"
 
 #: src/frontend/dockwidgets/SeasonalDecompositionDock.cpp:168
 #, kde-format
@@ -16661,6 +16531,10 @@ msgid ""
 "Seasonal-trend decomposition based on LOESS (\"Locally Estimated Scatterplot "
 "Smoothing\")</li><li>MSTL - STL for multiple seasonalities</li></ul>"
 msgstr ""
+"მეთოდი, რომელიც სეზონური ტრენდის დასაშლელად გამოიყენება:<ul><li>STL - "
+"სეზონური ტრენდის დაშლა, რომელიც ეყრდნობა LOESS-ს (\"ლოკალურად დაახლოებითი "
+"დიაგრამის დარბილება\")</li><li>MSTL - STL ერთზე მეტი სეზონურობისთვის</li></"
+"ul>"
 
 #: src/frontend/dockwidgets/SeasonalDecompositionDock.cpp:179
 #, kde-format
@@ -16683,12 +16557,12 @@ msgstr ""
 #: src/frontend/dockwidgets/SeasonalDecompositionDock.cpp:196
 #, kde-format
 msgid "Length of the seasonal smoother, must be odd and at least 3."
-msgstr ""
+msgstr "სეზონური დამარბილებლის სიგრძე. უნდა იყოს კენტი და სულ ცოტა 3."
 
 #: src/frontend/dockwidgets/SeasonalDecompositionDock.cpp:200
 #, kde-format
 msgid "Length of the trend smoother, must be odd and at least 3."
-msgstr ""
+msgstr "ტრენდის დამარბილებლის სიგრძე. უნდა იყოს კენტი და სულ ცოტა 3."
 
 #: src/frontend/dockwidgets/SeasonalDecompositionDock.cpp:203
 #, kde-format
@@ -16700,68 +16574,68 @@ msgstr ""
 #: src/frontend/dockwidgets/SeasonalDecompositionDock.cpp:205
 #, kde-format
 msgid "Length of the low-pass filter, must be odd and at least 3."
-msgstr ""
+msgstr "დაბალი გავლის ფილტრის სიგრძე უნდა იყოს კენტი და მინიმუმ 3."
 
 #: src/frontend/dockwidgets/SeasonalDecompositionDock.cpp:208
 #, kde-format
 msgid "If enabled, uses the smallest odd integer greater than \"Period\"."
 msgstr ""
+"თუ ჩართულია, იყენებს უმცირეს კენტ მთელ რიცხვს, რომელიც \"პერიოდზე\" მეტია."
 
 #: src/frontend/dockwidgets/SeasonalDecompositionDock.cpp:211
-#, fuzzy, kde-format
-#| msgid "Constant"
+#, kde-format
 msgid "0 - Constant"
-msgstr "მუდმივა"
+msgstr "0 - კონსტანტა"
 
 #: src/frontend/dockwidgets/SeasonalDecompositionDock.cpp:212
 #, kde-format
 msgid "1 - Constant and Trend"
-msgstr ""
+msgstr "1 - მუდმივა და ტრენდი"
 
 #: src/frontend/dockwidgets/SeasonalDecompositionDock.cpp:225
 #, kde-format
 msgid "The degree of locally-fitted polynomial for the seasonal component."
-msgstr ""
+msgstr "ლოკალურად ჩატეული მრავალწევრის დონე სეზონური კომპონენტისთვის."
 
 #: src/frontend/dockwidgets/SeasonalDecompositionDock.cpp:229
 #, kde-format
 msgid "The degree of locally-fitted polynomial for the trend component."
-msgstr ""
+msgstr "ლოკალურად ჩატეული მრავალწევრის დონე ტრენდის კომპონენტისთვის."
 
 #: src/frontend/dockwidgets/SeasonalDecompositionDock.cpp:233
 #, kde-format
 msgid "The degree of locally-fitted polynomial for the low-pass component."
-msgstr ""
+msgstr "ლოკალურად ჩატეული მრავალწევრის დონე დაბალი გავლის კომპონენტისთვის."
 
 #: src/frontend/dockwidgets/SeasonalDecompositionDock.cpp:238
 #, kde-format
 msgid "The number of jumps to include in the seasonal component."
-msgstr ""
+msgstr "გადასვლების რაოდენობა სეზონურ კომპონენტში ჩასასმელად."
 
 #: src/frontend/dockwidgets/SeasonalDecompositionDock.cpp:241
 #, kde-format
 msgid "If enabled, uses \"Seasonal Length\" / 10."
-msgstr ""
+msgstr "თუ ჩართულია, იყენებს \"სეზონური სიგრძე\" / 10."
 
 #: src/frontend/dockwidgets/SeasonalDecompositionDock.cpp:243
 #, kde-format
 msgid "The number of jumps to include in the trend component."
-msgstr ""
+msgstr "გადასვლების რაოდენობა ტრენდის კომპონენტში ჩასასმელად."
 
 #: src/frontend/dockwidgets/SeasonalDecompositionDock.cpp:246
 #, kde-format
 msgid "If enabled, uses \"Trend Length\" / 10."
-msgstr ""
+msgstr "თუ ჩართულია, იყენებს \"ტრენდის სიგრძე\" / 10."
 
 #: src/frontend/dockwidgets/SeasonalDecompositionDock.cpp:248
 #, kde-format
 msgid "The number of jumps to include in the low-pass component."
-msgstr ""
+msgstr "გადასვლების რაოდენობა დაბალი გავლის კომპონენტში ჩასასმელად."
 
 #: src/frontend/dockwidgets/SeasonalDecompositionDock.cpp:251
 #, kde-format
 msgid "If enabled, uses \"Low-Pass Length\" / 10."
-msgstr ""
+msgstr "თუ ჩართულია, იყენებს \"დაბალი გავლის სიგრძე\" / 10."
 
 #: src/frontend/dockwidgets/SeasonalDecompositionDock.cpp:254
 #, kde-format
@@ -16780,16 +16654,14 @@ msgid ""
 msgstr ""
 
 #: src/frontend/dockwidgets/SeasonalDecompositionDock.cpp:266
-#, fuzzy, kde-format
-#| msgid "Number of iterations to perform."
+#, kde-format
 msgid "Number of iterations used to refine the seasonal component."
-msgstr "მოსახდენი იტერაციების რიცხვი."
+msgstr "სეზონური კომპონენტის დასახვეწად საჭირო იტერაციების რაოდენობა."
 
 #: src/frontend/dockwidgets/SeasonalDecompositionDock.cpp:646
-#, fuzzy, kde-format
-#| msgid "%1 custom points: template \"%2\" loaded"
+#, kde-format
 msgid "%1 seasonal decompositions: template \"%2\" loaded"
-msgstr "%1 მორგებული წერტილი: ნიმუში \"%2\" ჩაიტვირთა"
+msgstr "%1 სეზონური დაშლები: ნიმუში \"%2\" ჩაიტვირთა"
 
 #: src/frontend/dockwidgets/SpreadsheetDock.cpp:49
 #, kde-format
@@ -16797,10 +16669,9 @@ msgid "Spreadsheet to synchronize the number of rows with"
 msgstr "ელცხრილი, რომელთანაც მწკრივების რაოდენობის სინქრონიზაცია მოხდება"
 
 #: src/frontend/dockwidgets/SpreadsheetDock.cpp:53
-#, fuzzy, kde-format
-#| msgid "Column Statistics Spreadsheet"
+#, kde-format
 msgid "Show Columns Statistics Spreadsheet"
-msgstr "სვეტის სტატისტიკის ცხრილი"
+msgstr "სვეტის სტატისტიკის ელცხრილის ჩვენება"
 
 #: src/frontend/dockwidgets/SpreadsheetDock.cpp:233
 #, kde-format
@@ -16882,6 +16753,14 @@ msgid ""
 "interpolation using first and last point and subtract it.</li><li>Linear "
 "Regression - do a linear regression to the data and subtract it.</li></ul>"
 msgstr ""
+"მეთოდი, რომელიც საბაზისო ხაზის შესწორების გამოსათვლელად გამოიყენება:"
+"<ul><li>arPLS - ასიმეტრიულად გადაწონილი დაჯარიმებული უმცირეს ნაკვადრატთა "
+"მეთოდი.</li><li>მინიმუმი - მონაცემების მინიმუმის გამოკლება.</"
+"li><li>მაქსიმუმი - მონაცემების მაქსიმუმის გამოკლება.</li><li>საშუალო - "
+"მონაცემების საშუალოს გამოკლება.</li><li>მედიანური - მონაცემების მედიანის "
+"გამოკლება.</li><li>ბოლო წერტილები - წრფივი ინტერპოლაციის ჩატარება პირველი და "
+"ბოლოების ჩატარება და მისი გამოკლება.</li><li>წრფივი რეგრესია - წრფივი "
+"რეგრესიის ჩატარება მონაცემებზე და მისი გამოკლება.</li><ul>"
 
 #: src/frontend/dockwidgets/XYBaselineCorrectionCurveDock.cpp:202
 #: src/frontend/spreadsheet/AddSubtractValueDialog.cpp:163
@@ -16908,10 +16787,9 @@ msgid "Number of iterations to perform."
 msgstr "მოსახდენი იტერაციების რიცხვი."
 
 #: src/frontend/dockwidgets/XYBaselineCorrectionCurveDock.cpp:307
-#, fuzzy, kde-format
-#| msgid "Correlation status: %1"
+#, kde-format
 msgid "Baseline correction status: %1"
-msgstr "კორელაციის სტატუსი: %1"
+msgstr "საბაზისო ხაზის შესწორების სტატუსი: %1"
 
 #. i18n: ectx: property (text), widget (QLabel, lKernel)
 #: src/frontend/dockwidgets/XYConvolutionCurveDock.cpp:174
@@ -17109,15 +16987,14 @@ msgstr "მოდელი:"
 
 #: src/frontend/dockwidgets/XYFitCurveDock.cpp:818
 #: src/frontend/GuiTools.cpp:742
-#, fuzzy, kde-format
-#| msgid "Description"
+#, kde-format
 msgid "Description:"
-msgstr "აღწერა"
+msgstr "აღწერა:"
 
 #: src/frontend/dockwidgets/XYFitCurveDock.cpp:819
 #, kde-format
 msgid "User defined model"
-msgstr ""
+msgstr "მომხმარებლის აღწერილი მოდელი"
 
 #. i18n: ectx: property (text), widget (QLabel, lDegree)
 #: src/frontend/dockwidgets/XYFitCurveDock.cpp:863
@@ -17173,7 +17050,7 @@ msgstr "ზედა ზღვარი:"
 #, kde-format
 msgctxt "@label:spinbox Suffix for the frequency"
 msgid "%v Hz"
-msgstr ""
+msgstr "%v ჰც"
 
 #: src/frontend/dockwidgets/XYFourierFilterCurveDock.cpp:421
 #, kde-format
@@ -17298,10 +17175,9 @@ msgid "Number of points:"
 msgstr "წერტილების რაოდენობა:"
 
 #: src/frontend/dockwidgets/XYLineSimplificationCurveDock.cpp:228
-#, fuzzy, kde-format
-#| msgid "The number of vectors in the file"
+#, kde-format
 msgid "Target number of points in the simplified line"
-msgstr "ვექტორები რაოდენობა ფაილში"
+msgstr "წერტილების სამიზნე რაოდენობა გამარტივებულ ხაზში"
 
 #: src/frontend/dockwidgets/XYLineSimplificationCurveDock.cpp:231
 #, kde-format
@@ -17321,13 +17197,12 @@ msgstr "გამეორება:"
 #: src/frontend/dockwidgets/XYLineSimplificationCurveDock.cpp:237
 #, kde-format
 msgid "Maximum perpendicular distance from the reference line"
-msgstr ""
+msgstr "მაქსიმალური პერპენდიკულარული მანძილი მიმართვის ხაზიდან"
 
 #: src/frontend/dockwidgets/XYLineSimplificationCurveDock.cpp:238
-#, fuzzy, kde-format
-#| msgid "Number of iterations to perform."
+#, kde-format
 msgid "Number of iterations to apply the simplification"
-msgstr "მოსახდენი იტერაციების რიცხვი."
+msgstr "იტერაციების რაოდენობა გამარტივების გადასატარებლად"
 
 #: src/frontend/dockwidgets/XYLineSimplificationCurveDock.cpp:241
 #, kde-format
@@ -17372,7 +17247,7 @@ msgstr ""
 #: src/frontend/dockwidgets/XYLineSimplificationCurveDock.cpp:254
 #, kde-format
 msgid "Search region size in units of points"
-msgstr ""
+msgstr "რეგიონის ზომის ძებნა წერტილის ერთეულებში"
 
 #: src/frontend/dockwidgets/XYLineSimplificationCurveDock.cpp:591
 #, kde-format
@@ -17390,15 +17265,14 @@ msgid "area error: %1"
 msgstr "შეცდომის ფართობი: %1"
 
 #: src/frontend/dockwidgets/XYPiecewiseLinearFitCurveDock.cpp:388
-#, fuzzy, kde-format
-#| msgid "Contains"
+#, kde-format
 msgid "Continuous"
-msgstr "შეიცავს"
+msgstr "უწყვეტი"
 
 #: src/frontend/dockwidgets/XYPiecewiseLinearFitCurveDock.cpp:389
 #, kde-format
 msgid "Discontinuous"
-msgstr ""
+msgstr "წყვეტილი"
 
 #: src/frontend/dockwidgets/XYPiecewiseLinearFitCurveDock.cpp:392
 #, kde-format
@@ -17408,6 +17282,10 @@ msgid ""
 "Exact Linear Time): detection of changepoints with linear computational cost."
 "</li></ul>"
 msgstr ""
+"ცვლილების წერტილების დადგენის მეთოდი<ul><li>ბინარული სეგმენტაცია: "
+"რეკურსიულად დაყოფს მონაცემებს სეგმენტებად ცვლილების წერტილების დასადგენად.</"
+"li><li>PELT (Pruned Exact Linear Time): ცვლილებების დადგენა წრფივი "
+"გამოთვლითი ღირებულებით.</li><ul>"
 
 #: src/frontend/dockwidgets/XYPiecewiseLinearFitCurveDock.cpp:401
 #, kde-format
@@ -17415,6 +17293,8 @@ msgid ""
 "Minimum number of data points in a segment. Segments with fewer data points "
 "are merged with neighboring segments."
 msgstr ""
+"მონაცემთა წერტილების მინიმალური რაოდენობა სეგმენტში. ნაკლები რაოდენობის "
+"შემცველი წერტილები გაერთიანდება მეზობელ სეგმენტებთან."
 
 #: src/frontend/dockwidgets/XYPiecewiseLinearFitCurveDock.cpp:405
 #, kde-format
@@ -17425,6 +17305,11 @@ msgid ""
 "Scale with your data: ~1 for Y-values near 1, ~10-100 for large values, "
 "~0.01-0.1 for small values."
 msgstr ""
+"ცვლილების წერტილის დამატების ფასი. გაყოფის გასამართლებლად უნდა აჭარბებდეს "
+"ჩატევის გაუმჯობესებსა (SSE შემცირება).\n"
+"ნაკლები მნიშვნელობა მეტ ცვლილების წერტილს აღმოაჩენს, მეტი კი - ნაკლებს.\n"
+"შეცვალეთ მნიშვნელობა თქვენს მონაცემებთან ერთად: ~1 Y-ის მნიშვნელობებთან "
+"ახლოს, ~10-100 დიდი მნიშვნელობებისთვის, ~0.01-0.1 პატარა მნიშვნელობებისთვის."
 
 #: src/frontend/dockwidgets/XYPiecewiseLinearFitCurveDock.cpp:409
 #, kde-format
@@ -17439,6 +17324,8 @@ msgid ""
 "X-range of the data used for the fit. Only data points within this range are "
 "considered."
 msgstr ""
+"ჩასატევად გამოყენებული მონაცემების X-დიაპაზონი. ითვლება, მხოლოდ, მონაცემთა "
+"წერტილები ამ დიაპაზონიდან."
 
 #: src/frontend/dockwidgets/XYPiecewiseLinearFitCurveDock.cpp:417
 #, kde-format
@@ -17446,11 +17333,13 @@ msgid ""
 "If checked, the data range used for the fit is automatically determined from "
 "the data. A custom range can be specified otherwise."
 msgstr ""
+"თუ ჩართულია, ჩასატევად გამოყენებული მონაცემთა დიაპაზონი მონაცემებიდან "
+"განისაზღვრება. წინააღმდეგ შემთხვევაში შესაძლებელია დიაპაზონის ხელით შეყვანა."
 
 #: src/frontend/dockwidgets/XYPiecewiseLinearFitCurveDock.cpp:420
 #, kde-format
 msgid "Minimum X-value of the data used for the fit."
-msgstr ""
+msgstr "ჩატევისთვის გამოყენებული მონაცემების მინ. X-მნიშვნელობა."
 
 #: src/frontend/dockwidgets/XYPiecewiseLinearFitCurveDock.cpp:422
 #, kde-format
@@ -17469,34 +17358,44 @@ msgid ""
 "squares fitting of polynomials to segments of the data.</li><li>LOWESS - "
 "locally weighted scatterplot smoothing.</li></ul>"
 msgstr ""
+"მონაცემების მოგლუვებისთვის გამოყენებული მეთოდი:<ul><li>მოძრავი საშუალო "
+"(ცენტრალური) - მოგლუვება ფიქსირებული რაოდენობის წერტილების საშუალოს "
+"გამოყენებით. საშუალო დაცენტრებულია მიმდინარე წერტილზე.</li><li>მოძრავი "
+"საშუალო (ჩამორჩენილი) - მოგლუვება წერტილების ფიქსირებული რაოდენობის "
+"საშუალოთი. საშუალო ჩამორჩება მიმდინარე წერტილს.</li><li>პროცენტილი - "
+"მოგლუვება ფიქსირებული რაოდენობის წერტილების პროცენტილით.</li><li>სავიცკი-"
+"გოლეი - მოგლუვება მონაცემთა სეგმენტების პოლინომების ყველაზე ნაკლებად "
+"ოთხკუთხედის გამოყენებით.</li><li>ლოუესი - ლოკალურად აწონილი გაფანტული "
+"მოგლუვება.</li></ul>"
 
 #: src/frontend/dockwidgets/XYSmoothCurveDock.cpp:211
-#, fuzzy, kde-format
-#| msgid "Number of seconds in 1 minute"
+#, kde-format
 msgid "Number of points in the moving window"
-msgstr "წამების რაოდენობა 1 წუთში"
+msgstr "წერტილების რაოდენობა მოძრავ ფანჯარაში"
 
 #: src/frontend/dockwidgets/XYSmoothCurveDock.cpp:215
 #, kde-format
 msgid ""
 "Weighting type to define different weights for the points in the moving "
 "window"
-msgstr ""
+msgstr "აწონვის ტიპი მოძრავი ფანჯრის წერტილების სხვადასხვა წონის დასადგენად"
 
 #: src/frontend/dockwidgets/XYSmoothCurveDock.cpp:219
 #, kde-format
 msgid "Percentile of the points in the moving window"
-msgstr ""
+msgstr "წერტილების პროცენტილი მოძრავ ფანჯარაში"
 
 #: src/frontend/dockwidgets/XYSmoothCurveDock.cpp:223
 #, kde-format
 msgid "The order of the polynomial used to fit the points in the moving window"
 msgstr ""
+"პოლინომების მიმდევრობა, რომელიც გამოყენებულია მოძრავ ფანჯარაში წერტილების "
+"აპროქსიმაციისთვის"
 
 #: src/frontend/dockwidgets/XYSmoothCurveDock.cpp:227
 #, kde-format
 msgid "The fraction of the data used to perform the local fit."
-msgstr ""
+msgstr "ლოკალური აპროქსიმაციის შესასრულებლად გამოყენებული მონაცემთა ნაწილი."
 
 #: src/frontend/dockwidgets/XYSmoothCurveDock.cpp:231
 #, kde-format
@@ -17504,27 +17403,28 @@ msgid ""
 "If delta > 0, values of y-data within delta of each other will use "
 "interpolation instead of full regression."
 msgstr ""
+"თუ დელტა > 0, თავის დელტაში y-მონაცემთა მნიშვნელობები სრული რეგრესიის მაგიერ "
+"ინტერპოლაციას გამოიყენებენ."
 
 #: src/frontend/dockwidgets/XYSmoothCurveDock.cpp:235
-#, fuzzy, kde-format
-#| msgid "Exceeded max number of iterations"
+#, kde-format
 msgid "The number of robustifying iterations"
-msgstr "იტერაციების მაქსიმალური რაოდენობა გადაჭარბებულია"
+msgstr "გამაძლიერებელი გამეორებების რაოდენობა"
 
 #: src/frontend/dockwidgets/XYSmoothCurveDock.cpp:239
 #, kde-format
 msgid "Padding mode to handle the edges of the data set"
-msgstr ""
+msgstr "შევსების რეჟიმი მონაცემთა ნაკრების წიბოების დასამუშავებლად"
 
 #: src/frontend/dockwidgets/XYSmoothCurveDock.cpp:243
 #, kde-format
 msgid "The value for constant padding at the left edge"
-msgstr ""
+msgstr "მნიშვნელობა მარცხენა წიბოსთან მუდმივი შევსებისთვის"
 
 #: src/frontend/dockwidgets/XYSmoothCurveDock.cpp:247
 #, kde-format
 msgid "The value for constant padding at the right edge"
-msgstr ""
+msgstr "მნიშვნელობა მარჯვენა წიბოსთან მუდმივი შევსებისთვის"
 
 #: src/frontend/dockwidgets/XYSmoothCurveDock.cpp:523
 #, kde-format
@@ -17616,12 +17516,10 @@ msgid "Properties: Function Curve"
 msgstr "თვისებები: ფუნქციის მრუდი"
 
 #: src/frontend/GuiObserver.cpp:300
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Properties: Interpolation"
+#, kde-format
 msgctxt "@title:window"
 msgid "Properties: Line Simplification"
-msgstr "თვისებები: ინტერპოლაცია"
+msgstr "თვისებები: ხაზის გამარტივება"
 
 #: src/frontend/GuiObserver.cpp:305
 #, kde-format
@@ -17654,12 +17552,10 @@ msgid "Properties: Fit"
 msgstr "თვისებები: ჩატევა"
 
 #: src/frontend/GuiObserver.cpp:330
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Properties: Reference Line"
+#, kde-format
 msgctxt "@title:window"
 msgid "Properties: Piecewise Linear Fit"
-msgstr "თვისებები: მიმართვის ხაზი"
+msgstr "თვისებები: ნაწილობრივი წრფივი ჩატევა"
 
 #: src/frontend/GuiObserver.cpp:335
 #, kde-format
@@ -17686,12 +17582,10 @@ msgid "Properties: Convolution/Deconvolution"
 msgstr ""
 
 #: src/frontend/GuiObserver.cpp:355
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Properties: Integration"
+#, kde-format
 msgctxt "@title:window"
 msgid "Properties: Baseline Correction"
-msgstr "თვისებები: ინტეგრაცია"
+msgstr "თვისებები: საბაზის ხაზის შესწორება"
 
 #: src/frontend/GuiObserver.cpp:360
 #, kde-format
@@ -17748,11 +17642,10 @@ msgid "Run Chart"
 msgstr "გრაფიკის გაშვება"
 
 #: src/frontend/GuiObserver.cpp:408
-#, fuzzy, kde-format
-#| msgid "Pareto Plot"
+#, kde-format
 msgctxt "@title:window"
 msgid "Pareto Chart"
-msgstr "პარეტოს ნახაზი"
+msgstr "პარეტოს დიაგრამა"
 
 #: src/frontend/GuiObserver.cpp:413
 #, kde-format
@@ -17797,20 +17690,16 @@ msgid "Properties: Data Extractor"
 msgstr "თვისებები: მონაცემების გამომღები"
 
 #: src/frontend/GuiObserver.cpp:455
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Properties: Notes"
+#, kde-format
 msgctxt "@title:window"
 msgid "Properties: Hypothesis Test"
-msgstr "თვისებები: შენიშვნები"
+msgstr "თვისებები: ჰიპოთეზის შემოწმება"
 
 #: src/frontend/GuiObserver.cpp:462
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Properties: Data Reduction"
+#, kde-format
 msgctxt "@title:window"
 msgid "Properties: Seasonal Decomposition"
-msgstr "თვისებები: მონაცემების შემცირება"
+msgstr "თვისებები: სეზონური დაშლა"
 
 #: src/frontend/GuiObserver.cpp:468
 #, kde-format
@@ -17868,12 +17757,10 @@ msgid "Properties: Workbook"
 msgstr "თვისებები: სამუშაო წიგნი"
 
 #: src/frontend/GuiObserver.cpp:545
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Properties: Fit"
+#, kde-format
 msgctxt "@title:window"
 msgid "Properties: Script"
-msgstr "თვისებები: ჩატევა"
+msgstr "თვისებები: სკრიპტი"
 
 #: src/frontend/GuiTools.cpp:82 src/frontend/GuiTools.cpp:126
 #: src/frontend/GuiTools.cpp:155 src/frontend/GuiTools.cpp:217
@@ -17912,10 +17799,9 @@ msgid "Dash-dot-dot Line"
 msgstr "ტირე, წერტილი, წერტილიანი ხაზი"
 
 #: src/frontend/GuiTools.cpp:132 src/frontend/GuiTools.cpp:161
-#, fuzzy, kde-format
-#| msgid "Dot Line"
+#, kde-format
 msgid "Round Dot Line"
-msgstr "წერტილებიანი ხაზი"
+msgstr "მრგვალი წერტილებიანი ხაზი"
 
 #: src/frontend/GuiTools.cpp:272
 #, kde-format
@@ -18116,17 +18002,17 @@ msgstr "სურათები (%1)"
 #: src/frontend/GuiTools.cpp:624
 #, kde-format
 msgid "Select file to load function definition"
-msgstr ""
+msgstr "აირჩიეთ ფაილი ფუნქციის აღწერის ჩასატვირთად"
 
 #: src/frontend/GuiTools.cpp:641 src/frontend/GuiTools.cpp:731
 #, kde-format
 msgid "LabPlot Function Definition"
-msgstr ""
+msgstr "LabPlot-ის ფუნქციის აღწერა"
 
 #: src/frontend/GuiTools.cpp:715
 #, kde-format
 msgid "Select file to save function definition"
-msgstr ""
+msgstr "აირჩიეთ ფაილი ფუნქციის აღწერის შესანახად"
 
 #. i18n: ectx: property (text), widget (QLabel, lComment)
 #. i18n: ectx: property (text), widget (QLabel, label_9)
@@ -18366,10 +18252,9 @@ msgstr "ელცხრილის პანელი"
 
 #. i18n: ectx: ToolBar (live_data_toolbar)
 #: src/frontend/labplotui.rc:79
-#, fuzzy, kde-format
-#| msgid "Live data source%1"
+#, kde-format
 msgid "Live Data Source Toolbar"
-msgstr "ცოცხალი მონაცემების წყარო %1"
+msgstr "მონაცემთა ცოცხალი წყაროს ხელსაწყოთა პანელი"
 
 #. i18n: ectx: ToolBar (notebook_toolbar)
 #: src/frontend/labplotui.rc:85
@@ -18606,10 +18491,9 @@ msgid "Couldn't open the temporary file for writing."
 msgstr "დროებითი ფაილის ჩასაწერად გახსნა შეუძლებელია."
 
 #: src/frontend/MainWin.cpp:1025
-#, fuzzy, kde-format
-#| msgid "Loading %1..."
+#, kde-format
 msgid "Saving %1..."
-msgstr "%1-ის ჩატვირთვა..."
+msgstr "%1-ის შენახვა..."
 
 #: src/frontend/MainWin.cpp:1103
 #, kde-format
@@ -18627,10 +18511,9 @@ msgid "Couldn't open the file '%1' for writing."
 msgstr "ფაილის %1 ჩასაწერად გახსნა შეუძლებელია."
 
 #: src/frontend/MainWin.cpp:1133
-#, fuzzy, kde-format
-#| msgid "Project successfully opened (in %1 seconds)."
+#, kde-format
 msgid "Project successfully saved (in %1 seconds)."
-msgstr "პროექტი წარმატებით გაიხსნა (%1 წამში)."
+msgstr "პროექტის შენახვა წარმატებულია (%1 წამში)."
 
 #: src/frontend/MainWin.cpp:1187 src/frontend/MainWin.cpp:1199
 #, kde-format
@@ -18953,20 +18836,19 @@ msgid "%1: clear selected rows(s)"
 msgstr "%1: მონიშნული მწკრივების გასუფთავება"
 
 #: src/frontend/note/NoteView.cpp:96
-#, fuzzy, kde-format
-#| msgid "&Edit"
+#, kde-format
 msgid "Edit"
-msgstr "&ჩასწორება"
+msgstr "ჩასწორება"
 
 #: src/frontend/note/NoteView.cpp:100
 #, kde-format
 msgid "Edit markdown source"
-msgstr ""
+msgstr "Markdown-ის წყაროს ჩასწორება"
 
 #: src/frontend/note/NoteView.cpp:106
 #, kde-format
 msgid "Preview rendered output"
-msgstr ""
+msgstr "დარენდერებული გამოტანის გადახედვა"
 
 #: src/frontend/notebook/NotebookView.cpp:48
 #, kde-format
@@ -19055,16 +18937,15 @@ msgstr "გრაფიკები"
 
 #: src/frontend/notebook/NotebookView.cpp:334
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:632
-#, fuzzy, kde-format
-#| msgid "Statistical Plots"
+#, kde-format
 msgid "Statistical Analysis"
-msgstr "სტატისტიკური გრაფიკები"
+msgstr "სტატისტიკური ანალიზი"
 
 #: src/frontend/notebook/NotebookView.cpp:335
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:633
 #, kde-format
 msgid "Hypothesis Test"
-msgstr ""
+msgstr "ჰიპოთეზის შემოწმება"
 
 #: src/frontend/notebook/NotebookView.cpp:341
 #, kde-format
@@ -19090,7 +18971,7 @@ msgstr "მზადაა"
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:915
 #, kde-format
 msgid "Hypothesis Test for %1"
-msgstr ""
+msgstr "ჰიპოთეზის შემოწმება %1-სთვის"
 
 #: src/frontend/notebook/NotebookView.cpp:433
 #, kde-format
@@ -19142,10 +19023,9 @@ msgid "Select template search path"
 msgstr "აირჩიეთ შაბლონის ძიების ბილიკი"
 
 #: src/frontend/PlotTemplateDialog.cpp:164
-#, fuzzy, kde-format
-#| msgid "No templates found."
+#, kde-format
 msgid "No template path provided."
-msgstr "შაბლონები ვერ ვიპოვე."
+msgstr "ნიმუშის ბილიკი მითითებული არაა."
 
 #: src/frontend/PlotTemplateDialog.cpp:171
 #, kde-format
@@ -19163,10 +19043,9 @@ msgstr "ფაილის წაკითხვის შეცდომა"
 #: src/frontend/PlotTemplateDialog.cpp:214
 #: src/frontend/PlotTemplateDialog.cpp:232
 #: src/frontend/PlotTemplateDialog.cpp:241
-#, fuzzy, kde-format
-#| msgid "Failed to load the selected plot template"
+#, kde-format
 msgid "Failed to load the plot template"
-msgstr "მონიშნული გრაფიკის ნიმუშის ჩატვირთვა ჩავარდა"
+msgstr "გრაფიკის ნიმუშის ჩატვირთვა ჩავარდა"
 
 #. i18n: ectx: property (placeholderText), widget (QLineEdit, leFilter)
 #: src/frontend/ProjectExplorer.cpp:71
@@ -19267,7 +19146,7 @@ msgstr[1] "პროექტების დათვალიერება: 
 #: src/frontend/script/FloatingToolBar.cpp:31
 #, kde-format
 msgid "Drag to move the toolbar"
-msgstr ""
+msgstr "ხელსაწყოთა პანელის გადასატანად, გადაათრიეთ"
 
 #: src/frontend/SettingsDatasetsPage.cpp:27
 #, kde-format
@@ -19368,16 +19247,14 @@ msgid "User Feedback"
 msgstr "მომხარებლის უკუკავშირი"
 
 #: src/frontend/SettingsDialog.cpp:102
-#, fuzzy, kde-format
-#| msgid "&Script"
+#, kde-format
 msgid "Scripting"
-msgstr "&სკრიპტი"
+msgstr "სკრიპტები"
 
 #: src/frontend/SettingsDialog.cpp:107
-#, fuzzy, kde-format
-#| msgid "&Edit"
+#, kde-format
 msgid "Editor"
-msgstr "&ჩასწორება"
+msgstr "რედაქტორი"
 
 #: src/frontend/SettingsDialog.cpp:170
 #, kde-format
@@ -19396,17 +19273,15 @@ msgid "Automatically show output when a script produces output"
 msgstr ""
 
 #: src/frontend/SettingsEditorPage.cpp:28
-#, fuzzy, kde-format
-#| msgid "importing Origin OPJ project files"
+#, kde-format
 msgid "Save script output in project files"
-msgstr "Origin-ის OPJ პროექტის ფაილების შემოტანა"
+msgstr "სკრიპტის გამონატანის შენახვა პროექტის ფაილებში"
 
 #: src/frontend/SettingsGeneralPage.cpp:27
-#, fuzzy, kde-format
-#| msgid "x, min"
+#, kde-format
 msgctxt "@label:spinbox Suffix for the auto save interval"
 msgid "%v min"
-msgstr "x, მინ"
+msgstr "%v წთ"
 
 #: src/frontend/SettingsGeneralPage.cpp:216
 #, kde-format
@@ -19441,7 +19316,7 @@ msgstr "ნოუთბუქით"
 #: src/frontend/SettingsGeneralPage.cpp:228
 #, kde-format
 msgid "With Python Script"
-msgstr ""
+msgstr "Python-ის სკრიპტით"
 
 #: src/frontend/SettingsGeneralPage.cpp:231
 #, kde-format
@@ -19589,6 +19464,7 @@ msgstr ""
 #, kde-format
 msgid "If enabled spreadsheet and matrix data is saved in the project file"
 msgstr ""
+"თუ ჩართულია, ელცხრილის და მატრიცის მონაცემები პროექტის ფაილში იქნება შენახული"
 
 #: src/frontend/SettingsNotebookPage.cpp:35
 #, kde-format
@@ -19632,7 +19508,7 @@ msgstr "დადასტურების თხოვნა უკანა�
 #: src/frontend/SettingsScriptingPage.cpp:39
 #, kde-format
 msgid "Select a virtual environment folder containing pyvenv.cfg."
-msgstr ""
+msgstr "აირჩიეთ pyvenv.cfg-ის შემცველი ვირტუალური გარემოს საქაღალდე."
 
 #: src/frontend/SettingsScriptingPage.cpp:45
 #, kde-format
@@ -19640,17 +19516,19 @@ msgid ""
 "Installation path of the Python interpreter currently running. Virtual "
 "environments using the same Python installation share this path."
 msgstr ""
+"ამჟამად გაშვებული Python-ის ინტერპრეტატორის დაყენების ბილიკი. ვირტუალური "
+"გარემოები, რომლებიც იყენებენ ერთსა და იმავე Python-ის, ამ ბილიკს იყენებენ."
 
 #: src/frontend/SettingsScriptingPage.cpp:76
 #, kde-format
 msgid "%1 (Python: %2) -  Default"
-msgstr ""
+msgstr "%1 (Python: %2) -  ნაგულისხმევი"
 
 #: src/frontend/SettingsScriptingPage.cpp:85
 #, kde-format
 msgctxt "@title:window"
 msgid "Select the Virtual Environment Folder"
-msgstr ""
+msgstr "ვირტუალური გარემოს საქაღალდის არჩევა"
 
 #: src/frontend/SettingsScriptingPage.cpp:227
 #, kde-format
@@ -19658,22 +19536,23 @@ msgid ""
 "The selected environment differs from the saved one. Save and restart "
 "LabPlot for the change to take effect."
 msgstr ""
+"არჩეული გარემო განსხვავდება შენახულისგან. ცვლილებების ძალაში შესასვლელად "
+"შეინახეთ და გაუშვით LabPlot თავიდან."
 
 #: src/frontend/SettingsScriptingPage.cpp:303
-#, fuzzy, kde-format
-#| msgid "%1 (System, %2)"
+#, kde-format
 msgid "%1 (Python: %2)"
-msgstr "%1 (სისტემა, %2)"
+msgstr "%1 (Python: %2)"
 
 #: src/frontend/SettingsScriptingPage.cpp:308
 #, kde-format
 msgid "The selected virtual environment does not contain a Python executable."
-msgstr ""
+msgstr "არჩეული ვირტუალური გარემო გამშვებ ფაილს python არ შეიცავს."
 
 #: src/frontend/SettingsScriptingPage.cpp:314
 #, kde-format
 msgid "The selected virtual environment does not contain a pyvenv.cfg file."
-msgstr ""
+msgstr "არჩეული ვირტუალური გარემო ფაილს pyvenv.cfg არ შეიცავს."
 
 #: src/frontend/SettingsScriptingPage.cpp:342
 #: src/frontend/SettingsScriptingPage.cpp:373
@@ -20026,7 +19905,7 @@ msgstr "მნიშვნელობის მოცილება"
 #: src/frontend/spreadsheet/DropValuesDialog.cpp:80
 #, kde-format
 msgid "Delete entire rows in the spreadsheet if the condition is met."
-msgstr ""
+msgstr "სრული მწკრივების წაშლა ელცხრილში, თუ პირობა სრულდება."
 
 #: src/frontend/spreadsheet/DropValuesDialog.cpp:1031
 #: src/frontend/spreadsheet/DropValuesDialog.cpp:1038
@@ -20095,26 +19974,22 @@ msgid "Invalid start value"
 msgstr "დაწყების არასწორი მნიშვნელობა"
 
 #: src/frontend/spreadsheet/EquidistantValuesDialog.cpp:264
-#, fuzzy, kde-format
-#| msgid "Invalid end value, must be bigger than the start value"
+#, kde-format
 msgid "Invalid end value, must be greater than the start value"
 msgstr "არასწორი ბოლო მნიშვნელობა. უნდა იყოს საწყის მნიშვნელობაზე დიდი"
 
 #: src/frontend/spreadsheet/EquidistantValuesDialog.cpp:307
-#, fuzzy, kde-format
-#| msgid "The number of values to be generated must be bigger than one"
+#, kde-format
 msgid "The number of values to be generated must be greater than one"
 msgstr "გენერირებული მნიშვნელობები რაოდენობა ერთზე მეტი უნდა იყოს"
 
 #: src/frontend/spreadsheet/EquidistantValuesDialog.cpp:324
-#, fuzzy, kde-format
-#| msgid "Invalid numeric increment value, must be bigger than zero"
+#, kde-format
 msgid "Invalid numeric increment value, must be greater than zero"
 msgstr "არასწორი რიცხვითი ზრდის მნიშვნელობა. ნულზე მეტი უნდა იყოს"
 
 #: src/frontend/spreadsheet/EquidistantValuesDialog.cpp:333
-#, fuzzy, kde-format
-#| msgid "Invalid Date&Time increment value, must be bigger than zero"
+#, kde-format
 msgid "Invalid Date&Time increment value, must be greater than zero"
 msgstr "არასწორი თარიღისა და დროის ზრდის მნიშვნელობა. ნულზე მეტი უნდა იყოს"
 
@@ -20379,11 +20254,10 @@ msgid "Plot Area %1"
 msgstr "დასახაზი ადგილი %1"
 
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:921
-#, fuzzy, kde-format
-#| msgid "Distribution Fit to '%1'"
+#, kde-format
 msgctxt "Curve fitting"
 msgid "Piecewise Linear Fit to '%1'"
-msgstr "განაწილების ჩატევა '%1'-ზე"
+msgstr "ნაწილობრივ წრფივი ჩატევა '%1'-მდე"
 
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:936
 #, kde-format
@@ -20391,34 +20265,29 @@ msgid "Fourier Filter of '%1'"
 msgstr "'%1'-ის ფურიეს ფილტრი"
 
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:939
-#, fuzzy, kde-format
-#| msgid "Fourier Transform"
+#, kde-format
 msgid "Fourier Transform of '%1'"
-msgstr "ფურიეს გარდაქმნა"
+msgstr "'%1'-ის ფურიეს გარდაქმნა"
 
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:942
-#, fuzzy, kde-format
-#| msgid "Hilbert Transform"
+#, kde-format
 msgid "Hilbert Transform of '%1'"
-msgstr "ჰილბერდის გარდაქმნა"
+msgstr "'%1'-ის ჰილბერდის გარდაქმნა"
 
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:945
-#, fuzzy, kde-format
-#| msgid "Interpolation of '%1'"
+#, kde-format
 msgid "Convolution of '%1'"
-msgstr "'%1'-ის ინტერპოლაცია"
+msgstr "'%1'-ის კონვოლუცია"
 
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:948
-#, fuzzy, kde-format
-#| msgid "Interpolation of '%1'"
+#, kde-format
 msgid "Correlation of '%1'"
-msgstr "'%1'-ის ინტერპოლაცია"
+msgstr "'%1'-ის კორელაცია"
 
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:954
-#, fuzzy, kde-format
-#| msgid "Function of '%1'"
+#, kde-format
 msgid "Baseline Correction of '%1'"
-msgstr "'%1'-ის ფუნქცია"
+msgstr "'%1'-ის საბაზისო ხაზის კორექცია"
 
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:985
 #, kde-format
@@ -20457,30 +20326,26 @@ msgid "Sample"
 msgstr "სინჯი"
 
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:1340
-#, fuzzy, kde-format
-#| msgid "&New Plot Area in an existing Worksheet"
+#, kde-format
 msgid "New Plot Area in an Existing Worksheet"
-msgstr "&ახალი გრაფიკის ალაგი არსებლ სამუშაო ფურცელში"
+msgstr "ახალი გრაფიკის არე არსებულ სამუშაო ფურცელში"
 
 #. i18n: ectx: property (text), widget (QRadioButton, rbPlotPlacementNewWorksheet)
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:1341
 #: src/frontend/ui/spreadsheet/plotdatawidget.ui:202
-#, fuzzy, kde-format
-#| msgid "New Plot Area in a new Worksheet"
+#, kde-format
 msgid "New Plot Area in a New Worksheet"
-msgstr "ახალი გრაფიკის ალაგი ახალ სამუშაო ფურცელზე"
+msgstr "ახალი გრაფიკის არე ახალ სამუშაო ფურცელში"
 
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:1348
-#, fuzzy, kde-format
-#| msgid "&New Plot Area in an existing Worksheet"
+#, kde-format
 msgid "New Plot Areas in an Existing Worksheet"
-msgstr "&ახალი გრაფიკის ალაგი არსებლ სამუშაო ფურცელში"
+msgstr "ახალი გრაფიკის არეები არსებულ სამუშაო ფურცელში"
 
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:1349
-#, fuzzy, kde-format
-#| msgid "New Plot Area in a new Worksheet"
+#, kde-format
 msgid "New Plot Areas in a New Worksheet"
-msgstr "ახალი გრაფიკის ალაგი ახალ სამუშაო ფურცელზე"
+msgstr "ახალი გრაფიკის არე ახალ სამუშაო ფურცელში"
 
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:1376
 #, kde-format
@@ -20824,10 +20689,9 @@ msgstr "დალაგება"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:129
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:134
-#, fuzzy, kde-format
-#| msgid "Zoom View"
+#, kde-format
 msgid "Zoom level"
-msgstr "ხედის გადიდება"
+msgstr "გადიდების დონე"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:358
 #, kde-format
@@ -20868,9 +20732,7 @@ msgid "Equidistant Values"
 msgstr "თანაბრადდაშორებული მნიშვნელობები"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:372
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Equidistant Date&Time Values"
+#, kde-format
 msgid "Equidistant Date&Time Values"
 msgstr "თანაბრად დაშორებული თარიღისა და დროის მნიშვნელობები"
 
@@ -20909,10 +20771,9 @@ msgid "Clear Masks"
 msgstr "ნიღბების გასუფთავება"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:384
-#, fuzzy, kde-format
-#| msgid "&Transpose"
+#, kde-format
 msgid "Transpose"
-msgstr "&ტრანსპონირება"
+msgstr "ტრანსპოზიცია"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:386
 #, kde-format
@@ -20933,10 +20794,9 @@ msgid "Column Statistics..."
 msgstr "სვეტის სტატისტიკა..."
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:392
-#, fuzzy, kde-format
-#| msgid "Column Statistics Spreadsheet"
+#, kde-format
 msgid "Columns Statistics Spreadsheet"
-msgstr "სვეტის სტატისტიკის ცხრილი"
+msgstr "სვეტის სტატისტიკის ელცხრილი"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:398
 #, kde-format
@@ -21161,15 +21021,14 @@ msgid "Unfreeze Column"
 msgstr "სვეტის გაყინვის მოხსნა"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:1957
-#, fuzzy, kde-format
-#| msgid "Import as:"
+#, kde-format
 msgid "Import Headers"
-msgstr "შემოტანა, როგორც:"
+msgstr "თავსართების შემოტანა"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:1958
 #, kde-format
 msgid "Do you want to use the first row as column headers?"
-msgstr ""
+msgstr "გნებავთ პირველი მწკრივის სვეტის სათაურად გამოყენება?"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:2121
 #, kde-format
@@ -21190,7 +21049,7 @@ msgstr "%1: მონიშნული უჯრედების შენი
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:2367
 #, kde-format
 msgid "Seasonal Decomposition for %1"
-msgstr ""
+msgstr "სეზონური დაშლა %1-ისთვის"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:2388
 #, kde-format
@@ -21256,17 +21115,14 @@ msgstr ""
 "გააბრტყელებთ. "
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:3018
-#, fuzzy, kde-format
-#| msgid "The file already exists. Do you really want to overwrite it?"
+#, kde-format
 msgid "The spreadsheet has %1 rows. Do you really want to transpose it?"
-msgstr "ფაილი უკვე არსებობს. ნამდვილად გსურთ მისი თავზე გადაწერა?"
+msgstr "ელცხრილს აქვს %1 მწკრივი. ნამდვილად გნებავთ მისი ტრანსპოზიცია?"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:3019
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Print Spreadsheet"
+#, kde-format
 msgid "Transpose Spreadsheet"
-msgstr "ელცხრილის დაბეჭდვა"
+msgstr "ელცხრილის გადატანა"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:3055
 #, kde-format
@@ -21497,28 +21353,24 @@ msgid "Location Measures"
 msgstr "მდებარეობის გაზომვები"
 
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:68
-#, fuzzy, kde-format
-#| msgid "ArithmeticMean"
+#, kde-format
 msgid "Arithmetic Mean"
 msgstr "საშუალო არითმეტიკული"
 
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:69
-#, fuzzy, kde-format
-#| msgid "GeometricMean"
+#, kde-format
 msgid "Geometric Mean"
 msgstr "საშუალო გეომეტრიული"
 
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:70
-#, fuzzy, kde-format
-#| msgid "HarmonicMean"
+#, kde-format
 msgid "Harmonic Mean"
 msgstr "საშუალო ჰარმონიული"
 
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:71
-#, fuzzy, kde-format
-#| msgid "ContraharmonicMean"
+#, kde-format
 msgid "Contraharmonic Mean"
-msgstr "საშუალო ჰარმონიული"
+msgstr "საშუალო კონტრჰარმონიული"
 
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:73
 #, kde-format
@@ -21538,27 +21390,24 @@ msgid "Dispersion Measures"
 msgstr "განაწილების გაზომვები"
 
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:83
-#, fuzzy, kde-format
-#| msgid "Mean absolute deviation around mean"
+#, kde-format
 msgid "Mean Absolute Deviation Around Mean"
 msgstr "საშუალო აბსოლუტური გადახრა საშუალოს გარშემო"
 
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:84
-#, fuzzy, kde-format
-#| msgid "Mean absolute deviation around median"
+#, kde-format
 msgid "Mean Absolute Deviation Around Median"
 msgstr "საშუალო აბსოლუტური გადახრა მედიანის გარშემო"
 
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:85
-#, fuzzy, kde-format
-#| msgid "Median absolute deviation"
+#, kde-format
 msgid "Median Absolute Deviation"
 msgstr "მედიანის აბსოლუტური გადახრა"
 
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:87
 #, kde-format
 msgid "Average 2-Period Moving Range"
-msgstr ""
+msgstr "საშუალო ორპერიოდიანი გადაადგილების შუალედი"
 
 #. i18n: ectx: property (text), widget (QLabel, label_3)
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:90
@@ -22293,10 +22142,9 @@ msgstr "გამოსახულება:"
 
 #. i18n: ectx: property (text), widget (QCheckBox, cbFileEmbedd)
 #: src/frontend/ui/datapickerimagewidget.ui:701
-#, fuzzy, kde-format
-#| msgid "Embedd"
+#, kde-format
 msgid "Embed"
-msgstr "ჩადგმული"
+msgstr "ჩაშენება"
 
 #. i18n: ectx: property (text), widget (QCheckBox, cbFileRelativePath)
 #: src/frontend/ui/datapickerimagewidget.ui:708
@@ -23353,17 +23201,15 @@ msgstr "QoS 2"
 
 #. i18n: ectx: property (toolTip), widget (QListWidget, lwColumns)
 #: src/frontend/ui/datasources/parquetoptionswidget.ui:93
-#, fuzzy, kde-format
-#| msgid " Select the file to import"
+#, kde-format
 msgid "Select which columns to import"
-msgstr " აირჩიეთ შემოსატანი ფაილი"
+msgstr "აირჩიეთ სასურველი სვეტები შემოსატანად"
 
 #. i18n: ectx: property (text), widget (QPushButton, bDeselectAll)
 #: src/frontend/ui/datasources/parquetoptionswidget.ui:109
-#, fuzzy, kde-format
-#| msgid "Select All"
+#, kde-format
 msgid "Deselect All"
-msgstr "ყველას მონიშვნა"
+msgstr "მონიშვნის მოხსნა ყველაფერზე"
 
 #. i18n: ectx: property (toolTip), widget (QTreeWidget, twContent)
 #: src/frontend/ui/datasources/rootoptionswidget.ui:30
@@ -23585,10 +23431,9 @@ msgstr "ჭდეების სვეტი:"
 #. i18n: ectx: property (text), widget (QLabel, lMajorTicksColumn)
 #: src/frontend/ui/dockwidgets/axisdock.ui:808
 #: src/frontend/ui/dockwidgets/axisdock.ui:1116
-#, fuzzy, kde-format
-#| msgid "Position Y:"
+#, kde-format
 msgid "Position Column:"
-msgstr "მდებარეობის Y:"
+msgstr "მდებარეობის სვეტი:"
 
 #. i18n: ectx: property (text), widget (QLabel, lPosition)
 #. i18n: ectx: property (text), widget (QLabel, lOrientation)
@@ -24096,8 +23941,7 @@ msgstr "სიგანე:"
 
 #. i18n: ectx: property (text), widget (QLabel, lPlotColorMode)
 #: src/frontend/ui/dockwidgets/cartesianplotdock.ui:48
-#, fuzzy, kde-format
-#| msgid "Plot's Color:"
+#, kde-format
 msgid "Plot Colors:"
 msgstr "გრაფიკის ფერი:"
 
@@ -24446,10 +24290,9 @@ msgstr "კუთხის რადიუსი:"
 
 #. i18n: ectx: attribute (title), widget (QWidget, tabStack)
 #: src/frontend/ui/dockwidgets/cartesianplotdock.ui:1506
-#, fuzzy, kde-format
-#| msgid "Stacked"
+#, kde-format
 msgid "Stack"
-msgstr "ჩალაგებული"
+msgstr "დასტა"
 
 #. i18n: ectx: property (text), widget (QLabel, label_2)
 #: src/frontend/ui/dockwidgets/cartesianplotlegenddock.ui:87
@@ -24515,10 +24358,9 @@ msgstr "კუთხის რადიუსი:"
 #. i18n: ectx: property (text), widget (QLabel, lFormulaAutoUpdate)
 #: src/frontend/ui/dockwidgets/columndock.ui:65
 #: src/frontend/ui/dockwidgets/xylinesimplificationcurvedockgeneraltab.ui:407
-#, fuzzy, kde-format
-#| msgid "Update"
+#, kde-format
 msgid "Auto-Update"
-msgstr "განახლება"
+msgstr "ავტომატური განახლება"
 
 #. i18n: ectx: property (toolTip), widget (QToolButton, tbConstants)
 #. i18n: ectx: property (toolTip), widget (QToolButton, tbConstants1)
@@ -24540,10 +24382,9 @@ msgstr "კონსტანტები"
 #: src/frontend/ui/dockwidgets/xyequationcurvedockgeneraltab.ui:254
 #: src/frontend/ui/dockwidgets/xyfitcurvedockgeneraltab.ui:1197
 #: src/frontend/ui/spreadsheet/functionvalueswidget.ui:83
-#, fuzzy, kde-format
-#| msgid "Clausen function"
+#, kde-format
 msgid "Load a custom function"
-msgstr "კლაუზენის ფუნქცია"
+msgstr "მომხმარებლის ფუნქციის ჩატვირთვა"
 
 #. i18n: ectx: property (toolTip), widget (QToolButton, tbFunctions)
 #. i18n: ectx: property (toolTip), widget (QToolButton, tbFunctions1)
@@ -24565,17 +24406,15 @@ msgstr "ფუნქციები"
 #: src/frontend/ui/dockwidgets/xyequationcurvedockgeneraltab.ui:267
 #: src/frontend/ui/dockwidgets/xyfitcurvedockgeneraltab.ui:1210
 #: src/frontend/ui/spreadsheet/functionvalueswidget.ui:96
-#, fuzzy, kde-format
-#| msgid "Clausen function"
+#, kde-format
 msgid "Save a custom function"
-msgstr "კლაუზენის ფუნქცია"
+msgstr "მორგებული ფუნქციის შენახვა"
 
 #. i18n: ectx: property (text), widget (QLabel, lFormulaAutoResize)
 #: src/frontend/ui/dockwidgets/columndock.ui:261
-#, fuzzy, kde-format
-#| msgid "Auto-save:"
+#, kde-format
 msgid "Auto-Resize"
-msgstr "ავტომატური-შენახვა:"
+msgstr "ზომის ავტომატური შეცვლა"
 
 #. i18n: ectx: property (text), widget (QLabel, lFunction)
 #: src/frontend/ui/dockwidgets/columndock.ui:273
@@ -24593,10 +24432,9 @@ msgstr "გრაფიკის დანიშნულება:"
 
 #. i18n: ectx: property (text), widget (QLabel, lFormula)
 #: src/frontend/ui/dockwidgets/columndock.ui:370
-#, fuzzy, kde-format
-#| msgid "Formula:"
+#, kde-format
 msgid "Formula"
-msgstr "ფორმულა:"
+msgstr "ფორმულა"
 
 #. i18n: ectx: property (text), widget (QPushButton, bApply)
 #. i18n: ectx: property (text), widget (QPushButton, pbApply)
@@ -24786,7 +24624,7 @@ msgstr ""
 #: src/frontend/ui/dockwidgets/hypothesistestdock.ui:50
 #, kde-format
 msgid "Significance Level α:"
-msgstr ""
+msgstr "მნიშვნელობის დონე α:"
 
 #. i18n: ectx: property (text), widget (QPushButton, pbRecalculate)
 #: src/frontend/ui/dockwidgets/hypothesistestdock.ui:95
@@ -24816,10 +24654,9 @@ msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, lH1)
 #: src/frontend/ui/dockwidgets/hypothesistestdock.ui:121
-#, fuzzy, kde-format
-#| msgid "Derivative:"
+#, kde-format
 msgid "Alternative:"
-msgstr "წარმოებული:"
+msgstr "ალტერნატივა:"
 
 #. i18n: ectx: property (text), widget (QLabel, lHypothesis)
 #: src/frontend/ui/dockwidgets/hypothesistestdock.ui:276
@@ -24829,10 +24666,9 @@ msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, lTest)
 #: src/frontend/ui/dockwidgets/hypothesistestdock.ui:296
-#, fuzzy, kde-format
-#| msgid "Test"
+#, kde-format
 msgid "Test:"
-msgstr "შემოწმება"
+msgstr "შემოწმება:"
 
 #. i18n: ectx: property (text), widget (QLabel, lPositionY)
 #: src/frontend/ui/dockwidgets/imagedock.ui:136
@@ -24973,10 +24809,9 @@ msgstr "თემები"
 
 #. i18n: ectx: property (text), widget (QPushButton, bWillUpdateNow)
 #: src/frontend/ui/dockwidgets/livedatadock.ui:344
-#, fuzzy, kde-format
-#| msgid "Update Will Message"
+#, kde-format
 msgid "Update Message"
-msgstr "LWT შეტყობინების განახლება"
+msgstr "განახლების შეტყობინება"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, cbReadingType)
 #: src/frontend/ui/dockwidgets/livedatadock.ui:371
@@ -25086,24 +24921,21 @@ msgstr "მაქს. ზედა ლიმიტი:"
 
 #. i18n: ectx: property (text), widget (QLabel, lUpperLimitSpecification)
 #: src/frontend/ui/dockwidgets/processbehaviorchartdock.ui:186
-#, fuzzy, kde-format
-#| msgid "Upper Limit"
+#, kde-format
 msgid "Upper Limit:"
-msgstr "ზედა ლიმიტი"
+msgstr "ზედა ლიმიტი:"
 
 #. i18n: ectx: property (text), widget (QLabel, lLowerLimitSpecification)
 #: src/frontend/ui/dockwidgets/processbehaviorchartdock.ui:200
-#, fuzzy, kde-format
-#| msgid "Lower Limit"
+#, kde-format
 msgid "Lower Limit:"
-msgstr "ქვედა ლიმიტი"
+msgstr "ქვედა ლიმიტი:"
 
 #. i18n: ectx: property (text), widget (QLabel, lLimitsType)
 #: src/frontend/ui/dockwidgets/processbehaviorchartdock.ui:230
-#, fuzzy, kde-format
-#| msgid "Center:"
+#, kde-format
 msgid "Center/Limits:"
-msgstr "ცენტრი:"
+msgstr "ცენტრი/ლიმიტები:"
 
 #. i18n: ectx: property (text), widget (QLabel, lExactLimits)
 #: src/frontend/ui/dockwidgets/processbehaviorchartdock.ui:269
@@ -25196,10 +25028,9 @@ msgstr "ვერსია:"
 
 #. i18n: ectx: property (text), widget (QLabel, label_3)
 #: src/frontend/ui/dockwidgets/projectdock.ui:214
-#, fuzzy, kde-format
-#| msgid "Compressed"
+#, kde-format
 msgid "Compress File:"
-msgstr "შეკუმშული"
+msgstr "ფაილის შეკუმშვა:"
 
 #. i18n: ectx: property (text), widget (QLabel, label_2)
 #: src/frontend/ui/dockwidgets/projectdock.ui:237
@@ -25337,10 +25168,9 @@ msgstr "პარამეტრები"
 
 #. i18n: ectx: property (text), widget (QLabel, lMSTLPeriods)
 #: src/frontend/ui/dockwidgets/seasonaldecompositiondock.ui:163
-#, fuzzy, kde-format
-#| msgid "Period:"
+#, kde-format
 msgid "Periods:"
-msgstr "პერიოდი:"
+msgstr "პერიოდები:"
 
 #. i18n: ectx: property (text), widget (QLabel, lMSTLLambda)
 #: src/frontend/ui/dockwidgets/seasonaldecompositiondock.ui:173
@@ -25362,71 +25192,63 @@ msgstr "იტერაციები:"
 
 #. i18n: ectx: property (text), widget (QLabel, lSTLRobust)
 #: src/frontend/ui/dockwidgets/seasonaldecompositiondock.ui:218
-#, fuzzy, kde-format
-#| msgid "Robust fit:"
+#, kde-format
 msgid "Robust:"
-msgstr "მდგრადი ჩატევა:"
+msgstr "მტკიცე:"
 
 #. i18n: ectx: property (text), widget (QLabel, lSTLSeasonalLength)
 #: src/frontend/ui/dockwidgets/seasonaldecompositiondock.ui:248
-#, fuzzy, kde-format
-#| msgid "Min. Length:"
+#, kde-format
 msgid "Seasonal Length:"
-msgstr "მინ. სიგრძე:"
+msgstr "სეზონური სიგრძე:"
 
 #. i18n: ectx: property (text), widget (QLabel, lSTLTrendLength)
 #: src/frontend/ui/dockwidgets/seasonaldecompositiondock.ui:265
-#, fuzzy, kde-format
-#| msgid "Min. Length:"
+#, kde-format
 msgid "Trend Length:"
-msgstr "მინ. სიგრძე:"
+msgstr "ტრენდის სიგრძე:"
 
 #. i18n: ectx: property (text), widget (QLabel, lSTLLowPassLength)
 #: src/frontend/ui/dockwidgets/seasonaldecompositiondock.ui:299
-#, fuzzy, kde-format
-#| msgid "Length:"
+#, kde-format
 msgid "Low-Pass Length:"
-msgstr "ხანგრძლივობა:"
+msgstr "დაბალი გავლის სიგრძე:"
 
 #. i18n: ectx: property (text), widget (QLabel, lSTLSeasonalDegree)
 #: src/frontend/ui/dockwidgets/seasonaldecompositiondock.ui:349
-#, fuzzy, kde-format
-#| msgid "Degree:"
+#, kde-format
 msgid "Seasonal Degree:"
-msgstr "გრადუსი:"
+msgstr "სეზონური ხარისხი:"
 
 #. i18n: ectx: property (text), widget (QLabel, lSTLTrendDegree)
 #: src/frontend/ui/dockwidgets/seasonaldecompositiondock.ui:359
-#, fuzzy, kde-format
-#| msgid "Degree:"
+#, kde-format
 msgid "Trend Degree:"
-msgstr "გრადუსი:"
+msgstr "ტრენდული ხარისხი:"
 
 #. i18n: ectx: property (text), widget (QLabel, lSTLLowPassDegree)
 #: src/frontend/ui/dockwidgets/seasonaldecompositiondock.ui:369
-#, fuzzy, kde-format
-#| msgid "Degree:"
+#, kde-format
 msgid "Low-Pass Degree:"
-msgstr "გრადუსი:"
+msgstr "დაბალი გავლის დონე:"
 
 #. i18n: ectx: property (text), widget (QLabel, lSTLSeasonalJump)
 #: src/frontend/ui/dockwidgets/seasonaldecompositiondock.ui:395
 #, kde-format
 msgid "Seasonal Jump:"
-msgstr ""
+msgstr "სეზონური გადასვლა:"
 
 #. i18n: ectx: property (text), widget (QLabel, lSTLTrendJump)
 #: src/frontend/ui/dockwidgets/seasonaldecompositiondock.ui:429
 #, kde-format
 msgid "Trend Jump:"
-msgstr ""
+msgstr "ტრენდის გადასვლა:"
 
 #. i18n: ectx: property (text), widget (QLabel, lSTLLowPassJump)
 #: src/frontend/ui/dockwidgets/seasonaldecompositiondock.ui:463
-#, fuzzy, kde-format
-#| msgid "Low Pass"
+#, kde-format
 msgid "Low-Pass Jump:"
-msgstr "დაბალსიხშირული ფილტრი"
+msgstr "დაბალი გავლის გადასვლა:"
 
 #. i18n: ectx: property (text), widget (QLabel, lShowComments)
 #: src/frontend/ui/dockwidgets/spreadsheetdock.ui:113
@@ -25456,10 +25278,9 @@ msgstr "თავსართი"
 
 #. i18n: ectx: property (text), widget (QLabel, lStatisticsSpreadsheet)
 #: src/frontend/ui/dockwidgets/spreadsheetdock.ui:239
-#, fuzzy, kde-format
-#| msgid "Statistics"
+#, kde-format
 msgid "Statistics:"
-msgstr "სტატისტიკა"
+msgstr "სტატისტიკა:"
 
 #. i18n: ectx: property (text), widget (QCheckBox, cbMeanDeviation)
 #: src/frontend/ui/dockwidgets/statisticsspreadsheetdock.ui:190
@@ -25521,8 +25342,7 @@ msgstr "X-დიაპაზონი:"
 
 #. i18n: ectx: property (text), widget (QLabel, lSubtraction)
 #: src/frontend/ui/dockwidgets/xybaselinecorrectioncurvedockgeneraltab.ui:287
-#, fuzzy, kde-format
-#| msgid "Subtract"
+#, kde-format
 msgid "Subtraction"
 msgstr "გამოკლება"
 
@@ -25693,20 +25513,16 @@ msgstr "y=g(t)"
 
 #. i18n: ectx: property (toolTip), widget (QSpinBox, sbCount)
 #: src/frontend/ui/dockwidgets/xyequationcurvedockgeneraltab.ui:311
-#, fuzzy, kde-format
-#| msgid "Number of points:"
+#, kde-format
 msgid "Number of points to evaluate"
-msgstr "წერტილების რაოდენობა:"
+msgstr "შესაფასებელი წერტილების რაოდენობა"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, cbAutoPoints)
 #: src/frontend/ui/dockwidgets/xyequationcurvedockgeneraltab.ui:327
-#, fuzzy, kde-format
-#| msgid ""
-#| "Automatically determine the optimal number of digits after the decimal "
-#| "point"
+#, kde-format
 msgid "Automatically calculate the number of points based on plot pixel width"
 msgstr ""
-"წილადის წერტილის შემდეგ ციფრების ოპტიმალური რაოდენობის ავტომატური დადგენა"
+"წერტილების რაოდენობის ავტომატური გამოთვლა ნახაზის პიქსელის სიგანის მიხედვით"
 
 #. i18n: ectx: property (toolTip), widget (QLabel, lName)
 #: src/frontend/ui/dockwidgets/xyfitcurvedockgeneraltab.ui:36
@@ -26117,13 +25933,13 @@ msgstr "გამარტივება"
 #: src/frontend/ui/dockwidgets/xypiecewiselinearfitcurvedockgeneraltab.ui:17
 #, kde-format
 msgid "Penalty:"
-msgstr ""
+msgstr "სასჯელი:"
 
 #. i18n: ectx: property (text), widget (QLabel, lMaxChangepoints)
 #: src/frontend/ui/dockwidgets/xypiecewiselinearfitcurvedockgeneraltab.ui:24
 #, kde-format
 msgid "Max Changepoints:"
-msgstr ""
+msgstr "მაქს. ცვლილების წერტილები:"
 
 #. i18n: ectx: property (text), widget (QLabel, lXRangeDateTime)
 #. i18n: ectx: property (text), widget (QLabel, lEvalRange)
@@ -26140,10 +25956,9 @@ msgstr ".."
 
 #. i18n: ectx: property (text), item, widget (QComboBox, cbMethod)
 #: src/frontend/ui/dockwidgets/xypiecewiselinearfitcurvedockgeneraltab.ui:191
-#, fuzzy, kde-format
-#| msgid "Quit Presentation"
+#, kde-format
 msgid "Binary Segmentation"
-msgstr "პრეზენტაციიდან გასვლა"
+msgstr "ბინარული სეგმენტაცია"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, cbMethod)
 #: src/frontend/ui/dockwidgets/xypiecewiselinearfitcurvedockgeneraltab.ui:196
@@ -26153,42 +25968,41 @@ msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, lMinSegmentSize)
 #: src/frontend/ui/dockwidgets/xypiecewiselinearfitcurvedockgeneraltab.ui:234
-#, fuzzy, kde-format
-#| msgid "2 Point Segment"
+#, kde-format
 msgid "Min Segment Size:"
-msgstr "2 წერტილიანი სეგმენტი"
+msgstr "მინ. სეგმენტის ზომა:"
 
 #. i18n: ectx: property (text), widget (QLabel, lFitRange)
 #: src/frontend/ui/dockwidgets/xypiecewiselinearfitcurvedockgeneraltab.ui:248
-#, fuzzy, kde-format
-#| msgid "Plot Range:"
+#, kde-format
 msgid "Fit Range:"
-msgstr "გრაფიკის დიაპაზონი:"
+msgstr "ჩატევის დიაპაზონი:"
 
 #. i18n: ectx: property (text), widget (QCheckBox, chkChangepointLines)
 #: src/frontend/ui/dockwidgets/xypiecewiselinearfitcurvedockgeneraltab.ui:367
-#, fuzzy, kde-format
-#| msgid "Crossing Lines"
+#, kde-format
 msgid "Changepoint Lines"
-msgstr "კვეთადი ხაზები"
+msgstr "ცვლილების წერტილის ხაზები"
 
 #. i18n: ectx: property (toolTip), widget (NumberSpinBox, sbDelta)
 #: src/frontend/ui/dockwidgets/xysmoothcurvedockgeneraltab.ui:27
 #, kde-format
 msgid "Distance threshold for optimization (0 = compute all points)"
-msgstr ""
+msgstr "მანძილის ზღვარი ოპტიმიზაციისთვის (0 = ყველა წერტილის გამოთვლა)"
 
 #. i18n: ectx: property (toolTip), widget (QLabel, lSpan)
 #: src/frontend/ui/dockwidgets/xysmoothcurvedockgeneraltab.ui:98
 #, kde-format
 msgid "Fraction of data points used for local regression (0.0 < span ≤ 1.0)"
 msgstr ""
+"ლოკალური რეგრესიისთვის გამოყენებული მონაცემთა წერტილების ნაწილი (0.0 < span "
+"≤ 1.0)"
 
 #. i18n: ectx: property (text), widget (QLabel, lSpan)
 #: src/frontend/ui/dockwidgets/xysmoothcurvedockgeneraltab.ui:101
 #, kde-format
 msgid "Span:"
-msgstr ""
+msgstr "ინტერვალი:"
 
 #. i18n: ectx: property (toolTip), widget (QLabel, lIterations)
 #: src/frontend/ui/dockwidgets/xysmoothcurvedockgeneraltab.ui:115
@@ -26219,21 +26033,19 @@ msgstr "მარჯვენა მნიშვნელობა:"
 #: src/frontend/ui/dockwidgets/xysmoothcurvedockgeneraltab.ui:270
 #, kde-format
 msgid "Fraction of data points used for local regression"
-msgstr ""
+msgstr "ლოკალური რეგრესიისთვის გამოყენებული მონაცემთა წერტილების ნაწილი"
 
 #. i18n: ectx: property (text), widget (QLabel, lMode)
 #: src/frontend/ui/dockwidgets/xysmoothcurvedockgeneraltab.ui:493
-#, fuzzy, kde-format
-#| msgid "Padding"
+#, kde-format
 msgid "Padding:"
-msgstr "შევსება"
+msgstr "შევსება:"
 
 #. i18n: ectx: property (text), widget (QLabel, lOrder)
 #: src/frontend/ui/dockwidgets/xysmoothcurvedockgeneraltab.ui:507
-#, fuzzy, kde-format
-#| msgid "Order:"
+#, kde-format
 msgid " Order:"
-msgstr "დალაგება:"
+msgstr " მიმდევრობა:"
 
 #. i18n: ectx: property (text), widget (QLabel, lWeight)
 #: src/frontend/ui/dockwidgets/xysmoothcurvedockgeneraltab.ui:556
@@ -26245,19 +26057,19 @@ msgstr "წონა:"
 #: src/frontend/ui/dockwidgets/xysmoothcurvedockgeneraltab.ui:620
 #, kde-format
 msgid "Distance threshold for interpolation optimization (0 = disabled)"
-msgstr ""
+msgstr "მანძილის ზღვარი ინტერპოლაციის ოპტიმიზაციისთვის (0 = გათიშულია)"
 
 #. i18n: ectx: property (text), widget (QLabel, lDelta)
 #: src/frontend/ui/dockwidgets/xysmoothcurvedockgeneraltab.ui:623
 #, kde-format
 msgid "Delta:"
-msgstr ""
+msgstr "დელტა:"
 
 #. i18n: ectx: property (toolTip), widget (QSpinBox, sbIterations)
 #: src/frontend/ui/dockwidgets/xysmoothcurvedockgeneraltab.ui:704
 #, kde-format
 msgid "Number of robustifying iterations for outlier resistance"
-msgstr ""
+msgstr "გამაძლიერებელი იტერაციების რაოდენობა კონტურის სინააღმდეგობისთვის"
 
 #. i18n: ectx: property (text), widget (QLabel, lColormap)
 #: src/frontend/ui/exampleswidget.ui:73
@@ -26859,17 +26671,15 @@ msgstr "ავტომატური-შენახვა:"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, chkCompressed)
 #: src/frontend/ui/settingsgeneralpage.ui:273
-#, fuzzy, kde-format
-#| msgid ""
-#| "<html><head/><body><p>Save projects in a compatible format that can be "
-#| "opened in LabPlot versions older than 2.9.</p></body></html>"
+#, kde-format
 msgid ""
 "<html><head/><body><p>Save projects in a uncompressed xml format that can be "
 "opened in LabPlot versions older than 2.9 and are useful for version "
 "controlled projects</p></body></html>"
 msgstr ""
-"<html><head/><body><p>პროექტების შენახვა თავსებად ფორმატში, რომელიც LabPlot-"
-"ის 2.9 ან უფრო ძველშიც გაიხსნება.</p></body></html>"
+"<html><head/><body><p>შეინახეთ პროექტები შეუკუმშავ xml ფორმატში, რომლის "
+"გახსნაც შესაძლებელია LabPlot-ის ვერსიებში 2.9 და უფრო ძველი და სასარგებლოა "
+"ვერსიის კონტროლის მქონე პროექტებისთვის.</p></body></html>"
 
 #. i18n: ectx: property (text), widget (QCheckBox, chkCompressed)
 #: src/frontend/ui/settingsgeneralpage.ui:276
@@ -26885,10 +26695,9 @@ msgstr "მიკვლევა:"
 
 #. i18n: ectx: property (text), widget (QLabel, lSaveCalculations)
 #: src/frontend/ui/settingsgeneralpage.ui:290
-#, fuzzy, kde-format
-#| msgid "Compression"
+#, kde-format
 msgid "Compression:"
-msgstr "შეკუმშვა"
+msgstr "შეკუმშვა:"
 
 #. i18n: ectx: property (text), widget (QLabel, lUnits)
 #: src/frontend/ui/settingsgeneralpage.ui:329
@@ -26930,10 +26739,9 @@ msgstr "დოკის ვიჯეტის განთავსება:"
 
 #. i18n: ectx: property (text), widget (QLabel, lSaveData)
 #: src/frontend/ui/settingsgeneralpage.ui:453
-#, fuzzy, kde-format
-#| msgid "Open a project file."
+#, kde-format
 msgid "Save Data in Project file:"
-msgstr "პროექტის ფაილის გახსნა."
+msgstr "მონაცემების შენახვა პროექტის ფაილში:"
 
 #. i18n: ectx: property (text), widget (QLabel, label)
 #. i18n: ectx: property (text), widget (QLabel, lPresenterMode_2)
@@ -27012,24 +26820,21 @@ msgstr "განრიგის სია"
 
 #. i18n: ectx: property (text), widget (QLabel, lPythonEnvironment)
 #: src/frontend/ui/settingsscriptingpage.ui:56
-#, fuzzy, kde-format
-#| msgid "Copy Environment"
+#, kde-format
 msgid "Environment:"
-msgstr "გარემოს კოპირება"
+msgstr "გარემო:"
 
 #. i18n: ectx: property (text), widget (QLabel, lPythonPathTitle)
 #: src/frontend/ui/settingsscriptingpage.ui:63
-#, fuzzy, kde-format
-#| msgid "CLI Path:"
+#, kde-format
 msgid "Path:"
-msgstr "CLI ბილიკი:"
+msgstr "ბილიკი:"
 
 #. i18n: ectx: property (text), widget (QLabel, label)
 #: src/frontend/ui/settingsscriptingpage.ui:118
-#, fuzzy, kde-format
-#| msgid "Settings"
+#, kde-format
 msgid "Python Settings"
-msgstr "მორგება"
+msgstr "Python-ის მორგება"
 
 #. i18n: ectx: property (text), widget (QCheckBox, chkShowColumnType)
 #: src/frontend/ui/settingsspreadsheetpage.ui:30
@@ -27153,10 +26958,9 @@ msgstr "თარიღისა და დროის მნიშვნელ
 
 #. i18n: ectx: property (text), widget (QCheckBox, chbDeleteRows)
 #: src/frontend/ui/spreadsheet/dropvalueswidget.ui:274
-#, fuzzy, kde-format
-#| msgid "Delete"
+#, kde-format
 msgid "Delete Rows"
-msgstr "წაშლა"
+msgstr "მწკრივების წაშლა"
 
 #. i18n: ectx: property (text), widget (QLabel, label)
 #: src/frontend/ui/spreadsheet/equidistantvalueswidget.ui:97
@@ -27317,17 +27121,15 @@ msgstr "გრაფიკის აგება ორიგინალურ�
 
 #. i18n: ectx: property (text), widget (QRadioButton, rbPlotPlacementExistingWorksheet)
 #: src/frontend/ui/spreadsheet/plotdatawidget.ui:229
-#, fuzzy, kde-format
-#| msgid "&New Plot Area in an existing Worksheet"
+#, kde-format
 msgid "&New Plot Area in an Existing Worksheet"
-msgstr "&ახალი გრაფიკის ალაგი არსებლ სამუშაო ფურცელში"
+msgstr "&ახალი გრაფიკის არე არსებულ სამუშაო ფურცელში"
 
 #. i18n: ectx: property (text), widget (QRadioButton, rbPlotPlacementNewWorksheets)
 #: src/frontend/ui/spreadsheet/plotdatawidget.ui:236
-#, fuzzy, kde-format
-#| msgid "New Plot Area in a new Worksheet"
+#, kde-format
 msgid "New Plot Areas in Multiple New Worksheets"
-msgstr "ახალი გრაფიკის ალაგი ახალ სამუშაო ფურცელზე"
+msgstr "ახალი გრაფიკის არე მრავალ ახალ სამუშაო ფურცლებში"
 
 #. i18n: ectx: property (text), widget (QLabel, lParameter2)
 #: src/frontend/ui/spreadsheet/randomvalueswidget.ui:41
@@ -27542,17 +27344,16 @@ msgid "Resolution:"
 msgstr "გარჩევადობა:"
 
 #: src/frontend/WhatsNewDialog.cpp:36
-#, fuzzy, kde-format
-#| msgctxt "%1 is the LabPlot version"
-#| msgid "Welcome to LabPlot %1"
+#, kde-format
 msgid "What's New in LabPlot %1"
-msgstr "მოგესალმებათ LabPlot %1"
+msgstr "რა არის ახალი LabPlot-ის ვერსიაში %1"
 
 #: src/frontend/WhatsNewDialog.cpp:54
 #, kde-format
 msgid ""
 "See the full changelog for LabPlot %1 on our <a href=\"%2\">website</a>."
 msgstr ""
+"იხილეთ LabPlot %1-ის ცვლილებების ჟურნალი ჩვენს <a href=\"%2\">ვებგვერდზე</a>."
 
 #: src/frontend/widgets/BackgroundWidget.cpp:125
 #: src/frontend/widgets/ValueWidget.cpp:136
@@ -27858,14 +27659,13 @@ msgstr "მონაცემები, +-:"
 #, kde-format
 msgid "Undefined variable: %2. Define it in the list of variables."
 msgid_plural "Undefined variables: %2. Define them in the list of variables."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "აღუწერელი ცვლადი: %2. აღწერეთ ის ცვლადების სიაში."
+msgstr[1] "აღუწერელი ცვლადები: %2. აღწერეთ ისინი ცვლადების სიაში."
 
 #: src/frontend/widgets/ExpressionTextEdit.cpp:159
-#, fuzzy, kde-format
-#| msgid "Invalid separator"
+#, kde-format
 msgid "Invalid expression"
-msgstr "არასწორი გამყოფი"
+msgstr "არასწორი გამოსახულება"
 
 #: src/frontend/widgets/FitParametersWidget.cpp:195
 #, kde-format
@@ -28218,10 +28018,9 @@ msgid "Search/Filter text"
 msgstr ""
 
 #: src/frontend/widgets/TreeViewComboBox.cpp:62
-#, fuzzy, kde-format
-#| msgid "Clea&r Selection"
+#, kde-format
 msgid "Clear selection"
-msgstr "&მონიშნულის გასუფთავება"
+msgstr "მონიშნულის გასუფთავება"
 
 #: src/frontend/widgets/TreeViewComboBox.cpp:421
 #, kde-format
