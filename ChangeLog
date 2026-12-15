@@ -4,6 +4,8 @@
 	* [worksheet]
 		* Add symbol clipping option at plot area boundaries (!963)
 		* Support custom legend text (rich-text and LaTeX) for XY curves (!957)
+	* [scripting]
+		* Debugger for Python scripts with breakpoints, stepping (over, into, out) and inspection of the variables
 
 -----3.0.0 (2026-12-10) -----
 New features:
