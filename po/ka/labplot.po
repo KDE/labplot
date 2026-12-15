@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: labplot\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-13 01:06+0000\n"
-"PO-Revision-Date: 2026-12-12 06:51+0100\n"
+"PO-Revision-Date: 2026-12-14 06:34+0100\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <kde-i18n-doc@kde.org>\n"
 "Language: ka\n"
@@ -15506,6 +15506,8 @@ msgstr ""
 msgid ""
 "If checked, narrowing of the box around the median (\"notch\") is drawn."
 msgstr ""
+"თუ ჩართულია, მოხდება მედიანის (\"შტრიხის\") გარშემო შევიწროებული ველის "
+"დახატვა."
 
 #: src/frontend/dockwidgets/BoxPlotDock.cpp:240
 #, kde-format
@@ -20589,8 +20591,8 @@ msgstr[1] "%1: სვეტის შევსება არაერთგვ
 msgctxt "@label:spinbox"
 msgid "%v time"
 msgid_plural "%v times"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%v-ჯერ"
+msgstr[1] "%v-ჯერ"
 
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:49
 #, kde-format
@@ -20598,6 +20600,8 @@ msgid ""
 "Number of times every value is repeated, e.g. the values a, b, c replicated "
 "two times result in a, a, b, b, c, c."
 msgstr ""
+"რამდენჯერ გამეორდება მნიშვნელობა. მაგ: მნიშვნელობებიდან a, b, c, "
+"რეპლიცირებული ორჯერ, მივიღებთ: a, a, b, b, c, c."
 
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:53
 #, kde-format
@@ -20605,26 +20609,24 @@ msgid ""
 "Number of times the whole sequence of values is repeated, e.g. the values a, "
 "b, c replicated two times result in a, b, c, a, b, c."
 msgstr ""
+"რამდენჯერ გამეორდება მნიშვნელობის მიმდევრობა. მაგ: მნიშვნელობებიდან a, b, c, "
+"რეპლიცირებული ორჯერ, მივიღებთ: a, b, c, a, b, c."
 
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:60
-#, fuzzy, kde-format
-#| msgid "&Replace"
+#, kde-format
 msgid "&Replicate"
-msgstr "&ჩანაცვლება"
+msgstr "&რეპლიკაცია"
 
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:61
-#, fuzzy, kde-format
-#| msgid "Sample values in the selected spreadsheet columns"
+#, kde-format
 msgid "Replicate the values in the selected spreadsheet columns"
-msgstr "მნიშვნელობის მაგალითები მონიშნული ელცხრილის სვეტებში"
+msgstr "მნიშვნელობის რეპლიკაცია მონიშნული ელცხრილის სვეტებში"
 
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:62
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Sample Values"
+#, kde-format
 msgctxt "@title:window"
 msgid "Replicate Values"
-msgstr "მაგალითის მნიშვნელობები"
+msgstr "მნიშვნელობების რეპლიკაცია"
 
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:190
 #, kde-format
@@ -20632,25 +20634,24 @@ msgid ""
 "The number of replicated values (%1) is too large. Please reduce the number "
 "of replications."
 msgstr ""
+"რეპლიცირებული მნიშვნელობების რაოდენობა (%1) მეტისმეტად დიდია. შეამცირეთ "
+"რეპლიკაციების რაოდენობა."
 
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:191
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:377
-#, fuzzy, kde-format
-#| msgid "Sample Values"
+#, kde-format
 msgid "Replicate Values"
-msgstr "მაგალითი მნიშვნელობები"
+msgstr "მნიშვნელობების რეპლიკაცია"
 
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:207
-#, fuzzy, kde-format
-#| msgid "%1: replace values"
+#, kde-format
 msgid "%1: replicate values"
-msgstr "%1: მნიშვნელობების ჩანაცვლება"
+msgstr "%1: მნიშვნელობების რეპლიკაცია"
 
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:210
-#, fuzzy, kde-format
-#| msgid "Flatten of %1"
+#, kde-format
 msgid "Replicate of %1"
-msgstr "%1-ის &გაბრტყელება"
+msgstr "%1-ის რეპლიკაცია"
 
 #: src/frontend/spreadsheet/RescaleDialog.cpp:31
 #, kde-format
@@ -24059,10 +24060,9 @@ msgstr "%"
 
 #. i18n: ectx: property (text), widget (QLabel, lNotches)
 #: src/frontend/ui/dockwidgets/boxplotdock.ui:30
-#, fuzzy, kde-format
-#| msgid "Notches"
+#, kde-format
 msgid "Notches:"
-msgstr "ინტერვალები"
+msgstr "ინტერვალები:"
 
 #. i18n: ectx: property (text), widget (QLabel, lOrdering)
 #: src/frontend/ui/dockwidgets/boxplotdock.ui:37
@@ -27448,14 +27448,13 @@ msgstr "მარცვალი:"
 #: src/frontend/ui/spreadsheet/replicatevalueswidget.ui:24
 #, kde-format
 msgid "Replicate Each Value:"
-msgstr ""
+msgstr "თითოეული მნიშვნელობის რეპლიკაცია:"
 
 #. i18n: ectx: property (text), widget (QLabel, lSequence)
 #: src/frontend/ui/spreadsheet/replicatevalueswidget.ui:47
-#, fuzzy, kde-format
-#| msgid "Duplicate Here"
+#, kde-format
 msgid "Replicate Sequence:"
-msgstr "აქ დუბლირება"
+msgstr "მიმდევრობის რეპლიკაცია:"
 
 #. i18n: ectx: property (text), widget (QLabel, lMin)
 #: src/frontend/ui/spreadsheet/rescalewidget.ui:69
@@ -28301,10 +28300,9 @@ msgid "Invalid value entered. Valid value: %1"
 msgstr "არასწორი რიცხვითი მნიშვნელობა. სწორი მნიშვნელობაა: %1"
 
 #: src/frontend/widgets/SymbolWidget.cpp:47
-#, fuzzy, kde-format
-#| msgid "Clip symbols at the boundaries of the plot area"
+#, kde-format
 msgid "Clip symbols at the boundaries of the plot area,"
-msgstr "სიმბოლოების ამოჭრა ხატვის არეს საზღვრებთან"
+msgstr "სიმბოლოების ამოჭრა ხატვის არეს საზღვრებთან,"
 
 #: src/frontend/widgets/TreeViewComboBox.cpp:56
 #, kde-format
