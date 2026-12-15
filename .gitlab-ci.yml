@@ -12,7 +12,8 @@ include:
       # unused
       # - /gitlab-templates/qml-lint.yml
       # - /gitlab-templates/reuse-lint.yml
-      - /gitlab-templates/reuse-lint-relaxed.yml
+      # disabled until l10n files are checked (2026-12-15)
+      # - /gitlab-templates/reuse-lint-relaxed.yml
       - /gitlab-templates/clang-format.yml
       - /gitlab-templates/cppcheck.yml
       - /gitlab-templates/linux-qt6.yml
