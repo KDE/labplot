@@ -11,8 +11,8 @@
 #include "GuiTools.h"
 #include "backend/core/Settings.h"
 #include "backend/worksheet/plots/cartesian/Symbol.h"
-#include "frontend/widgets/TextPreview.h"
 #include "frontend/widgets/ExpressionTextEdit.h"
+#include "frontend/widgets/TextPreview.h"
 
 #include <KConfigGroup>
 #include <KFileWidget>
@@ -23,25 +23,41 @@
 
 #include <QActionGroup>
 #include <QApplication>
+#include <QCheckBox>
 #include <QColor>
 #include <QComboBox>
 #include <QDir>
 #include <QFileDialog>
 #include <QFileInfo>
 #include <QImageReader>
-#include <QCheckBox>
 #include <QLabel>
 #include <QLineEdit>
 #include <QMenu>
 #include <QPainter>
+#include <QPushButton>
 #include <QScreen>
+#include <QVBoxLayout>
 #include <QWidget>
 #include <QWindow>
-#include <QVBoxLayout>
-#include <QPushButton>
 
 #ifdef HAVE_POPPLER
 #include <poppler-qt6.h>
+
+namespace {
+void configurePopplerDocument(Poppler::Document* document, bool transparentPaper) {
+	document->setRenderHint(Poppler::Document::TextAntialiasing);
+	document->setRenderHint(Poppler::Document::Antialiasing);
+	document->setRenderHint(Poppler::Document::TextHinting);
+	document->setRenderHint(Poppler::Document::TextSlightHinting);
+	document->setRenderHint(Poppler::Document::ThinLineSolid);
+	if (Poppler::Document::availableRenderBackends().contains(Poppler::Document::QPainterBackend)) {
+		document->setRenderBackend(Poppler::Document::QPainterBackend);
+		document->setPaperColor(transparentPaper ? Qt::transparent : Qt::white);
+	} else if (!transparentPaper) {
+		document->setPaperColor(Qt::white);
+	}
+}
+}
 #endif
 
 #include <array>
@@ -123,13 +139,8 @@ void GuiTools::updateLineStyles(QComboBox* comboBox, const QColor& color) {
 	QPixmap pm(w, h);
 	comboBox->setIconSize(QSize(w, h));
 
-	static std::array<QString, 7> list = {i18n("No Line"),
-										  i18n("Solid Line"),
-										  i18n("Dash Line"),
-										  i18n("Dot Line"),
-										  i18n("Dash-dot Line"),
-										  i18n("Dash-dot-dot Line"),
-										  i18n("Round Dot Line")};
+	static std::array<QString, 7> list =
+		{i18n("No Line"), i18n("Solid Line"), i18n("Dash Line"), i18n("Dot Line"), i18n("Dash-dot Line"), i18n("Dash-dot-dot Line"), i18n("Round Dot Line")};
 	for (int i = 0; i < 7; i++) {
 		pm.fill(Qt::transparent);
 		pa.begin(&pm);
@@ -152,13 +163,8 @@ void GuiTools::updateLineStyles(QMenu* menu, QActionGroup* actionGroup, const QC
 	int h = 10;
 	QPixmap pm(w, h);
 
-	static std::array<QString, 7> list = {i18n("No Line"),
-										  i18n("Solid Line"),
-										  i18n("Dash Line"),
-										  i18n("Dot Line"),
-										  i18n("Dash-dot Line"),
-										  i18n("Dash-dot-dot Line"),
-										  i18n("Round Dot Line")};
+	static std::array<QString, 7> list =
+		{i18n("No Line"), i18n("Solid Line"), i18n("Dash Line"), i18n("Dot Line"), i18n("Dash-dot Line"), i18n("Dash-dot-dot Line"), i18n("Round Dot Line")};
 
 	QAction* action;
 	if (actionGroup->actions().isEmpty()) {
@@ -457,11 +463,7 @@ QImage GuiTools::importPDFFile(const QString& fileName, double scale, double ren
 		return {};
 	}
 
-	document->setRenderHint(Poppler::Document::TextAntialiasing);
-	document->setRenderHint(Poppler::Document::Antialiasing);
-	document->setRenderHint(Poppler::Document::TextHinting);
-	document->setRenderHint(Poppler::Document::TextSlightHinting);
-	document->setRenderHint(Poppler::Document::ThinLineSolid);
+	configurePopplerDocument(document.get(), false);
 
 	QScreen* screen = QGuiApplication::primaryScreen();
 	if (!screen) {
@@ -508,11 +510,7 @@ QImage GuiTools::imageFromPDFData(const QByteArray& data, double zoomFactor) {
 		return {};
 	}
 
-	document->setRenderHint(Poppler::Document::TextAntialiasing);
-	document->setRenderHint(Poppler::Document::Antialiasing);
-	document->setRenderHint(Poppler::Document::TextHinting);
-	document->setRenderHint(Poppler::Document::TextSlightHinting);
-	document->setRenderHint(Poppler::Document::ThinLineSolid);
+	configurePopplerDocument(document.get(), true);
 
 	QScreen* screen = QGuiApplication::primaryScreen();
 	if (!screen) {
@@ -618,7 +616,8 @@ QString GuiTools::replaceExtension(const QString& path, const QString& extension
  * returns config file name if accepted (for loading specific options)
  */
 QString GuiTools::loadFunction(ExpressionTextEdit* te, KComboBox* cbCategory, KComboBox* cbModel) {
-	//easy alternative: const QString& fileName = QFileDialog::getOpenFileName(this, i18nc("@title:window", "Select file to load function definition"), dir, filter);
+	// easy alternative: const QString& fileName = QFileDialog::getOpenFileName(this, i18nc("@title:window", "Select file to load function definition"), dir,
+	// filter);
 
 	QDialog dialog;
 	dialog.setWindowTitle(i18n("Select file to load function definition"));
@@ -628,7 +627,7 @@ QString GuiTools::loadFunction(ExpressionTextEdit* te, KComboBox* cbCategory, KC
 	KConfigGroup mainGroup = Settings::group(QStringLiteral("MainWin"));
 	const QString& dir = mainGroup.readEntry("LastOpenDir", "");
 
-	//using KFileWidget to add custom widgets
+	// using KFileWidget to add custom widgets
 	auto* fileWidget = new KFileWidget(dir.isEmpty() ? QUrl() : QUrl::fromLocalFile(dir), &dialog);
 	fileWidget->setOperationMode(KFileWidget::Opening);
 	fileWidget->setMode(KFile::File);
@@ -671,7 +670,7 @@ QString GuiTools::loadFunction(ExpressionTextEdit* te, KComboBox* cbCategory, KC
 		if (currentDir != dir)
 			mainGroup.writeEntry("LastOpenDir", currentDir);
 
-		//load config from file if accepted
+		// load config from file if accepted
 		QDEBUG(Q_FUNC_INFO << ", load function from file" << fileName)
 
 		KConfig config(fileName);
@@ -685,14 +684,14 @@ QString GuiTools::loadFunction(ExpressionTextEdit* te, KComboBox* cbCategory, KC
 		auto comment = general.readEntry("Comment", "");
 		QDEBUG(Q_FUNC_INFO << ", description:" << description)
 		QDEBUG(Q_FUNC_INFO << ", comment:" << comment)
-		if (cbModel) {	// model ComboBox available (FitCurveDock style)
+		if (cbModel) { // model ComboBox available (FitCurveDock style)
 			if (!description.isEmpty()) {
 				cbModel->clear();
 				cbModel->addItem(description);
 			}
 			if (!comment.isEmpty())
 				te->viewport()->setToolTip(comment);
-		} else {	// normal style (FunctionValuesDialog)
+		} else { // normal style (FunctionValuesDialog)
 			if (!description.isEmpty())
 				te->viewport()->setToolTip(description);
 			if (!comment.isEmpty())
@@ -719,7 +718,7 @@ QString GuiTools::saveFunction(ExpressionTextEdit* te, KComboBox* cb) {
 	KConfigGroup mainGroup = Settings::group(QStringLiteral("MainWin"));
 	const QString& dir = mainGroup.readEntry("LastOpenDir", "");
 
-	//using KFileWidget to add custom widgets
+	// using KFileWidget to add custom widgets
 	auto* fileWidget = new KFileWidget(QUrl(dir), &dialog);
 	fileWidget->setOperationMode(KFileWidget::Saving);
 	fileWidget->setMode(KFile::File);
@@ -744,7 +743,7 @@ QString GuiTools::saveFunction(ExpressionTextEdit* te, KComboBox* cb) {
 	// normal style (FunctionValuesDialog)
 	auto* leDescription = new KLineEdit(te->viewport()->toolTip());
 	auto* leComment = new KLineEdit(te->viewport()->whatsThis());
-	if (cb) {	// FitCurveDock style
+	if (cb) { // FitCurveDock style
 		leDescription->setText(cb->currentText());
 		leComment->setText(te->viewport()->toolTip());
 	}
@@ -779,14 +778,14 @@ QString GuiTools::saveFunction(ExpressionTextEdit* te, KComboBox* cb) {
 		fileWidget->slotOk();
 
 		QString fileName = fileWidget->selectedFile();
-		if (fileName.isEmpty()) {	// if entered directly and not selected (also happens when selected!)
+		if (fileName.isEmpty()) { // if entered directly and not selected (also happens when selected!)
 			// DEBUG(Q_FUNC_INFO << ", no file selected")
 			fileName = fileWidget->locationEdit()->currentText();
 			auto* cbExtension = fileWidget->findChild<QCheckBox*>();
 			if (cbExtension) {
 				bool checked = cbExtension->isChecked();
-				if (checked && ! (fileName.endsWith(QLatin1String(".lfd")) || fileName.endsWith(QLatin1String(".LFD"))))
-							fileName.append(QLatin1String(".lfd"));
+				if (checked && !(fileName.endsWith(QLatin1String(".lfd")) || fileName.endsWith(QLatin1String(".LFD"))))
+					fileName.append(QLatin1String(".lfd"));
 			}
 			// add current folder
 			auto currentDir = fileWidget->baseUrl().toLocalFile();
@@ -794,27 +793,27 @@ QString GuiTools::saveFunction(ExpressionTextEdit* te, KComboBox* cb) {
 		}
 		// save current model (with description and comment)
 		// FORMAT: LFD - LabPlot Function Definition
-		KConfig config(fileName);	// selected lfd file
+		KConfig config(fileName); // selected lfd file
 		auto group = config.group(QLatin1String("General"));
 		auto description = leDescription->text();
 		auto comment = leComment->text();
-		group.writeEntry("Function", te->toPlainText());	// model function
+		group.writeEntry("Function", te->toPlainText()); // model function
 		group.writeEntry("Description", description);
 		group.writeEntry("Comment", comment);
 		config.sync();
 		QDEBUG(Q_FUNC_INFO << ", saved function to" << fileName)
 
 		// set description and comment in Dock (even when empty)
-		if (cb) {	// FitCurveDock style
+		if (cb) { // FitCurveDock style
 			cb->clear();
 			cb->addItem(description);
 			te->viewport()->setToolTip(comment);
-		} else {	// normal style (FunctionValuesDialog)
+		} else { // normal style (FunctionValuesDialog)
 			te->viewport()->setToolTip(description);
 			te->viewport()->setWhatsThis(comment);
 		}
 
-		return fileName;	// for saving specific options
+		return fileName; // for saving specific options
 	}
 
 	return {};

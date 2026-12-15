@@ -35,10 +35,17 @@ public:
 	QFont teXFont{QStringLiteral("Computer Modern"), 12}; // font for TeX mode, reasonable default font and size
 	QColor fontColor{Qt::black}; // used only by the theme for unformatted text. The text font is in the HTML and so this variable is never set
 	QColor backgroundColor{1, 1, 1, 0}; // white transparent
+	struct TeXRenderOutput {
+		QByteArray pdfData;
+		TeXRenderer::Result result;
+		quint64 generation{0};
+	};
+
 	QImage teXImage;
 	QByteArray teXPdfData;
-	QFutureWatcher<QByteArray> teXImageFutureWatcher;
+	QFutureWatcher<TeXRenderOutput> teXImageFutureWatcher;
 	TeXRenderer::Result teXRenderResult;
+	quint64 teXRenderGeneration{0};
 
 	TextLabel::BorderShape borderShape{TextLabel::BorderShape::NoBorder};
 	Line* borderLine{nullptr};
@@ -50,6 +57,7 @@ public:
 	void updatePosition();
 	void updateText();
 	void updateTeXImage();
+	void updateBackground();
 	void updateBorder();
 	QRectF size() const;
 	QPointF findNearestGluePoint(QPointF scenePoint);

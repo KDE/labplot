@@ -59,7 +59,8 @@ QByteArray TeXRenderer::renderImageLaTeX(const QString& teXString, Result* res, 
 #endif
 
 	// make sure we have preview.sty available
-	if (!tempPath.contains(QStringLiteral("preview.sty"))) {
+	const QString previewStyPath = tempPath + QLatin1Char('/') + QStringLiteral("preview.sty");
+	if (!QFileInfo::exists(previewStyPath)) {
 		QString file = QStandardPaths::locate(QStandardPaths::AppDataLocation, QStringLiteral("latex/preview.sty"));
 		if (file.isEmpty()) {
 			QString err = i18n("Couldn't find preview.sty.");
@@ -68,7 +69,7 @@ QByteArray TeXRenderer::renderImageLaTeX(const QString& teXString, Result* res, 
 			res->errorMessage = std::move(err);
 			return {};
 		} else
-			QFile::copy(file, tempPath + QLatin1Char('/') + QStringLiteral("preview.sty"));
+			QFile::copy(file, previewStyPath);
 	}
 
 	// create a temporary file
@@ -134,7 +135,7 @@ QByteArray TeXRenderer::renderImageLaTeX(const QString& teXString, Result* res, 
 	out << QStringLiteral("\\begin{preview}\n");
 	// out << QStringLiteral("\\setlength{\\fboxsep}{1.0pt}\n");
 	out << QStringLiteral("\\fboxsep=1pt\n");
-	if (backgroundColor.alpha() != 0)
+	if (backgroundColor.alpha() == 255)
 		out << QStringLiteral("\\colorbox[rgb]{") << backgroundColor.redF() << QLatin1Char(',') << backgroundColor.greenF() << QLatin1Char(',')
 			<< backgroundColor.blueF() << QLatin1Char('}');
 	out << QLatin1Char('{');

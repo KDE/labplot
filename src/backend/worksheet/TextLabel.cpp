@@ -41,6 +41,18 @@ extern "C" {
 }
 #endif
 
+namespace {
+void drawLaTeXBackground(QPainter* painter, const QRectF& rect, const QColor& backgroundColor) {
+	if (backgroundColor.alpha() > 0 && backgroundColor.alpha() < 255 && rect.width() != 0.0 && rect.height() != 0.0) {
+		painter->save();
+		painter->setOpacity(backgroundColor.alphaF());
+		const QColor solidBg(backgroundColor.red(), backgroundColor.green(), backgroundColor.blue());
+		painter->fillRect(rect, solidBg);
+		painter->restore();
+	}
+}
+}
+
 class ScaledTextItem : public QGraphicsTextItem {
 public:
 	explicit ScaledTextItem(QGraphicsItem* parent = nullptr)
@@ -199,7 +211,7 @@ void TextLabel::init() {
 	d->updatePosition();
 
 	DEBUG(Q_FUNC_INFO << ", default/run time image resolution: " << d->teXImageResolution << '/' << QApplication::primaryScreen()->physicalDotsPerInchX());
-	connect(&d->teXImageFutureWatcher, &QFutureWatcher<QByteArray>::finished, this, &TextLabel::updateTeXImage);
+	connect(&d->teXImageFutureWatcher, &QFutureWatcher<TextLabelPrivate::TeXRenderOutput>::finished, this, &TextLabel::updateTeXImage);
 }
 
 // no need to delete the d-pointer here - it inherits from QGraphicsItem
@@ -274,7 +286,7 @@ Line* TextLabel::borderLine() const {
 }
 
 /* ============================ setter methods and undo commands ================= */
-STD_SETTER_CMD_IMPL_F_S(TextLabel, SetTeXBackgroundColor, QColor, backgroundColor, updateTeXImage)
+STD_SETTER_CMD_IMPL_F_S(TextLabel, SetTeXBackgroundColor, QColor, backgroundColor, updateBackground)
 void TextLabel::setBackgroundColor(const QColor color) {
 	QDEBUG(Q_FUNC_INFO << ", color = " << color)
 	Q_D(TextLabel);
@@ -438,7 +450,9 @@ void TextLabel::render(QPainter* painter, const QPointF& pos) const {
 			const auto effectiveZoom = (d->zoomFactor > 0.0) ? d->zoomFactor : 1.0;
 			qreal w = (d->teXImage.width() / imageDpr) * d->teXImageScaleFactor / effectiveZoom;
 			qreal h = (d->teXImage.height() / imageDpr) * d->teXImageScaleFactor / effectiveZoom;
-			painter->drawImage(QRectF(0, 0, w, h), d->teXImage);
+			const QRectF targetRect(0, 0, w, h);
+			drawLaTeXBackground(painter, targetRect, d->backgroundColor);
+			painter->drawImage(targetRect, d->teXImage);
 		}
 	} else {
 		if (d->m_textItem && d->m_textItem->document()) {
@@ -597,6 +611,7 @@ void TextLabelPrivate::setZoomFactor(double factor) {
 	if (textWrapper.mode == TextLabel::Mode::LaTeX) {
 		teXImage = GuiTools::imageFromPDFData(teXPdfData, zoomFactor);
 		retransform();
+		update();
 	}
 }
 
@@ -668,7 +683,12 @@ void TextLabelPrivate::updateText() {
 		format.fontSize = teXFont.pointSize();
 		format.fontFamily = teXFont.family();
 		format.dpi = teXImageResolution;
-		QFuture<QByteArray> future = QtConcurrent::run(TeXRenderer::renderImageLaTeX, textWrapper.text, &teXRenderResult, format);
+		const quint64 generation = ++teXRenderGeneration;
+		QFuture<TeXRenderOutput> future = QtConcurrent::run([text = textWrapper.text, format, generation]() {
+			TeXRenderer::Result result;
+			QByteArray pdfData = TeXRenderer::renderImageLaTeX(text, &result, format);
+			return TeXRenderOutput{std::move(pdfData), std::move(result), generation};
+		});
 		teXImageFutureWatcher.setFuture(future);
 
 		// don't need to call retransform() here since it is done in updateTeXImage
@@ -758,9 +778,20 @@ void TextLabelPrivate::updateBoundingRect() {
 	updateBorder();
 }
 
+void TextLabelPrivate::updateBackground() {
+	if (textWrapper.mode == TextLabel::Mode::LaTeX)
+		updateText();
+	else
+		update();
+}
+
 void TextLabelPrivate::updateTeXImage() {
 	DEBUG(Q_FUNC_INFO)
 	if (textWrapper.mode != TextLabel::Mode::LaTeX)
+		return;
+
+	const auto output = teXImageFutureWatcher.result();
+	if (output.generation != teXRenderGeneration)
 		return;
 
 	if (zoomFactor == -1.0) {
@@ -771,9 +802,11 @@ void TextLabelPrivate::updateTeXImage() {
 			return;
 		zoomFactor = worksheet->zoomFactor();
 	}
-	teXPdfData = teXImageFutureWatcher.result();
+	teXPdfData = output.pdfData;
+	teXRenderResult = output.result;
 	teXImage = GuiTools::imageFromPDFData(teXPdfData, zoomFactor);
 	updateBoundingRect();
+	update();
 	DEBUG(Q_FUNC_INFO << ", TeX renderer successful = " << teXRenderResult.successful);
 	Q_EMIT q->teXImageUpdated(teXRenderResult);
 }
@@ -1048,6 +1081,7 @@ void TextLabelPrivate::recalcShapeAndBoundingRect() {
 		m_boundingRectangle = boundingRectangleText;
 	}
 
+	update();
 	Q_EMIT q->changed();
 }
 
@@ -1059,6 +1093,7 @@ void TextLabelPrivate::paint(QPainter* painter, const QStyleOptionGraphicsItem* 
 	painter->save();
 	switch (textWrapper.mode) {
 	case TextLabel::Mode::LaTeX: {
+		drawLaTeXBackground(painter, m_boundingRectangle, backgroundColor);
 		painter->setRenderHint(QPainter::SmoothPixmapTransform);
 		if (m_boundingRectangle.width() != 0.0 && m_boundingRectangle.height() != 0.0)
 			painter->drawImage(m_boundingRectangle, teXImage);
