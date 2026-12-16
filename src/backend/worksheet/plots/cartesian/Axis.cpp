@@ -3123,8 +3123,11 @@ void AxisPrivate::paint(QPainter* painter, const QStyleOptionGraphicsItem* /*opt
 
 	// draw the line
 	if (line->pen().style() != Qt::NoPen) {
+		QPen pen = line->pen();
+		if (pen.style() == Qt::SolidLine)
+			pen.setCapStyle(Qt::SquareCap);
 		painter->setOpacity(line->opacity());
-		painter->setPen(line->pen());
+		painter->setPen(pen);
 		painter->drawPath(linePath);
 
 		// DUMP_PAINTER_PATH(linePath);
