@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-13 01:06+0000\n"
+"POT-Creation-Date: 2026-12-16 00:58+0000\n"
 "PO-Revision-Date: 2026-12-13 07:49+0200\n"
 "Last-Translator: Alexander Yavorsky <kekcuha@gmail.com>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
@@ -473,7 +473,7 @@ msgstr "Дата создания"
 msgid "Comment"
 msgstr "Примечание"
 
-#: src/backend/core/AspectTreeModel.cpp:173 src/frontend/MainWin.cpp:1172
+#: src/backend/core/AspectTreeModel.cpp:173 src/frontend/MainWin.cpp:1180
 #, kde-format
 msgid "Changed"
 msgstr "Изменён"
@@ -1983,7 +1983,7 @@ msgstr "Неизвестен"
 
 # BUGME: please split --aspotashev
 #: src/backend/datasources/filters/MatioFilter.cpp:437
-#: src/frontend/ActionsManager.cpp:240 src/frontend/MainWin.cpp:1264
+#: src/frontend/ActionsManager.cpp:240 src/frontend/MainWin.cpp:1272
 #: src/frontend/workbook/WorkbookView.cpp:53
 #: src/frontend/workbook/WorkbookView.cpp:160
 #, kde-format
@@ -6744,7 +6744,7 @@ msgid "Text file (*.txt)"
 msgstr "Текстовый файл (*.txt)"
 
 # BUGME: please split strings --aspotashev
-#: src/backend/note/Note.cpp:102 src/backend/script/Script.cpp:125
+#: src/backend/note/Note.cpp:102 src/backend/script/Script.cpp:136
 #: src/backend/statistics/HypothesisTest.cpp:203
 #: src/frontend/spreadsheet/ExportSpreadsheetDialog.cpp:401
 #: src/frontend/worksheet/ExportWorksheetDialog.cpp:305
@@ -6754,12 +6754,12 @@ msgid "Export to File"
 msgstr "Экспорт в файл"
 
 # BUGME: please split strings --aspotashev
-#: src/backend/note/Note.cpp:116 src/backend/script/Script.cpp:139
+#: src/backend/note/Note.cpp:116 src/backend/script/Script.cpp:150
 #, kde-format
 msgid "Export failed"
 msgstr "Не удалось выполнить экспорт"
 
-#: src/backend/note/Note.cpp:116 src/backend/script/Script.cpp:139
+#: src/backend/note/Note.cpp:116 src/backend/script/Script.cpp:150
 #, kde-format
 msgid "Failed to open '%1' for writing."
 msgstr "Не удалось открыть «%1» для записи."
@@ -7760,7 +7760,7 @@ msgstr "Тривесовая"
 msgid "Tricube"
 msgstr "Трикубическая"
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:122
+#: src/backend/script/python/PythonScriptRuntime.cpp:125
 #, kde-format
 msgid ""
 "Failed to initialize Python. Check the Python interpreter in the scripting "
@@ -7769,7 +7769,7 @@ msgstr ""
 "Не удалось инициализировать Python. Проверьте интерпретатор Python в "
 "параметрах сценариев."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:130
+#: src/backend/script/python/PythonScriptRuntime.cpp:133
 #, kde-format
 msgid ""
 "\n"
@@ -7780,7 +7780,7 @@ msgstr ""
 "\n"
 "Перезапустите LabPlot после исправления конфигурации Python."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:164
+#: src/backend/script/python/PythonScriptRuntime.cpp:167
 #, kde-format
 msgid ""
 "The configured Python interpreter '%1' links to '%2', which no longer "
@@ -7791,7 +7791,7 @@ msgstr ""
 "«%2». Пересоздайте виртуальную среду с Python %3 или выберите корректный "
 "интерпретатор Python %3 в параметрах сценариев."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:170
+#: src/backend/script/python/PythonScriptRuntime.cpp:173
 #, kde-format
 msgid ""
 "The configured Python interpreter '%1' does not exist or is not executable. "
@@ -7800,13 +7800,13 @@ msgstr ""
 "Выбранный интерпретатор Python «%1» не существует или не является "
 "исполняемым файлом. Выберите корректный интерпретатор в параметрах сценариев."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:181
 #: src/backend/script/python/PythonScriptRuntime.cpp:184
+#: src/backend/script/python/PythonScriptRuntime.cpp:187
 #, kde-format
 msgid "Could not determine the Python version of '%1': %2"
 msgstr "Не удалось определить версию Python для «%1»: %2"
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:189
+#: src/backend/script/python/PythonScriptRuntime.cpp:192
 #, kde-format
 msgid ""
 "The configured interpreter '%1' uses Python %2, but LabPlot requires Python "
@@ -7815,18 +7815,18 @@ msgstr ""
 "В выбранном интерпретаторе «%1» используется Python %2, но LabPlot требуется "
 "Python %3. Выберите совместимый интерпретатор в параметрах сценариев."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:219
+#: src/backend/script/python/PythonScriptRuntime.cpp:222
 #, kde-format
 msgid "Failed to register the pylabplot module."
 msgstr "Не удалось зарегистрировать модуль pylabplot."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:276
-#: src/backend/script/python/PythonScriptRuntime.cpp:284
+#: src/backend/script/python/PythonScriptRuntime.cpp:279
+#: src/backend/script/python/PythonScriptRuntime.cpp:287
 #, kde-format
 msgid "Failed to read the embedded Python interpreter path."
 msgstr "Не удалось прочитать путь к встроенному интерпретатору Python."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:292
+#: src/backend/script/python/PythonScriptRuntime.cpp:295
 #, kde-format
 msgid ""
 "The embedded Python interpreter does not match the configured interpreter "
@@ -7835,12 +7835,12 @@ msgstr ""
 "Встроенный интерпретатор Python не совпадает с выбранным интерпретатором "
 "«%1»."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:306
+#: src/backend/script/python/PythonScriptRuntime.cpp:309
 #, kde-format
 msgid "Failed to initialize the Python interpreter."
 msgstr "Не удалось инициализировать интерпретатор Python."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:395
+#: src/backend/script/python/PythonScriptRuntime.cpp:398
 #, kde-format
 msgid ""
 "Failed to initialize the pylabplot module. Check the Python interpreter and "
@@ -7849,182 +7849,219 @@ msgstr ""
 "Не удалось инициализировать модуль pylabplot. Проверьте интерпретатор Python "
 "и установку PySide6 в параметрах сценариев."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:461
+#: src/backend/script/python/PythonScriptRuntime.cpp:464
 #, kde-format
 msgid "Failed to create Python logger object for output redirection."
 msgstr ""
 "Не удалось создать объект журналирования Python для перенаправления вывода."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:470
+#: src/backend/script/python/PythonScriptRuntime.cpp:473
 #, kde-format
 msgid "Failed to redirect Python stream %1."
 msgstr "Не удалось перенаправить поток Python %1."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:503
+#: src/backend/script/python/PythonScriptRuntime.cpp:506
 #, kde-format
 msgid "Cannot redirect output: Python interpreter is not initialized."
 msgstr ""
 "Невозможно перенаправить вывод: интерпретатор Python не инициализирован."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:505
+#: src/backend/script/python/PythonScriptRuntime.cpp:508
 #, kde-format
 msgid ""
 "Cannot redirect output: Python scripting module (pylabplot) is not ready."
 msgstr ""
 "Невозможно перенаправить вывод: модуль сценариев Python (pylabplot) не готов."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:561
+#: src/backend/script/python/PythonScriptRuntime.cpp:564
 #, kde-format
 msgid "Python interpreter is not initialized."
 msgstr "Интерпретатор Python не инициализирован."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:563
+#: src/backend/script/python/PythonScriptRuntime.cpp:566
 #, kde-format
 msgid "Python scripting module (pylabplot) failed to initialize."
 msgstr "Не удалось инициализировать модуль сценариев Python (pylabplot)."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:571
+#: src/backend/script/python/PythonScriptRuntime.cpp:574
 #, kde-format
 msgid "Failed to create execution context for Python script."
 msgstr "Не удалось создать контекст выполнения для сценария Python."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:578
+#: src/backend/script/python/PythonScriptRuntime.cpp:581
 #, kde-format
 msgid "Failed to create local dictionary for Python script."
 msgstr "Не удалось создать локальный словарь для сценария Python."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:587
+#: src/backend/script/python/PythonScriptRuntime.cpp:590
 #, kde-format
 msgid "Failed to redirect Python output."
 msgstr "Не удалось перенаправить вывод Python."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:604
+#: src/backend/script/python/PythonScriptRuntime.cpp:607
 #, kde-format
 msgid "Failed to compile Python script."
 msgstr "Не удалось скомпилировать сценарий Python."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:623
+#: src/backend/script/python/PythonScriptRuntime.cpp:626
 #, kde-format
 msgid "Failed to execute Python script."
 msgstr "Не удалось выполнить сценарий Python."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:634
+#: src/backend/script/python/PythonScriptRuntime.cpp:637
 #, kde-format
 msgid "Failed to restore Python output."
 msgstr "Не удалось восстановить вывод Python."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:642
+#: src/backend/script/python/PythonScriptRuntime.cpp:645
 #, kde-format
 msgid "Failed to fetch Python variables."
 msgstr "Не удалось получить переменные Python."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:667
+#: src/backend/script/python/PythonScriptRuntime.cpp:951
 #, kde-format
 msgid "Failed to import pylabplot module: %1"
 msgstr "Не удалось импортировать модуль pylabplot: %1"
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:676
+#: src/backend/script/python/PythonScriptRuntime.cpp:960
 #, kde-format
 msgid "Failed to import pylabplot module (no Python error available)."
 msgstr ""
 "Не удалось импортировать модуль pylabplot (сведения об ошибке Python "
 "отсутствуют)."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:685
+#: src/backend/script/python/PythonScriptRuntime.cpp:969
 #, kde-format
 msgid "Failed to get shiboken type for PythonLogger."
 msgstr "Не удалось получить тип shiboken для PythonLogger."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:697
+#: src/backend/script/python/PythonScriptRuntime.cpp:981
 #, kde-format
 msgid "Cannot convert to Python object: interpreter not initialized."
 msgstr ""
 "Невозможно преобразовать в объект Python: интерпретатор не инициализирован."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:699
+#: src/backend/script/python/PythonScriptRuntime.cpp:983
 #, kde-format
 msgid "Cannot convert to Python object: pylabplot module not ready."
 msgstr "Невозможно преобразовать в объект Python: модуль pylabplot не готов."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:707
+#: src/backend/script/python/PythonScriptRuntime.cpp:991
 #, kde-format
 msgid "Failed to get Python type for logger object."
 msgstr "Не удалось получить тип Python для объекта журналирования."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:715
+#: src/backend/script/python/PythonScriptRuntime.cpp:999
 #, kde-format
 msgid "Failed to create Python wrapper for logger object."
 msgstr "Не удалось создать обёртку Python для объекта журналирования."
 
-#: src/backend/script/Script.cpp:81
+#: src/backend/script/python/PythonScriptRuntime.cpp:1327
+#, kde-format
+msgid "%1 more items"
+msgstr ""
+
+#: src/backend/script/Script.cpp:92
 #, kde-format
 msgid "Unsupported scripting language: %1"
 msgstr "Неподдерживаемый язык сценариев: %1"
 
-#: src/backend/script/Script.cpp:123
+#: src/backend/script/Script.cpp:134
 #, kde-format
 msgid "Python file (*.py)"
 msgstr "Файлы Python (*.py)"
 
-#: src/backend/script/Script.cpp:187 src/backend/script/Script.cpp:393
+#: src/backend/script/Script.cpp:198 src/backend/script/Script.cpp:634
 #, kde-format
 msgid "no script element found"
 msgstr "Не найден элемент сценария."
 
-#: src/backend/script/Script.cpp:195
+#: src/backend/script/Script.cpp:206
 #, kde-format
 msgid "Failed to initialize the script runtime '%1': %2"
 msgstr "Не удалось инициализировать среду выполнения сценариев «%1»: %2"
 
-#: src/backend/script/Script.cpp:259
-#, kde-format
-msgid "%1: run %2 script"
-msgstr "%1: выполнение сценария «%2»"
-
-#: src/backend/script/Script.cpp:357
-#, kde-format
-msgid "Failed to initialize the %1 script runtime."
-msgstr "Не удалось инициализировать среду выполнения сценариев «%1»."
-
-#: src/backend/script/Script.cpp:372
-#, kde-format
-msgid "Failed to run the script."
-msgstr "Не удалось выполнить сценарий."
-
-#: src/backend/script/Script.cpp:373 src/backend/script/Script.cpp:378
-#: src/frontend/MainWin.cpp:583 src/frontend/MainWin.cpp:1256
+#: src/backend/script/Script.cpp:267 src/backend/script/Script.cpp:304
+#: src/backend/script/Script.cpp:354 src/backend/script/Script.cpp:614
+#: src/backend/script/Script.cpp:619 src/frontend/MainWin.cpp:583
+#: src/frontend/MainWin.cpp:1264
 #, kde-format
 msgid "Script"
 msgstr "&Сценарий"
 
-#: src/backend/script/Script.cpp:378
+#: src/backend/script/Script.cpp:267 src/backend/script/Script.cpp:304
+#: src/backend/script/Script.cpp:619
 #, kde-format
 msgid "A script is already running."
 msgstr "Сценарий уже выполняется."
 
-#: src/backend/script/Script.cpp:401
+#: src/backend/script/Script.cpp:284
+#, kde-format
+msgid "%1: run %2 script"
+msgstr "%1: выполнение сценария «%2»"
+
+#: src/backend/script/Script.cpp:336
+#, fuzzy, kde-format
+#| msgid "%1: run %2 script"
+msgid "%1: debug %2 script"
+msgstr "%1: выполнение сценария «%2»"
+
+#: src/backend/script/Script.cpp:354
+#, fuzzy, kde-format
+#| msgid "Failed to run the script."
+msgid "Failed to debug the script."
+msgstr "Не удалось выполнить сценарий."
+
+#: src/backend/script/Script.cpp:464
+#, kde-format
+msgid "Breakpoint"
+msgstr ""
+
+#: src/backend/script/Script.cpp:466
+#, fuzzy, kde-format
+#| msgid "Center Line"
+msgid "Current Line"
+msgstr "Центральная линия"
+
+#: src/backend/script/Script.cpp:468
+#: src/frontend/datasources/ROOTOptionsWidget.cpp:102
+#, kde-format
+msgid "Error"
+msgstr "Ошибка"
+
+#: src/backend/script/Script.cpp:598
+#, kde-format
+msgid "Failed to initialize the %1 script runtime."
+msgstr "Не удалось инициализировать среду выполнения сценариев «%1»."
+
+#: src/backend/script/Script.cpp:613
+#, kde-format
+msgid "Failed to run the script."
+msgstr "Не удалось выполнить сценарий."
+
+#: src/backend/script/Script.cpp:642
 #, kde-format
 msgid "attribute 'runtime' is missing or empty"
 msgstr "атрибут «runtime» отсутствует или пуст"
 
-#: src/backend/script/Script.cpp:406
+#: src/backend/script/Script.cpp:647
 #, kde-format
 msgid "unsupported script runtime '%1'"
 msgstr "неподдерживаемая среда выполнения сценариев «%1»"
 
-#: src/backend/script/ScriptRuntime.cpp:99
+#: src/backend/script/ScriptRuntime.cpp:262
 #, kde-format
 msgctxt "@title:column"
 msgid "Name"
 msgstr "Имя"
 
-#: src/backend/script/ScriptRuntime.cpp:101
+#: src/backend/script/ScriptRuntime.cpp:264
 #, kde-format
 msgctxt "@title:column"
 msgid "Value"
 msgstr "Значение"
 
-#: src/backend/script/ScriptRuntime.cpp:103
+#: src/backend/script/ScriptRuntime.cpp:266
 #, kde-format
 msgctxt "@title:column"
 msgid "Type"
@@ -9171,7 +9208,7 @@ msgstr "Остаток"
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:128
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:876
 #: src/frontend/ActionsManager.cpp:246 src/frontend/CLIProcessor.cpp:161
-#: src/frontend/MainWin.cpp:1282 src/frontend/SettingsDialog.cpp:62
+#: src/frontend/MainWin.cpp:1290 src/frontend/SettingsDialog.cpp:62
 #: src/frontend/worksheet/ExportWorksheetDialog.cpp:83
 #, kde-format
 msgid "Worksheet"
@@ -12556,7 +12593,7 @@ msgstr "&Полноэкранный режим"
 
 # BUGME: please add to Russian glossary --aspotashev
 # BUGME: please split --aspotashev
-#: src/frontend/ActionsManager.cpp:224 src/frontend/MainWin.cpp:1220
+#: src/frontend/ActionsManager.cpp:224 src/frontend/MainWin.cpp:1228
 #, kde-format
 msgid "Workbook"
 msgstr "Книга"
@@ -12567,7 +12604,7 @@ msgid "Creates a new workbook for collection spreadsheets, matrices and plots"
 msgstr ""
 "Создание новой книги для формирования коллекций таблиц, матриц и графиков"
 
-#: src/frontend/ActionsManager.cpp:229 src/frontend/MainWin.cpp:1228
+#: src/frontend/ActionsManager.cpp:229 src/frontend/MainWin.cpp:1236
 #, kde-format
 msgid "Data Extractor"
 msgstr "Средство извлечения данных"
@@ -12582,7 +12619,7 @@ msgstr "Создание средства извлечения данных с �
 #: src/frontend/datasources/ImportSQLDatabaseDialog.cpp:113
 #: src/frontend/dockwidgets/XYAnalysisCurveDock.cpp:76
 #: src/frontend/dockwidgets/XYFitCurveDock.cpp:407
-#: src/frontend/MainWin.cpp:1236 src/frontend/SettingsDialog.cpp:67
+#: src/frontend/MainWin.cpp:1244 src/frontend/SettingsDialog.cpp:67
 #: src/frontend/workbook/WorkbookView.cpp:52
 #: src/frontend/workbook/WorkbookView.cpp:165
 #, kde-format
@@ -12615,7 +12652,7 @@ msgid "Creates a new Python script"
 msgstr "Создание нового скрипта Python"
 
 # BUGME: please add colon (:) --aspotashev
-#: src/frontend/ActionsManager.cpp:272 src/frontend/MainWin.cpp:1290
+#: src/frontend/ActionsManager.cpp:272 src/frontend/MainWin.cpp:1298
 #, kde-format
 msgid "Note"
 msgstr "Заметка"
@@ -12626,7 +12663,7 @@ msgid "Creates a new note for arbitrary text"
 msgstr "Создание новой заметки для ввода произвольного текста"
 
 # "Создать [...]" --aspotashev
-#: src/frontend/ActionsManager.cpp:277 src/frontend/MainWin.cpp:1212
+#: src/frontend/ActionsManager.cpp:277 src/frontend/MainWin.cpp:1220
 #, kde-format
 msgid "Folder"
 msgstr "Папка"
@@ -12941,7 +12978,7 @@ msgid "Select Y-Region and Zoom In"
 msgstr "Выделение и увеличение по Y"
 
 #. i18n: ectx: attribute (title), widget (QWidget, tabCursor)
-#: src/frontend/ActionsManager.cpp:653 src/frontend/MainWin.cpp:1658
+#: src/frontend/ActionsManager.cpp:653 src/frontend/MainWin.cpp:1666
 #: src/frontend/ui/dockwidgets/cartesianplotdock.ui:1556
 #: src/frontend/worksheet/WorksheetView.cpp:374
 #, kde-format
@@ -13227,6 +13264,7 @@ msgstr "Опубликованный проект находится по адр
 
 #: src/frontend/ActionsManager.cpp:1576
 #: src/frontend/dockwidgets/LiveDataDock.cpp:235
+#: src/frontend/script/ScriptEditor.cpp:241
 #, kde-format
 msgid "Continue"
 msgstr "Продолжить"
@@ -13562,7 +13600,7 @@ msgstr "Кривая"
 #: src/frontend/datapicker/DatapickerImageView.cpp:884
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:4210
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:4265
-#: src/frontend/worksheet/WorksheetView.cpp:2179
+#: src/frontend/worksheet/WorksheetView.cpp:2186
 #, kde-format
 msgid "Failed to export"
 msgstr "Не удалось выполнить экспортирование"
@@ -13570,7 +13608,7 @@ msgstr "Не удалось выполнить экспортирование"
 #: src/frontend/datapicker/DatapickerImageView.cpp:884
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:4210
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:4265
-#: src/frontend/worksheet/WorksheetView.cpp:2179
+#: src/frontend/worksheet/WorksheetView.cpp:2186
 #, kde-format
 msgid "Failed to write to '%1'. Please check the path."
 msgstr "Не удалось выполнить запись в «%1». Проверьте путь."
@@ -15152,7 +15190,7 @@ msgstr ""
 
 #: src/frontend/datasources/MQTTSubscriptionWidget.cpp:826
 #: src/frontend/datasources/MQTTSubscriptionWidget.cpp:828
-#: src/frontend/MainWin.cpp:2100
+#: src/frontend/MainWin.cpp:2108
 #, kde-format
 msgid "Warning"
 msgstr "Предупреждение"
@@ -15216,11 +15254,6 @@ msgstr "Центр интервала"
 #, kde-format
 msgid "Low Edge"
 msgstr "Нижняя граница"
-
-#: src/frontend/datasources/ROOTOptionsWidget.cpp:102
-#, kde-format
-msgid "Error"
-msgstr "Ошибка"
 
 #: src/frontend/datasources/ROOTOptionsWidget.cpp:115
 #, kde-format
@@ -16893,31 +16926,31 @@ msgstr ""
 "Метрика набора данных, используемая для определения положения центральной "
 "линии."
 
-#: src/frontend/dockwidgets/ScriptDock.cpp:38
+#: src/frontend/dockwidgets/ScriptDock.cpp:40
 #: src/frontend/ProjectExplorer.cpp:780
 #, kde-format
 msgid "Case Sensitive"
 msgstr "С учётом регистра"
 
-#: src/frontend/dockwidgets/ScriptDock.cpp:42
+#: src/frontend/dockwidgets/ScriptDock.cpp:44
 #: src/frontend/ProjectExplorer.cpp:788
 #, kde-format
 msgid "Match Complete Word"
 msgstr "Только полные слова"
 
-#: src/frontend/dockwidgets/ScriptDock.cpp:53
+#: src/frontend/dockwidgets/ScriptDock.cpp:55
 #, kde-format
 msgid "Copy Name"
 msgstr "Копировать имя"
 
 # BUGME: please split (need a ellipsis for the action that opens a dialog) --aspotashev
-#: src/frontend/dockwidgets/ScriptDock.cpp:54
+#: src/frontend/dockwidgets/ScriptDock.cpp:56
 #, kde-format
 msgid "Copy Value"
 msgstr "Копировать значение…"
 
 # BUGME: please split (need a ellipsis for the action that opens a dialog) --aspotashev
-#: src/frontend/dockwidgets/ScriptDock.cpp:55
+#: src/frontend/dockwidgets/ScriptDock.cpp:57
 #, kde-format
 msgid "Copy Name and Value"
 msgstr "Скопировать имя и значение…"
@@ -18936,13 +18969,19 @@ msgstr "%1: открытие"
 msgid "Project successfully opened (in %1 seconds)."
 msgstr "Проект успешно открыт (затрачено %1 секунд)."
 
-#: src/frontend/MainWin.cpp:991
+#: src/frontend/MainWin.cpp:924
+#, kde-format
+msgid ""
+"A script is being debugged. Stop the debugger before closing the project."
+msgstr ""
+
+#: src/frontend/MainWin.cpp:999
 #, kde-format
 msgctxt "@title:window"
 msgid "Save Project As"
 msgstr "Сохранение проекта"
 
-#: src/frontend/MainWin.cpp:993
+#: src/frontend/MainWin.cpp:1001
 #, kde-format
 msgid ""
 "LabPlot Projects (*.lml *.lml.gz *.lml.bz2 *.lml.xz *.LML *.LML.GZ *.LML.BZ2 "
@@ -18951,52 +18990,52 @@ msgstr ""
 "Проекты LabPlot (*.lml *.lml.gz *.lml.bz2 *.lml.xz *.LML *.LML.GZ *.LML.BZ2 "
 "*.LML.XZ)"
 
-#: src/frontend/MainWin.cpp:1020
+#: src/frontend/MainWin.cpp:1028
 #, kde-format
 msgid "Couldn't open the temporary file for writing."
 msgstr "Не удалось открыть временный файл для записи."
 
-#: src/frontend/MainWin.cpp:1025
+#: src/frontend/MainWin.cpp:1033
 #, kde-format
 msgid "Saving %1..."
 msgstr "Сохранение %1…"
 
-#: src/frontend/MainWin.cpp:1103
+#: src/frontend/MainWin.cpp:1111
 #, kde-format
 msgid "Project saved"
 msgstr "Проект сохранён"
 
-#: src/frontend/MainWin.cpp:1118
+#: src/frontend/MainWin.cpp:1126
 #, kde-format
 msgid "Couldn't save the file '%1'."
 msgstr "Не удалось сохранить файл «%1»."
 
-#: src/frontend/MainWin.cpp:1122
+#: src/frontend/MainWin.cpp:1130
 #, kde-format
 msgid "Couldn't open the file '%1' for writing."
 msgstr "Не удалось открыть файл «%1» для записи."
 
-#: src/frontend/MainWin.cpp:1133
+#: src/frontend/MainWin.cpp:1141
 #, kde-format
 msgid "Project successfully saved (in %1 seconds)."
 msgstr "Проект успешно сохранён (%1 с)."
 
-#: src/frontend/MainWin.cpp:1187 src/frontend/MainWin.cpp:1199
+#: src/frontend/MainWin.cpp:1195 src/frontend/MainWin.cpp:1207
 #, kde-format
 msgid "Preparing printing of %1"
 msgstr "Подготовка печати %1"
 
-#: src/frontend/MainWin.cpp:1189 src/frontend/MainWin.cpp:1201
+#: src/frontend/MainWin.cpp:1197 src/frontend/MainWin.cpp:1209
 #, kde-format
 msgid "%1 printed"
 msgstr "%1 напечатан"
 
-#: src/frontend/MainWin.cpp:1996
+#: src/frontend/MainWin.cpp:2004
 #, kde-format
 msgid "Kaggle CLI tool not found"
 msgstr "Инструмент командной строки Kaggle не найден"
 
-#: src/frontend/MainWin.cpp:1997
+#: src/frontend/MainWin.cpp:2005
 #, kde-format
 msgid ""
 "Provide the path to the Kaggle CLI tool in the application settings and try "
@@ -19005,27 +19044,27 @@ msgstr ""
 "Укажите путь к инструменту Kaggle CLI в параметрах приложения и повторите "
 "попытку."
 
-#: src/frontend/MainWin.cpp:2063
+#: src/frontend/MainWin.cpp:2071
 #, kde-format
 msgid "%1 exported"
 msgstr "%1 экспортирован"
 
-#: src/frontend/MainWin.cpp:2070
+#: src/frontend/MainWin.cpp:2078
 #, kde-format
 msgid "FITS files saved"
 msgstr "Сохранены файлы FITS"
 
-#: src/frontend/MainWin.cpp:2082
+#: src/frontend/MainWin.cpp:2090
 #, kde-format
 msgid "MQTT Client%1"
 msgstr "Клиент MQTT %1"
 
-#: src/frontend/MainWin.cpp:2100
+#: src/frontend/MainWin.cpp:2108
 #, kde-format
 msgid "There already is a MQTTClient with this host!"
 msgstr "Клиент MQTT на этом хосте уже существует!"
 
-#: src/frontend/MainWin.cpp:2104
+#: src/frontend/MainWin.cpp:2112
 #, kde-format
 msgid "Live data source%1"
 msgstr "Источник передачи данных %1"
@@ -19632,6 +19671,49 @@ msgstr[3] "Обозреватель проекта: удалить %1 выбра
 #, kde-format
 msgid "Drag to move the toolbar"
 msgstr "Перетащите, чтобы переместить панель инструментов"
+
+#. i18n: ectx: property (text), widget (QCheckBox, chkDebugTrace)
+#: src/frontend/script/ScriptEditor.cpp:163
+#: src/frontend/script/ScriptEditor.cpp:244
+#: src/frontend/ui/settingsgeneralpage.ui:423
+#, kde-format
+msgid "Debug"
+msgstr "Отладка"
+
+#: src/frontend/script/ScriptEditor.cpp:164
+#, kde-format
+msgid ""
+"Run the script in the debugger, the execution pauses at the breakpoints. "
+"Continues the execution if paused."
+msgstr ""
+
+#: src/frontend/script/ScriptEditor.cpp:165
+#, fuzzy, kde-format
+#| msgid "Step size:"
+msgid "Step Over"
+msgstr "Размер шага:"
+
+#: src/frontend/script/ScriptEditor.cpp:166
+#, kde-format
+msgid "Step Into"
+msgstr ""
+
+#: src/frontend/script/ScriptEditor.cpp:167
+#, fuzzy, kde-format
+#| msgid "Strike Out"
+msgid "Step Out"
+msgstr "Зачёркивание"
+
+#: src/frontend/script/ScriptEditor.cpp:168
+#, kde-format
+msgid "Stop Debugging"
+msgstr ""
+
+#: src/frontend/script/ScriptEditor.cpp:170
+#, fuzzy, kde-format
+#| msgid "Toggle Options"
+msgid "Toggle Breakpoint"
+msgstr "Переключить параметры"
 
 #: src/frontend/SettingsDatasetsPage.cpp:27
 #, kde-format
@@ -27477,12 +27559,6 @@ msgstr "Информация"
 #, kde-format
 msgid "Performance"
 msgstr "Производительность"
-
-#. i18n: ectx: property (text), widget (QCheckBox, chkDebugTrace)
-#: src/frontend/ui/settingsgeneralpage.ui:423
-#, kde-format
-msgid "Debug"
-msgstr "Отладка"
 
 #. i18n: ectx: property (text), widget (QLabel, lDockWindowPositionReopen)
 #: src/frontend/ui/settingsgeneralpage.ui:439

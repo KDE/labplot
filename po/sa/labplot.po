@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: labplot\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-13 01:06+0000\n"
+"POT-Creation-Date: 2026-12-16 00:58+0000\n"
 "PO-Revision-Date: 2024-12-29 23:07+0530\n"
 "Last-Translator: kali <shreekantkalwar@gmail.com>\n"
 "Language-Team: Sanskrit <kde-i18n-doc@kde.org>\n"
@@ -464,7 +464,7 @@ msgstr "निर्मितम्"
 msgid "Comment"
 msgstr "टिप्पणी"
 
-#: src/backend/core/AspectTreeModel.cpp:173 src/frontend/MainWin.cpp:1172
+#: src/backend/core/AspectTreeModel.cpp:173 src/frontend/MainWin.cpp:1180
 #, kde-format
 msgid "Changed"
 msgstr "परिवर्तितः"
@@ -1953,7 +1953,7 @@ msgid "Unknown"
 msgstr "अज्ञात"
 
 #: src/backend/datasources/filters/MatioFilter.cpp:437
-#: src/frontend/ActionsManager.cpp:240 src/frontend/MainWin.cpp:1264
+#: src/frontend/ActionsManager.cpp:240 src/frontend/MainWin.cpp:1272
 #: src/frontend/workbook/WorkbookView.cpp:53
 #: src/frontend/workbook/WorkbookView.cpp:160
 #, kde-format
@@ -6629,7 +6629,7 @@ msgstr "मुद्रण टिप्पणी"
 msgid "Text file (*.txt)"
 msgstr "पाठसञ्चिका (*.txt)"
 
-#: src/backend/note/Note.cpp:102 src/backend/script/Script.cpp:125
+#: src/backend/note/Note.cpp:102 src/backend/script/Script.cpp:136
 #: src/backend/statistics/HypothesisTest.cpp:203
 #: src/frontend/spreadsheet/ExportSpreadsheetDialog.cpp:401
 #: src/frontend/worksheet/ExportWorksheetDialog.cpp:305
@@ -6638,12 +6638,12 @@ msgctxt "@title:window"
 msgid "Export to File"
 msgstr "File मध्ये निर्यातं कुर्वन्तु"
 
-#: src/backend/note/Note.cpp:116 src/backend/script/Script.cpp:139
+#: src/backend/note/Note.cpp:116 src/backend/script/Script.cpp:150
 #, kde-format
 msgid "Export failed"
 msgstr "निर्यातः विफलः अभवत्"
 
-#: src/backend/note/Note.cpp:116 src/backend/script/Script.cpp:139
+#: src/backend/note/Note.cpp:116 src/backend/script/Script.cpp:150
 #, kde-format
 msgid "Failed to open '%1' for writing."
 msgstr "लेखनार्थं '%1' उद्घाटयितुं असफलम्।"
@@ -7632,14 +7632,14 @@ msgstr "त्रिभारः"
 msgid "Tricube"
 msgstr "त्रिकुबे"
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:122
+#: src/backend/script/python/PythonScriptRuntime.cpp:125
 #, kde-format
 msgid ""
 "Failed to initialize Python. Check the Python interpreter in the scripting "
 "settings."
 msgstr ""
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:130
+#: src/backend/script/python/PythonScriptRuntime.cpp:133
 #, kde-format
 msgid ""
 "\n"
@@ -7647,7 +7647,7 @@ msgid ""
 "Restart LabPlot after correcting the Python configuration."
 msgstr ""
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:164
+#: src/backend/script/python/PythonScriptRuntime.cpp:167
 #, kde-format
 msgid ""
 "The configured Python interpreter '%1' links to '%2', which no longer "
@@ -7655,254 +7655,292 @@ msgid ""
 "Python %3 interpreter in the scripting settings."
 msgstr ""
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:170
+#: src/backend/script/python/PythonScriptRuntime.cpp:173
 #, kde-format
 msgid ""
 "The configured Python interpreter '%1' does not exist or is not executable. "
 "Select a valid interpreter in the scripting settings."
 msgstr ""
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:181
 #: src/backend/script/python/PythonScriptRuntime.cpp:184
+#: src/backend/script/python/PythonScriptRuntime.cpp:187
 #, kde-format
 msgid "Could not determine the Python version of '%1': %2"
 msgstr ""
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:189
+#: src/backend/script/python/PythonScriptRuntime.cpp:192
 #, kde-format
 msgid ""
 "The configured interpreter '%1' uses Python %2, but LabPlot requires Python "
 "%3. Select a compatible interpreter in the scripting settings."
 msgstr ""
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:219
+#: src/backend/script/python/PythonScriptRuntime.cpp:222
 #, fuzzy, kde-format
 #| msgid "Failed to parse the file."
 msgid "Failed to register the pylabplot module."
 msgstr "सञ्चिकायाः विश्लेषणं कर्तुं असफलम् ।"
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:276
-#: src/backend/script/python/PythonScriptRuntime.cpp:284
+#: src/backend/script/python/PythonScriptRuntime.cpp:279
+#: src/backend/script/python/PythonScriptRuntime.cpp:287
 #, kde-format
 msgid "Failed to read the embedded Python interpreter path."
 msgstr ""
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:292
+#: src/backend/script/python/PythonScriptRuntime.cpp:295
 #, kde-format
 msgid ""
 "The embedded Python interpreter does not match the configured interpreter "
 "'%1'."
 msgstr ""
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:306
+#: src/backend/script/python/PythonScriptRuntime.cpp:309
 #, fuzzy, kde-format
 #| msgid "Failed to initialize %1."
 msgid "Failed to initialize the Python interpreter."
 msgstr "%1 आरम्भं कर्तुं असफलम् ।"
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:395
+#: src/backend/script/python/PythonScriptRuntime.cpp:398
 #, kde-format
 msgid ""
 "Failed to initialize the pylabplot module. Check the Python interpreter and "
 "PySide6 installation in the scripting settings."
 msgstr ""
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:461
+#: src/backend/script/python/PythonScriptRuntime.cpp:464
 #, fuzzy, kde-format
 #| msgid "Failed to initialize %1."
 msgid "Failed to create Python logger object for output redirection."
 msgstr "%1 आरम्भं कर्तुं असफलम् ।"
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:470
+#: src/backend/script/python/PythonScriptRuntime.cpp:473
 #, fuzzy, kde-format
 #| msgid "Failed to initialize %1."
 msgid "Failed to redirect Python stream %1."
 msgstr "%1 आरम्भं कर्तुं असफलम् ।"
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:503
+#: src/backend/script/python/PythonScriptRuntime.cpp:506
 #, fuzzy, kde-format
 #| msgid "Filter not initialized"
 msgid "Cannot redirect output: Python interpreter is not initialized."
 msgstr "फ़िल्टर आरम्भः न कृतः"
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:505
+#: src/backend/script/python/PythonScriptRuntime.cpp:508
 #, kde-format
 msgid ""
 "Cannot redirect output: Python scripting module (pylabplot) is not ready."
 msgstr ""
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:561
+#: src/backend/script/python/PythonScriptRuntime.cpp:564
 #, fuzzy, kde-format
 #| msgid "Filter not initialized"
 msgid "Python interpreter is not initialized."
 msgstr "फ़िल्टर आरम्भः न कृतः"
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:563
+#: src/backend/script/python/PythonScriptRuntime.cpp:566
 #, kde-format
 msgid "Python scripting module (pylabplot) failed to initialize."
 msgstr ""
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:571
+#: src/backend/script/python/PythonScriptRuntime.cpp:574
 #, fuzzy, kde-format
 #| msgid "Failed to open the file."
 msgid "Failed to create execution context for Python script."
 msgstr "सञ्चिकां उद्घाटयितुं असफलम्।"
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:578
+#: src/backend/script/python/PythonScriptRuntime.cpp:581
 #, fuzzy, kde-format
 #| msgid "Failed to create the directory %1 to save the dataset."
 msgid "Failed to create local dictionary for Python script."
 msgstr "दत्तांशसमूहं रक्षितुं %1 निर्देशिकां निर्मातुं असफलम् ।"
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:587
+#: src/backend/script/python/PythonScriptRuntime.cpp:590
 #, fuzzy, kde-format
 #| msgid "Failed to initialize %1."
 msgid "Failed to redirect Python output."
 msgstr "%1 आरम्भं कर्तुं असफलम् ।"
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:604
+#: src/backend/script/python/PythonScriptRuntime.cpp:607
 #, fuzzy, kde-format
 #| msgid "Failed to open the file."
 msgid "Failed to compile Python script."
 msgstr "सञ्चिकां उद्घाटयितुं असफलम्।"
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:623
+#: src/backend/script/python/PythonScriptRuntime.cpp:626
 #, fuzzy, kde-format
 #| msgid "Failed to open the file."
 msgid "Failed to execute Python script."
 msgstr "सञ्चिकां उद्घाटयितुं असफलम्।"
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:634
+#: src/backend/script/python/PythonScriptRuntime.cpp:637
 #, fuzzy, kde-format
 #| msgid "Failed to initialize %1."
 msgid "Failed to restore Python output."
 msgstr "%1 आरम्भं कर्तुं असफलम् ।"
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:642
+#: src/backend/script/python/PythonScriptRuntime.cpp:645
 #, fuzzy, kde-format
 #| msgid "Failed to open the file."
 msgid "Failed to fetch Python variables."
 msgstr "सञ्चिकां उद्घाटयितुं असफलम्।"
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:667
+#: src/backend/script/python/PythonScriptRuntime.cpp:951
 #, fuzzy, kde-format
 #| msgid "Failed to parse the file."
 msgid "Failed to import pylabplot module: %1"
 msgstr "सञ्चिकायाः विश्लेषणं कर्तुं असफलम् ।"
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:676
+#: src/backend/script/python/PythonScriptRuntime.cpp:960
 #, fuzzy, kde-format
 #| msgid "Failed to parse the file."
 msgid "Failed to import pylabplot module (no Python error available)."
 msgstr "सञ्चिकायाः विश्लेषणं कर्तुं असफलम् ।"
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:685
+#: src/backend/script/python/PythonScriptRuntime.cpp:969
 #, fuzzy, kde-format
 #| msgid "Failed to initialize %1."
 msgid "Failed to get shiboken type for PythonLogger."
 msgstr "%1 आरम्भं कर्तुं असफलम् ।"
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:697
+#: src/backend/script/python/PythonScriptRuntime.cpp:981
 #, fuzzy, kde-format
 #| msgid "Filter not initialized"
 msgid "Cannot convert to Python object: interpreter not initialized."
 msgstr "फ़िल्टर आरम्भः न कृतः"
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:699
+#: src/backend/script/python/PythonScriptRuntime.cpp:983
 #, kde-format
 msgid "Cannot convert to Python object: pylabplot module not ready."
 msgstr ""
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:707
+#: src/backend/script/python/PythonScriptRuntime.cpp:991
 #, fuzzy, kde-format
 #| msgid "Failed to open the file."
 msgid "Failed to get Python type for logger object."
 msgstr "सञ्चिकां उद्घाटयितुं असफलम्।"
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:715
+#: src/backend/script/python/PythonScriptRuntime.cpp:999
 #, fuzzy, kde-format
 #| msgid "Failed to initialize %1."
 msgid "Failed to create Python wrapper for logger object."
 msgstr "%1 आरम्भं कर्तुं असफलम् ।"
 
-#: src/backend/script/Script.cpp:81
+#: src/backend/script/python/PythonScriptRuntime.cpp:1327
+#, kde-format
+msgid "%1 more items"
+msgstr ""
+
+#: src/backend/script/Script.cpp:92
 #, kde-format
 msgid "Unsupported scripting language: %1"
 msgstr ""
 
-#: src/backend/script/Script.cpp:123
+#: src/backend/script/Script.cpp:134
 #, fuzzy, kde-format
 #| msgid "Text file (*.txt)"
 msgid "Python file (*.py)"
 msgstr "पाठसञ्चिका (*.txt)"
 
-#: src/backend/script/Script.cpp:187 src/backend/script/Script.cpp:393
+#: src/backend/script/Script.cpp:198 src/backend/script/Script.cpp:634
 #, fuzzy, kde-format
 #| msgid "no note element found"
 msgid "no script element found"
 msgstr "no note element लब्धम्"
 
-#: src/backend/script/Script.cpp:195
+#: src/backend/script/Script.cpp:206
 #, fuzzy, kde-format
 #| msgid "Failed to initialize %1."
 msgid "Failed to initialize the script runtime '%1': %2"
 msgstr "%1 आरम्भं कर्तुं असफलम् ।"
 
-#: src/backend/script/Script.cpp:259
-#, kde-format
-msgid "%1: run %2 script"
-msgstr ""
-
-#: src/backend/script/Script.cpp:357
-#, fuzzy, kde-format
-#| msgid "Failed to initialize %1."
-msgid "Failed to initialize the %1 script runtime."
-msgstr "%1 आरम्भं कर्तुं असफलम् ।"
-
-#: src/backend/script/Script.cpp:372
-#, fuzzy, kde-format
-#| msgid "Failed to open the file."
-msgid "Failed to run the script."
-msgstr "सञ्चिकां उद्घाटयितुं असफलम्।"
-
-#: src/backend/script/Script.cpp:373 src/backend/script/Script.cpp:378
-#: src/frontend/MainWin.cpp:583 src/frontend/MainWin.cpp:1256
+#: src/backend/script/Script.cpp:267 src/backend/script/Script.cpp:304
+#: src/backend/script/Script.cpp:354 src/backend/script/Script.cpp:614
+#: src/backend/script/Script.cpp:619 src/frontend/MainWin.cpp:583
+#: src/frontend/MainWin.cpp:1264
 #, fuzzy, kde-format
 #| msgid "&Script"
 msgid "Script"
 msgstr "&प्रलेखन"
 
-#: src/backend/script/Script.cpp:378
+#: src/backend/script/Script.cpp:267 src/backend/script/Script.cpp:304
+#: src/backend/script/Script.cpp:619
 #, kde-format
 msgid "A script is already running."
 msgstr ""
 
-#: src/backend/script/Script.cpp:401
+#: src/backend/script/Script.cpp:284
+#, kde-format
+msgid "%1: run %2 script"
+msgstr ""
+
+#: src/backend/script/Script.cpp:336
+#, fuzzy, kde-format
+#| msgid "%1: add %2 row"
+#| msgid_plural "%1: add %2 rows"
+msgid "%1: debug %2 script"
+msgstr "%1: %2 पङ्क्तिं योजयन्तु"
+
+#: src/backend/script/Script.cpp:354
+#, fuzzy, kde-format
+#| msgid "Failed to open the file."
+msgid "Failed to debug the script."
+msgstr "सञ्चिकां उद्घाटयितुं असफलम्।"
+
+#: src/backend/script/Script.cpp:464
+#, kde-format
+msgid "Breakpoint"
+msgstr ""
+
+#: src/backend/script/Script.cpp:466
+#, fuzzy, kde-format
+#| msgid "Center Line"
+msgid "Current Line"
+msgstr "केन्द्ररेखा"
+
+#: src/backend/script/Script.cpp:468
+#: src/frontend/datasources/ROOTOptionsWidget.cpp:102
+#, kde-format
+msgid "Error"
+msgstr "त्रुटि"
+
+#: src/backend/script/Script.cpp:598
+#, fuzzy, kde-format
+#| msgid "Failed to initialize %1."
+msgid "Failed to initialize the %1 script runtime."
+msgstr "%1 आरम्भं कर्तुं असफलम् ।"
+
+#: src/backend/script/Script.cpp:613
+#, fuzzy, kde-format
+#| msgid "Failed to open the file."
+msgid "Failed to run the script."
+msgstr "सञ्चिकां उद्घाटयितुं असफलम्।"
+
+#: src/backend/script/Script.cpp:642
 #, fuzzy, kde-format
 #| msgid "Attribute 'name' is missing or empty."
 msgid "attribute 'runtime' is missing or empty"
 msgstr "'नाम' इति विशेषणं लुप्तं वा रिक्तं वा अस्ति ।"
 
-#: src/backend/script/Script.cpp:406
+#: src/backend/script/Script.cpp:647
 #, kde-format
 msgid "unsupported script runtime '%1'"
 msgstr ""
 
-#: src/backend/script/ScriptRuntime.cpp:99
+#: src/backend/script/ScriptRuntime.cpp:262
 #, fuzzy, kde-format
 #| msgid "Name"
 msgctxt "@title:column"
 msgid "Name"
 msgstr "नामः"
 
-#: src/backend/script/ScriptRuntime.cpp:101
+#: src/backend/script/ScriptRuntime.cpp:264
 #, fuzzy, kde-format
 #| msgid "Value"
 msgctxt "@title:column"
 msgid "Value"
 msgstr "मूल्यम्‌"
 
-#: src/backend/script/ScriptRuntime.cpp:103
+#: src/backend/script/ScriptRuntime.cpp:266
 #, fuzzy, kde-format
 #| msgid "Type"
 msgctxt "@title:column"
@@ -9033,7 +9071,7 @@ msgstr ""
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:128
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:876
 #: src/frontend/ActionsManager.cpp:246 src/frontend/CLIProcessor.cpp:161
-#: src/frontend/MainWin.cpp:1282 src/frontend/SettingsDialog.cpp:62
+#: src/frontend/MainWin.cpp:1290 src/frontend/SettingsDialog.cpp:62
 #: src/frontend/worksheet/ExportWorksheetDialog.cpp:83
 #, kde-format
 msgid "Worksheet"
@@ -12451,7 +12489,7 @@ msgstr "&उदाहरणं उद्घाटयतु"
 msgid "&Full Screen Mode"
 msgstr ""
 
-#: src/frontend/ActionsManager.cpp:224 src/frontend/MainWin.cpp:1220
+#: src/frontend/ActionsManager.cpp:224 src/frontend/MainWin.cpp:1228
 #, kde-format
 msgid "Workbook"
 msgstr "कार्यपुस्तिका"
@@ -12461,7 +12499,7 @@ msgstr "कार्यपुस्तिका"
 msgid "Creates a new workbook for collection spreadsheets, matrices and plots"
 msgstr "संग्रहस्प्रेड्शीट्, मैट्रिक्स, प्लॉट् च कृते नूतनं कार्यपुस्तकं निर्माति"
 
-#: src/frontend/ActionsManager.cpp:229 src/frontend/MainWin.cpp:1228
+#: src/frontend/ActionsManager.cpp:229 src/frontend/MainWin.cpp:1236
 #, kde-format
 msgid "Data Extractor"
 msgstr "डाटा एक्सट्रैक्टर"
@@ -12475,7 +12513,7 @@ msgstr "चित्रात् दत्तांशं प्राप्त�
 #: src/frontend/datasources/ImportSQLDatabaseDialog.cpp:113
 #: src/frontend/dockwidgets/XYAnalysisCurveDock.cpp:76
 #: src/frontend/dockwidgets/XYFitCurveDock.cpp:407
-#: src/frontend/MainWin.cpp:1236 src/frontend/SettingsDialog.cpp:67
+#: src/frontend/MainWin.cpp:1244 src/frontend/SettingsDialog.cpp:67
 #: src/frontend/workbook/WorkbookView.cpp:52
 #: src/frontend/workbook/WorkbookView.cpp:165
 #, kde-format
@@ -12509,7 +12547,7 @@ msgstr "सेटिंग्स्"
 msgid "Creates a new Python script"
 msgstr "नूतनं %1 नोटबुकं निर्माति"
 
-#: src/frontend/ActionsManager.cpp:272 src/frontend/MainWin.cpp:1290
+#: src/frontend/ActionsManager.cpp:272 src/frontend/MainWin.cpp:1298
 #, kde-format
 msgid "Note"
 msgstr "टीका"
@@ -12519,7 +12557,7 @@ msgstr "टीका"
 msgid "Creates a new note for arbitrary text"
 msgstr "मनमाना पाठस्य कृते नूतनं टिप्पणं निर्माति"
 
-#: src/frontend/ActionsManager.cpp:277 src/frontend/MainWin.cpp:1212
+#: src/frontend/ActionsManager.cpp:277 src/frontend/MainWin.cpp:1220
 #, kde-format
 msgid "Folder"
 msgstr "समुच्चय"
@@ -12833,7 +12871,7 @@ msgid "Select Y-Region and Zoom In"
 msgstr "Y-Region इति चित्वा Zoom In इति चिनोतु"
 
 #. i18n: ectx: attribute (title), widget (QWidget, tabCursor)
-#: src/frontend/ActionsManager.cpp:653 src/frontend/MainWin.cpp:1658
+#: src/frontend/ActionsManager.cpp:653 src/frontend/MainWin.cpp:1666
 #: src/frontend/ui/dockwidgets/cartesianplotdock.ui:1556
 #: src/frontend/worksheet/WorksheetView.cpp:374
 #, kde-format
@@ -13116,6 +13154,7 @@ msgstr "साझाप्रकल्पं भवान् अत्र द्
 
 #: src/frontend/ActionsManager.cpp:1576
 #: src/frontend/dockwidgets/LiveDataDock.cpp:235
+#: src/frontend/script/ScriptEditor.cpp:241
 #, fuzzy, kde-format
 #| msgid "Contains"
 msgid "Continue"
@@ -13454,7 +13493,7 @@ msgstr "वक्रम्"
 #: src/frontend/datapicker/DatapickerImageView.cpp:884
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:4210
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:4265
-#: src/frontend/worksheet/WorksheetView.cpp:2179
+#: src/frontend/worksheet/WorksheetView.cpp:2186
 #, kde-format
 msgid "Failed to export"
 msgstr "निर्यातं कर्तुं असफलम्"
@@ -13462,7 +13501,7 @@ msgstr "निर्यातं कर्तुं असफलम्"
 #: src/frontend/datapicker/DatapickerImageView.cpp:884
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:4210
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:4265
-#: src/frontend/worksheet/WorksheetView.cpp:2179
+#: src/frontend/worksheet/WorksheetView.cpp:2186
 #, kde-format
 msgid "Failed to write to '%1'. Please check the path."
 msgstr "'%1' इत्यत्र लिखितुं असफलम् । कृपया मार्गं पश्यतु।"
@@ -14999,7 +15038,7 @@ msgstr ""
 
 #: src/frontend/datasources/MQTTSubscriptionWidget.cpp:826
 #: src/frontend/datasources/MQTTSubscriptionWidget.cpp:828
-#: src/frontend/MainWin.cpp:2100
+#: src/frontend/MainWin.cpp:2108
 #, kde-format
 msgid "Warning"
 msgstr "चेतवानी"
@@ -15062,11 +15101,6 @@ msgstr "बिन केन्द्र"
 #, kde-format
 msgid "Low Edge"
 msgstr "निम्न धार"
-
-#: src/frontend/datasources/ROOTOptionsWidget.cpp:102
-#, kde-format
-msgid "Error"
-msgstr "त्रुटि"
 
 #: src/frontend/datasources/ROOTOptionsWidget.cpp:115
 #, kde-format
@@ -16630,31 +16664,31 @@ msgid ""
 "placed at"
 msgstr ""
 
-#: src/frontend/dockwidgets/ScriptDock.cpp:38
+#: src/frontend/dockwidgets/ScriptDock.cpp:40
 #: src/frontend/ProjectExplorer.cpp:780
 #, kde-format
 msgid "Case Sensitive"
 msgstr "प्रकरणसंवेदनशीलम्"
 
-#: src/frontend/dockwidgets/ScriptDock.cpp:42
+#: src/frontend/dockwidgets/ScriptDock.cpp:44
 #: src/frontend/ProjectExplorer.cpp:788
 #, kde-format
 msgid "Match Complete Word"
 msgstr "मेल सम्पूर्ण शब्द"
 
-#: src/frontend/dockwidgets/ScriptDock.cpp:53
+#: src/frontend/dockwidgets/ScriptDock.cpp:55
 #, fuzzy, kde-format
 #| msgid "Day Names"
 msgid "Copy Name"
 msgstr "दिवस नाम"
 
-#: src/frontend/dockwidgets/ScriptDock.cpp:54
+#: src/frontend/dockwidgets/ScriptDock.cpp:56
 #, fuzzy, kde-format
 #| msgid "Drop Values"
 msgid "Copy Value"
 msgstr "ड्रॉप वैल्यूज"
 
-#: src/frontend/dockwidgets/ScriptDock.cpp:55
+#: src/frontend/dockwidgets/ScriptDock.cpp:57
 #, fuzzy, kde-format
 #| msgid "Uniform Random Values"
 msgid "Copy Name and Value"
@@ -18594,13 +18628,19 @@ msgstr "%1: उद्घाटितम्"
 msgid "Project successfully opened (in %1 seconds)."
 msgstr "परियोजना सफलतया उद्घाटिता (%1 सेकेण्ड् मध्ये) ।"
 
-#: src/frontend/MainWin.cpp:991
+#: src/frontend/MainWin.cpp:924
+#, kde-format
+msgid ""
+"A script is being debugged. Stop the debugger before closing the project."
+msgstr ""
+
+#: src/frontend/MainWin.cpp:999
 #, kde-format
 msgctxt "@title:window"
 msgid "Save Project As"
 msgstr "परियोजना यथा रक्षन्तु"
 
-#: src/frontend/MainWin.cpp:993
+#: src/frontend/MainWin.cpp:1001
 #, kde-format
 msgid ""
 "LabPlot Projects (*.lml *.lml.gz *.lml.bz2 *.lml.xz *.LML *.LML.GZ *.LML.BZ2 "
@@ -18609,82 +18649,82 @@ msgstr ""
 "लैबप्लॉट परियोजनाएँ (*.lml *.lml.gz *.lml.bz2 *.lml.xz *.LML *.LML.GZ *.LML.BZ2 "
 "*.LML.XZ)"
 
-#: src/frontend/MainWin.cpp:1020
+#: src/frontend/MainWin.cpp:1028
 #, kde-format
 msgid "Couldn't open the temporary file for writing."
 msgstr "लेखनार्थं अस्थायीसञ्चिकां उद्घाटयितुं न शक्तवान्।"
 
-#: src/frontend/MainWin.cpp:1025
+#: src/frontend/MainWin.cpp:1033
 #, fuzzy, kde-format
 #| msgid "Loading %1..."
 msgid "Saving %1..."
 msgstr "%1 लोड् भवति..."
 
-#: src/frontend/MainWin.cpp:1103
+#: src/frontend/MainWin.cpp:1111
 #, kde-format
 msgid "Project saved"
 msgstr "परियोजना रक्षिता"
 
-#: src/frontend/MainWin.cpp:1118
+#: src/frontend/MainWin.cpp:1126
 #, kde-format
 msgid "Couldn't save the file '%1'."
 msgstr "'%1' इति सञ्चिकां रक्षितुं न शक्यते ।"
 
-#: src/frontend/MainWin.cpp:1122
+#: src/frontend/MainWin.cpp:1130
 #, kde-format
 msgid "Couldn't open the file '%1' for writing."
 msgstr "लेखनार्थं '%1' इति सञ्चिकां उद्घाटयितुं न शक्तम् ।"
 
-#: src/frontend/MainWin.cpp:1133
+#: src/frontend/MainWin.cpp:1141
 #, fuzzy, kde-format
 #| msgid "Project successfully opened (in %1 seconds)."
 msgid "Project successfully saved (in %1 seconds)."
 msgstr "परियोजना सफलतया उद्घाटिता (%1 सेकेण्ड् मध्ये) ।"
 
-#: src/frontend/MainWin.cpp:1187 src/frontend/MainWin.cpp:1199
+#: src/frontend/MainWin.cpp:1195 src/frontend/MainWin.cpp:1207
 #, kde-format
 msgid "Preparing printing of %1"
 msgstr "%1 इत्यस्य मुद्रणस्य सज्जीकरणं"
 
-#: src/frontend/MainWin.cpp:1189 src/frontend/MainWin.cpp:1201
+#: src/frontend/MainWin.cpp:1197 src/frontend/MainWin.cpp:1209
 #, kde-format
 msgid "%1 printed"
 msgstr "%1 मुद्रितम्"
 
-#: src/frontend/MainWin.cpp:1996
+#: src/frontend/MainWin.cpp:2004
 #, fuzzy, kde-format
 #| msgid "Running Kaggle CLI tool failed"
 msgid "Kaggle CLI tool not found"
 msgstr "Kaggle CLI साधनस्य चालनं विफलम् अभवत्"
 
-#: src/frontend/MainWin.cpp:1997
+#: src/frontend/MainWin.cpp:2005
 #, kde-format
 msgid ""
 "Provide the path to the Kaggle CLI tool in the application settings and try "
 "again."
 msgstr ""
 
-#: src/frontend/MainWin.cpp:2063
+#: src/frontend/MainWin.cpp:2071
 #, kde-format
 msgid "%1 exported"
 msgstr "%1 निर्यातितम्"
 
-#: src/frontend/MainWin.cpp:2070
+#: src/frontend/MainWin.cpp:2078
 #, kde-format
 msgid "FITS files saved"
 msgstr "FITS सञ्चिकाः रक्षिताः"
 
-#: src/frontend/MainWin.cpp:2082
+#: src/frontend/MainWin.cpp:2090
 #, kde-format
 msgid "MQTT Client%1"
 msgstr "MQTT Client%1"
 
-#: src/frontend/MainWin.cpp:2100
+#: src/frontend/MainWin.cpp:2108
 #, kde-format
 msgid "There already is a MQTTClient with this host!"
 msgstr "अस्मिन् होस्ट् इत्यनेन सह पूर्वमेव MQTTClient अस्ति!"
 
-#: src/frontend/MainWin.cpp:2104
+#: src/frontend/MainWin.cpp:2112
 #, kde-format
 msgid "Live data source%1"
 msgstr "लाइव दत्तांशस्रोतः%1"
@@ -19275,6 +19315,49 @@ msgstr[1] "परियोजना अन्वेषक: %1 चयनितव
 #, kde-format
 msgid "Drag to move the toolbar"
 msgstr ""
+
+#. i18n: ectx: property (text), widget (QCheckBox, chkDebugTrace)
+#: src/frontend/script/ScriptEditor.cpp:163
+#: src/frontend/script/ScriptEditor.cpp:244
+#: src/frontend/ui/settingsgeneralpage.ui:423
+#, kde-format
+msgid "Debug"
+msgstr "त्रुटिनिवारणम्"
+
+#: src/frontend/script/ScriptEditor.cpp:164
+#, kde-format
+msgid ""
+"Run the script in the debugger, the execution pauses at the breakpoints. "
+"Continues the execution if paused."
+msgstr ""
+
+#: src/frontend/script/ScriptEditor.cpp:165
+#, fuzzy, kde-format
+#| msgid "Step size:"
+msgid "Step Over"
+msgstr "चरणस्य आकारः :"
+
+#: src/frontend/script/ScriptEditor.cpp:166
+#, kde-format
+msgid "Step Into"
+msgstr ""
+
+#: src/frontend/script/ScriptEditor.cpp:167
+#, fuzzy, kde-format
+#| msgid "Strike Out"
+msgid "Step Out"
+msgstr "Strike Out इति"
+
+#: src/frontend/script/ScriptEditor.cpp:168
+#, kde-format
+msgid "Stop Debugging"
+msgstr ""
+
+#: src/frontend/script/ScriptEditor.cpp:170
+#, fuzzy, kde-format
+#| msgid "Toggle Options"
+msgid "Toggle Breakpoint"
+msgstr "विकल्पाः Toggle कुर्वन्तु"
 
 #: src/frontend/SettingsDatasetsPage.cpp:27
 #, kde-format
@@ -27006,12 +27089,6 @@ msgstr "Info"
 #, kde-format
 msgid "Performance"
 msgstr "प्रदर्शनम्‌"
-
-#. i18n: ectx: property (text), widget (QCheckBox, chkDebugTrace)
-#: src/frontend/ui/settingsgeneralpage.ui:423
-#, kde-format
-msgid "Debug"
-msgstr "त्रुटिनिवारणम्"
 
 #. i18n: ectx: property (text), widget (QLabel, lDockWindowPositionReopen)
 #: src/frontend/ui/settingsgeneralpage.ui:439

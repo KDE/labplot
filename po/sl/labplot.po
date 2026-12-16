@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: labplot 2\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-13 01:06+0000\n"
+"POT-Creation-Date: 2026-12-16 00:58+0000\n"
 "PO-Revision-Date: 2026-12-13 10:07+0100\n"
 "Last-Translator: Matjaž Jeran <matjaz.jeran@amis.net>\n"
 "Language-Team: Slovenian <lugos-slo@lugos.si>\n"
@@ -471,7 +471,7 @@ msgstr "Ustvarjeno"
 msgid "Comment"
 msgstr "Komentar"
 
-#: src/backend/core/AspectTreeModel.cpp:173 src/frontend/MainWin.cpp:1172
+#: src/backend/core/AspectTreeModel.cpp:173 src/frontend/MainWin.cpp:1180
 #, kde-format
 msgid "Changed"
 msgstr "Spremenjeno"
@@ -1960,7 +1960,7 @@ msgid "Unknown"
 msgstr "Neznano"
 
 #: src/backend/datasources/filters/MatioFilter.cpp:437
-#: src/frontend/ActionsManager.cpp:240 src/frontend/MainWin.cpp:1264
+#: src/frontend/ActionsManager.cpp:240 src/frontend/MainWin.cpp:1272
 #: src/frontend/workbook/WorkbookView.cpp:53
 #: src/frontend/workbook/WorkbookView.cpp:160
 #, kde-format
@@ -6657,7 +6657,7 @@ msgstr "Natisni opombo"
 msgid "Text file (*.txt)"
 msgstr "Besedilna datoteka (*.txt)"
 
-#: src/backend/note/Note.cpp:102 src/backend/script/Script.cpp:125
+#: src/backend/note/Note.cpp:102 src/backend/script/Script.cpp:136
 #: src/backend/statistics/HypothesisTest.cpp:203
 #: src/frontend/spreadsheet/ExportSpreadsheetDialog.cpp:401
 #: src/frontend/worksheet/ExportWorksheetDialog.cpp:305
@@ -6666,12 +6666,12 @@ msgctxt "@title:window"
 msgid "Export to File"
 msgstr "Izvozi v datoteko"
 
-#: src/backend/note/Note.cpp:116 src/backend/script/Script.cpp:139
+#: src/backend/note/Note.cpp:116 src/backend/script/Script.cpp:150
 #, kde-format
 msgid "Export failed"
 msgstr "Izvozi ni uspel"
 
-#: src/backend/note/Note.cpp:116 src/backend/script/Script.cpp:139
+#: src/backend/note/Note.cpp:116 src/backend/script/Script.cpp:150
 #, kde-format
 msgid "Failed to open '%1' for writing."
 msgstr "Datoteke '%1' ni bilo mogoče odpreti za pisanje."
@@ -7657,7 +7657,7 @@ msgstr "Tritežno"
 msgid "Tricube"
 msgstr "Trikubično"
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:122
+#: src/backend/script/python/PythonScriptRuntime.cpp:125
 #, kde-format
 msgid ""
 "Failed to initialize Python. Check the Python interpreter in the scripting "
@@ -7666,7 +7666,7 @@ msgstr ""
 "Inicializacija Pythona ni uspela. Preverite Pythonov tolmač v nastavitvah "
 "skriptiranja."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:130
+#: src/backend/script/python/PythonScriptRuntime.cpp:133
 #, kde-format
 msgid ""
 "\n"
@@ -7677,7 +7677,7 @@ msgstr ""
 "\n"
 "Znova zaženite LabPlot po popravku konfiguracije za Python."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:164
+#: src/backend/script/python/PythonScriptRuntime.cpp:167
 #, kde-format
 msgid ""
 "The configured Python interpreter '%1' links to '%2', which no longer "
@@ -7688,7 +7688,7 @@ msgstr ""
 "ustvarite navidezno okolje z uporabo Pythona %3 ali v nastavitvah "
 "skriptiranja izberite veljaven tolmač za Python %3."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:170
+#: src/backend/script/python/PythonScriptRuntime.cpp:173
 #, kde-format
 msgid ""
 "The configured Python interpreter '%1' does not exist or is not executable. "
@@ -7697,13 +7697,13 @@ msgstr ""
 "Konfigurirani tolmač za Python '%1' ne obstaja ali pa ni izvedljiv. V "
 "nastavitvah skriptiranja izberite veljaven tolmač."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:181
 #: src/backend/script/python/PythonScriptRuntime.cpp:184
+#: src/backend/script/python/PythonScriptRuntime.cpp:187
 #, kde-format
 msgid "Could not determine the Python version of '%1': %2"
 msgstr "Ni bilo mogoče določiti različice jezika Python za '%1': %2"
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:189
+#: src/backend/script/python/PythonScriptRuntime.cpp:192
 #, kde-format
 msgid ""
 "The configured interpreter '%1' uses Python %2, but LabPlot requires Python "
@@ -7712,30 +7712,30 @@ msgstr ""
 "Konfigurirani tolmač '%1' uporablja Python %2, vendar LabPlot zahteva Python "
 "%3. V nastavitvah skriptiranja izberite združljiv tolmač."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:219
+#: src/backend/script/python/PythonScriptRuntime.cpp:222
 #, kde-format
 msgid "Failed to register the pylabplot module."
 msgstr "Modula pylabplot ni bilo mogoče registrirati."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:276
-#: src/backend/script/python/PythonScriptRuntime.cpp:284
+#: src/backend/script/python/PythonScriptRuntime.cpp:279
+#: src/backend/script/python/PythonScriptRuntime.cpp:287
 #, kde-format
 msgid "Failed to read the embedded Python interpreter path."
 msgstr "Branje poti do vdelanega tolmača Python ni uspelo."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:292
+#: src/backend/script/python/PythonScriptRuntime.cpp:295
 #, kde-format
 msgid ""
 "The embedded Python interpreter does not match the configured interpreter "
 "'%1'."
 msgstr "Vgrajeni tolmač za Python se ne ujema s konfiguriranim tolmačem '%1'."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:306
+#: src/backend/script/python/PythonScriptRuntime.cpp:309
 #, kde-format
 msgid "Failed to initialize the Python interpreter."
 msgstr "Inicializacija tolmača Python ni uspela."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:395
+#: src/backend/script/python/PythonScriptRuntime.cpp:398
 #, kde-format
 msgid ""
 "Failed to initialize the pylabplot module. Check the Python interpreter and "
@@ -7744,23 +7744,23 @@ msgstr ""
 "Inicializacija modula pylabplot ni uspela. Preverite tolmač Python in "
 "namestitev PySide6 v nastavitvah skriptiranja."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:461
+#: src/backend/script/python/PythonScriptRuntime.cpp:464
 #, kde-format
 msgid "Failed to create Python logger object for output redirection."
 msgstr ""
 "Ustvarjanje objekta beležnika v Pythonu za preusmeritev izhoda ni uspelo."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:470
+#: src/backend/script/python/PythonScriptRuntime.cpp:473
 #, kde-format
 msgid "Failed to redirect Python stream %1."
 msgstr "Preusmeritev toka Pythona %1 ni uspela."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:503
+#: src/backend/script/python/PythonScriptRuntime.cpp:506
 #, kde-format
 msgid "Cannot redirect output: Python interpreter is not initialized."
 msgstr "Izhoda ni mogoče preusmeriti: tolmač za Python ni inicializiran."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:505
+#: src/backend/script/python/PythonScriptRuntime.cpp:508
 #, kde-format
 msgid ""
 "Cannot redirect output: Python scripting module (pylabplot) is not ready."
@@ -7768,156 +7768,193 @@ msgstr ""
 "Preusmeritev izhoda ni mogoča: modul za skriptiranje v Pythonu (pylabplot) "
 "ni pripravljen."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:561
+#: src/backend/script/python/PythonScriptRuntime.cpp:564
 #, kde-format
 msgid "Python interpreter is not initialized."
 msgstr "Tolmač za Python ni inicializiran."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:563
+#: src/backend/script/python/PythonScriptRuntime.cpp:566
 #, kde-format
 msgid "Python scripting module (pylabplot) failed to initialize."
 msgstr ""
 "Modula za skriptiranje v Pythonu (pylabplot) ni bilo mogoče inicializirati."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:571
+#: src/backend/script/python/PythonScriptRuntime.cpp:574
 #, kde-format
 msgid "Failed to create execution context for Python script."
 msgstr "Ustvarjanje izvedbenega konteksta za skript Python ni uspelo."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:578
+#: src/backend/script/python/PythonScriptRuntime.cpp:581
 #, kde-format
 msgid "Failed to create local dictionary for Python script."
 msgstr "Ustvarjanje lokalnega slovarja za skript Python ni uspelo."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:587
+#: src/backend/script/python/PythonScriptRuntime.cpp:590
 #, kde-format
 msgid "Failed to redirect Python output."
 msgstr "Preusmeritev izhoda Pythona ni uspela."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:604
+#: src/backend/script/python/PythonScriptRuntime.cpp:607
 #, kde-format
 msgid "Failed to compile Python script."
 msgstr "Prevajanje skripte Python ni uspelo."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:623
+#: src/backend/script/python/PythonScriptRuntime.cpp:626
 #, kde-format
 msgid "Failed to execute Python script."
 msgstr "Izvedba skripta Python ni uspela."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:634
+#: src/backend/script/python/PythonScriptRuntime.cpp:637
 #, kde-format
 msgid "Failed to restore Python output."
 msgstr "Obnovitev izhoda iz Pythona ni uspela."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:642
+#: src/backend/script/python/PythonScriptRuntime.cpp:645
 #, kde-format
 msgid "Failed to fetch Python variables."
 msgstr "Pridobivanje spremenljivk Python ni uspelo."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:667
+#: src/backend/script/python/PythonScriptRuntime.cpp:951
 #, kde-format
 msgid "Failed to import pylabplot module: %1"
 msgstr "Uvoz modula pylabplot ni uspel: %1"
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:676
+#: src/backend/script/python/PythonScriptRuntime.cpp:960
 #, kde-format
 msgid "Failed to import pylabplot module (no Python error available)."
 msgstr "Uvoz modula pylabplot ni uspel (napaka v Pythonu ni na voljo)."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:685
+#: src/backend/script/python/PythonScriptRuntime.cpp:969
 #, kde-format
 msgid "Failed to get shiboken type for PythonLogger."
 msgstr "Pridobivanje tipa Shiboken za PythonLogger ni uspelo."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:697
+#: src/backend/script/python/PythonScriptRuntime.cpp:981
 #, kde-format
 msgid "Cannot convert to Python object: interpreter not initialized."
 msgstr "Ni mogoče pretvoriti v objekt Python: tolmač ni inicializiran."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:699
+#: src/backend/script/python/PythonScriptRuntime.cpp:983
 #, kde-format
 msgid "Cannot convert to Python object: pylabplot module not ready."
 msgstr "Ni mogoče pretvoriti v objekt Python: modul pylabplot ni pripravljen."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:707
+#: src/backend/script/python/PythonScriptRuntime.cpp:991
 #, kde-format
 msgid "Failed to get Python type for logger object."
 msgstr "Pridobivanje tipa Python za objekt beležnika ni uspelo."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:715
+#: src/backend/script/python/PythonScriptRuntime.cpp:999
 #, kde-format
 msgid "Failed to create Python wrapper for logger object."
 msgstr "Ustvarjanje ovitka Python za objekt zapisovalnika ni uspelo."
 
-#: src/backend/script/Script.cpp:81
+#: src/backend/script/python/PythonScriptRuntime.cpp:1327
+#, kde-format
+msgid "%1 more items"
+msgstr ""
+
+#: src/backend/script/Script.cpp:92
 #, kde-format
 msgid "Unsupported scripting language: %1"
 msgstr "Nepodprt skriptni jezik: %1"
 
-#: src/backend/script/Script.cpp:123
+#: src/backend/script/Script.cpp:134
 #, kde-format
 msgid "Python file (*.py)"
 msgstr "Pythonova datoteka (*.py)"
 
-#: src/backend/script/Script.cpp:187 src/backend/script/Script.cpp:393
+#: src/backend/script/Script.cpp:198 src/backend/script/Script.cpp:634
 #, kde-format
 msgid "no script element found"
 msgstr "ni najdenega elementa skripta"
 
-#: src/backend/script/Script.cpp:195
+#: src/backend/script/Script.cpp:206
 #, kde-format
 msgid "Failed to initialize the script runtime '%1': %2"
 msgstr "Inicializacija izvajalnega okolja skriptov '%1' ni uspela: %2"
 
-#: src/backend/script/Script.cpp:259
-#, kde-format
-msgid "%1: run %2 script"
-msgstr "%1: poženi %2 skript"
-
-#: src/backend/script/Script.cpp:357
-#, kde-format
-msgid "Failed to initialize the %1 script runtime."
-msgstr "Inicializacija izvajalnega okolja za skripte %1 ni uspela."
-
-#: src/backend/script/Script.cpp:372
-#, kde-format
-msgid "Failed to run the script."
-msgstr "Skripta ni bilo mogoče zagnati."
-
-#: src/backend/script/Script.cpp:373 src/backend/script/Script.cpp:378
-#: src/frontend/MainWin.cpp:583 src/frontend/MainWin.cpp:1256
+#: src/backend/script/Script.cpp:267 src/backend/script/Script.cpp:304
+#: src/backend/script/Script.cpp:354 src/backend/script/Script.cpp:614
+#: src/backend/script/Script.cpp:619 src/frontend/MainWin.cpp:583
+#: src/frontend/MainWin.cpp:1264
 #, kde-format
 msgid "Script"
 msgstr "Skript"
 
-#: src/backend/script/Script.cpp:378
+#: src/backend/script/Script.cpp:267 src/backend/script/Script.cpp:304
+#: src/backend/script/Script.cpp:619
 #, kde-format
 msgid "A script is already running."
 msgstr "Skript se že izvaja."
 
-#: src/backend/script/Script.cpp:401
+#: src/backend/script/Script.cpp:284
+#, kde-format
+msgid "%1: run %2 script"
+msgstr "%1: poženi %2 skript"
+
+#: src/backend/script/Script.cpp:336
+#, fuzzy, kde-format
+#| msgid "%1: run %2 script"
+msgid "%1: debug %2 script"
+msgstr "%1: poženi %2 skript"
+
+#: src/backend/script/Script.cpp:354
+#, fuzzy, kde-format
+#| msgid "Failed to run the script."
+msgid "Failed to debug the script."
+msgstr "Skripta ni bilo mogoče zagnati."
+
+#: src/backend/script/Script.cpp:464
+#, kde-format
+msgid "Breakpoint"
+msgstr ""
+
+#: src/backend/script/Script.cpp:466
+#, fuzzy, kde-format
+#| msgid "Center Line"
+msgid "Current Line"
+msgstr "Osrednja črta"
+
+#: src/backend/script/Script.cpp:468
+#: src/frontend/datasources/ROOTOptionsWidget.cpp:102
+#, kde-format
+msgid "Error"
+msgstr "Napaka"
+
+#: src/backend/script/Script.cpp:598
+#, kde-format
+msgid "Failed to initialize the %1 script runtime."
+msgstr "Inicializacija izvajalnega okolja za skripte %1 ni uspela."
+
+#: src/backend/script/Script.cpp:613
+#, kde-format
+msgid "Failed to run the script."
+msgstr "Skripta ni bilo mogoče zagnati."
+
+#: src/backend/script/Script.cpp:642
 #, kde-format
 msgid "attribute 'runtime' is missing or empty"
 msgstr "Atribut 'runtime' manjka ali je prazen"
 
-#: src/backend/script/Script.cpp:406
+#: src/backend/script/Script.cpp:647
 #, kde-format
 msgid "unsupported script runtime '%1'"
 msgstr "nepodprto izvajalno okolje skripte '%1'"
 
-#: src/backend/script/ScriptRuntime.cpp:99
+#: src/backend/script/ScriptRuntime.cpp:262
 #, kde-format
 msgctxt "@title:column"
 msgid "Name"
 msgstr "Ime"
 
-#: src/backend/script/ScriptRuntime.cpp:101
+#: src/backend/script/ScriptRuntime.cpp:264
 #, kde-format
 msgctxt "@title:column"
 msgid "Value"
 msgstr "Vrednost"
 
-#: src/backend/script/ScriptRuntime.cpp:103
+#: src/backend/script/ScriptRuntime.cpp:266
 #, kde-format
 msgctxt "@title:column"
 msgid "Type"
@@ -9053,7 +9090,7 @@ msgstr "Residual"
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:128
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:876
 #: src/frontend/ActionsManager.cpp:246 src/frontend/CLIProcessor.cpp:161
-#: src/frontend/MainWin.cpp:1282 src/frontend/SettingsDialog.cpp:62
+#: src/frontend/MainWin.cpp:1290 src/frontend/SettingsDialog.cpp:62
 #: src/frontend/worksheet/ExportWorksheetDialog.cpp:83
 #, kde-format
 msgid "Worksheet"
@@ -12394,7 +12431,7 @@ msgstr "&Odpri primer"
 msgid "&Full Screen Mode"
 msgstr "Celozaslonski način"
 
-#: src/frontend/ActionsManager.cpp:224 src/frontend/MainWin.cpp:1220
+#: src/frontend/ActionsManager.cpp:224 src/frontend/MainWin.cpp:1228
 #, kde-format
 msgid "Workbook"
 msgstr "Delovni zvezek"
@@ -12404,7 +12441,7 @@ msgstr "Delovni zvezek"
 msgid "Creates a new workbook for collection spreadsheets, matrices and plots"
 msgstr "Ustvari nov delovni zvezek za preglednice, matrike in grafikone zbirke"
 
-#: src/frontend/ActionsManager.cpp:229 src/frontend/MainWin.cpp:1228
+#: src/frontend/ActionsManager.cpp:229 src/frontend/MainWin.cpp:1236
 #, kde-format
 msgid "Data Extractor"
 msgstr "Izvlečnik podatkov"
@@ -12418,7 +12455,7 @@ msgstr "Ustvari izvlečnik podatkov za pridobivanje podatkov iz slike"
 #: src/frontend/datasources/ImportSQLDatabaseDialog.cpp:113
 #: src/frontend/dockwidgets/XYAnalysisCurveDock.cpp:76
 #: src/frontend/dockwidgets/XYFitCurveDock.cpp:407
-#: src/frontend/MainWin.cpp:1236 src/frontend/SettingsDialog.cpp:67
+#: src/frontend/MainWin.cpp:1244 src/frontend/SettingsDialog.cpp:67
 #: src/frontend/workbook/WorkbookView.cpp:52
 #: src/frontend/workbook/WorkbookView.cpp:165
 #, kde-format
@@ -12450,7 +12487,7 @@ msgstr "Pythonov skript"
 msgid "Creates a new Python script"
 msgstr "Ustvari nov Pythonov skript"
 
-#: src/frontend/ActionsManager.cpp:272 src/frontend/MainWin.cpp:1290
+#: src/frontend/ActionsManager.cpp:272 src/frontend/MainWin.cpp:1298
 #, kde-format
 msgid "Note"
 msgstr "Opomba"
@@ -12460,7 +12497,7 @@ msgstr "Opomba"
 msgid "Creates a new note for arbitrary text"
 msgstr "Ustvari novo opombo za poljubno besedilo"
 
-#: src/frontend/ActionsManager.cpp:277 src/frontend/MainWin.cpp:1212
+#: src/frontend/ActionsManager.cpp:277 src/frontend/MainWin.cpp:1220
 #, kde-format
 msgid "Folder"
 msgstr "Mapa"
@@ -12769,7 +12806,7 @@ msgid "Select Y-Region and Zoom In"
 msgstr "Izberite x-področje in ga približajte"
 
 #. i18n: ectx: attribute (title), widget (QWidget, tabCursor)
-#: src/frontend/ActionsManager.cpp:653 src/frontend/MainWin.cpp:1658
+#: src/frontend/ActionsManager.cpp:653 src/frontend/MainWin.cpp:1666
 #: src/frontend/ui/dockwidgets/cartesianplotdock.ui:1556
 #: src/frontend/worksheet/WorksheetView.cpp:374
 #, kde-format
@@ -13052,6 +13089,7 @@ msgstr "Skupni projekt najdete na: <a href=\"%1\">%1</a>"
 
 #: src/frontend/ActionsManager.cpp:1576
 #: src/frontend/dockwidgets/LiveDataDock.cpp:235
+#: src/frontend/script/ScriptEditor.cpp:241
 #, kde-format
 msgid "Continue"
 msgstr "Nadaljuj"
@@ -13384,7 +13422,7 @@ msgstr "Krivulja"
 #: src/frontend/datapicker/DatapickerImageView.cpp:884
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:4210
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:4265
-#: src/frontend/worksheet/WorksheetView.cpp:2179
+#: src/frontend/worksheet/WorksheetView.cpp:2186
 #, kde-format
 msgid "Failed to export"
 msgstr "Izvoz ni uspel"
@@ -13392,7 +13430,7 @@ msgstr "Izvoz ni uspel"
 #: src/frontend/datapicker/DatapickerImageView.cpp:884
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:4210
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:4265
-#: src/frontend/worksheet/WorksheetView.cpp:2179
+#: src/frontend/worksheet/WorksheetView.cpp:2186
 #, kde-format
 msgid "Failed to write to '%1'. Please check the path."
 msgstr "Pisanje v »%1« ni uspelo. Preverite pot."
@@ -14936,7 +14974,7 @@ msgstr ""
 
 #: src/frontend/datasources/MQTTSubscriptionWidget.cpp:826
 #: src/frontend/datasources/MQTTSubscriptionWidget.cpp:828
-#: src/frontend/MainWin.cpp:2100
+#: src/frontend/MainWin.cpp:2108
 #, kde-format
 msgid "Warning"
 msgstr "Opozorilo"
@@ -14999,11 +15037,6 @@ msgstr "Središče spajanja"
 #, kde-format
 msgid "Low Edge"
 msgstr "Nizki rob"
-
-#: src/frontend/datasources/ROOTOptionsWidget.cpp:102
-#, kde-format
-msgid "Error"
-msgstr "Napaka"
 
 #: src/frontend/datasources/ROOTOptionsWidget.cpp:115
 #, kde-format
@@ -16639,29 +16672,29 @@ msgstr ""
 "Metrika nabora podatkov, ki se uporablja za določanje, kje naj bo središčna "
 "črta"
 
-#: src/frontend/dockwidgets/ScriptDock.cpp:38
+#: src/frontend/dockwidgets/ScriptDock.cpp:40
 #: src/frontend/ProjectExplorer.cpp:780
 #, kde-format
 msgid "Case Sensitive"
 msgstr "Razlikuj velike in male črke"
 
-#: src/frontend/dockwidgets/ScriptDock.cpp:42
+#: src/frontend/dockwidgets/ScriptDock.cpp:44
 #: src/frontend/ProjectExplorer.cpp:788
 #, kde-format
 msgid "Match Complete Word"
 msgstr "Ujemanje celih besed"
 
-#: src/frontend/dockwidgets/ScriptDock.cpp:53
+#: src/frontend/dockwidgets/ScriptDock.cpp:55
 #, kde-format
 msgid "Copy Name"
 msgstr "Kopiraj ime"
 
-#: src/frontend/dockwidgets/ScriptDock.cpp:54
+#: src/frontend/dockwidgets/ScriptDock.cpp:56
 #, kde-format
 msgid "Copy Value"
 msgstr "Kopiraj vrednost"
 
-#: src/frontend/dockwidgets/ScriptDock.cpp:55
+#: src/frontend/dockwidgets/ScriptDock.cpp:57
 #, kde-format
 msgid "Copy Name and Value"
 msgstr "Kopiraj ime in vrednost"
@@ -18646,13 +18679,19 @@ msgstr "%1: odprto"
 msgid "Project successfully opened (in %1 seconds)."
 msgstr "Projekt se je uspešno odprl (v %1 s)."
 
-#: src/frontend/MainWin.cpp:991
+#: src/frontend/MainWin.cpp:924
+#, kde-format
+msgid ""
+"A script is being debugged. Stop the debugger before closing the project."
+msgstr ""
+
+#: src/frontend/MainWin.cpp:999
 #, kde-format
 msgctxt "@title:window"
 msgid "Save Project As"
 msgstr "Shrani projekt kot"
 
-#: src/frontend/MainWin.cpp:993
+#: src/frontend/MainWin.cpp:1001
 #, kde-format
 msgid ""
 "LabPlot Projects (*.lml *.lml.gz *.lml.bz2 *.lml.xz *.LML *.LML.GZ *.LML.BZ2 "
@@ -18661,52 +18700,52 @@ msgstr ""
 "Projekti LabPlot (*.lml *.lml.gz *.lml.bz2 *.lml.xz *.LML *.LML.GZ *.LML.BZ2 "
 "*.LML.XZ)"
 
-#: src/frontend/MainWin.cpp:1020
+#: src/frontend/MainWin.cpp:1028
 #, kde-format
 msgid "Couldn't open the temporary file for writing."
 msgstr "Začasne datoteke za pisanje ni bilo mogoče odpreti."
 
-#: src/frontend/MainWin.cpp:1025
+#: src/frontend/MainWin.cpp:1033
 #, kde-format
 msgid "Saving %1..."
 msgstr "Shranjevanje %1 ..."
 
-#: src/frontend/MainWin.cpp:1103
+#: src/frontend/MainWin.cpp:1111
 #, kde-format
 msgid "Project saved"
 msgstr "Projekt shranjen"
 
-#: src/frontend/MainWin.cpp:1118
+#: src/frontend/MainWin.cpp:1126
 #, kde-format
 msgid "Couldn't save the file '%1'."
 msgstr "Datoteke »%1« ni bilo mogoče shraniti."
 
-#: src/frontend/MainWin.cpp:1122
+#: src/frontend/MainWin.cpp:1130
 #, kde-format
 msgid "Couldn't open the file '%1' for writing."
 msgstr "Datoteke »%1« ni bilo mogoče odpreti za pisanje."
 
-#: src/frontend/MainWin.cpp:1133
+#: src/frontend/MainWin.cpp:1141
 #, kde-format
 msgid "Project successfully saved (in %1 seconds)."
 msgstr "Projekt se je uspešno shranil (v %1 sekundah)."
 
-#: src/frontend/MainWin.cpp:1187 src/frontend/MainWin.cpp:1199
+#: src/frontend/MainWin.cpp:1195 src/frontend/MainWin.cpp:1207
 #, kde-format
 msgid "Preparing printing of %1"
 msgstr "Priprava tiskanja %1"
 
-#: src/frontend/MainWin.cpp:1189 src/frontend/MainWin.cpp:1201
+#: src/frontend/MainWin.cpp:1197 src/frontend/MainWin.cpp:1209
 #, kde-format
 msgid "%1 printed"
 msgstr "%1 natisnjeno"
 
-#: src/frontend/MainWin.cpp:1996
+#: src/frontend/MainWin.cpp:2004
 #, kde-format
 msgid "Kaggle CLI tool not found"
 msgstr "Orodje Kaggle CLI ni bilo najdeno"
 
-#: src/frontend/MainWin.cpp:1997
+#: src/frontend/MainWin.cpp:2005
 #, kde-format
 msgid ""
 "Provide the path to the Kaggle CLI tool in the application settings and try "
@@ -18714,27 +18753,27 @@ msgid ""
 msgstr ""
 "Vnesite pot do orodja Kaggle CLI v nastavitvah aplikacije in poskusite znova."
 
-#: src/frontend/MainWin.cpp:2063
+#: src/frontend/MainWin.cpp:2071
 #, kde-format
 msgid "%1 exported"
 msgstr "%1 izvoženo"
 
-#: src/frontend/MainWin.cpp:2070
+#: src/frontend/MainWin.cpp:2078
 #, kde-format
 msgid "FITS files saved"
 msgstr "Datoteke FITS shranjene"
 
-#: src/frontend/MainWin.cpp:2082
+#: src/frontend/MainWin.cpp:2090
 #, kde-format
 msgid "MQTT Client%1"
 msgstr "Odjemalec MQTT%1"
 
-#: src/frontend/MainWin.cpp:2100
+#: src/frontend/MainWin.cpp:2108
 #, kde-format
 msgid "There already is a MQTTClient with this host!"
 msgstr "S tem gostiteljem že obstaja MQTTClient!"
 
-#: src/frontend/MainWin.cpp:2104
+#: src/frontend/MainWin.cpp:2112
 #, kde-format
 msgid "Live data source%1"
 msgstr "Vir podatkov v živo%1"
@@ -19329,6 +19368,49 @@ msgstr[3] "Raziskovalec projekta: izbriši %1 izbranih predmetov"
 #, kde-format
 msgid "Drag to move the toolbar"
 msgstr "Povlecite za premikanje orodne vrstice"
+
+#. i18n: ectx: property (text), widget (QCheckBox, chkDebugTrace)
+#: src/frontend/script/ScriptEditor.cpp:163
+#: src/frontend/script/ScriptEditor.cpp:244
+#: src/frontend/ui/settingsgeneralpage.ui:423
+#, kde-format
+msgid "Debug"
+msgstr "Odprava napak"
+
+#: src/frontend/script/ScriptEditor.cpp:164
+#, kde-format
+msgid ""
+"Run the script in the debugger, the execution pauses at the breakpoints. "
+"Continues the execution if paused."
+msgstr ""
+
+#: src/frontend/script/ScriptEditor.cpp:165
+#, fuzzy, kde-format
+#| msgid "Step size:"
+msgid "Step Over"
+msgstr "Velikost koraka:"
+
+#: src/frontend/script/ScriptEditor.cpp:166
+#, kde-format
+msgid "Step Into"
+msgstr ""
+
+#: src/frontend/script/ScriptEditor.cpp:167
+#, fuzzy, kde-format
+#| msgid "Strike Out"
+msgid "Step Out"
+msgstr "Prečrtano"
+
+#: src/frontend/script/ScriptEditor.cpp:168
+#, kde-format
+msgid "Stop Debugging"
+msgstr ""
+
+#: src/frontend/script/ScriptEditor.cpp:170
+#, fuzzy, kde-format
+#| msgid "Toggle Options"
+msgid "Toggle Breakpoint"
+msgstr "Preklopi možnosti"
 
 #: src/frontend/SettingsDatasetsPage.cpp:27
 #, kde-format
@@ -27014,12 +27096,6 @@ msgstr "Info"
 #, kde-format
 msgid "Performance"
 msgstr "Hitrost delovanja"
-
-#. i18n: ectx: property (text), widget (QCheckBox, chkDebugTrace)
-#: src/frontend/ui/settingsgeneralpage.ui:423
-#, kde-format
-msgid "Debug"
-msgstr "Odprava napak"
 
 #. i18n: ectx: property (text), widget (QLabel, lDockWindowPositionReopen)
 #: src/frontend/ui/settingsgeneralpage.ui:439

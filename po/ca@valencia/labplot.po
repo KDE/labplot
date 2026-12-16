@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: labplot\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-13 01:06+0000\n"
+"POT-Creation-Date: 2026-12-16 00:58+0000\n"
 "PO-Revision-Date: 2026-11-25 10:50+0100\n"
 "Last-Translator: Josep M. Ferrer <txemaq@gmail.com>\n"
 "Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
@@ -470,7 +470,7 @@ msgstr "Creat"
 msgid "Comment"
 msgstr "Comentari"
 
-#: src/backend/core/AspectTreeModel.cpp:173 src/frontend/MainWin.cpp:1172
+#: src/backend/core/AspectTreeModel.cpp:173 src/frontend/MainWin.cpp:1180
 #, kde-format
 msgid "Changed"
 msgstr "Canviat"
@@ -1982,7 +1982,7 @@ msgid "Unknown"
 msgstr "Desconegut"
 
 #: src/backend/datasources/filters/MatioFilter.cpp:437
-#: src/frontend/ActionsManager.cpp:240 src/frontend/MainWin.cpp:1264
+#: src/frontend/ActionsManager.cpp:240 src/frontend/MainWin.cpp:1272
 #: src/frontend/workbook/WorkbookView.cpp:53
 #: src/frontend/workbook/WorkbookView.cpp:160
 #, kde-format
@@ -6720,7 +6720,7 @@ msgstr "Imprimix la nota"
 msgid "Text file (*.txt)"
 msgstr "Fitxer de text (*.txt)"
 
-#: src/backend/note/Note.cpp:102 src/backend/script/Script.cpp:125
+#: src/backend/note/Note.cpp:102 src/backend/script/Script.cpp:136
 #: src/backend/statistics/HypothesisTest.cpp:203
 #: src/frontend/spreadsheet/ExportSpreadsheetDialog.cpp:401
 #: src/frontend/worksheet/ExportWorksheetDialog.cpp:305
@@ -6729,12 +6729,12 @@ msgctxt "@title:window"
 msgid "Export to File"
 msgstr "Exporta cap a un fitxer"
 
-#: src/backend/note/Note.cpp:116 src/backend/script/Script.cpp:139
+#: src/backend/note/Note.cpp:116 src/backend/script/Script.cpp:150
 #, kde-format
 msgid "Export failed"
 msgstr "L'exportació ha fallat"
 
-#: src/backend/note/Note.cpp:116 src/backend/script/Script.cpp:139
+#: src/backend/note/Note.cpp:116 src/backend/script/Script.cpp:150
 #, kde-format
 msgid "Failed to open '%1' for writing."
 msgstr "Ha fallat mentre s'obria «%1» per a escriptura."
@@ -7728,7 +7728,7 @@ msgstr "Tri-ponderada"
 msgid "Tricube"
 msgstr "Tri-cúbica"
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:122
+#: src/backend/script/python/PythonScriptRuntime.cpp:125
 #, kde-format
 msgid ""
 "Failed to initialize Python. Check the Python interpreter in the scripting "
@@ -7737,7 +7737,7 @@ msgstr ""
 "No s'ha pogut restablir Python. Comproveu l'intèrpret de Python a la "
 "configuració de creació de scripts."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:130
+#: src/backend/script/python/PythonScriptRuntime.cpp:133
 #, kde-format
 msgid ""
 "\n"
@@ -7748,7 +7748,7 @@ msgstr ""
 "\n"
 "Reinicieu LabPlot després de corregir la configuració de Python."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:164
+#: src/backend/script/python/PythonScriptRuntime.cpp:167
 #, kde-format
 msgid ""
 "The configured Python interpreter '%1' links to '%2', which no longer "
@@ -7759,7 +7759,7 @@ msgstr ""
 "Torneu a crear l'entorn virtual utilitzant Python %3, o trieu un intèrpret "
 "vàlid de Python %3 a la configuració de creació de scripts."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:170
+#: src/backend/script/python/PythonScriptRuntime.cpp:173
 #, kde-format
 msgid ""
 "The configured Python interpreter '%1' does not exist or is not executable. "
@@ -7768,13 +7768,13 @@ msgstr ""
 "L'intèrpret configurat de Python «%1» no existix o no és executable. Trieu "
 "un intèrpret vàlid a la configuració de creació de scripts."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:181
 #: src/backend/script/python/PythonScriptRuntime.cpp:184
+#: src/backend/script/python/PythonScriptRuntime.cpp:187
 #, kde-format
 msgid "Could not determine the Python version of '%1': %2"
 msgstr "No s'ha pogut determinar la versió de Python de «%1»: %2"
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:189
+#: src/backend/script/python/PythonScriptRuntime.cpp:192
 #, kde-format
 msgid ""
 "The configured interpreter '%1' uses Python %2, but LabPlot requires Python "
@@ -7783,18 +7783,18 @@ msgstr ""
 "L'intèrpret configurat «%1» utilitza Python %2, però LabPlot requerix Python "
 "%3. Trieu un intèrpret compatible a la configuració de creació de scripts."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:219
+#: src/backend/script/python/PythonScriptRuntime.cpp:222
 #, kde-format
 msgid "Failed to register the pylabplot module."
 msgstr "No s'ha pogut registrar el mòdul «pylabplot»."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:276
-#: src/backend/script/python/PythonScriptRuntime.cpp:284
+#: src/backend/script/python/PythonScriptRuntime.cpp:279
+#: src/backend/script/python/PythonScriptRuntime.cpp:287
 #, kde-format
 msgid "Failed to read the embedded Python interpreter path."
 msgstr "No s'ha pogut llegir el camí de l'intèrpret de Python incrustat."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:292
+#: src/backend/script/python/PythonScriptRuntime.cpp:295
 #, kde-format
 msgid ""
 "The embedded Python interpreter does not match the configured interpreter "
@@ -7802,12 +7802,12 @@ msgid ""
 msgstr ""
 "L'intèrpret Python incrustat no coincidix amb l'intèrpret configurat «%1»."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:306
+#: src/backend/script/python/PythonScriptRuntime.cpp:309
 #, kde-format
 msgid "Failed to initialize the Python interpreter."
 msgstr "Ha fallat mentre es restablia l'intèrpret de Python."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:395
+#: src/backend/script/python/PythonScriptRuntime.cpp:398
 #, kde-format
 msgid ""
 "Failed to initialize the pylabplot module. Check the Python interpreter and "
@@ -7816,25 +7816,25 @@ msgstr ""
 "No s'ha pogut restablir el mòdul «pylabplot». Comproveu l'intèrpret de "
 "Python i la instal·lació del PySide6 a la configuració de creació de scripts."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:461
+#: src/backend/script/python/PythonScriptRuntime.cpp:464
 #, fuzzy, kde-format
 #| msgid "Failed to initialize the Python interpreter."
 msgid "Failed to create Python logger object for output redirection."
 msgstr "Ha fallat mentre es restablia l'intèrpret de Python."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:470
+#: src/backend/script/python/PythonScriptRuntime.cpp:473
 #, fuzzy, kde-format
 #| msgid "Failed to initialize the Python interpreter."
 msgid "Failed to redirect Python stream %1."
 msgstr "Ha fallat mentre es restablia l'intèrpret de Python."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:503
+#: src/backend/script/python/PythonScriptRuntime.cpp:506
 #, fuzzy, kde-format
 #| msgid "Python interpreter is not initialized."
 msgid "Cannot redirect output: Python interpreter is not initialized."
 msgstr "L'intèrpret de Python no està inicialitzat."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:505
+#: src/backend/script/python/PythonScriptRuntime.cpp:508
 #, fuzzy, kde-format
 #| msgid "Python scripting module (pylabplot) failed to initialize."
 msgid ""
@@ -7843,25 +7843,25 @@ msgstr ""
 "El mòdul de creació de scripts en Python (pylabplot) ha fallat mentre es "
 "restablia."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:561
+#: src/backend/script/python/PythonScriptRuntime.cpp:564
 #, kde-format
 msgid "Python interpreter is not initialized."
 msgstr "L'intèrpret de Python no està inicialitzat."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:563
+#: src/backend/script/python/PythonScriptRuntime.cpp:566
 #, kde-format
 msgid "Python scripting module (pylabplot) failed to initialize."
 msgstr ""
 "El mòdul de creació de scripts en Python (pylabplot) ha fallat mentre es "
 "restablia."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:571
+#: src/backend/script/python/PythonScriptRuntime.cpp:574
 #, fuzzy, kde-format
 #| msgid "Failed to run the script."
 msgid "Failed to create execution context for Python script."
 msgstr "Ha fallat mentre s'executava l'script."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:578
+#: src/backend/script/python/PythonScriptRuntime.cpp:581
 #, fuzzy, kde-format
 #| msgid "Failed to create the directory %1 to save the dataset."
 msgid "Failed to create local dictionary for Python script."
@@ -7869,72 +7869,72 @@ msgstr ""
 "Ha fallat mentre es creava la carpeta %1 per a guardar-hi el conjunt de "
 "dades."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:587
+#: src/backend/script/python/PythonScriptRuntime.cpp:590
 #, fuzzy, kde-format
 #| msgid "Failed to initialize the Python interpreter."
 msgid "Failed to redirect Python output."
 msgstr "Ha fallat mentre es restablia l'intèrpret de Python."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:604
+#: src/backend/script/python/PythonScriptRuntime.cpp:607
 #, fuzzy, kde-format
 #| msgid "Failed to run the script."
 msgid "Failed to compile Python script."
 msgstr "Ha fallat mentre s'executava l'script."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:623
+#: src/backend/script/python/PythonScriptRuntime.cpp:626
 #, fuzzy, kde-format
 #| msgid "Failed to run the script."
 msgid "Failed to execute Python script."
 msgstr "Ha fallat mentre s'executava l'script."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:634
+#: src/backend/script/python/PythonScriptRuntime.cpp:637
 #, fuzzy, kde-format
 #| msgid "Failed to initialize the Python interpreter."
 msgid "Failed to restore Python output."
 msgstr "Ha fallat mentre es restablia l'intèrpret de Python."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:642
+#: src/backend/script/python/PythonScriptRuntime.cpp:645
 #, fuzzy, kde-format
 #| msgid "Failed to open the file."
 msgid "Failed to fetch Python variables."
 msgstr "Ha fallat mentre s'obria el fitxer."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:667
+#: src/backend/script/python/PythonScriptRuntime.cpp:951
 #, fuzzy, kde-format
 #| msgid "Failed to register the pylabplot module."
 msgid "Failed to import pylabplot module: %1"
 msgstr "No s'ha pogut registrar el mòdul «pylabplot»."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:676
+#: src/backend/script/python/PythonScriptRuntime.cpp:960
 #, fuzzy, kde-format
 #| msgid "Failed to insert values into the table."
 msgid "Failed to import pylabplot module (no Python error available)."
 msgstr "Ha fallat mentre s'inserien valors a la taula."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:685
+#: src/backend/script/python/PythonScriptRuntime.cpp:969
 #, fuzzy, kde-format
 #| msgid "Failed to run the script."
 msgid "Failed to get shiboken type for PythonLogger."
 msgstr "Ha fallat mentre s'executava l'script."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:697
+#: src/backend/script/python/PythonScriptRuntime.cpp:981
 #, fuzzy, kde-format
 #| msgid "Python interpreter is not initialized."
 msgid "Cannot convert to Python object: interpreter not initialized."
 msgstr "L'intèrpret de Python no està inicialitzat."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:699
+#: src/backend/script/python/PythonScriptRuntime.cpp:983
 #, kde-format
 msgid "Cannot convert to Python object: pylabplot module not ready."
 msgstr ""
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:707
+#: src/backend/script/python/PythonScriptRuntime.cpp:991
 #, fuzzy, kde-format
 #| msgid "Failed to initialize the Python interpreter."
 msgid "Failed to get Python type for logger object."
 msgstr "Ha fallat mentre es restablia l'intèrpret de Python."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:715
+#: src/backend/script/python/PythonScriptRuntime.cpp:999
 #, fuzzy, kde-format
 #| msgid "Failed to create the directory %1 to save the dataset."
 msgid "Failed to create Python wrapper for logger object."
@@ -7942,75 +7942,112 @@ msgstr ""
 "Ha fallat mentre es creava la carpeta %1 per a guardar-hi el conjunt de "
 "dades."
 
-#: src/backend/script/Script.cpp:81
+#: src/backend/script/python/PythonScriptRuntime.cpp:1327
+#, kde-format
+msgid "%1 more items"
+msgstr ""
+
+#: src/backend/script/Script.cpp:92
 #, kde-format
 msgid "Unsupported scripting language: %1"
 msgstr "Llenguatge de creació de scripts no admés: %1"
 
-#: src/backend/script/Script.cpp:123
+#: src/backend/script/Script.cpp:134
 #, kde-format
 msgid "Python file (*.py)"
 msgstr "Fitxer Python (*.py)"
 
-#: src/backend/script/Script.cpp:187 src/backend/script/Script.cpp:393
+#: src/backend/script/Script.cpp:198 src/backend/script/Script.cpp:634
 #, kde-format
 msgid "no script element found"
 msgstr "no s'ha trobat cap element de script"
 
-#: src/backend/script/Script.cpp:195
+#: src/backend/script/Script.cpp:206
 #, kde-format
 msgid "Failed to initialize the script runtime '%1': %2"
 msgstr "Ha fallat mentre es restablia l'entorn d'execució de l'script «%1»: %2"
 
-#: src/backend/script/Script.cpp:259
-#, kde-format
-msgid "%1: run %2 script"
-msgstr "%1: executa l'script %2"
-
-#: src/backend/script/Script.cpp:357
-#, kde-format
-msgid "Failed to initialize the %1 script runtime."
-msgstr "Ha fallat mentre es restablia l'entorn d'execució de l'script %1."
-
-#: src/backend/script/Script.cpp:372
-#, kde-format
-msgid "Failed to run the script."
-msgstr "Ha fallat mentre s'executava l'script."
-
-#: src/backend/script/Script.cpp:373 src/backend/script/Script.cpp:378
-#: src/frontend/MainWin.cpp:583 src/frontend/MainWin.cpp:1256
+#: src/backend/script/Script.cpp:267 src/backend/script/Script.cpp:304
+#: src/backend/script/Script.cpp:354 src/backend/script/Script.cpp:614
+#: src/backend/script/Script.cpp:619 src/frontend/MainWin.cpp:583
+#: src/frontend/MainWin.cpp:1264
 #, kde-format
 msgid "Script"
 msgstr "Script"
 
-#: src/backend/script/Script.cpp:378
+#: src/backend/script/Script.cpp:267 src/backend/script/Script.cpp:304
+#: src/backend/script/Script.cpp:619
 #, kde-format
 msgid "A script is already running."
 msgstr "Ja s'està executant un script."
 
-#: src/backend/script/Script.cpp:401
+#: src/backend/script/Script.cpp:284
+#, kde-format
+msgid "%1: run %2 script"
+msgstr "%1: executa l'script %2"
+
+#: src/backend/script/Script.cpp:336
+#, fuzzy, kde-format
+#| msgid "%1: run %2 script"
+msgid "%1: debug %2 script"
+msgstr "%1: executa l'script %2"
+
+#: src/backend/script/Script.cpp:354
+#, fuzzy, kde-format
+#| msgid "Failed to run the script."
+msgid "Failed to debug the script."
+msgstr "Ha fallat mentre s'executava l'script."
+
+#: src/backend/script/Script.cpp:464
+#, kde-format
+msgid "Breakpoint"
+msgstr ""
+
+#: src/backend/script/Script.cpp:466
+#, fuzzy, kde-format
+#| msgid "Center Line"
+msgid "Current Line"
+msgstr "Línia del centre"
+
+#: src/backend/script/Script.cpp:468
+#: src/frontend/datasources/ROOTOptionsWidget.cpp:102
+#, kde-format
+msgid "Error"
+msgstr "S'ha produït un error"
+
+#: src/backend/script/Script.cpp:598
+#, kde-format
+msgid "Failed to initialize the %1 script runtime."
+msgstr "Ha fallat mentre es restablia l'entorn d'execució de l'script %1."
+
+#: src/backend/script/Script.cpp:613
+#, kde-format
+msgid "Failed to run the script."
+msgstr "Ha fallat mentre s'executava l'script."
+
+#: src/backend/script/Script.cpp:642
 #, kde-format
 msgid "attribute 'runtime' is missing or empty"
 msgstr "Falta l'atribut «runtime» o està buit"
 
-#: src/backend/script/Script.cpp:406
+#: src/backend/script/Script.cpp:647
 #, kde-format
 msgid "unsupported script runtime '%1'"
 msgstr "entorn d'execució de l'script «%1» no admés"
 
-#: src/backend/script/ScriptRuntime.cpp:99
+#: src/backend/script/ScriptRuntime.cpp:262
 #, kde-format
 msgctxt "@title:column"
 msgid "Name"
 msgstr "Nom"
 
-#: src/backend/script/ScriptRuntime.cpp:101
+#: src/backend/script/ScriptRuntime.cpp:264
 #, kde-format
 msgctxt "@title:column"
 msgid "Value"
 msgstr "Valor"
 
-#: src/backend/script/ScriptRuntime.cpp:103
+#: src/backend/script/ScriptRuntime.cpp:266
 #, kde-format
 msgctxt "@title:column"
 msgid "Type"
@@ -9151,7 +9188,7 @@ msgstr "Residual"
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:128
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:876
 #: src/frontend/ActionsManager.cpp:246 src/frontend/CLIProcessor.cpp:161
-#: src/frontend/MainWin.cpp:1282 src/frontend/SettingsDialog.cpp:62
+#: src/frontend/MainWin.cpp:1290 src/frontend/SettingsDialog.cpp:62
 #: src/frontend/worksheet/ExportWorksheetDialog.cpp:83
 #, kde-format
 msgid "Worksheet"
@@ -12520,7 +12557,7 @@ msgstr "O&bri un exemple"
 msgid "&Full Screen Mode"
 msgstr "Mode de &pantalla completa"
 
-#: src/frontend/ActionsManager.cpp:224 src/frontend/MainWin.cpp:1220
+#: src/frontend/ActionsManager.cpp:224 src/frontend/MainWin.cpp:1228
 #, kde-format
 msgid "Workbook"
 msgstr "Llibre de treball"
@@ -12532,7 +12569,7 @@ msgstr ""
 "Crea un llibre de treball nou per a obtindre fulls de càlcul, matrius i "
 "diagrames"
 
-#: src/frontend/ActionsManager.cpp:229 src/frontend/MainWin.cpp:1228
+#: src/frontend/ActionsManager.cpp:229 src/frontend/MainWin.cpp:1236
 #, kde-format
 msgid "Data Extractor"
 msgstr "Extractor de dades"
@@ -12546,7 +12583,7 @@ msgstr "Crea un extractor de dades per a obtindre dades des d'una imatge"
 #: src/frontend/datasources/ImportSQLDatabaseDialog.cpp:113
 #: src/frontend/dockwidgets/XYAnalysisCurveDock.cpp:76
 #: src/frontend/dockwidgets/XYFitCurveDock.cpp:407
-#: src/frontend/MainWin.cpp:1236 src/frontend/SettingsDialog.cpp:67
+#: src/frontend/MainWin.cpp:1244 src/frontend/SettingsDialog.cpp:67
 #: src/frontend/workbook/WorkbookView.cpp:52
 #: src/frontend/workbook/WorkbookView.cpp:165
 #, kde-format
@@ -12578,7 +12615,7 @@ msgstr "Script en Python"
 msgid "Creates a new Python script"
 msgstr "Crea un script nou en Python"
 
-#: src/frontend/ActionsManager.cpp:272 src/frontend/MainWin.cpp:1290
+#: src/frontend/ActionsManager.cpp:272 src/frontend/MainWin.cpp:1298
 #, kde-format
 msgid "Note"
 msgstr "Nota"
@@ -12588,7 +12625,7 @@ msgstr "Nota"
 msgid "Creates a new note for arbitrary text"
 msgstr "Crea una nota nova per al text arbitrari"
 
-#: src/frontend/ActionsManager.cpp:277 src/frontend/MainWin.cpp:1212
+#: src/frontend/ActionsManager.cpp:277 src/frontend/MainWin.cpp:1220
 #, kde-format
 msgid "Folder"
 msgstr "Carpeta"
@@ -12900,7 +12937,7 @@ msgid "Select Y-Region and Zoom In"
 msgstr "Tria una regió de Y i acosta"
 
 #. i18n: ectx: attribute (title), widget (QWidget, tabCursor)
-#: src/frontend/ActionsManager.cpp:653 src/frontend/MainWin.cpp:1658
+#: src/frontend/ActionsManager.cpp:653 src/frontend/MainWin.cpp:1666
 #: src/frontend/ui/dockwidgets/cartesianplotdock.ui:1556
 #: src/frontend/worksheet/WorksheetView.cpp:374
 #, kde-format
@@ -13183,6 +13220,7 @@ msgstr "El projecte compartit es pot trobar a: <a href=\"%1\">%1</a>"
 
 #: src/frontend/ActionsManager.cpp:1576
 #: src/frontend/dockwidgets/LiveDataDock.cpp:235
+#: src/frontend/script/ScriptEditor.cpp:241
 #, kde-format
 msgid "Continue"
 msgstr "Continua"
@@ -13512,7 +13550,7 @@ msgstr "Corba"
 #: src/frontend/datapicker/DatapickerImageView.cpp:884
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:4210
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:4265
-#: src/frontend/worksheet/WorksheetView.cpp:2179
+#: src/frontend/worksheet/WorksheetView.cpp:2186
 #, kde-format
 msgid "Failed to export"
 msgstr "Ha fallat mentre s'exportava"
@@ -13520,7 +13558,7 @@ msgstr "Ha fallat mentre s'exportava"
 #: src/frontend/datapicker/DatapickerImageView.cpp:884
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:4210
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:4265
-#: src/frontend/worksheet/WorksheetView.cpp:2179
+#: src/frontend/worksheet/WorksheetView.cpp:2186
 #, kde-format
 msgid "Failed to write to '%1'. Please check the path."
 msgstr "Ha fallat mentre s'escrivia a «%1». Comproveu el camí."
@@ -15072,7 +15110,7 @@ msgstr ""
 
 #: src/frontend/datasources/MQTTSubscriptionWidget.cpp:826
 #: src/frontend/datasources/MQTTSubscriptionWidget.cpp:828
-#: src/frontend/MainWin.cpp:2100
+#: src/frontend/MainWin.cpp:2108
 #, kde-format
 msgid "Warning"
 msgstr "Avís"
@@ -15135,11 +15173,6 @@ msgstr "Centre del compartiment"
 #, kde-format
 msgid "Low Edge"
 msgstr "Vora inferior"
-
-#: src/frontend/datasources/ROOTOptionsWidget.cpp:102
-#, kde-format
-msgid "Error"
-msgstr "S'ha produït un error"
 
 #: src/frontend/datasources/ROOTOptionsWidget.cpp:115
 #, kde-format
@@ -16819,29 +16852,29 @@ msgstr ""
 "Mètrica del conjunt de dades utilitzat per a determinar a on s'ha de situar "
 "la línia central"
 
-#: src/frontend/dockwidgets/ScriptDock.cpp:38
+#: src/frontend/dockwidgets/ScriptDock.cpp:40
 #: src/frontend/ProjectExplorer.cpp:780
 #, kde-format
 msgid "Case Sensitive"
 msgstr "Distingix entre majúscules i minúscules"
 
-#: src/frontend/dockwidgets/ScriptDock.cpp:42
+#: src/frontend/dockwidgets/ScriptDock.cpp:44
 #: src/frontend/ProjectExplorer.cpp:788
 #, kde-format
 msgid "Match Complete Word"
 msgstr "Coincidix tota la paraula"
 
-#: src/frontend/dockwidgets/ScriptDock.cpp:53
+#: src/frontend/dockwidgets/ScriptDock.cpp:55
 #, kde-format
 msgid "Copy Name"
 msgstr "Copia el nom"
 
-#: src/frontend/dockwidgets/ScriptDock.cpp:54
+#: src/frontend/dockwidgets/ScriptDock.cpp:56
 #, kde-format
 msgid "Copy Value"
 msgstr "Copia el valor"
 
-#: src/frontend/dockwidgets/ScriptDock.cpp:55
+#: src/frontend/dockwidgets/ScriptDock.cpp:57
 #, kde-format
 msgid "Copy Name and Value"
 msgstr "Copia el nom i el valor"
@@ -18839,13 +18872,19 @@ msgstr "%1: obert"
 msgid "Project successfully opened (in %1 seconds)."
 msgstr "S'ha obert el projecte correctament (en %1 segons)."
 
-#: src/frontend/MainWin.cpp:991
+#: src/frontend/MainWin.cpp:924
+#, kde-format
+msgid ""
+"A script is being debugged. Stop the debugger before closing the project."
+msgstr ""
+
+#: src/frontend/MainWin.cpp:999
 #, kde-format
 msgctxt "@title:window"
 msgid "Save Project As"
 msgstr "Anomeneu i guardeu el projecte"
 
-#: src/frontend/MainWin.cpp:993
+#: src/frontend/MainWin.cpp:1001
 #, kde-format
 msgid ""
 "LabPlot Projects (*.lml *.lml.gz *.lml.bz2 *.lml.xz *.LML *.LML.GZ *.LML.BZ2 "
@@ -18854,52 +18893,52 @@ msgstr ""
 "Projectes de LabPlot (*.lml *.lml.gz *.lml.bz2 *.lml.xz *.LML *.LML.GZ *.LML."
 "BZ2 *.LML.XZ)"
 
-#: src/frontend/MainWin.cpp:1020
+#: src/frontend/MainWin.cpp:1028
 #, kde-format
 msgid "Couldn't open the temporary file for writing."
 msgstr "No s'ha pogut obrir el fitxer temporal per a escriptura."
 
-#: src/frontend/MainWin.cpp:1025
+#: src/frontend/MainWin.cpp:1033
 #, kde-format
 msgid "Saving %1..."
 msgstr "S'està guardant %1…"
 
-#: src/frontend/MainWin.cpp:1103
+#: src/frontend/MainWin.cpp:1111
 #, kde-format
 msgid "Project saved"
 msgstr "S'ha guardat el projecte"
 
-#: src/frontend/MainWin.cpp:1118
+#: src/frontend/MainWin.cpp:1126
 #, kde-format
 msgid "Couldn't save the file '%1'."
 msgstr "No s'ha pogut guardar el fitxer «%1»."
 
-#: src/frontend/MainWin.cpp:1122
+#: src/frontend/MainWin.cpp:1130
 #, kde-format
 msgid "Couldn't open the file '%1' for writing."
 msgstr "No s'ha pogut obrir el fitxer «%1» per a escriptura."
 
-#: src/frontend/MainWin.cpp:1133
+#: src/frontend/MainWin.cpp:1141
 #, kde-format
 msgid "Project successfully saved (in %1 seconds)."
 msgstr "El projecte s'ha guardat correctament (en %1 segons)."
 
-#: src/frontend/MainWin.cpp:1187 src/frontend/MainWin.cpp:1199
+#: src/frontend/MainWin.cpp:1195 src/frontend/MainWin.cpp:1207
 #, kde-format
 msgid "Preparing printing of %1"
 msgstr "S'està preparant la impressió de %1"
 
-#: src/frontend/MainWin.cpp:1189 src/frontend/MainWin.cpp:1201
+#: src/frontend/MainWin.cpp:1197 src/frontend/MainWin.cpp:1209
 #, kde-format
 msgid "%1 printed"
 msgstr "%1 impresa"
 
-#: src/frontend/MainWin.cpp:1996
+#: src/frontend/MainWin.cpp:2004
 #, kde-format
 msgid "Kaggle CLI tool not found"
 msgstr "No s'ha trobat l'eina CLI de Kaggle"
 
-#: src/frontend/MainWin.cpp:1997
+#: src/frontend/MainWin.cpp:2005
 #, kde-format
 msgid ""
 "Provide the path to the Kaggle CLI tool in the application settings and try "
@@ -18908,27 +18947,27 @@ msgstr ""
 "Proporcioneu el camí cap a l'eina CLI de Kaggle en la configuració de "
 "l'aplicació i torneu-ho a provar."
 
-#: src/frontend/MainWin.cpp:2063
+#: src/frontend/MainWin.cpp:2071
 #, kde-format
 msgid "%1 exported"
 msgstr "%1 exportada"
 
-#: src/frontend/MainWin.cpp:2070
+#: src/frontend/MainWin.cpp:2078
 #, kde-format
 msgid "FITS files saved"
 msgstr "Fitxers FITS guardats"
 
-#: src/frontend/MainWin.cpp:2082
+#: src/frontend/MainWin.cpp:2090
 #, kde-format
 msgid "MQTT Client%1"
 msgstr "Client MQTT %1"
 
-#: src/frontend/MainWin.cpp:2100
+#: src/frontend/MainWin.cpp:2108
 #, kde-format
 msgid "There already is a MQTTClient with this host!"
 msgstr "Ja hi ha un MQTTClient amb este amfitrió!"
 
-#: src/frontend/MainWin.cpp:2104
+#: src/frontend/MainWin.cpp:2112
 #, kde-format
 msgid "Live data source%1"
 msgstr "Origen de les dades en viu %1"
@@ -19521,6 +19560,49 @@ msgstr[1] "Explorador del projecte: elimina %1 objectes seleccionats"
 #, kde-format
 msgid "Drag to move the toolbar"
 msgstr "Arrossegueu per a moure la barra d'eines"
+
+#. i18n: ectx: property (text), widget (QCheckBox, chkDebugTrace)
+#: src/frontend/script/ScriptEditor.cpp:163
+#: src/frontend/script/ScriptEditor.cpp:244
+#: src/frontend/ui/settingsgeneralpage.ui:423
+#, kde-format
+msgid "Debug"
+msgstr "Depuració"
+
+#: src/frontend/script/ScriptEditor.cpp:164
+#, kde-format
+msgid ""
+"Run the script in the debugger, the execution pauses at the breakpoints. "
+"Continues the execution if paused."
+msgstr ""
+
+#: src/frontend/script/ScriptEditor.cpp:165
+#, fuzzy, kde-format
+#| msgid "Step size:"
+msgid "Step Over"
+msgstr "Mida del pas:"
+
+#: src/frontend/script/ScriptEditor.cpp:166
+#, kde-format
+msgid "Step Into"
+msgstr ""
+
+#: src/frontend/script/ScriptEditor.cpp:167
+#, fuzzy, kde-format
+#| msgid "Strike Out"
+msgid "Step Out"
+msgstr "Barrat"
+
+#: src/frontend/script/ScriptEditor.cpp:168
+#, kde-format
+msgid "Stop Debugging"
+msgstr ""
+
+#: src/frontend/script/ScriptEditor.cpp:170
+#, fuzzy, kde-format
+#| msgid "Toggle Options"
+msgid "Toggle Breakpoint"
+msgstr "Canvia les opcions"
 
 #: src/frontend/SettingsDatasetsPage.cpp:27
 #, kde-format
@@ -27247,12 +27329,6 @@ msgstr "Informació"
 #, kde-format
 msgid "Performance"
 msgstr "Rendiment"
-
-#. i18n: ectx: property (text), widget (QCheckBox, chkDebugTrace)
-#: src/frontend/ui/settingsgeneralpage.ui:423
-#, kde-format
-msgid "Debug"
-msgstr "Depuració"
 
 #. i18n: ectx: property (text), widget (QLabel, lDockWindowPositionReopen)
 #: src/frontend/ui/settingsgeneralpage.ui:439

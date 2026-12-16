@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: labplot2\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-13 01:06+0000\n"
+"POT-Creation-Date: 2026-12-16 00:58+0000\n"
 "PO-Revision-Date: 2026-12-13 14:34+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
@@ -464,7 +464,7 @@ msgstr "Oluşturulma"
 msgid "Comment"
 msgstr "Açıklama"
 
-#: src/backend/core/AspectTreeModel.cpp:173 src/frontend/MainWin.cpp:1172
+#: src/backend/core/AspectTreeModel.cpp:173 src/frontend/MainWin.cpp:1180
 #, kde-format
 msgid "Changed"
 msgstr "Değiştirildi"
@@ -1957,7 +1957,7 @@ msgid "Unknown"
 msgstr "Bilinmeyen"
 
 #: src/backend/datasources/filters/MatioFilter.cpp:437
-#: src/frontend/ActionsManager.cpp:240 src/frontend/MainWin.cpp:1264
+#: src/frontend/ActionsManager.cpp:240 src/frontend/MainWin.cpp:1272
 #: src/frontend/workbook/WorkbookView.cpp:53
 #: src/frontend/workbook/WorkbookView.cpp:160
 #, kde-format
@@ -6635,7 +6635,7 @@ msgstr "Notu Yazdır"
 msgid "Text file (*.txt)"
 msgstr "Metin dosyası (*.txt)"
 
-#: src/backend/note/Note.cpp:102 src/backend/script/Script.cpp:125
+#: src/backend/note/Note.cpp:102 src/backend/script/Script.cpp:136
 #: src/backend/statistics/HypothesisTest.cpp:203
 #: src/frontend/spreadsheet/ExportSpreadsheetDialog.cpp:401
 #: src/frontend/worksheet/ExportWorksheetDialog.cpp:305
@@ -6644,12 +6644,12 @@ msgctxt "@title:window"
 msgid "Export to File"
 msgstr "Dosyaya Dışa Aktar"
 
-#: src/backend/note/Note.cpp:116 src/backend/script/Script.cpp:139
+#: src/backend/note/Note.cpp:116 src/backend/script/Script.cpp:150
 #, kde-format
 msgid "Export failed"
 msgstr "Dışa aktarma başarısız"
 
-#: src/backend/note/Note.cpp:116 src/backend/script/Script.cpp:139
+#: src/backend/note/Note.cpp:116 src/backend/script/Script.cpp:150
 #, kde-format
 msgid "Failed to open '%1' for writing."
 msgstr "“%1” dosyası yazmak için açılamadı."
@@ -7635,7 +7635,7 @@ msgstr "Üçlü Ağırlık"
 msgid "Tricube"
 msgstr "Üçlü Küp"
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:122
+#: src/backend/script/python/PythonScriptRuntime.cpp:125
 #, kde-format
 msgid ""
 "Failed to initialize Python. Check the Python interpreter in the scripting "
@@ -7643,7 +7643,7 @@ msgid ""
 msgstr ""
 "Python ilklendirilemedi. Betik yazımı ayarlarından Python yorumcusuna bakın."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:130
+#: src/backend/script/python/PythonScriptRuntime.cpp:133
 #, kde-format
 msgid ""
 "\n"
@@ -7654,7 +7654,7 @@ msgstr ""
 "\n"
 "Python yapılandırmasını düzelttikten sonra LabPlot’u yeniden başlatın."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:164
+#: src/backend/script/python/PythonScriptRuntime.cpp:167
 #, kde-format
 msgid ""
 "The configured Python interpreter '%1' links to '%2', which no longer "
@@ -7665,7 +7665,7 @@ msgstr ""
 "bağlantı veriyor. Python %3 kullanarak sanal ortamı yeniden oluşturun veya "
 "betik yazımı ayarlarından geçerli bir Python %3 yorumlayıcısı seçin."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:170
+#: src/backend/script/python/PythonScriptRuntime.cpp:173
 #, kde-format
 msgid ""
 "The configured Python interpreter '%1' does not exist or is not executable. "
@@ -7674,13 +7674,13 @@ msgstr ""
 "Yapılandırılmış Python yorumlayıcısı “%1” yok veya yürütülebilir değil. "
 "Betik yazımı ayarlarından geçerli bir yorumcu seçin."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:181
 #: src/backend/script/python/PythonScriptRuntime.cpp:184
+#: src/backend/script/python/PythonScriptRuntime.cpp:187
 #, kde-format
 msgid "Could not determine the Python version of '%1': %2"
 msgstr "“%1” Python sürümü algılanamadı: %2"
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:189
+#: src/backend/script/python/PythonScriptRuntime.cpp:192
 #, kde-format
 msgid ""
 "The configured interpreter '%1' uses Python %2, but LabPlot requires Python "
@@ -7689,18 +7689,18 @@ msgstr ""
 "Yapılandırılmış “%1” yorumlayıcısı Python %2 kullanıyor; ancak LabPlot "
 "Python %3 gerektiriyor. Betik yazımı ayarlarından uyumlu bir yorumcu seçin."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:219
+#: src/backend/script/python/PythonScriptRuntime.cpp:222
 #, kde-format
 msgid "Failed to register the pylabplot module."
 msgstr "pylabplot modülü kaydı yapılamadı."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:276
-#: src/backend/script/python/PythonScriptRuntime.cpp:284
+#: src/backend/script/python/PythonScriptRuntime.cpp:279
+#: src/backend/script/python/PythonScriptRuntime.cpp:287
 #, kde-format
 msgid "Failed to read the embedded Python interpreter path."
 msgstr "Gömülü Python yorumcusu yolu okunamadı."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:292
+#: src/backend/script/python/PythonScriptRuntime.cpp:295
 #, kde-format
 msgid ""
 "The embedded Python interpreter does not match the configured interpreter "
@@ -7709,12 +7709,12 @@ msgstr ""
 "Gömülü Python yorumlayıcısı, yapılandırılmış “%1” yorumlayıcısıyla "
 "eşleşmiyor."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:306
+#: src/backend/script/python/PythonScriptRuntime.cpp:309
 #, kde-format
 msgid "Failed to initialize the Python interpreter."
 msgstr "Python yorumcusu ilklendirilemedi."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:395
+#: src/backend/script/python/PythonScriptRuntime.cpp:398
 #, kde-format
 msgid ""
 "Failed to initialize the pylabplot module. Check the Python interpreter and "
@@ -7723,23 +7723,23 @@ msgstr ""
 "pylabplot modülü ilklendirilemedi. Betik yazımı ayarlarından Python "
 "yorumlayıcısını ve PySide6 kurulumunu denetleyin."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:461
+#: src/backend/script/python/PythonScriptRuntime.cpp:464
 #, kde-format
 msgid "Failed to create Python logger object for output redirection."
 msgstr ""
 "Çıktı yeniden yönlendirmesi için Python günlükçü nesnesi oluşturulamadı."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:470
+#: src/backend/script/python/PythonScriptRuntime.cpp:473
 #, kde-format
 msgid "Failed to redirect Python stream %1."
 msgstr "Python akışı %1 yeniden yönlendirilemedi."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:503
+#: src/backend/script/python/PythonScriptRuntime.cpp:506
 #, kde-format
 msgid "Cannot redirect output: Python interpreter is not initialized."
 msgstr "Çıktı yeniden yönlendirilemiyor: Python yorumcusu ilklendirilmemiş."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:505
+#: src/backend/script/python/PythonScriptRuntime.cpp:508
 #, kde-format
 msgid ""
 "Cannot redirect output: Python scripting module (pylabplot) is not ready."
@@ -7747,155 +7747,192 @@ msgstr ""
 "Çıktı yeniden yönlendirilemiyor: Python betik yazımı modülü (pylabplot) "
 "hazır değil."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:561
+#: src/backend/script/python/PythonScriptRuntime.cpp:564
 #, kde-format
 msgid "Python interpreter is not initialized."
 msgstr "Python yorumcusu ilklendirilmemiş."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:563
+#: src/backend/script/python/PythonScriptRuntime.cpp:566
 #, kde-format
 msgid "Python scripting module (pylabplot) failed to initialize."
 msgstr "Python betik yazımı modülü (pylabplot) ilklendirilemedi."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:571
+#: src/backend/script/python/PythonScriptRuntime.cpp:574
 #, kde-format
 msgid "Failed to create execution context for Python script."
 msgstr "Python betiği için yürütme bağlamı oluşturulamadı."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:578
+#: src/backend/script/python/PythonScriptRuntime.cpp:581
 #, kde-format
 msgid "Failed to create local dictionary for Python script."
 msgstr "Python betiği için yerel dizin oluşturulamadı."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:587
+#: src/backend/script/python/PythonScriptRuntime.cpp:590
 #, kde-format
 msgid "Failed to redirect Python output."
 msgstr "Python çıktısı yeniden yönlendirilemedi."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:604
+#: src/backend/script/python/PythonScriptRuntime.cpp:607
 #, kde-format
 msgid "Failed to compile Python script."
 msgstr "Python betiği derlenemedi."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:623
+#: src/backend/script/python/PythonScriptRuntime.cpp:626
 #, kde-format
 msgid "Failed to execute Python script."
 msgstr "Python betiği yürütülemedi."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:634
+#: src/backend/script/python/PythonScriptRuntime.cpp:637
 #, kde-format
 msgid "Failed to restore Python output."
 msgstr "Python çıktısı geri yüklenemedi."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:642
+#: src/backend/script/python/PythonScriptRuntime.cpp:645
 #, kde-format
 msgid "Failed to fetch Python variables."
 msgstr "Python değişkenleri getirilemedi."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:667
+#: src/backend/script/python/PythonScriptRuntime.cpp:951
 #, kde-format
 msgid "Failed to import pylabplot module: %1"
 msgstr "pylabplot modülü içe aktarılamadı: %1"
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:676
+#: src/backend/script/python/PythonScriptRuntime.cpp:960
 #, kde-format
 msgid "Failed to import pylabplot module (no Python error available)."
 msgstr "pylabplot modülü içe aktarılamadı (kullanılabilir Python hatası yok)."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:685
+#: src/backend/script/python/PythonScriptRuntime.cpp:969
 #, kde-format
 msgid "Failed to get shiboken type for PythonLogger."
 msgstr "PythonLogger için shiboken türü alınamadı."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:697
+#: src/backend/script/python/PythonScriptRuntime.cpp:981
 #, kde-format
 msgid "Cannot convert to Python object: interpreter not initialized."
 msgstr "Python nesnesine dönüştürülemiyor: Yorumcu ilklendirilmemiş."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:699
+#: src/backend/script/python/PythonScriptRuntime.cpp:983
 #, kde-format
 msgid "Cannot convert to Python object: pylabplot module not ready."
 msgstr "Python nesnesine dönüştürülemiyor: pylabplot modülü hazır değil."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:707
+#: src/backend/script/python/PythonScriptRuntime.cpp:991
 #, kde-format
 msgid "Failed to get Python type for logger object."
 msgstr "Günlükçü nesnesi için Python türü alınamadı."
 
-#: src/backend/script/python/PythonScriptRuntime.cpp:715
+#: src/backend/script/python/PythonScriptRuntime.cpp:999
 #, kde-format
 msgid "Failed to create Python wrapper for logger object."
 msgstr "Günlükçü nesnesi için Python sarmalayıcısı oluşturulamadı."
 
-#: src/backend/script/Script.cpp:81
+#: src/backend/script/python/PythonScriptRuntime.cpp:1327
+#, kde-format
+msgid "%1 more items"
+msgstr ""
+
+#: src/backend/script/Script.cpp:92
 #, kde-format
 msgid "Unsupported scripting language: %1"
 msgstr "Desteklenmeyen betik yazımı dili: %1"
 
-#: src/backend/script/Script.cpp:123
+#: src/backend/script/Script.cpp:134
 #, kde-format
 msgid "Python file (*.py)"
 msgstr "Python dosyası (*.py)"
 
-#: src/backend/script/Script.cpp:187 src/backend/script/Script.cpp:393
+#: src/backend/script/Script.cpp:198 src/backend/script/Script.cpp:634
 #, kde-format
 msgid "no script element found"
 msgstr "Bulunan betik ögesi yok"
 
-#: src/backend/script/Script.cpp:195
+#: src/backend/script/Script.cpp:206
 #, kde-format
 msgid "Failed to initialize the script runtime '%1': %2"
 msgstr "Betik çalışma zamanı “%1” ilklendirilemedi: %2"
 
-#: src/backend/script/Script.cpp:259
-#, kde-format
-msgid "%1: run %2 script"
-msgstr "%1: %2 betiğini çalıştır"
-
-#: src/backend/script/Script.cpp:357
-#, kde-format
-msgid "Failed to initialize the %1 script runtime."
-msgstr "%1 betiği çalışma zamanı ilklendirilemedi."
-
-#: src/backend/script/Script.cpp:372
-#, kde-format
-msgid "Failed to run the script."
-msgstr "Betik çalıştırılamadı."
-
-#: src/backend/script/Script.cpp:373 src/backend/script/Script.cpp:378
-#: src/frontend/MainWin.cpp:583 src/frontend/MainWin.cpp:1256
+#: src/backend/script/Script.cpp:267 src/backend/script/Script.cpp:304
+#: src/backend/script/Script.cpp:354 src/backend/script/Script.cpp:614
+#: src/backend/script/Script.cpp:619 src/frontend/MainWin.cpp:583
+#: src/frontend/MainWin.cpp:1264
 #, kde-format
 msgid "Script"
 msgstr "Betik"
 
-#: src/backend/script/Script.cpp:378
+#: src/backend/script/Script.cpp:267 src/backend/script/Script.cpp:304
+#: src/backend/script/Script.cpp:619
 #, kde-format
 msgid "A script is already running."
 msgstr "Bir betik hâlihazırda çalışıyor."
 
-#: src/backend/script/Script.cpp:401
+#: src/backend/script/Script.cpp:284
+#, kde-format
+msgid "%1: run %2 script"
+msgstr "%1: %2 betiğini çalıştır"
+
+#: src/backend/script/Script.cpp:336
+#, fuzzy, kde-format
+#| msgid "%1: run %2 script"
+msgid "%1: debug %2 script"
+msgstr "%1: %2 betiğini çalıştır"
+
+#: src/backend/script/Script.cpp:354
+#, fuzzy, kde-format
+#| msgid "Failed to run the script."
+msgid "Failed to debug the script."
+msgstr "Betik çalıştırılamadı."
+
+#: src/backend/script/Script.cpp:464
+#, kde-format
+msgid "Breakpoint"
+msgstr ""
+
+#: src/backend/script/Script.cpp:466
+#, fuzzy, kde-format
+#| msgid "Center Line"
+msgid "Current Line"
+msgstr "Merkeze Çizgi"
+
+#: src/backend/script/Script.cpp:468
+#: src/frontend/datasources/ROOTOptionsWidget.cpp:102
+#, kde-format
+msgid "Error"
+msgstr "Hata"
+
+#: src/backend/script/Script.cpp:598
+#, kde-format
+msgid "Failed to initialize the %1 script runtime."
+msgstr "%1 betiği çalışma zamanı ilklendirilemedi."
+
+#: src/backend/script/Script.cpp:613
+#, kde-format
+msgid "Failed to run the script."
+msgstr "Betik çalıştırılamadı."
+
+#: src/backend/script/Script.cpp:642
 #, kde-format
 msgid "attribute 'runtime' is missing or empty"
 msgstr "“runtime” özniteliği eksik veya boş"
 
-#: src/backend/script/Script.cpp:406
+#: src/backend/script/Script.cpp:647
 #, kde-format
 msgid "unsupported script runtime '%1'"
 msgstr "Desteklenmeyen betik çalışma zamanı “%1”"
 
-#: src/backend/script/ScriptRuntime.cpp:99
+#: src/backend/script/ScriptRuntime.cpp:262
 #, kde-format
 msgctxt "@title:column"
 msgid "Name"
 msgstr "Ad"
 
-#: src/backend/script/ScriptRuntime.cpp:101
+#: src/backend/script/ScriptRuntime.cpp:264
 #, kde-format
 msgctxt "@title:column"
 msgid "Value"
 msgstr "Değer"
 
-#: src/backend/script/ScriptRuntime.cpp:103
+#: src/backend/script/ScriptRuntime.cpp:266
 #, kde-format
 msgctxt "@title:column"
 msgid "Type"
@@ -8991,7 +9028,7 @@ msgstr "Kalıntı"
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:128
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:876
 #: src/frontend/ActionsManager.cpp:246 src/frontend/CLIProcessor.cpp:161
-#: src/frontend/MainWin.cpp:1282 src/frontend/SettingsDialog.cpp:62
+#: src/frontend/MainWin.cpp:1290 src/frontend/SettingsDialog.cpp:62
 #: src/frontend/worksheet/ExportWorksheetDialog.cpp:83
 #, kde-format
 msgid "Worksheet"
@@ -12326,7 +12363,7 @@ msgstr "Örnek &Aç"
 msgid "&Full Screen Mode"
 msgstr "&Tam Ekran Kipi"
 
-#: src/frontend/ActionsManager.cpp:224 src/frontend/MainWin.cpp:1220
+#: src/frontend/ActionsManager.cpp:224 src/frontend/MainWin.cpp:1228
 #, kde-format
 msgid "Workbook"
 msgstr "Çalışma Kitabı"
@@ -12338,7 +12375,7 @@ msgstr ""
 "Hesap tablolarını, matrisleri ve çizimleri toplamak için yeni bir çalışma "
 "kitabı oluşturur"
 
-#: src/frontend/ActionsManager.cpp:229 src/frontend/MainWin.cpp:1228
+#: src/frontend/ActionsManager.cpp:229 src/frontend/MainWin.cpp:1236
 #, kde-format
 msgid "Data Extractor"
 msgstr "Veri Çıkarıcısı"
@@ -12352,7 +12389,7 @@ msgstr "Bir resimden veri almak için bir veri çıkarıcısı oluşturur"
 #: src/frontend/datasources/ImportSQLDatabaseDialog.cpp:113
 #: src/frontend/dockwidgets/XYAnalysisCurveDock.cpp:76
 #: src/frontend/dockwidgets/XYFitCurveDock.cpp:407
-#: src/frontend/MainWin.cpp:1236 src/frontend/SettingsDialog.cpp:67
+#: src/frontend/MainWin.cpp:1244 src/frontend/SettingsDialog.cpp:67
 #: src/frontend/workbook/WorkbookView.cpp:52
 #: src/frontend/workbook/WorkbookView.cpp:165
 #, kde-format
@@ -12384,7 +12421,7 @@ msgstr "Python Betiği"
 msgid "Creates a new Python script"
 msgstr "Yeni bir Python betiği oluşturur"
 
-#: src/frontend/ActionsManager.cpp:272 src/frontend/MainWin.cpp:1290
+#: src/frontend/ActionsManager.cpp:272 src/frontend/MainWin.cpp:1298
 #, kde-format
 msgid "Note"
 msgstr "Not"
@@ -12394,7 +12431,7 @@ msgstr "Not"
 msgid "Creates a new note for arbitrary text"
 msgstr "Gelişigüzel metinler için yeni bir not oluşturur"
 
-#: src/frontend/ActionsManager.cpp:277 src/frontend/MainWin.cpp:1212
+#: src/frontend/ActionsManager.cpp:277 src/frontend/MainWin.cpp:1220
 #, kde-format
 msgid "Folder"
 msgstr "Klasör"
@@ -12704,7 +12741,7 @@ msgid "Select Y-Region and Zoom In"
 msgstr "Y Bölgesi Seç ve Yakınlaştır"
 
 #. i18n: ectx: attribute (title), widget (QWidget, tabCursor)
-#: src/frontend/ActionsManager.cpp:653 src/frontend/MainWin.cpp:1658
+#: src/frontend/ActionsManager.cpp:653 src/frontend/MainWin.cpp:1666
 #: src/frontend/ui/dockwidgets/cartesianplotdock.ui:1556
 #: src/frontend/worksheet/WorksheetView.cpp:374
 #, kde-format
@@ -12987,6 +13024,7 @@ msgstr "Paylaşılan projeyi şurada bulabilirsiniz: <a href=\"%1\">%1</a>"
 
 #: src/frontend/ActionsManager.cpp:1576
 #: src/frontend/dockwidgets/LiveDataDock.cpp:235
+#: src/frontend/script/ScriptEditor.cpp:241
 #, kde-format
 msgid "Continue"
 msgstr "Sürdür"
@@ -13314,7 +13352,7 @@ msgstr "Eğri"
 #: src/frontend/datapicker/DatapickerImageView.cpp:884
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:4210
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:4265
-#: src/frontend/worksheet/WorksheetView.cpp:2179
+#: src/frontend/worksheet/WorksheetView.cpp:2186
 #, kde-format
 msgid "Failed to export"
 msgstr "Dışa aktarılamadı"
@@ -13322,7 +13360,7 @@ msgstr "Dışa aktarılamadı"
 #: src/frontend/datapicker/DatapickerImageView.cpp:884
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:4210
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:4265
-#: src/frontend/worksheet/WorksheetView.cpp:2179
+#: src/frontend/worksheet/WorksheetView.cpp:2186
 #, kde-format
 msgid "Failed to write to '%1'. Please check the path."
 msgstr "“%1” yazılamadı. Lütfen yolu denetleyin."
@@ -14857,7 +14895,7 @@ msgstr ""
 
 #: src/frontend/datasources/MQTTSubscriptionWidget.cpp:826
 #: src/frontend/datasources/MQTTSubscriptionWidget.cpp:828
-#: src/frontend/MainWin.cpp:2100
+#: src/frontend/MainWin.cpp:2108
 #, kde-format
 msgid "Warning"
 msgstr "Uyarı"
@@ -14920,11 +14958,6 @@ msgstr "İkili Merkezi"
 #, kde-format
 msgid "Low Edge"
 msgstr "Düşük Kenar"
-
-#: src/frontend/datasources/ROOTOptionsWidget.cpp:102
-#, kde-format
-msgid "Error"
-msgstr "Hata"
 
 #: src/frontend/datasources/ROOTOptionsWidget.cpp:115
 #, kde-format
@@ -16561,29 +16594,29 @@ msgstr ""
 "Merkez çizgisinin nereye yerleştirilmesi gerektiğini belirlemek için "
 "kullanılan veri kümesinin metrikleri"
 
-#: src/frontend/dockwidgets/ScriptDock.cpp:38
+#: src/frontend/dockwidgets/ScriptDock.cpp:40
 #: src/frontend/ProjectExplorer.cpp:780
 #, kde-format
 msgid "Case Sensitive"
 msgstr "BÜYÜK/küçük Harf Duyarlı"
 
-#: src/frontend/dockwidgets/ScriptDock.cpp:42
+#: src/frontend/dockwidgets/ScriptDock.cpp:44
 #: src/frontend/ProjectExplorer.cpp:788
 #, kde-format
 msgid "Match Complete Word"
 msgstr "Tüm Sözcüğü Eşleştir"
 
-#: src/frontend/dockwidgets/ScriptDock.cpp:53
+#: src/frontend/dockwidgets/ScriptDock.cpp:55
 #, kde-format
 msgid "Copy Name"
 msgstr "Adı Kopyala"
 
-#: src/frontend/dockwidgets/ScriptDock.cpp:54
+#: src/frontend/dockwidgets/ScriptDock.cpp:56
 #, kde-format
 msgid "Copy Value"
 msgstr "Değeri Kopyala"
 
-#: src/frontend/dockwidgets/ScriptDock.cpp:55
+#: src/frontend/dockwidgets/ScriptDock.cpp:57
 #, kde-format
 msgid "Copy Name and Value"
 msgstr "Adı ve Değeri Kopyala"
@@ -18572,13 +18605,19 @@ msgstr "%1: Açıldı"
 msgid "Project successfully opened (in %1 seconds)."
 msgstr "Proje başarılı bir biçimde açıldı (%1 saniyede)."
 
-#: src/frontend/MainWin.cpp:991
+#: src/frontend/MainWin.cpp:924
+#, kde-format
+msgid ""
+"A script is being debugged. Stop the debugger before closing the project."
+msgstr ""
+
+#: src/frontend/MainWin.cpp:999
 #, kde-format
 msgctxt "@title:window"
 msgid "Save Project As"
 msgstr "Projeyi Farklı Kaydet"
 
-#: src/frontend/MainWin.cpp:993
+#: src/frontend/MainWin.cpp:1001
 #, kde-format
 msgid ""
 "LabPlot Projects (*.lml *.lml.gz *.lml.bz2 *.lml.xz *.LML *.LML.GZ *.LML.BZ2 "
@@ -18587,52 +18626,52 @@ msgstr ""
 "LabPlot Projeleri (*.lml *.lml.gz *.lml.bz2 *.lml.xz *.LML *.LML.GZ *.LML."
 "BZ2 *.LML.XZ)"
 
-#: src/frontend/MainWin.cpp:1020
+#: src/frontend/MainWin.cpp:1028
 #, kde-format
 msgid "Couldn't open the temporary file for writing."
 msgstr "Geçici dosya yazma için açılamadı."
 
-#: src/frontend/MainWin.cpp:1025
+#: src/frontend/MainWin.cpp:1033
 #, kde-format
 msgid "Saving %1..."
 msgstr "%1 kaydediliyor…"
 
-#: src/frontend/MainWin.cpp:1103
+#: src/frontend/MainWin.cpp:1111
 #, kde-format
 msgid "Project saved"
 msgstr "Proje kaydedildi"
 
-#: src/frontend/MainWin.cpp:1118
+#: src/frontend/MainWin.cpp:1126
 #, kde-format
 msgid "Couldn't save the file '%1'."
 msgstr "“%1” dosyası kaydedilemedi."
 
-#: src/frontend/MainWin.cpp:1122
+#: src/frontend/MainWin.cpp:1130
 #, kde-format
 msgid "Couldn't open the file '%1' for writing."
 msgstr "“%1” dosyası yazma için açılamadı."
 
-#: src/frontend/MainWin.cpp:1133
+#: src/frontend/MainWin.cpp:1141
 #, kde-format
 msgid "Project successfully saved (in %1 seconds)."
 msgstr "Proje başarılı bir biçimde kaydedildi (%1 saniyede)."
 
-#: src/frontend/MainWin.cpp:1187 src/frontend/MainWin.cpp:1199
+#: src/frontend/MainWin.cpp:1195 src/frontend/MainWin.cpp:1207
 #, kde-format
 msgid "Preparing printing of %1"
 msgstr "%1, yazdırma için hazırlanıyor"
 
-#: src/frontend/MainWin.cpp:1189 src/frontend/MainWin.cpp:1201
+#: src/frontend/MainWin.cpp:1197 src/frontend/MainWin.cpp:1209
 #, kde-format
 msgid "%1 printed"
 msgstr "%1 yazdırıldı"
 
-#: src/frontend/MainWin.cpp:1996
+#: src/frontend/MainWin.cpp:2004
 #, kde-format
 msgid "Kaggle CLI tool not found"
 msgstr "Kaggle komut satırı aracı bulunamadı"
 
-#: src/frontend/MainWin.cpp:1997
+#: src/frontend/MainWin.cpp:2005
 #, kde-format
 msgid ""
 "Provide the path to the Kaggle CLI tool in the application settings and try "
@@ -18641,27 +18680,27 @@ msgstr ""
 "Uygulama ayarlarında Kaggle komut satırı aracına olan yolu sağlayın ve "
 "yeniden deneyin."
 
-#: src/frontend/MainWin.cpp:2063
+#: src/frontend/MainWin.cpp:2071
 #, kde-format
 msgid "%1 exported"
 msgstr "%1 dışa aktarıldı"
 
-#: src/frontend/MainWin.cpp:2070
+#: src/frontend/MainWin.cpp:2078
 #, kde-format
 msgid "FITS files saved"
 msgstr "FITS dosyaları kaydedildi"
 
-#: src/frontend/MainWin.cpp:2082
+#: src/frontend/MainWin.cpp:2090
 #, kde-format
 msgid "MQTT Client%1"
 msgstr "MQTT İstemcisi%1"
 
-#: src/frontend/MainWin.cpp:2100
+#: src/frontend/MainWin.cpp:2108
 #, kde-format
 msgid "There already is a MQTTClient with this host!"
 msgstr "Bu makineyle hâlihazırda bir MQTT istemcisi var!"
 
-#: src/frontend/MainWin.cpp:2104
+#: src/frontend/MainWin.cpp:2112
 #, kde-format
 msgid "Live data source%1"
 msgstr "Canlı veri kaynağı%1"
@@ -19250,6 +19289,49 @@ msgstr[1] "Proje Gezgini: Seçili %1 nesneyi sil"
 #, kde-format
 msgid "Drag to move the toolbar"
 msgstr "Araç çubuğunu hareket ettirmek için sürükleyin"
+
+#. i18n: ectx: property (text), widget (QCheckBox, chkDebugTrace)
+#: src/frontend/script/ScriptEditor.cpp:163
+#: src/frontend/script/ScriptEditor.cpp:244
+#: src/frontend/ui/settingsgeneralpage.ui:423
+#, kde-format
+msgid "Debug"
+msgstr "Hata ayıkla"
+
+#: src/frontend/script/ScriptEditor.cpp:164
+#, kde-format
+msgid ""
+"Run the script in the debugger, the execution pauses at the breakpoints. "
+"Continues the execution if paused."
+msgstr ""
+
+#: src/frontend/script/ScriptEditor.cpp:165
+#, fuzzy, kde-format
+#| msgid "Step size:"
+msgid "Step Over"
+msgstr "Adım boyutu:"
+
+#: src/frontend/script/ScriptEditor.cpp:166
+#, kde-format
+msgid "Step Into"
+msgstr ""
+
+#: src/frontend/script/ScriptEditor.cpp:167
+#, fuzzy, kde-format
+#| msgid "Strike Out"
+msgid "Step Out"
+msgstr "Üzeri Çizili"
+
+#: src/frontend/script/ScriptEditor.cpp:168
+#, kde-format
+msgid "Stop Debugging"
+msgstr ""
+
+#: src/frontend/script/ScriptEditor.cpp:170
+#, fuzzy, kde-format
+#| msgid "Toggle Options"
+msgid "Toggle Breakpoint"
+msgstr "Açma/Kapatma Seçenekleri"
 
 #: src/frontend/SettingsDatasetsPage.cpp:27
 #, kde-format
@@ -26918,12 +27000,6 @@ msgstr "Bilgi"
 #, kde-format
 msgid "Performance"
 msgstr "Başarım"
-
-#. i18n: ectx: property (text), widget (QCheckBox, chkDebugTrace)
-#: src/frontend/ui/settingsgeneralpage.ui:423
-#, kde-format
-msgid "Debug"
-msgstr "Hata ayıkla"
 
 #. i18n: ectx: property (text), widget (QLabel, lDockWindowPositionReopen)
 #: src/frontend/ui/settingsgeneralpage.ui:439
