@@ -11,7 +11,7 @@ msgstr ""
 "Project-Id-Version: labplot\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-16 00:58+0000\n"
-"PO-Revision-Date: 2026-12-13 11:10+0100\n"
+"PO-Revision-Date: 2026-12-16 13:33+0100\n"
 "Last-Translator: Josep M. Ferrer <txemaq@gmail.com>\n"
 "Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
 "Language: ca\n"
@@ -7932,7 +7932,7 @@ msgstr "No s'ha pogut crear l'embolcall Python de l'objecte «logger»."
 #: src/backend/script/python/PythonScriptRuntime.cpp:1327
 #, kde-format
 msgid "%1 more items"
-msgstr ""
+msgstr "%1 elements més"
 
 #: src/backend/script/Script.cpp:92
 #, kde-format
@@ -7974,27 +7974,24 @@ msgid "%1: run %2 script"
 msgstr "%1: executa l'script %2"
 
 #: src/backend/script/Script.cpp:336
-#, fuzzy, kde-format
-#| msgid "%1: run %2 script"
+#, kde-format
 msgid "%1: debug %2 script"
-msgstr "%1: executa l'script %2"
+msgstr "%1: depura l'script %2"
 
 #: src/backend/script/Script.cpp:354
-#, fuzzy, kde-format
-#| msgid "Failed to run the script."
+#, kde-format
 msgid "Failed to debug the script."
-msgstr "Ha fallat en executar l'script."
+msgstr "Ha fallat en depurar l'script."
 
 #: src/backend/script/Script.cpp:464
 #, kde-format
 msgid "Breakpoint"
-msgstr ""
+msgstr "Punt d'interrupció"
 
 #: src/backend/script/Script.cpp:466
-#, fuzzy, kde-format
-#| msgid "Center Line"
+#, kde-format
 msgid "Current Line"
-msgstr "Línia del centre"
+msgstr "Línia actual"
 
 #: src/backend/script/Script.cpp:468
 #: src/frontend/datasources/ROOTOptionsWidget.cpp:102
@@ -18869,6 +18866,7 @@ msgstr "S'ha obert el projecte correctament (en %1 segons)."
 msgid ""
 "A script is being debugged. Stop the debugger before closing the project."
 msgstr ""
+"S'està depurant un script. Atureu el depurador abans de tancar el projecte."
 
 #: src/frontend/MainWin.cpp:999
 #, kde-format
@@ -19567,34 +19565,33 @@ msgid ""
 "Run the script in the debugger, the execution pauses at the breakpoints. "
 "Continues the execution if paused."
 msgstr ""
+"Executa l'script al depurador, l'execució s'atura en els punts de ruptura. "
+"Continua l'execució si està en pausa."
 
 #: src/frontend/script/ScriptEditor.cpp:165
-#, fuzzy, kde-format
-#| msgid "Step size:"
+#, kde-format
 msgid "Step Over"
-msgstr "Mida del pas:"
+msgstr "Avança per sobre"
 
 #: src/frontend/script/ScriptEditor.cpp:166
 #, kde-format
 msgid "Step Into"
-msgstr ""
+msgstr "Avança dins"
 
 #: src/frontend/script/ScriptEditor.cpp:167
-#, fuzzy, kde-format
-#| msgid "Strike Out"
+#, kde-format
 msgid "Step Out"
-msgstr "Barrat"
+msgstr "Avança per fora"
 
 #: src/frontend/script/ScriptEditor.cpp:168
 #, kde-format
 msgid "Stop Debugging"
-msgstr ""
+msgstr "Atura la depuració"
 
 #: src/frontend/script/ScriptEditor.cpp:170
-#, fuzzy, kde-format
-#| msgid "Toggle Options"
+#, kde-format
 msgid "Toggle Breakpoint"
-msgstr "Commuta les opcions"
+msgstr "Commuta el punt d'interrupció"
 
 #: src/frontend/SettingsDatasetsPage.cpp:27
 #, kde-format

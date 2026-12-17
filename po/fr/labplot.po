@@ -17698,10 +17698,10 @@ msgstr ""
 "seuil.</li><li>Interpolation, </li><li>Opheim - utilise à la fois la "
 "distance et la tolérance angulaire pour simplifier les lignes. Il ne retient "
 "que des points que s'ils tombent en dehors d'une distance et d'un seuil "
-"angulaire spécifiés par rapport au point précédent retenu,<li>Lang - retient "
-"des points qui sont au moins à une distance spécifiée et qui garantissent "
-"qu'aucun point ne s'écarte de plus d'une tolérance définie par rapport à la "
-"ligne simplifiée. </li></ul>"
+"angulaire spécifiés par rapport au point précédent retenu,</li><li>Lang - "
+"retient des points qui sont au moins à une distance spécifiée et qui "
+"garantissent qu'aucun point ne s'écarte de plus d'une tolérance définie par "
+"rapport à la ligne simplifiée. </li></ul>"
 
 #: src/frontend/dockwidgets/XYLineSimplificationCurveDock.cpp:214
 #: src/frontend/dockwidgets/XYLineSimplificationCurveDock.cpp:218

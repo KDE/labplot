@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-16 00:58+0000\n"
-"PO-Revision-Date: 2026-12-13 07:49+0200\n"
+"PO-Revision-Date: 2026-12-16 07:47+0200\n"
 "Last-Translator: Alexander Yavorsky <kekcuha@gmail.com>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
 "Language: ru\n"
@@ -7959,7 +7959,7 @@ msgstr "Не удалось создать обёртку Python для объе
 #: src/backend/script/python/PythonScriptRuntime.cpp:1327
 #, kde-format
 msgid "%1 more items"
-msgstr ""
+msgstr "ещё элементов: %1"
 
 #: src/backend/script/Script.cpp:92
 #, kde-format
@@ -8001,27 +8001,24 @@ msgid "%1: run %2 script"
 msgstr "%1: выполнение сценария «%2»"
 
 #: src/backend/script/Script.cpp:336
-#, fuzzy, kde-format
-#| msgid "%1: run %2 script"
+#, kde-format
 msgid "%1: debug %2 script"
-msgstr "%1: выполнение сценария «%2»"
+msgstr "%1: отладка сценария «%2»"
 
 #: src/backend/script/Script.cpp:354
-#, fuzzy, kde-format
-#| msgid "Failed to run the script."
+#, kde-format
 msgid "Failed to debug the script."
-msgstr "Не удалось выполнить сценарий."
+msgstr "Не удалось запустить отладку сценария."
 
 #: src/backend/script/Script.cpp:464
 #, kde-format
 msgid "Breakpoint"
-msgstr ""
+msgstr "Точка останова"
 
 #: src/backend/script/Script.cpp:466
-#, fuzzy, kde-format
-#| msgid "Center Line"
+#, kde-format
 msgid "Current Line"
-msgstr "Центральная линия"
+msgstr "Текущая строка"
 
 #: src/backend/script/Script.cpp:468
 #: src/frontend/datasources/ROOTOptionsWidget.cpp:102
@@ -18974,6 +18971,7 @@ msgstr "Проект успешно открыт (затрачено %1 секу
 msgid ""
 "A script is being debugged. Stop the debugger before closing the project."
 msgstr ""
+"Выполняется отладка сценария. Прежде чем закрыть проект, остановите отладчик."
 
 #: src/frontend/MainWin.cpp:999
 #, kde-format
@@ -19686,34 +19684,33 @@ msgid ""
 "Run the script in the debugger, the execution pauses at the breakpoints. "
 "Continues the execution if paused."
 msgstr ""
+"Запуск сценария в отладчике; выполнение приостанавливается в точках "
+"останова. Если выполнение приостановлено, продолжает его."
 
 #: src/frontend/script/ScriptEditor.cpp:165
-#, fuzzy, kde-format
-#| msgid "Step size:"
+#, kde-format
 msgid "Step Over"
-msgstr "Размер шага:"
+msgstr "Шаг с обходом"
 
 #: src/frontend/script/ScriptEditor.cpp:166
 #, kde-format
 msgid "Step Into"
-msgstr ""
+msgstr "Шаг с заходом"
 
 #: src/frontend/script/ScriptEditor.cpp:167
-#, fuzzy, kde-format
-#| msgid "Strike Out"
+#, kde-format
 msgid "Step Out"
-msgstr "Зачёркивание"
+msgstr "Шаг с выходом"
 
 #: src/frontend/script/ScriptEditor.cpp:168
 #, kde-format
 msgid "Stop Debugging"
-msgstr ""
+msgstr "Остановить отладку"
 
 #: src/frontend/script/ScriptEditor.cpp:170
-#, fuzzy, kde-format
-#| msgid "Toggle Options"
+#, kde-format
 msgid "Toggle Breakpoint"
-msgstr "Переключить параметры"
+msgstr "Поставить или убрать точку останова"
 
 #: src/frontend/SettingsDatasetsPage.cpp:27
 #, kde-format
