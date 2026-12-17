@@ -835,7 +835,8 @@ MatrixPrivate::~MatrixPrivate() {
 
 void MatrixPrivate::updateViewHeader() {
 #ifndef SDK
-	q->view()->model()->updateHeader();
+	if (q->view()->model())
+		q->view()->model()->updateHeader();
 #endif
 }
 
@@ -1353,6 +1354,13 @@ bool Matrix::load(XmlStreamReader* reader, bool preview) {
 		}
 	}
 
+	// row_heights and column_widths can be missing or not match the dimensions of the matrix
+	// (e.g. projects saved after an import into the matrix), reset them in this case
+	if (rowCount() != d->rowHeights.count())
+		d->rowHeights = QVector<int>(rowCount(), 0);
+	if (columnCount() != d->columnWidths.count())
+		d->columnWidths = QVector<int>(columnCount(), 0);
+
 	return true;
 }
 
@@ -1471,9 +1479,12 @@ void Matrix::finalizeImport(size_t /*columnOffset*/,
 	DEBUG(Q_FUNC_INFO)
 	Q_D(Matrix);
 
-	// update rowCount
-	d->rowHeights.clear();
-	d->rowHeights.reserve(d->rowCount());
+	d->rowHeights = QVector<int>(d->rowCount(), 0);
+
+	// the number of rows was determined only while reading the data and the underlying
+	// data vectors were resized directly, bypassing insertRows()/removeRows() and thus
+	// not emitting rowCountChanged(). Notify dependent objects (e.g. MatrixDock) explicitly.
+	Q_EMIT rowCountChanged(d->rowCount());
 
 	setSuppressDataChangedSignal(false);
 	setChanged();

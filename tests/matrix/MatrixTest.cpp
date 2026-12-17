@@ -10,7 +10,10 @@
 
 #include "MatrixTest.h"
 #include "backend/core/Project.h"
+#include "backend/datasources/filters/AsciiFilter.h"
 #include "backend/matrix/Matrix.h"
+#include "backend/matrix/MatrixModel.h"
+#include "frontend/dockwidgets/MatrixDock.h"
 #include "frontend/matrix/MatrixView.h"
 
 void MatrixTest::testLoadSaveNoData() {
@@ -119,6 +122,59 @@ void MatrixTest::formula1() {
 			QCOMPARE(m.cell<double>(i, j), 0);
 		}
 	}
+}
+
+//**********************************************************
+//********** dock related tests *****************************
+//**********************************************************
+/*!
+ * \brief MatrixTest::testAsciiImportDockRowCountUpdate
+ * After importing ascii data into a matrix, the row count in the dock must be corrct
+ */
+void MatrixTest::testAsciiImportDockRowCountUpdate() {
+	Project project;
+	auto* matrix = new Matrix(QStringLiteral("test"), false);
+	project.addChild(matrix);
+
+	MatrixDock dock(nullptr);
+	dock.setMatrices({matrix});
+
+	auto* view = static_cast<MatrixView*>(matrix->view());
+	auto* model = view->model();
+
+	QCOMPARE(dock.ui.sbRowCount->isEnabled(), true);
+	QCOMPARE(dock.ui.sbRowCount->value(), matrix->rowCount());
+	QCOMPARE(dock.ui.sbColumnCount->value(), matrix->columnCount());
+
+	QStringList fileContent = {
+		QStringLiteral("1.0 2.0 3.0"),
+		QStringLiteral("4.0 5.0 6.0"),
+		QStringLiteral("7.0 8.0 9.0"),
+	};
+	QString savePath;
+	SAVE_FILE("testfile", fileContent);
+
+	AsciiFilter filter;
+	auto p = filter.properties();
+	p.automaticSeparatorDetection = true;
+	p.separator = QStringLiteral(" ");
+	p.headerEnabled = false;
+	p.intAsDouble = true; // Matrix supports only double values
+	filter.setProperties(p);
+
+	filter.readDataFromFile(savePath, matrix, AbstractFileFilter::ImportMode::Replace);
+	QVERIFY(filter.lastError().isEmpty());
+
+	QCOMPARE(matrix->rowCount(), 3);
+	QCOMPARE(matrix->columnCount(), 3);
+
+	// Dock update
+	QCOMPARE(dock.ui.sbRowCount->value(), 3);
+	QCOMPARE(dock.ui.sbColumnCount->value(), 3);
+
+	// Model updated as well
+	QCOMPARE(model->rowCount(), 3);
+	QCOMPARE(model->columnCount(), 3);
 }
 
 QTEST_MAIN(MatrixTest)
