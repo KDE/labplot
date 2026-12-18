@@ -131,6 +131,7 @@ BASIC_SHARED_D_READER_IMPL(Heatmap, bool, equalNumberBins, equalNumberBins)
 BASIC_SHARED_D_READER_IMPL(Heatmap, unsigned int, xNumberBins, xNumberBins)
 BASIC_SHARED_D_READER_IMPL(Heatmap, unsigned int, yNumberBins, yNumberBins)
 BASIC_SHARED_D_READER_IMPL(Heatmap, bool, sourceNumberBins, sourceNumberBins)
+BASIC_SHARED_D_READER_IMPL(Heatmap, bool, centerBins, centerBins)
 BASIC_SHARED_D_READER_IMPL(Heatmap, bool, drawEmpty, drawEmpty)
 BASIC_SHARED_D_READER_IMPL(Heatmap, bool, automaticLimits, automaticLimits)
 BASIC_SHARED_D_READER_IMPL(Heatmap, Heatmap::Format, format, format)
@@ -381,12 +382,14 @@ void Heatmap::setYNumberBins(unsigned int numBins) {
 		exec(new HeatmapSetYNumberBinsCmd(d, numBins, ki18n("%1: number bins for y changed")));
 }
 
-// ##############################################################################
+STD_SETTER_CMD_IMPL_F_S(Heatmap, SetCenterBins, bool, centerBins, recalcAndRetransform)
+void Heatmap::setCenterBins(bool center) {
+	Q_D(Heatmap);
+	if (center != d->centerBins)
+		exec(new HeatmapSetCenterBinsCmd(d, center, ki18n("%1: center bins changed")));
+}
 
-// void Heatmap::recalcLogicalPoints() {
-//	Q_D(Heatmap);
-//	d->recalcLogicalPoints();
-// }
+// ##############################################################################
 
 bool Heatmap::minMax(const CartesianCoordinateSystem::Dimension dim, const Range<int>& indexRange, Range<double>& r, bool includeErrorBars) const {
 	Q_UNUSED(includeErrorBars);
@@ -400,13 +403,23 @@ bool Heatmap::minMax(const CartesianCoordinateSystem::Dimension dim, const Range
 }
 
 bool Heatmap::minMaxSpreadsheet(const CartesianCoordinateSystem::Dimension dim, const Range<int>& indexRange, Range<double>& r) const {
+	Q_D(const Heatmap);
+
+	auto result = false;
 	switch (dim) {
 	case Dimension::X:
-		return XYCurve::minMax(xColumn(), yColumn(), ErrorBar::ErrorType::NoError, nullptr, nullptr, indexRange, r, false);
+		result = XYCurve::minMax(xColumn(), yColumn(), ErrorBar::ErrorType::NoError, nullptr, nullptr, indexRange, r, false);
+		break;
 	case Dimension::Y:
-		return XYCurve::minMax(yColumn(), xColumn(), ErrorBar::ErrorType::NoError, nullptr, nullptr, indexRange, r, false);
+		result = XYCurve::minMax(yColumn(), xColumn(), ErrorBar::ErrorType::NoError, nullptr, nullptr, indexRange, r, false);
+		break;
 	}
-	return false;
+	if (d->centerBins) {
+		const auto binCount = (dim == Dimension::X || d->equalNumberBins) ? d->xNumberBins : d->yNumberBins;
+		const auto bin_size = qAbs(r.end() - r.start()) / binCount;
+		r.setRange(r.end() - 0.5 * bin_size, r.start() - 0.5 * bin_size);
+	}
+	return result;
 }
 
 bool Heatmap::minMaxMatrix(const CartesianCoordinateSystem::Dimension dim, const Range<int>&, Range<double>& r) const {
@@ -423,9 +436,12 @@ bool Heatmap::minMaxMatrix(const CartesianCoordinateSystem::Dimension dim, const
 
 	// Matrix axes are independent: indices selected on the other axis do not
 	// restrict this extent. The upper half-bin margin is only for autoscaling.
-	// const auto bin_size = (max - min) / binCount;
-	// r.setRange(min - 0.5 * bin_size, max - 0.5 * bin_size);
-	r.setRange(min, max);
+	if (d->centerBins) {
+		const auto bin_size = qAbs(max - min) / binCount;
+		r.setRange(min - 0.5 * bin_size, max - 0.5 * bin_size);
+	} else
+		r.setRange(min, max);
+
 	return true;
 }
 
@@ -735,6 +751,8 @@ void HeatmapPrivate::recalc() {
 	xMin = yMin = xBinSize = yBinSize = 0.;
 
 	int xNumValues = 0, yNumValues = 0;
+	auto minMaxRangeX = Range<double>();
+	auto minMaxRangeY = Range<double>();
 	switch (dataSource) {
 	case Heatmap::DataSource::Spreadsheet:
 		if (!xColumn || !yColumn) {
@@ -753,6 +771,9 @@ void HeatmapPrivate::recalc() {
 		}
 		xNumValues = xColumn->rowCount();
 		yNumValues = yColumn->rowCount();
+
+		q->minMaxSpreadsheet(Dimension::X, Range(0, xNumValues), minMaxRangeX);
+		q->minMaxSpreadsheet(Dimension::Y, Range(0, yNumValues), minMaxRangeY);
 		break;
 	case Heatmap::DataSource::Matrix:
 		if (!matrix) {
@@ -761,16 +782,19 @@ void HeatmapPrivate::recalc() {
 		}
 		xNumValues = matrix->columnCount();
 		yNumValues = matrix->rowCount();
+
+		q->minMaxMatrix(Dimension::X, Range(0, 0), minMaxRangeX); // The range does not matter
+		q->minMaxMatrix(Dimension::Y, Range(0, 0), minMaxRangeY);
 		break;
 	}
 
 	if (xNumValues == 0 || yNumValues == 0)
 		return;
 
-	xMin = q->minimum(Dimension::X);
-	yMin = q->minimum(Dimension::Y);
-	const auto xMax = q->maximum(Dimension::X);
-	const auto yMax = q->maximum(Dimension::Y);
+	xMin = minMaxRangeX.start();
+	yMin = minMaxRangeY.start();
+	const auto xMax = minMaxRangeX.end();
+	const auto yMax = minMaxRangeY.end();
 	if (!std::isfinite(xMin) || !std::isfinite(yMin) || !std::isfinite(xMax) || !std::isfinite(yMax))
 		return;
 
@@ -816,8 +840,12 @@ void HeatmapPrivate::recalc() {
 		for (int i = 0; i < xNumValues; i++) {
 			if (!xColumn->isValid(i) || !yColumn->isValid(i) || xColumn->isMasked(i) || yColumn->isMasked(i))
 				continue;
-			const auto xVal = xColumn->valueAt(i);
-			const auto yVal = yColumn->valueAt(i);
+			auto xVal = xColumn->valueAt(i);
+			if (centerBins)
+				xVal -= xBinSize / 2.;
+			auto yVal = yColumn->valueAt(i);
+			if (centerBins)
+				yVal -= yBinSize / 2.;
 
 			const int xIndex = calculateIndex(xVal, xMin, xMax, xBinSize, xBinCount);
 			const int yIndex = calculateIndex(yVal, yMin, yMax, yBinSize, yBinCount);
@@ -832,10 +860,15 @@ void HeatmapPrivate::recalc() {
 		const double xStepSize = (xMax - xMin) / xNumValues;
 		const double yStepSize = (yMax - yMin) / yNumValues;
 		for (int row = 0; row < yNumValues; row++) {
-			const double yVal = yMin + row * yStepSize + 0.5 * yStepSize; // 0.5 * yStepSize because it is assuming that a cell is in the center
+			double yVal = yMin + row * yStepSize + 0.5 * yStepSize; // 0.5 * yStepSize because it is assuming that a cell is in the center
+			if (centerBins)
+				yVal -= yBinSize / 2.;
+
 			const int yIndex = calculateIndex(yVal, yMin, yMax, yBinSize, yBinCount);
 			for (int column = 0; column < xNumValues; column++) {
-				const double xVal = xMin + column * xStepSize + 0.5 * xStepSize;
+				double xVal = xMin + column * xStepSize + 0.5 * xStepSize;
+				if (centerBins)
+					xVal -= xBinSize / 2.;
 				const int xIndex = calculateIndex(xVal, xMin, xMax, xBinSize, xBinCount);
 
 				const double value = matrix->cell<double>(row, column);
@@ -1048,6 +1081,7 @@ const QLatin1String yNumberBins("yNumberBins");
 const QLatin1String sourceNumberBins("sourceNumberBins");
 const QLatin1String drawEmpty("drawEmpty");
 const QLatin1String automaticLimits("automaticLimits");
+const QLatin1String centerBins("centerBins");
 
 const QLatin1String format("Format");
 const QLatin1String formatName("name");
@@ -1107,6 +1141,7 @@ void Heatmap::save(QXmlStreamWriter* writer) const {
 	writer->writeAttribute(XML::xNumberBins, QString::number(d->xNumberBins));
 	writer->writeAttribute(XML::yNumberBins, QString::number(d->yNumberBins));
 	writer->writeAttribute(XML::drawEmpty, QString::number(d->drawEmpty));
+	writer->writeAttribute(XML::centerBins, QString::number(d->centerBins));
 
 	writer->writeStartElement(XML::format);
 	writer->writeAttribute(XML::formatName, d->format.name);
@@ -1167,6 +1202,7 @@ bool Heatmap::load(XmlStreamReader* reader, bool preview) {
 			READ_INT_VALUE(XML::xNumberBins, xNumberBins, unsigned int)
 			READ_INT_VALUE(XML::yNumberBins, yNumberBins, unsigned int)
 			READ_INT_VALUE(XML::drawEmpty, drawEmpty, bool)
+			READ_INT_VALUE(XML::centerBins, centerBins, bool)
 
 			READ_COLUMN(xColumn);
 			READ_COLUMN(yColumn);

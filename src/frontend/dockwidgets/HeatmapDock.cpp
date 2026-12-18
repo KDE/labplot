@@ -71,6 +71,7 @@ HeatmapDock::HeatmapDock(QWidget* parent)
 	connect(ui.cbEqualNumberBins, &QCheckBox::clicked, this, &HeatmapDock::equalNumberBinsChanged);
 	connect(ui.sbxNumberBins, &QSpinBox::valueChanged, this, &HeatmapDock::xNumBinsChanged);
 	connect(ui.sbyNumberBins, &QSpinBox::valueChanged, this, &HeatmapDock::yNumBinsChanged);
+	connect(ui.cbCenterBins, &QCheckBox::clicked, this, &HeatmapDock::centerBinsChanged);
 
 	connect(ui.bColorMap, &QPushButton::clicked, this, &HeatmapDock::selectColorMap);
 }
@@ -138,6 +139,7 @@ void HeatmapDock::setPlots(QList<Heatmap*> list) {
 	ui.cbSourceNumberBins->setChecked(m_plot->sourceNumberBins());
 	ui.sbxNumberBins->setValue(m_plot->xNumberBins());
 	ui.sbyNumberBins->setValue(m_plot->yNumberBins());
+	ui.cbCenterBins->setChecked(m_plot->centerBins());
 
 	ui.cbAutomaticLimits->setChecked(m_plot->automaticLimits());
 	ui.sbLimitsMin->setEnabled(!m_plot->automaticLimits());
@@ -164,6 +166,7 @@ void HeatmapDock::setPlots(QList<Heatmap*> list) {
 	connect(m_plot, &Heatmap::xNumberBinsChanged, this, &HeatmapDock::plotXNumBinsChanged);
 	connect(m_plot, &Heatmap::yNumberBinsChanged, this, &HeatmapDock::plotYNumBinsChanged);
 	connect(m_plot, &Heatmap::automaticLimitsChanged, this, &HeatmapDock::plotAutomaticLimitsChanged);
+	connect(m_plot, &Heatmap::centerBinsChanged, this, &HeatmapDock::plotCenterBinsChanged);
 }
 
 void HeatmapDock::updateLocale() {
@@ -348,6 +351,12 @@ void HeatmapDock::yNumBinsChanged(int v) {
 		plot->setYNumberBins(v);
 }
 
+void HeatmapDock::centerBinsChanged(bool v) {
+	CONDITIONAL_LOCK_RETURN;
+	for (auto* plot : m_plots)
+		plot->setCenterBins(v);
+}
+
 void HeatmapDock::visibilityChanged(bool visible) {
 	CONDITIONAL_LOCK_RETURN;
 
@@ -415,6 +424,11 @@ void HeatmapDock::plotLimitsMaxChanged(double value) {
 	ui.sbLimitsMax->setValue(value);
 }
 
+void HeatmapDock::plotCenterBinsChanged(bool center) {
+	CONDITIONAL_LOCK_RETURN;
+	ui.cbCenterBins->setChecked(center);
+}
+
 ////**********************************************************
 ////******************** SETTINGS ****************************
 ////**********************************************************
@@ -427,6 +441,7 @@ const QLatin1String configYNumberBins("YNumberBins");
 const QLatin1String configAutomaticLimits("AutomaticLimits");
 const QLatin1String configLimitMin("LimitMin");
 const QLatin1String configLimitMax("LimitMax");
+const QLatin1String configCenterBins("CenterBins");
 }
 
 void HeatmapDock::loadConfig(KConfig& config) {
@@ -440,6 +455,7 @@ void HeatmapDock::loadConfig(KConfig& config) {
 	ui.cbAutomaticLimits->setChecked(group.readEntry(configAutomaticLimits, (int)m_plot->automaticLimits()));
 	ui.sbLimitsMin->setValue(group.readEntry(configLimitMin, (int)m_plot->format().min));
 	ui.sbLimitsMax->setValue(group.readEntry(configLimitMax, (int)m_plot->format().max));
+	ui.cbCenterBins->setChecked(group.readEntry(configCenterBins, m_plot->centerBins()));
 
 	checkBinSettings();
 }
@@ -474,6 +490,7 @@ void HeatmapDock::saveConfigAsTemplate(KConfig& config) {
 	group.writeEntry(configAutomaticLimits, (int)m_plot->automaticLimits());
 	group.writeEntry(configLimitMin, (int)m_plot->format().min);
 	group.writeEntry(configLimitMax, (int)m_plot->format().max);
+	group.writeEntry(configCenterBins, (int)m_plot->centerBins());
 
 	config.sync();
 }

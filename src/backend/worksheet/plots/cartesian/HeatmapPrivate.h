@@ -28,6 +28,7 @@ public:
 	bool drawEmpty{false};
 	bool equalNumberBins{true};
 	bool sourceNumberBins{true}; // Use number of cells of the matrix as bins
+	bool centerBins{false};
 	unsigned int xNumberBins{10};
 	unsigned int yNumberBins{10};
 	const AbstractColumn* xColumn{nullptr};

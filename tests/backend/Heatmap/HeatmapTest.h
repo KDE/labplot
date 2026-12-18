@@ -58,6 +58,8 @@ private Q_SLOTS:
 	void testCachedMatrixChanges();
 
 	void plotAutoScale();
+	void plotAutoScaleCenterBinsMatrix();
+	void plotAutoScaleCenterBinsSpreadsheet();
 };
 
 #endif // HEATMAPTEST_H

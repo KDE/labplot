@@ -65,6 +65,7 @@ private Q_SLOTS:
 	void visibilityChanged(bool);
 	void xNumBinsChanged(int);
 	void yNumBinsChanged(int);
+	void centerBinsChanged(bool);
 	void equalNumberBinsChanged(bool);
 	void sourceNumberBinsChanged(bool);
 
@@ -83,6 +84,7 @@ private Q_SLOTS:
 	void plotAutomaticLimitsChanged(bool);
 	void plotLimitsMinChanged(double);
 	void plotLimitsMaxChanged(double);
+	void plotCenterBinsChanged(bool);
 
 	// load and save
 	void loadConfig(KConfig& config);

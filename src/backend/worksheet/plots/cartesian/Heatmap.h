@@ -66,6 +66,7 @@ public:
 	BASIC_D_ACCESSOR_DECL(bool, sourceNumberBins, SourceNumberBins)
 	BASIC_D_ACCESSOR_DECL(unsigned int, xNumberBins, XNumberBins)
 	BASIC_D_ACCESSOR_DECL(unsigned int, yNumberBins, YNumberBins)
+	BASIC_D_ACCESSOR_DECL(bool, centerBins, CenterBins)
 	/*!
 	 * Only for spreadsheet! Drawing not handled positions
 	 * and including into the value range or ignoring those values
@@ -120,6 +121,7 @@ Q_SIGNALS:
 	void xNumberBinsChanged(unsigned int);
 	void yNumberBinsChanged(unsigned int);
 	void sourceNumberBinsChanged(bool);
+	void centerBinsChanged(bool);
 
 	void formatChanged(const Format&);
 
