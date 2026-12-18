@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: labplot\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-13 03:40+0000\n"
-"PO-Revision-Date: 2026-08-10 18:05+0400\n"
+"PO-Revision-Date: 2026-12-17 11:02+0400\n"
 "Last-Translator: Zayed Al-Saidi <zayed.alsaidi@gmail.com>\n"
 "Language-Team: ar\n"
 "Language: ar\n"
@@ -556,10 +556,9 @@ msgid "%1: set random values"
 msgstr "‏%1: اضبط قيما عشوائية"
 
 #: src/backend/core/column/Column.cpp:1108
-#, fuzzy, kde-format
-#| msgid "Ratio: %1"
+#, kde-format
 msgid "Path: %1"
-msgstr "نسبة: %1"
+msgstr "المسار: %1"
 
 #: src/backend/core/column/Column.cpp:1109
 #: src/frontend/datasources/ImportFileWidget.cpp:1741
@@ -595,24 +594,21 @@ msgstr "تحديث آلي: خطأ"
 
 #: src/backend/core/column/Column.cpp:1154
 #: src/backend/spreadsheet/Spreadsheet.cpp:232
-#, fuzzy, kde-format
-#| msgid "Used in"
+#, kde-format
 msgid "Used in Plots:"
-msgstr "استخدم في"
+msgstr "استخدم في الرسومات:"
 
 #: src/backend/core/column/Column.cpp:1169
 #: src/backend/spreadsheet/Spreadsheet.cpp:249
-#, fuzzy, kde-format
-#| msgid "Used in"
+#, kde-format
 msgid "Used in Axes:"
-msgstr "استخدم في"
+msgstr "استخدم في المحاور:"
 
 #: src/backend/core/column/Column.cpp:1192
 #: src/backend/spreadsheet/Spreadsheet.cpp:270
-#, fuzzy, kde-format
-#| msgid "Save Calculations:"
+#, kde-format
 msgid "Used in Spreadsheet Calculations:"
-msgstr "احفظ الحسابات:"
+msgstr "استخدم في حسابات جداول البيانات:"
 
 #: src/backend/core/column/Column.cpp:1848
 #, kde-format
@@ -1249,16 +1245,14 @@ msgid "DateTime"
 msgstr "التاريخ والوقت"
 
 #: src/backend/datasources/filters/AsciiFilter.cpp:753
-#, fuzzy, kde-format
-#| msgid "Timestamp"
+#, kde-format
 msgid "Timestamp (Unix)"
-msgstr "الختم الزمني"
+msgstr "الختم الزمني (يونكس)"
 
 #: src/backend/datasources/filters/AsciiFilter.cpp:754
-#, fuzzy, kde-format
-#| msgid "Timestamp"
+#, kde-format
 msgid "Timestamp (Windows)"
-msgstr "الختم الزمني"
+msgstr "الختم الزمني (ويندوز)"
 
 #: src/backend/datasources/filters/AsciiFilter.cpp:755
 #, kde-format
@@ -1338,6 +1332,8 @@ msgid ""
 "count >= %3. Check if the correct separator is used and the data contains "
 "same number of columns."
 msgstr ""
+"عدد أعمدة البيانات غير صالح. عدد أعمدة الصف الأول: %1. عدد أعمدة الصف %2 >= "
+"%3. تحقق من استخدام الفاصل الصحيح واحتواء البيانات على نفس العدد من الأعمدة."
 
 #: src/backend/datasources/filters/FITSFilter.cpp:246
 #, kde-format
@@ -2228,124 +2224,107 @@ msgid "Invalid sheet index."
 msgstr "فهرس ورقة غير صالح."
 
 #: src/backend/datasources/filters/ParquetFilter.cpp:61
-#, fuzzy, kde-format
-#| msgid "Could not open %1"
+#, kde-format
 msgid "Could not open file."
-msgstr "لا يُمكِن فتح %1"
+msgstr "تعذّر فتح الملف."
 
 #: src/backend/datasources/filters/ParquetFilter.cpp:70
 #, kde-format
 msgid "Format: Apache Parquet"
-msgstr ""
+msgstr "الصيغة: أباتشي باركيه"
 
 #: src/backend/datasources/filters/ParquetFilter.cpp:72
-#, fuzzy, kde-format
-#| msgid "Version:"
+#, kde-format
 msgid "Version: %1"
-msgstr "الإصدارة:"
+msgstr "الإصدارة: %1"
 
 #: src/backend/datasources/filters/ParquetFilter.cpp:74
-#, fuzzy, kde-format
-#| msgid "Created:"
+#, kde-format
 msgid "Created by: %1"
-msgstr "أُنشئ في:"
+msgstr "أنشئ بواسطة: %1"
 
 #: src/backend/datasources/filters/ParquetFilter.cpp:78
 #: src/backend/datasources/filters/ParquetFilter.cpp:101
-#, fuzzy, kde-format
-#| msgid "Number of groups: %1"
+#, kde-format
 msgid "Number of rows: %1"
-msgstr "عدد المجموعات: %1"
+msgstr "عدد الصّفوف: %1"
 
 #: src/backend/datasources/filters/ParquetFilter.cpp:80
-#, fuzzy, kde-format
-#| msgid "Number of groups: %1"
+#, kde-format
 msgid "Number of row groups: %1"
-msgstr "عدد المجموعات: %1"
+msgstr "عدد مجموعات الصفوف: %1"
 
 #: src/backend/datasources/filters/ParquetFilter.cpp:87
 #, kde-format
 msgid "Format: Arrow IPC (Feather)"
-msgstr ""
+msgstr "الصيغة: أرو IPC (فيذر)"
 
 #: src/backend/datasources/filters/ParquetFilter.cpp:91
-#, fuzzy, kde-format
-#| msgid "Number of records: %1"
+#, kde-format
 msgid "Number of record batches: %1"
-msgstr "عدد السجلات: %1"
+msgstr "عدد دفعات السجلات: %1"
 
 #: src/backend/datasources/filters/ParquetFilter.cpp:99
 #, kde-format
 msgid "Format: Apache ORC"
-msgstr ""
+msgstr "الصيغة: أباتشي أورك"
 
 #: src/backend/datasources/filters/ParquetFilter.cpp:103
-#, fuzzy, kde-format
-#| msgid "Number of lines: %1"
+#, kde-format
 msgid "Number of stripes: %1"
-msgstr "عدد الأسطر: %1"
+msgstr "عدد الأشرطة: %1"
 
 #: src/backend/datasources/filters/ParquetFilter.cpp:214
-#, fuzzy, kde-format
-#| msgid "Could not open %1"
+#, kde-format
 msgid "Could not open file: %1"
-msgstr "لا يُمكِن فتح %1"
+msgstr "تعذّر فتح الملف: %1"
 
 #: src/backend/datasources/filters/ParquetFilter.cpp:226
-#, fuzzy, kde-format
-#| msgid "Failed to open the file '%1'."
+#, kde-format
 msgid "Failed to open Parquet file: %1"
-msgstr "فشل في فتح الملفّ '%1'."
+msgstr "فشل فتح ملف باركيه: %1"
 
 #: src/backend/datasources/filters/ParquetFilter.cpp:237
 #: src/backend/datasources/filters/ParquetFilter.cpp:246
-#, fuzzy, kde-format
-#| msgid "Failed to read image data"
+#, kde-format
 msgid "Failed to read Parquet table: %1"
-msgstr "فشل قراءة بيانات الصورة"
+msgstr "فشل قراءة جدول باركيه: %1"
 
 #: src/backend/datasources/filters/ParquetFilter.cpp:256
-#, fuzzy, kde-format
-#| msgid "Failed to open the file '%1'."
+#, kde-format
 msgid "Failed to open Arrow IPC file: %1"
-msgstr "فشل في فتح الملفّ '%1'."
+msgstr "فشل فتح ملف أرو IPC: %1"
 
 #: src/backend/datasources/filters/ParquetFilter.cpp:267
-#, fuzzy, kde-format
-#| msgid "Failed to read data."
+#, kde-format
 msgid "Failed to read record batch %1: %2"
-msgstr "فشل قراءة البيانات."
+msgstr "فشل قراءة دفعة السجلات %1: %2"
 
 #: src/backend/datasources/filters/ParquetFilter.cpp:274
-#, fuzzy, kde-format
-#| msgid "Failed to initialize %1."
+#, kde-format
 msgid "Failed to assemble table: %1"
-msgstr "فشل التّمهيد %1."
+msgstr "فشل تجميع الجدول: %1"
 
 #: src/backend/datasources/filters/ParquetFilter.cpp:284
-#, fuzzy, kde-format
-#| msgid "Failed to open the file '%1'."
+#, kde-format
 msgid "Failed to open ORC file: %1"
-msgstr "فشل في فتح الملفّ '%1'."
+msgstr "فشل فتح ملف أورك: %1"
 
 #: src/backend/datasources/filters/ParquetFilter.cpp:294
 #: src/backend/datasources/filters/ParquetFilter.cpp:302
-#, fuzzy, kde-format
-#| msgid "Failed to read data."
+#, kde-format
 msgid "Failed to read ORC table: %1"
-msgstr "فشل قراءة البيانات."
+msgstr "فشل قراءة جدول أورك: %1"
 
 #: src/backend/datasources/filters/ParquetFilter.cpp:311
-#, fuzzy, kde-format
-#| msgid "unsupported float type for rank 1"
+#, kde-format
 msgid "Unsupported file format."
-msgstr "نوع فاصلة عائمة غير مدعوم للرتبة 1"
+msgstr "صيغة ملف غير مدعومة."
 
 #: src/backend/datasources/filters/ParquetFilter.cpp:400
-#, fuzzy, kde-format
-#| msgid "No file provided for import."
+#, kde-format
 msgid "The file has no data to import."
-msgstr "لا ملفَّ مُقَدَّم للاستيراد."
+msgstr "الملف لا يحتوي على بيانات لاستيرادها."
 
 #: src/backend/datasources/filters/QJsonModel.cpp:135
 #: src/frontend/widgets/FITSHeaderEditWidget.cpp:62
@@ -2411,8 +2390,7 @@ msgid "Compression: %1"
 msgstr "الضغط: %1"
 
 #: src/backend/datasources/filters/ReadStatFilter.cpp:167
-#, fuzzy, kde-format
-#| msgid "Endianess: %1"
+#, kde-format
 msgid "Endianness: %1"
 msgstr "ترتيب البايتات: %1"
 
@@ -2637,10 +2615,9 @@ msgid "Device not available."
 msgstr "الجهاز غير متاح."
 
 #: src/backend/datasources/LiveDataSource.cpp:758
-#, fuzzy, kde-format
-#| msgid "Timeout occured."
+#, kde-format
 msgid "Timeout occurred."
-msgstr "حدث انتهاء وقت."
+msgstr "وقع انتهاء مهلة."
 
 #: src/backend/datasources/LiveDataSource.cpp:763
 #, kde-format
@@ -3498,10 +3475,9 @@ msgid "Logical Functions"
 msgstr "الدوال المنطقية"
 
 #: src/backend/gsl/functions.cpp:69
-#, fuzzy, kde-format
-#| msgid "Mathieu Functions"
+#, kde-format
 msgid "Datetime Functions"
-msgstr "دوال ماثيو"
+msgstr "دوال التاريخ والوقت"
 
 #: src/backend/gsl/functions.cpp:71
 #: src/backend/spreadsheet/StatisticsSpreadsheet.cpp:28
@@ -3847,39 +3823,37 @@ msgstr "عينة عشوائية"
 #: src/backend/gsl/functions.cpp:265
 #, kde-format
 msgid "Unwrap phase angles"
-msgstr ""
+msgstr "فك التفاف زوايا الطور"
 
 #: src/backend/gsl/functions.cpp:266
 #, kde-format
 msgid "Unwrap with custom period"
-msgstr ""
+msgstr "فك الالتفاف بدورة مخصصة"
 
 #: src/backend/gsl/functions.cpp:267
 #, kde-format
 msgid "Difference from previous row"
-msgstr ""
+msgstr "الفرق عن الصف السابق"
 
 #: src/backend/gsl/functions.cpp:268
-#, fuzzy, kde-format
-#| msgid "Cumulative Histogram"
+#, kde-format
 msgid "Cumulative sum"
-msgstr "مدرج تكراري تراكمي"
+msgstr "المجموع التراكمي"
 
 #: src/backend/gsl/functions.cpp:269
-#, fuzzy, kde-format
-#| msgid "Cumulative Percentage"
+#, kde-format
 msgid "Cumulative product"
-msgstr "النسبة المئوية التراكمية"
+msgstr "الجداء التراكمي"
 
 #: src/backend/gsl/functions.cpp:270
 #, kde-format
 msgid "Value from n rows before"
-msgstr ""
+msgstr "القيمة من n صفوف سابقة"
 
 #: src/backend/gsl/functions.cpp:271
 #, kde-format
 msgid "Value from n rows after"
-msgstr ""
+msgstr "القيمة من n صفوف لاحقة"
 
 #: src/backend/gsl/functions.cpp:273
 #, kde-format
@@ -4251,8 +4225,7 @@ msgid "equal"
 msgstr "يساوي"
 
 #: src/backend/gsl/functions.cpp:351
-#, fuzzy, kde-format
-#| msgid "Not a number"
+#, kde-format
 msgid "Not a Number"
 msgstr "ليس عددًا"
 
@@ -4318,80 +4291,77 @@ msgstr "لا"
 #: src/backend/gsl/functions.cpp:366
 #, kde-format
 msgid "today"
-msgstr ""
+msgstr "اليوم"
 
 #: src/backend/gsl/functions.cpp:367
-#, fuzzy, kde-format
-#| msgid "no"
+#, kde-format
 msgid "now"
-msgstr "لا"
+msgstr "الآن"
 
 #: src/backend/gsl/functions.cpp:368
 #, kde-format
 msgid "date(year; month; day)"
-msgstr ""
+msgstr "date(سنة; شهر; يوم)"
 
 #: src/backend/gsl/functions.cpp:369
 #, kde-format
 msgid "datedif(start_date; end_date; unit)"
-msgstr ""
+msgstr "datedif(تاريخ_البدء; تاريخ_الانتهاء; وحدة)"
 
 #: src/backend/gsl/functions.cpp:370
 #, kde-format
 msgid "eomonth(start_date; months)"
-msgstr ""
+msgstr "eomonth(تاريخ_البدء; أشهر)"
 
 #: src/backend/gsl/functions.cpp:371
 #, kde-format
 msgid "weekday(date)"
-msgstr ""
+msgstr "weekday(تاريخ)"
 
 #: src/backend/gsl/functions.cpp:372
 #, kde-format
 msgid "networkdays(start_date; end_date)"
-msgstr ""
+msgstr "networkdays(تاريخ_البدء; تاريخ_الانتهاء)"
 
 #: src/backend/gsl/functions.cpp:373
 #, kde-format
 msgid "year(date)"
-msgstr ""
+msgstr "year(تاريخ)"
 
 #: src/backend/gsl/functions.cpp:374
-#, fuzzy, kde-format
-#| msgid "month"
+#, kde-format
 msgid "month(date)"
-msgstr "شهر"
+msgstr "month(تاريخ)"
 
 #: src/backend/gsl/functions.cpp:375
 #, kde-format
 msgid "day(date)"
-msgstr ""
+msgstr "day(تاريخ)"
 
 #: src/backend/gsl/functions.cpp:376
 #, kde-format
 msgid "weeknum(date)"
-msgstr ""
+msgstr "weeknum(تاريخ)"
 
 #: src/backend/gsl/functions.cpp:377
-#, fuzzy, kde-format
-#| msgid "DateTime"
+#, kde-format
 msgid "hour(dateTime)"
-msgstr "التاريخ والوقت"
+msgstr "hour(تاريخ_الوقت)"
 
 #: src/backend/gsl/functions.cpp:378
 #, kde-format
 msgid "minute(dateTime)"
-msgstr ""
+msgstr "minute(تاريخ_الوقت)"
 
 #: src/backend/gsl/functions.cpp:379
 #, kde-format
 msgid "second(dateTime)"
-msgstr ""
+msgstr "second(تاريخ_الوقت)"
 
 #: src/backend/gsl/functions.cpp:380
 #, kde-format
 msgid "time(hour; minute; second)"
-msgstr ""
+msgstr "time(ساعة; دقيقة; ثانية)"
 
 #: src/backend/gsl/functions.cpp:384
 #, kde-format
@@ -5600,67 +5570,64 @@ msgid "restrict to [0, 2 pi]"
 msgstr "اقصر على [0, 2pi]"
 
 #: src/backend/gsl/functions.cpp:687
-#, fuzzy, kde-format
-#| msgid "Degrees of Freedom"
+#, kde-format
 msgid "Degrees to radians"
-msgstr "درجات الحرية"
+msgstr "من الدرجات إلى الراديان"
 
 #: src/backend/gsl/functions.cpp:688
 #, kde-format
 msgid "Radians to degrees"
-msgstr ""
+msgstr "من الراديان إلى الدرجات"
 
 #: src/backend/gsl/functions.cpp:691
 #, kde-format
 msgid "Clip value to range [min, max]"
-msgstr ""
+msgstr "قص القيمة إلى المدى [min, max]"
 
 #: src/backend/gsl/functions.cpp:692
 #, kde-format
 msgid "Floor (largest integer <= x)"
-msgstr ""
+msgstr "الأرضية (أكبر عدد صحيح <= x)"
 
 #: src/backend/gsl/functions.cpp:693
 #, kde-format
 msgid "2^x"
-msgstr ""
+msgstr "2^x"
 
 #: src/backend/gsl/functions.cpp:694
 #, kde-format
 msgid "Floating-point remainder of x/y"
-msgstr ""
+msgstr "باقي القسمة العائمة لـ x/y"
 
 #: src/backend/gsl/functions.cpp:695
 #, kde-format
 msgid "IEEE remainder of x/y"
-msgstr ""
+msgstr "باقي IEEE لـ x/y"
 
 #: src/backend/gsl/functions.cpp:696
-#, fuzzy, kde-format
-#| msgid "square x"
+#, kde-format
 msgid "Square (x^2)"
-msgstr "مربع س"
+msgstr "المربع (x^2)"
 
 #: src/backend/gsl/functions.cpp:697
 #, kde-format
 msgid "Reciprocal (1/x)"
-msgstr ""
+msgstr "المقلوب (1/x)"
 
 #: src/backend/gsl/functions.cpp:698
-#, fuzzy, kde-format
-#| msgid "Heavyside theta function"
+#, kde-format
 msgid "Heaviside step function"
-msgstr "دالة هيفسايد ثيتا"
+msgstr "دالة الخطوة هيفيسايد"
 
 #: src/backend/gsl/functions.cpp:699
 #, kde-format
 msgid "Greatest common divisor"
-msgstr ""
+msgstr "القاسم المشترك الأكبر"
 
 #: src/backend/gsl/functions.cpp:700
 #, kde-format
 msgid "Least common multiple"
-msgstr ""
+msgstr "المضاعف المشترك الأصغر"
 
 #: src/backend/gsl/functions.cpp:703
 #, kde-format
@@ -6725,10 +6692,9 @@ msgid "%1: set text font"
 msgstr "%1: اضبط خط النص"
 
 #: src/backend/note/Note.cpp:168
-#, fuzzy, kde-format
-#| msgid "%1: set image"
+#, kde-format
 msgid "%1: set mode"
-msgstr "%1: اضبط الصورة"
+msgstr "%1: اضبط النمط"
 
 #: src/backend/note/Note.cpp:213
 #, kde-format
@@ -6757,17 +6723,15 @@ msgstr "متوسط"
 
 #: src/backend/nsl/nsl_baseline.cpp:49
 #: src/frontend/dockwidgets/XYBaselineCorrectionCurveDock.cpp:184
-#, fuzzy, kde-format
-#| msgid "Points:"
+#, kde-format
 msgid "End Points"
-msgstr "النقاط:"
+msgstr "نقاط النهاية"
 
 #: src/backend/nsl/nsl_baseline.cpp:49
 #: src/frontend/dockwidgets/XYBaselineCorrectionCurveDock.cpp:185
-#, fuzzy, kde-format
-#| msgid "Regular Expression"
+#, kde-format
 msgid "Linear Regression"
-msgstr "تعبير نمطي"
+msgstr "الانحدار الخطي"
 
 #: src/backend/nsl/nsl_conv.c:19
 #, kde-format
@@ -7634,7 +7598,7 @@ msgstr "سافيتزكي-جولاي"
 #: src/backend/nsl/nsl_smooth.c:26
 #, kde-format
 msgid "LOWESS"
-msgstr ""
+msgstr "LOWESS"
 
 #: src/backend/nsl/nsl_smooth.c:27
 #, kde-format
@@ -7692,7 +7656,7 @@ msgstr "مكعب ثلاثي"
 msgid ""
 "Failed to initialize Python. Check the Python interpreter in the scripting "
 "settings."
-msgstr ""
+msgstr "تعذّر تهيئة بايثون. تحقق من مفسّر بايثون في إعدادات النصوص البرمجية."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:130
 #, kde-format
@@ -7701,6 +7665,9 @@ msgid ""
 "\n"
 "Restart LabPlot after correcting the Python configuration."
 msgstr ""
+"\n"
+"\n"
+"أعد تشغيل معمل الرسم بعد تصحيح إعدادات بايثون."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:164
 #, kde-format
@@ -7709,6 +7676,9 @@ msgid ""
 "exists. Recreate the virtual environment using Python %3, or select a valid "
 "Python %3 interpreter in the scripting settings."
 msgstr ""
+"مفسّر بايثون المضبوط '%1' يرتبط بـ'%2'، الذي لم يعد موجودًا. أعد إنشاء البيئة "
+"الافتراضية باستخدام بايثون %3، أو اختر مفسّر بايثون %3 صالحًا في إعدادات "
+"النصوص البرمجية."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:170
 #, kde-format
@@ -7716,12 +7686,14 @@ msgid ""
 "The configured Python interpreter '%1' does not exist or is not executable. "
 "Select a valid interpreter in the scripting settings."
 msgstr ""
+"مفسّر بايثون المضبوط '%1' غير موجود أو غير قابل للتنفيذ. اختر مفسّرًا صالحًا في "
+"إعدادات النصوص البرمجية."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:181
 #: src/backend/script/python/PythonScriptRuntime.cpp:184
 #, kde-format
 msgid "Could not determine the Python version of '%1': %2"
-msgstr ""
+msgstr "تعذّر تحديد إصدار بايثون الخاص بـ'%1': %2"
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:189
 #, kde-format
@@ -7729,32 +7701,31 @@ msgid ""
 "The configured interpreter '%1' uses Python %2, but LabPlot requires Python "
 "%3. Select a compatible interpreter in the scripting settings."
 msgstr ""
+"المفسّر المضبوط '%1' يستخدم بايثون %2، لكن LabPlot يتطلب بايثون %3. اختر "
+"مفسّرًا متوافقًا في إعدادات النصوص البرمجية."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:219
-#, fuzzy, kde-format
-#| msgid "Failed to parse the file."
+#, kde-format
 msgid "Failed to register the pylabplot module."
-msgstr "فشل تحليل الملف."
+msgstr "تعذّر تسجيل وحدة pylabplot."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:276
 #: src/backend/script/python/PythonScriptRuntime.cpp:284
-#, fuzzy, kde-format
-#| msgid "Failed to load the selected plot template"
+#, kde-format
 msgid "Failed to read the embedded Python interpreter path."
-msgstr "فشِل تحميل قالب الرسم البياني المُختار"
+msgstr "تعذّر قراءة مسار مفسّر بايثون المضمّن."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:292
 #, kde-format
 msgid ""
 "The embedded Python interpreter does not match the configured interpreter "
 "'%1'."
-msgstr ""
+msgstr "مفسّر بايثون المضمّن لا يطابق المفسّر المضبوط '%1'."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:306
-#, fuzzy, kde-format
-#| msgid "Failed to initialize %1."
+#, kde-format
 msgid "Failed to initialize the Python interpreter."
-msgstr "فشل التّمهيد %1."
+msgstr "تعذّر تهيئة مفسّر بايثون."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:395
 #, kde-format
@@ -7762,213 +7733,194 @@ msgid ""
 "Failed to initialize the pylabplot module. Check the Python interpreter and "
 "PySide6 installation in the scripting settings."
 msgstr ""
+"تعذّر تهيئة وحدة pylabplot. تحقق من مفسّر بايثون وتثبيت PySide6 في إعدادات "
+"النصوص البرمجية."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:461
 #, kde-format
 msgid "Failed to create Python logger object for output redirection."
-msgstr ""
+msgstr "تعذّر إنشاء كائن مسجّل بايثون لإعادة توجيه الخرج."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:470
-#, fuzzy, kde-format
-#| msgid "Failed to connect to the database '%1'."
+#, kde-format
 msgid "Failed to redirect Python stream %1."
-msgstr "فشل الاتصال بقاعدة البيانات '%1'."
+msgstr "تعذّر إعادة توجيه دفق بايثون %1."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:503
 #, kde-format
 msgid "Cannot redirect output: Python interpreter is not initialized."
-msgstr ""
+msgstr "لا يمكن إعادة توجيه الخرج: مفسّر بايثون غير مهيّأ."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:505
 #, kde-format
 msgid ""
 "Cannot redirect output: Python scripting module (pylabplot) is not ready."
 msgstr ""
+"لا يمكن إعادة توجيه الخرج: وحدة البرمجة النصية لبايثون (pylabplot) غير جاهزة."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:561
 #, kde-format
 msgid "Python interpreter is not initialized."
-msgstr ""
+msgstr "مفسّر بايثون غير مهيّأ."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:563
 #, kde-format
 msgid "Python scripting module (pylabplot) failed to initialize."
-msgstr ""
+msgstr "تعذّر تهيئة وحدة البرمجة النصية لبايثون (pylabplot)."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:571
-#, fuzzy, kde-format
-#| msgid "Failed to execute the query for the preview"
+#, kde-format
 msgid "Failed to create execution context for Python script."
-msgstr "فشل تنفيذ الاستعلام للمعاينة"
+msgstr "تعذّر إنشاء سياق تنفيذ لنص بايثون."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:578
-#, fuzzy, kde-format
-#| msgid "Failed to create the directory %1 to save the dataset."
+#, kde-format
 msgid "Failed to create local dictionary for Python script."
-msgstr "فشل إنشاء المجلد %1 لحفظ مجموعة البيانات."
+msgstr "تعذّر إنشاء قاموس محلي لنص بايثون."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:587
-#, fuzzy, kde-format
-#| msgid "Failed to execute the query"
+#, kde-format
 msgid "Failed to redirect Python output."
-msgstr "فشل تنفيذ الاستعلام"
+msgstr "تعذّر إعادة توجيه خرج بايثون."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:604
-#, fuzzy, kde-format
-#| msgid "Failed to open the file."
+#, kde-format
 msgid "Failed to compile Python script."
-msgstr "فشل فتح الملف."
+msgstr "تعذّر ترجمة نص بايثون."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:623
-#, fuzzy, kde-format
-#| msgid "Failed to execute the query"
+#, kde-format
 msgid "Failed to execute Python script."
-msgstr "فشل تنفيذ الاستعلام"
+msgstr "تعذّر تنفيذ نص بايثون."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:634
-#, fuzzy, kde-format
-#| msgid "Failed to parse the file."
+#, kde-format
 msgid "Failed to restore Python output."
-msgstr "فشل تحليل الملف."
+msgstr "تعذّر استعادة خرج بايثون."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:642
-#, fuzzy, kde-format
-#| msgid "Failed to open the file."
+#, kde-format
 msgid "Failed to fetch Python variables."
-msgstr "فشل فتح الملف."
+msgstr "تعذّر جلب متغيّرات بايثون."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:667
 #, kde-format
 msgid "Failed to import pylabplot module: %1"
-msgstr ""
+msgstr "تعذّر استيراد وحدة pylabplot: %1"
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:676
-#, fuzzy, kde-format
-#| msgid "Failed to insert values into the table."
+#, kde-format
 msgid "Failed to import pylabplot module (no Python error available)."
-msgstr "فشل إدراج القيم في الجدول."
+msgstr "تعذّر استيراد وحدة pylabplot (لا يتوفر خطأ من بايثون)."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:685
 #, kde-format
 msgid "Failed to get shiboken type for PythonLogger."
-msgstr ""
+msgstr "تعذّر الحصول على نوع shiboken الخاص بـ PythonLogger."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:697
 #, kde-format
 msgid "Cannot convert to Python object: interpreter not initialized."
-msgstr ""
+msgstr "لا يمكن التحويل إلى كائن بايثون: المفسّر غير مهيّأ."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:699
 #, kde-format
 msgid "Cannot convert to Python object: pylabplot module not ready."
-msgstr ""
+msgstr "لا يمكن التحويل إلى كائن بايثون: وحدة pylabplot غير جاهزة."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:707
-#, fuzzy, kde-format
-#| msgid "Failed to open project"
+#, kde-format
 msgid "Failed to get Python type for logger object."
-msgstr "فشل فتح المشروع"
+msgstr "تعذّر الحصول على نوع بايثون لكائن المسجّل."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:715
 #, kde-format
 msgid "Failed to create Python wrapper for logger object."
-msgstr ""
+msgstr "تعذّر إنشاء غلاف بايثون لكائن المسجّل."
 
 #: src/backend/script/Script.cpp:81
 #, kde-format
 msgid "Unsupported scripting language: %1"
-msgstr ""
+msgstr "لغة نصوص برمجية غير مدعومة: %1"
 
 #: src/backend/script/Script.cpp:123
-#, fuzzy, kde-format
-#| msgid "Text file (*.txt)"
+#, kde-format
 msgid "Python file (*.py)"
-msgstr "ملف نصي (*.txt)"
+msgstr "ملف بايثون (*.py)"
 
 #: src/backend/script/Script.cpp:187 src/backend/script/Script.cpp:393
-#, fuzzy, kde-format
-#| msgid "no note element found"
+#, kde-format
 msgid "no script element found"
-msgstr "لا يوجد عنصر مذكرة"
+msgstr "لا يوجد عنصر سكريبت"
 
 #: src/backend/script/Script.cpp:195
-#, fuzzy, kde-format
-#| msgid "Failed to initialize %1."
+#, kde-format
 msgid "Failed to initialize the script runtime '%1': %2"
-msgstr "فشل التّمهيد %1."
+msgstr "تعذّر تهيئة بيئة تشغيل النصوص البرمجية '%1': %2"
 
 #: src/backend/script/Script.cpp:259
 #, kde-format
 msgid "%1: run %2 script"
-msgstr ""
+msgstr "%1: نفذ سكريبت %2"
 
 #: src/backend/script/Script.cpp:357
-#, fuzzy, kde-format
-#| msgid "Failed to initialize %1."
+#, kde-format
 msgid "Failed to initialize the %1 script runtime."
-msgstr "فشل التّمهيد %1."
+msgstr "تعذّر تهيئة بيئة تشغيل النصوص البرمجية %1."
 
 #: src/backend/script/Script.cpp:372
-#, fuzzy, kde-format
-#| msgid "Failed to open the file."
+#, kde-format
 msgid "Failed to run the script."
-msgstr "فشل فتح الملف."
+msgstr "فشل تنفيذ السكريبت."
 
 #: src/backend/script/Script.cpp:373 src/backend/script/Script.cpp:378
 #: src/frontend/MainWin.cpp:583 src/frontend/MainWin.cpp:1256
-#, fuzzy, kde-format
-#| msgid "&Script"
+#, kde-format
 msgid "Script"
-msgstr "س&كربت"
+msgstr "سكربت"
 
 #: src/backend/script/Script.cpp:378
 #, kde-format
 msgid "A script is already running."
-msgstr ""
+msgstr "هناك سكريبت قيد التشغيل بالفعل."
 
 #: src/backend/script/Script.cpp:401
-#, fuzzy, kde-format
-#| msgid "Attribute 'name' is missing or empty."
+#, kde-format
 msgid "attribute 'runtime' is missing or empty"
-msgstr "السمة 'name' مفقودة أو فارغة."
+msgstr "السمة 'runtime' مفقودة أو فارغة"
 
 #: src/backend/script/Script.cpp:406
 #, kde-format
 msgid "unsupported script runtime '%1'"
-msgstr ""
+msgstr "محرك تشغيل السكربت '%1' غير متاح"
 
 #: src/backend/script/ScriptRuntime.cpp:99
-#, fuzzy, kde-format
-#| msgid "Name"
+#, kde-format
 msgctxt "@title:column"
 msgid "Name"
 msgstr "الاسم"
 
 #: src/backend/script/ScriptRuntime.cpp:101
-#, fuzzy, kde-format
-#| msgid "Value"
+#, kde-format
 msgctxt "@title:column"
 msgid "Value"
 msgstr "القيمة"
 
 #: src/backend/script/ScriptRuntime.cpp:103
-#, fuzzy, kde-format
-#| msgid "Type"
+#, kde-format
 msgctxt "@title:column"
 msgid "Type"
 msgstr "النّوع"
 
 #: src/backend/spreadsheet/Spreadsheet.cpp:213
-#, fuzzy, kde-format
-#| msgid "Column %1"
+#, kde-format
 msgid "Columns: %1"
-msgstr "العمود %1"
+msgstr "الأعمدة: %1"
 
 #: src/backend/spreadsheet/Spreadsheet.cpp:214
-#, fuzzy, kde-format
-#| msgid "Rows:"
+#, kde-format
 msgid "Rows: %1"
-msgstr "الصّفوف:"
+msgstr "الصّفوف: %1"
 
 #: src/backend/spreadsheet/Spreadsheet.cpp:408
 #, kde-format
@@ -8137,10 +8089,9 @@ msgid "invalid cell (ignored in all operations)"
 msgstr "خلية غير صالحة (يتجاهلها في كل العمليات)"
 
 #: src/backend/spreadsheet/SpreadsheetModel.cpp:304
-#, fuzzy, kde-format
-#| msgid "%1: change column type"
+#, kde-format
 msgid "%1: change column type and set value"
-msgstr "‏%1: غيّر نوع العمود"
+msgstr "‏%1: غيّر نوع العمود وضع قيمة"
 
 #. i18n: ectx: property (text), widget (QCheckBox, cbCount)
 #: src/backend/spreadsheet/StatisticsSpreadsheet.cpp:61
@@ -8265,22 +8216,22 @@ msgstr "العمود"
 #, kde-format
 msgid "One column is required."
 msgid_plural "%1 columns are required."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
-msgstr[4] ""
-msgstr[5] ""
+msgstr[0] "عمود واحد مطلوب."
+msgstr[1] "عمود واحد مطلوب."
+msgstr[2] "عمودان مطلوبان."
+msgstr[3] "%1 أعمدة مطلوبة."
+msgstr[4] "%1 عمودًا مطلوبًا."
+msgstr[5] "%1 عمودًا مطلوبًا."
 
 #: src/backend/statistics/HypothesisTest.cpp:103
 #, kde-format
 msgid "At least %1 and at most %2 columns are required."
-msgstr ""
+msgstr "مطلوب %1 أعمدة على الأقل و %2 على الأكثر."
 
 #: src/backend/statistics/HypothesisTest.cpp:111
 #, kde-format
 msgid "Column '%1' must be of numeric type."
-msgstr ""
+msgstr "يجب أن يكون العمود '%1' من النوع الرقمي."
 
 #: src/backend/statistics/HypothesisTest.cpp:203
 #: src/frontend/worksheet/ExportWorksheetDialog.cpp:232
@@ -8292,242 +8243,231 @@ msgstr "صيغة البيانات المحمولة (*.pdf *.PDF)"
 #, kde-format
 msgctxt "@title:window"
 msgid "Hypothesis Test"
-msgstr ""
+msgstr "اختبار الفرضيات"
 
 #: src/backend/statistics/HypothesisTest.cpp:315
 #, kde-format
 msgid "No monotonic trend exists"
-msgstr ""
+msgstr "لا يوجد اتجاه أحادي"
 
 #: src/backend/statistics/HypothesisTest.cpp:316
 #, kde-format
 msgid "A monotonic trend exists"
-msgstr ""
+msgstr "يوجد اتجاه أحادي"
 
 #: src/backend/statistics/HypothesisTest.cpp:317
 #, kde-format
 msgid "A negative monotonic trend exists"
-msgstr ""
+msgstr "يوجد اتجاه سلبي أحادي"
 
 #: src/backend/statistics/HypothesisTest.cpp:318
 #, kde-format
 msgid "A positive monotonic trend exists"
-msgstr ""
+msgstr "يوجد اتجاه أحادي إيجابي"
 
 #: src/backend/statistics/HypothesisTest.cpp:321
 #: src/backend/statistics/HypothesisTest.cpp:327
 #, kde-format
 msgid "The process is stable (random)"
-msgstr ""
+msgstr "العملية مستقرة (عشوائية)"
 
 #: src/backend/statistics/HypothesisTest.cpp:322
 #, kde-format
 msgid "The data are not randomly distributed"
-msgstr ""
+msgstr "البيانات ليست موزعة عشوائيًا"
 
 #: src/backend/statistics/HypothesisTest.cpp:323
 #: src/backend/statistics/HypothesisTest.cpp:330
 #, kde-format
 msgid "The process shows shifting or clustering"
-msgstr ""
+msgstr "تُظهر العملية انزياحًا أو تكتلًا"
 
 #: src/backend/statistics/HypothesisTest.cpp:324
 #: src/backend/statistics/HypothesisTest.cpp:329
 #, kde-format
 msgid "The process shows oscillations or over-control"
-msgstr ""
+msgstr "تُظهر العملية تذبذبات أو تحكمًا مفرطًا"
 
 #: src/backend/statistics/HypothesisTest.cpp:328
 #, kde-format
 msgid "The process is unstable (non-random)"
-msgstr ""
+msgstr "العملية غير مستقرة (غير عشوائية)"
 
 #: src/backend/statistics/HypothesisTest.cpp:392
-#, fuzzy, kde-format
-#| msgid "Sample Quantiles"
+#, kde-format
 msgid "One-Sample t-Test"
-msgstr "الكمّيَات العيّنة"
+msgstr "اختبار t لعينة واحدة"
 
 #: src/backend/statistics/HypothesisTest.cpp:394
 #, kde-format
 msgid "Independent Two-Sample t-Test"
-msgstr ""
+msgstr "اختبار t لعينتين مستقلتين"
 
 #: src/backend/statistics/HypothesisTest.cpp:396
 #, kde-format
 msgid "Paired Two-Sample t-Test"
-msgstr ""
+msgstr "اختبار t لعينتين مزدوجتين"
 
 #: src/backend/statistics/HypothesisTest.cpp:398
 #, kde-format
 msgid "Mann-Whitney U Test"
-msgstr ""
+msgstr "اختبار مان-ويتني يو"
 
 #: src/backend/statistics/HypothesisTest.cpp:400
 #, kde-format
 msgid "Welch t-Test"
-msgstr ""
+msgstr "اختبار t لـفيلش"
 
 #: src/backend/statistics/HypothesisTest.cpp:402
 #, kde-format
 msgid "Wilcoxon Signed Rank Test"
-msgstr ""
+msgstr "اختبار رتب ويلكوكسون الموقعة"
 
 #: src/backend/statistics/HypothesisTest.cpp:404
 #, kde-format
 msgid "One-Way ANOVA Test"
-msgstr ""
+msgstr "اختبار تحليل التباين الأحادي (ANOVA)"
 
 #: src/backend/statistics/HypothesisTest.cpp:406
 #, kde-format
 msgid "Kruskal-Wallis Test"
-msgstr ""
+msgstr "اختبار كروسكال-واليس"
 
 #: src/backend/statistics/HypothesisTest.cpp:408
 #, kde-format
 msgid "Log-Rank Test"
-msgstr ""
+msgstr "اختبار لوغ-رانك"
 
 #: src/backend/statistics/HypothesisTest.cpp:410
 #, kde-format
 msgid "Friedman Test"
-msgstr ""
+msgstr "اختبار فريدمان"
 
 #: src/backend/statistics/HypothesisTest.cpp:412
 #, kde-format
 msgid "Chi-Square Independence Test"
-msgstr ""
+msgstr "اختبار استقلالية كاي تربيع"
 
 #: src/backend/statistics/HypothesisTest.cpp:414
-#, fuzzy, kde-format
-#| msgid "Goodness of fit"
+#, kde-format
 msgid "Chi-Square Goodness of Fit Test"
-msgstr "جودة الملاءمة"
+msgstr "اختبار مطابقة جودة كاي تربيع"
 
 #: src/backend/statistics/HypothesisTest.cpp:416
 #, kde-format
 msgid "One-Way ANOVA with Repeated Measures Test"
-msgstr ""
+msgstr "اختبار تحليل التباين الأحادي (ANOVA) بقياسات متكررة"
 
 #: src/backend/statistics/HypothesisTest.cpp:418
 #, kde-format
 msgid "Mann-Kendall Test"
-msgstr ""
+msgstr "اختبار مان-كيندال"
 
 #: src/backend/statistics/HypothesisTest.cpp:420
 #, kde-format
 msgid "Wald-Wolfowitz Runs Test"
-msgstr ""
+msgstr "اختبار السلاسل لوالد-وولفويتز"
 
 #: src/backend/statistics/HypothesisTest.cpp:422
 #, kde-format
 msgid "Ramirez-Runger Runs Test"
-msgstr ""
+msgstr "اختبار السلاسل لراميريز-رونجر"
 
 #: src/backend/statistics/HypothesisTest.cpp:597
 #, kde-format
 msgid "<b>Reject the null hypothesis.</b>"
-msgstr ""
+msgstr "<b>ارفض الفرضية الصفرية.</b>"
 
 #: src/backend/statistics/HypothesisTest.cpp:601
 #, kde-format
 msgid "<b>Fail to reject the null hypothesis.</b>"
-msgstr ""
+msgstr "<b>فشل في رفض الفرضية الصفرية.</b>"
 
 #: src/backend/statistics/HypothesisTest.cpp:605
 #, kde-format
 msgid "N/A"
-msgstr ""
+msgstr "غير متاح"
 
 #: src/backend/statistics/HypothesisTest.cpp:609
-#, fuzzy, kde-format
-#| msgid "Device not available."
+#, kde-format
 msgid "Test result is not available."
-msgstr "الجهاز غير متاح."
+msgstr "نتيجة الاختبار غير متاحة."
 
 #: src/backend/statistics/HypothesisTest.cpp:613
 #, kde-format
 msgid "Two columns are required for this test."
-msgstr ""
+msgstr "مطلوب عمودان لهذا الاختبار."
 
 #: src/backend/statistics/HypothesisTest.cpp:617
 #, kde-format
 msgid "At least two columns are required."
-msgstr ""
+msgstr "مطلوب عمودان على الأقل."
 
 #: src/backend/statistics/HypothesisTest.cpp:621
 #, kde-format
 msgid "Column '%1' requires at least %2 samples."
-msgstr ""
+msgstr "العمود '%1' يتطلب %2 عينة على الأقل."
 
 #: src/backend/statistics/HypothesisTest.cpp:625
 #, kde-format
 msgid "The size of each sample must be equal."
-msgstr ""
+msgstr "يجب أن يكون حجم كل عينة متساويًا."
 
 #: src/backend/statistics/HypothesisTest.cpp:629
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:82
-#, fuzzy, kde-format
-#| msgid "StandardDeviation"
+#, kde-format
 msgid "Standard Deviation"
 msgstr "الانحراف المعياري"
 
 #: src/backend/statistics/HypothesisTest.cpp:644
 #, kde-format
 msgid "Null Hypothesis"
-msgstr ""
+msgstr "الفرضية الصفرية"
 
 #: src/backend/statistics/HypothesisTest.cpp:645
 #, kde-format
 msgid "Alternate Hypothesis"
-msgstr ""
+msgstr "الفرضية البديلة"
 
 #: src/backend/statistics/HypothesisTest.cpp:647
-#, fuzzy, kde-format
-#| msgid "t Statistic"
+#, kde-format
 msgid "Descriptive Statistics"
-msgstr "إحصائية t"
+msgstr "إحصاءات وصفية"
 
 #: src/backend/statistics/HypothesisTest.cpp:648
-#, fuzzy, kde-format
-#| msgid "t Statistic"
+#, kde-format
 msgid "Test Statistics"
-msgstr "إحصائية t"
+msgstr "إحصاءات الاختبار"
 
 #: src/backend/statistics/HypothesisTest.cpp:648
 #, kde-format
 msgid "Significance Level"
-msgstr ""
+msgstr "مستوى الدلالة"
 
 #: src/backend/statistics/HypothesisTest.cpp:649
-#, fuzzy, kde-format
-#| msgid "Value"
+#, kde-format
 msgid "p-Value"
-msgstr "القيمة"
+msgstr "قيمة الاحتمالية"
 
 #: src/backend/statistics/HypothesisTest.cpp:652
-#, fuzzy, kde-format
-#| msgid "Degrees of Freedom"
+#, kde-format
 msgid "Degrees of Freedom Between Groups"
-msgstr "درجات الحرية"
+msgstr "درجات الحرية بين المجموعات"
 
 #: src/backend/statistics/HypothesisTest.cpp:653
-#, fuzzy, kde-format
-#| msgid "Degrees of Freedom"
+#, kde-format
 msgid "Degrees of Freedom Within Groups"
-msgstr "درجات الحرية"
+msgstr "درجات الحرية داخل المجموعات"
 
 #: src/backend/statistics/HypothesisTest.cpp:655
-#, fuzzy, kde-format
-#| msgid "Degrees of Freedom"
+#, kde-format
 msgid "Degrees of Freedom Treatment"
-msgstr "درجات الحرية"
+msgstr "درجات حرية المعالجة"
 
 #: src/backend/statistics/HypothesisTest.cpp:656
-#, fuzzy, kde-format
-#| msgid "Degrees of Freedom"
+#, kde-format
 msgid "Degrees of Freedom Residuals"
-msgstr "درجات الحرية"
+msgstr "درجات حرية البواقي"
 
 #. i18n: ectx: property (text), item, widget (QTableWidget, twLog)
 #: src/backend/statistics/HypothesisTest.cpp:659
@@ -8538,299 +8478,272 @@ msgid "Degrees of Freedom"
 msgstr "درجات الحرية"
 
 #: src/backend/statistics/HypothesisTest.cpp:659
-#, fuzzy, kde-format
-#| msgid "Degrees of Freedom"
+#, kde-format
 msgid "Effective Degrees of Freedom"
-msgstr "درجات الحرية"
+msgstr "درجات الحرية الفعالة"
 
 #: src/backend/statistics/HypothesisTest.cpp:666
 #: src/backend/statistics/HypothesisTest.cpp:670
 #: src/backend/statistics/HypothesisTest.cpp:673
 #: src/backend/statistics/HypothesisTest.cpp:675
-#, fuzzy, kde-format
-#| msgid "Value"
+#, kde-format
 msgid "t-Value"
-msgstr "القيمة"
+msgstr "قيمة ت"
 
 #: src/backend/statistics/HypothesisTest.cpp:666
-#, fuzzy, kde-format
-#| msgid "Test"
+#, kde-format
 msgid "Test Mean"
-msgstr "اختبر"
+msgstr "متوسط الاختبار"
 
 #: src/backend/statistics/HypothesisTest.cpp:667
 #: src/backend/statistics/HypothesisTest.cpp:671
 #: src/backend/statistics/HypothesisTest.cpp:673
 #: src/backend/statistics/HypothesisTest.cpp:675
-#, fuzzy, kde-format
-#| msgid "Difference"
+#, kde-format
 msgid "Mean Difference"
-msgstr "فرق"
+msgstr "متوسط الفرق"
 
 #: src/backend/statistics/HypothesisTest.cpp:670
-#, fuzzy, kde-format
-#| msgid "Variance"
+#, kde-format
 msgid "Pooled Variance"
-msgstr "تباين"
+msgstr "التباين المجمع"
 
 #: src/backend/statistics/HypothesisTest.cpp:671
 #: src/backend/statistics/HypothesisTest.cpp:676
 #, kde-format
 msgid "Mean Difference Standard Error"
-msgstr ""
+msgstr "الخطأ المعياري لمتوسط الفرق"
 
 #: src/backend/statistics/HypothesisTest.cpp:678
 #: src/backend/statistics/HypothesisTest.cpp:684
-#, fuzzy, kde-format
-#| msgid "Statistics"
+#, kde-format
 msgid "F-Statistic"
-msgstr "الإحصائيّات"
+msgstr "إحصائية ف"
 
 #: src/backend/statistics/HypothesisTest.cpp:678
-#, fuzzy, kde-format
-#| msgid "Sum of squared residuals"
+#, kde-format
 msgid "Sum of Squares Between Groups"
-msgstr "مجموع المربعات المتبقية"
+msgstr "مجموع المربعات بين المجموعات"
 
 #: src/backend/statistics/HypothesisTest.cpp:679
-#, fuzzy, kde-format
-#| msgid "Sum of squared residuals"
+#, kde-format
 msgid "Sum of Squares Within Groups"
-msgstr "مجموع المربعات المتبقية"
+msgstr "مجموع المربعات داخل المجموعات"
 
 #: src/backend/statistics/HypothesisTest.cpp:680
 #, kde-format
 msgid "Mean Squares Between Groups"
-msgstr ""
+msgstr "متوسط المربعات بين المجموعات"
 
 #: src/backend/statistics/HypothesisTest.cpp:681
 #, kde-format
 msgid "Mean Squares Within Groups"
-msgstr ""
+msgstr "متوسط المربعات داخل المجموعات"
 
 #: src/backend/statistics/HypothesisTest.cpp:684
-#, fuzzy, kde-format
-#| msgid "Sum of squared residuals"
+#, kde-format
 msgid "Sum of Squares Treatment"
-msgstr "مجموع المربعات المتبقية"
+msgstr "مجموع مربعات المعالجة"
 
 #: src/backend/statistics/HypothesisTest.cpp:685
-#, fuzzy, kde-format
-#| msgid "Sum of squared residuals"
+#, kde-format
 msgid "Sum of Squares Residuals"
-msgstr "مجموع المربعات المتبقية"
+msgstr "مجموع مربعات البواقي"
 
 #: src/backend/statistics/HypothesisTest.cpp:686
 #, kde-format
 msgid "Sum of Squares Within Subjects"
-msgstr ""
+msgstr "مجموع مربعات داخل الأشخاص"
 
 #: src/backend/statistics/HypothesisTest.cpp:687
 #, kde-format
 msgid "Mean Squares Treatment"
-msgstr ""
+msgstr "متوسط مربعات المعالجة"
 
 #: src/backend/statistics/HypothesisTest.cpp:687
-#, fuzzy, kde-format
-#| msgid "Sum of squared residuals"
+#, kde-format
 msgid "Mean Squares Residuals"
-msgstr "مجموع المربعات المتبقية"
+msgstr "متوسط مربعات البواقي"
 
 #: src/backend/statistics/HypothesisTest.cpp:689
-#, fuzzy, kde-format
-#| msgid "Up"
+#, kde-format
 msgid "U"
-msgstr "أعلى"
+msgstr "يو"
 
 #: src/backend/statistics/HypothesisTest.cpp:689
 #: src/backend/statistics/HypothesisTest.cpp:693
 #: src/backend/statistics/HypothesisTest.cpp:713
 #: src/backend/statistics/HypothesisTest.cpp:716
-#, fuzzy, kde-format
-#| msgid "Value"
+#, kde-format
 msgid "z-Value"
-msgstr "القيمة"
+msgstr "قيمة زد"
 
 #: src/backend/statistics/HypothesisTest.cpp:690
 #, kde-format
 msgid "Rank Sum 1"
-msgstr ""
+msgstr "مجموع الرتب 1"
 
 #: src/backend/statistics/HypothesisTest.cpp:690
-#, fuzzy, kde-format
-#| msgid "Mean = 0"
+#, kde-format
 msgid "Mean Rank 1"
-msgstr "المعدل = 0"
+msgstr "متوسط الرتبة 1"
 
 #: src/backend/statistics/HypothesisTest.cpp:691
 #, kde-format
 msgid "Rank Sum 2"
-msgstr ""
+msgstr "مجموع الرتب 2"
 
 #: src/backend/statistics/HypothesisTest.cpp:691
-#, fuzzy, kde-format
-#| msgid "Mean = 0"
+#, kde-format
 msgid "Mean Rank 2"
-msgstr "المعدل = 0"
+msgstr "متوسط الرتبة 2"
 
 #: src/backend/statistics/HypothesisTest.cpp:693
 #, kde-format
 msgid "W"
-msgstr ""
+msgstr "دبليو"
 
 #: src/backend/statistics/HypothesisTest.cpp:694
 #, kde-format
 msgid "Positive Rank Sum"
-msgstr ""
+msgstr "مجموع الرتب الموجبة"
 
 #: src/backend/statistics/HypothesisTest.cpp:694
-#, fuzzy, kde-format
-#| msgid "Positive Lookahead"
+#, kde-format
 msgid "Positive Rank Mean"
-msgstr "تطلع إيجابي"
+msgstr "متوسط الرتب الموجبة"
 
 #: src/backend/statistics/HypothesisTest.cpp:695
 #, kde-format
 msgid "Positive Rank Count"
-msgstr ""
+msgstr "عد الرتب الموجبة"
 
 #: src/backend/statistics/HypothesisTest.cpp:695
-#, fuzzy, kde-format
-#| msgid "Negative Binomial"
+#, kde-format
 msgid "Negative Rank Sum"
-msgstr "ثنائي سالب"
+msgstr "مجموع الرتب السالبة"
 
 #: src/backend/statistics/HypothesisTest.cpp:696
-#, fuzzy, kde-format
-#| msgid "Negative lookahead"
+#, kde-format
 msgid "Negative Rank Mean"
-msgstr "تطلع سلبي"
+msgstr "متوسط الرتب السالبة"
 
 #: src/backend/statistics/HypothesisTest.cpp:696
-#, fuzzy, kde-format
-#| msgid "Nonnegative square root"
+#, kde-format
 msgid "Negative Rank Count"
-msgstr "الجذر التربيعي غير السالب"
+msgstr "عد الرتب السالبة"
 
 #: src/backend/statistics/HypothesisTest.cpp:697
-#, fuzzy, kde-format
-#| msgid "Bin Count:"
+#, kde-format
 msgid "Tie Count"
-msgstr "عدد السلال:"
+msgstr "عد التعادل"
 
 #: src/backend/statistics/HypothesisTest.cpp:699
 #: src/backend/statistics/HypothesisTest.cpp:707
 #, kde-format
 msgid "H"
-msgstr ""
+msgstr "إتش"
 
 #: src/backend/statistics/HypothesisTest.cpp:701
-#, fuzzy, kde-format
-#| msgid "Qt"
+#, kde-format
 msgid "Q"
-msgstr "كيو تي"
+msgstr "كيو"
 
 #: src/backend/statistics/HypothesisTest.cpp:703
 #: src/backend/statistics/HypothesisTest.cpp:705
 #, kde-format
 msgid "Chi2"
-msgstr ""
+msgstr "كاي2"
 
 #: src/backend/statistics/HypothesisTest.cpp:707
-#, fuzzy, kde-format
-#| msgid "Sheet count: %1"
+#, kde-format
 msgid "Event Count 1"
-msgstr "عدد الأوراق: %1"
+msgstr "عد الحدث 1"
 
 #: src/backend/statistics/HypothesisTest.cpp:708
 #, kde-format
 msgid "Censored Count 1"
-msgstr ""
+msgstr "عد المراقبة 1"
 
 #: src/backend/statistics/HypothesisTest.cpp:708
 #, kde-format
 msgid "Total Count 1"
-msgstr ""
+msgstr "العد الكلي 1"
 
 #: src/backend/statistics/HypothesisTest.cpp:709
-#, fuzzy, kde-format
-#| msgid "Set Column As"
+#, kde-format
 msgid "Event Count 2"
-msgstr "اضبط العمود بصفة"
+msgstr "عد الحدث 2"
 
 #: src/backend/statistics/HypothesisTest.cpp:709
 #, kde-format
 msgid "Censored Count 2"
-msgstr ""
+msgstr "عد المراقبة 2"
 
 #: src/backend/statistics/HypothesisTest.cpp:710
 #, kde-format
 msgid "Total Count 2"
-msgstr ""
+msgstr "العد الكلي 2"
 
 #: src/backend/statistics/HypothesisTest.cpp:712
 #, kde-format
 msgid "S"
-msgstr ""
+msgstr "S"
 
 #: src/backend/statistics/HypothesisTest.cpp:712
 #, kde-format
 msgid "Kendall's Tau"
-msgstr ""
+msgstr "تاو كيندال"
 
 #: src/backend/statistics/HypothesisTest.cpp:713
 #, kde-format
 msgid "Sen's Slope"
-msgstr ""
+msgstr "منحدر سين"
 
 #: src/backend/statistics/HypothesisTest.cpp:714
 #: src/backend/statistics/HypothesisTest.cpp:717
-#, fuzzy, kde-format
-#| msgid "Sample Size:"
+#, kde-format
 msgid "Sample Size"
-msgstr "حجم العينة:"
+msgstr "حجم العينة"
 
 #: src/backend/statistics/HypothesisTest.cpp:716
-#, fuzzy, kde-format
-#| msgid "Number of points:"
+#, kde-format
 msgid "Number of Runs"
-msgstr "عدد النقاط:"
+msgstr "عدد السلاسل"
 
 #: src/backend/statistics/HypothesisTest.cpp:720
 #, kde-format
 msgid "Stability Ratio"
-msgstr ""
+msgstr "نسبة الاستقرار"
 
 #: src/backend/statistics/HypothesisTest.cpp:720
 #, kde-format
 msgid "Average Successive Difference"
-msgstr ""
+msgstr "متوسط الفرق المتعاقب"
 
 #: src/backend/statistics/HypothesisTest.cpp:723
-#, fuzzy, kde-format
-#| msgid "Statistical Plots"
+#, kde-format
 msgid "Statistical Conclusion"
-msgstr "رسوم بيانية إحصائية"
+msgstr "الاستنتاج الإحصائي"
 
 #: src/backend/statistics/HypothesisTest.cpp:735
-#, fuzzy, kde-format
-#| msgid "No variable selected."
+#, kde-format
 msgid "No variable columns provided."
-msgstr "لم تختر متغيرًا."
+msgstr "لم تقدم أعمدة متغيرة."
 
 #: src/backend/statistics/HypothesisTest.cpp:1025
 #, kde-format
 msgid ""
 "At the significance level %1, the population mean is significantly different "
 "from %2. %3"
-msgstr ""
+msgstr "عند مستوى الدلالة %1، يختلف متوسط المجتمع اختلافًا كبيرًا عن %2. %3"
 
 #: src/backend/statistics/HypothesisTest.cpp:1030
 #, kde-format
 msgid ""
 "At the significance level %1, the population mean is not significantly "
 "different from %2. %3"
-msgstr ""
+msgstr "عند مستوى الدلالة %1، لا يختلف متوسط المجتمع اختلافًا كبيرًا عن %2. %3"
 
 #: src/backend/statistics/HypothesisTest.cpp:1115
 #: src/backend/statistics/HypothesisTest.cpp:1183
@@ -8838,7 +8751,7 @@ msgstr ""
 msgid ""
 "At the significance level %1, the population means are significantly "
 "different. %2"
-msgstr ""
+msgstr "عند مستوى الدلالة %1، تختلف متوسطات المجتمع اختلافًا كبيرًا. %2"
 
 #: src/backend/statistics/HypothesisTest.cpp:1118
 #: src/backend/statistics/HypothesisTest.cpp:1186
@@ -8846,7 +8759,7 @@ msgstr ""
 msgid ""
 "At the significance level %1, the population means are not significantly "
 "different. %2"
-msgstr ""
+msgstr "عند مستوى الدلالة %1، لا تختلف متوسطات المجتمع اختلافًا كبيرًا. %2"
 
 #: src/backend/statistics/HypothesisTest.cpp:1237
 #: src/backend/statistics/HypothesisTest.cpp:1298
@@ -8855,6 +8768,7 @@ msgid ""
 "At the significance level %1, at least one group mean is significantly "
 "different. %2"
 msgstr ""
+"عند مستوى الدلالة %1، يختلف متوسط مجموعة واحدة على الأقل اختلافًا كبيرًا. %2"
 
 #: src/backend/statistics/HypothesisTest.cpp:1239
 #: src/backend/statistics/HypothesisTest.cpp:1300
@@ -8862,7 +8776,7 @@ msgstr ""
 msgid ""
 "At the significance level %1, no significant difference between group means. "
 "%2"
-msgstr ""
+msgstr "عند مستوى الدلالة %1، لا يوجد فرق كبير بين متوسطات المجموعات. %2"
 
 #: src/backend/statistics/HypothesisTest.cpp:1357
 #: src/backend/statistics/HypothesisTest.cpp:1415
@@ -8872,6 +8786,7 @@ msgid ""
 "At the significance level %1, at least one group distribution is "
 "significantly different. %2"
 msgstr ""
+"عند مستوى الدلالة %1، يختلف توزيع مجموعة واحدة على الأقل اختلافًا كبيرًا. %2"
 
 #: src/backend/statistics/HypothesisTest.cpp:1360
 #: src/backend/statistics/HypothesisTest.cpp:1418
@@ -8880,26 +8795,26 @@ msgstr ""
 msgid ""
 "At the significance level %1, no significant difference between group "
 "distributions. %2"
-msgstr ""
+msgstr "عند مستوى الدلالة %1، لا يوجد فرق كبير بين توزيعات المجموعات. %2"
 
 #: src/backend/statistics/HypothesisTest.cpp:1537
 #, kde-format
 msgid ""
 "At the significance level %1, at least one group is significantly different. "
 "%2"
-msgstr ""
+msgstr "عند مستوى الدلالة %1، تختلف مجموعة واحدة على الأقل اختلافًا كبيرًا. %2"
 
 #: src/backend/statistics/HypothesisTest.cpp:1539
 #, kde-format
 msgid ""
 "At the significance level %1, no significant difference between groups. %2"
-msgstr ""
+msgstr "عند مستوى الدلالة %1، لا يوجد فرق كبير بين المجموعات. %2"
 
 #: src/backend/statistics/HypothesisTest.cpp:1565
 #: src/backend/statistics/HypothesisTest.cpp:1632
 #, kde-format
 msgid "Column '%1' must be of integer type."
-msgstr ""
+msgstr "يجب أن يكون العمود '%1' من نوع العدد الصحيح."
 
 #: src/backend/statistics/HypothesisTest.cpp:1603
 #, kde-format
@@ -8907,89 +8822,90 @@ msgid ""
 "At the significance level %1, the observed frequencies do not follow the "
 "expected frequency distribution. %2"
 msgstr ""
+"عند مستوى الدلالة %1، لا تتبع الترددات المرصودة توزيع التردد المتوقع. %2"
 
 #: src/backend/statistics/HypothesisTest.cpp:1607
 #, kde-format
 msgid ""
 "At the significance level %1, the observed frequencies follow the expected "
 "frequency distribution. %2"
-msgstr ""
+msgstr "عند مستوى الدلالة %1، تتبع الترددات المرصودة توزيع التردد المتوقع. %2"
 
 #: src/backend/statistics/HypothesisTest.cpp:1652
 #, kde-format
 msgid "The size of each column in the contingency table must be equal."
-msgstr ""
+msgstr "يجب أن يكون حجم كل عمود في جدول الطوارئ متساويًا."
 
 #: src/backend/statistics/HypothesisTest.cpp:1668
 #, kde-format
 msgid ""
 "At the significance level %1, both categorical variables are dependent. %2"
-msgstr ""
+msgstr "عند مستوى الدلالة %1، كلا المتغيرين الفئويين معتمدان. %2"
 
 #: src/backend/statistics/HypothesisTest.cpp:1670
 #, kde-format
 msgid ""
 "At the significance level %1, both categorical variables are independent. %2"
-msgstr ""
+msgstr "عند مستوى الدلالة %1، كلا المتغيرين الفئويين مستقلان. %2"
 
 #: src/backend/statistics/HypothesisTest.cpp:1688
 #, kde-format
 msgid "Three columns are required."
-msgstr ""
+msgstr "مطلوب ثلاثة أعمدة."
 
 #: src/backend/statistics/HypothesisTest.cpp:1697
 #, kde-format
 msgid "Status column should be of integer type."
-msgstr ""
+msgstr "يجب أن يكون عمود الحالة من نوع العدد الصحيح."
 
 #: src/backend/statistics/HypothesisTest.cpp:1702
 #, kde-format
 msgid "Group column should be of integer type."
-msgstr ""
+msgstr "يجب أن يكون عمود المجموعة من نوع العدد الصحيح."
 
 #: src/backend/statistics/HypothesisTest.cpp:1707
 #, kde-format
 msgid "Time, Status and Group columns should have equal size."
-msgstr ""
+msgstr "يجب أن تكون أعمدة الوقت والحالة والمجموعة ذات حجم متساوٍ."
 
 #: src/backend/statistics/HypothesisTest.cpp:1726
 #, kde-format
 msgid "Status column values must be either 0 or 1."
-msgstr ""
+msgstr "يجب أن تكون قيم عمود الحالة إما 0 أو 1."
 
 #: src/backend/statistics/HypothesisTest.cpp:1731
 #, kde-format
 msgid "Group column values must be either 0 or 1."
-msgstr ""
+msgstr "يجب أن تكون قيم عمود المجموعة إما 0 أو 1."
 
 #: src/backend/statistics/HypothesisTest.cpp:1747
 #, kde-format
 msgid "Time, Status and Group columns should have equal number of values."
-msgstr ""
+msgstr "يجب أن يكون لأعمدة الوقت والحالة والمجموعة عدد متساوٍ من القيم."
 
 #: src/backend/statistics/HypothesisTest.cpp:1755
 #, kde-format
 msgid "Group 1 requires at least %1 samples."
-msgstr ""
+msgstr "المجموعة 1 تتطلب %1 عينة على الأقل."
 
 #: src/backend/statistics/HypothesisTest.cpp:1760
 #, kde-format
 msgid "Group 2 requires at least %1 samples."
-msgstr ""
+msgstr "المجموعة 2 تتطلب %1 عينة على الأقل."
 
 #: src/backend/statistics/HypothesisTest.cpp:1770
 #, kde-format
 msgid ""
 "At the significance level %1, the survival curves are significantly "
 "different. %2"
-msgstr ""
+msgstr "عند مستوى الدلالة %1، تختلف منحنيات البقاء اختلافًا كبيرًا. %2"
 
 #: src/backend/statistics/HypothesisTest.cpp:1773
 #, kde-format
 msgid ""
 "At the significance level %1, no significant difference between survival "
 "curves. %2"
-msgstr ""
+msgstr "عند مستوى الدلالة %1، لا يوجد فرق كبير بين منحنيات البقاء. %2"
 
 #: src/backend/statistics/HypothesisTest.cpp:1813
 #, kde-format
@@ -8997,31 +8913,33 @@ msgid ""
 "At the significance level %1, there is a significant monotonic trend in the "
 "data. %2"
 msgstr ""
+"عند مستوى الدلالة %1، يوجد اتجاه أحادي متواصل ذو دلالة إحصائية في البيانات. "
+"%2"
 
 #: src/backend/statistics/HypothesisTest.cpp:1815
 #, kde-format
 msgid ""
 "At the significance level %1, there is a significant positive monotonic "
 "trend. %2"
-msgstr ""
+msgstr "عند مستوى الدلالة %1، يوجد اتجاه أحادي إيجابي ذو دلالة إحصائية. %2"
 
 #: src/backend/statistics/HypothesisTest.cpp:1817
 #, kde-format
 msgid ""
 "At the significance level %1, there is a significant negative monotonic "
 "trend. %2"
-msgstr ""
+msgstr "عند مستوى الدلالة %1، يوجد اتجاه أحادي سلبي ذو دلالة إحصائية. %2"
 
 #: src/backend/statistics/HypothesisTest.cpp:1819
 #, kde-format
 msgid ""
 "At the significance level %1, no significant monotonic trend detected. %2"
-msgstr ""
+msgstr "عند مستوى الدلالة %1، لم يُكشف عن أي اتجاه أحادي هام. %2"
 
 #: src/backend/statistics/HypothesisTest.cpp:1855
 #, kde-format
 msgid "At the significance level %1, the data are not randomly distributed. %2"
-msgstr ""
+msgstr "عند مستوى الدلالة %1، البيانات ليست موزعة عشوائيًا. %2"
 
 #: src/backend/statistics/HypothesisTest.cpp:1857
 #, kde-format
@@ -9029,6 +8947,7 @@ msgid ""
 "At the significance level %1, the data show clustering or trend (too few "
 "runs). %2"
 msgstr ""
+"عند مستوى الدلالة %1، تُظهر البيانات تكتلًا أو اتجاهًا (عدد سلاسل قليل جدًا). %2"
 
 #: src/backend/statistics/HypothesisTest.cpp:1860
 #, kde-format
@@ -9036,39 +8955,41 @@ msgid ""
 "At the significance level %1, the data show oscillation or over-control (too "
 "many runs). %2"
 msgstr ""
+"عند مستوى الدلالة %1، تُظهر البيانات تذبذبًا أو تحكمًا مفرطًا (عدد سلاسل كبير "
+"جدًا). %2"
 
 #: src/backend/statistics/HypothesisTest.cpp:1862
 #, kde-format
 msgid ""
 "At the significance level %1, the data appear to be randomly distributed. %2"
-msgstr ""
+msgstr "عند مستوى الدلالة %1، تبدو البيانات موزعة عشوائيًا. %2"
 
 #: src/backend/statistics/HypothesisTest.cpp:1896
 #, kde-format
 msgid ""
 "At the significance level %1, the process is unstable (non-homogeneous). %2"
-msgstr ""
+msgstr "عند مستوى الدلالة %1، العملية غير مستقرة (غير متجانسة). %2"
 
 #: src/backend/statistics/HypothesisTest.cpp:1898
 #, kde-format
 msgid ""
 "At the significance level %1, the process shows oscillation or over-control. "
 "%2"
-msgstr ""
+msgstr "عند مستوى الدلالة %1، تُظهر العملية تذبذبًا أو تحكمًا مفرطًا. %2"
 
 #: src/backend/statistics/HypothesisTest.cpp:1900
 #, kde-format
 msgid ""
 "At the significance level %1, the process shows clustering, shifting, or "
 "trends. %2"
-msgstr ""
+msgstr "عند مستوى الدلالة %1، تُظهر العملية تكتلًا أو انزياحًا أو اتجاهات. %2"
 
 #: src/backend/statistics/HypothesisTest.cpp:1902
 #, kde-format
 msgid ""
 "At the significance level %1, the process appears to be stable "
 "(homogeneous). %2"
-msgstr ""
+msgstr "عند مستوى الدلالة %1، تبدو العملية مستقرة (متجانسة). %2"
 
 #: src/backend/statistics/HypothesisTest.cpp:1996
 #: src/frontend/dockwidgets/XYEquationCurveDock.cpp:153
@@ -9077,24 +8998,22 @@ msgid "Parametric"
 msgstr "بارامتري"
 
 #: src/backend/statistics/HypothesisTest.cpp:2026
-#, fuzzy, kde-format
-#| msgid "Parametric"
+#, kde-format
 msgid "Non-Parametric"
-msgstr "بارامتري"
+msgstr "لا بارامتري"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:102
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:871
-#, fuzzy, kde-format
-#| msgid "Results:"
+#, kde-format
 msgid "Result"
-msgstr "النّتائج:"
+msgstr "النتيجة"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:111
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:146
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:171
 #, kde-format
 msgid "Trend"
-msgstr ""
+msgstr "الاتجاه"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:117
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:153
@@ -9104,7 +9023,7 @@ msgstr ""
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:727
 #, kde-format
 msgid "Seasonal"
-msgstr ""
+msgstr "موسمية"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:123
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:160
@@ -9112,7 +9031,7 @@ msgstr ""
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:753
 #, kde-format
 msgid "Residual"
-msgstr ""
+msgstr "الباقي"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:128
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:876
@@ -9125,34 +9044,29 @@ msgstr "ورقة العمل"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:139
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:167
-#, fuzzy, kde-format
-#| msgid "Original Size"
+#, kde-format
 msgid "Original"
-msgstr "الحجم الأصليّ"
+msgstr "الأصلي"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:143
-#, fuzzy, kde-format
-#| msgid "Original Image"
+#, kde-format
 msgid "Original Data"
-msgstr "الصورة الأصلية"
+msgstr "البيانات الأصلية"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:149
-#, fuzzy, kde-format
-#| msgid "Components:"
+#, kde-format
 msgid "Trend Component"
-msgstr "المكوِّنات:"
+msgstr "مكوِّن الاتجاه"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:156
-#, fuzzy, kde-format
-#| msgid "Components:"
+#, kde-format
 msgid "Seasonal Component"
-msgstr "المكوِّنات:"
+msgstr "مكوِّن موسمي"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:163
-#, fuzzy, kde-format
-#| msgid "Residual mean square"
+#, kde-format
 msgid "Residual Component"
-msgstr "متوسط مربع البواقي"
+msgstr "مكوِّن الباقي"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:281
 #: src/backend/worksheet/plots/cartesian/XYCurve.cpp:543
@@ -9167,193 +9081,174 @@ msgid "%1: y-data source changed"
 msgstr "%1: غيِّر مصدر بيانات ص"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:305
-#, fuzzy, kde-format
-#| msgid "%1: set author"
+#, kde-format
 msgid "%1: set method"
-msgstr "‏%1: اضبط المؤلف"
+msgstr "‏%1: اضبط الطريقة"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:313
-#, fuzzy, kde-format
-#| msgid "%1: set error bar size"
+#, kde-format
 msgid "%1: set period for STL"
-msgstr "‏%1: اضبط حجم شريط الخطأ"
+msgstr "‏%1: اضبط الفترة لـ STL"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:319
-#, fuzzy, kde-format
-#| msgid "%1: set whiskers range parameter"
+#, kde-format
 msgid "%1: set robust parameter for STL"
-msgstr "%1: اضبط معامل نطاق الشعيرات"
+msgstr "%1: اضبط معامل المتانة لـ STL"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:325
-#, fuzzy, kde-format
-#| msgid "%1: set axis scaling factor"
+#, kde-format
 msgid "%1: set seasonal length for STL"
-msgstr "%1: اضبط عامل قياس المحور"
+msgstr "%1: اضبط الطول الموسمي لـ STL"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:331
-#, fuzzy, kde-format
-#| msgid "%1: set text font"
+#, kde-format
 msgid "%1: set trend length for STL"
-msgstr "%1: اضبط خط النص"
+msgstr "%1: اضبط طول الاتجاه لـ STL"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:337
 #, kde-format
 msgid "%1: set trend auto-length for STL"
-msgstr ""
+msgstr "%1: اضبط طول الاتجاه الآلي لـ STL"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:343
-#, fuzzy, kde-format
-#| msgid "%1: set major ticks length"
+#, kde-format
 msgid "%1: set low pass length for STL"
-msgstr "%1: اضبط طول علامات التدريج الرئيسة"
+msgstr "%1: اضبط طول التمرير المنخفض لـ STL"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:349
-#, fuzzy, kde-format
-#| msgid "%1: set labels datetime format"
+#, kde-format
 msgid "%1: set low pass auto-length for STL"
-msgstr "%1: اضبط تنسيق التاريخ والوقت لللصائق"
+msgstr "%1: اضبط طول التمرير المنخفض الآلي لـ STL"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:355
 #, kde-format
 msgid "%1: set seasonal degree for STL"
-msgstr ""
+msgstr "%1: اضبط الدرجة الموسمية لـ STL"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:361
 #, kde-format
 msgid "%1: set trend degree for STL"
-msgstr ""
+msgstr "%1: اضبط درجة الاتجاه لـ STL"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:367
-#, fuzzy, kde-format
-#| msgid "%1: set labels datetime format"
+#, kde-format
 msgid "%1: set low pass degree for STL"
-msgstr "%1: اضبط تنسيق التاريخ والوقت لللصائق"
+msgstr "%1: اضبط درجة التمرير المنخفض لـ STL"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:373
-#, fuzzy, kde-format
-#| msgid "%1: set heatmap format"
+#, kde-format
 msgid "%1: set seasonal jump for STL"
-msgstr "‏%1: اضبط تنسيق الخريطة الحرارية"
+msgstr "‏%1: اضبط القفز الموسمي لـ STL"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:379
-#, fuzzy, kde-format
-#| msgid "%1: set heatmap format"
+#, kde-format
 msgid "%1: set seasonal auto-jump for STL"
-msgstr "‏%1: اضبط تنسيق الخريطة الحرارية"
+msgstr "‏%1: اضبط القفز الموسمي الآلي لـ STL"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:385
-#, fuzzy, kde-format
-#| msgid "%1: set heatmap format"
+#, kde-format
 msgid "%1: set trend jump for STL"
-msgstr "‏%1: اضبط تنسيق الخريطة الحرارية"
+msgstr "‏%1: اضبط قفز الاتجاه لـ STL"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:391
-#, fuzzy, kde-format
-#| msgid "%1: set heatmap format"
+#, kde-format
 msgid "%1: set trend auto-jump for STL"
-msgstr "‏%1: اضبط تنسيق الخريطة الحرارية"
+msgstr "‏%1: اضبط قفز الاتجاه الآلي لـ STL"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:397
-#, fuzzy, kde-format
-#| msgid "%1: set labels format"
+#, kde-format
 msgid "%1: set low pass jump for STL"
-msgstr "%1: اضبط تنسيق اللصائق"
+msgstr "%1: اضبط قفز التمرير المنخفض لـ STL"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:403
 #, kde-format
 msgid "%1: set low pass auto-jump for STL"
-msgstr ""
+msgstr "%1: اضبط قفز التمرير المنخفض الآلي لـ STL"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:411
-#, fuzzy, kde-format
-#| msgid "%1: set labels format"
+#, kde-format
 msgid "%1: set periods for MSTL"
-msgstr "%1: اضبط تنسيق اللصائق"
+msgstr "%1: اضبط الفترات لـ MSTL"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:417
-#, fuzzy, kde-format
-#| msgid "%1: set heatmap format"
+#, kde-format
 msgid "%1: set Lambda for MSTL"
-msgstr "‏%1: اضبط تنسيق الخريطة الحرارية"
+msgstr "‏%1: اضبط لامدا لـ MSTL"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:423
-#, fuzzy, kde-format
-#| msgid "%1: set orientation"
+#, kde-format
 msgid "%1: set iterations for MSTL"
-msgstr "%1: اضبط الاتجاه"
+msgstr "%1: اضبط التكرارات لـ MSTL"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:502
-#, fuzzy, kde-format
-#| msgid "Not enough data provided."
+#, kde-format
 msgid "No valid data provided."
-msgstr "وفّر بيانات كافية."
+msgstr "لم يوفر بيانات صالحة."
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:527
 #, kde-format
 msgid "Seasonal Length must be odd and at least 3."
-msgstr ""
+msgstr "يجب أن يكون الطول الموسمي فرديًا و 3 على الأقل."
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:532
 #, kde-format
 msgid "Trend Length must be odd and at least 3."
-msgstr ""
+msgstr "يجب أن يكون طول الاتجاه فرديًا و 3 على الأقل."
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:537
 #, kde-format
 msgid "Low-Pass Length must be odd and at least 3."
-msgstr ""
+msgstr "يجب أن يكون طول التمرير المنخفض فرديًا و 3 على الأقل."
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:584
-#, fuzzy, kde-format
-#| msgid "Initialization failed: %1"
+#, kde-format
 msgid "STL decomposition failed: %1"
-msgstr "فشل التهيئة: %1"
+msgstr "فشل فكّ التعمية STL: %1"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:602
 #, kde-format
 msgid "No periods specified for MSTL."
-msgstr ""
+msgstr "لم تحدد فترات لـ MSTL."
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:608
 #, kde-format
 msgid "Periods must be at least 2."
-msgstr ""
+msgstr "يجب أن تكون الفترات 2 على الأقل."
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:612
 #, kde-format
 msgid "Time-series has less than two periods."
-msgstr ""
+msgstr "تسلسل زمني فيه أقل من فترتين."
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:618
-#, fuzzy, kde-format
-#| msgid "Iterations"
+#, kde-format
 msgid "Iterations must be > 0."
-msgstr "تكرارات"
+msgstr "يجب أن تكون التكرارات > 0."
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:623
 #, kde-format
 msgid "Lambda must be between 0 and 1."
-msgstr ""
+msgstr "يجب أن تكون لامدا بين 0 و 1."
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:633
 #, kde-format
 msgid "Box-Cox transformation requires strictly positive data."
-msgstr ""
+msgstr "يتطلب تحويل بوكس-كوكس بيانات موجبة صرفة."
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:652
 #, kde-format
 msgid "MSTL decomposition failed: %1"
-msgstr ""
+msgstr "فشل فكّ التعمية MSTL: %1"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:744
 #, kde-format
 msgid "Seasonal Component (Period: %1)"
-msgstr ""
+msgstr "مكوِّن موسمي (الفترة: %1)"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:745
 #, kde-format
 msgid "Seasonal, Period: %1"
-msgstr ""
+msgstr "موسمي، الفترة: %1"
 
 #: src/backend/worksheet/Background.cpp:218
 #, kde-format
@@ -9977,8 +9872,7 @@ msgid "%1: set whiskers cap size"
 msgstr "%1: اضبط حجم غطاء الشعيرات"
 
 #: src/backend/worksheet/plots/cartesian/BoxPlot.cpp:590
-#, fuzzy, kde-format
-#| msgid "%1: jitterring changed"
+#, kde-format
 msgid "%1: jittering changed"
 msgstr "%1: غيِّر الارتعاش"
 
@@ -10111,16 +10005,14 @@ msgstr "نطاق مرجعي"
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:479
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2506
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2528
-#, fuzzy, kde-format
-#| msgid "As Plot Area"
+#, kde-format
 msgid "Inset Plot Area"
-msgstr "كمنطقة مؤامرة"
+msgstr "منطقة الرسم المدرجة"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:480
-#, fuzzy, kde-format
-#| msgid "One Plot Area per Plot"
+#, kde-format
 msgid "Inset Plot Area with Data"
-msgstr "منطقة رسم واحدة لكل رسم"
+msgstr "منطقة الرسم المدرجة مع البيانات"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:499
 #: src/frontend/ActionsManager.cpp:891
@@ -10305,15 +10197,14 @@ msgstr "مخطط سلوك العملية"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:687
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2043
-#, fuzzy, kde-format
-#| msgid "Pareto Plot"
+#, kde-format
 msgid "Pareto Chart"
-msgstr "رسم باريتو"
+msgstr "مخطط باريتو"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:699
 #, kde-format
 msgid "Piecewise Linear"
-msgstr ""
+msgstr "خطي متعدد الأجزاء"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:707
 #, kde-format
@@ -10388,17 +10279,15 @@ msgid "Convolute/Deconvolute"
 msgstr "التف/فك الالتفاف"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:797
-#, fuzzy, kde-format
-#| msgid "Subtract Baseline"
+#, kde-format
 msgid "Correct Baseline"
-msgstr "اطرح خط الأساس"
+msgstr "صحح خط الأساس"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:801
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2243
-#, fuzzy, kde-format
-#| msgid "Simplification"
+#, kde-format
 msgid "Line Simplification"
-msgstr "تبسيط"
+msgstr "تبسيط الخط"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:829
 #, kde-format
@@ -10411,10 +10300,9 @@ msgid "No curves inside the plot area."
 msgstr "لا منحنيات داخل منطقة الرسم."
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:979
-#, fuzzy, kde-format
-#| msgid "%1: set scale"
+#, kde-format
 msgid "%1: auto scale"
-msgstr "%1: اضبط المقياس"
+msgstr "%1: تحجيم آليّ"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1224
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1258
@@ -10449,10 +10337,9 @@ msgid "%1: change %2-range %3 auto scaling"
 msgstr "%1: غيِّر قياس النطاق %3 لـ %2 الآلي"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1495
-#, fuzzy, kde-format
-#| msgid "%1: change %2-range %3 format"
+#, kde-format
 msgid "%1: change %2-range %3"
-msgstr "%1: غيِّر تنسيق النطاق %3 لـ %2"
+msgstr "%1: غيَّر %2- نطاق %3"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1672
 #, kde-format
@@ -10496,10 +10383,9 @@ msgstr "%1: فعّل المؤشر 1"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1880
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1881
-#, fuzzy, kde-format
-#| msgid "%1: use plot's color"
+#, kde-format
 msgid "%1: set plot color mode"
-msgstr "%1: استخدم لون الرسم البياني"
+msgstr "%1: اضبط وضع لون الرسم البياني"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1892
 #: src/backend/worksheet/Worksheet.cpp:892
@@ -10522,16 +10408,14 @@ msgstr "%1: اضبط السمة"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1905
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1906
-#, fuzzy, kde-format
-#| msgid "%1: use plot's color"
+#, kde-format
 msgid "%1: set plot color map"
-msgstr "%1: استخدم لون الرسم البياني"
+msgstr "%1: اضبط خريطة ألوان الرسم البياني"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1917
-#, fuzzy, kde-format
-#| msgid "%1: set axis offset"
+#, kde-format
 msgid "%1: set y-offset"
-msgstr "%1: اضبط إزاحة المحور"
+msgstr "%1: اضبط إزاحة ص"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1925
 #, kde-format
@@ -10563,10 +10447,9 @@ msgstr "مطابقة التوزيع لـ «%1»"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2237
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:951
-#, fuzzy, kde-format
-#| msgid "Simplification"
+#, kde-format
 msgid "Simplification of '%1'"
-msgstr "تبسيط"
+msgstr "تبسيط '%1'"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2250
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:924
@@ -10611,13 +10494,12 @@ msgstr "تنعيم «%1»"
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2302
 #, kde-format
 msgid "Baseline correction for '%1'"
-msgstr ""
+msgstr "تصحيح خط الأساس لـ '%1'"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2308
-#, fuzzy, kde-format
-#| msgid "Delete Connection"
+#, kde-format
 msgid "Baseline Correction"
-msgstr "احذف الاتصال"
+msgstr "تصحيح خط الأساس"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2323
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2338
@@ -10649,19 +10531,17 @@ msgstr "اللصيقة النصية"
 #: src/frontend/worksheet/WorksheetView.cpp:1356
 #, kde-format
 msgid "text"
-msgstr ""
+msgstr "نص"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2505
-#, fuzzy, kde-format
-#| msgid "%1: set layout"
+#, kde-format
 msgid "%1: add inset plot"
-msgstr "%1: اِضبط التخطيط"
+msgstr "%1: أضف رسم بياني مدرج"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2519
-#, fuzzy, kde-format
-#| msgid "%1: set plot designation"
+#, kde-format
 msgid "%1: add inset plot with data"
-msgstr "‏%1: اضبط تعيين الرسم"
+msgstr "%1: أضف رسم بياني مدرج مع البيانات"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2856
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:636
@@ -10670,34 +10550,29 @@ msgid "Cumulative Percentage"
 msgstr "النسبة المئوية التراكمية"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:3472
-#, fuzzy, kde-format
-#| msgid "%1: set bottom padding"
+#, kde-format
 msgid "%1: zoom in"
-msgstr "%1: اضبط الحشو السفلي"
+msgstr "%1: قرّب"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:3487
-#, fuzzy, kde-format
-#| msgid "%1: set layout"
+#, kde-format
 msgid "%1: zoom out"
-msgstr "%1: اِضبط التخطيط"
+msgstr "%1: بعّد"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:3518
-#, fuzzy, kde-format
-#| msgid "min"
+#, kde-format
 msgid "in"
-msgstr "أدنى"
+msgstr "(تقريب)"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:3518
-#, fuzzy, kde-format
-#| msgid "Count"
+#, kde-format
 msgid "out"
-msgstr "العدد"
+msgstr "(تبعيد)"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:3518
-#, fuzzy, kde-format
-#| msgid "%1: move %2 to %3."
+#, kde-format
 msgid "%1: zoom %2 %3"
-msgstr "‏%1: انقل %2 إلى %3."
+msgstr "‏%1: تغيير العرض %2 %3"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4381
 #, kde-format
@@ -10722,22 +10597,19 @@ msgid "x=%1"
 msgstr "س=%1"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4576
-#, fuzzy, kde-format
-#| msgid "%1: pasted"
+#, kde-format
 msgid "%1: pan"
-msgstr "‏%1: ألصقت "
+msgstr "‏%1: تحرك"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4654
-#, fuzzy, kde-format
-#| msgid "%1: set function"
+#, kde-format
 msgid "%1: zoom selection"
-msgstr "%1: اِضبط الدالة"
+msgstr "%1: تكبير التحديد"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4777
-#, fuzzy, kde-format
-#| msgid "%1: set label color"
+#, kde-format
 msgid "%1: wheel zoom"
-msgstr "%1: اضبط لون اللصيقة"
+msgstr "%1: تكبير بالعجلة"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:200
 #, kde-format
@@ -10968,10 +10840,9 @@ msgid "%1: legend visibility changed"
 msgstr "%1: غيِّر رؤية مفتاح الرسم"
 
 #: src/backend/worksheet/plots/cartesian/ProcessBehaviorChart.cpp:561
-#, fuzzy, kde-format
-#| msgid "%1: set limits metric"
+#, kde-format
 msgid "%1: set limits type"
-msgstr "%1: اضبط مقياس الحدود"
+msgstr "%1: اضبط نوع الحدود"
 
 #: src/backend/worksheet/plots/cartesian/ProcessBehaviorChart.cpp:568
 #, kde-format
@@ -11004,22 +10875,19 @@ msgid "%1: set minimal lower limit"
 msgstr "%1: اضبط الحد الأدنى السفلي"
 
 #: src/backend/worksheet/plots/cartesian/ProcessBehaviorChart.cpp:606
-#, fuzzy, kde-format
-#| msgid "%1: set center metric"
+#, kde-format
 msgid "%1: set center specification"
-msgstr "%1: اضبط مقياس المركز"
+msgstr "%1: اضبط مواصفات المركز"
 
 #: src/backend/worksheet/plots/cartesian/ProcessBehaviorChart.cpp:613
-#, fuzzy, kde-format
-#| msgid "%1: set plot designation"
+#, kde-format
 msgid "%1: set upper limit specification"
-msgstr "‏%1: اضبط تعيين الرسم"
+msgstr "%1: اضبط مواصفات الحد العلوي"
 
 #: src/backend/worksheet/plots/cartesian/ProcessBehaviorChart.cpp:620
-#, fuzzy, kde-format
-#| msgid "%1: set plot designation"
+#, kde-format
 msgid "%1: set lower limit specification"
-msgstr "‏%1: اضبط تعيين الرسم"
+msgstr "%1: اضبط مواصفات الحد السفلي"
 
 #: src/backend/worksheet/plots/cartesian/ProcessBehaviorChart.cpp:629
 #, kde-format
@@ -11079,10 +10947,9 @@ msgid "%1: set distribution"
 msgstr "%1: اضبط التوزيع"
 
 #: src/backend/worksheet/plots/cartesian/ReferenceLine.cpp:184
-#, fuzzy, kde-format
-#| msgid "Reference Line"
+#, kde-format
 msgid "Move Reference Line"
-msgstr "خط مرجعي"
+msgstr "حرّك سطر مرجعي"
 
 #: src/backend/worksheet/plots/cartesian/ReferenceRange.cpp:145
 #, kde-format
@@ -11100,10 +10967,9 @@ msgid "%1: set end logical position"
 msgstr "%1: اضبط موضع النهاية المنطقي"
 
 #: src/backend/worksheet/plots/cartesian/ReferenceRange.cpp:466
-#, fuzzy, kde-format
-#| msgid "Reference Range"
+#, kde-format
 msgid "Move Reference Range"
-msgstr "نطاق مرجعي"
+msgstr "حرّك نطاق مرجعي"
 
 #: src/backend/worksheet/plots/cartesian/RunChart.cpp:285
 #, kde-format
@@ -11516,10 +11382,9 @@ msgid "%1: set values color"
 msgstr "%1: اِضبط لون القِيَم"
 
 #: src/backend/worksheet/plots/cartesian/XYAnalysisCurve.cpp:212
-#, fuzzy, kde-format
-#| msgid "%1: save calculation changed"
+#, kde-format
 msgid "%1: auto recalculate changed"
-msgstr "‏%1: غيّر حفظ الحساب"
+msgstr "%1: أُعيد الحساب آليًا"
 
 #: src/backend/worksheet/plots/cartesian/XYAnalysisCurve.cpp:219
 #, kde-format
@@ -11547,15 +11412,14 @@ msgid "%1: assign second y-data"
 msgstr "%1: اِسنِد بيانات ص ثانية"
 
 #: src/backend/worksheet/plots/cartesian/XYBaselineCorrectionCurve.cpp:55
-#, fuzzy, kde-format
-#| msgid "%1: set options and perform the correlation"
+#, kde-format
 msgid "%1: set baseline options and perform correction"
-msgstr "%1: اِضبط الخيارات ونفِّذ الترابط"
+msgstr "%1: تعيين خيارات خط الأساس وإجراء التصحيح"
 
 #: src/backend/worksheet/plots/cartesian/XYBaselineCorrectionCurve.cpp:94
 #, kde-format
 msgid "Baseline correction requires at least 1 point, none provided."
-msgstr ""
+msgstr "تصحيح خط الأساس يتطلب نقطة واحدة على الأقل، ولم تُقدَّم أي نقطة."
 
 #: src/backend/worksheet/plots/cartesian/XYConvolutionCurve.cpp:69
 #, kde-format
@@ -11568,6 +11432,8 @@ msgid ""
 "Convolution requires at least 1 point per input. Signal has %1 points, "
 "response has %2 points."
 msgstr ""
+"الالتفاف يتطلب نقطة واحدة على الأقل لكل مدخل. الإشارة فيها %1 نقطة، "
+"والاستجابة فيها %2 نقطة."
 
 #: src/backend/worksheet/plots/cartesian/XYCorrelationCurve.cpp:69
 #, kde-format
@@ -11580,6 +11446,8 @@ msgid ""
 "Correlation requires at least 1 point per signal. Signal 1 has %1 points, "
 "signal 2 has %2 points."
 msgstr ""
+"الارتباط يتطلب نقطة واحدة على الأقل لكل إشارة. الإشارة 1 فيها %1 نقطة، "
+"والإشارة 2 فيها %2 نقطة."
 
 #: src/backend/worksheet/plots/cartesian/XYCurve.cpp:269
 #, kde-format
@@ -11634,7 +11502,7 @@ msgstr "%1: اِضبط الخيارات ونفِّذ التفاضل"
 #: src/backend/worksheet/plots/cartesian/XYDifferentiationCurve.cpp:112
 #, kde-format
 msgid "Differentiation requires at least 3 points, only %1 provided."
-msgstr ""
+msgstr "الاشتقاق يتطلب 3 نقاط على الأقل، ولم تُقدَّم سوى %1 نقطة."
 
 #: src/backend/worksheet/plots/cartesian/XYEquationCurve.cpp:95
 #, kde-format
@@ -11797,7 +11665,7 @@ msgstr "النموذج ليس لديه مُعاملات!"
 #, kde-format
 msgid ""
 "Insufficient weight data points. X has %1 points, y-error has %2 points."
-msgstr ""
+msgstr "نقاط بيانات الأوزان غير كافية. X فيها %1 نقطة، وخطأ y فيه %2 نقطة."
 
 #: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:2426
 #: src/frontend/dockwidgets/XYFitCurveDock.cpp:374
@@ -11806,15 +11674,12 @@ msgid "No X data available!"
 msgstr "لا توجد بيانات س متاحة!"
 
 #: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:2435
-#, fuzzy, kde-format
-#| msgid ""
-#| "The number of data points (%1) must be greater than or equal to the "
-#| "number of parameters (%2)!"
+#, kde-format
 msgid ""
 "Number of data points (%1) must be greater than or equal to the number of "
 "parameters (%2)."
 msgstr ""
-"يجب أن يكون عدد نقاط البيانات (%1) أكبر من أو يساوي عدد المُعاملات (%2)!"
+"يجب أن يكون عدد نقاط البيانات (%1) أكبر من أو يساوي عدد المعاملات (%2)."
 
 #: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:2444
 #, kde-format
@@ -11902,7 +11767,7 @@ msgstr "%1: اِضبط الخيارات ونفِّذ التكامل"
 #: src/backend/worksheet/plots/cartesian/XYIntegrationCurve.cpp:111
 #, kde-format
 msgid "Integration requires at least 2 points, only %1 provided."
-msgstr ""
+msgstr "التكامل يتطلب نقطتين على الأقل، ولم تُقدَّم سوى %1 نقطة."
 
 #: src/backend/worksheet/plots/cartesian/XYInterpolationCurve.cpp:69
 #, kde-format
@@ -11920,91 +11785,81 @@ msgid "Not enough data points available."
 msgstr "لا يوجد ما يكفي من نقاط البيانات المتاحة."
 
 #: src/backend/worksheet/plots/cartesian/XYInterpolationCurve.cpp:150
-#, fuzzy, kde-format
-#| msgid ""
-#| "interpolation failed since x data is not strictly monotonic increasing!"
+#, kde-format
 msgid ""
 "interpolation failed since x data is not strictly monotonic increasing at x_"
 "%1 = %2 (previous x_%3 = %4)."
-msgstr "فشل الاستيفاء لأن بيانات س لا تتزايد بشكل رتيب صارم!"
+msgstr ""
+"فشل الاستيفاء لأن بيانات x ليست متزايدة رتيبة تمامًا عند x_%1 = %2 (x_%3 "
+"السابقة = %4)."
 
 #: src/backend/worksheet/plots/cartesian/XYLineSimplificationCurve.cpp:69
-#, fuzzy, kde-format
-#| msgid "%1: set options and perform the interpolation"
+#, kde-format
 msgid "%1: set options and perform the line simplification"
-msgstr "%1: اِضبط الخيارات ونفِّذ الاستيفاء"
+msgstr "%1: اضبط الخيارات ونفِّذ تبسيط الخط"
 
 #: src/backend/worksheet/plots/cartesian/XYLineSimplificationCurve.cpp:119
 #, kde-format
 msgid "Line simplification requires at least 2 points, only %1 provided."
-msgstr ""
+msgstr "تبسيط الخط يتطلب نقطتين على الأقل، ولم تُقدَّم سوى %1 نقطة."
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:120
-#, fuzzy, kde-format
-#| msgid "%1: set gluepoint index"
+#, kde-format
 msgid "%1: toggle changepoint lines"
-msgstr "%1: اضبط فهرس نقطة التثبيت"
+msgstr "%1: بدّل خطوط نقاط التغيير"
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:293
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:753
-#, fuzzy, kde-format
-#| msgctxt "Curve fitting"
-#| msgid "Fit Results"
+#, kde-format
 msgid "Fit Results"
 msgstr "نتائج الملاءمة"
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:504
 #, kde-format
 msgid "Piecewise Linear Fit Results"
-msgstr ""
+msgstr "نتائج الملاءمة الخطية متعددة الأجزاء"
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:508
-#, fuzzy, kde-format
-#| msgid "No column available"
+#, kde-format
 msgid "No results available yet"
-msgstr "لا يوجد عمود متاح"
+msgstr "لا تتوفر نتائج بعد"
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:514
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:520
 #: src/frontend/dockwidgets/XYLineSimplificationCurveDock.cpp:576
-#, fuzzy, kde-format
-#| msgid "status: %1"
+#, kde-format
 msgid "Status: %1"
 msgstr "الحالة: %1"
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:521
-#, fuzzy, kde-format
-#| msgid "Number of Objects: %1"
+#, kde-format
 msgid "Number of Segments: %1"
-msgstr "عدد الكائنات: %1"
+msgstr "عدد الأجزاء: %1"
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:522
-#, fuzzy, kde-format
-#| msgid "number of points: %1"
+#, kde-format
 msgid "Number of Changepoints: %1"
-msgstr "عدد النقاط: %1"
+msgstr "عدد نقاط التغيير: %1"
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:523
 #, kde-format
 msgid "Overall R²: %1"
-msgstr ""
+msgstr "معامل التحديد الكلي R²: %1"
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:524
 #, kde-format
 msgid "Overall SSE: %1"
-msgstr ""
+msgstr "مجموع مربعات الأخطاء الكلي SSE: %1"
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:528
-#, fuzzy, kde-format
-#| msgid "Position values"
+#, kde-format
 msgid "Changepoint Positions (X-values)"
-msgstr "قيم الموضع"
+msgstr "مواضع نقاط التغيير (قيم س)"
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:538
-#, fuzzy, kde-format
-#| msgid "Segments"
+#, kde-format
 msgid "Segment %1"
-msgstr "قطاعات"
+msgstr "الجزء %1"
 
 #. i18n: ectx: property (text), widget (QToolButton, tbParameters)
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:542
@@ -12016,25 +11871,22 @@ msgstr "المعاملات:"
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:548
 #, kde-format
 msgid "Parameter Statistics (Slope):"
-msgstr ""
+msgstr "إحصاءات المعاملات (الميل):"
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:554
-#, fuzzy, kde-format
-#| msgid "Goodness of fit"
+#, kde-format
 msgid "Goodness of Fit:"
-msgstr "جودة الملاءمة"
+msgstr "جودة الملاءمة:"
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:564
-#, fuzzy, kde-format
-#| msgid "Statistical Plots"
+#, kde-format
 msgid "Statistical Tests:"
-msgstr "رسوم بيانية إحصائية"
+msgstr "الاختبارات الإحصائية:"
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:571
-#, fuzzy, kde-format
-#| msgid "Akaike information criterion"
+#, kde-format
 msgid "Information Criteria:"
-msgstr "معيار أكايكي للمعلومات"
+msgstr "معايير المعلومات:"
 
 #: src/backend/worksheet/plots/cartesian/XYSmoothCurve.cpp:74
 #, kde-format
@@ -12042,17 +11894,16 @@ msgid "%1: set options and perform the smooth"
 msgstr "%1: اِضبط الخيارات ونفِّذ التنعيم"
 
 #: src/backend/worksheet/plots/cartesian/XYSmoothCurve.cpp:115
-#, fuzzy, kde-format
-#| msgid "Number of x and y data points must be equal."
+#, kde-format
 msgid ""
 "Number of x and y data points must be equal. x has %1 points, y has %2 "
 "points."
-msgstr "يجب أن يتساوى عدد نقاط بيانات س وص."
+msgstr "يجب أن يتساوى عدد نقاط بيانات x و y. x فيها %1 نقطة، و y فيها %2 نقطة."
 
 #: src/backend/worksheet/plots/cartesian/XYSmoothCurve.cpp:142
 #, kde-format
 msgid "Smoothing requires at least 2 points, only %1 provided."
-msgstr ""
+msgstr "التمهيد يتطلب نقطتين على الأقل، ولم تُقدَّم سوى %1 نقطة."
 
 #: src/backend/worksheet/TextLabel.cpp:318
 #: src/backend/worksheet/TextLabel.cpp:333
@@ -12079,22 +11930,20 @@ msgid "%1: set border shape"
 msgstr "%1: اِضبط شكل الحد"
 
 #: src/backend/worksheet/Worksheet.cpp:171
-#, fuzzy, kde-format
-#| msgid "Window Visibility"
+#, kde-format
 msgid "Change &Visibility"
-msgstr "إظهار النّافذة"
+msgstr "غيّر ال&رؤية"
 
 #: src/backend/worksheet/Worksheet.cpp:211
-#, fuzzy, kde-format
-#| msgid "%1: change size type"
+#, kde-format
 msgid "%1: change visibility"
 msgid_plural "%1: change visibility of %2 elements"
-msgstr[0] "%1: غيِّر نوع الحجم"
-msgstr[1] "%1: غيِّر نوع الحجم"
-msgstr[2] "%1: غيِّر نوع الحجم"
-msgstr[3] "%1: غيِّر نوع الحجم"
-msgstr[4] "%1: غيِّر نوع الحجم"
-msgstr[5] "%1: غيِّر نوع الحجم"
+msgstr[0] "%1: غيّر الرؤية"
+msgstr[1] "%1: غيّر رؤية عنصر واحد"
+msgstr[2] "%1: غيّر رؤية لعنصرين"
+msgstr[3] "%1: غيّر رؤية %2 عناصر"
+msgstr[4] "%1: غيّر رؤية %2 عنصرًا"
+msgstr[5] "%1: غيّر رؤية %2 عنصر"
 
 #: src/backend/worksheet/Worksheet.cpp:300
 #, kde-format
@@ -12337,7 +12186,7 @@ msgstr "مفقود"
 #: src/frontend/AboutDialog.cpp:227
 #, kde-format
 msgid "Python scripting support"
-msgstr ""
+msgstr "إتاحة سكربت بيثون"
 
 #: src/frontend/AboutDialog.cpp:233
 #, kde-format
@@ -12463,7 +12312,7 @@ msgstr "دعم ملف السجل الثنائي (BLF)"
 #: src/frontend/AboutDialog.cpp:367
 #, kde-format
 msgid "Apache Parquet, Arrow IPC (Feather) and Apache ORC file support"
-msgstr ""
+msgstr "إتاحة ملفات أباتشي باركيه، أرو IPC (فيذر) وأباتشي أورك"
 
 #: src/frontend/AboutDialog.cpp:370 src/frontend/AboutDialog.cpp:395
 #, kde-format
@@ -12509,7 +12358,7 @@ msgstr "ا&فتح مثالًا"
 #: src/frontend/ActionsManager.cpp:202
 #, kde-format
 msgid "&Full Screen Mode"
-msgstr ""
+msgstr "وضع ملء ال&شاشة"
 
 #: src/frontend/ActionsManager.cpp:224 src/frontend/MainWin.cpp:1220
 #, kde-format
@@ -12558,16 +12407,14 @@ msgid "Creates a new worksheet for data plotting"
 msgstr "ينشئ ورقة عمل جديدة لرسم البيانات"
 
 #: src/frontend/ActionsManager.cpp:253
-#, fuzzy, kde-format
-#| msgid "&Script"
+#, kde-format
 msgid "Python Script"
-msgstr "س&كربت"
+msgstr "سكربت بايثون"
 
 #: src/frontend/ActionsManager.cpp:254
-#, fuzzy, kde-format
-#| msgid "Creates a new note for arbitrary text"
+#, kde-format
 msgid "Creates a new Python script"
-msgstr "ينشئ ملاحظة جديدة لنص تعسُّفي"
+msgstr "ينشئ سكربت بايثون جديدًا"
 
 #: src/frontend/ActionsManager.cpp:272 src/frontend/MainWin.cpp:1290
 #, kde-format
@@ -12590,10 +12437,9 @@ msgid "Creates a new folder to collect sheets and other elements"
 msgstr "ينشئ مجلد جديد لجمع الأوراق والعناصر الأخرى"
 
 #: src/frontend/ActionsManager.cpp:283
-#, fuzzy, kde-format
-#| msgid "Live Data Source..."
+#, kde-format
 msgid "From Live Data Source..."
-msgstr "مصدر البيانات المباشر..."
+msgstr "من مصدر البيانات المباشر…"
 
 #: src/frontend/ActionsManager.cpp:284
 #, kde-format
@@ -12606,15 +12452,14 @@ msgid "Import data from a regular file"
 msgstr "اِستورد بيانات من ملف عادي"
 
 #: src/frontend/ActionsManager.cpp:297
-#, fuzzy, kde-format
-#| msgid "From File..."
+#, kde-format
 msgid "From Directory..."
-msgstr "من ملف..."
+msgstr "من الدليل..."
 
 #: src/frontend/ActionsManager.cpp:299
 #, kde-format
 msgid "Import multiple files from a directory"
-msgstr ""
+msgstr "اِستورد ملفات متعددة من دليل"
 
 #: src/frontend/ActionsManager.cpp:304
 #, kde-format
@@ -12787,17 +12632,15 @@ msgstr ""
 "جديدة"
 
 #: src/frontend/ActionsManager.cpp:518
-#, fuzzy, kde-format
-#| msgid "What's new"
+#, kde-format
 msgid "What's New"
 msgstr "ما الجديد"
 
 #: src/frontend/ActionsManager.cpp:547
-#, fuzzy, kde-format
-#| msgid "Plot Area"
+#, kde-format
 msgctxt "@action"
 msgid "New Plot Area"
-msgstr "منطقة الرسم"
+msgstr "مساحة رسم جديدة"
 
 #: src/frontend/ActionsManager.cpp:563
 #: src/frontend/dockwidgets/WorksheetDock.cpp:281
@@ -12849,25 +12692,22 @@ msgid "Select and Zoom"
 msgstr "اِختر وكبِّر"
 
 #: src/frontend/ActionsManager.cpp:602 src/frontend/ActionsManager.cpp:852
-#, fuzzy, kde-format
-#| msgid "Zoom"
+#, kde-format
 msgctxt "@action"
 msgid "Zoom"
-msgstr "تكبير"
+msgstr "التّكبير"
 
 #: src/frontend/ActionsManager.cpp:608 src/frontend/ActionsManager.cpp:858
-#, fuzzy, kde-format
-#| msgid "Magnification"
+#, kde-format
 msgctxt "@action"
 msgid "Magnification"
-msgstr "تكبير"
+msgstr "كبّر"
 
 #: src/frontend/ActionsManager.cpp:621
-#, fuzzy, kde-format
-#| msgid "Add New"
+#, kde-format
 msgctxt "@action"
 msgid "Add New"
-msgstr "أضف جديد"
+msgstr "أضف جديدًا"
 
 #: src/frontend/ActionsManager.cpp:633
 #: src/frontend/worksheet/WorksheetView.cpp:354
@@ -13065,7 +12905,7 @@ msgstr "افرز الأَعمدة المختارة على حدة بترتيب ت
 #: src/frontend/ui/dockwidgets/livedatadock.ui:165
 #, kde-format
 msgid "Pause"
-msgstr ""
+msgstr "ألبث"
 
 #. i18n: ectx: property (text), widget (QPushButton, bUpdateNow)
 #. i18n: ectx: property (text), widget (QLabel, lUpdate)
@@ -13177,10 +13017,9 @@ msgstr "بإمكانك إيجاد المشروع المُشارَك على: <a h
 
 #: src/frontend/ActionsManager.cpp:1576
 #: src/frontend/dockwidgets/LiveDataDock.cpp:235
-#, fuzzy, kde-format
-#| msgid "Contains"
+#, kde-format
 msgid "Continue"
-msgstr "اِحتوِ على"
+msgstr "تابع"
 
 #: src/frontend/ActionsManager.cpp:1577
 #: src/frontend/dockwidgets/LiveDataDock.cpp:236
@@ -13195,44 +13034,40 @@ msgid "Pause Reading"
 msgstr "أوقِف القراءة مؤقتًا"
 
 #: src/frontend/CLIProcessor.cpp:106
-#, fuzzy, kde-format
-#| msgid "Import Data"
+#, kde-format
 msgid "Imported Data"
-msgstr "استورد بيانات"
+msgstr "البيانات المستوردة"
 
 #: src/frontend/CLIProcessor.cpp:144
-#, fuzzy, kde-format
-#| msgid "Empty file"
+#, kde-format
 msgid "Template file"
-msgstr "ملفّ فارغ"
+msgstr "ملف القالب"
 
 #: src/frontend/CLIProcessor.cpp:264
-#, fuzzy, kde-format
-#| msgid "Disable splash screen"
+#, kde-format
 msgid "Disable splash screen (GUI mode only)."
-msgstr "عطّل شاشة البداية"
+msgstr "عطّل شاشة البداية (وضع الواجهة الرسومية فقط)."
 
 #: src/frontend/CLIProcessor.cpp:265
-#, fuzzy, kde-format
-#| msgid "Start in the presenter mode"
+#, kde-format
 msgid "Start in presenter mode (GUI mode only)."
-msgstr "اِبدأ بوضعيّة المُقدِّم"
+msgstr "ابدأ في وضع العارض (وضع الواجهة الرسومية فقط)."
 
 #: src/frontend/CLIProcessor.cpp:266
 #, kde-format
 msgid "Input data file (CSV, HDF5, etc.) or project file (.lml)."
-msgstr ""
+msgstr "ملف بيانات الإدخال (CSV، HDF5، إلخ) أو ملف مشروع (.lml)."
 
 #: src/frontend/CLIProcessor.cpp:266 src/frontend/CLIProcessor.cpp:267
 #: src/frontend/CLIProcessor.cpp:274
 #, kde-format
 msgid "file"
-msgstr ""
+msgstr "ملف"
 
 #: src/frontend/CLIProcessor.cpp:267
 #, kde-format
 msgid "Output file for export (PDF, PNG, SVG, EPS)."
-msgstr ""
+msgstr "ملف الإخراج للتصدير (PDF، PNG، SVG، EPS)."
 
 #: src/frontend/CLIProcessor.cpp:268
 #, kde-format
@@ -13240,85 +13075,78 @@ msgid ""
 "Output format: pdf, png, svg, or eps (auto-detected from output extension if "
 "not specified)."
 msgstr ""
+"صيغة الإخراج: pdf، png، svg، أو eps (تُكتشف آليًا من امتداد الإخراج إذا لم "
+"تُحدد)."
 
 #: src/frontend/CLIProcessor.cpp:268
-#, fuzzy, kde-format
-#| msgid "data type"
+#, kde-format
 msgid "type"
-msgstr "نوع البيانات"
+msgstr "النوع"
 
 #: src/frontend/CLIProcessor.cpp:269
 #, kde-format
 msgid "Output resolution in DPI for raster formats (default: 300)."
-msgstr ""
+msgstr "دقة الإخراج بوحدة DPI للصيغ النقطية (المبدئي: 300)."
 
 #: src/frontend/CLIProcessor.cpp:269
-#, fuzzy, kde-format
-#| msgid "Value"
+#, kde-format
 msgid "value"
 msgstr "القيمة"
 
 #: src/frontend/CLIProcessor.cpp:270
 #, kde-format
 msgid "Run in headless mode without GUI, exit after operations complete."
-msgstr ""
+msgstr "شغّل في الوضع بلا واجهة دون واجهة رسومية، واخرج بعد اكتمال العمليات."
 
 #: src/frontend/CLIProcessor.cpp:271
 #, kde-format
 msgid "Export a specific worksheet by name."
-msgstr ""
+msgstr "صدّر ورقة عمل محددة بالاسم."
 
 #: src/frontend/CLIProcessor.cpp:272
 #, kde-format
 msgid "Export all worksheets and spreadsheets in the project."
-msgstr ""
+msgstr "صدّر جميع أوراق العمل والجداول في المشروع."
 
 #: src/frontend/CLIProcessor.cpp:273
 #, kde-format
 msgid "Output directory for multiple exported files (used with --export-all)."
-msgstr ""
+msgstr "دليل الإخراج لملفات التصدير المتعددة (يُستخدم مع --export-all)."
 
 #: src/frontend/CLIProcessor.cpp:273
-#, fuzzy, kde-format
-#| msgid "Direct"
+#, kde-format
 msgid "directory"
-msgstr "مباشر"
+msgstr "دليل"
 
 #: src/frontend/CLIProcessor.cpp:274
 #, kde-format
 msgid "Apply a plot style template file (.labplot_template)."
-msgstr ""
+msgstr "طبّق ملف قالب نمط الرسم البياني (.labplot_template)."
 
 #: src/frontend/CLIProcessor.cpp:275
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Select the DBC file"
+#, kde-format
 msgid "Set the plot title."
-msgstr "اختر ملف DBC"
+msgstr "اضبط عنوان الرسم البياني."
 
 #: src/frontend/CLIProcessor.cpp:276
-#, fuzzy, kde-format
-#| msgid "Distance to the axis tick labels"
+#, kde-format
 msgid "Set the X-axis label."
-msgstr "المسافة إلى تسميات تجزئة المحور"
+msgstr "اضبط لصيقة المحور السيني."
 
 #: src/frontend/CLIProcessor.cpp:277
-#, fuzzy, kde-format
-#| msgid "Distance to the axis tick labels"
+#, kde-format
 msgid "Set the Y-axis label."
-msgstr "المسافة إلى تسميات تجزئة المحور"
+msgstr "اضبط لصيقة المحور الصادي."
 
 #: src/frontend/CLIProcessor.cpp:278
-#, fuzzy, kde-format
-#| msgid "The project file %1 is already opened."
+#, kde-format
 msgid "Input project file or data file to open."
-msgstr "ملفّ المشروع %1 مفتوح بالفعل."
+msgstr "ملف مشروع أو ملف بيانات الإدخال لفتحه."
 
 #: src/frontend/CLIProcessor.cpp:299
-#, fuzzy, kde-format
-#| msgid "Empty file"
+#, kde-format
 msgid "Input file"
-msgstr "ملفّ فارغ"
+msgstr "ملف الإدخال"
 
 #: src/frontend/colormaps/ColorMapsDialog.cpp:39
 #, kde-format
@@ -13497,10 +13325,9 @@ msgid ""
 msgstr "ستزال كلّ نقاط الإشارة المتاحة. أَتودّ المتابعة؟"
 
 #: src/frontend/datapicker/DatapickerImageView.cpp:693
-#, fuzzy, kde-format
-#| msgid "%1: change position of selected DatapickerPoints."
+#, kde-format
 msgid "%1: change position of selected points"
-msgstr "%1: غيّر موضع نقاط Datapicker المختارة."
+msgstr "%1: غيّر موضع النّقاط المختارة"
 
 #: src/frontend/datapicker/DatapickerImageView.cpp:742
 #, kde-format
@@ -13567,18 +13394,7 @@ msgid "Custom column data types, comma separated"
 msgstr "أنواع بيانات أعمدة مخصّصة، مفصولة بفاصلة"
 
 #: src/frontend/datasources/AsciiOptionsWidget.cpp:70
-#, fuzzy, kde-format
-#| msgid ""
-#| "If not empty, the number of columns must match the number of column names "
-#| "if provided and it must match the number of columns in the imported file."
-#| "<br>Data Types:<table><tr><td>%1</td><td>Integer number with 32bit size "
-#| "(−2.147.483.648 .. 2.147.483.647).</td></tr><tr><td>%2</td><td>Integer "
-#| "number with 64bit size (−9.223.372.036.854.775.808 .. "
-#| "9.223.372.036.854.775.807).</td></tr><tr><td>%3</td><td>Floating point "
-#| "number 64bit size. Resolution of around 16 digits.</td></tr><tr><td>%4</"
-#| "td><td>Datetime with the format from the datetime text box if not empty, "
-#| "otherwise automatically determined.</td></tr><tr><td>%5</td><td>A text.</"
-#| "td></tr></table>"
+#, kde-format
 msgid ""
 "If not empty, the number of columns must match the number of column names if "
 "provided and it must match the number of columns in the imported file."
@@ -13593,14 +13409,17 @@ msgid ""
 "%6</td><td>Number of 100-nanosecond intervals since January 1, 1601 (UTC), "
 "converted to DateTime.</td></tr><tr><td>%7</td><td>A text.</td></tr></table>"
 msgstr ""
-"إذا لَمْ يَكُنْ فارغًا، يجب أن يتطابق عدد الأعمدة مع عدد أسماء الأعمدة إذا قُدِّمَت، "
-"ويجب أن يتطابق مع عدد الأعمدة في الملف المُستورَد.<br>أنواع البيانات:"
-"<table><tr><td>%1</td><td>عدد صحيح بحجم 32 بت (−2.147.483.648 .. "
-"2.147.483.647).</td></tr><tr><td>%2</td><td>عدد صحيح بحجم 64 بت "
+"إذا لم يكن فارغًا، يجب أن يتطابق عدد الأعمدة مع عدد أسماء الأعمدة إذا تم "
+"توفيرها، كما يجب أن يتطابق مع عدد الأعمدة في الملف المستورد.أنواع البيانات:"
+"<table><tr><td>%1</td><td>رقم صحيح بحجم 32 بت (−2.147.483.648 .. "
+"2.147.483.647).</td></tr><tr><td>%2</td><td>رقم صحيح بحجم 64 بت "
 "(−9.223.372.036.854.775.808 .. 9.223.372.036.854.775.807).</td></tr><tr><td>"
-"%3</td><td>عدد نقطة عائمة بحجم 64 بت. دِقَّة حوالي 16 رقمًا.</td></tr><tr><td>"
-"%4</td><td>وقت/تاريخ بالشكل من مربع نص التاريخ/الوقت إذا لَمْ يَكُنْ فارغًا، وإلَّا "
-"يحدّد آليًّا.</td></tr><tr><td>%5</td><td>نص.</td></tr></table>"
+"%3</td><td>رقم عشري بحجم 64 بت. دقة حوالي 16 رقمًا.</td></tr><tr><td>%4</"
+"td><td>التاريخ والوقت بالتنسيق الموجود في مربع النص الخاص بالتاريخ والوقت "
+"إذا لم يكن فارغًا، وإلا يتم تحديده تلقائيًا.</td></tr><tr><td>%5</td><td>عدد "
+"الثواني منذ 1 يناير 1970 (UTC)، محولة إلى DateTime.</td></tr><tr><td>%6</"
+"td><td>عدد فترات 100 نانو ثانية منذ 1 يناير 1601 (UTC)، محولة إلى DateTime.</"
+"td></tr><tr><td>%7</td><td>نص.</td></tr></table>"
 
 #: src/frontend/datasources/AsciiOptionsWidget.cpp:88
 #, kde-format
@@ -13610,7 +13429,7 @@ msgstr "%1 أو %2"
 #: src/frontend/datasources/AsciiOptionsWidget.cpp:199
 #, kde-format
 msgid "Invalid data type '%1'"
-msgstr ""
+msgstr "نوع البيانات غير صالح '%1'"
 
 #: src/frontend/datasources/BinaryOptionsWidget.cpp:29
 #, kde-format
@@ -13950,8 +13769,7 @@ msgid "Matrix name:"
 msgstr "اسم المصفوفة:"
 
 #: src/frontend/datasources/ImportDialog.cpp:148
-#, fuzzy, kde-format
-#| msgid "Add new folder"
+#, kde-format
 msgid "Add a new Folder"
 msgstr "أضف مجلدًا جديدًا"
 
@@ -13962,10 +13780,9 @@ msgid "Folder name:"
 msgstr "اسم المجلد:"
 
 #: src/frontend/datasources/ImportDialog.cpp:181
-#, fuzzy, kde-format
-#| msgid "Folder"
+#, kde-format
 msgid "New Folder"
-msgstr "المجلد"
+msgstr "مجلّدًا جديدًا"
 
 #: src/frontend/datasources/ImportDialog.cpp:185
 #: src/frontend/datasources/ImportDialog.cpp:189
@@ -14039,16 +13856,14 @@ msgid "File %1 imported in %2 seconds."
 msgstr "استورد الملف %1 في %2 ثانية."
 
 #: src/frontend/datasources/ImportFileDialog.cpp:203
-#, fuzzy, kde-format
-#| msgid "The project file %1 doesn't exist."
+#, kde-format
 msgid "The directory %1 doesn't exist."
-msgstr "ملفّ المشروع %1 غير موجود."
+msgstr "الدليل %1 غير موجود."
 
 #: src/frontend/datasources/ImportFileDialog.cpp:233
-#, fuzzy, kde-format
-#| msgid "File %1 imported in %2 seconds."
+#, kde-format
 msgid "%1 files imported in %2 seconds."
-msgstr "استورد الملف %1 في %2 ثانية."
+msgstr "استورد %1 ملفًّا في %2 ثانية."
 
 #: src/frontend/datasources/ImportFileDialog.cpp:403
 #: src/frontend/datasources/ImportSQLDatabaseDialog.cpp:149
@@ -14187,17 +14002,17 @@ msgstr "بيانات MCAP"
 #: src/frontend/datasources/ImportFileWidget.cpp:149
 #, kde-format
 msgid "Apache Parquet"
-msgstr ""
+msgstr "أباتشي باركيه"
 
 #: src/frontend/datasources/ImportFileWidget.cpp:150
 #, kde-format
 msgid "Arrow IPC (Feather)"
-msgstr ""
+msgstr "أرو IPC (فيذر)"
 
 #: src/frontend/datasources/ImportFileWidget.cpp:152
 #, kde-format
 msgid "Apache ORC"
-msgstr ""
+msgstr "Apache ORC"
 
 #: src/frontend/datasources/ImportFileWidget.cpp:162
 #, kde-format
@@ -14332,12 +14147,10 @@ msgid ""
 msgstr "يُحسَب عدد الصفوف من قيم لسان جزء البيانات"
 
 #: src/frontend/datasources/ImportFileWidget.cpp:1080
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Select the File Data Source"
+#, kde-format
 msgctxt "@title:window"
 msgid "Select the Directory Data Source"
-msgstr "اختر مصدر بيانات الملف"
+msgstr "اختر مصدر بيانات الدليل"
 
 #: src/frontend/datasources/ImportFileWidget.cpp:1082
 #, kde-format
@@ -14514,7 +14327,7 @@ msgstr[5] "%1 بايت"
 #: src/frontend/datasources/ImportFileWidget.cpp:1747
 #, kde-format
 msgid "SHA-256: %1"
-msgstr ""
+msgstr "SHA-256: %1"
 
 #: src/frontend/datasources/ImportFileWidget.cpp:1750
 #: src/frontend/datasources/ImportFileWidget.cpp:1842
@@ -14534,16 +14347,14 @@ msgid "Could not open file %1 for reading."
 msgstr "ذّر فتح الملف %1 للقراءة."
 
 #: src/frontend/datasources/ImportFileWidget.cpp:1844
-#, fuzzy, kde-format
-#| msgid "Number of records: %1"
+#, kde-format
 msgid "Number of sub-directories: %1"
-msgstr "عدد السجلات: %1"
+msgstr "عدد الأدلة الفرعية: %1"
 
 #: src/frontend/datasources/ImportFileWidget.cpp:1847
-#, fuzzy, kde-format
-#| msgid "Couldn't read the project file %1."
+#, kde-format
 msgid "Couldn't read the directory %1."
-msgstr "لا أستطع قراءة ملفّ المشروع %1."
+msgstr "لا يُمكِن قراءة الدليل %1."
 
 #: src/frontend/datasources/ImportFileWidget.cpp:1936
 #, kde-format
@@ -15210,6 +15021,8 @@ msgid ""
 "ticks for nice looking values. The number of ticks might be different than "
 "the number previously set."
 msgstr ""
+"إذا فُعِّل: استخدم رقم العلامة الرّئيسيّة كأساس لتحديد عدد العلامات الجديدة لقيم "
+"ذات مظهر جيد. قد يكون عدد العلامات مختلفًا عن العدد المضبوط سابقًا."
 
 #: src/frontend/dockwidgets/AxisDock.cpp:259
 #, kde-format
@@ -15322,16 +15135,14 @@ msgstr "التّباعد"
 #: src/frontend/dockwidgets/AxisDock.cpp:283
 #: src/frontend/dockwidgets/AxisDock.cpp:299
 #: src/frontend/dockwidgets/AxisDock.cpp:309
-#, fuzzy, kde-format
-#| msgid "Custom Column"
+#, kde-format
 msgid "Custom Column Values"
-msgstr "عمود مخصص"
+msgstr "قيم عمود مخصصة"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:284
-#, fuzzy, kde-format
-#| msgid "Custom Column"
+#, kde-format
 msgid "Custom Column Labels"
-msgstr "عمود مخصص"
+msgstr "لصائق عمود مخصصة"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:287
 #, kde-format
@@ -15349,8 +15160,7 @@ msgid "No labels"
 msgstr "بلا تسميات"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:308
-#, fuzzy, kde-format
-#| msgid "Position values"
+#, kde-format
 msgid "Position Values"
 msgstr "قيم الموضع"
 
@@ -15392,7 +15202,7 @@ msgstr "مضاعفات العدد π"
 #: src/frontend/dockwidgets/AxisDock.cpp:320
 #, kde-format
 msgid "Angle (DMS)"
-msgstr ""
+msgstr "الزاوية (DMS)"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:323
 #, kde-format
@@ -15410,6 +15220,12 @@ msgid ""
 "provided below.</li><li>Custom Column Labels - positions are determined by "
 "the value labels in the custom column provided below.</li></ul></ul>"
 msgstr ""
+"يحدد كيفية ومكان وضع العلامات الرئيسة على المحور:<ul><li>العدد - توضع "
+"العلامات بمسافات متساوية، ويحدد التباعد بينها عبر عدد ثابت محدد من العلامات."
+"</li><li>التباعد - توضع العلامات بمسافات متساوية بناءً على التباعد المحدد "
+"بينها.</li><li>قيم عمود مخصصة - تحدد المواقع بناءً على القيم الموجودة في "
+"العمود المخصص المذكور أدناه.</li><li>لصائق عمود مخصصة - تحدد المواقع بناءً "
+"على لصائق القيم في العمود المخصص المذكور أدناه.</li></ul></ul>"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:347
 #, kde-format
@@ -15419,14 +15235,17 @@ msgid ""
 "li><li>Offset - the first tick is positioned at the offset relatively to the "
 "beginning of the axis range.</li></ul></ul>"
 msgstr ""
+"يحدد مكان وضع أول علامة رئيسة:<ul><li>القيمة المطلقة - توضع العلامة الأولى "
+"عند القيمة المطلقة المحددة أدناه.</li><li>الإزاحة - توضع العلامة الأولى عند "
+"إزاحة محددة بالنسبة لبداية نطاق المحور.</li></ul></ul>"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:356
-#, fuzzy, kde-format
-#| msgid "Line in the file that should be used to determine the column names."
+#, kde-format
 msgid ""
 "Column with the values that should be used as the positions of the major "
 "ticks."
-msgstr "السطر في الملف الذي ينبغي أن يستخدم لتحديد أسماء الأعمدة آليًّا."
+msgstr ""
+"العمود الذي يحتوي على القيم التي ينبغي استخدامها كمواقع للعلامات الرئيسة."
 
 #: src/frontend/dockwidgets/AxisDock.cpp:360
 #, kde-format
@@ -15436,14 +15255,18 @@ msgid ""
 "Column Values - values in the custom column provided below are used as text "
 "labels.</li></ul></ul>"
 msgstr ""
+"يحدد اللصائق النصية التي تظهر للعلامات الرئيسة:<ul><li>قيم المواقع - تستخدم "
+"مواقع العلامات كلصائق نصية.</li><li>قيم عمود مخصصة - تستخدم القيم الموجودة "
+"في العمود المخصص المذكور أدناه كلصائق نصية.</li></ul></ul>"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:369
-#, fuzzy, kde-format
-#| msgid "Line in the file that should be used to determine the column names."
+#, kde-format
 msgid ""
 "Column with the values that should be used as the text labels for the major "
 "ticks."
-msgstr "السطر في الملف الذي ينبغي أن يستخدم لتحديد أسماء الأعمدة آليًّا."
+msgstr ""
+"العمود الذي يحتوي على القيم التي ينبغي استخدامها كلصائق نصية للعلامات "
+"الرئيسة."
 
 #: src/frontend/dockwidgets/AxisDock.cpp:375
 #, kde-format
@@ -15455,14 +15278,19 @@ msgid ""
 "Values - positions are determined by the values in the custom column "
 "provided below.</li></ul></ul>"
 msgstr ""
+"يحدد كيفية ومكان وضع العلامات الفرعية على المحور:<ul><li>العدد - توضع "
+"العلامات بمسافات متساوية، ويحدد التباعد بينها عبر عدد ثابت محدد من العلامات."
+"</li><li>التباعد - توضع العلامات بمسافات متساوية بناءً على التباعد المحدد "
+"بينها.</li><li>قيم عمود مخصصة - تحدد المواقع بناءً على القيم الموجودة في "
+"العمود المخصص المذكور أدناه.</li></ul></ul>"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:385
-#, fuzzy, kde-format
-#| msgid "Line in the file that should be used to determine the column names."
+#, kde-format
 msgid ""
 "Column with the values that should be used as the positions of the minor "
 "ticks."
-msgstr "السطر في الملف الذي ينبغي أن يستخدم لتحديد أسماء الأعمدة آليًّا."
+msgstr ""
+"العمود الذي يحتوي على القيم التي ينبغي استخدامها كمواقع للعلامات الفرعية."
 
 #: src/frontend/dockwidgets/AxisDock.cpp:635
 #, kde-format
@@ -15721,7 +15549,7 @@ msgstr "%1 رسوم بيانية صندوقية: قالب \"%2\" حُمل"
 #: src/frontend/widgets/LabelWidget.cpp:1019
 #, kde-format
 msgid "%v cm"
-msgstr ""
+msgstr "%v سم"
 
 #: src/frontend/dockwidgets/CartesianPlotDock.cpp:148
 #: src/frontend/dockwidgets/CartesianPlotDock.cpp:587
@@ -15740,7 +15568,7 @@ msgstr ""
 #: src/frontend/widgets/LabelWidget.cpp:1021
 #, kde-format
 msgid "%v in"
-msgstr ""
+msgstr "%v بوصة"
 
 #: src/frontend/dockwidgets/CartesianPlotDock.cpp:259
 #, kde-format
@@ -15829,10 +15657,9 @@ msgid "Sloped"
 msgstr "مائل"
 
 #: src/frontend/dockwidgets/CartesianPlotDock.cpp:934
-#, fuzzy, kde-format
-#| msgid "Color Map:"
+#, kde-format
 msgid "Color Map"
-msgstr "خريطة الألوان:"
+msgstr "خريطة الألوان"
 
 #: src/frontend/dockwidgets/CartesianPlotDock.cpp:940
 #, kde-format
@@ -15857,6 +15684,9 @@ msgid ""
 "the current theme apply to plot area</li><li>Color Map - colors are taken "
 "from the specified color map</li></ul>"
 msgstr ""
+"يحدد الألوان التي ستُستخدم في الرسوم البيانية:<ul><li>السمة - تُؤخذ الألوان من "
+"السمة الحالية وتُطبق على منطقة الرسم البياني</li><li>خريطة الألوان - تُؤخذ "
+"الألوان من خريطة الألوان المحددة</li></ul>"
 
 #: src/frontend/dockwidgets/CartesianPlotDock.cpp:1231
 #, kde-format
@@ -15991,7 +15821,7 @@ msgstr ""
 #, kde-format
 msgctxt "@label:spinbox Suffix for the X position in %"
 msgid "%v%"
-msgstr ""
+msgstr "%v%"
 
 #: src/frontend/dockwidgets/CartesianPlotLegendDock.cpp:407
 #: src/frontend/dockwidgets/CartesianPlotLegendDock.cpp:630
@@ -16002,7 +15832,7 @@ msgstr ""
 #, kde-format
 msgctxt "@label:spinbox Suffix for the Y position in %"
 msgid "%v%"
-msgstr ""
+msgstr "%v%"
 
 #: src/frontend/dockwidgets/CartesianPlotLegendDock.cpp:812
 #, kde-format
@@ -16136,32 +15966,27 @@ msgstr ""
 "ربط جدول البيانات نشط. يتحكَّم جدول البيانات المرتبط بحجم جدول البيانات الهدف."
 
 #: src/frontend/dockwidgets/ColumnDock.cpp:600
-#, fuzzy, kde-format
-#| msgid ""
-#| "Provided variable name is already reserved for a name of a constant. "
-#| "Please use another name."
+#, kde-format
 msgid ""
 "The variable name '%1' is already reserved for the constant '%1' (%2). "
 "Please use another name."
-msgstr "اسم المتغير المُدخَل محجوز بالفعل لاسم ثابت. يرجى استخدام اسم آخر."
+msgstr ""
+"اسم المتغير '%1' محجوز مسبقًا للثابت '%1' (%2). استخدم اسمًا آخر من فضلك."
 
 #: src/frontend/dockwidgets/ColumnDock.cpp:605
-#, fuzzy, kde-format
-#| msgid ""
-#| "Provided variable name is already reserved for a name of a function. "
-#| "Please use another name."
+#, kde-format
 msgid ""
 "The variable name '%1' is already reserved for the function '%1' (%2). "
 "Please use another name."
-msgstr "اسم المتغير المُدخَل محجوز بالفعل لاسم دالة. يرجى استخدام اسم آخر."
+msgstr ""
+"اسم المتغير '%1' محجوز مسبقًا للدالة '%1' (%2). استخدم اسمًا آخر من فضلك."
 
 #: src/frontend/dockwidgets/ColumnDock.cpp:610
-#, fuzzy, kde-format
-#| msgid "The variable name 'i' is reserved for the index of the column row."
+#, kde-format
 msgid ""
 "The variable name 'i' is reserved for the index of the column row. Please "
 "use another name."
-msgstr "اسم المتغير 'i' محجوز لفهرس صف العمود."
+msgstr "اسم المتغير 'i' محجوز لفهرس صف العمود. استخدم اسمًا آخر من فضلك."
 
 #: src/frontend/dockwidgets/ColumnDock.cpp:613
 #, kde-format
@@ -16179,10 +16004,9 @@ msgid ""
 msgstr "يجب أن يحتوي اسم المتغير على أحرف وأرقام و '_' فقط، ويجب أن يبدأ بحرف"
 
 #: src/frontend/dockwidgets/ColumnDock.cpp:636
-#, fuzzy, kde-format
-#| msgid "No valid variable selected."
+#, kde-format
 msgid "Invalid variable name provided"
-msgstr "لَم يختر متغير صالح."
+msgstr "اسم متغير غير صالح"
 
 #: src/frontend/dockwidgets/ColumnDock.cpp:642
 #, kde-format
@@ -16200,10 +16024,9 @@ msgid "Select a valid column"
 msgstr "اختر عمودًا صالحًا"
 
 #: src/frontend/dockwidgets/ColumnDock.cpp:675
-#, fuzzy, kde-format
-#| msgid "Formula:"
+#, kde-format
 msgid "Apply Formula"
-msgstr "الصّيغة:"
+msgstr "طبق المعادلة"
 
 #: src/frontend/dockwidgets/ColumnDock.cpp:812
 #: src/frontend/dockwidgets/XYFunctionCurveDock.cpp:214
@@ -16212,16 +16035,15 @@ msgid "Delete variable"
 msgstr "اِحذف المتغير"
 
 #: src/frontend/dockwidgets/ColumnDock.cpp:889
-#, fuzzy, kde-format
-#| msgid "%1: set cell formula"
+#, kde-format
 msgid "%1: apply column formula"
 msgid_plural "%1: apply column formula"
-msgstr[0] "‏%1: اضبط صيغة الخلية"
-msgstr[1] "‏%1: اضبط صيغة الخلية"
-msgstr[2] "‏%1: اضبط صيغة الخلية"
-msgstr[3] "‏%1: اضبط صيغة الخلية"
-msgstr[4] "‏%1: اضبط صيغة الخلية"
-msgstr[5] "‏%1: اضبط صيغة الخلية"
+msgstr[0] "‏%1: طبق صيغة العمود"
+msgstr[1] "‏%1: طبق صيغة العمود"
+msgstr[2] "‏%1: طبق صيغة العمود"
+msgstr[3] "‏%1: طبق صيغة العمود"
+msgstr[4] "‏%1: طبق صيغة العمود"
+msgstr[5] "‏%1: طبق صيغة العمود"
 
 #: src/frontend/dockwidgets/CursorDock.cpp:32
 #, kde-format
@@ -16354,6 +16176,14 @@ msgid ""
 "li><li><b>%7</b> - tests differences in medians between two independent "
 "groups</li>"
 msgstr ""
+"<ul><li><b>%1</b> - يختبر ما إذا كان متوسط العينة يختلف بشكل كبير عن متوسط "
+"المجتمع المعروف</li><li><b>%2</b> - يختبر ما إذا كانت عينتان مستقلتان لهما "
+"نفس المتوسط</li><li><b>%3</b> - يختبر ما إذا كان متوسط الفرق بين عينتين "
+"مرتبطتين هو صفر</li><li><b>%4</b> - يختبر ما إذا كانت عينتان مستقلتان "
+"بتباينات غير متساوية لهما نفس المتوسط</li><li><b>%5</b> - يختبر ما إذا كانت "
+"ثلاث عينات مستقلة أو أكثر لها نفس المتوسط</li><li><b>%6</b> - يختبر ما إذا "
+"كانت ثلاثة قياسات مرتبطة/متكررة أو أكثر لها نفس المتوسط</li><li><b>%7</b> - "
+"يختبر الاختلافات في القيم المتوسطة بين مجموعتين مستقلتين</li>"
 
 #: src/frontend/dockwidgets/HypothesisTestDock.cpp:141
 #, kde-format
@@ -16370,11 +16200,21 @@ msgid ""
 "each other</li><li><b>%9</b> - tests if observed data follows a specified "
 "theoretical distribution</li></ul>"
 msgstr ""
+"<li><b>%1</b> - يختبر ما إذا كان فرق الوسيط بين عينتين مرتبطتين هو صفر</"
+"li><li><b>%2</b> - يختبر الاختلافات في الوسيط بين ثلاث مجموعات مستقلة أو "
+"أكثر</li><li><b>%3</b> - يختبر الاختلافات في الوسيط بين ثلاثة قياسات مرتبطة/"
+"متكررة أو أكثر</li><li><b>%4</b> - يختبر الاختلافات في توزيعات البقاء بين "
+"مجموعتين أو أكثر</li><li><b>%5</b> - يختبر وجود اتجاه في البيانات بمرور "
+"الوقت</li><li><b>%6</b> - يختبر العشوائية في تسلسل من الملاحظات</li><li><b>"
+"%7</b> - يختبر الأنماط غير العشوائية في بيانات التحكم في العملية باستخدام "
+"السلاسل فوق/تحت الوسيط</li><li><b>%8</b> - يختبر ما إذا كان هناك متغيران "
+"فئويان مستقلين عن بعضهما البعض</li><li><b>%9</b> - يختبر ما إذا كانت "
+"البيانات المرصودة تتبع توزيعًا نظريًا محددًا</li></ul>"
 
 #: src/frontend/dockwidgets/HypothesisTestDock.cpp:330
 #, kde-format
 msgid "Selected test requires at least %1 and at most %2 non-empty variables."
-msgstr ""
+msgstr "يتطلب الاختبار المحدد %1 متغيرات غير فارغة على الأقل و %2 على الأكثر."
 
 #: src/frontend/dockwidgets/InfoElementDock.cpp:230
 #, kde-format
@@ -16484,7 +16324,7 @@ msgstr "مُتصفح الملفات"
 #: src/frontend/dockwidgets/NoteDock.cpp:27
 #, kde-format
 msgid "Plain Text"
-msgstr ""
+msgstr "نص عادي"
 
 #: src/frontend/dockwidgets/NoteDock.cpp:28
 #: src/frontend/notebook/NotebookView.cpp:110
@@ -16494,16 +16334,14 @@ msgid "Markdown"
 msgstr "مارك‌داون"
 
 #: src/frontend/dockwidgets/ProcessBehaviorChartDock.cpp:227
-#, fuzzy, kde-format
-#| msgid "Statistics"
+#, kde-format
 msgid "Statistical"
-msgstr "الإحصائيّات"
+msgstr "إحصائي"
 
 #: src/frontend/dockwidgets/ProcessBehaviorChartDock.cpp:228
-#, fuzzy, kde-format
-#| msgid "Simplification"
+#, kde-format
 msgid "Specification"
-msgstr "تبسيط"
+msgstr "مواصفات"
 
 #: src/frontend/dockwidgets/ProcessBehaviorChartDock.cpp:231
 #: src/frontend/dockwidgets/RunChartDock.cpp:146
@@ -16621,6 +16459,9 @@ msgid ""
 "properties of the sample.</li><li>Specification - custom user-defined values "
 "are used.</li></ul>"
 msgstr ""
+"حدد القيم التي يجب استخدامها لخطوط المركز والحدود:<ul><li>إحصائي - تُحسب "
+"القيم بناءً على الخصائص الإحصائية للعينة.</li><li>تحديد - تُستخدم قيم مخصصة "
+"يُحددها المستخدم.</li></ul>"
 
 #: src/frontend/dockwidgets/ProcessBehaviorChartDock.cpp:291
 #, kde-format
@@ -16670,16 +16511,14 @@ msgid ""
 msgstr "التوزيع المستَخدم لحساب المئينات لمقارنتها بمئينات البيانات المُعطاة"
 
 #: src/frontend/dockwidgets/ReferenceLineDock.cpp:126
-#, fuzzy, kde-format
-#| msgid "%1 reference lines: template \"%2\" loaded"
+#, kde-format
 msgid "%1 reference lines: orientation changed"
-msgstr "%1 خطوط مرجعية: قالب \"%2\" حُمل"
+msgstr "%1 سطور مرجعية: تغير الاتجاه"
 
 #: src/frontend/dockwidgets/ReferenceLineDock.cpp:128
-#, fuzzy, kde-format
-#| msgid "%1: precision changed"
+#, kde-format
 msgid "%1: orientation changed"
-msgstr "%1: غير الدقة"
+msgstr "%1: تغير الاتجاه"
 
 #: src/frontend/dockwidgets/ReferenceLineDock.cpp:248
 #, kde-format
@@ -16706,22 +16545,19 @@ msgid "Match Complete Word"
 msgstr "طابِق الكلمة الكاملة"
 
 #: src/frontend/dockwidgets/ScriptDock.cpp:53
-#, fuzzy, kde-format
-#| msgid "Day Names"
+#, kde-format
 msgid "Copy Name"
-msgstr "أسماء الأيام"
+msgstr "انسخ الاسم"
 
 #: src/frontend/dockwidgets/ScriptDock.cpp:54
-#, fuzzy, kde-format
-#| msgid "Drop Values"
+#, kde-format
 msgid "Copy Value"
-msgstr "أَسقِط القيم"
+msgstr "انسخ القيمة"
 
 #: src/frontend/dockwidgets/ScriptDock.cpp:55
-#, fuzzy, kde-format
-#| msgid "Uniform Random Values"
+#, kde-format
 msgid "Copy Name and Value"
-msgstr "قيم عشوائية موحدة"
+msgstr "انسخ الاسم والقيمة"
 
 #: src/frontend/dockwidgets/SeasonalDecompositionDock.cpp:168
 #, kde-format
@@ -16730,6 +16566,9 @@ msgid ""
 "Seasonal-trend decomposition based on LOESS (\"Locally Estimated Scatterplot "
 "Smoothing\")</li><li>MSTL - STL for multiple seasonalities</li></ul>"
 msgstr ""
+"الطريقة المستخدَمة لأداء فك التعمية للاتجاه-الموسمي:<ul><li>STL - فك التعمية "
+"للاتجاه-الموسمي بناءً على LOESS (تجنيس مبعثر مقدر محليًا)</li><li>MSTL - ‏STL "
+"للمواسم المتعددة</li></ul>"
 
 #: src/frontend/dockwidgets/SeasonalDecompositionDock.cpp:179
 #, kde-format
@@ -16737,6 +16576,8 @@ msgid ""
 "If enabled, uses a data-dependent weighting function to get more robust "
 "result if the data has outliers."
 msgstr ""
+"إن جرى التمكين، يستخدِم دالة وزن معتمِدة على البيانات للحصول على نتيجة أكثر "
+"متانة إن احتوت البيانات على قيم شاذة."
 
 #: src/frontend/dockwidgets/SeasonalDecompositionDock.cpp:184
 #, kde-format
@@ -16748,16 +16589,21 @@ msgid ""
 "seasonality</li><li>12 - for monthly data with yearly seasonality (12 "
 "months)</li></ul>"
 msgstr ""
+"فترة المكوِّن الموسمي. أمثلة:<ul><li>24 - للبيانات الساعية ذات الموسمية "
+"اليومية (24 ساعة)</li><li>168 - للبيانات الساعية ذات الموسمية الأسبوعية (7 * "
+"24 ساعة = 168 ساعة)</li><li>7 - للبيانات اليومية ذات الموسمية الأسبوعية (7 "
+"أيام)</li><li>365 - للبيانات اليومية ذات الموسمية السنوية (365 يومًا)</"
+"li><li>12 - للبيانات الشهرية ذات الموسمية السنوية (12 شهرًا)</li></ul>"
 
 #: src/frontend/dockwidgets/SeasonalDecompositionDock.cpp:196
 #, kde-format
 msgid "Length of the seasonal smoother, must be odd and at least 3."
-msgstr ""
+msgstr "طول المِجناس الموسمي، يجب أن يكون فرديًا و 3 على الأقل."
 
 #: src/frontend/dockwidgets/SeasonalDecompositionDock.cpp:200
 #, kde-format
 msgid "Length of the trend smoother, must be odd and at least 3."
-msgstr ""
+msgstr "طول مِجناس الاتجاه، يجب أن يكون فرديًا و 3 على الأقل."
 
 #: src/frontend/dockwidgets/SeasonalDecompositionDock.cpp:203
 #, kde-format
@@ -16765,72 +16611,73 @@ msgid ""
 "If enabled, uses the smallest odd integer greater than 1.5 * \"Period\" / (1 "
 "- 1.5 / \"Seasonal Length\")."
 msgstr ""
+"إن جرى التمكين، يستخدِم أصغر عدد صحيح فردي أكبر من 1.5 * «الفترة» / (1 - "
+"1.5 / «الطول الموسمي»)."
 
 #: src/frontend/dockwidgets/SeasonalDecompositionDock.cpp:205
 #, kde-format
 msgid "Length of the low-pass filter, must be odd and at least 3."
-msgstr ""
+msgstr "طول مرشح التمرير المنخفض، يجب أن يكون فرديًا و 3 على الأقل."
 
 #: src/frontend/dockwidgets/SeasonalDecompositionDock.cpp:208
 #, kde-format
 msgid "If enabled, uses the smallest odd integer greater than \"Period\"."
-msgstr ""
+msgstr "إن جرى التمكين، يستخدِم أصغر عدد صحيح فردي أكبر من «الفترة»."
 
 #: src/frontend/dockwidgets/SeasonalDecompositionDock.cpp:211
-#, fuzzy, kde-format
-#| msgid "Constant"
+#, kde-format
 msgid "0 - Constant"
-msgstr "ثابت"
+msgstr "0 - ثابت"
 
 #: src/frontend/dockwidgets/SeasonalDecompositionDock.cpp:212
 #, kde-format
 msgid "1 - Constant and Trend"
-msgstr ""
+msgstr "1 - ثابت واتجاه"
 
 #: src/frontend/dockwidgets/SeasonalDecompositionDock.cpp:225
 #, kde-format
 msgid "The degree of locally-fitted polynomial for the seasonal component."
-msgstr ""
+msgstr "درجة كثير الحدود الملائم محليًا للمكوِّن الموسمي."
 
 #: src/frontend/dockwidgets/SeasonalDecompositionDock.cpp:229
 #, kde-format
 msgid "The degree of locally-fitted polynomial for the trend component."
-msgstr ""
+msgstr "درجة كثير الحدود الملائم محليًا لمكوِّن الاتجاه."
 
 #: src/frontend/dockwidgets/SeasonalDecompositionDock.cpp:233
 #, kde-format
 msgid "The degree of locally-fitted polynomial for the low-pass component."
-msgstr ""
+msgstr "درجة كثير الحدود الملائم محليًا لمكوِّن التمرير المنخفض."
 
 #: src/frontend/dockwidgets/SeasonalDecompositionDock.cpp:238
 #, kde-format
 msgid "The number of jumps to include in the seasonal component."
-msgstr ""
+msgstr "عدد القفزات المضمَّنة في المكوِّن الموسمي."
 
 #: src/frontend/dockwidgets/SeasonalDecompositionDock.cpp:241
 #, kde-format
 msgid "If enabled, uses \"Seasonal Length\" / 10."
-msgstr ""
+msgstr "إن جرى التمكين، يستخدِم «الطول الموسمي» / 10."
 
 #: src/frontend/dockwidgets/SeasonalDecompositionDock.cpp:243
 #, kde-format
 msgid "The number of jumps to include in the trend component."
-msgstr ""
+msgstr "عدد القفزات المضمَّنة في مكوِّن الاتجاه."
 
 #: src/frontend/dockwidgets/SeasonalDecompositionDock.cpp:246
 #, kde-format
 msgid "If enabled, uses \"Trend Length\" / 10."
-msgstr ""
+msgstr "إن جرى التمكين، يستخدِم «طول الاتجاه» / 10."
 
 #: src/frontend/dockwidgets/SeasonalDecompositionDock.cpp:248
 #, kde-format
 msgid "The number of jumps to include in the low-pass component."
-msgstr ""
+msgstr "عدد القفزات المضمَّنة في مكوِّن التمرير المنخفض."
 
 #: src/frontend/dockwidgets/SeasonalDecompositionDock.cpp:251
 #, kde-format
 msgid "If enabled, uses \"Low-Pass Length\" / 10."
-msgstr ""
+msgstr "إن جرى التمكين، يستخدِم «طول التمرير المنخفض» / 10."
 
 #: src/frontend/dockwidgets/SeasonalDecompositionDock.cpp:254
 #, kde-format
@@ -16840,25 +16687,27 @@ msgid ""
 "168h) seasonality</li><li>7, 365 - for daily data with weekly (7 days) and "
 "yearly (365 days) seasonality</li></ul>"
 msgstr ""
+"فترات المكوِّنات الموسمية، قيم مفصولة بفواصل. أمثلة:<ul><li>24، 168 - للبيانات "
+"الساعية ذات الموسمية اليومية (24 ساعة) والأسبوعية (7 * 24 ساعة = 168 ساعة)</"
+"li><li>7، 365 - للبيانات اليومية ذات الموسمية الأسبوعية (7 أيام) والسنوية "
+"(365 يومًا)</li></ul>"
 
 #: src/frontend/dockwidgets/SeasonalDecompositionDock.cpp:262
 #, kde-format
 msgid ""
 "The lambda parameter for the Box-Cox transformation applied prior to "
 "decomposition."
-msgstr ""
+msgstr "معامل لامدا لتحويل بوكس-كوكس المطبَّق قبل فك التعمية."
 
 #: src/frontend/dockwidgets/SeasonalDecompositionDock.cpp:266
-#, fuzzy, kde-format
-#| msgid "Number of iterations to perform."
+#, kde-format
 msgid "Number of iterations used to refine the seasonal component."
-msgstr "عدد التكرارات اللازمة للإجراء."
+msgstr "عدد التكرارات المستخدَمة لتنقيح المكوِّن الموسمي."
 
 #: src/frontend/dockwidgets/SeasonalDecompositionDock.cpp:646
-#, fuzzy, kde-format
-#| msgid "%1 custom points: template \"%2\" loaded"
+#, kde-format
 msgid "%1 seasonal decompositions: template \"%2\" loaded"
-msgstr "%1 نقاط مخصصة: قالب \"%2\" حُمل"
+msgstr "%1 فكّ تعمية موسمي: قالب \"%2\" جرى تحميله"
 
 #: src/frontend/dockwidgets/SpreadsheetDock.cpp:49
 #, kde-format
@@ -16866,10 +16715,9 @@ msgid "Spreadsheet to synchronize the number of rows with"
 msgstr "جدول البيانات لمزامنة عدد الصفوف معه"
 
 #: src/frontend/dockwidgets/SpreadsheetDock.cpp:53
-#, fuzzy, kde-format
-#| msgid "Column Statistics Spreadsheet"
+#, kde-format
 msgid "Show Columns Statistics Spreadsheet"
-msgstr "جدول بيانات إحصاءات العمود"
+msgstr "اعرض جدول بيانات إحصاءات الأعمدة"
 
 #: src/frontend/dockwidgets/SpreadsheetDock.cpp:233
 #, kde-format
@@ -16951,6 +16799,12 @@ msgid ""
 "interpolation using first and last point and subtract it.</li><li>Linear "
 "Regression - do a linear regression to the data and subtract it.</li></ul>"
 msgstr ""
+"الطريقة المستخدمة لحساب تصحيح خط الأساس:<ul><li>arPLS - طريقة أقل المربعات "
+"المعاقبة المعاد ترجيحها بشكل غير متماثل.</li><li>الحد الأدنى - طرح الحد "
+"الأدنى من البيانات.</li><li>الحد الأقصى - طرح الحد الأقصى من البيانات.</"
+"li><li>المتوسط - طرح متوسط البيانات.</li><li>الوسيط - طرح الوسيط من البيانات."
+"</li><li>نقاط النهاية - إجراء استيفاء خطي باستخدام النقطة الأولى والأخيرة "
+"وطرحها.</li><li>الانحدار الخطي - إجراء انحدار خطي للبيانات وطرحها.</li></ul>"
 
 #: src/frontend/dockwidgets/XYBaselineCorrectionCurveDock.cpp:202
 #: src/frontend/spreadsheet/AddSubtractValueDialog.cpp:163
@@ -16975,10 +16829,9 @@ msgid "Number of iterations to perform."
 msgstr "عدد التكرارات اللازمة للإجراء."
 
 #: src/frontend/dockwidgets/XYBaselineCorrectionCurveDock.cpp:307
-#, fuzzy, kde-format
-#| msgid "Correlation status: %1"
+#, kde-format
 msgid "Baseline correction status: %1"
-msgstr "حالة الارتباط: %1"
+msgstr "حالة تصحيح خط الأساس: %1"
 
 #. i18n: ectx: property (text), widget (QLabel, lKernel)
 #: src/frontend/dockwidgets/XYConvolutionCurveDock.cpp:174
@@ -17175,15 +17028,14 @@ msgstr "الطّراز:"
 
 #: src/frontend/dockwidgets/XYFitCurveDock.cpp:818
 #: src/frontend/GuiTools.cpp:742
-#, fuzzy, kde-format
-#| msgid "Description"
+#, kde-format
 msgid "Description:"
-msgstr "الوصف"
+msgstr "الوصف:"
 
 #: src/frontend/dockwidgets/XYFitCurveDock.cpp:819
 #, kde-format
 msgid "User defined model"
-msgstr ""
+msgstr "نموذج يُحدد من قبل المستخدم"
 
 #. i18n: ectx: property (text), widget (QLabel, lDegree)
 #: src/frontend/dockwidgets/XYFitCurveDock.cpp:863
@@ -17239,7 +17091,7 @@ msgstr "القطع الأعلى:"
 #, kde-format
 msgctxt "@label:spinbox Suffix for the frequency"
 msgid "%v Hz"
-msgstr ""
+msgstr "%v هرتز"
 
 #: src/frontend/dockwidgets/XYFourierFilterCurveDock.cpp:421
 #, kde-format
@@ -17335,6 +17187,19 @@ msgid ""
 "distance apart and ensuring no point deviates more than a set tolerance from "
 "the simplified line.</li></ul>"
 msgstr ""
+"طريقة تبسيط الخط:<ul><li>دوغلاس-بوكر (Douglas-Peucker) - تقسّم الخط تكراريًا "
+"وتحتفظ فقط بالنقاط التي تنحرف أكثر من عتبة محددة عن مقطع الخط بين نقطتي "
+"البداية والنهاية.</li><li>فيسفالينغام-وايت (Visvalingam-Whyatt) - تزيل بشكل "
+"متكرر النقطة التي تساهم بأقل مساحة فعالة في شكل المضلع حتى يتم الوصول إلى "
+"عدد مرغوب من النقاط أو عتبة للمساحة.</li><li>المسافة العمودية - تقيس المسافة "
+"العمودية لكل نقطة عن خط مرجعي وتحتفظ فقط بالنقاط التي تتجاوز عتبة.</"
+"li><li>النقطة ن (n-th Point) - تبقي على كل نقطة ن فقط.</li><li>المسافة "
+"القطرية - تقيس مسافة كل نقطة عن النقطة المحتفظ بها السابقة وتحتفظ فقط "
+"بالنقاط التي تتجاوز عتبة.</li><li>الاستيفاء.</li><li>أوفايم (Opheim) - "
+"تستخدم كل من التسامح للمسافة والزاوية لتبسيط الخطوط. وتحتفظ بالنقاط فقط إذا "
+"سقطت خارج مسافة محددة وعتبة زاوية من النقطة المحتفظ بها السابقة.</"
+"li><li>لانغ (Lang) - تحتفظ بالنقاط التي تفصل بينها مسافة محددة على الأقل "
+"وتضمن أن لا تنحرف أي نقطة أكثر من تسامح معين عن الخط المبسّط.</li></ul>"
 
 #: src/frontend/dockwidgets/XYLineSimplificationCurveDock.cpp:214
 #: src/frontend/dockwidgets/XYLineSimplificationCurveDock.cpp:218
@@ -17348,17 +17213,17 @@ msgstr "التفاوت (المسافة):"
 #: src/frontend/dockwidgets/XYLineSimplificationCurveDock.cpp:215
 #, kde-format
 msgid "Maximum perpendicular distance from the connecting line segment"
-msgstr ""
+msgstr "أقصى مسافة عمودية عن مقطع الخط الواصل"
 
 #: src/frontend/dockwidgets/XYLineSimplificationCurveDock.cpp:219
 #, kde-format
 msgid "Maximum radial distance from the previous retained point"
-msgstr ""
+msgstr "أقصى مسافة قطرية عن النقطة المحتفظ بها السابقة"
 
 #: src/frontend/dockwidgets/XYLineSimplificationCurveDock.cpp:224
 #, kde-format
 msgid "Maximum perpendicular distance from the line segment"
-msgstr ""
+msgstr "أقصى مسافة عمودية عن مقطع الخط"
 
 #: src/frontend/dockwidgets/XYLineSimplificationCurveDock.cpp:227
 #, kde-format
@@ -17366,10 +17231,9 @@ msgid "Number of points:"
 msgstr "عدد النقاط:"
 
 #: src/frontend/dockwidgets/XYLineSimplificationCurveDock.cpp:228
-#, fuzzy, kde-format
-#| msgid "The number of vectors in the file"
+#, kde-format
 msgid "Target number of points in the simplified line"
-msgstr "عدد المُتَّجِهات في الملف"
+msgstr "العدد المستهدف للنقاط في الخط المبسّط"
 
 #: src/frontend/dockwidgets/XYLineSimplificationCurveDock.cpp:231
 #, kde-format
@@ -17379,7 +17243,7 @@ msgstr "حجم الخطوة:"
 #: src/frontend/dockwidgets/XYLineSimplificationCurveDock.cpp:232
 #, kde-format
 msgid "Keep every n-th point (n is the step size)"
-msgstr ""
+msgstr "احتفظ بكل نقطة ن (ن هي حجم الخطوة)"
 
 #: src/frontend/dockwidgets/XYLineSimplificationCurveDock.cpp:236
 #, kde-format
@@ -17389,13 +17253,12 @@ msgstr "يتكرّر:"
 #: src/frontend/dockwidgets/XYLineSimplificationCurveDock.cpp:237
 #, kde-format
 msgid "Maximum perpendicular distance from the reference line"
-msgstr ""
+msgstr "أقصى مسافة عمودية عن الخط المرجعي"
 
 #: src/frontend/dockwidgets/XYLineSimplificationCurveDock.cpp:238
-#, fuzzy, kde-format
-#| msgid "Number of iterations to perform."
+#, kde-format
 msgid "Number of iterations to apply the simplification"
-msgstr "عدد التكرارات اللازمة للإجراء."
+msgstr "عدد التكرارات لتطبيق التبسيط"
 
 #: src/frontend/dockwidgets/XYLineSimplificationCurveDock.cpp:241
 #, kde-format
@@ -17405,7 +17268,7 @@ msgstr "التفاوت (المساحة):"
 #: src/frontend/dockwidgets/XYLineSimplificationCurveDock.cpp:242
 #, kde-format
 msgid "Minimum area contribution threshold for retaining points"
-msgstr ""
+msgstr "الحد الأدنى لعتبة المساهمة في المساحة للاحتفاظ بالنقاط"
 
 #: src/frontend/dockwidgets/XYLineSimplificationCurveDock.cpp:245
 #, kde-format
@@ -17420,12 +17283,12 @@ msgstr "الحد الأقصى للتفاوت:"
 #: src/frontend/dockwidgets/XYLineSimplificationCurveDock.cpp:247
 #, kde-format
 msgid "Minimum distance threshold from retained point"
-msgstr ""
+msgstr "الحد الأدنى لعتبة المسافة عن النقطة المحتفظ بها"
 
 #: src/frontend/dockwidgets/XYLineSimplificationCurveDock.cpp:248
 #, kde-format
 msgid "Maximum distance threshold from retained point"
-msgstr ""
+msgstr "الحد الأقصى لعتبة المسافة عن النقطة المحتفظ بها"
 
 #: src/frontend/dockwidgets/XYLineSimplificationCurveDock.cpp:252
 #, kde-format
@@ -17435,12 +17298,12 @@ msgstr "منطقة البحث:"
 #: src/frontend/dockwidgets/XYLineSimplificationCurveDock.cpp:253
 #, kde-format
 msgid "Minimum point spacing distance"
-msgstr ""
+msgstr "الحد الأدنى لمسافة تباعد النقاط"
 
 #: src/frontend/dockwidgets/XYLineSimplificationCurveDock.cpp:254
 #, kde-format
 msgid "Search region size in units of points"
-msgstr ""
+msgstr "حجم منطقة البحث بوحدات من النقاط"
 
 #: src/frontend/dockwidgets/XYLineSimplificationCurveDock.cpp:591
 #, kde-format
@@ -17458,15 +17321,14 @@ msgid "area error: %1"
 msgstr "خطأ المساحة: %1"
 
 #: src/frontend/dockwidgets/XYPiecewiseLinearFitCurveDock.cpp:388
-#, fuzzy, kde-format
-#| msgid "Contains"
+#, kde-format
 msgid "Continuous"
-msgstr "اِحتوِ على"
+msgstr "مستمر"
 
 #: src/frontend/dockwidgets/XYPiecewiseLinearFitCurveDock.cpp:389
 #, kde-format
 msgid "Discontinuous"
-msgstr ""
+msgstr "غير مستمر"
 
 #: src/frontend/dockwidgets/XYPiecewiseLinearFitCurveDock.cpp:392
 #, kde-format
@@ -17476,6 +17338,9 @@ msgid ""
 "Exact Linear Time): detection of changepoints with linear computational cost."
 "</li></ul>"
 msgstr ""
+"طريقة كشف نقاط التغير:<ul><li>التقسيم الثنائي: تقسيم البيانات عوديًا إلى "
+"مقاطع لكشف نقاط التغير.</li><li>PELT (الزمن الخطي الدقيق المشذّب): كشف نقاط "
+"التغير بتكلفة حسابية خطية.</li></ul>"
 
 #: src/frontend/dockwidgets/XYPiecewiseLinearFitCurveDock.cpp:401
 #, kde-format
@@ -17483,6 +17348,8 @@ msgid ""
 "Minimum number of data points in a segment. Segments with fewer data points "
 "are merged with neighboring segments."
 msgstr ""
+"الحد الأدنى لعدد نقاط البيانات في الجزء. الأجزاء التي تحتوي على نقاط بيانات "
+"أقل تُدمج مع الأجزاء المجاورة."
 
 #: src/frontend/dockwidgets/XYPiecewiseLinearFitCurveDock.cpp:405
 #, kde-format
@@ -17493,6 +17360,12 @@ msgid ""
 "Scale with your data: ~1 for Y-values near 1, ~10-100 for large values, "
 "~0.01-0.1 for small values."
 msgstr ""
+"تكلفة إضافة نقطة تغيير. يجب أن يتجاوزها تحسن الملاءمة (انخفاض SSE) لتبرير "
+"التقسيم.\n"
+"تؤدي القيم المنخفضة إلى اكتشاف المزيد من نقاط التغيير، بينما تؤدي القيم "
+"المرتفعة إلى اكتشاف عدد أقل منها.\n"
+"اضبط القيمة وفقًا لبياناتك: ~1 للقيم على المحور الصادي القريبة من 1، ~10-100 "
+"للقيم الكبيرة، ~0.01-0.1 للقيم الصغيرة."
 
 #: src/frontend/dockwidgets/XYPiecewiseLinearFitCurveDock.cpp:409
 #, kde-format
@@ -17500,6 +17373,7 @@ msgid ""
 "Determine if the fit should be continuous or discontinuous at the "
 "changepoints."
 msgstr ""
+"حدد ما إذا كانت الملاءمة يجب أن تكون مستمرة أو غير مستمرة عند نقاط التغيير."
 
 #: src/frontend/dockwidgets/XYPiecewiseLinearFitCurveDock.cpp:414
 #, kde-format
@@ -17507,6 +17381,8 @@ msgid ""
 "X-range of the data used for the fit. Only data points within this range are "
 "considered."
 msgstr ""
+"مدى X للبيانات المستخدمة في المطابقة. تُعتبر نقاط البيانات الواقعة ضمن هذا "
+"المدى فقط."
 
 #: src/frontend/dockwidgets/XYPiecewiseLinearFitCurveDock.cpp:417
 #, kde-format
@@ -17514,16 +17390,18 @@ msgid ""
 "If checked, the data range used for the fit is automatically determined from "
 "the data. A custom range can be specified otherwise."
 msgstr ""
+"إذا حُدد، يُعيَّن مدى البيانات المستخدم في المطابقة آليًا من البيانات. ويمكن "
+"تحديد مدى مخصص بخلاف ذلك."
 
 #: src/frontend/dockwidgets/XYPiecewiseLinearFitCurveDock.cpp:420
 #, kde-format
 msgid "Minimum X-value of the data used for the fit."
-msgstr ""
+msgstr "أدنى قيمة X للبيانات المستخدمة في المطابقة."
 
 #: src/frontend/dockwidgets/XYPiecewiseLinearFitCurveDock.cpp:422
 #, kde-format
 msgid "Maximum X-value of the data used for the fit."
-msgstr ""
+msgstr "أقصى قيمة X للبيانات المستخدمة في المطابقة."
 
 #: src/frontend/dockwidgets/XYSmoothCurveDock.cpp:199
 #, kde-format
@@ -17537,34 +17415,40 @@ msgid ""
 "squares fitting of polynomials to segments of the data.</li><li>LOWESS - "
 "locally weighted scatterplot smoothing.</li></ul>"
 msgstr ""
+"الطريقة المستخدمة لتمليس البيانات:<ul><li>المتوسط المتحرك (مركزي) - تمليس "
+"باستخدام متوسط عدد ثابت من النقاط، ويُمركز المتوسط على النقطة الحالية.</"
+"li><li>المتوسط المتحرك (متأخر) - تمليس باستخدام متوسط عدد ثابت من النقاط، "
+"ويتأخر المتوسط عن النقطة الحالية.</li><li>النسبة المئوية - تمليس باستخدام "
+"النسبة المئوية لعدد ثابت من النقاط.</li><li>سافيتسكي-غولاي - تمليس باستخدام "
+"توافق متعددات الحدود بطريقة المربعات الصغرى مع مقاطع البيانات.</"
+"li><li>LOWESS - تمليس مبعثر موزون محليًا.</li></ul>"
 
 #: src/frontend/dockwidgets/XYSmoothCurveDock.cpp:211
-#, fuzzy, kde-format
-#| msgid "Number of seconds in 1 minute"
+#, kde-format
 msgid "Number of points in the moving window"
-msgstr "عدد الثواني في 1 دقيقة"
+msgstr "عدد النقاط في النافذة المتحركة"
 
 #: src/frontend/dockwidgets/XYSmoothCurveDock.cpp:215
 #, kde-format
 msgid ""
 "Weighting type to define different weights for the points in the moving "
 "window"
-msgstr ""
+msgstr "نوع التوزين لتعريف أوزان مختلفة للنقاط في النافذة المتحركة"
 
 #: src/frontend/dockwidgets/XYSmoothCurveDock.cpp:219
 #, kde-format
 msgid "Percentile of the points in the moving window"
-msgstr ""
+msgstr "النسبة المئوية للنقاط في النافذة المتحركة"
 
 #: src/frontend/dockwidgets/XYSmoothCurveDock.cpp:223
 #, kde-format
 msgid "The order of the polynomial used to fit the points in the moving window"
-msgstr ""
+msgstr "رتبة متعددة الحدود المستخدمة لتوافق النقاط في النافذة المتحركة"
 
 #: src/frontend/dockwidgets/XYSmoothCurveDock.cpp:227
 #, kde-format
 msgid "The fraction of the data used to perform the local fit."
-msgstr ""
+msgstr "كسر البيانات المستخدم لإجراء التوافق المحلي."
 
 #: src/frontend/dockwidgets/XYSmoothCurveDock.cpp:231
 #, kde-format
@@ -17572,27 +17456,28 @@ msgid ""
 "If delta > 0, values of y-data within delta of each other will use "
 "interpolation instead of full regression."
 msgstr ""
+"إذا كانت دلتا > 0، فستستخدم قيم بيانات y الواقعة ضمن دلتا من بعضها البعض "
+"الاستيفاء بدلًا من الانحدار الكامل."
 
 #: src/frontend/dockwidgets/XYSmoothCurveDock.cpp:235
-#, fuzzy, kde-format
-#| msgid "Exceeded max number of iterations"
+#, kde-format
 msgid "The number of robustifying iterations"
-msgstr "تجاوز العدد الأقصى للتكرارات"
+msgstr "عدد التكرارات المقوية"
 
 #: src/frontend/dockwidgets/XYSmoothCurveDock.cpp:239
 #, kde-format
 msgid "Padding mode to handle the edges of the data set"
-msgstr ""
+msgstr "نمط الحشو لمعالجة حواف مجموعة البيانات"
 
 #: src/frontend/dockwidgets/XYSmoothCurveDock.cpp:243
 #, kde-format
 msgid "The value for constant padding at the left edge"
-msgstr ""
+msgstr "قيمة الحشو الثابت عند الحافة اليسرى"
 
 #: src/frontend/dockwidgets/XYSmoothCurveDock.cpp:247
 #, kde-format
 msgid "The value for constant padding at the right edge"
-msgstr ""
+msgstr "قيمة الحشو الثابت عند الحافة اليمنى"
 
 #: src/frontend/dockwidgets/XYSmoothCurveDock.cpp:523
 #, kde-format
@@ -17684,12 +17569,10 @@ msgid "Properties: Function Curve"
 msgstr "الخصائص: منحنى الدالة"
 
 #: src/frontend/GuiObserver.cpp:300
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Properties: Interpolation"
+#, kde-format
 msgctxt "@title:window"
 msgid "Properties: Line Simplification"
-msgstr "الخصائص: استيفاء"
+msgstr "الخصائص: تبسيط الخط"
 
 #: src/frontend/GuiObserver.cpp:305
 #, kde-format
@@ -17722,12 +17605,10 @@ msgid "Properties: Fit"
 msgstr "الخصائص: ملاءمة"
 
 #: src/frontend/GuiObserver.cpp:330
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Properties: Reference Line"
+#, kde-format
 msgctxt "@title:window"
 msgid "Properties: Piecewise Linear Fit"
-msgstr "الخصائص: خط مرجعي"
+msgstr "الخصائص: ملاءمة خطية متعددة الأجزاء"
 
 #: src/frontend/GuiObserver.cpp:335
 #, kde-format
@@ -17754,12 +17635,10 @@ msgid "Properties: Convolution/Deconvolution"
 msgstr "الخصائص: الالتفاف/فك الالتفاف"
 
 #: src/frontend/GuiObserver.cpp:355
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Properties: Integration"
+#, kde-format
 msgctxt "@title:window"
 msgid "Properties: Baseline Correction"
-msgstr "الخصائص: تكامل"
+msgstr "الخصائص: تصحيح خط الأساس"
 
 #: src/frontend/GuiObserver.cpp:360
 #, kde-format
@@ -17816,11 +17695,10 @@ msgid "Run Chart"
 msgstr "مخطط الجريان"
 
 #: src/frontend/GuiObserver.cpp:408
-#, fuzzy, kde-format
-#| msgid "Pareto Plot"
+#, kde-format
 msgctxt "@title:window"
 msgid "Pareto Chart"
-msgstr "رسم باريتو"
+msgstr "مخطط باريتو"
 
 #: src/frontend/GuiObserver.cpp:413
 #, kde-format
@@ -17865,20 +17743,16 @@ msgid "Properties: Data Extractor"
 msgstr "الخصائص: مستخرج البيانات"
 
 #: src/frontend/GuiObserver.cpp:455
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Properties: Notes"
+#, kde-format
 msgctxt "@title:window"
 msgid "Properties: Hypothesis Test"
-msgstr "خصائص: مُدوّنات"
+msgstr "خصائص: اختبار الفرضية"
 
 #: src/frontend/GuiObserver.cpp:462
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Properties: Data Reduction"
+#, kde-format
 msgctxt "@title:window"
 msgid "Properties: Seasonal Decomposition"
-msgstr "الخصائص: تقليل البيانات"
+msgstr "الخصائص: فك التعمية الموسمي"
 
 #: src/frontend/GuiObserver.cpp:468
 #, kde-format
@@ -17936,12 +17810,10 @@ msgid "Properties: Workbook"
 msgstr "خصائص: مُصنَّف"
 
 #: src/frontend/GuiObserver.cpp:545
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Properties: Fit"
+#, kde-format
 msgctxt "@title:window"
 msgid "Properties: Script"
-msgstr "الخصائص: ملاءمة"
+msgstr "خصائص: سكربت"
 
 #: src/frontend/GuiTools.cpp:82 src/frontend/GuiTools.cpp:126
 #: src/frontend/GuiTools.cpp:155 src/frontend/GuiTools.cpp:217
@@ -17980,10 +17852,9 @@ msgid "Dash-dot-dot Line"
 msgstr "خط من شرطة - نقطة - نقطة"
 
 #: src/frontend/GuiTools.cpp:132 src/frontend/GuiTools.cpp:161
-#, fuzzy, kde-format
-#| msgid "Dot Line"
+#, kde-format
 msgid "Round Dot Line"
-msgstr "خطّ مُنقَّط"
+msgstr "خط منقّط دائري"
 
 #: src/frontend/GuiTools.cpp:272
 #, kde-format
@@ -18182,20 +18053,19 @@ msgid "Images (%1)"
 msgstr "الصور (%1)"
 
 #: src/frontend/GuiTools.cpp:624
-#, fuzzy, kde-format
-#| msgid "Select predefined function"
+#, kde-format
 msgid "Select file to load function definition"
-msgstr "اختر دالة مسبقة التحديد"
+msgstr "اِختر ملفًّا لتحميل تعريف الدالّة"
 
 #: src/frontend/GuiTools.cpp:641 src/frontend/GuiTools.cpp:731
 #, kde-format
 msgid "LabPlot Function Definition"
-msgstr ""
+msgstr "تعريف دالّة LabPlot معمل الرسم"
 
 #: src/frontend/GuiTools.cpp:715
 #, kde-format
 msgid "Select file to save function definition"
-msgstr ""
+msgstr "اِختر ملفًّا لحفظ تعريف الدالّة"
 
 #. i18n: ectx: property (text), widget (QLabel, lComment)
 #. i18n: ectx: property (text), widget (QLabel, label_9)
@@ -18436,10 +18306,9 @@ msgstr "شريط أدوات جدول البيانات"
 
 #. i18n: ectx: ToolBar (live_data_toolbar)
 #: src/frontend/labplotui.rc:79
-#, fuzzy, kde-format
-#| msgid "Live Data Source..."
+#, kde-format
 msgid "Live Data Source Toolbar"
-msgstr "مصدر البيانات المباشر..."
+msgstr "شريط أدوات مصدر البيانات المباشر"
 
 #. i18n: ectx: ToolBar (notebook_toolbar)
 #: src/frontend/labplotui.rc:85
@@ -18604,7 +18473,7 @@ msgstr "كُرّاسات Jupyter ‏(*.ipynb)"
 #: src/frontend/MainWin.cpp:743
 #, kde-format
 msgid "Python Scripts (*.py)"
-msgstr ""
+msgstr "سكربتات بايثون (*.py)"
 
 #: src/frontend/MainWin.cpp:750
 #, kde-format
@@ -18674,10 +18543,9 @@ msgid "Couldn't open the temporary file for writing."
 msgstr "لا أستطع فتح الملفّ المؤقّت للكتابة."
 
 #: src/frontend/MainWin.cpp:1025
-#, fuzzy, kde-format
-#| msgid "Loading %1..."
+#, kde-format
 msgid "Saving %1..."
-msgstr "يحمّل %1..."
+msgstr "يحفظ %1..."
 
 #: src/frontend/MainWin.cpp:1103
 #, kde-format
@@ -18695,10 +18563,9 @@ msgid "Couldn't open the file '%1' for writing."
 msgstr "لا أستطع فتح الملفّ '%1' للكتابة."
 
 #: src/frontend/MainWin.cpp:1133
-#, fuzzy, kde-format
-#| msgid "Project successfully opened (in %1 seconds)."
+#, kde-format
 msgid "Project successfully saved (in %1 seconds)."
-msgstr "فُتِح المشروع بنجاح (في %1 ثانية)."
+msgstr "حُفظ المشروع بنجاح (في %1 ثانية)."
 
 #: src/frontend/MainWin.cpp:1187 src/frontend/MainWin.cpp:1199
 #, kde-format
@@ -19024,20 +18891,19 @@ msgid "%1: clear selected rows(s)"
 msgstr "%1: اِمسح الصّف (الصفوف) المنتقاة"
 
 #: src/frontend/note/NoteView.cpp:96
-#, fuzzy, kde-format
-#| msgid "&Edit"
+#, kde-format
 msgid "Edit"
-msgstr "ت&حرير"
+msgstr "حرر"
 
 #: src/frontend/note/NoteView.cpp:100
 #, kde-format
 msgid "Edit markdown source"
-msgstr ""
+msgstr "حرر مصدر ماركداون"
 
 #: src/frontend/note/NoteView.cpp:106
 #, kde-format
 msgid "Preview rendered output"
-msgstr ""
+msgstr "اعرض معاينة المخرجات المقدمة"
 
 #: src/frontend/notebook/NotebookView.cpp:48
 #, kde-format
@@ -19126,16 +18992,15 @@ msgstr "ارسم البيانات"
 
 #: src/frontend/notebook/NotebookView.cpp:334
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:632
-#, fuzzy, kde-format
-#| msgid "Statistical Plots"
+#, kde-format
 msgid "Statistical Analysis"
-msgstr "رسوم بيانية إحصائية"
+msgstr "تحليل إحصائي"
 
 #: src/frontend/notebook/NotebookView.cpp:335
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:633
 #, kde-format
 msgid "Hypothesis Test"
-msgstr ""
+msgstr "اختبار الفرضية"
 
 #: src/frontend/notebook/NotebookView.cpp:341
 #, kde-format
@@ -19161,7 +19026,7 @@ msgstr "جاهز"
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:915
 #, kde-format
 msgid "Hypothesis Test for %1"
-msgstr ""
+msgstr "اختبار فرضية لـ %1"
 
 #: src/frontend/notebook/NotebookView.cpp:433
 #, kde-format
@@ -19213,10 +19078,9 @@ msgid "Select template search path"
 msgstr "اِختر مسار البحث عن القالب"
 
 #: src/frontend/PlotTemplateDialog.cpp:164
-#, fuzzy, kde-format
-#| msgid "No templates found."
+#, kde-format
 msgid "No template path provided."
-msgstr "لا أجد قوالب."
+msgstr "لم يُقدَّم مسار قالب."
 
 #: src/frontend/PlotTemplateDialog.cpp:171
 #, kde-format
@@ -19234,10 +19098,9 @@ msgstr "غير قادر على قراءة الملفّ"
 #: src/frontend/PlotTemplateDialog.cpp:214
 #: src/frontend/PlotTemplateDialog.cpp:232
 #: src/frontend/PlotTemplateDialog.cpp:241
-#, fuzzy, kde-format
-#| msgid "Failed to load the selected plot template"
+#, kde-format
 msgid "Failed to load the plot template"
-msgstr "فشِل تحميل قالب الرسم البياني المُختار"
+msgstr "فشل تحميل قالب الرسم البياني"
 
 #. i18n: ectx: property (placeholderText), widget (QLineEdit, leFilter)
 #: src/frontend/ProjectExplorer.cpp:71
@@ -19345,7 +19208,7 @@ msgstr[5] "مستكشِف المشروع: احذف %1 من الكائنات ال
 #: src/frontend/script/FloatingToolBar.cpp:31
 #, kde-format
 msgid "Drag to move the toolbar"
-msgstr ""
+msgstr "اسحب لنقل شريط الأدوات"
 
 #: src/frontend/SettingsDatasetsPage.cpp:27
 #, kde-format
@@ -19446,16 +19309,14 @@ msgid "User Feedback"
 msgstr "مشاركة بياناتك"
 
 #: src/frontend/SettingsDialog.cpp:102
-#, fuzzy, kde-format
-#| msgid "&Script"
+#, kde-format
 msgid "Scripting"
-msgstr "س&كربت"
+msgstr "البرمجة النصية"
 
 #: src/frontend/SettingsDialog.cpp:107
-#, fuzzy, kde-format
-#| msgid "&Edit"
+#, kde-format
 msgid "Editor"
-msgstr "ت&حرير"
+msgstr "المحرّر"
 
 #: src/frontend/SettingsDialog.cpp:170
 #, kde-format
@@ -19471,20 +19332,18 @@ msgstr "تفضيلات    [مُغيَّر]"
 #: src/frontend/SettingsEditorPage.cpp:24
 #, kde-format
 msgid "Automatically show output when a script produces output"
-msgstr ""
+msgstr "عرض الناتج آليًا عندما ينتج البرنامج النصي ناتجًا"
 
 #: src/frontend/SettingsEditorPage.cpp:28
-#, fuzzy, kde-format
-#| msgid "importing Origin OPJ project files"
+#, kde-format
 msgid "Save script output in project files"
-msgstr "استيراد ملفات مشروع Origin OPJ"
+msgstr "احفظ خَرْج النص البرمجي في ملفات المشروع"
 
 #: src/frontend/SettingsGeneralPage.cpp:27
-#, fuzzy, kde-format
-#| msgid "x, min"
+#, kde-format
 msgctxt "@label:spinbox Suffix for the auto save interval"
 msgid "%v min"
-msgstr "س، دنيا"
+msgstr "%v دنيا"
 
 #: src/frontend/SettingsGeneralPage.cpp:216
 #, kde-format
@@ -19519,7 +19378,7 @@ msgstr "مع كُرّاس"
 #: src/frontend/SettingsGeneralPage.cpp:228
 #, kde-format
 msgid "With Python Script"
-msgstr ""
+msgstr "مع سكربت بايثون"
 
 #: src/frontend/SettingsGeneralPage.cpp:231
 #, kde-format
@@ -19656,7 +19515,7 @@ msgstr "تتبُّع الأداء - مُفيد لتحليل جوانب الأد�
 #: src/frontend/SettingsGeneralPage.cpp:292
 #, kde-format
 msgid "If enabled spreadsheet and matrix data is saved in the project file"
-msgstr ""
+msgstr "إذا نُشِّط يُحفظ جدول البيانات وبيانات المصفوفة في ملفّ المشروع"
 
 #: src/frontend/SettingsNotebookPage.cpp:35
 #, kde-format
@@ -19698,7 +19557,7 @@ msgstr "اِطلب تأكيدًا عند إعادة تشغيل نظام الخل
 #: src/frontend/SettingsScriptingPage.cpp:39
 #, kde-format
 msgid "Select a virtual environment folder containing pyvenv.cfg."
-msgstr ""
+msgstr "اختر مجلد بيئة افتراضية يحتوي على pyvenv.cfg."
 
 #: src/frontend/SettingsScriptingPage.cpp:45
 #, kde-format
@@ -19706,17 +19565,19 @@ msgid ""
 "Installation path of the Python interpreter currently running. Virtual "
 "environments using the same Python installation share this path."
 msgstr ""
+"مسار تثبيت مفسّر بايثون قيد التشغيل حاليًا. تتشارك البيئات الافتراضية التي "
+"تستخدم تثبيت بايثون نفسه هذا المسار."
 
 #: src/frontend/SettingsScriptingPage.cpp:76
 #, kde-format
 msgid "%1 (Python: %2) -  Default"
-msgstr ""
+msgstr "%1 (بايثون: %2) - مبدئي"
 
 #: src/frontend/SettingsScriptingPage.cpp:85
 #, kde-format
 msgctxt "@title:window"
 msgid "Select the Virtual Environment Folder"
-msgstr ""
+msgstr "اختر مجلد البيئة الافتراضية"
 
 #: src/frontend/SettingsScriptingPage.cpp:227
 #, kde-format
@@ -19724,22 +19585,23 @@ msgid ""
 "The selected environment differs from the saved one. Save and restart "
 "LabPlot for the change to take effect."
 msgstr ""
+"البيئة المختارة تختلف عن المحفوظة. احفظ وأعد تشغيل LabPlot ليصبح التغيير "
+"ساريًا."
 
 #: src/frontend/SettingsScriptingPage.cpp:303
-#, fuzzy, kde-format
-#| msgid "%1 (System, %2)"
+#, kde-format
 msgid "%1 (Python: %2)"
-msgstr "%1 (نظام، %2)"
+msgstr "%1 (بايثون: %2)"
 
 #: src/frontend/SettingsScriptingPage.cpp:308
 #, kde-format
 msgid "The selected virtual environment does not contain a Python executable."
-msgstr ""
+msgstr "البيئة الافتراضية المحددة لا تحتوي على ملف تنفيذي لـ بايثون."
 
 #: src/frontend/SettingsScriptingPage.cpp:314
 #, kde-format
 msgid "The selected virtual environment does not contain a pyvenv.cfg file."
-msgstr ""
+msgstr "البيئة الافتراضية المحددة لا تحتوي على ملف pyvenv.cfg."
 
 #: src/frontend/SettingsScriptingPage.cpp:342
 #: src/frontend/SettingsScriptingPage.cpp:373
@@ -19748,6 +19610,7 @@ msgid ""
 "The selected virtual environment Python version does not match the "
 "application Python version."
 msgstr ""
+"إصدار بايثون في البيئة الافتراضية المحددة لا يطابق إصدار بايثون في التطبيق."
 
 #: src/frontend/SettingsWorksheetPage.cpp:26
 #, kde-format
@@ -20090,7 +19953,7 @@ msgstr "اِرمِ قيمًا"
 #: src/frontend/spreadsheet/DropValuesDialog.cpp:80
 #, kde-format
 msgid "Delete entire rows in the spreadsheet if the condition is met."
-msgstr ""
+msgstr "اِحذف صفوفًا كاملةً في جدول البيانات إذا استُوفِيَ الشّرط."
 
 #: src/frontend/spreadsheet/DropValuesDialog.cpp:1031
 #: src/frontend/spreadsheet/DropValuesDialog.cpp:1038
@@ -20159,26 +20022,22 @@ msgid "Invalid start value"
 msgstr "قيمة البداية غير صالحة"
 
 #: src/frontend/spreadsheet/EquidistantValuesDialog.cpp:264
-#, fuzzy, kde-format
-#| msgid "Invalid end value, must be bigger than the start value"
+#, kde-format
 msgid "Invalid end value, must be greater than the start value"
 msgstr "قيمة النهاية غير صالحة، يجب أن تكون أكبر من قيمة البداية"
 
 #: src/frontend/spreadsheet/EquidistantValuesDialog.cpp:307
-#, fuzzy, kde-format
-#| msgid "The number of values to be generated must be bigger than one"
+#, kde-format
 msgid "The number of values to be generated must be greater than one"
 msgstr "يجب أن يكون عدد القيم لتوليدها أكبر من واحد"
 
 #: src/frontend/spreadsheet/EquidistantValuesDialog.cpp:324
-#, fuzzy, kde-format
-#| msgid "Invalid numeric increment value, must be bigger than zero"
+#, kde-format
 msgid "Invalid numeric increment value, must be greater than zero"
 msgstr "قيمة الزيادة الرقمية غير صالحة، يجب أن تكون أكبر من صفر"
 
 #: src/frontend/spreadsheet/EquidistantValuesDialog.cpp:333
-#, fuzzy, kde-format
-#| msgid "Invalid Date&Time increment value, must be bigger than zero"
+#, kde-format
 msgid "Invalid Date&Time increment value, must be greater than zero"
 msgstr "قيمة الزيادة للتاريخ والوقت غير صالحة، يجب أن تكون أكبر من صفر"
 
@@ -20447,11 +20306,10 @@ msgid "Plot Area %1"
 msgstr "منطقة الرسم %1"
 
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:921
-#, fuzzy, kde-format
-#| msgid "Distribution Fit to '%1'"
+#, kde-format
 msgctxt "Curve fitting"
 msgid "Piecewise Linear Fit to '%1'"
-msgstr "مطابقة التوزيع لـ «%1»"
+msgstr "ملاءمة خطية متعددة الأجزاء لـ'%1'"
 
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:936
 #, kde-format
@@ -20459,34 +20317,29 @@ msgid "Fourier Filter of '%1'"
 msgstr "مرشح فورييه لـ '%1'"
 
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:939
-#, fuzzy, kde-format
-#| msgid "Fourier Transform"
+#, kde-format
 msgid "Fourier Transform of '%1'"
-msgstr "تحويل فورييه"
+msgstr "تحويل فورييه لـ '%1'"
 
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:942
-#, fuzzy, kde-format
-#| msgid "Hilbert Transform"
+#, kde-format
 msgid "Hilbert Transform of '%1'"
-msgstr "تحويل هيلبرت"
+msgstr "تحويل هيلبرت لـ '%1'"
 
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:945
-#, fuzzy, kde-format
-#| msgid "Interpolation of '%1'"
+#, kde-format
 msgid "Convolution of '%1'"
-msgstr "استكمال «%1»"
+msgstr "طي لـ '%1'"
 
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:948
-#, fuzzy, kde-format
-#| msgid "Interpolation of '%1'"
+#, kde-format
 msgid "Correlation of '%1'"
-msgstr "استكمال «%1»"
+msgstr "استكمال لـ '%1'"
 
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:954
-#, fuzzy, kde-format
-#| msgid "Function of '%1'"
+#, kde-format
 msgid "Baseline Correction of '%1'"
-msgstr "دالة لـ «%1»"
+msgstr "تصحيح خط الأساس لـ ”%1“"
 
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:985
 #, kde-format
@@ -20525,30 +20378,26 @@ msgid "Sample"
 msgstr "عيّنة"
 
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:1340
-#, fuzzy, kde-format
-#| msgid "&New Plot Area in an existing Worksheet"
+#, kde-format
 msgid "New Plot Area in an Existing Worksheet"
-msgstr "&منطقة رسم جديدة في ورقة عمل موجودة"
+msgstr "منطقة رسم جديدة في ورقة عمل موجودة"
 
 #. i18n: ectx: property (text), widget (QRadioButton, rbPlotPlacementNewWorksheet)
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:1341
 #: src/frontend/ui/spreadsheet/plotdatawidget.ui:202
-#, fuzzy, kde-format
-#| msgid "New Plot Area in a new Worksheet"
+#, kde-format
 msgid "New Plot Area in a New Worksheet"
 msgstr "منطقة رسم جديدة في ورقة عمل جديدة"
 
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:1348
-#, fuzzy, kde-format
-#| msgid "&New Plot Area in an existing Worksheet"
+#, kde-format
 msgid "New Plot Areas in an Existing Worksheet"
-msgstr "&منطقة رسم جديدة في ورقة عمل موجودة"
+msgstr "مناطق رسم جديدة في ورقة عمل موجودة"
 
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:1349
-#, fuzzy, kde-format
-#| msgid "New Plot Area in a new Worksheet"
+#, kde-format
 msgid "New Plot Areas in a New Worksheet"
-msgstr "منطقة رسم جديدة في ورقة عمل جديدة"
+msgstr "مناطق رسم جديدة في ورقة عمل جديدة"
 
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:1376
 #, kde-format
@@ -20901,10 +20750,9 @@ msgstr "افرز"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:129
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:134
-#, fuzzy, kde-format
-#| msgid "Zoom View"
+#, kde-format
 msgid "Zoom level"
-msgstr "عرض التكبير"
+msgstr "مستوى التكبير"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:358
 #, kde-format
@@ -20945,9 +20793,7 @@ msgid "Equidistant Values"
 msgstr "قيم متساوية البعد"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:372
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Equidistant Date&Time Values"
+#, kde-format
 msgid "Equidistant Date&Time Values"
 msgstr "قيم تاريخ ووقت متساوية المسافة"
 
@@ -20986,10 +20832,9 @@ msgid "Clear Masks"
 msgstr "أزِل الأقنعة"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:384
-#, fuzzy, kde-format
-#| msgid "&Transpose"
+#, kde-format
 msgid "Transpose"
-msgstr "ا&نقل مصفوفة"
+msgstr "انقل مصفوفة"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:386
 #, kde-format
@@ -21010,10 +20855,9 @@ msgid "Column Statistics..."
 msgstr "إحصاءات العمود..."
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:392
-#, fuzzy, kde-format
-#| msgid "Column Statistics Spreadsheet"
+#, kde-format
 msgid "Columns Statistics Spreadsheet"
-msgstr "جدول بيانات إحصاءات العمود"
+msgstr "جدول بيانات إحصاءات الأعمدة"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:398
 #, kde-format
@@ -21182,7 +21026,7 @@ msgstr "إحصاءات الص&ف"
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:2348
 #, kde-format
 msgid "Seasonal Decomposition"
-msgstr ""
+msgstr "فك التعمية الموسمي"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:604
 #, kde-format
@@ -21203,7 +21047,7 @@ msgstr "حلِّل البيانات وارسمها"
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:639
 #, kde-format
 msgid "Time Series Analysis"
-msgstr ""
+msgstr "تحليل التسلسل الزمني"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:648
 #, kde-format
@@ -21238,15 +21082,14 @@ msgid "Unfreeze Column"
 msgstr "أزِل تجميد العمود"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:1957
-#, fuzzy, kde-format
-#| msgid "Import as:"
+#, kde-format
 msgid "Import Headers"
-msgstr "اِستورد كـ:"
+msgstr "اِستورد الترويسات"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:1958
 #, kde-format
 msgid "Do you want to use the first row as column headers?"
-msgstr ""
+msgstr "هل تريد استخدام الصف الأول كترويسات أعمدة؟"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:2121
 #, kde-format
@@ -21267,7 +21110,7 @@ msgstr "%1: أزِل قناع الخلايا المحددة"
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:2367
 #, kde-format
 msgid "Seasonal Decomposition for %1"
-msgstr ""
+msgstr "فك التعمية الموسمي لـ %1"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:2388
 #, kde-format
@@ -21339,17 +21182,14 @@ msgid ""
 msgstr "الأعمدة المحددة لها أنواع بيانات مختلفة ولا يمكن تسويتها بسبب هذا."
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:3018
-#, fuzzy, kde-format
-#| msgid "The file already exists. Do you really want to overwrite it?"
+#, kde-format
 msgid "The spreadsheet has %1 rows. Do you really want to transpose it?"
-msgstr "الملفّ موجود فعلًا. أمتأكّد من الكتابة عليه؟"
+msgstr "تحتوي جدول البيانات على %1 صفوف. هل تريد حقًا تنقيلها؟"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:3019
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Print Spreadsheet"
+#, kde-format
 msgid "Transpose Spreadsheet"
-msgstr "اطبع جدول البيانات"
+msgstr "نقل جدول البيانات"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:3055
 #, kde-format
@@ -21588,28 +21428,24 @@ msgid "Location Measures"
 msgstr "مقاييس الموقع"
 
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:68
-#, fuzzy, kde-format
-#| msgid "ArithmeticMean"
+#, kde-format
 msgid "Arithmetic Mean"
 msgstr "المتوسط الحسابي"
 
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:69
-#, fuzzy, kde-format
-#| msgid "GeometricMean"
+#, kde-format
 msgid "Geometric Mean"
 msgstr "المتوسط الهندسي"
 
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:70
-#, fuzzy, kde-format
-#| msgid "HarmonicMean"
+#, kde-format
 msgid "Harmonic Mean"
 msgstr "المتوسط التوافقي"
 
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:71
-#, fuzzy, kde-format
-#| msgid "ContraharmonicMean"
+#, kde-format
 msgid "Contraharmonic Mean"
-msgstr "المتوسط المضاد للتوافقي"
+msgstr "المتوسط التوافقي العكسي"
 
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:73
 #, kde-format
@@ -21629,27 +21465,24 @@ msgid "Dispersion Measures"
 msgstr "مقاييس التشتت"
 
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:83
-#, fuzzy, kde-format
-#| msgid "Mean absolute deviation around mean"
+#, kde-format
 msgid "Mean Absolute Deviation Around Mean"
 msgstr "متوسط الانحراف المطلق حول المتوسط"
 
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:84
-#, fuzzy, kde-format
-#| msgid "Mean absolute deviation around median"
+#, kde-format
 msgid "Mean Absolute Deviation Around Median"
 msgstr "متوسط الانحراف المطلق حول الوسيط"
 
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:85
-#, fuzzy, kde-format
-#| msgid "Median absolute deviation"
+#, kde-format
 msgid "Median Absolute Deviation"
-msgstr "انحراف وسيط مطلق"
+msgstr "الانحراف المطلق للوسيط"
 
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:87
 #, kde-format
 msgid "Average 2-Period Moving Range"
-msgstr ""
+msgstr "متوسط النطاق المتحرك لفترة 2"
 
 #. i18n: ectx: property (text), widget (QLabel, label_3)
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:90
@@ -22384,10 +22217,9 @@ msgstr "الصورة:"
 
 #. i18n: ectx: property (text), widget (QCheckBox, cbFileEmbedd)
 #: src/frontend/ui/datapickerimagewidget.ui:701
-#, fuzzy, kde-format
-#| msgid "Embedd"
+#, kde-format
 msgid "Embed"
-msgstr "تضمين"
+msgstr "مضمّن"
 
 #. i18n: ectx: property (text), widget (QCheckBox, cbFileRelativePath)
 #: src/frontend/ui/datapickerimagewidget.ui:708
@@ -23444,17 +23276,15 @@ msgstr "جودة خدمة 2"
 
 #. i18n: ectx: property (toolTip), widget (QListWidget, lwColumns)
 #: src/frontend/ui/datasources/parquetoptionswidget.ui:93
-#, fuzzy, kde-format
-#| msgid " Select the file to import"
+#, kde-format
 msgid "Select which columns to import"
-msgstr "اِختر الملف للاستيراد"
+msgstr "اختر الأعمدة المراد استيرادها"
 
 #. i18n: ectx: property (text), widget (QPushButton, bDeselectAll)
 #: src/frontend/ui/datasources/parquetoptionswidget.ui:109
-#, fuzzy, kde-format
-#| msgid "Select All"
+#, kde-format
 msgid "Deselect All"
-msgstr "حدّد الكلّ"
+msgstr "ألغِ تحديد الكلّ"
 
 #. i18n: ectx: property (toolTip), widget (QTreeWidget, twContent)
 #: src/frontend/ui/datasources/rootoptionswidget.ui:30
@@ -23675,10 +23505,9 @@ msgstr "عمود اللصائق:"
 #. i18n: ectx: property (text), widget (QLabel, lMajorTicksColumn)
 #: src/frontend/ui/dockwidgets/axisdock.ui:808
 #: src/frontend/ui/dockwidgets/axisdock.ui:1116
-#, fuzzy, kde-format
-#| msgid "Position Y:"
+#, kde-format
 msgid "Position Column:"
-msgstr "موضع ص:"
+msgstr "موضع العمود:"
 
 #. i18n: ectx: property (text), widget (QLabel, lPosition)
 #. i18n: ectx: property (text), widget (QLabel, lOrientation)
@@ -24185,10 +24014,9 @@ msgstr "العرض:"
 
 #. i18n: ectx: property (text), widget (QLabel, lPlotColorMode)
 #: src/frontend/ui/dockwidgets/cartesianplotdock.ui:48
-#, fuzzy, kde-format
-#| msgid "Plot's Color:"
+#, kde-format
 msgid "Plot Colors:"
-msgstr "لون الرسم:"
+msgstr "ألوان الرسم:"
 
 #. i18n: ectx: property (toolTip), widget (QTableWidget, twPlotRanges)
 #: src/frontend/ui/dockwidgets/cartesianplotdock.ui:68
@@ -24535,10 +24363,9 @@ msgstr "نصف قطر الزاوية:"
 
 #. i18n: ectx: attribute (title), widget (QWidget, tabStack)
 #: src/frontend/ui/dockwidgets/cartesianplotdock.ui:1506
-#, fuzzy, kde-format
-#| msgid "Stacked"
+#, kde-format
 msgid "Stack"
-msgstr "متراكم"
+msgstr "مكدس"
 
 #. i18n: ectx: property (text), widget (QLabel, label_2)
 #: src/frontend/ui/dockwidgets/cartesianplotlegenddock.ui:87
@@ -24604,10 +24431,9 @@ msgstr "نصف قطر الزاوية:"
 #. i18n: ectx: property (text), widget (QLabel, lFormulaAutoUpdate)
 #: src/frontend/ui/dockwidgets/columndock.ui:65
 #: src/frontend/ui/dockwidgets/xylinesimplificationcurvedockgeneraltab.ui:407
-#, fuzzy, kde-format
-#| msgid "Update"
+#, kde-format
 msgid "Auto-Update"
-msgstr "حدّث"
+msgstr "تحديث آلي"
 
 #. i18n: ectx: property (toolTip), widget (QToolButton, tbConstants)
 #. i18n: ectx: property (toolTip), widget (QToolButton, tbConstants1)
@@ -24629,10 +24455,9 @@ msgstr "ثوابت"
 #: src/frontend/ui/dockwidgets/xyequationcurvedockgeneraltab.ui:254
 #: src/frontend/ui/dockwidgets/xyfitcurvedockgeneraltab.ui:1197
 #: src/frontend/ui/spreadsheet/functionvalueswidget.ui:83
-#, fuzzy, kde-format
-#| msgid "Clausen function"
+#, kde-format
 msgid "Load a custom function"
-msgstr "دالة كلوزن"
+msgstr "حمّل دالة مخصصة"
 
 #. i18n: ectx: property (toolTip), widget (QToolButton, tbFunctions)
 #. i18n: ectx: property (toolTip), widget (QToolButton, tbFunctions1)
@@ -24654,17 +24479,15 @@ msgstr "دوال"
 #: src/frontend/ui/dockwidgets/xyequationcurvedockgeneraltab.ui:267
 #: src/frontend/ui/dockwidgets/xyfitcurvedockgeneraltab.ui:1210
 #: src/frontend/ui/spreadsheet/functionvalueswidget.ui:96
-#, fuzzy, kde-format
-#| msgid "Clausen function"
+#, kde-format
 msgid "Save a custom function"
-msgstr "دالة كلوزن"
+msgstr "احفظ دالة مخصصة"
 
 #. i18n: ectx: property (text), widget (QLabel, lFormulaAutoResize)
 #: src/frontend/ui/dockwidgets/columndock.ui:261
-#, fuzzy, kde-format
-#| msgid "Auto-save:"
+#, kde-format
 msgid "Auto-Resize"
-msgstr "حفظ آليّ:"
+msgstr "تحجيم آلي"
 
 #. i18n: ectx: property (text), widget (QLabel, lFunction)
 #: src/frontend/ui/dockwidgets/columndock.ui:273
@@ -24682,10 +24505,9 @@ msgstr "تسمية الرسم:"
 
 #. i18n: ectx: property (text), widget (QLabel, lFormula)
 #: src/frontend/ui/dockwidgets/columndock.ui:370
-#, fuzzy, kde-format
-#| msgid "Formula:"
+#, kde-format
 msgid "Formula"
-msgstr "الصّيغة:"
+msgstr "المعادلة"
 
 #. i18n: ectx: property (text), widget (QPushButton, bApply)
 #. i18n: ectx: property (text), widget (QPushButton, pbApply)
@@ -24869,13 +24691,13 @@ msgstr "شكل"
 #: src/frontend/ui/dockwidgets/hypothesistestdock.ui:20
 #, kde-format
 msgid "Test Mean μ₀:"
-msgstr ""
+msgstr "اختبار المتوسط μ₀:"
 
 #. i18n: ectx: property (text), widget (QLabel, lSignificanceLevel)
 #: src/frontend/ui/dockwidgets/hypothesistestdock.ui:50
 #, kde-format
 msgid "Significance Level α:"
-msgstr ""
+msgstr "مستوى الدلالة α:"
 
 #. i18n: ectx: property (text), widget (QPushButton, pbRecalculate)
 #: src/frontend/ui/dockwidgets/hypothesistestdock.ui:95
@@ -24901,27 +24723,25 @@ msgstr "أعد الحساب"
 #: src/frontend/ui/dockwidgets/hypothesistestdock.ui:111
 #, kde-format
 msgid "Null:"
-msgstr ""
+msgstr "عدمي:"
 
 #. i18n: ectx: property (text), widget (QLabel, lH1)
 #: src/frontend/ui/dockwidgets/hypothesistestdock.ui:121
-#, fuzzy, kde-format
-#| msgid "Derivative:"
+#, kde-format
 msgid "Alternative:"
-msgstr "مشتق:"
+msgstr "البديل:"
 
 #. i18n: ectx: property (text), widget (QLabel, lHypothesis)
 #: src/frontend/ui/dockwidgets/hypothesistestdock.ui:276
 #, kde-format
 msgid "Hypotheses"
-msgstr ""
+msgstr "الفرضيات"
 
 #. i18n: ectx: property (text), widget (QLabel, lTest)
 #: src/frontend/ui/dockwidgets/hypothesistestdock.ui:296
-#, fuzzy, kde-format
-#| msgid "Test"
+#, kde-format
 msgid "Test:"
-msgstr "اختبر"
+msgstr "الاختبار:"
 
 #. i18n: ectx: property (text), widget (QLabel, lPositionY)
 #: src/frontend/ui/dockwidgets/imagedock.ui:136
@@ -25062,10 +24882,9 @@ msgstr "المواضيع"
 
 #. i18n: ectx: property (text), widget (QPushButton, bWillUpdateNow)
 #: src/frontend/ui/dockwidgets/livedatadock.ui:344
-#, fuzzy, kde-format
-#| msgid "Update Will Message"
+#, kde-format
 msgid "Update Message"
-msgstr "حدث رسالة الوصية"
+msgstr "رسالة التحديث"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, cbReadingType)
 #: src/frontend/ui/dockwidgets/livedatadock.ui:371
@@ -25175,24 +24994,21 @@ msgstr "الحد الأعلى الأقصى:"
 
 #. i18n: ectx: property (text), widget (QLabel, lUpperLimitSpecification)
 #: src/frontend/ui/dockwidgets/processbehaviorchartdock.ui:186
-#, fuzzy, kde-format
-#| msgid "Upper Limit"
+#, kde-format
 msgid "Upper Limit:"
-msgstr "الحد الأعلى"
+msgstr "النهاية العليا:"
 
 #. i18n: ectx: property (text), widget (QLabel, lLowerLimitSpecification)
 #: src/frontend/ui/dockwidgets/processbehaviorchartdock.ui:200
-#, fuzzy, kde-format
-#| msgid "Lower Limit"
+#, kde-format
 msgid "Lower Limit:"
-msgstr "الحد الأدنى"
+msgstr "النهاية الصغرى:"
 
 #. i18n: ectx: property (text), widget (QLabel, lLimitsType)
 #: src/frontend/ui/dockwidgets/processbehaviorchartdock.ui:230
-#, fuzzy, kde-format
-#| msgid "Center/Limits Lines"
+#, kde-format
 msgid "Center/Limits:"
-msgstr "خطوط المركز/الحدود"
+msgstr "المركز/الحدود:"
 
 #. i18n: ectx: property (text), widget (QLabel, lExactLimits)
 #: src/frontend/ui/dockwidgets/processbehaviorchartdock.ui:269
@@ -25285,10 +25101,9 @@ msgstr "الإصدارة:"
 
 #. i18n: ectx: property (text), widget (QLabel, label_3)
 #: src/frontend/ui/dockwidgets/projectdock.ui:214
-#, fuzzy, kde-format
-#| msgid "Compressed"
+#, kde-format
 msgid "Compress File:"
-msgstr "المضغوط"
+msgstr "اضغط الملف:"
 
 #. i18n: ectx: property (text), widget (QLabel, label_2)
 #: src/frontend/ui/dockwidgets/projectdock.ui:237
@@ -25321,7 +25136,7 @@ msgstr "احفظ الحسابات:"
 #: src/frontend/ui/dockwidgets/projectdock.ui:305
 #, kde-format
 msgid "Save Data in File:"
-msgstr ""
+msgstr "احفظ البيانات في الملف:"
 
 #. i18n: ectx: property (text), widget (QLabel, lDistribution)
 #: src/frontend/ui/dockwidgets/qqplotdock.ui:113
@@ -25426,16 +25241,15 @@ msgstr "خيارات"
 
 #. i18n: ectx: property (text), widget (QLabel, lMSTLPeriods)
 #: src/frontend/ui/dockwidgets/seasonaldecompositiondock.ui:163
-#, fuzzy, kde-format
-#| msgid "Period:"
+#, kde-format
 msgid "Periods:"
-msgstr "المدة:"
+msgstr "الفترات:"
 
 #. i18n: ectx: property (text), widget (QLabel, lMSTLLambda)
 #: src/frontend/ui/dockwidgets/seasonaldecompositiondock.ui:173
 #, kde-format
 msgid "Lambda:"
-msgstr ""
+msgstr "لامدا:"
 
 #. i18n: ectx: property (text), widget (QLabel, lBaselineParameter3)
 #. i18n: ectx: property (text), widget (QLabel, lARPLSIterations)
@@ -25451,71 +25265,63 @@ msgstr "التكرارات:"
 
 #. i18n: ectx: property (text), widget (QLabel, lSTLRobust)
 #: src/frontend/ui/dockwidgets/seasonaldecompositiondock.ui:218
-#, fuzzy, kde-format
-#| msgid "Robust fit:"
+#, kde-format
 msgid "Robust:"
-msgstr "ملاءمة قوية:"
+msgstr "المتانة:"
 
 #. i18n: ectx: property (text), widget (QLabel, lSTLSeasonalLength)
 #: src/frontend/ui/dockwidgets/seasonaldecompositiondock.ui:248
-#, fuzzy, kde-format
-#| msgid "Min. Length:"
+#, kde-format
 msgid "Seasonal Length:"
-msgstr "الحد الأدنى للطول:"
+msgstr "الطول الموسمي:"
 
 #. i18n: ectx: property (text), widget (QLabel, lSTLTrendLength)
 #: src/frontend/ui/dockwidgets/seasonaldecompositiondock.ui:265
-#, fuzzy, kde-format
-#| msgid "Min. Length:"
+#, kde-format
 msgid "Trend Length:"
-msgstr "الحد الأدنى للطول:"
+msgstr "طول الاتجاه:"
 
 #. i18n: ectx: property (text), widget (QLabel, lSTLLowPassLength)
 #: src/frontend/ui/dockwidgets/seasonaldecompositiondock.ui:299
-#, fuzzy, kde-format
-#| msgid "Length:"
+#, kde-format
 msgid "Low-Pass Length:"
-msgstr "الطّول:"
+msgstr "طول التمرير المنخفض:"
 
 #. i18n: ectx: property (text), widget (QLabel, lSTLSeasonalDegree)
 #: src/frontend/ui/dockwidgets/seasonaldecompositiondock.ui:349
-#, fuzzy, kde-format
-#| msgid "Degree:"
+#, kde-format
 msgid "Seasonal Degree:"
-msgstr "الدرجة:"
+msgstr "الدرجة الموسمية:"
 
 #. i18n: ectx: property (text), widget (QLabel, lSTLTrendDegree)
 #: src/frontend/ui/dockwidgets/seasonaldecompositiondock.ui:359
-#, fuzzy, kde-format
-#| msgid "Degree:"
+#, kde-format
 msgid "Trend Degree:"
-msgstr "الدرجة:"
+msgstr "درجة الاتجاه:"
 
 #. i18n: ectx: property (text), widget (QLabel, lSTLLowPassDegree)
 #: src/frontend/ui/dockwidgets/seasonaldecompositiondock.ui:369
-#, fuzzy, kde-format
-#| msgid "Degree:"
+#, kde-format
 msgid "Low-Pass Degree:"
-msgstr "الدرجة:"
+msgstr "درجة التمرير المنخفض:"
 
 #. i18n: ectx: property (text), widget (QLabel, lSTLSeasonalJump)
 #: src/frontend/ui/dockwidgets/seasonaldecompositiondock.ui:395
 #, kde-format
 msgid "Seasonal Jump:"
-msgstr ""
+msgstr "القفز الموسمي:"
 
 #. i18n: ectx: property (text), widget (QLabel, lSTLTrendJump)
 #: src/frontend/ui/dockwidgets/seasonaldecompositiondock.ui:429
 #, kde-format
 msgid "Trend Jump:"
-msgstr ""
+msgstr "قفز الاتجاه:"
 
 #. i18n: ectx: property (text), widget (QLabel, lSTLLowPassJump)
 #: src/frontend/ui/dockwidgets/seasonaldecompositiondock.ui:463
-#, fuzzy, kde-format
-#| msgid "Low Pass"
+#, kde-format
 msgid "Low-Pass Jump:"
-msgstr "مرشح ترددات منخفضة"
+msgstr "قفز التمرير المنخفض:"
 
 #. i18n: ectx: property (text), widget (QLabel, lShowComments)
 #: src/frontend/ui/dockwidgets/spreadsheetdock.ui:113
@@ -25533,7 +25339,7 @@ msgstr "رسوم بيانية شرارة:"
 #: src/frontend/ui/dockwidgets/spreadsheetdock.ui:187
 #, kde-format
 msgid "Sync Rows With:"
-msgstr ""
+msgstr "زامن الصفوف مع:"
 
 #. i18n: ectx: property (text), widget (QLabel, lHeader)
 #. i18n: ectx: property (text), widget (QLabel, lAppearance)
@@ -25545,10 +25351,9 @@ msgstr "ترويسة"
 
 #. i18n: ectx: property (text), widget (QLabel, lStatisticsSpreadsheet)
 #: src/frontend/ui/dockwidgets/spreadsheetdock.ui:239
-#, fuzzy, kde-format
-#| msgid "Statistics"
+#, kde-format
 msgid "Statistics:"
-msgstr "الإحصائيّات"
+msgstr "الإحصائيّات:"
 
 #. i18n: ectx: property (text), widget (QCheckBox, cbMeanDeviation)
 #: src/frontend/ui/dockwidgets/statisticsspreadsheetdock.ui:190
@@ -25610,10 +25415,9 @@ msgstr "نطاق X:"
 
 #. i18n: ectx: property (text), widget (QLabel, lSubtraction)
 #: src/frontend/ui/dockwidgets/xybaselinecorrectioncurvedockgeneraltab.ui:287
-#, fuzzy, kde-format
-#| msgid "Subtract"
+#, kde-format
 msgid "Subtraction"
-msgstr "اطرح"
+msgstr "طرح"
 
 #. i18n: ectx: property (text), widget (QLabel, lBaselineParameter1)
 #. i18n: ectx: property (text), widget (QLabel, lARPLSSmoothness)
@@ -25782,19 +25586,15 @@ msgstr "y=g(t)"
 
 #. i18n: ectx: property (toolTip), widget (QSpinBox, sbCount)
 #: src/frontend/ui/dockwidgets/xyequationcurvedockgeneraltab.ui:311
-#, fuzzy, kde-format
-#| msgid "Number of points:"
+#, kde-format
 msgid "Number of points to evaluate"
-msgstr "عدد النقاط:"
+msgstr "عدد النقاط المطلوب تقييمها"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, cbAutoPoints)
 #: src/frontend/ui/dockwidgets/xyequationcurvedockgeneraltab.ui:327
-#, fuzzy, kde-format
-#| msgid ""
-#| "Automatically determine the optimal number of digits after the decimal "
-#| "point"
+#, kde-format
 msgid "Automatically calculate the number of points based on plot pixel width"
-msgstr "حدد آليًا العدد الأمثل من الأرقام بعد الفاصلة العشرية"
+msgstr "حساب عدد النقاط آليًا بناءً على عرض بكسل الرسم البياني"
 
 #. i18n: ectx: property (toolTip), widget (QLabel, lName)
 #: src/frontend/ui/dockwidgets/xyfitcurvedockgeneraltab.ui:36
@@ -26205,14 +26005,13 @@ msgstr "تبسيط"
 #: src/frontend/ui/dockwidgets/xypiecewiselinearfitcurvedockgeneraltab.ui:17
 #, kde-format
 msgid "Penalty:"
-msgstr ""
+msgstr "العقوبة:"
 
 #. i18n: ectx: property (text), widget (QLabel, lMaxChangepoints)
 #: src/frontend/ui/dockwidgets/xypiecewiselinearfitcurvedockgeneraltab.ui:24
-#, fuzzy, kde-format
-#| msgid "Make Changes"
+#, kde-format
 msgid "Max Changepoints:"
-msgstr "أجرِ التغييرات"
+msgstr "الحد الأقصى لنقاط التغيير:"
 
 #. i18n: ectx: property (text), widget (QLabel, lXRangeDateTime)
 #. i18n: ectx: property (text), widget (QLabel, lEvalRange)
@@ -26229,62 +26028,58 @@ msgstr ".."
 
 #. i18n: ectx: property (text), item, widget (QComboBox, cbMethod)
 #: src/frontend/ui/dockwidgets/xypiecewiselinearfitcurvedockgeneraltab.ui:191
-#, fuzzy, kde-format
-#| msgid "Quit Presentation"
+#, kde-format
 msgid "Binary Segmentation"
-msgstr "أقلع عن العرض التقديمي"
+msgstr "التقسيم الثنائي"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, cbMethod)
 #: src/frontend/ui/dockwidgets/xypiecewiselinearfitcurvedockgeneraltab.ui:196
 #, kde-format
 msgid "PELT"
-msgstr ""
+msgstr "PELT"
 
 #. i18n: ectx: property (text), widget (QLabel, lMinSegmentSize)
 #: src/frontend/ui/dockwidgets/xypiecewiselinearfitcurvedockgeneraltab.ui:234
-#, fuzzy, kde-format
-#| msgid "2 Point Segment"
+#, kde-format
 msgid "Min Segment Size:"
-msgstr "مقطع نقطتين"
+msgstr "الحد الأدنى لحجم الجزء:"
 
 #. i18n: ectx: property (text), widget (QLabel, lFitRange)
 #: src/frontend/ui/dockwidgets/xypiecewiselinearfitcurvedockgeneraltab.ui:248
-#, fuzzy, kde-format
-#| msgid "Plot Range:"
+#, kde-format
 msgid "Fit Range:"
-msgstr "نطاق الرسم:"
+msgstr "مدى المطابقة:"
 
 #. i18n: ectx: property (text), widget (QCheckBox, chkChangepointLines)
 #: src/frontend/ui/dockwidgets/xypiecewiselinearfitcurvedockgeneraltab.ui:367
-#, fuzzy, kde-format
-#| msgid "Crossing Lines"
+#, kde-format
 msgid "Changepoint Lines"
-msgstr "خطوط متقاطعة"
+msgstr "خطوط نقاط التغيير"
 
 #. i18n: ectx: property (toolTip), widget (NumberSpinBox, sbDelta)
 #: src/frontend/ui/dockwidgets/xysmoothcurvedockgeneraltab.ui:27
 #, kde-format
 msgid "Distance threshold for optimization (0 = compute all points)"
-msgstr ""
+msgstr "عتبة المسافة للتحسين (0 = احسب كل النقاط)"
 
 #. i18n: ectx: property (toolTip), widget (QLabel, lSpan)
 #: src/frontend/ui/dockwidgets/xysmoothcurvedockgeneraltab.ui:98
 #, kde-format
 msgid "Fraction of data points used for local regression (0.0 < span ≤ 1.0)"
-msgstr ""
+msgstr "كسر نقاط البيانات المستخدم للانحدار المحلي (0.0 < المدى ≤ 1.0)"
 
 #. i18n: ectx: property (text), widget (QLabel, lSpan)
 #: src/frontend/ui/dockwidgets/xysmoothcurvedockgeneraltab.ui:101
 #, kde-format
 msgid "Span:"
-msgstr ""
+msgstr "المدى:"
 
 #. i18n: ectx: property (toolTip), widget (QLabel, lIterations)
 #: src/frontend/ui/dockwidgets/xysmoothcurvedockgeneraltab.ui:115
 #, kde-format
 msgid ""
 "Number of robustifying iterations (0-4, higher = more outlier resistant)"
-msgstr ""
+msgstr "عدد التكرارات المقوية (0-4، الأعلى = أكثر مقاومة للشواذ)"
 
 #. i18n: ectx: property (text), widget (QLabel, lPercentile)
 #: src/frontend/ui/dockwidgets/xysmoothcurvedockgeneraltab.ui:135
@@ -26308,21 +26103,19 @@ msgstr "قيمة اليمين:"
 #: src/frontend/ui/dockwidgets/xysmoothcurvedockgeneraltab.ui:270
 #, kde-format
 msgid "Fraction of data points used for local regression"
-msgstr ""
+msgstr "كسر نقاط البيانات المستخدم للانحدار المحلي"
 
 #. i18n: ectx: property (text), widget (QLabel, lMode)
 #: src/frontend/ui/dockwidgets/xysmoothcurvedockgeneraltab.ui:493
-#, fuzzy, kde-format
-#| msgid "Padding"
+#, kde-format
 msgid "Padding:"
-msgstr "الحشو"
+msgstr "الحشو:"
 
 #. i18n: ectx: property (text), widget (QLabel, lOrder)
 #: src/frontend/ui/dockwidgets/xysmoothcurvedockgeneraltab.ui:507
-#, fuzzy, kde-format
-#| msgid "Order:"
+#, kde-format
 msgid " Order:"
-msgstr "الترتيب:"
+msgstr " الرتبة:"
 
 #. i18n: ectx: property (text), widget (QLabel, lWeight)
 #: src/frontend/ui/dockwidgets/xysmoothcurvedockgeneraltab.ui:556
@@ -26334,19 +26127,19 @@ msgstr "الوزن:"
 #: src/frontend/ui/dockwidgets/xysmoothcurvedockgeneraltab.ui:620
 #, kde-format
 msgid "Distance threshold for interpolation optimization (0 = disabled)"
-msgstr ""
+msgstr "عتبة المسافة لتحسين الاستيفاء (0 = معطّل)"
 
 #. i18n: ectx: property (text), widget (QLabel, lDelta)
 #: src/frontend/ui/dockwidgets/xysmoothcurvedockgeneraltab.ui:623
 #, kde-format
 msgid "Delta:"
-msgstr ""
+msgstr "دلتا:"
 
 #. i18n: ectx: property (toolTip), widget (QSpinBox, sbIterations)
 #: src/frontend/ui/dockwidgets/xysmoothcurvedockgeneraltab.ui:704
 #, kde-format
 msgid "Number of robustifying iterations for outlier resistance"
-msgstr ""
+msgstr "عدد التكرارات المقوّية لمقاومة القيم الشاذة"
 
 #. i18n: ectx: property (text), widget (QLabel, lColormap)
 #: src/frontend/ui/exampleswidget.ui:73
@@ -26475,12 +26268,15 @@ msgid ""
 "σ).</p><p>Otherwise absolute σ is used (no uncertainties scaling).</p></"
 "body></html>"
 msgstr ""
+"<html><head/><body><p>عند التفعيل، تُقاس درجة عدم اليقين في المعلمات باستخدام "
+"معادلة chi^2/dof، مما يجعلها مستقلة عن درجات عدم اليقين المحددة (σ النسبي).</"
+"p><p>وإلا، يُستخدم σ المطلق (دون قياس درجة عدم اليقين).</p></body></html>"
 
 #. i18n: ectx: property (text), widget (QCheckBox, cbErrorScaling)
 #: src/frontend/ui/fitoptionswidget.ui:267
 #, kde-format
 msgid "Use relative uncertainties (enable scaling)"
-msgstr ""
+msgstr "استخدام درجات عدم اليقين النسبية (تفعيل التحجيم)"
 
 #. i18n: ectx: property (text), widget (QLabel, lUnit)
 #: src/frontend/ui/fitsheadereditaddunitwidget.ui:17
@@ -26959,24 +26755,21 @@ msgstr "حفظ آليّ:"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, chkCompressed)
 #: src/frontend/ui/settingsgeneralpage.ui:273
-#, fuzzy, kde-format
-#| msgid ""
-#| "<html><head/><body><p>Save projects in a compatible format that can be "
-#| "opened in LabPlot versions older than 2.9.</p></body></html>"
+#, kde-format
 msgid ""
 "<html><head/><body><p>Save projects in a uncompressed xml format that can be "
 "opened in LabPlot versions older than 2.9 and are useful for version "
 "controlled projects</p></body></html>"
 msgstr ""
-"<html><head/><body><p>احفظ المشاريع بتنسيق متوافق يفتح في إصدارات معمل الرسم "
-"الأقدم من 2.9.</p></body></html>"
+"<html><head/><body><p>احفظ المشاريع بتنسيق xml غير مضغوط يفتح في إصدارات "
+"معمل الرسم الأقدم من 2.9 وهو مفيد للمشاريع الخاضعة للتحكم في الإصدارات</p></"
+"body></html>"
 
 #. i18n: ectx: property (text), widget (QCheckBox, chkCompressed)
 #: src/frontend/ui/settingsgeneralpage.ui:276
-#, fuzzy, kde-format
-#| msgid "Save in compatible format"
+#, kde-format
 msgid "Save in compressed format"
-msgstr "احفظ بتنسيق متوافق"
+msgstr "احفظه بتنسيق مضغوط"
 
 #. i18n: ectx: property (text), widget (QLabel, lTracing)
 #: src/frontend/ui/settingsgeneralpage.ui:283
@@ -26986,10 +26779,9 @@ msgstr "التتبع:"
 
 #. i18n: ectx: property (text), widget (QLabel, lSaveCalculations)
 #: src/frontend/ui/settingsgeneralpage.ui:290
-#, fuzzy, kde-format
-#| msgid "Compression"
+#, kde-format
 msgid "Compression:"
-msgstr "الضغط"
+msgstr "الضغط:"
 
 #. i18n: ectx: property (text), widget (QLabel, lUnits)
 #: src/frontend/ui/settingsgeneralpage.ui:329
@@ -27031,10 +26823,9 @@ msgstr "توضيع ودجت الرصيف:"
 
 #. i18n: ectx: property (text), widget (QLabel, lSaveData)
 #: src/frontend/ui/settingsgeneralpage.ui:453
-#, fuzzy, kde-format
-#| msgid "Open a project file."
+#, kde-format
 msgid "Save Data in Project file:"
-msgstr "اِفتح ملفّ مشروع."
+msgstr "احفظ البيانات في ملف المشروع:"
 
 #. i18n: ectx: property (text), widget (QLabel, label)
 #. i18n: ectx: property (text), widget (QLabel, lPresenterMode_2)
@@ -27113,24 +26904,21 @@ msgstr "مَهمّة"
 
 #. i18n: ectx: property (text), widget (QLabel, lPythonEnvironment)
 #: src/frontend/ui/settingsscriptingpage.ui:56
-#, fuzzy, kde-format
-#| msgid "Copy Environment"
+#, kde-format
 msgid "Environment:"
-msgstr "اِنسخ البيئة"
+msgstr "البيئة:"
 
 #. i18n: ectx: property (text), widget (QLabel, lPythonPathTitle)
 #: src/frontend/ui/settingsscriptingpage.ui:63
-#, fuzzy, kde-format
-#| msgid "CLI Path:"
+#, kde-format
 msgid "Path:"
-msgstr "مسار واجهة سطر الأوامر (CLI):"
+msgstr "المسار:"
 
 #. i18n: ectx: property (text), widget (QLabel, label)
 #: src/frontend/ui/settingsscriptingpage.ui:118
-#, fuzzy, kde-format
-#| msgid "Settings"
+#, kde-format
 msgid "Python Settings"
-msgstr "إعدادات"
+msgstr "إعدادات بايثون"
 
 #. i18n: ectx: property (text), widget (QCheckBox, chkShowColumnType)
 #: src/frontend/ui/settingsspreadsheetpage.ui:30
@@ -27254,10 +27042,9 @@ msgstr "قيم التاريخ والوقت"
 
 #. i18n: ectx: property (text), widget (QCheckBox, chbDeleteRows)
 #: src/frontend/ui/spreadsheet/dropvalueswidget.ui:274
-#, fuzzy, kde-format
-#| msgid "Delete"
+#, kde-format
 msgid "Delete Rows"
-msgstr "احذف"
+msgstr "احذف الصفوف"
 
 #. i18n: ectx: property (text), widget (QLabel, label)
 #: src/frontend/ui/spreadsheet/equidistantvalueswidget.ui:97
@@ -27418,17 +27205,15 @@ msgstr "أنشئ رسمًا للبيانات الأصلية"
 
 #. i18n: ectx: property (text), widget (QRadioButton, rbPlotPlacementExistingWorksheet)
 #: src/frontend/ui/spreadsheet/plotdatawidget.ui:229
-#, fuzzy, kde-format
-#| msgid "&New Plot Area in an existing Worksheet"
+#, kde-format
 msgid "&New Plot Area in an Existing Worksheet"
 msgstr "&منطقة رسم جديدة في ورقة عمل موجودة"
 
 #. i18n: ectx: property (text), widget (QRadioButton, rbPlotPlacementNewWorksheets)
 #: src/frontend/ui/spreadsheet/plotdatawidget.ui:236
-#, fuzzy, kde-format
-#| msgid "New Plot Area in a new Worksheet"
+#, kde-format
 msgid "New Plot Areas in Multiple New Worksheets"
-msgstr "منطقة رسم جديدة في ورقة عمل جديدة"
+msgstr "منطقة رسم جديدة في أوراق عمل جديدة"
 
 #. i18n: ectx: property (text), widget (QLabel, lParameter2)
 #: src/frontend/ui/spreadsheet/randomvalueswidget.ui:41
@@ -27642,17 +27427,17 @@ msgid "Resolution:"
 msgstr "الدقّة:"
 
 #: src/frontend/WhatsNewDialog.cpp:36
-#, fuzzy, kde-format
-#| msgctxt "%1 is the LabPlot version"
-#| msgid "Welcome to LabPlot %1"
+#, kde-format
 msgid "What's New in LabPlot %1"
-msgstr "أهلًا بك في LabPlot معمل الرسم %1"
+msgstr "أهلًا بك في معمل الرسم %1"
 
 #: src/frontend/WhatsNewDialog.cpp:54
 #, kde-format
 msgid ""
 "See the full changelog for LabPlot %1 on our <a href=\"%2\">website</a>."
 msgstr ""
+"اطلع على سجل التغييرات الكامل لبرنامج معمل الرسم %1 على موقعنا <a href="
+"\"%2\"></a>."
 
 #: src/frontend/widgets/BackgroundWidget.cpp:125
 #: src/frontend/widgets/ValueWidget.cpp:136
@@ -27958,18 +27743,17 @@ msgstr "البيانات, +-:"
 #, kde-format
 msgid "Undefined variable: %2. Define it in the list of variables."
 msgid_plural "Undefined variables: %2. Define them in the list of variables."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
-msgstr[4] ""
-msgstr[5] ""
+msgstr[0] "متغير غير مُعرَّف: %2. عرّفه في قائمة المتغيرات."
+msgstr[1] "المتغيرات غير مُعرَّفة: %2. عرّفه في قائمة المتغيرات."
+msgstr[2] "المتغيرات غير مُعرَّفة: %2. عرّفه في قائمة المتغيرات."
+msgstr[3] "المتغيرات غير مُعرَّفة: %2. عرّفه في قائمة المتغيرات."
+msgstr[4] "المتغيرات غير مُعرَّفة: %2. عرّفه في قائمة المتغيرات."
+msgstr[5] "المتغيرات غير مُعرَّفة: %2. عرّفه في قائمة المتغيرات."
 
 #: src/frontend/widgets/ExpressionTextEdit.cpp:159
-#, fuzzy, kde-format
-#| msgid "Invalid separator"
+#, kde-format
 msgid "Invalid expression"
-msgstr "فاصل غير صالح"
+msgstr "تعبير غير صالح"
 
 #: src/frontend/widgets/FitParametersWidget.cpp:195
 #, kde-format
@@ -28317,10 +28101,9 @@ msgid "Search/Filter text"
 msgstr "نص البحث/التصفية"
 
 #: src/frontend/widgets/TreeViewComboBox.cpp:62
-#, fuzzy, kde-format
-#| msgid "Clea&r Selection"
+#, kde-format
 msgid "Clear selection"
-msgstr "امحُ التّحديد"
+msgstr "أزل التحديد"
 
 #: src/frontend/widgets/TreeViewComboBox.cpp:421
 #, kde-format

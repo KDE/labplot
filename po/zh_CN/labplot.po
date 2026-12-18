@@ -545,10 +545,9 @@ msgid "%1: set random values"
 msgstr ""
 
 #: src/backend/core/column/Column.cpp:1108
-#, fuzzy, kde-format
-#| msgid "status: %1"
+#, kde-format
 msgid "Path: %1"
-msgstr "状态: %1"
+msgstr ""
 
 #: src/backend/core/column/Column.cpp:1109
 #: src/frontend/datasources/ImportFileWidget.cpp:1741
@@ -584,10 +583,9 @@ msgstr ""
 
 #: src/backend/core/column/Column.cpp:1154
 #: src/backend/spreadsheet/Spreadsheet.cpp:232
-#, fuzzy, kde-format
-#| msgid "Line Plots"
+#, kde-format
 msgid "Used in Plots:"
-msgstr "线图类"
+msgstr ""
 
 #: src/backend/core/column/Column.cpp:1169
 #: src/backend/spreadsheet/Spreadsheet.cpp:249
@@ -597,10 +595,9 @@ msgstr ""
 
 #: src/backend/core/column/Column.cpp:1192
 #: src/backend/spreadsheet/Spreadsheet.cpp:270
-#, fuzzy, kde-format
-#| msgid "Save Calculations:"
+#, kde-format
 msgid "Used in Spreadsheet Calculations:"
-msgstr "保存计算结果："
+msgstr ""
 
 #: src/backend/core/column/Column.cpp:1848
 #, kde-format
@@ -1217,10 +1214,9 @@ msgid "DateTime"
 msgstr ""
 
 #: src/backend/datasources/filters/AsciiFilter.cpp:753
-#, fuzzy, kde-format
-#| msgid "Create Timestamp "
+#, kde-format
 msgid "Timestamp (Unix)"
-msgstr "创建时间戳"
+msgstr ""
 
 #: src/backend/datasources/filters/AsciiFilter.cpp:754
 #, kde-format
@@ -2189,10 +2185,9 @@ msgid "Invalid sheet index."
 msgstr ""
 
 #: src/backend/datasources/filters/ParquetFilter.cpp:61
-#, fuzzy, kde-format
-#| msgid "Could not open file %1 for reading."
+#, kde-format
 msgid "Could not open file."
-msgstr "无法以读模式打开文件 %1。"
+msgstr ""
 
 #: src/backend/datasources/filters/ParquetFilter.cpp:70
 #, kde-format
@@ -2200,29 +2195,25 @@ msgid "Format: Apache Parquet"
 msgstr ""
 
 #: src/backend/datasources/filters/ParquetFilter.cpp:72
-#, fuzzy, kde-format
-#| msgid "Version:"
+#, kde-format
 msgid "Version: %1"
-msgstr "版本："
+msgstr ""
 
 #: src/backend/datasources/filters/ParquetFilter.cpp:74
-#, fuzzy, kde-format
-#| msgid "Created:"
+#, kde-format
 msgid "Created by: %1"
-msgstr "创建时间："
+msgstr ""
 
 #: src/backend/datasources/filters/ParquetFilter.cpp:78
 #: src/backend/datasources/filters/ParquetFilter.cpp:101
-#, fuzzy, kde-format
-#| msgid "Number of columns: %1"
+#, kde-format
 msgid "Number of rows: %1"
-msgstr "列数：%1"
+msgstr ""
 
 #: src/backend/datasources/filters/ParquetFilter.cpp:80
-#, fuzzy, kde-format
-#| msgid "Number of columns: %1"
+#, kde-format
 msgid "Number of row groups: %1"
-msgstr "列数：%1"
+msgstr ""
 
 #: src/backend/datasources/filters/ParquetFilter.cpp:87
 #, kde-format
@@ -2230,10 +2221,9 @@ msgid "Format: Arrow IPC (Feather)"
 msgstr ""
 
 #: src/backend/datasources/filters/ParquetFilter.cpp:91
-#, fuzzy, kde-format
-#| msgid "Number of columns: %1"
+#, kde-format
 msgid "Number of record batches: %1"
-msgstr "列数：%1"
+msgstr ""
 
 #: src/backend/datasources/filters/ParquetFilter.cpp:99
 #, kde-format
@@ -2241,66 +2231,56 @@ msgid "Format: Apache ORC"
 msgstr ""
 
 #: src/backend/datasources/filters/ParquetFilter.cpp:103
-#, fuzzy, kde-format
-#| msgid "Number of lines: %1"
+#, kde-format
 msgid "Number of stripes: %1"
-msgstr "行数：%1"
+msgstr ""
 
 #: src/backend/datasources/filters/ParquetFilter.cpp:214
-#, fuzzy, kde-format
-#| msgid "Could not open file %1 for reading."
+#, kde-format
 msgid "Could not open file: %1"
-msgstr "无法以读模式打开文件 %1。"
+msgstr ""
 
 #: src/backend/datasources/filters/ParquetFilter.cpp:226
-#, fuzzy, kde-format
-#| msgid "Failed to open the device/file."
+#, kde-format
 msgid "Failed to open Parquet file: %1"
-msgstr "打开设备/文件失败。"
+msgstr ""
 
 #: src/backend/datasources/filters/ParquetFilter.cpp:237
 #: src/backend/datasources/filters/ParquetFilter.cpp:246
-#, fuzzy, kde-format
-#| msgid "Failed to read image data"
+#, kde-format
 msgid "Failed to read Parquet table: %1"
-msgstr "读取图像数据失败"
+msgstr ""
 
 #: src/backend/datasources/filters/ParquetFilter.cpp:256
-#, fuzzy, kde-format
-#| msgid "Failed to open the device/file."
+#, kde-format
 msgid "Failed to open Arrow IPC file: %1"
-msgstr "打开设备/文件失败。"
+msgstr ""
 
 #: src/backend/datasources/filters/ParquetFilter.cpp:267
-#, fuzzy, kde-format
-#| msgid "Failed to read data."
+#, kde-format
 msgid "Failed to read record batch %1: %2"
-msgstr "读取数据失败。"
+msgstr ""
 
 #: src/backend/datasources/filters/ParquetFilter.cpp:274
-#, fuzzy, kde-format
-#| msgid "Failed to initialize %1."
+#, kde-format
 msgid "Failed to assemble table: %1"
-msgstr "初始化 %1 失败。"
+msgstr ""
 
 #: src/backend/datasources/filters/ParquetFilter.cpp:284
-#, fuzzy, kde-format
-#| msgid "Failed to open the device/file."
+#, kde-format
 msgid "Failed to open ORC file: %1"
-msgstr "打开设备/文件失败。"
+msgstr ""
 
 #: src/backend/datasources/filters/ParquetFilter.cpp:294
 #: src/backend/datasources/filters/ParquetFilter.cpp:302
-#, fuzzy, kde-format
-#| msgid "Failed to read data."
+#, kde-format
 msgid "Failed to read ORC table: %1"
-msgstr "读取数据失败。"
+msgstr ""
 
 #: src/backend/datasources/filters/ParquetFilter.cpp:311
-#, fuzzy, kde-format
-#| msgid "Unsupported data source"
+#, kde-format
 msgid "Unsupported file format."
-msgstr "不支持的数据源"
+msgstr ""
 
 #: src/backend/datasources/filters/ParquetFilter.cpp:400
 #, kde-format
@@ -2596,10 +2576,9 @@ msgid "Device not available."
 msgstr ""
 
 #: src/backend/datasources/LiveDataSource.cpp:758
-#, fuzzy, kde-format
-#| msgid "Timeout occured."
+#, kde-format
 msgid "Timeout occurred."
-msgstr "发生了超时。"
+msgstr ""
 
 #: src/backend/datasources/LiveDataSource.cpp:763
 #, kde-format
@@ -3457,10 +3436,9 @@ msgid "Logical Functions"
 msgstr "逻辑函数"
 
 #: src/backend/gsl/functions.cpp:69
-#, fuzzy, kde-format
-#| msgid "Mathieu Functions"
+#, kde-format
 msgid "Datetime Functions"
-msgstr "马蒂厄函数"
+msgstr ""
 
 #: src/backend/gsl/functions.cpp:71
 #: src/backend/spreadsheet/StatisticsSpreadsheet.cpp:28
@@ -4207,10 +4185,9 @@ msgid "equal"
 msgstr "是否等于"
 
 #: src/backend/gsl/functions.cpp:351
-#, fuzzy, kde-format
-#| msgid "Not a number"
+#, kde-format
 msgid "Not a Number"
-msgstr "NaN"
+msgstr ""
 
 #: src/backend/gsl/functions.cpp:352
 #, kde-format
@@ -4277,10 +4254,9 @@ msgid "today"
 msgstr ""
 
 #: src/backend/gsl/functions.cpp:367
-#, fuzzy, kde-format
-#| msgid "no"
+#, kde-format
 msgid "now"
-msgstr "否"
+msgstr ""
 
 #: src/backend/gsl/functions.cpp:368
 #, kde-format
@@ -4328,10 +4304,9 @@ msgid "weeknum(date)"
 msgstr ""
 
 #: src/backend/gsl/functions.cpp:377
-#, fuzzy, kde-format
-#| msgid "DateTime:"
+#, kde-format
 msgid "hour(dateTime)"
-msgstr "日期时间格式："
+msgstr ""
 
 #: src/backend/gsl/functions.cpp:378
 #, kde-format
@@ -5565,10 +5540,9 @@ msgid "IEEE remainder of x/y"
 msgstr ""
 
 #: src/backend/gsl/functions.cpp:696
-#, fuzzy, kde-format
-#| msgid "square x"
+#, kde-format
 msgid "Square (x^2)"
-msgstr "方块 X"
+msgstr ""
 
 #: src/backend/gsl/functions.cpp:697
 #, kde-format
@@ -5576,10 +5550,9 @@ msgid "Reciprocal (1/x)"
 msgstr ""
 
 #: src/backend/gsl/functions.cpp:698
-#, fuzzy, kde-format
-#| msgid "Heavyside theta function"
+#, kde-format
 msgid "Heaviside step function"
-msgstr "单位阶跃函数"
+msgstr ""
 
 #: src/backend/gsl/functions.cpp:699
 #, kde-format
@@ -6624,10 +6597,9 @@ msgid "%1: set text font"
 msgstr ""
 
 #: src/backend/note/Note.cpp:168
-#, fuzzy, kde-format
-#| msgid "%1: set image"
+#, kde-format
 msgid "%1: set mode"
-msgstr "%1：设置图像"
+msgstr ""
 
 #: src/backend/note/Note.cpp:213
 #, kde-format
@@ -6656,10 +6628,9 @@ msgstr ""
 
 #: src/backend/nsl/nsl_baseline.cpp:49
 #: src/frontend/dockwidgets/XYBaselineCorrectionCurveDock.cpp:184
-#, fuzzy, kde-format
-#| msgid "Points:"
+#, kde-format
 msgid "End Points"
-msgstr "点数："
+msgstr ""
 
 #: src/backend/nsl/nsl_baseline.cpp:49
 #: src/frontend/dockwidgets/XYBaselineCorrectionCurveDock.cpp:185
@@ -7647,10 +7618,9 @@ msgid ""
 msgstr ""
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:306
-#, fuzzy, kde-format
-#| msgid "Failed to initialize %1."
+#, kde-format
 msgid "Failed to initialize the Python interpreter."
-msgstr "初始化 %1 失败。"
+msgstr ""
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:395
 #, kde-format
@@ -7665,10 +7635,9 @@ msgid "Failed to create Python logger object for output redirection."
 msgstr ""
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:470
-#, fuzzy, kde-format
-#| msgid "Failed to connect to the broker '%1:%2'."
+#, kde-format
 msgid "Failed to redirect Python stream %1."
-msgstr "无法连接到代理“%1:%2”。"
+msgstr ""
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:503
 #, kde-format
@@ -7702,22 +7671,19 @@ msgid "Failed to create local dictionary for Python script."
 msgstr ""
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:587
-#, fuzzy, kde-format
-#| msgid "Failed to read data."
+#, kde-format
 msgid "Failed to redirect Python output."
-msgstr "读取数据失败。"
+msgstr ""
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:604
-#, fuzzy, kde-format
-#| msgid "Failed to open the device/file."
+#, kde-format
 msgid "Failed to compile Python script."
-msgstr "打开设备/文件失败。"
+msgstr ""
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:623
-#, fuzzy, kde-format
-#| msgid "Failed to export"
+#, kde-format
 msgid "Failed to execute Python script."
-msgstr "导出失败"
+msgstr ""
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:634
 #, kde-format
@@ -7725,10 +7691,9 @@ msgid "Failed to restore Python output."
 msgstr ""
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:642
-#, fuzzy, kde-format
-#| msgid "Failed to open the device/file."
+#, kde-format
 msgid "Failed to fetch Python variables."
-msgstr "打开设备/文件失败。"
+msgstr ""
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:667
 #, kde-format
@@ -7781,10 +7746,9 @@ msgid "no script element found"
 msgstr ""
 
 #: src/backend/script/Script.cpp:195
-#, fuzzy, kde-format
-#| msgid "Failed to initialize %1."
+#, kde-format
 msgid "Failed to initialize the script runtime '%1': %2"
-msgstr "初始化 %1 失败。"
+msgstr ""
 
 #: src/backend/script/Script.cpp:259
 #, kde-format
@@ -7792,23 +7756,20 @@ msgid "%1: run %2 script"
 msgstr ""
 
 #: src/backend/script/Script.cpp:357
-#, fuzzy, kde-format
-#| msgid "Failed to initialize %1."
+#, kde-format
 msgid "Failed to initialize the %1 script runtime."
-msgstr "初始化 %1 失败。"
+msgstr ""
 
 #: src/backend/script/Script.cpp:372
-#, fuzzy, kde-format
-#| msgid "Failed to open the device/file."
+#, kde-format
 msgid "Failed to run the script."
-msgstr "打开设备/文件失败。"
+msgstr ""
 
 #: src/backend/script/Script.cpp:373 src/backend/script/Script.cpp:378
 #: src/frontend/MainWin.cpp:583 src/frontend/MainWin.cpp:1256
-#, fuzzy, kde-format
-#| msgid "&Script"
+#, kde-format
 msgid "Script"
-msgstr "脚本(&S)"
+msgstr ""
 
 #: src/backend/script/Script.cpp:378
 #, kde-format
@@ -7826,37 +7787,32 @@ msgid "unsupported script runtime '%1'"
 msgstr ""
 
 #: src/backend/script/ScriptRuntime.cpp:99
-#, fuzzy, kde-format
-#| msgid "Name"
+#, kde-format
 msgctxt "@title:column"
 msgid "Name"
 msgstr "名称"
 
 #: src/backend/script/ScriptRuntime.cpp:101
-#, fuzzy, kde-format
-#| msgid "Value"
+#, kde-format
 msgctxt "@title:column"
 msgid "Value"
 msgstr "值"
 
 #: src/backend/script/ScriptRuntime.cpp:103
-#, fuzzy, kde-format
-#| msgid "Type"
+#, kde-format
 msgctxt "@title:column"
 msgid "Type"
 msgstr "类型"
 
 #: src/backend/spreadsheet/Spreadsheet.cpp:213
-#, fuzzy, kde-format
-#| msgid "Columns:"
+#, kde-format
 msgid "Columns: %1"
-msgstr "列数："
+msgstr ""
 
 #: src/backend/spreadsheet/Spreadsheet.cpp:214
-#, fuzzy, kde-format
-#| msgid "Rows:"
+#, kde-format
 msgid "Rows: %1"
-msgstr "行数："
+msgstr ""
 
 #: src/backend/spreadsheet/Spreadsheet.cpp:408
 #, kde-format
@@ -7980,10 +7936,9 @@ msgid "invalid cell (ignored in all operations)"
 msgstr ""
 
 #: src/backend/spreadsheet/SpreadsheetModel.cpp:304
-#, fuzzy, kde-format
-#| msgid "%1: change column type"
+#, kde-format
 msgid "%1: change column type and set value"
-msgstr "%1：更改列类型"
+msgstr ""
 
 #. i18n: ectx: property (text), widget (QCheckBox, cbCount)
 #: src/backend/spreadsheet/StatisticsSpreadsheet.cpp:61
@@ -8181,10 +8136,9 @@ msgid "The process is unstable (non-random)"
 msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:392
-#, fuzzy, kde-format
-#| msgid "Sample Quantiles"
+#, kde-format
 msgid "One-Sample t-Test"
-msgstr "样本分位数"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:394
 #, kde-format
@@ -8303,10 +8257,9 @@ msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:629
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:82
-#, fuzzy, kde-format
-#| msgid "Standard deviation"
+#, kde-format
 msgid "Standard Deviation"
-msgstr "标准差"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:644
 #, kde-format
@@ -8319,16 +8272,14 @@ msgid "Alternate Hypothesis"
 msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:647
-#, fuzzy, kde-format
-#| msgid "Variable Statistics..."
+#, kde-format
 msgid "Descriptive Statistics"
-msgstr "变量统计..."
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:648
-#, fuzzy, kde-format
-#| msgid "Statistics"
+#, kde-format
 msgid "Test Statistics"
-msgstr "详情"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:648
 #, kde-format
@@ -8336,10 +8287,9 @@ msgid "Significance Level"
 msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:649
-#, fuzzy, kde-format
-#| msgid "Value"
+#, kde-format
 msgid "p-Value"
-msgstr "值"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:652
 #, kde-format
@@ -8357,10 +8307,9 @@ msgid "Degrees of Freedom Treatment"
 msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:656
-#, fuzzy, kde-format
-#| msgid "Sum of squared residuals"
+#, kde-format
 msgid "Degrees of Freedom Residuals"
-msgstr "平方残差和"
+msgstr ""
 
 #. i18n: ectx: property (text), item, widget (QTableWidget, twLog)
 #: src/backend/statistics/HypothesisTest.cpp:659
@@ -8379,31 +8328,27 @@ msgstr ""
 #: src/backend/statistics/HypothesisTest.cpp:670
 #: src/backend/statistics/HypothesisTest.cpp:673
 #: src/backend/statistics/HypothesisTest.cpp:675
-#, fuzzy, kde-format
-#| msgid "Value"
+#, kde-format
 msgid "t-Value"
-msgstr "值"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:666
-#, fuzzy, kde-format
-#| msgid "Test"
+#, kde-format
 msgid "Test Mean"
-msgstr "测试"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:667
 #: src/backend/statistics/HypothesisTest.cpp:671
 #: src/backend/statistics/HypothesisTest.cpp:673
 #: src/backend/statistics/HypothesisTest.cpp:675
-#, fuzzy, kde-format
-#| msgid "Differentiate"
+#, kde-format
 msgid "Mean Difference"
-msgstr "微分"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:670
-#, fuzzy, kde-format
-#| msgid "Variance"
+#, kde-format
 msgid "Pooled Variance"
-msgstr "方差"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:671
 #: src/backend/statistics/HypothesisTest.cpp:676
@@ -8413,22 +8358,19 @@ msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:678
 #: src/backend/statistics/HypothesisTest.cpp:684
-#, fuzzy, kde-format
-#| msgid "Statistics"
+#, kde-format
 msgid "F-Statistic"
-msgstr "详情"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:678
-#, fuzzy, kde-format
-#| msgid "Sum of squared residuals"
+#, kde-format
 msgid "Sum of Squares Between Groups"
-msgstr "平方残差和"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:679
-#, fuzzy, kde-format
-#| msgid "Sum of squared residuals"
+#, kde-format
 msgid "Sum of Squares Within Groups"
-msgstr "平方残差和"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:680
 #, kde-format
@@ -8441,16 +8383,14 @@ msgid "Mean Squares Within Groups"
 msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:684
-#, fuzzy, kde-format
-#| msgid "Sum of squared residuals"
+#, kde-format
 msgid "Sum of Squares Treatment"
-msgstr "平方残差和"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:685
-#, fuzzy, kde-format
-#| msgid "Sum of squared residuals"
+#, kde-format
 msgid "Sum of Squares Residuals"
-msgstr "平方残差和"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:686
 #, kde-format
@@ -8463,25 +8403,22 @@ msgid "Mean Squares Treatment"
 msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:687
-#, fuzzy, kde-format
-#| msgid "Sum of squared residuals"
+#, kde-format
 msgid "Mean Squares Residuals"
-msgstr "平方残差和"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:689
-#, fuzzy, kde-format
-#| msgid "Up"
+#, kde-format
 msgid "U"
-msgstr "上移"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:689
 #: src/backend/statistics/HypothesisTest.cpp:693
 #: src/backend/statistics/HypothesisTest.cpp:713
 #: src/backend/statistics/HypothesisTest.cpp:716
-#, fuzzy, kde-format
-#| msgid "Value"
+#, kde-format
 msgid "z-Value"
-msgstr "值"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:690
 #, kde-format
@@ -8534,16 +8471,14 @@ msgid "Negative Rank Mean"
 msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:696
-#, fuzzy, kde-format
-#| msgid "Nonnegative square root"
+#, kde-format
 msgid "Negative Rank Count"
-msgstr "算术平方根"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:697
-#, fuzzy, kde-format
-#| msgid "Count"
+#, kde-format
 msgid "Tie Count"
-msgstr "数量"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:699
 #: src/backend/statistics/HypothesisTest.cpp:707
@@ -8563,10 +8498,9 @@ msgid "Chi2"
 msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:707
-#, fuzzy, kde-format
-#| msgid "Set Column As"
+#, kde-format
 msgid "Event Count 1"
-msgstr "将列设置为"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:708
 #, kde-format
@@ -8579,10 +8513,9 @@ msgid "Total Count 1"
 msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:709
-#, fuzzy, kde-format
-#| msgid "Set Column As"
+#, kde-format
 msgid "Event Count 2"
-msgstr "将列设置为"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:709
 #, kde-format
@@ -8611,16 +8544,14 @@ msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:714
 #: src/backend/statistics/HypothesisTest.cpp:717
-#, fuzzy, kde-format
-#| msgid "Sample size:"
+#, kde-format
 msgid "Sample Size"
-msgstr "采样大小："
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:716
-#, fuzzy, kde-format
-#| msgid "Number of columns: %1"
+#, kde-format
 msgid "Number of Runs"
-msgstr "列数：%1"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:720
 #, kde-format
@@ -8633,10 +8564,9 @@ msgid "Average Successive Difference"
 msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:723
-#, fuzzy, kde-format
-#| msgid "Statistical Plots"
+#, kde-format
 msgid "Statistical Conclusion"
-msgstr "统计图类"
+msgstr ""
 
 #: src/backend/statistics/HypothesisTest.cpp:735
 #, kde-format
@@ -8902,17 +8832,15 @@ msgid "Parametric"
 msgstr "参数方程"
 
 #: src/backend/statistics/HypothesisTest.cpp:2026
-#, fuzzy, kde-format
-#| msgid "Parametric"
+#, kde-format
 msgid "Non-Parametric"
-msgstr "参数方程"
+msgstr ""
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:102
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:871
-#, fuzzy, kde-format
-#| msgid "Results:"
+#, kde-format
 msgid "Result"
-msgstr "结果："
+msgstr ""
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:111
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:146
@@ -8950,16 +8878,14 @@ msgstr "工作表"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:139
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:167
-#, fuzzy, kde-format
-#| msgid "Original Size"
+#, kde-format
 msgid "Original"
-msgstr "原始大小"
+msgstr ""
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:143
-#, fuzzy, kde-format
-#| msgid "Original Image"
+#, kde-format
 msgid "Original Data"
-msgstr "原始图像"
+msgstr ""
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:149
 #, kde-format
@@ -8989,16 +8915,14 @@ msgid "%1: y-data source changed"
 msgstr ""
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:305
-#, fuzzy, kde-format
-#| msgid "%1: set image"
+#, kde-format
 msgid "%1: set method"
-msgstr "%1：设置图像"
+msgstr ""
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:313
-#, fuzzy, kde-format
-#| msgid "%1: set axis color"
+#, kde-format
 msgid "%1: set period for STL"
-msgstr "%1：设置坐标轴颜色"
+msgstr ""
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:319
 #, kde-format
@@ -9046,28 +8970,24 @@ msgid "%1: set low pass degree for STL"
 msgstr ""
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:373
-#, fuzzy, kde-format
-#| msgid "%1: set heatmap format"
+#, kde-format
 msgid "%1: set seasonal jump for STL"
-msgstr "%1：设置热力图格式"
+msgstr ""
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:379
-#, fuzzy, kde-format
-#| msgid "%1: set heatmap format"
+#, kde-format
 msgid "%1: set seasonal auto-jump for STL"
-msgstr "%1：设置热力图格式"
+msgstr ""
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:385
-#, fuzzy, kde-format
-#| msgid "%1: set heatmap format"
+#, kde-format
 msgid "%1: set trend jump for STL"
-msgstr "%1：设置热力图格式"
+msgstr ""
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:391
-#, fuzzy, kde-format
-#| msgid "%1: set heatmap format"
+#, kde-format
 msgid "%1: set trend auto-jump for STL"
-msgstr "%1：设置热力图格式"
+msgstr ""
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:397
 #, kde-format
@@ -9080,22 +9000,19 @@ msgid "%1: set low pass auto-jump for STL"
 msgstr ""
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:411
-#, fuzzy, kde-format
-#| msgid "%1: set axis color"
+#, kde-format
 msgid "%1: set periods for MSTL"
-msgstr "%1：设置坐标轴颜色"
+msgstr ""
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:417
-#, fuzzy, kde-format
-#| msgid "%1: set heatmap format"
+#, kde-format
 msgid "%1: set Lambda for MSTL"
-msgstr "%1：设置热力图格式"
+msgstr ""
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:423
-#, fuzzy, kde-format
-#| msgid "%1: set axis color"
+#, kde-format
 msgid "%1: set iterations for MSTL"
-msgstr "%1：设置坐标轴颜色"
+msgstr ""
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:502
 #, kde-format
@@ -9138,10 +9055,9 @@ msgid "Time-series has less than two periods."
 msgstr ""
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:618
-#, fuzzy, kde-format
-#| msgid "Iterations"
+#, kde-format
 msgid "Iterations must be > 0."
-msgstr "迭代"
+msgstr ""
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:623
 #, kde-format
@@ -9923,16 +9839,14 @@ msgstr "参照区间"
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:479
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2506
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2528
-#, fuzzy, kde-format
-#| msgid "Plot Area"
+#, kde-format
 msgid "Inset Plot Area"
-msgstr "绘制区域"
+msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:480
-#, fuzzy, kde-format
-#| msgid "One Plot Area per Plot"
+#, kde-format
 msgid "Inset Plot Area with Data"
-msgstr "每个绘图单独使用一个绘图区域"
+msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:499
 #: src/frontend/ActionsManager.cpp:891
@@ -10117,10 +10031,9 @@ msgstr "过程行为图"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:687
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2043
-#, fuzzy, kde-format
-#| msgid "Pareto"
+#, kde-format
 msgid "Pareto Chart"
-msgstr "Pareto 分布"
+msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:699
 #, kde-format
@@ -10200,17 +10113,15 @@ msgid "Convolute/Deconvolute"
 msgstr "卷积/反卷积"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:797
-#, fuzzy, kde-format
-#| msgid "Subtract Baseline"
+#, kde-format
 msgid "Correct Baseline"
-msgstr "扣除基线"
+msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:801
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2243
-#, fuzzy, kde-format
-#| msgid "Magnification"
+#, kde-format
 msgid "Line Simplification"
-msgstr "放大镜"
+msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:829
 #, kde-format
@@ -10223,10 +10134,9 @@ msgid "No curves inside the plot area."
 msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:979
-#, fuzzy, kde-format
-#| msgid "Auto Scale"
+#, kde-format
 msgid "%1: auto scale"
-msgstr "自动比例"
+msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1224
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1258
@@ -10261,10 +10171,9 @@ msgid "%1: change %2-range %3 auto scaling"
 msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1495
-#, fuzzy, kde-format
-#| msgid "%1: change rug width"
+#, kde-format
 msgid "%1: change %2-range %3"
-msgstr "%1：更改轴须图须宽度"
+msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1672
 #, kde-format
@@ -10308,10 +10217,9 @@ msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1880
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1881
-#, fuzzy, kde-format
-#| msgid "%1: set axis color"
+#, kde-format
 msgid "%1: set plot color mode"
-msgstr "%1：设置坐标轴颜色"
+msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1892
 #: src/backend/worksheet/Worksheet.cpp:892
@@ -10334,16 +10242,14 @@ msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1905
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1906
-#, fuzzy, kde-format
-#| msgid "%1: set axis color"
+#, kde-format
 msgid "%1: set plot color map"
-msgstr "%1：设置坐标轴颜色"
+msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1917
-#, fuzzy, kde-format
-#| msgid "%1: set layout"
+#, kde-format
 msgid "%1: set y-offset"
-msgstr "%1：设定布局"
+msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1925
 #, kde-format
@@ -10375,10 +10281,9 @@ msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2237
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:951
-#, fuzzy, kde-format
-#| msgid "Interpolation of '%1'"
+#, kde-format
 msgid "Simplification of '%1'"
-msgstr "'%1' 的插值"
+msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2250
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:924
@@ -10426,10 +10331,9 @@ msgid "Baseline correction for '%1'"
 msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2308
-#, fuzzy, kde-format
-#| msgid "Delete Connection"
+#, kde-format
 msgid "Baseline Correction"
-msgstr "删除连接"
+msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2323
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2338
@@ -10464,16 +10368,14 @@ msgid "text"
 msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2505
-#, fuzzy, kde-format
-#| msgid "%1: set layout"
+#, kde-format
 msgid "%1: add inset plot"
-msgstr "%1：设定布局"
+msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2519
-#, fuzzy, kde-format
-#| msgid "%1: set plot designation"
+#, kde-format
 msgid "%1: add inset plot with data"
-msgstr "%1：显示绘图设定"
+msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2856
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:636
@@ -10482,34 +10384,29 @@ msgid "Cumulative Percentage"
 msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:3472
-#, fuzzy, kde-format
-#| msgid "%1: set bottom padding"
+#, kde-format
 msgid "%1: zoom in"
-msgstr "%1：设置下边距"
+msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:3487
-#, fuzzy, kde-format
-#| msgid "%1: set layout"
+#, kde-format
 msgid "%1: zoom out"
-msgstr "%1：设定布局"
+msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:3518
-#, fuzzy, kde-format
-#| msgid "pin"
+#, kde-format
 msgid "in"
-msgstr "大头针"
+msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:3518
-#, fuzzy, kde-format
-#| msgid "Count"
+#, kde-format
 msgid "out"
-msgstr "数量"
+msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:3518
-#, fuzzy, kde-format
-#| msgid "%1: move %2 to %3."
+#, kde-format
 msgid "%1: zoom %2 %3"
-msgstr "%1：移动 %2 到 %3"
+msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4381
 #, kde-format
@@ -10534,17 +10431,14 @@ msgid "x=%1"
 msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4576
-#, fuzzy, kde-format
-#| msgid "%1: opened"
+#, kde-format
 msgid "%1: pan"
-msgstr "%1：打开"
+msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4654
-#, fuzzy, kde-format
-#| msgctxt "Zoom"
-#| msgid "Fit to Selection"
+#, kde-format
 msgid "%1: zoom selection"
-msgstr "适合选中内容"
+msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4777
 #, kde-format
@@ -10779,10 +10673,9 @@ msgid "%1: legend visibility changed"
 msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/ProcessBehaviorChart.cpp:561
-#, fuzzy, kde-format
-#| msgid "%1: set axis range type"
+#, kde-format
 msgid "%1: set limits type"
-msgstr "%1：设置坐标轴范围类型"
+msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/ProcessBehaviorChart.cpp:568
 #, kde-format
@@ -10815,22 +10708,19 @@ msgid "%1: set minimal lower limit"
 msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/ProcessBehaviorChart.cpp:606
-#, fuzzy, kde-format
-#| msgid "%1: set plot designation"
+#, kde-format
 msgid "%1: set center specification"
-msgstr "%1：显示绘图设定"
+msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/ProcessBehaviorChart.cpp:613
-#, fuzzy, kde-format
-#| msgid "%1: set plot designation"
+#, kde-format
 msgid "%1: set upper limit specification"
-msgstr "%1：显示绘图设定"
+msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/ProcessBehaviorChart.cpp:620
-#, fuzzy, kde-format
-#| msgid "%1: set plot designation"
+#, kde-format
 msgid "%1: set lower limit specification"
-msgstr "%1：显示绘图设定"
+msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/ProcessBehaviorChart.cpp:629
 #, kde-format
@@ -10890,10 +10780,9 @@ msgid "%1: set distribution"
 msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/ReferenceLine.cpp:184
-#, fuzzy, kde-format
-#| msgid "Reference Line"
+#, kde-format
 msgid "Move Reference Line"
-msgstr "参考线"
+msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/ReferenceRange.cpp:145
 #, kde-format
@@ -10911,10 +10800,9 @@ msgid "%1: set end logical position"
 msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/ReferenceRange.cpp:466
-#, fuzzy, kde-format
-#| msgid "Reference Range"
+#, kde-format
 msgid "Move Reference Range"
-msgstr "参照区间"
+msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/RunChart.cpp:285
 #, kde-format
@@ -11327,10 +11215,9 @@ msgid "%1: set values color"
 msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/XYAnalysisCurve.cpp:212
-#, fuzzy, kde-format
-#| msgid "%1: cut selected cells"
+#, kde-format
 msgid "%1: auto recalculate changed"
-msgstr "%1：剪切选中的单元格"
+msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/XYAnalysisCurve.cpp:219
 #, kde-format
@@ -11749,11 +11636,9 @@ msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:293
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:753
-#, fuzzy, kde-format
-#| msgctxt "Curve fitting"
-#| msgid "Fit Results"
+#, kde-format
 msgid "Fit Results"
-msgstr "拟合结果"
+msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:504
 #, kde-format
@@ -11768,22 +11653,19 @@ msgstr ""
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:514
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:520
 #: src/frontend/dockwidgets/XYLineSimplificationCurveDock.cpp:576
-#, fuzzy, kde-format
-#| msgid "status: %1"
+#, kde-format
 msgid "Status: %1"
-msgstr "状态: %1"
+msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:521
-#, fuzzy, kde-format
-#| msgid "Number of columns: %1"
+#, kde-format
 msgid "Number of Segments: %1"
-msgstr "列数：%1"
+msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:522
-#, fuzzy, kde-format
-#| msgid "Number of lines: %1"
+#, kde-format
 msgid "Number of Changepoints: %1"
-msgstr "行数：%1"
+msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:523
 #, kde-format
@@ -11796,16 +11678,14 @@ msgid "Overall SSE: %1"
 msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:528
-#, fuzzy, kde-format
-#| msgid "Position values"
+#, kde-format
 msgid "Changepoint Positions (X-values)"
-msgstr "坐标值"
+msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:538
-#, fuzzy, kde-format
-#| msgid "Segments"
+#, kde-format
 msgid "Segment %1"
-msgstr "片断"
+msgstr ""
 
 #. i18n: ectx: property (text), widget (QToolButton, tbParameters)
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:542
@@ -11825,10 +11705,9 @@ msgid "Goodness of Fit:"
 msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:564
-#, fuzzy, kde-format
-#| msgid "Statistical Plots"
+#, kde-format
 msgid "Statistical Tests:"
-msgstr "统计图类"
+msgstr ""
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:571
 #, kde-format
@@ -11877,17 +11756,15 @@ msgid "%1: set border shape"
 msgstr ""
 
 #: src/backend/worksheet/Worksheet.cpp:171
-#, fuzzy, kde-format
-#| msgid "Window Visibility"
+#, kde-format
 msgid "Change &Visibility"
-msgstr "窗口可见性"
+msgstr ""
 
 #: src/backend/worksheet/Worksheet.cpp:211
-#, fuzzy, kde-format
-#| msgid "%1: change column type"
+#, kde-format
 msgid "%1: change visibility"
 msgid_plural "%1: change visibility of %2 elements"
-msgstr[0] "%1：更改列类型"
+msgstr[0] ""
 
 #: src/backend/worksheet/Worksheet.cpp:300
 #, kde-format
@@ -12348,16 +12225,14 @@ msgid "Creates a new worksheet for data plotting"
 msgstr "创建新的工作表，用于数据绘图"
 
 #: src/frontend/ActionsManager.cpp:253
-#, fuzzy, kde-format
-#| msgid "&Script"
+#, kde-format
 msgid "Python Script"
-msgstr "脚本(&S)"
+msgstr ""
 
 #: src/frontend/ActionsManager.cpp:254
-#, fuzzy, kde-format
-#| msgid "Creates a new note for arbitrary text"
+#, kde-format
 msgid "Creates a new Python script"
-msgstr "创建新的备注，用于记录文本"
+msgstr ""
 
 #: src/frontend/ActionsManager.cpp:272 src/frontend/MainWin.cpp:1290
 #, kde-format
@@ -12380,10 +12255,9 @@ msgid "Creates a new folder to collect sheets and other elements"
 msgstr "创建新的文件夹，用于存放工作表等其他元素"
 
 #: src/frontend/ActionsManager.cpp:283
-#, fuzzy, kde-format
-#| msgid "Live Data Source..."
+#, kde-format
 msgid "From Live Data Source..."
-msgstr "实时数据源..."
+msgstr ""
 
 #: src/frontend/ActionsManager.cpp:284
 #, kde-format
@@ -12396,10 +12270,9 @@ msgid "Import data from a regular file"
 msgstr "从常规文件导入数据"
 
 #: src/frontend/ActionsManager.cpp:297
-#, fuzzy, kde-format
-#| msgid "From File..."
+#, kde-format
 msgid "From Directory..."
-msgstr "来自文件..."
+msgstr ""
 
 #: src/frontend/ActionsManager.cpp:299
 #, kde-format
@@ -12580,11 +12453,10 @@ msgid "What's New"
 msgstr ""
 
 #: src/frontend/ActionsManager.cpp:547
-#, fuzzy, kde-format
-#| msgid "Plot Area"
+#, kde-format
 msgctxt "@action"
 msgid "New Plot Area"
-msgstr "绘制区域"
+msgstr ""
 
 #: src/frontend/ActionsManager.cpp:563
 #: src/frontend/dockwidgets/WorksheetDock.cpp:281
@@ -12636,22 +12508,19 @@ msgid "Select and Zoom"
 msgstr "缩放到选区"
 
 #: src/frontend/ActionsManager.cpp:602 src/frontend/ActionsManager.cpp:852
-#, fuzzy, kde-format
-#| msgid "Zoom"
+#, kde-format
 msgctxt "@action"
 msgid "Zoom"
 msgstr "缩放"
 
 #: src/frontend/ActionsManager.cpp:608 src/frontend/ActionsManager.cpp:858
-#, fuzzy, kde-format
-#| msgid "Magnification"
+#, kde-format
 msgctxt "@action"
 msgid "Magnification"
 msgstr "放大镜"
 
 #: src/frontend/ActionsManager.cpp:621
-#, fuzzy, kde-format
-#| msgid "Add New"
+#, kde-format
 msgctxt "@action"
 msgid "Add New"
 msgstr "添加"
@@ -12964,10 +12833,9 @@ msgstr "您可以在此找到已分享的工程：<a href=\"%1\">%1</a>"
 
 #: src/frontend/ActionsManager.cpp:1576
 #: src/frontend/dockwidgets/LiveDataDock.cpp:235
-#, fuzzy, kde-format
-#| msgid "Content"
+#, kde-format
 msgid "Continue"
-msgstr "内容"
+msgstr ""
 
 #: src/frontend/ActionsManager.cpp:1577
 #: src/frontend/dockwidgets/LiveDataDock.cpp:236
@@ -12982,17 +12850,14 @@ msgid "Pause Reading"
 msgstr ""
 
 #: src/frontend/CLIProcessor.cpp:106
-#, fuzzy, kde-format
-#| msgid "Import Data"
+#, kde-format
 msgid "Imported Data"
-msgstr "导入数据"
+msgstr ""
 
 #: src/frontend/CLIProcessor.cpp:144
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Choose Template Save File"
+#, kde-format
 msgid "Template file"
-msgstr "选择模板保存文件"
+msgstr ""
 
 #: src/frontend/CLIProcessor.cpp:264
 #, kde-format
@@ -13028,10 +12893,9 @@ msgid ""
 msgstr ""
 
 #: src/frontend/CLIProcessor.cpp:268
-#, fuzzy, kde-format
-#| msgid "data type"
+#, kde-format
 msgid "type"
-msgstr "数据类型"
+msgstr ""
 
 #: src/frontend/CLIProcessor.cpp:269
 #, kde-format
@@ -13039,10 +12903,9 @@ msgid "Output resolution in DPI for raster formats (default: 300)."
 msgstr ""
 
 #: src/frontend/CLIProcessor.cpp:269
-#, fuzzy, kde-format
-#| msgid "Value"
+#, kde-format
 msgid "value"
-msgstr "值"
+msgstr ""
 
 #: src/frontend/CLIProcessor.cpp:270
 #, kde-format
@@ -13065,10 +12928,9 @@ msgid "Output directory for multiple exported files (used with --export-all)."
 msgstr ""
 
 #: src/frontend/CLIProcessor.cpp:273
-#, fuzzy, kde-format
-#| msgid "Direction:"
+#, kde-format
 msgid "directory"
-msgstr "方向："
+msgstr ""
 
 #: src/frontend/CLIProcessor.cpp:274
 #, kde-format
@@ -13076,11 +12938,9 @@ msgid "Apply a plot style template file (.labplot_template)."
 msgstr ""
 
 #: src/frontend/CLIProcessor.cpp:275
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Select the DBC file"
+#, kde-format
 msgid "Set the plot title."
-msgstr "选择 DBC 文件"
+msgstr ""
 
 #: src/frontend/CLIProcessor.cpp:276
 #, kde-format
@@ -13093,16 +12953,14 @@ msgid "Set the Y-axis label."
 msgstr ""
 
 #: src/frontend/CLIProcessor.cpp:278
-#, fuzzy, kde-format
-#| msgid "The project file %1 is already opened."
+#, kde-format
 msgid "Input project file or data file to open."
-msgstr "工程文件 %1 已经处于打开状态。"
+msgstr ""
 
 #: src/frontend/CLIProcessor.cpp:299
-#, fuzzy, kde-format
-#| msgid "Invalid file."
+#, kde-format
 msgid "Input file"
-msgstr "无效的文件。"
+msgstr ""
 
 #: src/frontend/colormaps/ColorMapsDialog.cpp:39
 #, kde-format
@@ -13710,10 +13568,9 @@ msgid "Matrix name:"
 msgstr "矩阵名称："
 
 #: src/frontend/datasources/ImportDialog.cpp:148
-#, fuzzy, kde-format
-#| msgid "Add a new Workbook"
+#, kde-format
 msgid "Add a new Folder"
-msgstr "添加新工作簿"
+msgstr ""
 
 #: src/frontend/datasources/ImportDialog.cpp:149
 #: src/frontend/datasources/ImportProjectDialog.cpp:512
@@ -13722,10 +13579,9 @@ msgid "Folder name:"
 msgstr "文件夹名称："
 
 #: src/frontend/datasources/ImportDialog.cpp:181
-#, fuzzy, kde-format
-#| msgid "Folder"
+#, kde-format
 msgid "New Folder"
-msgstr "文件夹"
+msgstr ""
 
 #: src/frontend/datasources/ImportDialog.cpp:185
 #: src/frontend/datasources/ImportDialog.cpp:189
@@ -13799,10 +13655,9 @@ msgid "File %1 imported in %2 seconds."
 msgstr ""
 
 #: src/frontend/datasources/ImportFileDialog.cpp:203
-#, fuzzy, kde-format
-#| msgid "The project file %1 doesn't exist."
+#, kde-format
 msgid "The directory %1 doesn't exist."
-msgstr "工程文件 %1 不存在。"
+msgstr ""
 
 #: src/frontend/datasources/ImportFileDialog.cpp:233
 #, kde-format
@@ -14084,12 +13939,10 @@ msgid ""
 msgstr ""
 
 #: src/frontend/datasources/ImportFileWidget.cpp:1080
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Select the File Data Source"
+#, kde-format
 msgctxt "@title:window"
 msgid "Select the Directory Data Source"
-msgstr "选择文件数据源"
+msgstr ""
 
 #: src/frontend/datasources/ImportFileWidget.cpp:1082
 #, kde-format
@@ -14280,16 +14133,14 @@ msgid "Could not open file %1 for reading."
 msgstr "无法以读模式打开文件 %1。"
 
 #: src/frontend/datasources/ImportFileWidget.cpp:1844
-#, fuzzy, kde-format
-#| msgid "Number of lines: %1"
+#, kde-format
 msgid "Number of sub-directories: %1"
-msgstr "行数：%1"
+msgstr ""
 
 #: src/frontend/datasources/ImportFileWidget.cpp:1847
-#, fuzzy, kde-format
-#| msgid "Couldn't read the project file %1."
+#, kde-format
 msgid "Couldn't read the directory %1."
-msgstr "无法读取工程文件 %1。"
+msgstr ""
 
 #: src/frontend/datasources/ImportFileWidget.cpp:1936
 #, kde-format
@@ -15044,16 +14895,14 @@ msgstr "间距"
 #: src/frontend/dockwidgets/AxisDock.cpp:283
 #: src/frontend/dockwidgets/AxisDock.cpp:299
 #: src/frontend/dockwidgets/AxisDock.cpp:309
-#, fuzzy, kde-format
-#| msgid "Custom column"
+#, kde-format
 msgid "Custom Column Values"
-msgstr "自定义列"
+msgstr ""
 
 #: src/frontend/dockwidgets/AxisDock.cpp:284
-#, fuzzy, kde-format
-#| msgid "Custom column"
+#, kde-format
 msgid "Custom Column Labels"
-msgstr "自定义列"
+msgstr ""
 
 #: src/frontend/dockwidgets/AxisDock.cpp:287
 #, kde-format
@@ -15071,10 +14920,9 @@ msgid "No labels"
 msgstr "无标签"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:308
-#, fuzzy, kde-format
-#| msgid "Position values"
+#, kde-format
 msgid "Position Values"
-msgstr "坐标值"
+msgstr ""
 
 #: src/frontend/dockwidgets/AxisDock.cpp:313
 #, kde-format
@@ -15143,12 +14991,11 @@ msgid ""
 msgstr ""
 
 #: src/frontend/dockwidgets/AxisDock.cpp:356
-#, fuzzy, kde-format
-#| msgid "Line in the file that should be used to determine the column names."
+#, kde-format
 msgid ""
 "Column with the values that should be used as the positions of the major "
 "ticks."
-msgstr "文件中用于确定列名称的行号。"
+msgstr ""
 
 #: src/frontend/dockwidgets/AxisDock.cpp:360
 #, kde-format
@@ -15160,12 +15007,11 @@ msgid ""
 msgstr ""
 
 #: src/frontend/dockwidgets/AxisDock.cpp:369
-#, fuzzy, kde-format
-#| msgid "Line in the file that should be used to determine the column names."
+#, kde-format
 msgid ""
 "Column with the values that should be used as the text labels for the major "
 "ticks."
-msgstr "文件中用于确定列名称的行号。"
+msgstr ""
 
 #: src/frontend/dockwidgets/AxisDock.cpp:375
 #, kde-format
@@ -15179,12 +15025,11 @@ msgid ""
 msgstr ""
 
 #: src/frontend/dockwidgets/AxisDock.cpp:385
-#, fuzzy, kde-format
-#| msgid "Line in the file that should be used to determine the column names."
+#, kde-format
 msgid ""
 "Column with the values that should be used as the positions of the minor "
 "ticks."
-msgstr "文件中用于确定列名称的行号。"
+msgstr ""
 
 #: src/frontend/dockwidgets/AxisDock.cpp:635
 #, kde-format
@@ -15541,10 +15386,9 @@ msgid "Sloped"
 msgstr ""
 
 #: src/frontend/dockwidgets/CartesianPlotDock.cpp:934
-#, fuzzy, kde-format
-#| msgid "Colormaps:"
+#, kde-format
 msgid "Color Map"
-msgstr "色阶："
+msgstr ""
 
 #: src/frontend/dockwidgets/CartesianPlotDock.cpp:940
 #, kde-format
@@ -15832,32 +15676,25 @@ msgid ""
 msgstr "数据表链接处于打开状态。目标数据表的大小将由链接的数据表控制。"
 
 #: src/frontend/dockwidgets/ColumnDock.cpp:600
-#, fuzzy, kde-format
-#| msgid ""
-#| "Provided variable name is already reserved for a name of a constant. "
-#| "Please use another name."
+#, kde-format
 msgid ""
 "The variable name '%1' is already reserved for the constant '%1' (%2). "
 "Please use another name."
-msgstr "输入的变量名与内置常量冲突。请换一个名称。"
+msgstr ""
 
 #: src/frontend/dockwidgets/ColumnDock.cpp:605
-#, fuzzy, kde-format
-#| msgid ""
-#| "Provided variable name is already reserved for a name of a function. "
-#| "Please use another name."
+#, kde-format
 msgid ""
 "The variable name '%1' is already reserved for the function '%1' (%2). "
 "Please use another name."
-msgstr "输入的变量名与内置函数冲突。请换一个名称。"
+msgstr ""
 
 #: src/frontend/dockwidgets/ColumnDock.cpp:610
-#, fuzzy, kde-format
-#| msgid "The variable name 'i' is reserved for the index of the column row."
+#, kde-format
 msgid ""
 "The variable name 'i' is reserved for the index of the column row. Please "
 "use another name."
-msgstr "'i' 用于表示行号，不能用作变量名。"
+msgstr ""
 
 #: src/frontend/dockwidgets/ColumnDock.cpp:613
 #, kde-format
@@ -16167,16 +16004,14 @@ msgid "Markdown"
 msgstr "Markdown"
 
 #: src/frontend/dockwidgets/ProcessBehaviorChartDock.cpp:227
-#, fuzzy, kde-format
-#| msgid "Statistics"
+#, kde-format
 msgid "Statistical"
-msgstr "详情"
+msgstr ""
 
 #: src/frontend/dockwidgets/ProcessBehaviorChartDock.cpp:228
-#, fuzzy, kde-format
-#| msgid "Magnification"
+#, kde-format
 msgid "Specification"
-msgstr "放大镜"
+msgstr ""
 
 #: src/frontend/dockwidgets/ProcessBehaviorChartDock.cpp:231
 #: src/frontend/dockwidgets/RunChartDock.cpp:146
@@ -16328,16 +16163,14 @@ msgid ""
 msgstr ""
 
 #: src/frontend/dockwidgets/ReferenceLineDock.cpp:126
-#, fuzzy, kde-format
-#| msgid "%1: set axis orientation"
+#, kde-format
 msgid "%1 reference lines: orientation changed"
-msgstr "%1：设置坐标轴方向"
+msgstr ""
 
 #: src/frontend/dockwidgets/ReferenceLineDock.cpp:128
-#, fuzzy, kde-format
-#| msgid "%1: set rug orientation"
+#, kde-format
 msgid "%1: orientation changed"
-msgstr "%1：设置轴须图须方向"
+msgstr ""
 
 #: src/frontend/dockwidgets/ReferenceLineDock.cpp:248
 #, kde-format
@@ -16364,16 +16197,14 @@ msgid "Match Complete Word"
 msgstr ""
 
 #: src/frontend/dockwidgets/ScriptDock.cpp:53
-#, fuzzy, kde-format
-#| msgid "Day Names"
+#, kde-format
 msgid "Copy Name"
-msgstr "星期名称"
+msgstr ""
 
 #: src/frontend/dockwidgets/ScriptDock.cpp:54
-#, fuzzy, kde-format
-#| msgid "Drop Values"
+#, kde-format
 msgid "Copy Value"
-msgstr "丢弃数据"
+msgstr ""
 
 #: src/frontend/dockwidgets/ScriptDock.cpp:55
 #, kde-format
@@ -16434,10 +16265,9 @@ msgid "If enabled, uses the smallest odd integer greater than \"Period\"."
 msgstr ""
 
 #: src/frontend/dockwidgets/SeasonalDecompositionDock.cpp:211
-#, fuzzy, kde-format
-#| msgid "Constants"
+#, kde-format
 msgid "0 - Constant"
-msgstr "常量"
+msgstr ""
 
 #: src/frontend/dockwidgets/SeasonalDecompositionDock.cpp:212
 #, kde-format
@@ -16511,10 +16341,9 @@ msgid "Number of iterations used to refine the seasonal component."
 msgstr ""
 
 #: src/frontend/dockwidgets/SeasonalDecompositionDock.cpp:646
-#, fuzzy, kde-format
-#| msgid "%1 spreadsheets: template \"%2\" loaded"
+#, kde-format
 msgid "%1 seasonal decompositions: template \"%2\" loaded"
-msgstr "数据表 %1：加载模板“%2”"
+msgstr ""
 
 #: src/frontend/dockwidgets/SpreadsheetDock.cpp:49
 #, kde-format
@@ -16522,10 +16351,9 @@ msgid "Spreadsheet to synchronize the number of rows with"
 msgstr "待同步行数的数据表"
 
 #: src/frontend/dockwidgets/SpreadsheetDock.cpp:53
-#, fuzzy, kde-format
-#| msgid "Column Statistics Spreadsheet"
+#, kde-format
 msgid "Show Columns Statistics Spreadsheet"
-msgstr "列统计数据表"
+msgstr ""
 
 #: src/frontend/dockwidgets/SpreadsheetDock.cpp:233
 #, kde-format
@@ -16826,10 +16654,9 @@ msgstr "模式："
 
 #: src/frontend/dockwidgets/XYFitCurveDock.cpp:818
 #: src/frontend/GuiTools.cpp:742
-#, fuzzy, kde-format
-#| msgid "Direction:"
+#, kde-format
 msgid "Description:"
-msgstr "方向："
+msgstr ""
 
 #: src/frontend/dockwidgets/XYFitCurveDock.cpp:819
 #, kde-format
@@ -17011,10 +16838,9 @@ msgid "Number of points:"
 msgstr ""
 
 #: src/frontend/dockwidgets/XYLineSimplificationCurveDock.cpp:228
-#, fuzzy, kde-format
-#| msgid "The number of vectors in the file"
+#, kde-format
 msgid "Target number of points in the simplified line"
-msgstr "文件所表示数据的列数"
+msgstr ""
 
 #: src/frontend/dockwidgets/XYLineSimplificationCurveDock.cpp:231
 #, kde-format
@@ -17102,10 +16928,9 @@ msgid "area error: %1"
 msgstr ""
 
 #: src/frontend/dockwidgets/XYPiecewiseLinearFitCurveDock.cpp:388
-#, fuzzy, kde-format
-#| msgid "Continuously Fixed"
+#, kde-format
 msgid "Continuous"
-msgstr "固定量连续读取 (正向)"
+msgstr ""
 
 #: src/frontend/dockwidgets/XYPiecewiseLinearFitCurveDock.cpp:389
 #, kde-format
@@ -17183,10 +17008,9 @@ msgid ""
 msgstr ""
 
 #: src/frontend/dockwidgets/XYSmoothCurveDock.cpp:211
-#, fuzzy, kde-format
-#| msgid "Number of seconds in 1 minute"
+#, kde-format
 msgid "Number of points in the moving window"
-msgstr "1 分钟内秒数"
+msgstr ""
 
 #: src/frontend/dockwidgets/XYSmoothCurveDock.cpp:215
 #, kde-format
@@ -17218,10 +17042,9 @@ msgid ""
 msgstr ""
 
 #: src/frontend/dockwidgets/XYSmoothCurveDock.cpp:235
-#, fuzzy, kde-format
-#| msgid "The number of vectors in the file"
+#, kde-format
 msgid "The number of robustifying iterations"
-msgstr "文件所表示数据的列数"
+msgstr ""
 
 #: src/frontend/dockwidgets/XYSmoothCurveDock.cpp:239
 #, kde-format
@@ -17328,12 +17151,10 @@ msgid "Properties: Function Curve"
 msgstr "属性：函数曲线"
 
 #: src/frontend/GuiObserver.cpp:300
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Properties: Interpolation"
+#, kde-format
 msgctxt "@title:window"
 msgid "Properties: Line Simplification"
-msgstr "属性：插值"
+msgstr ""
 
 #: src/frontend/GuiObserver.cpp:305
 #, kde-format
@@ -17366,12 +17187,10 @@ msgid "Properties: Fit"
 msgstr "属性：拟合"
 
 #: src/frontend/GuiObserver.cpp:330
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Properties: Reference Line"
+#, kde-format
 msgctxt "@title:window"
 msgid "Properties: Piecewise Linear Fit"
-msgstr "属性：参考线"
+msgstr ""
 
 #: src/frontend/GuiObserver.cpp:335
 #, kde-format
@@ -17398,12 +17217,10 @@ msgid "Properties: Convolution/Deconvolution"
 msgstr "属性：卷积/反卷积"
 
 #: src/frontend/GuiObserver.cpp:355
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Properties: Integration"
+#, kde-format
 msgctxt "@title:window"
 msgid "Properties: Baseline Correction"
-msgstr "属性：积分"
+msgstr ""
 
 #: src/frontend/GuiObserver.cpp:360
 #, kde-format
@@ -17460,11 +17277,10 @@ msgid "Run Chart"
 msgstr "运行图"
 
 #: src/frontend/GuiObserver.cpp:408
-#, fuzzy, kde-format
-#| msgid "Pareto"
+#, kde-format
 msgctxt "@title:window"
 msgid "Pareto Chart"
-msgstr "Pareto 分布"
+msgstr ""
 
 #: src/frontend/GuiObserver.cpp:413
 #, kde-format
@@ -17509,20 +17325,16 @@ msgid "Properties: Data Extractor"
 msgstr "属性：数据点提取器"
 
 #: src/frontend/GuiObserver.cpp:455
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Properties: Notes"
+#, kde-format
 msgctxt "@title:window"
 msgid "Properties: Hypothesis Test"
-msgstr "属性：备注"
+msgstr ""
 
 #: src/frontend/GuiObserver.cpp:462
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Properties: Data Reduction"
+#, kde-format
 msgctxt "@title:window"
 msgid "Properties: Seasonal Decomposition"
-msgstr "属性：数据规约"
+msgstr ""
 
 #: src/frontend/GuiObserver.cpp:468
 #, kde-format
@@ -17580,12 +17392,10 @@ msgid "Properties: Workbook"
 msgstr "属性：工作簿"
 
 #: src/frontend/GuiObserver.cpp:545
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Properties: Fit"
+#, kde-format
 msgctxt "@title:window"
 msgid "Properties: Script"
-msgstr "属性：拟合"
+msgstr ""
 
 #: src/frontend/GuiTools.cpp:82 src/frontend/GuiTools.cpp:126
 #: src/frontend/GuiTools.cpp:155 src/frontend/GuiTools.cpp:217
@@ -17624,10 +17434,9 @@ msgid "Dash-dot-dot Line"
 msgstr "双点虚相间线"
 
 #: src/frontend/GuiTools.cpp:132 src/frontend/GuiTools.cpp:161
-#, fuzzy, kde-format
-#| msgid "Dot Line"
+#, kde-format
 msgid "Round Dot Line"
-msgstr "点线"
+msgstr ""
 
 #: src/frontend/GuiTools.cpp:272
 #, kde-format
@@ -18070,10 +17879,9 @@ msgstr "数据表工具栏"
 
 #. i18n: ectx: ToolBar (live_data_toolbar)
 #: src/frontend/labplotui.rc:79
-#, fuzzy, kde-format
-#| msgid "Live Data Source..."
+#, kde-format
 msgid "Live Data Source Toolbar"
-msgstr "实时数据源..."
+msgstr ""
 
 #. i18n: ectx: ToolBar (notebook_toolbar)
 #: src/frontend/labplotui.rc:85
@@ -18308,10 +18116,9 @@ msgid "Couldn't open the temporary file for writing."
 msgstr "无法打开临时文件进行写入。"
 
 #: src/frontend/MainWin.cpp:1025
-#, fuzzy, kde-format
-#| msgid "Loading %1..."
+#, kde-format
 msgid "Saving %1..."
-msgstr "正在加载 %1..."
+msgstr ""
 
 #: src/frontend/MainWin.cpp:1103
 #, kde-format
@@ -18329,10 +18136,9 @@ msgid "Couldn't open the file '%1' for writing."
 msgstr "无法打开文件“%1”进行写入."
 
 #: src/frontend/MainWin.cpp:1133
-#, fuzzy, kde-format
-#| msgid "Project successfully opened (in %1 seconds)."
+#, kde-format
 msgid "Project successfully saved (in %1 seconds)."
-msgstr "工程打开成功 (耗时 %1 秒)。"
+msgstr ""
 
 #: src/frontend/MainWin.cpp:1187 src/frontend/MainWin.cpp:1199
 #, kde-format
@@ -18652,10 +18458,9 @@ msgid "%1: clear selected rows(s)"
 msgstr ""
 
 #: src/frontend/note/NoteView.cpp:96
-#, fuzzy, kde-format
-#| msgid "&Edit"
+#, kde-format
 msgid "Edit"
-msgstr "编辑(&E)"
+msgstr ""
 
 #: src/frontend/note/NoteView.cpp:100
 #, kde-format
@@ -18754,10 +18559,9 @@ msgstr "数据绘图"
 
 #: src/frontend/notebook/NotebookView.cpp:334
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:632
-#, fuzzy, kde-format
-#| msgid "Statistical Plots"
+#, kde-format
 msgid "Statistical Analysis"
-msgstr "统计图类"
+msgstr ""
 
 #: src/frontend/notebook/NotebookView.cpp:335
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:633
@@ -18841,10 +18645,9 @@ msgid "Select template search path"
 msgstr ""
 
 #: src/frontend/PlotTemplateDialog.cpp:164
-#, fuzzy, kde-format
-#| msgid "New template \"%1\" was saved."
+#, kde-format
 msgid "No template path provided."
-msgstr "新模板“%1”已保存。"
+msgstr ""
 
 #: src/frontend/PlotTemplateDialog.cpp:171
 #, kde-format
@@ -18862,10 +18665,9 @@ msgstr ""
 #: src/frontend/PlotTemplateDialog.cpp:214
 #: src/frontend/PlotTemplateDialog.cpp:232
 #: src/frontend/PlotTemplateDialog.cpp:241
-#, fuzzy, kde-format
-#| msgid "Failed to allocate memory"
+#, kde-format
 msgid "Failed to load the plot template"
-msgstr "内存分配失败"
+msgstr ""
 
 #. i18n: ectx: property (placeholderText), widget (QLineEdit, leFilter)
 #: src/frontend/ProjectExplorer.cpp:71
@@ -19064,16 +18866,14 @@ msgid "User Feedback"
 msgstr "用户反馈"
 
 #: src/frontend/SettingsDialog.cpp:102
-#, fuzzy, kde-format
-#| msgid "&Script"
+#, kde-format
 msgid "Scripting"
-msgstr "脚本(&S)"
+msgstr ""
 
 #: src/frontend/SettingsDialog.cpp:107
-#, fuzzy, kde-format
-#| msgid "&Edit"
+#, kde-format
 msgid "Editor"
-msgstr "编辑(&E)"
+msgstr ""
 
 #: src/frontend/SettingsDialog.cpp:170
 #, kde-format
@@ -19097,11 +18897,10 @@ msgid "Save script output in project files"
 msgstr ""
 
 #: src/frontend/SettingsGeneralPage.cpp:27
-#, fuzzy, kde-format
-#| msgid "x, min"
+#, kde-format
 msgctxt "@label:spinbox Suffix for the auto save interval"
 msgid "%v min"
-msgstr "x 最小值"
+msgstr ""
 
 #: src/frontend/SettingsGeneralPage.cpp:216
 #, kde-format
@@ -19774,28 +19573,24 @@ msgid "Invalid start value"
 msgstr "起始值无效"
 
 #: src/frontend/spreadsheet/EquidistantValuesDialog.cpp:264
-#, fuzzy, kde-format
-#| msgid "Invalid end value, must be bigger than the start value"
+#, kde-format
 msgid "Invalid end value, must be greater than the start value"
-msgstr "结束值无效，必须大于起始值"
+msgstr ""
 
 #: src/frontend/spreadsheet/EquidistantValuesDialog.cpp:307
-#, fuzzy, kde-format
-#| msgid "The number of values to be generated must be bigger than one"
+#, kde-format
 msgid "The number of values to be generated must be greater than one"
-msgstr "要生成的数值数量必须大于一个"
+msgstr ""
 
 #: src/frontend/spreadsheet/EquidistantValuesDialog.cpp:324
-#, fuzzy, kde-format
-#| msgid "Invalid numeric increment value, must be bigger than zero"
+#, kde-format
 msgid "Invalid numeric increment value, must be greater than zero"
-msgstr "数值增量无效，必须大于零"
+msgstr ""
 
 #: src/frontend/spreadsheet/EquidistantValuesDialog.cpp:333
-#, fuzzy, kde-format
-#| msgid "Invalid Date&Time increment value, must be bigger than zero"
+#, kde-format
 msgid "Invalid Date&Time increment value, must be greater than zero"
-msgstr "日期时间增量无效，必须大于零"
+msgstr ""
 
 #: src/frontend/spreadsheet/EquidistantValuesDialog.cpp:486
 #, kde-format
@@ -20057,12 +19852,10 @@ msgid "Plot Area %1"
 msgstr "绘图区域 %1"
 
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:921
-#, fuzzy, kde-format
-#| msgctxt "Curve fitting"
-#| msgid "Distribution Fit to '%1'"
+#, kde-format
 msgctxt "Curve fitting"
 msgid "Piecewise Linear Fit to '%1'"
-msgstr "'%1' 的分布拟合"
+msgstr ""
 
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:936
 #, kde-format
@@ -20070,34 +19863,29 @@ msgid "Fourier Filter of '%1'"
 msgstr "'%1' 的傅立叶滤波"
 
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:939
-#, fuzzy, kde-format
-#| msgid "Fourier Transform"
+#, kde-format
 msgid "Fourier Transform of '%1'"
-msgstr "傅立叶变换"
+msgstr ""
 
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:942
-#, fuzzy, kde-format
-#| msgid "Hilbert Transform"
+#, kde-format
 msgid "Hilbert Transform of '%1'"
-msgstr "希尔伯特变换"
+msgstr ""
 
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:945
-#, fuzzy, kde-format
-#| msgid "Interpolation of '%1'"
+#, kde-format
 msgid "Convolution of '%1'"
-msgstr "'%1' 的插值"
+msgstr ""
 
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:948
-#, fuzzy, kde-format
-#| msgid "Interpolation of '%1'"
+#, kde-format
 msgid "Correlation of '%1'"
-msgstr "'%1' 的插值"
+msgstr ""
 
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:954
-#, fuzzy, kde-format
-#| msgid "Reduction of '%1'"
+#, kde-format
 msgid "Baseline Correction of '%1'"
-msgstr "'%1' 的规约"
+msgstr ""
 
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:985
 #, kde-format
@@ -20136,30 +19924,26 @@ msgid "Sample"
 msgstr ""
 
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:1340
-#, fuzzy, kde-format
-#| msgid "&New Plot Area in an existing Worksheet"
+#, kde-format
 msgid "New Plot Area in an Existing Worksheet"
-msgstr "现有工作表中的新绘图区域(&N)"
+msgstr ""
 
 #. i18n: ectx: property (text), widget (QRadioButton, rbPlotPlacementNewWorksheet)
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:1341
 #: src/frontend/ui/spreadsheet/plotdatawidget.ui:202
-#, fuzzy, kde-format
-#| msgid "New Plot Area in a new Worksheet"
+#, kde-format
 msgid "New Plot Area in a New Worksheet"
-msgstr "新工作表中的新绘图区域"
+msgstr ""
 
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:1348
-#, fuzzy, kde-format
-#| msgid "&New Plot Area in an existing Worksheet"
+#, kde-format
 msgid "New Plot Areas in an Existing Worksheet"
-msgstr "现有工作表中的新绘图区域(&N)"
+msgstr ""
 
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:1349
-#, fuzzy, kde-format
-#| msgid "New Plot Area in a new Worksheet"
+#, kde-format
 msgid "New Plot Areas in a New Worksheet"
-msgstr "新工作表中的新绘图区域"
+msgstr ""
 
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:1376
 #, kde-format
@@ -20494,10 +20278,9 @@ msgstr "排序"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:129
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:134
-#, fuzzy, kde-format
-#| msgid "Zoom View"
+#, kde-format
 msgid "Zoom level"
-msgstr "缩放视图"
+msgstr ""
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:358
 #, kde-format
@@ -20538,11 +20321,9 @@ msgid "Equidistant Values"
 msgstr "等距值"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:372
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Equidistant Date&Time Values"
+#, kde-format
 msgid "Equidistant Date&Time Values"
-msgstr "等距日期时间值"
+msgstr ""
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:375
 #, kde-format
@@ -20579,10 +20360,9 @@ msgid "Clear Masks"
 msgstr ""
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:384
-#, fuzzy, kde-format
-#| msgid "&Transpose"
+#, kde-format
 msgid "Transpose"
-msgstr "转置(&T)"
+msgstr ""
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:386
 #, kde-format
@@ -20603,10 +20383,9 @@ msgid "Column Statistics..."
 msgstr "列统计..."
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:392
-#, fuzzy, kde-format
-#| msgid "Column Statistics Spreadsheet"
+#, kde-format
 msgid "Columns Statistics Spreadsheet"
-msgstr "列统计数据表"
+msgstr ""
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:398
 #, kde-format
@@ -20831,10 +20610,9 @@ msgid "Unfreeze Column"
 msgstr "解冻列"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:1957
-#, fuzzy, kde-format
-#| msgid "Import as:"
+#, kde-format
 msgid "Import Headers"
-msgstr "导入为："
+msgstr ""
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:1958
 #, kde-format
@@ -20922,17 +20700,14 @@ msgid ""
 msgstr ""
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:3018
-#, fuzzy, kde-format
-#| msgid "The file already exists. Do you really want to overwrite it?"
+#, kde-format
 msgid "The spreadsheet has %1 rows. Do you really want to transpose it?"
-msgstr "文件已存在，您要覆盖它吗？"
+msgstr ""
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:3019
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Print Spreadsheet"
+#, kde-format
 msgid "Transpose Spreadsheet"
-msgstr "打印数据表"
+msgstr ""
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:3055
 #, kde-format
@@ -21161,28 +20936,24 @@ msgid "Location Measures"
 msgstr "位置量度"
 
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:68
-#, fuzzy, kde-format
-#| msgid "Arithmetic mean"
+#, kde-format
 msgid "Arithmetic Mean"
-msgstr "算术平均值"
+msgstr ""
 
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:69
-#, fuzzy, kde-format
-#| msgid "Geometric mean"
+#, kde-format
 msgid "Geometric Mean"
-msgstr "几何平均值"
+msgstr ""
 
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:70
-#, fuzzy, kde-format
-#| msgid "Harmonic mean"
+#, kde-format
 msgid "Harmonic Mean"
-msgstr "调和平均值"
+msgstr ""
 
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:71
-#, fuzzy, kde-format
-#| msgid "Contraharmonic mean"
+#, kde-format
 msgid "Contraharmonic Mean"
-msgstr "逆调和平均值"
+msgstr ""
 
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:73
 #, kde-format
@@ -21202,22 +20973,19 @@ msgid "Dispersion Measures"
 msgstr "离散量度"
 
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:83
-#, fuzzy, kde-format
-#| msgid "Mean absolute deviation around mean"
+#, kde-format
 msgid "Mean Absolute Deviation Around Mean"
-msgstr "平均绝对偏差 (围绕均值)"
+msgstr ""
 
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:84
-#, fuzzy, kde-format
-#| msgid "Mean absolute deviation around median"
+#, kde-format
 msgid "Mean Absolute Deviation Around Median"
-msgstr "平均绝对偏差 (围绕中位数)"
+msgstr ""
 
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:85
-#, fuzzy, kde-format
-#| msgid "Median absolute deviation"
+#, kde-format
 msgid "Median Absolute Deviation"
-msgstr "绝对中位差"
+msgstr ""
 
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:87
 #, kde-format
@@ -23014,17 +22782,15 @@ msgstr ""
 
 #. i18n: ectx: property (toolTip), widget (QListWidget, lwColumns)
 #: src/frontend/ui/datasources/parquetoptionswidget.ui:93
-#, fuzzy, kde-format
-#| msgid " Select the file to import"
+#, kde-format
 msgid "Select which columns to import"
-msgstr "选择要导入的文件"
+msgstr ""
 
 #. i18n: ectx: property (text), widget (QPushButton, bDeselectAll)
 #: src/frontend/ui/datasources/parquetoptionswidget.ui:109
-#, fuzzy, kde-format
-#| msgid "Select All"
+#, kde-format
 msgid "Deselect All"
-msgstr "全部选中"
+msgstr ""
 
 #. i18n: ectx: property (toolTip), widget (QTreeWidget, twContent)
 #: src/frontend/ui/datasources/rootoptionswidget.ui:30
@@ -23244,10 +23010,9 @@ msgstr "标签列："
 #. i18n: ectx: property (text), widget (QLabel, lMajorTicksColumn)
 #: src/frontend/ui/dockwidgets/axisdock.ui:808
 #: src/frontend/ui/dockwidgets/axisdock.ui:1116
-#, fuzzy, kde-format
-#| msgid "Position:"
+#, kde-format
 msgid "Position Column:"
-msgstr "位置："
+msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, lPosition)
 #. i18n: ectx: property (text), widget (QLabel, lOrientation)
@@ -23752,10 +23517,9 @@ msgstr "宽度："
 
 #. i18n: ectx: property (text), widget (QLabel, lPlotColorMode)
 #: src/frontend/ui/dockwidgets/cartesianplotdock.ui:48
-#, fuzzy, kde-format
-#| msgid "Font Color:"
+#, kde-format
 msgid "Plot Colors:"
-msgstr "字体颜色："
+msgstr ""
 
 #. i18n: ectx: property (toolTip), widget (QTableWidget, twPlotRanges)
 #: src/frontend/ui/dockwidgets/cartesianplotdock.ui:68
@@ -24170,10 +23934,9 @@ msgstr ""
 #. i18n: ectx: property (text), widget (QLabel, lFormulaAutoUpdate)
 #: src/frontend/ui/dockwidgets/columndock.ui:65
 #: src/frontend/ui/dockwidgets/xylinesimplificationcurvedockgeneraltab.ui:407
-#, fuzzy, kde-format
-#| msgid "Auto-Save"
+#, kde-format
 msgid "Auto-Update"
-msgstr "自动保存"
+msgstr ""
 
 #. i18n: ectx: property (toolTip), widget (QToolButton, tbConstants)
 #. i18n: ectx: property (toolTip), widget (QToolButton, tbConstants1)
@@ -24195,10 +23958,9 @@ msgstr "常量"
 #: src/frontend/ui/dockwidgets/xyequationcurvedockgeneraltab.ui:254
 #: src/frontend/ui/dockwidgets/xyfitcurvedockgeneraltab.ui:1197
 #: src/frontend/ui/spreadsheet/functionvalueswidget.ui:83
-#, fuzzy, kde-format
-#| msgid "Clausen function"
+#, kde-format
 msgid "Load a custom function"
-msgstr "克劳森函数"
+msgstr ""
 
 #. i18n: ectx: property (toolTip), widget (QToolButton, tbFunctions)
 #. i18n: ectx: property (toolTip), widget (QToolButton, tbFunctions1)
@@ -24220,17 +23982,15 @@ msgstr "函数"
 #: src/frontend/ui/dockwidgets/xyequationcurvedockgeneraltab.ui:267
 #: src/frontend/ui/dockwidgets/xyfitcurvedockgeneraltab.ui:1210
 #: src/frontend/ui/spreadsheet/functionvalueswidget.ui:96
-#, fuzzy, kde-format
-#| msgid "Clausen function"
+#, kde-format
 msgid "Save a custom function"
-msgstr "克劳森函数"
+msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, lFormulaAutoResize)
 #: src/frontend/ui/dockwidgets/columndock.ui:261
-#, fuzzy, kde-format
-#| msgid "Auto-save:"
+#, kde-format
 msgid "Auto-Resize"
-msgstr "自动保存："
+msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, lFunction)
 #: src/frontend/ui/dockwidgets/columndock.ui:273
@@ -24248,10 +24008,9 @@ msgstr "绘图设定："
 
 #. i18n: ectx: property (text), widget (QLabel, lFormula)
 #: src/frontend/ui/dockwidgets/columndock.ui:370
-#, fuzzy, kde-format
-#| msgid "Format"
+#, kde-format
 msgid "Formula"
-msgstr "格式"
+msgstr ""
 
 #. i18n: ectx: property (text), widget (QPushButton, bApply)
 #. i18n: ectx: property (text), widget (QPushButton, pbApply)
@@ -24471,10 +24230,9 @@ msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, lH1)
 #: src/frontend/ui/dockwidgets/hypothesistestdock.ui:121
-#, fuzzy, kde-format
-#| msgid "Interactive"
+#, kde-format
 msgid "Alternative:"
-msgstr "可交互"
+msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, lHypothesis)
 #: src/frontend/ui/dockwidgets/hypothesistestdock.ui:276
@@ -24484,10 +24242,9 @@ msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, lTest)
 #: src/frontend/ui/dockwidgets/hypothesistestdock.ui:296
-#, fuzzy, kde-format
-#| msgid "Test"
+#, kde-format
 msgid "Test:"
-msgstr "测试"
+msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, lPositionY)
 #: src/frontend/ui/dockwidgets/imagedock.ui:136
@@ -24628,10 +24385,9 @@ msgstr ""
 
 #. i18n: ectx: property (text), widget (QPushButton, bWillUpdateNow)
 #: src/frontend/ui/dockwidgets/livedatadock.ui:344
-#, fuzzy, kde-format
-#| msgid "Update interval:"
+#, kde-format
 msgid "Update Message"
-msgstr "更新间隔："
+msgstr ""
 
 #. i18n: ectx: property (text), item, widget (QComboBox, cbReadingType)
 #: src/frontend/ui/dockwidgets/livedatadock.ui:371
@@ -24753,10 +24509,9 @@ msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, lLimitsType)
 #: src/frontend/ui/dockwidgets/processbehaviorchartdock.ui:230
-#, fuzzy, kde-format
-#| msgid "Center"
+#, kde-format
 msgid "Center/Limits:"
-msgstr "中间"
+msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, lExactLimits)
 #: src/frontend/ui/dockwidgets/processbehaviorchartdock.ui:269
@@ -24849,10 +24604,9 @@ msgstr "版本："
 
 #. i18n: ectx: property (text), widget (QLabel, label_3)
 #: src/frontend/ui/dockwidgets/projectdock.ui:214
-#, fuzzy, kde-format
-#| msgid "Close File"
+#, kde-format
 msgid "Compress File:"
-msgstr "关闭文件"
+msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, label_2)
 #: src/frontend/ui/dockwidgets/projectdock.ui:237
@@ -24990,10 +24744,9 @@ msgstr "选项"
 
 #. i18n: ectx: property (text), widget (QLabel, lMSTLPeriods)
 #: src/frontend/ui/dockwidgets/seasonaldecompositiondock.ui:163
-#, fuzzy, kde-format
-#| msgid "Period"
+#, kde-format
 msgid "Periods:"
-msgstr "周期"
+msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, lMSTLLambda)
 #: src/frontend/ui/dockwidgets/seasonaldecompositiondock.ui:173
@@ -25021,45 +24774,39 @@ msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, lSTLSeasonalLength)
 #: src/frontend/ui/dockwidgets/seasonaldecompositiondock.ui:248
-#, fuzzy, kde-format
-#| msgid "Length:"
+#, kde-format
 msgid "Seasonal Length:"
-msgstr "长度："
+msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, lSTLTrendLength)
 #: src/frontend/ui/dockwidgets/seasonaldecompositiondock.ui:265
-#, fuzzy, kde-format
-#| msgid "Length:"
+#, kde-format
 msgid "Trend Length:"
-msgstr "长度："
+msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, lSTLLowPassLength)
 #: src/frontend/ui/dockwidgets/seasonaldecompositiondock.ui:299
-#, fuzzy, kde-format
-#| msgid "Length:"
+#, kde-format
 msgid "Low-Pass Length:"
-msgstr "长度："
+msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, lSTLSeasonalDegree)
 #: src/frontend/ui/dockwidgets/seasonaldecompositiondock.ui:349
-#, fuzzy, kde-format
-#| msgid "Degree:"
+#, kde-format
 msgid "Seasonal Degree:"
-msgstr "度"
+msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, lSTLTrendDegree)
 #: src/frontend/ui/dockwidgets/seasonaldecompositiondock.ui:359
-#, fuzzy, kde-format
-#| msgid "Degree:"
+#, kde-format
 msgid "Trend Degree:"
-msgstr "度"
+msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, lSTLLowPassDegree)
 #: src/frontend/ui/dockwidgets/seasonaldecompositiondock.ui:369
-#, fuzzy, kde-format
-#| msgid "Degree:"
+#, kde-format
 msgid "Low-Pass Degree:"
-msgstr "度"
+msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, lSTLSeasonalJump)
 #: src/frontend/ui/dockwidgets/seasonaldecompositiondock.ui:395
@@ -25107,10 +24854,9 @@ msgstr "表头"
 
 #. i18n: ectx: property (text), widget (QLabel, lStatisticsSpreadsheet)
 #: src/frontend/ui/dockwidgets/spreadsheetdock.ui:239
-#, fuzzy, kde-format
-#| msgid "Statistics"
+#, kde-format
 msgid "Statistics:"
-msgstr "详情"
+msgstr ""
 
 #. i18n: ectx: property (text), widget (QCheckBox, cbMeanDeviation)
 #: src/frontend/ui/dockwidgets/statisticsspreadsheetdock.ui:190
@@ -25172,10 +24918,9 @@ msgstr "X-范围："
 
 #. i18n: ectx: property (text), widget (QLabel, lSubtraction)
 #: src/frontend/ui/dockwidgets/xybaselinecorrectioncurvedockgeneraltab.ui:287
-#, fuzzy, kde-format
-#| msgid "Subtract"
+#, kde-format
 msgid "Subtraction"
-msgstr "减去一个数"
+msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, lBaselineParameter1)
 #. i18n: ectx: property (text), widget (QLabel, lARPLSSmoothness)
@@ -25344,19 +25089,15 @@ msgstr "y = g(t)"
 
 #. i18n: ectx: property (toolTip), widget (QSpinBox, sbCount)
 #: src/frontend/ui/dockwidgets/xyequationcurvedockgeneraltab.ui:311
-#, fuzzy, kde-format
-#| msgid "Number of rows to preview:"
+#, kde-format
 msgid "Number of points to evaluate"
-msgstr "预览行数："
+msgstr ""
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, cbAutoPoints)
 #: src/frontend/ui/dockwidgets/xyequationcurvedockgeneraltab.ui:327
-#, fuzzy, kde-format
-#| msgid ""
-#| "Automatically determine the optimal number of digits after the decimal "
-#| "point"
+#, kde-format
 msgid "Automatically calculate the number of points based on plot pixel width"
-msgstr "自动确定小数点后数字位数的最佳值"
+msgstr ""
 
 #. i18n: ectx: property (toolTip), widget (QLabel, lName)
 #: src/frontend/ui/dockwidgets/xyfitcurvedockgeneraltab.ui:36
@@ -25790,10 +25531,9 @@ msgstr ".."
 
 #. i18n: ectx: property (text), item, widget (QComboBox, cbMethod)
 #: src/frontend/ui/dockwidgets/xypiecewiselinearfitcurvedockgeneraltab.ui:191
-#, fuzzy, kde-format
-#| msgid "Orientation"
+#, kde-format
 msgid "Binary Segmentation"
-msgstr "方向"
+msgstr ""
 
 #. i18n: ectx: property (text), item, widget (QComboBox, cbMethod)
 #: src/frontend/ui/dockwidgets/xypiecewiselinearfitcurvedockgeneraltab.ui:196
@@ -25803,24 +25543,21 @@ msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, lMinSegmentSize)
 #: src/frontend/ui/dockwidgets/xypiecewiselinearfitcurvedockgeneraltab.ui:234
-#, fuzzy, kde-format
-#| msgid "2 Point Segment"
+#, kde-format
 msgid "Min Segment Size:"
-msgstr "两点线段"
+msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, lFitRange)
 #: src/frontend/ui/dockwidgets/xypiecewiselinearfitcurvedockgeneraltab.ui:248
-#, fuzzy, kde-format
-#| msgid "Plot Range:"
+#, kde-format
 msgid "Fit Range:"
-msgstr "绘图范围："
+msgstr ""
 
 #. i18n: ectx: property (text), widget (QCheckBox, chkChangepointLines)
 #: src/frontend/ui/dockwidgets/xypiecewiselinearfitcurvedockgeneraltab.ui:367
-#, fuzzy, kde-format
-#| msgid "Crossing Lines"
+#, kde-format
 msgid "Changepoint Lines"
-msgstr "十字线"
+msgstr ""
 
 #. i18n: ectx: property (toolTip), widget (NumberSpinBox, sbDelta)
 #: src/frontend/ui/dockwidgets/xysmoothcurvedockgeneraltab.ui:27
@@ -25873,17 +25610,15 @@ msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, lMode)
 #: src/frontend/ui/dockwidgets/xysmoothcurvedockgeneraltab.ui:493
-#, fuzzy, kde-format
-#| msgid "Padding"
+#, kde-format
 msgid "Padding:"
-msgstr "边距"
+msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, lOrder)
 #: src/frontend/ui/dockwidgets/xysmoothcurvedockgeneraltab.ui:507
-#, fuzzy, kde-format
-#| msgid "Order:"
+#, kde-format
 msgid " Order:"
-msgstr "次序："
+msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, lWeight)
 #: src/frontend/ui/dockwidgets/xysmoothcurvedockgeneraltab.ui:556
@@ -26505,24 +26240,18 @@ msgstr "自动保存："
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, chkCompressed)
 #: src/frontend/ui/settingsgeneralpage.ui:273
-#, fuzzy, kde-format
-#| msgid ""
-#| "<html><head/><body><p>Save projects in a compatible format that can be "
-#| "opened in LabPlot versions older than 2.9.</p></body></html>"
+#, kde-format
 msgid ""
 "<html><head/><body><p>Save projects in a uncompressed xml format that can be "
 "opened in LabPlot versions older than 2.9 and are useful for version "
 "controlled projects</p></body></html>"
 msgstr ""
-"<html><head/><body><p>以兼容 LabPlot 2.9 以前版本的格式保存工程文件。</p></"
-"body></html>"
 
 #. i18n: ectx: property (text), widget (QCheckBox, chkCompressed)
 #: src/frontend/ui/settingsgeneralpage.ui:276
-#, fuzzy, kde-format
-#| msgid "Save in compatible format"
+#, kde-format
 msgid "Save in compressed format"
-msgstr "以兼容格式保存"
+msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, lTracing)
 #: src/frontend/ui/settingsgeneralpage.ui:283
@@ -26532,10 +26261,9 @@ msgstr "日志输出："
 
 #. i18n: ectx: property (text), widget (QLabel, lSaveCalculations)
 #: src/frontend/ui/settingsgeneralpage.ui:290
-#, fuzzy, kde-format
-#| msgid "Precision:"
+#, kde-format
 msgid "Compression:"
-msgstr "精度："
+msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, lUnits)
 #: src/frontend/ui/settingsgeneralpage.ui:329
@@ -26577,11 +26305,9 @@ msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, lSaveData)
 #: src/frontend/ui/settingsgeneralpage.ui:453
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Save Project As"
+#, kde-format
 msgid "Save Data in Project file:"
-msgstr "工程另存为"
+msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, label)
 #. i18n: ectx: property (text), widget (QLabel, lPresenterMode_2)
@@ -26660,24 +26386,21 @@ msgstr "待办事项"
 
 #. i18n: ectx: property (text), widget (QLabel, lPythonEnvironment)
 #: src/frontend/ui/settingsscriptingpage.ui:56
-#, fuzzy, kde-format
-#| msgid "Increment:"
+#, kde-format
 msgid "Environment:"
-msgstr "增量："
+msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, lPythonPathTitle)
 #: src/frontend/ui/settingsscriptingpage.ui:63
-#, fuzzy, kde-format
-#| msgid "CLI Path:"
+#, kde-format
 msgid "Path:"
-msgstr "命令行工具路径："
+msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, label)
 #: src/frontend/ui/settingsscriptingpage.ui:118
-#, fuzzy, kde-format
-#| msgid "Settings"
+#, kde-format
 msgid "Python Settings"
-msgstr "设置"
+msgstr ""
 
 #. i18n: ectx: property (text), widget (QCheckBox, chkShowColumnType)
 #: src/frontend/ui/settingsspreadsheetpage.ui:30
@@ -26801,10 +26524,9 @@ msgstr ""
 
 #. i18n: ectx: property (text), widget (QCheckBox, chbDeleteRows)
 #: src/frontend/ui/spreadsheet/dropvalueswidget.ui:274
-#, fuzzy, kde-format
-#| msgid "Delete"
+#, kde-format
 msgid "Delete Rows"
-msgstr "删除"
+msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, label)
 #: src/frontend/ui/spreadsheet/equidistantvalueswidget.ui:97
@@ -26965,17 +26687,15 @@ msgstr "为原始数据绘图"
 
 #. i18n: ectx: property (text), widget (QRadioButton, rbPlotPlacementExistingWorksheet)
 #: src/frontend/ui/spreadsheet/plotdatawidget.ui:229
-#, fuzzy, kde-format
-#| msgid "&New Plot Area in an existing Worksheet"
+#, kde-format
 msgid "&New Plot Area in an Existing Worksheet"
-msgstr "现有工作表中的新绘图区域(&N)"
+msgstr ""
 
 #. i18n: ectx: property (text), widget (QRadioButton, rbPlotPlacementNewWorksheets)
 #: src/frontend/ui/spreadsheet/plotdatawidget.ui:236
-#, fuzzy, kde-format
-#| msgid "New Plot Area in a new Worksheet"
+#, kde-format
 msgid "New Plot Areas in Multiple New Worksheets"
-msgstr "新工作表中的新绘图区域"
+msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, lParameter2)
 #: src/frontend/ui/spreadsheet/randomvalueswidget.ui:41
@@ -27185,11 +26905,9 @@ msgid "Resolution:"
 msgstr "分辨率："
 
 #: src/frontend/WhatsNewDialog.cpp:36
-#, fuzzy, kde-format
-#| msgctxt "%1 is the LabPlot version"
-#| msgid "Welcome to LabPlot %1"
+#, kde-format
 msgid "What's New in LabPlot %1"
-msgstr "欢迎使用 LabPlot %1"
+msgstr ""
 
 #: src/frontend/WhatsNewDialog.cpp:54
 #, kde-format
@@ -27492,10 +27210,9 @@ msgid_plural "Undefined variables: %2. Define them in the list of variables."
 msgstr[0] ""
 
 #: src/frontend/widgets/ExpressionTextEdit.cpp:159
-#, fuzzy, kde-format
-#| msgid "Invalid separator"
+#, kde-format
 msgid "Invalid expression"
-msgstr "无效的分隔符"
+msgstr ""
 
 #: src/frontend/widgets/FitParametersWidget.cpp:195
 #, kde-format
@@ -27841,10 +27558,9 @@ msgid "Search/Filter text"
 msgstr "搜索/过滤文本"
 
 #: src/frontend/widgets/TreeViewComboBox.cpp:62
-#, fuzzy, kde-format
-#| msgid "Clea&r Selection"
+#, kde-format
 msgid "Clear selection"
-msgstr "清除内容(&R)"
+msgstr ""
 
 #: src/frontend/widgets/TreeViewComboBox.cpp:421
 #, kde-format
@@ -28229,148 +27945,3 @@ msgstr ""
 #, kde-format
 msgid "Unable to open file:"
 msgstr ""
-
-#~ msgctxt "NAME OF TRANSLATORS"
-#~ msgid "Your names"
-#~ msgstr "KDE 中国"
-
-#~ msgctxt "EMAIL OF TRANSLATORS"
-#~ msgid "Your emails"
-#~ msgstr "kde-china@kde.org"
-
-#~ msgid "Device at end"
-#~ msgstr "末端设备"
-
-#~ msgid "Not enough rows selected. Increase number of rows."
-#~ msgstr "未选择足够数量的行。请增加行数。"
-
-#~ msgid "Unable to open device"
-#~ msgstr "无法打开设备"
-
-#~ msgid "No new line detected"
-#~ msgstr "没有检测到新行"
-
-#~ msgid "Unable to determine the separator"
-#~ msgstr "无法确定分隔符"
-
-#~ msgid "Invalid number of data columns"
-#~ msgstr "无效的数据列数"
-
-#~ msgid "Invalid number of column names"
-#~ msgstr "列名称数量无效"
-
-#~ msgid "Matrix: Unsupported column mode"
-#~ msgstr "矩阵：不支持的列模式"
-
-#~ msgid "Insufficient memory (RAM)"
-#~ msgstr "内存 (RAM) 不足"
-
-#~ msgid "Unable to parse header"
-#~ msgstr "无法解析表头"
-
-#~ msgid "Live: No column separator selected"
-#~ msgstr "当前：未选择分隔符"
-
-#~ msgid "Live: No column modes set"
-#~ msgstr "当前：没有设置列模式"
-
-#~ msgid "Datetime column found, but no Datetime format provided"
-#~ msgstr "已发现 Datetime 列，但未提供 Datetime 格式"
-
-#~ msgid "Header reading from device not allowed"
-#~ msgstr "未允许从设备中读取表头"
-
-#~ msgid "Separator detection not allowed"
-#~ msgstr "未允许分隔符检测"
-
-#~ msgid "Serial device must be initialized before reading data from it"
-#~ msgstr "读取数据前必须初始化串行设备"
-
-#~ msgid "Wrong end column. Is it smaller than start column?"
-#~ msgstr "末尾列错误。它是不是小于起始列？"
-
-#~ msgid "Wrong end row. Is it smaller than start row?"
-#~ msgstr "结束行错误。它是不是小于开始行？"
-
-#~ msgid "No data destination set"
-#~ msgstr "未设置数据目标"
-
-#~ msgid "No columns"
-#~ msgstr "无栏目"
-
-#~ msgid ""
-#~ "Unable to determine column modes. Check if they are correctly written"
-#~ msgstr "无法确定列模式。请检查它们是否撰写正确。"
-
-#~ msgid "UTF16 encoding is not supported"
-#~ msgstr "UTF16 编码不受支持"
-
-#~ msgid "Data Reduction"
-#~ msgstr "数据规约"
-
-#~ msgid ""
-#~ "Add a new xy-curve that is defined as a function of other xy-curves "
-#~ "(scaled, shifted, etc.)"
-#~ msgstr "添加一个由其他 XY 曲线的函数 (缩放、平移等) 定义的 XY 曲线。"
-
-#~ msgid "Inverse exponential"
-#~ msgstr "带位移的负系数指数函数"
-
-#~ msgid "%1: differentiate '%2'"
-#~ msgstr "%1：微分“%2”"
-
-#~ msgid "%1: interpolate '%2'"
-#~ msgstr "%1：插值处理 '%2'"
-
-#~ msgid "%1: add interpolation curve"
-#~ msgstr "%1：添加插值曲线"
-
-#~ msgid "%1: smooth '%2'"
-#~ msgstr "%1：平滑处理 '%2'"
-
-#~ msgid "%1: add smoothing curve"
-#~ msgstr "%1：添加平滑曲线"
-
-#~ msgid "%1: fit to '%2'"
-#~ msgstr "%1：拟合 '%2'"
-
-#~ msgid "%1: add fit curve"
-#~ msgstr "%1：添加拟合曲线"
-
-#~ msgid "%1: Fourier filtering of '%2'"
-#~ msgstr "%1：'%2' 的 Fourier 滤波"
-
-#~ msgid "%1: add Fourier filter curve"
-#~ msgstr "%1：添加 Fourier 滤波曲线"
-
-#~ msgid "%1: add function of '%2'"
-#~ msgstr "%1：添加 '%2' 的函数"
-
-#~ msgid "%1: add function curve"
-#~ msgstr "%1：添加函数曲线"
-
-#~ msgid ""
-#~ "Enable linking to synchronize the number of rows with another spreadsheet"
-#~ msgstr "启用链接，将行数与其他数据表同步"
-
-#~ msgid "Restart Backend"
-#~ msgstr "重启后端"
-
-#~ msgid "%1: fill column with function values"
-#~ msgid_plural "%1: fill columns with function values"
-#~ msgstr[0] "%1：用函数值填充列"
-
-#~ msgid "Reduce Data"
-#~ msgstr "数据规约"
-
-#~ msgid "Labels:"
-#~ msgstr "标签："
-
-#~ msgid "Column Header"
-#~ msgstr "列表头"
-
-#~ msgid "Linking"
-#~ msgstr "链接"
-
-#~ msgid "Compatibility:"
-#~ msgstr "兼容性："
