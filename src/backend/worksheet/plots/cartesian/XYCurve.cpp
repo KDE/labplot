@@ -2731,16 +2731,13 @@ void XYCurvePrivate::draw(QPainter* painter) {
 		painter->setOpacity(line->opacity());
 		painter->setPen(line->pen());
 		painter->setBrush(Qt::NoBrush);
-		if (line->pen().style() == Qt::SolidLine && !q->isPrinting()) {
-			// Much faster than drawPath but has problems
-			// with different styles
-			// When exporting to svg or pdf, this creates for every line
-			// it's own path in the saved file which is not desired. We
-			// would like to have one complete path for a curve not many paths
-			for (auto& l : m_lines)
-				painter->drawLine(l);
-		} else
+		const bool usePath = q->isPrinting() || line->pen().widthF() <= 1.0 || m_lines.size() < 100;
+		if (usePath)
 			painter->drawPath(linePath);
+		else {
+			for (const auto& l : std::as_const(m_lines))
+				painter->drawLine(l);
+		}
 	}
 
 	// draw drop lines
