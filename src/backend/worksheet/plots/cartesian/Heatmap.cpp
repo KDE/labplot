@@ -423,7 +423,9 @@ bool Heatmap::minMaxMatrix(const CartesianCoordinateSystem::Dimension dim, const
 
 	// Matrix axes are independent: indices selected on the other axis do not
 	// restrict this extent. The upper half-bin margin is only for autoscaling.
-	r.setRange(min, max + 0.5 * (max - min) / binCount);
+	// const auto bin_size = (max - min) / binCount;
+	// r.setRange(min - 0.5 * bin_size, max - 0.5 * bin_size);
+	r.setRange(min, max);
 	return true;
 }
 

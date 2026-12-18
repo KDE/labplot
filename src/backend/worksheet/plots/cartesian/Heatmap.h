@@ -108,7 +108,6 @@ Q_SIGNALS:
 	void valueDrawn(double xPosStart, double yPosStart, double xPosEnd, double yPosEnd, double value);
 	void xDataChanged();
 	void yDataChanged();
-	void dataChanged();
 
 	void xColumnChanged(const AbstractColumn*);
 	void yColumnChanged(const AbstractColumn*);

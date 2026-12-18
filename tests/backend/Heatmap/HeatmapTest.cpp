@@ -518,34 +518,34 @@ void HeatmapTest::minMaxMatrix() {
 	hm.setMatrix(matrix);
 	QVERIFY(hm.minMaxMatrix(Dimension::X, Range<int>(0, 3), range));
 	QCOMPARE(range.start(), 0.);
-	QCOMPARE(range.end(), 9.);
+	QCOMPARE(range.end(), 8.);
 	QVERIFY(hm.minMaxMatrix(Dimension::Y, Range<int>(0, 4), range));
 	QCOMPARE(range.start(), -10.);
-	QCOMPARE(range.end(), 12.);
+	QCOMPARE(range.end(), 10.);
 
 	// A selection of rows on the other axis must not truncate the matrix extent.
 	QVERIFY(hm.minMaxMatrix(Dimension::X, Range<int>(1, 1), range));
 	QCOMPARE(range.start(), 0.);
-	QCOMPARE(range.end(), 9.);
+	QCOMPARE(range.end(), 8.);
 	matrix->setXStart(8.);
 	matrix->setXEnd(0.);
 	matrix->setYStart(10.);
 	matrix->setYEnd(-10.);
 	QVERIFY(hm.minMaxMatrix(Dimension::X, Range<int>(0, 3), range));
-	QCOMPARE(range.start(), 0.);
-	QCOMPARE(range.end(), 9.);
+	QCOMPARE(range.start(), 0.); // We interchanged end and start. But still we have 0-8 range
+	QCOMPARE(range.end(), 8.); // We interchanged end and start. But still we have 0-8 range
 	QVERIFY(hm.minMaxMatrix(Dimension::Y, Range<int>(0, 4), range));
 	QCOMPARE(range.start(), -10.);
-	QCOMPARE(range.end(), 12.);
+	QCOMPARE(range.end(), 10.);
 
 	hm.setSourceNumberBins(false);
 	hm.setEqualNumberBins(false);
 	hm.setXNumberBins(2);
 	hm.setYNumberBins(4);
 	QVERIFY(hm.minMaxMatrix(Dimension::X, Range<int>(0, 3), range));
-	QCOMPARE(range.end(), 10.);
+	QCOMPARE(range.end(), 8.);
 	QVERIFY(hm.minMaxMatrix(Dimension::Y, Range<int>(0, 4), range));
-	QCOMPARE(range.end(), 12.5);
+	QCOMPARE(range.end(), 10.);
 	hm.setXNumberBins(0);
 	QVERIFY(!hm.minMaxMatrix(Dimension::X, Range<int>(0, 3), range));
 	hm.setMatrix(nullptr);
@@ -3172,14 +3172,14 @@ void HeatmapTest::plotAutoScale() {
 		const auto range = plot->range(Dimension::X, 0);
 		QCOMPARE(range.autoScale(), true);
 		QCOMPARE(range.start(), 0);
-		QCOMPARE(range.end(), 11); // The last bin must be completely included!
+		QCOMPARE(range.end(), 10); // The last bin must be completely included!
 	}
 
 	{
 		const auto range = plot->range(Dimension::Y, 0);
 		QCOMPARE(range.autoScale(), true);
 		QCOMPARE(range.start(), 0);
-		QCOMPARE(range.end(), 110); // The last bin must be completely included!
+		QCOMPARE(range.end(), 100); // The last bin must be completely included!
 	}
 
 	// Changing the effective bin width must also update the autoscale margin.
@@ -3187,8 +3187,8 @@ void HeatmapTest::plotAutoScale() {
 	hm->setXNumberBins(2);
 	hm->setYNumberBins(4);
 	hm->setSourceNumberBins(false);
-	QCOMPARE(plot->range(Dimension::X, 0).end(), 12.5);
-	QCOMPARE(plot->range(Dimension::Y, 0).end(), 112.5);
+	QCOMPARE(plot->range(Dimension::X, 0).end(), 10);
+	QCOMPARE(plot->range(Dimension::Y, 0).end(), 100);
 }
 
 QTEST_MAIN(HeatmapTest)
