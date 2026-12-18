@@ -3285,20 +3285,8 @@ void HeatmapTest::plotAutoScaleCenterBinsSpreadsheet() {
 	project.addChild(y);
 	hm->setXColumn(x);
 	hm->setYColumn(y);
-
-
-	auto* matrix = new Matrix(5, 5, QStringLiteral("Matrix1"));
-	project.addChild(matrix);
-	matrix->setXStart(0);
-	matrix->setXEnd(10);
-	matrix->setYStart(0);
-	matrix->setYEnd(100);
-	for (int r = 0; r < 5; r++)
-		for (int c = 0; c < 5; c++)
-			matrix->setCell(r, c, (double)(r * 5 + c));
-
-	hm->setXColumn(x);
-	hm->setYColumn(y);
+	hm->setXNumberBins(10);
+	hm->setYNumberBins(100);
 
 	plot->setNiceExtend(false);
 
@@ -3324,15 +3312,15 @@ void HeatmapTest::plotAutoScaleCenterBinsSpreadsheet() {
 	{
 		const auto range = plot->range(Dimension::X, 0);
 		QCOMPARE(range.autoScale(), true);
-		QCOMPARE(range.start(), 0);
-		QCOMPARE(range.end(), 10); // The last bin must be completely included!
+		QCOMPARE(range.start(), -0.5);
+		QCOMPARE(range.end(), 9.5); // The last bin must be completely included!
 	}
 
 	{
 		const auto range = plot->range(Dimension::Y, 0);
 		QCOMPARE(range.autoScale(), true);
-		QCOMPARE(range.start(), 0);
-		QCOMPARE(range.end(), 100); // The last bin must be completely included!
+		QCOMPARE(range.start(), -0.1);
+		QCOMPARE(range.end(), 99.9); // The last bin must be completely included!
 	}
 
 		   // Changing the effective bin width must also update the autoscale margin.
