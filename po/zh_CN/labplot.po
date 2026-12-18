@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeorg\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-16 00:58+0000\n"
+"POT-Creation-Date: 2026-12-18 00:57+0000\n"
 "PO-Revision-Date: 2024-04-22 16:05\n"
 "Last-Translator: \n"
 "Language-Team: Chinese Simplified\n"
@@ -2298,7 +2298,7 @@ msgstr "键"
 #: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1894
 #: src/frontend/colormaps/ColorMapsWidget.cpp:189
 #: src/frontend/dockwidgets/XYFitCurveDock.cpp:412
-#: src/frontend/matrix/MatrixView.cpp:638
+#: src/frontend/matrix/MatrixView.cpp:643
 #: src/frontend/spreadsheet/FlattenColumnsDialog.cpp:187
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:2636
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:2656
@@ -7780,10 +7780,9 @@ msgid "%1: debug %2 script"
 msgstr ""
 
 #: src/backend/script/Script.cpp:354
-#, fuzzy, kde-format
-#| msgid "Failed to open the device/file."
+#, kde-format
 msgid "Failed to debug the script."
-msgstr "打开设备/文件失败。"
+msgstr ""
 
 #: src/backend/script/Script.cpp:464
 #, kde-format
@@ -7791,10 +7790,9 @@ msgid "Breakpoint"
 msgstr ""
 
 #: src/backend/script/Script.cpp:466
-#, fuzzy, kde-format
-#| msgid "Current Image:"
+#, kde-format
 msgid "Current Line"
-msgstr "当前图像："
+msgstr ""
 
 #: src/backend/script/Script.cpp:468
 #: src/frontend/datasources/ROOTOptionsWidget.cpp:102
@@ -13492,7 +13490,7 @@ msgid "All"
 msgstr "全部"
 
 #: src/frontend/datasources/ImportDatasetWidget.cpp:173
-#: src/tools/ColorMapsManager.cpp:177
+#: src/tools/ColorMapsManager.cpp:181
 #, kde-format
 msgid "File not found"
 msgstr ""
@@ -18443,69 +18441,69 @@ msgstr "表头格式"
 msgid "Zoom"
 msgstr "缩放"
 
-#: src/frontend/matrix/MatrixView.cpp:600
-#: src/frontend/matrix/MatrixView.cpp:604
+#: src/frontend/matrix/MatrixView.cpp:605
+#: src/frontend/matrix/MatrixView.cpp:609
 #, kde-format
 msgid "Go to Cell"
 msgstr "转到单元格"
 
-#: src/frontend/matrix/MatrixView.cpp:600
+#: src/frontend/matrix/MatrixView.cpp:605
 #, kde-format
 msgid "Enter column"
 msgstr ""
 
-#: src/frontend/matrix/MatrixView.cpp:604
+#: src/frontend/matrix/MatrixView.cpp:609
 #, kde-format
 msgid "Enter row"
 msgstr ""
 
-#: src/frontend/matrix/MatrixView.cpp:638
+#: src/frontend/matrix/MatrixView.cpp:643
 #, kde-format
 msgid "Fill the matrix with constant value"
 msgstr ""
 
-#: src/frontend/matrix/MatrixView.cpp:661
+#: src/frontend/matrix/MatrixView.cpp:666
 #, kde-format
 msgid "%1: cut selected cell(s)"
 msgstr ""
 
-#: src/frontend/matrix/MatrixView.cpp:710
+#: src/frontend/matrix/MatrixView.cpp:715
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:1850
 #, kde-format
 msgid "%1: paste from clipboard"
 msgstr "%1：从剪贴板中粘贴"
 
-#: src/frontend/matrix/MatrixView.cpp:780
+#: src/frontend/matrix/MatrixView.cpp:785
 #, kde-format
 msgid "%1: clear selected cell(s)"
 msgstr ""
 
-#: src/frontend/matrix/MatrixView.cpp:928
+#: src/frontend/matrix/MatrixView.cpp:933
 #, kde-format
 msgid "%1: insert empty column(s)"
 msgstr ""
 
-#: src/frontend/matrix/MatrixView.cpp:951
+#: src/frontend/matrix/MatrixView.cpp:956
 #, kde-format
 msgid "%1: remove selected column(s)"
 msgstr ""
 
-#: src/frontend/matrix/MatrixView.cpp:960
+#: src/frontend/matrix/MatrixView.cpp:965
 #, kde-format
 msgid "%1: clear selected column(s)"
 msgstr ""
 
-#: src/frontend/matrix/MatrixView.cpp:985
+#: src/frontend/matrix/MatrixView.cpp:990
 #, kde-format
 msgid "%1: insert empty rows(s)"
 msgstr ""
 
-#: src/frontend/matrix/MatrixView.cpp:1008
+#: src/frontend/matrix/MatrixView.cpp:1013
 #, kde-format
 msgid "%1: remove selected rows(s)"
 msgstr ""
 
-#: src/frontend/matrix/MatrixView.cpp:1022
+#: src/frontend/matrix/MatrixView.cpp:1027
 #, kde-format
 msgid "%1: clear selected rows(s)"
 msgstr ""
@@ -18836,10 +18834,9 @@ msgid ""
 msgstr ""
 
 #: src/frontend/script/ScriptEditor.cpp:165
-#, fuzzy, kde-format
-#| msgid "Step size:"
+#, kde-format
 msgid "Step Over"
-msgstr "步长:"
+msgstr ""
 
 #: src/frontend/script/ScriptEditor.cpp:166
 #, kde-format
@@ -18847,10 +18844,9 @@ msgid "Step Into"
 msgstr ""
 
 #: src/frontend/script/ScriptEditor.cpp:167
-#, fuzzy, kde-format
-#| msgid "Strike Out"
+#, kde-format
 msgid "Step Out"
-msgstr "删除线"
+msgstr ""
 
 #: src/frontend/script/ScriptEditor.cpp:168
 #, kde-format
@@ -20122,10 +20118,9 @@ msgid ""
 msgstr ""
 
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:60
-#, fuzzy, kde-format
-#| msgid "&Replace"
+#, kde-format
 msgid "&Replicate"
-msgstr "替换(&R)"
+msgstr ""
 
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:61
 #, kde-format
@@ -20133,11 +20128,10 @@ msgid "Replicate the values in the selected spreadsheet columns"
 msgstr ""
 
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:62
-#, fuzzy, kde-format
-#| msgid "Sample Values"
+#, kde-format
 msgctxt "@title:window"
 msgid "Replicate Values"
-msgstr "数据采样"
+msgstr ""
 
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:190
 #, kde-format
@@ -20148,22 +20142,19 @@ msgstr ""
 
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:191
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:377
-#, fuzzy, kde-format
-#| msgid "Sample Values"
+#, kde-format
 msgid "Replicate Values"
-msgstr "数据采样"
+msgstr ""
 
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:207
-#, fuzzy, kde-format
-#| msgid "Keep last values:"
+#, kde-format
 msgid "%1: replicate values"
-msgstr "保留数据点数："
+msgstr ""
 
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:210
-#, fuzzy, kde-format
-#| msgid "Derivative of '%1'"
+#, kde-format
 msgid "Replicate of %1"
-msgstr "'%1' 的导数"
+msgstr ""
 
 #: src/frontend/spreadsheet/RescaleDialog.cpp:31
 #, kde-format
@@ -26902,10 +26893,9 @@ msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, lSequence)
 #: src/frontend/ui/spreadsheet/replicatevalueswidget.ui:47
-#, fuzzy, kde-format
-#| msgid "Duplicate Here"
+#, kde-format
 msgid "Replicate Sequence:"
-msgstr "创建副本到此处"
+msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, lMin)
 #: src/frontend/ui/spreadsheet/rescalewidget.ui:69
@@ -28070,7 +28060,7 @@ msgstr[0] "您确定要删除选中的 %1 个对象吗？"
 msgid "%1: Remove selected worksheet elements."
 msgstr ""
 
-#: src/tools/ColorMapsManager.cpp:178
+#: src/tools/ColorMapsManager.cpp:182
 #, kde-format
 msgid ""
 "Couldn't open the color map collections file %1. Please check your "

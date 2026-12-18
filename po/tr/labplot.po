@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: labplot2\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-16 00:58+0000\n"
-"PO-Revision-Date: 2026-12-13 14:34+0300\n"
+"POT-Creation-Date: 2026-12-18 00:57+0000\n"
+"PO-Revision-Date: 2026-12-17 21:23+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -2338,7 +2338,7 @@ msgstr "Anahtar"
 #: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1894
 #: src/frontend/colormaps/ColorMapsWidget.cpp:189
 #: src/frontend/dockwidgets/XYFitCurveDock.cpp:412
-#: src/frontend/matrix/MatrixView.cpp:638
+#: src/frontend/matrix/MatrixView.cpp:643
 #: src/frontend/spreadsheet/FlattenColumnsDialog.cpp:187
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:2636
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:2656
@@ -7830,7 +7830,7 @@ msgstr "Günlükçü nesnesi için Python sarmalayıcısı oluşturulamadı."
 #: src/backend/script/python/PythonScriptRuntime.cpp:1327
 #, kde-format
 msgid "%1 more items"
-msgstr ""
+msgstr "%1 öge daha"
 
 #: src/backend/script/Script.cpp:92
 #, kde-format
@@ -7872,27 +7872,24 @@ msgid "%1: run %2 script"
 msgstr "%1: %2 betiğini çalıştır"
 
 #: src/backend/script/Script.cpp:336
-#, fuzzy, kde-format
-#| msgid "%1: run %2 script"
+#, kde-format
 msgid "%1: debug %2 script"
-msgstr "%1: %2 betiğini çalıştır"
+msgstr "%1: %2 betiğinde hata ayıkla"
 
 #: src/backend/script/Script.cpp:354
-#, fuzzy, kde-format
-#| msgid "Failed to run the script."
+#, kde-format
 msgid "Failed to debug the script."
-msgstr "Betik çalıştırılamadı."
+msgstr "Betikte hata ayıklanamadı."
 
 #: src/backend/script/Script.cpp:464
 #, kde-format
 msgid "Breakpoint"
-msgstr ""
+msgstr "Kesme Noktası"
 
 #: src/backend/script/Script.cpp:466
-#, fuzzy, kde-format
-#| msgid "Center Line"
+#, kde-format
 msgid "Current Line"
-msgstr "Merkeze Çizgi"
+msgstr "Geçerli Çizgi"
 
 #: src/backend/script/Script.cpp:468
 #: src/frontend/datasources/ROOTOptionsWidget.cpp:102
@@ -13662,7 +13659,7 @@ msgid "All"
 msgstr "Tümü"
 
 #: src/frontend/datasources/ImportDatasetWidget.cpp:173
-#: src/tools/ColorMapsManager.cpp:177
+#: src/tools/ColorMapsManager.cpp:181
 #, kde-format
 msgid "File not found"
 msgstr "Dosya bulunamadı"
@@ -18610,6 +18607,8 @@ msgstr "Proje başarılı bir biçimde açıldı (%1 saniyede)."
 msgid ""
 "A script is being debugged. Stop the debugger before closing the project."
 msgstr ""
+"Bir betikte hata ayıklanıyor. Projeyi kapatmadan önce hata ayıklayıcısını "
+"durdurun."
 
 #: src/frontend/MainWin.cpp:999
 #, kde-format
@@ -18909,69 +18908,69 @@ msgstr "Üst Bilgi Biçimi"
 msgid "Zoom"
 msgstr "Yakınlaştır"
 
-#: src/frontend/matrix/MatrixView.cpp:600
-#: src/frontend/matrix/MatrixView.cpp:604
+#: src/frontend/matrix/MatrixView.cpp:605
+#: src/frontend/matrix/MatrixView.cpp:609
 #, kde-format
 msgid "Go to Cell"
 msgstr "Hücreye Git"
 
-#: src/frontend/matrix/MatrixView.cpp:600
+#: src/frontend/matrix/MatrixView.cpp:605
 #, kde-format
 msgid "Enter column"
 msgstr "Sütun gir"
 
-#: src/frontend/matrix/MatrixView.cpp:604
+#: src/frontend/matrix/MatrixView.cpp:609
 #, kde-format
 msgid "Enter row"
 msgstr "Satır gir"
 
-#: src/frontend/matrix/MatrixView.cpp:638
+#: src/frontend/matrix/MatrixView.cpp:643
 #, kde-format
 msgid "Fill the matrix with constant value"
 msgstr "Matrisi sabit değerle doldur"
 
-#: src/frontend/matrix/MatrixView.cpp:661
+#: src/frontend/matrix/MatrixView.cpp:666
 #, kde-format
 msgid "%1: cut selected cell(s)"
 msgstr "%1: Seçili hücreleri kes"
 
-#: src/frontend/matrix/MatrixView.cpp:710
+#: src/frontend/matrix/MatrixView.cpp:715
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:1850
 #, kde-format
 msgid "%1: paste from clipboard"
 msgstr "%1: Panodan yapıştır"
 
-#: src/frontend/matrix/MatrixView.cpp:780
+#: src/frontend/matrix/MatrixView.cpp:785
 #, kde-format
 msgid "%1: clear selected cell(s)"
 msgstr "%1: Seçili hücreleri temizle"
 
-#: src/frontend/matrix/MatrixView.cpp:928
+#: src/frontend/matrix/MatrixView.cpp:933
 #, kde-format
 msgid "%1: insert empty column(s)"
 msgstr "%1: Boş sütunlar ekle"
 
-#: src/frontend/matrix/MatrixView.cpp:951
+#: src/frontend/matrix/MatrixView.cpp:956
 #, kde-format
 msgid "%1: remove selected column(s)"
 msgstr "%1: Seçili sütunları kaldır"
 
-#: src/frontend/matrix/MatrixView.cpp:960
+#: src/frontend/matrix/MatrixView.cpp:965
 #, kde-format
 msgid "%1: clear selected column(s)"
 msgstr "%1: Seçili sütunları temizle"
 
-#: src/frontend/matrix/MatrixView.cpp:985
+#: src/frontend/matrix/MatrixView.cpp:990
 #, kde-format
 msgid "%1: insert empty rows(s)"
 msgstr "%1: Boş satırlar ekle"
 
-#: src/frontend/matrix/MatrixView.cpp:1008
+#: src/frontend/matrix/MatrixView.cpp:1013
 #, kde-format
 msgid "%1: remove selected rows(s)"
 msgstr "%1: Seçili satırları kaldır"
 
-#: src/frontend/matrix/MatrixView.cpp:1022
+#: src/frontend/matrix/MatrixView.cpp:1027
 #, kde-format
 msgid "%1: clear selected rows(s)"
 msgstr "%1: Seçili satır(lar)ı temizle"
@@ -19304,34 +19303,33 @@ msgid ""
 "Run the script in the debugger, the execution pauses at the breakpoints. "
 "Continues the execution if paused."
 msgstr ""
+"Betiği, hata ayıklayıcısında çalıştırın; yürütme, kesme noktalarında "
+"duraklayacaktır. Duraklatılırsa yürütmeyi sürdürün."
 
 #: src/frontend/script/ScriptEditor.cpp:165
-#, fuzzy, kde-format
-#| msgid "Step size:"
+#, kde-format
 msgid "Step Over"
-msgstr "Adım boyutu:"
+msgstr "Üzerine Gir"
 
 #: src/frontend/script/ScriptEditor.cpp:166
 #, kde-format
 msgid "Step Into"
-msgstr ""
+msgstr "İçine Gir"
 
 #: src/frontend/script/ScriptEditor.cpp:167
-#, fuzzy, kde-format
-#| msgid "Strike Out"
+#, kde-format
 msgid "Step Out"
-msgstr "Üzeri Çizili"
+msgstr "İçinden Çık"
 
 #: src/frontend/script/ScriptEditor.cpp:168
 #, kde-format
 msgid "Stop Debugging"
-msgstr ""
+msgstr "Hata Ayıklamayı Durdur"
 
 #: src/frontend/script/ScriptEditor.cpp:170
-#, fuzzy, kde-format
-#| msgid "Toggle Options"
+#, kde-format
 msgid "Toggle Breakpoint"
-msgstr "Açma/Kapatma Seçenekleri"
+msgstr "Kesme Noktasını Aç/Kapat"
 
 #: src/frontend/SettingsDatasetsPage.cpp:27
 #, kde-format
@@ -28654,7 +28652,7 @@ msgstr[1] "Seçilen %1 nesneyi silmek istediğinizden emin misiniz?"
 msgid "%1: Remove selected worksheet elements."
 msgstr "%1: Seçili çalışma sayfası ögelerini kaldır."
 
-#: src/tools/ColorMapsManager.cpp:178
+#: src/tools/ColorMapsManager.cpp:182
 #, kde-format
 msgid ""
 "Couldn't open the color map collections file %1. Please check your "

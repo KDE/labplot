@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-16 00:58+0000\n"
+"POT-Creation-Date: 2026-12-18 00:57+0000\n"
 "PO-Revision-Date: 2026-12-13 22:56+0100\n"
 "Last-Translator: Libor Filípek <libor.filipek@gmail.com>\n"
 "Language-Team: Czech <kde-i18n-doc@kde.org>\n"
@@ -2344,7 +2344,7 @@ msgstr "Klíč"
 #: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1894
 #: src/frontend/colormaps/ColorMapsWidget.cpp:189
 #: src/frontend/dockwidgets/XYFitCurveDock.cpp:412
-#: src/frontend/matrix/MatrixView.cpp:638
+#: src/frontend/matrix/MatrixView.cpp:643
 #: src/frontend/spreadsheet/FlattenColumnsDialog.cpp:187
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:2636
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:2656
@@ -7911,13 +7911,12 @@ msgstr "Spuštění skriptu selhalo."
 #: src/backend/script/Script.cpp:464
 #, kde-format
 msgid "Breakpoint"
-msgstr ""
+msgstr "Bod přerušení"
 
 #: src/backend/script/Script.cpp:466
-#, fuzzy, kde-format
-#| msgid "Center Line"
+#, kde-format
 msgid "Current Line"
-msgstr "Středová čára"
+msgstr "Současný řádek"
 
 #: src/backend/script/Script.cpp:468
 #: src/frontend/datasources/ROOTOptionsWidget.cpp:102
@@ -13711,7 +13710,7 @@ msgid "All"
 msgstr "Vše"
 
 #: src/frontend/datasources/ImportDatasetWidget.cpp:173
-#: src/tools/ColorMapsManager.cpp:177
+#: src/tools/ColorMapsManager.cpp:181
 #, kde-format
 msgid "File not found"
 msgstr "Soubor nenalezen"
@@ -18970,69 +18969,69 @@ msgstr "Formát hlavičky"
 msgid "Zoom"
 msgstr "Zvětšení"
 
-#: src/frontend/matrix/MatrixView.cpp:600
-#: src/frontend/matrix/MatrixView.cpp:604
+#: src/frontend/matrix/MatrixView.cpp:605
+#: src/frontend/matrix/MatrixView.cpp:609
 #, kde-format
 msgid "Go to Cell"
 msgstr "Přejít na buňku"
 
-#: src/frontend/matrix/MatrixView.cpp:600
+#: src/frontend/matrix/MatrixView.cpp:605
 #, kde-format
 msgid "Enter column"
 msgstr "Vložit sloupec"
 
-#: src/frontend/matrix/MatrixView.cpp:604
+#: src/frontend/matrix/MatrixView.cpp:609
 #, kde-format
 msgid "Enter row"
 msgstr "Vložit řádek"
 
-#: src/frontend/matrix/MatrixView.cpp:638
+#: src/frontend/matrix/MatrixView.cpp:643
 #, kde-format
 msgid "Fill the matrix with constant value"
 msgstr "Vyplnit matici konstantní hodnotou"
 
-#: src/frontend/matrix/MatrixView.cpp:661
+#: src/frontend/matrix/MatrixView.cpp:666
 #, kde-format
 msgid "%1: cut selected cell(s)"
 msgstr "%1: vyjmout vybrané buňky"
 
-#: src/frontend/matrix/MatrixView.cpp:710
+#: src/frontend/matrix/MatrixView.cpp:715
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:1850
 #, kde-format
 msgid "%1: paste from clipboard"
 msgstr "%1: vložit ze schránky"
 
-#: src/frontend/matrix/MatrixView.cpp:780
+#: src/frontend/matrix/MatrixView.cpp:785
 #, kde-format
 msgid "%1: clear selected cell(s)"
 msgstr "%1: vymazat vybrané buňky"
 
-#: src/frontend/matrix/MatrixView.cpp:928
+#: src/frontend/matrix/MatrixView.cpp:933
 #, kde-format
 msgid "%1: insert empty column(s)"
 msgstr "%1: vložit prázdné sloupce"
 
-#: src/frontend/matrix/MatrixView.cpp:951
+#: src/frontend/matrix/MatrixView.cpp:956
 #, kde-format
 msgid "%1: remove selected column(s)"
 msgstr "%1: odstranit vybrané sloupce"
 
-#: src/frontend/matrix/MatrixView.cpp:960
+#: src/frontend/matrix/MatrixView.cpp:965
 #, kde-format
 msgid "%1: clear selected column(s)"
 msgstr "%1: vymazat vybrané sloupce"
 
-#: src/frontend/matrix/MatrixView.cpp:985
+#: src/frontend/matrix/MatrixView.cpp:990
 #, kde-format
 msgid "%1: insert empty rows(s)"
 msgstr "%1: vložit prázdné řádky"
 
-#: src/frontend/matrix/MatrixView.cpp:1008
+#: src/frontend/matrix/MatrixView.cpp:1013
 #, kde-format
 msgid "%1: remove selected rows(s)"
 msgstr "%1: odstranit vybrané řádky"
 
-#: src/frontend/matrix/MatrixView.cpp:1022
+#: src/frontend/matrix/MatrixView.cpp:1027
 #, kde-format
 msgid "%1: clear selected rows(s)"
 msgstr "%1: vymazat vybrané řádky"
@@ -19367,21 +19366,19 @@ msgid ""
 msgstr ""
 
 #: src/frontend/script/ScriptEditor.cpp:165
-#, fuzzy, kde-format
-#| msgid "Step size:"
+#, kde-format
 msgid "Step Over"
-msgstr "Velikost kroku:"
+msgstr "Krok přes"
 
 #: src/frontend/script/ScriptEditor.cpp:166
 #, kde-format
 msgid "Step Into"
-msgstr ""
+msgstr "Krok do"
 
 #: src/frontend/script/ScriptEditor.cpp:167
-#, fuzzy, kde-format
-#| msgid "Strike Out"
+#, kde-format
 msgid "Step Out"
-msgstr "Přeškrtnuté"
+msgstr "Krok ven"
 
 #: src/frontend/script/ScriptEditor.cpp:168
 #, kde-format
@@ -28715,7 +28712,7 @@ msgstr[2] "Opravdu chcete smazat %1 vybraných objektů?"
 msgid "%1: Remove selected worksheet elements."
 msgstr "%1: Odstranit vybrané prvky listu."
 
-#: src/tools/ColorMapsManager.cpp:178
+#: src/tools/ColorMapsManager.cpp:182
 #, kde-format
 msgid ""
 "Couldn't open the color map collections file %1. Please check your "

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-16 00:58+0000\n"
+"POT-Creation-Date: 2026-12-18 00:57+0000\n"
 "PO-Revision-Date: 2025-06-21 12:07+0200\n"
 "Last-Translator: Adrián Chaves (Gallaecio) <adrian@chaves.gal>\n"
 "Language-Team: Proxecto Trasno (proxecto@trasno.gal)\n"
@@ -2362,7 +2362,7 @@ msgstr "Clave"
 #: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1894
 #: src/frontend/colormaps/ColorMapsWidget.cpp:189
 #: src/frontend/dockwidgets/XYFitCurveDock.cpp:412
-#: src/frontend/matrix/MatrixView.cpp:638
+#: src/frontend/matrix/MatrixView.cpp:643
 #: src/frontend/spreadsheet/FlattenColumnsDialog.cpp:187
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:2636
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:2656
@@ -13888,7 +13888,7 @@ msgid "All"
 msgstr "Todo"
 
 #: src/frontend/datasources/ImportDatasetWidget.cpp:173
-#: src/tools/ColorMapsManager.cpp:177
+#: src/tools/ColorMapsManager.cpp:181
 #, kde-format
 msgid "File not found"
 msgstr "Non se atopou o ficheiro"
@@ -19082,69 +19082,69 @@ msgstr "Formato da cabeceira"
 msgid "Zoom"
 msgstr "Ampliación"
 
-#: src/frontend/matrix/MatrixView.cpp:600
-#: src/frontend/matrix/MatrixView.cpp:604
+#: src/frontend/matrix/MatrixView.cpp:605
+#: src/frontend/matrix/MatrixView.cpp:609
 #, kde-format
 msgid "Go to Cell"
 msgstr "Ir á cela"
 
-#: src/frontend/matrix/MatrixView.cpp:600
+#: src/frontend/matrix/MatrixView.cpp:605
 #, kde-format
 msgid "Enter column"
 msgstr "Inserir unha columna"
 
-#: src/frontend/matrix/MatrixView.cpp:604
+#: src/frontend/matrix/MatrixView.cpp:609
 #, kde-format
 msgid "Enter row"
 msgstr "Inserir unha fila"
 
-#: src/frontend/matrix/MatrixView.cpp:638
+#: src/frontend/matrix/MatrixView.cpp:643
 #, kde-format
 msgid "Fill the matrix with constant value"
 msgstr "Encher a matriz cun valor constante"
 
-#: src/frontend/matrix/MatrixView.cpp:661
+#: src/frontend/matrix/MatrixView.cpp:666
 #, kde-format
 msgid "%1: cut selected cell(s)"
 msgstr "%1: cortar as celas seleccionadas"
 
-#: src/frontend/matrix/MatrixView.cpp:710
+#: src/frontend/matrix/MatrixView.cpp:715
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:1850
 #, kde-format
 msgid "%1: paste from clipboard"
 msgstr "%1: pegar do portapapeis"
 
-#: src/frontend/matrix/MatrixView.cpp:780
+#: src/frontend/matrix/MatrixView.cpp:785
 #, kde-format
 msgid "%1: clear selected cell(s)"
 msgstr "%1: limpar as celas seleccionadas"
 
-#: src/frontend/matrix/MatrixView.cpp:928
+#: src/frontend/matrix/MatrixView.cpp:933
 #, kde-format
 msgid "%1: insert empty column(s)"
 msgstr "%1: inserir columnas baleiras"
 
-#: src/frontend/matrix/MatrixView.cpp:951
+#: src/frontend/matrix/MatrixView.cpp:956
 #, kde-format
 msgid "%1: remove selected column(s)"
 msgstr "%1: retirar as columnas seleccionadas"
 
-#: src/frontend/matrix/MatrixView.cpp:960
+#: src/frontend/matrix/MatrixView.cpp:965
 #, kde-format
 msgid "%1: clear selected column(s)"
 msgstr "%1: limpar as columnas seleccionadas"
 
-#: src/frontend/matrix/MatrixView.cpp:985
+#: src/frontend/matrix/MatrixView.cpp:990
 #, kde-format
 msgid "%1: insert empty rows(s)"
 msgstr "%1: inserir filas baleiras"
 
-#: src/frontend/matrix/MatrixView.cpp:1008
+#: src/frontend/matrix/MatrixView.cpp:1013
 #, kde-format
 msgid "%1: remove selected rows(s)"
 msgstr "%1: retirar as filas seleccionadas"
 
-#: src/frontend/matrix/MatrixView.cpp:1022
+#: src/frontend/matrix/MatrixView.cpp:1027
 #, kde-format
 msgid "%1: clear selected rows(s)"
 msgstr "%1: limpar as filas seleccionadas"
@@ -28921,7 +28921,7 @@ msgstr[1] "Seguro que quere eliminar os %1 obxectos seleccionados?"
 msgid "%1: Remove selected worksheet elements."
 msgstr "%1: Retirar os obxectos seleccionados da folla de traballo."
 
-#: src/tools/ColorMapsManager.cpp:178
+#: src/tools/ColorMapsManager.cpp:182
 #, kde-format
 msgid ""
 "Couldn't open the color map collections file %1. Please check your "

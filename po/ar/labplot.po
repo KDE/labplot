@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: labplot\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-16 00:58+0000\n"
-"PO-Revision-Date: 2026-12-10 09:03+0400\n"
+"POT-Creation-Date: 2026-12-18 00:57+0000\n"
+"PO-Revision-Date: 2026-12-17 11:02+0400\n"
 "Last-Translator: Zayed Al-Saidi <zayed.alsaidi@gmail.com>\n"
 "Language-Team: ar\n"
 "Language: ar\n"
@@ -2337,7 +2337,7 @@ msgstr "المفتاح"
 #: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1894
 #: src/frontend/colormaps/ColorMapsWidget.cpp:189
 #: src/frontend/dockwidgets/XYFitCurveDock.cpp:412
-#: src/frontend/matrix/MatrixView.cpp:638
+#: src/frontend/matrix/MatrixView.cpp:643
 #: src/frontend/spreadsheet/FlattenColumnsDialog.cpp:187
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:2636
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:2656
@@ -11053,10 +11053,9 @@ msgid "%1: set symbols opacity"
 msgstr "%1: اِضبط عتامة الرموز"
 
 #: src/backend/worksheet/plots/cartesian/Symbol.cpp:201
-#, fuzzy, kde-format
-#| msgid "%1: set symbol filling"
+#, kde-format
 msgid "%1: set symbol clipping"
-msgstr "%1: اِضبط ملء الرمز"
+msgstr "%1: اضبط قص الرموز"
 
 #: src/backend/worksheet/plots/cartesian/Symbol.cpp:305
 #, kde-format
@@ -13695,7 +13694,7 @@ msgid "All"
 msgstr "الكلّ"
 
 #: src/frontend/datasources/ImportDatasetWidget.cpp:173
-#: src/tools/ColorMapsManager.cpp:177
+#: src/tools/ColorMapsManager.cpp:181
 #, kde-format
 msgid "File not found"
 msgstr "الملف غير موجود"
@@ -15488,7 +15487,7 @@ msgstr ""
 #, kde-format
 msgid ""
 "If checked, narrowing of the box around the median (\"notch\") is drawn."
-msgstr ""
+msgstr "إذا حُدد، يُرسم تضييق الصندوق حول الوسيط (\"الثلمة\")."
 
 #: src/frontend/dockwidgets/BoxPlotDock.cpp:240
 #, kde-format
@@ -18878,69 +18877,69 @@ msgstr "تنسيق الترويسة"
 msgid "Zoom"
 msgstr "تكبير"
 
-#: src/frontend/matrix/MatrixView.cpp:600
-#: src/frontend/matrix/MatrixView.cpp:604
+#: src/frontend/matrix/MatrixView.cpp:605
+#: src/frontend/matrix/MatrixView.cpp:609
 #, kde-format
 msgid "Go to Cell"
 msgstr "اذهب إلى خليّة"
 
-#: src/frontend/matrix/MatrixView.cpp:600
+#: src/frontend/matrix/MatrixView.cpp:605
 #, kde-format
 msgid "Enter column"
 msgstr "اِدخل العمود"
 
-#: src/frontend/matrix/MatrixView.cpp:604
+#: src/frontend/matrix/MatrixView.cpp:609
 #, kde-format
 msgid "Enter row"
 msgstr "اِدخل الصّف"
 
-#: src/frontend/matrix/MatrixView.cpp:638
+#: src/frontend/matrix/MatrixView.cpp:643
 #, kde-format
 msgid "Fill the matrix with constant value"
 msgstr "اِملأ المصفوفة بقيمة ثابتة"
 
-#: src/frontend/matrix/MatrixView.cpp:661
+#: src/frontend/matrix/MatrixView.cpp:666
 #, kde-format
 msgid "%1: cut selected cell(s)"
 msgstr "%1: اِقطع الخليّة (الخلايا) المنتقاة"
 
-#: src/frontend/matrix/MatrixView.cpp:710
+#: src/frontend/matrix/MatrixView.cpp:715
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:1850
 #, kde-format
 msgid "%1: paste from clipboard"
 msgstr "%1: ألصق من الحافظة"
 
-#: src/frontend/matrix/MatrixView.cpp:780
+#: src/frontend/matrix/MatrixView.cpp:785
 #, kde-format
 msgid "%1: clear selected cell(s)"
 msgstr "%1: اِمسح الخليّة (الخلايا) المنتقاة"
 
-#: src/frontend/matrix/MatrixView.cpp:928
+#: src/frontend/matrix/MatrixView.cpp:933
 #, kde-format
 msgid "%1: insert empty column(s)"
 msgstr "%1: أدرج عمودًا (أعمدة) فارغًا"
 
-#: src/frontend/matrix/MatrixView.cpp:951
+#: src/frontend/matrix/MatrixView.cpp:956
 #, kde-format
 msgid "%1: remove selected column(s)"
 msgstr "%1: أزل العمود (الأعمدة) المنتقاة"
 
-#: src/frontend/matrix/MatrixView.cpp:960
+#: src/frontend/matrix/MatrixView.cpp:965
 #, kde-format
 msgid "%1: clear selected column(s)"
 msgstr "%1: اِمسح العمود (الأعمدة) المنتقاة"
 
-#: src/frontend/matrix/MatrixView.cpp:985
+#: src/frontend/matrix/MatrixView.cpp:990
 #, kde-format
 msgid "%1: insert empty rows(s)"
 msgstr "%1: أدرج صفًّا (صفوفًا) فارغًا"
 
-#: src/frontend/matrix/MatrixView.cpp:1008
+#: src/frontend/matrix/MatrixView.cpp:1013
 #, kde-format
 msgid "%1: remove selected rows(s)"
 msgstr "%1: أزل الصّف (الصفوف) المنتقاة"
 
-#: src/frontend/matrix/MatrixView.cpp:1022
+#: src/frontend/matrix/MatrixView.cpp:1027
 #, kde-format
 msgid "%1: clear selected rows(s)"
 msgstr "%1: اِمسح الصّف (الصفوف) المنتقاة"
@@ -20568,12 +20567,12 @@ msgstr[5] "%1: املأ الأعمدة بأرقام عشوائية غير موح
 msgctxt "@label:spinbox"
 msgid "%v time"
 msgid_plural "%v times"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
-msgstr[4] ""
-msgstr[5] ""
+msgstr[0] "لا مرات"
+msgstr[1] "مرة واحدة"
+msgstr[2] "مرتان"
+msgstr[3] "%v مرات"
+msgstr[4] "%v مرة"
+msgstr[5] "%v مرة"
 
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:49
 #, kde-format
@@ -20581,6 +20580,8 @@ msgid ""
 "Number of times every value is repeated, e.g. the values a, b, c replicated "
 "two times result in a, a, b, b, c, c."
 msgstr ""
+"عدد مرات تكرار كل قيمة، مثلًا القيم a، b، c المكررة مرتين تنتج a، a، b، b، c، "
+"c."
 
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:53
 #, kde-format
@@ -20588,52 +20589,47 @@ msgid ""
 "Number of times the whole sequence of values is repeated, e.g. the values a, "
 "b, c replicated two times result in a, b, c, a, b, c."
 msgstr ""
+"عدد مرات تكرار تسلسل القيم بأكمله، مثلًا القيم a، b، c المكررة مرتين تنتج a، "
+"b، c، a، b، c."
 
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:60
-#, fuzzy, kde-format
-#| msgid "&Replace"
+#, kde-format
 msgid "&Replicate"
-msgstr "&استبدل"
+msgstr "&كرر"
 
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:61
-#, fuzzy, kde-format
-#| msgid "Sample values in the selected spreadsheet columns"
+#, kde-format
 msgid "Replicate the values in the selected spreadsheet columns"
-msgstr "عيّن القيم في أعمدة جدول البيانات المحددة"
+msgstr "كرر القيم في أعمدة جدول البيانات المحددة"
 
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:62
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Sample Values"
+#, kde-format
 msgctxt "@title:window"
 msgid "Replicate Values"
-msgstr "عيّن القيم"
+msgstr "تكرار القيم"
 
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:190
 #, kde-format
 msgid ""
 "The number of replicated values (%1) is too large. Please reduce the number "
 "of replications."
-msgstr ""
+msgstr "عدد القيم المكررة (%1) كبير جدًا. الرجاء تقليل عدد التكرارات."
 
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:191
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:377
-#, fuzzy, kde-format
-#| msgid "Sample Values"
+#, kde-format
 msgid "Replicate Values"
-msgstr "عيّن القيم"
+msgstr "تكرار القيم"
 
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:207
-#, fuzzy, kde-format
-#| msgid "%1: replace values"
+#, kde-format
 msgid "%1: replicate values"
-msgstr "‏%1: استبدل القيّم"
+msgstr "%1: كرر القيم"
 
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:210
-#, fuzzy, kde-format
-#| msgid "Flatten of %1"
+#, kde-format
 msgid "Replicate of %1"
-msgstr "تسوية %1"
+msgstr "تكرار %1"
 
 #: src/frontend/spreadsheet/RescaleDialog.cpp:31
 #, kde-format
@@ -24057,10 +24053,9 @@ msgstr "٪"
 
 #. i18n: ectx: property (text), widget (QLabel, lNotches)
 #: src/frontend/ui/dockwidgets/boxplotdock.ui:30
-#, fuzzy, kde-format
-#| msgid "Notches"
+#, kde-format
 msgid "Notches:"
-msgstr "فجوات"
+msgstr "الثلمات:"
 
 #. i18n: ectx: property (text), widget (QLabel, lOrdering)
 #: src/frontend/ui/dockwidgets/boxplotdock.ui:37
@@ -27431,14 +27426,13 @@ msgstr "البذرة:"
 #: src/frontend/ui/spreadsheet/replicatevalueswidget.ui:24
 #, kde-format
 msgid "Replicate Each Value:"
-msgstr ""
+msgstr "تكرار كل قيمة:"
 
 #. i18n: ectx: property (text), widget (QLabel, lSequence)
 #: src/frontend/ui/spreadsheet/replicatevalueswidget.ui:47
-#, fuzzy, kde-format
-#| msgid "Duplicate Here"
+#, kde-format
 msgid "Replicate Sequence:"
-msgstr "كرر هنا"
+msgstr "تكرار التسلسل:"
 
 #. i18n: ectx: property (text), widget (QLabel, lMin)
 #: src/frontend/ui/spreadsheet/rescalewidget.ui:69
@@ -27579,7 +27573,7 @@ msgstr "تنازليًا"
 #: src/frontend/ui/symbolwidget.ui:154
 #, kde-format
 msgid "Clip:"
-msgstr ""
+msgstr "القص:"
 
 #. i18n: ectx: property (text), widget (QLabel, lExportTo)
 #: src/frontend/ui/worksheet/exportworksheetwidget.ui:73
@@ -28285,7 +28279,7 @@ msgstr "قيمة غير صحيحة مدخلة. القيمة الصحيحة: %1"
 #: src/frontend/widgets/SymbolWidget.cpp:47
 #, kde-format
 msgid "Clip symbols at the boundaries of the plot area,"
-msgstr ""
+msgstr "اقصص الرموز عند حدود منطقة الرسم،"
 
 #: src/frontend/widgets/TreeViewComboBox.cpp:56
 #, kde-format
@@ -28634,7 +28628,7 @@ msgstr[5] "أترغب حقًا بحذف الكائنات الـ %1 المنتق�
 msgid "%1: Remove selected worksheet elements."
 msgstr "%1: أزل عناصر ورقة العمل المنتقاة."
 
-#: src/tools/ColorMapsManager.cpp:178
+#: src/tools/ColorMapsManager.cpp:182
 #, kde-format
 msgid ""
 "Couldn't open the color map collections file %1. Please check your "
