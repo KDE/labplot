@@ -211,7 +211,7 @@ void CartesianPlot::init(bool loading) {
 	d->rightPadding = Worksheet::convertToSceneUnits(1.5, Worksheet::Unit::Centimeter);
 	d->bottomPadding = Worksheet::convertToSceneUnits(1.5, Worksheet::Unit::Centimeter);
 
-	d->cursorLine->setStyle(Qt::SolidLine);
+	d->cursorLine->setStyle(Line::Style::SolidLine);
 	d->cursorLine->setColor(Qt::red); // TODO: use theme specific initial settings
 	d->cursorLine->setWidth(Worksheet::convertToSceneUnits(1.0, Worksheet::Unit::Point));
 
@@ -246,7 +246,7 @@ void CartesianPlot::setType(Type type) {
 		axis->setMajorTicksDirection(Axis::ticksIn);
 		axis->setMinorTicksDirection(Axis::ticksIn);
 		axis->setMinorTicksNumber(1);
-		axis->minorGridLine()->setStyle(Qt::NoPen);
+		axis->minorGridLine()->setStyle(Line::Style::NoPen);
 		axis->setSuppressRetransform(false);
 
 		// x2
@@ -260,8 +260,8 @@ void CartesianPlot::setType(Type type) {
 		axis->setMajorTicksDirection(Axis::noTicks);
 		axis->setMinorTicksDirection(Axis::noTicks);
 		axis->setMinorTicksNumber(1);
-		axis->majorGridLine()->setStyle(Qt::NoPen);
-		axis->minorGridLine()->setStyle(Qt::NoPen);
+		axis->majorGridLine()->setStyle(Line::Style::NoPen);
+		axis->minorGridLine()->setStyle(Line::Style::NoPen);
 		axis->setLabelsPosition(Axis::LabelsPosition::NoLabels);
 		axis->setSuppressRetransform(false);
 
@@ -275,7 +275,7 @@ void CartesianPlot::setType(Type type) {
 		axis->setMajorTicksDirection(Axis::ticksIn);
 		axis->setMinorTicksDirection(Axis::ticksIn);
 		axis->setMinorTicksNumber(1);
-		axis->minorGridLine()->setStyle(Qt::NoPen);
+		axis->minorGridLine()->setStyle(Line::Style::NoPen);
 		axis->setSuppressRetransform(false);
 
 		// y2
@@ -289,8 +289,8 @@ void CartesianPlot::setType(Type type) {
 		axis->setMajorTicksDirection(Axis::noTicks);
 		axis->setMinorTicksDirection(Axis::noTicks);
 		axis->setMinorTicksNumber(1);
-		axis->majorGridLine()->setStyle(Qt::NoPen);
-		axis->minorGridLine()->setStyle(Qt::NoPen);
+		axis->majorGridLine()->setStyle(Line::Style::NoPen);
+		axis->minorGridLine()->setStyle(Line::Style::NoPen);
 		axis->setLabelsPosition(Axis::LabelsPosition::NoLabels);
 		axis->setSuppressRetransform(false);
 
@@ -340,7 +340,7 @@ void CartesianPlot::setType(Type type) {
 		d->horizontalPadding = Worksheet::convertToSceneUnits(1.0, Worksheet::Unit::Centimeter);
 		d->verticalPadding = Worksheet::convertToSceneUnits(1.0, Worksheet::Unit::Centimeter);
 
-		d->borderLine->setStyle(Qt::NoPen);
+		d->borderLine->setStyle(Line::Style::NoPen);
 
 		Axis* axis = new Axis(QLatin1String("x"), Axis::Orientation::Horizontal);
 		axis->title()->setText(QString());
@@ -382,7 +382,7 @@ void CartesianPlot::setType(Type type) {
 		d->horizontalPadding = Worksheet::convertToSceneUnits(1.0, Worksheet::Unit::Centimeter);
 		d->verticalPadding = Worksheet::convertToSceneUnits(1.0, Worksheet::Unit::Centimeter);
 
-		d->borderLine->setStyle(Qt::NoPen);
+		d->borderLine->setStyle(Line::Style::NoPen);
 
 		Axis* axis = new Axis(QLatin1String("x"), Axis::Orientation::Horizontal);
 		axis->title()->setText(QString());
@@ -2735,6 +2735,8 @@ void CartesianPlot::childAdded(const AbstractAspect* child) {
 		// TODO: connect to data changes of the pareto chart when implemented
 	} else if (axis) {
 		connect(axis, &Axis::shiftSignal, this, &CartesianPlot::axisShiftSignal);
+		// show grid item when axis is re-added (undo)
+		const_cast<Axis*>(axis)->setGridVisible(axis->isVisible());
 	} else if (heatmap) {
 		connect(heatmap, &Heatmap::xDataChanged, [this, heatmap]() {
 			this->dataChanged(const_cast<Heatmap*>(heatmap), Dimension::X);
@@ -2789,14 +2791,18 @@ void CartesianPlot::childAdded(const AbstractAspect* child) {
 		// load default theme settings otherwise.
 		// no need to put these changes onto the undo stack, temporarily deactivate the undo awareness
 		// for the project globally so it's ignored for all elements below when applying the theme recursively.
-		ScopedUndoDisabler undoDisabler(project());
+		// skip theme loading if element was already initialized (e.g. re-added via undo)
+		if (!elem->themeInitialized()) {
+			ScopedUndoDisabler undoDisabler(project());
 
-		if (!d->theme.isEmpty()) {
-			KConfig config(ThemeHandler::themeFilePath(d->theme), KConfig::SimpleConfig);
-			const_cast<WorksheetElement*>(elem)->loadThemeConfig(config);
-		} else {
-			KConfig config;
-			const_cast<WorksheetElement*>(elem)->loadThemeConfig(config);
+			if (!d->theme.isEmpty()) {
+				KConfig config(ThemeHandler::themeFilePath(d->theme), KConfig::SimpleConfig);
+				const_cast<WorksheetElement*>(elem)->loadThemeConfig(config);
+			} else {
+				KConfig config;
+				const_cast<WorksheetElement*>(elem)->loadThemeConfig(config);
+			}
+			const_cast<WorksheetElement*>(elem)->setThemeInitialized(true);
 		}
 	}
 }
@@ -2848,7 +2854,7 @@ void CartesianPlot::childAboutToBeAdded(const AbstractAspect* /*parent*/, const 
 	auto* firstXAxis = horizontalAxis();
 	if (firstXAxis) {
 		firstXAxis->title()->setText(QString());
-		firstXAxis->majorGridLine()->setStyle(Qt::NoPen);
+		firstXAxis->majorGridLine()->setStyle(Line::Style::NoPen);
 		firstXAxis->setMajorTicksStartType(Axis::TicksStartType::Offset);
 		firstXAxis->setMajorTickStartOffset(0.5);
 		firstXAxis->setMajorTicksType(Axis::TicksType::Spacing);
@@ -6137,6 +6143,8 @@ const QList<QColor>& CartesianPlot::plotColors() const {
 
 const QColor CartesianPlot::plotColor(int index) const {
 	Q_D(const CartesianPlot);
+	if (d->plotColors.isEmpty())
+		return Qt::black; // fallback when no color map selected
 	const int i = index % d->plotColors.count();
 	return d->plotColors.at(i);
 }

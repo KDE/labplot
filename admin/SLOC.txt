@@ -6,6 +6,35 @@ SLOCCount comes with ABSOLUTELY NO WARRANTY, and you are welcome to
 redistribute it under certain conditions as specified by the GNU GPL license;
 see the documentation for details.
 
+-----3.0-----
+SLOC    Directory       SLOC-by-Language (Sorted)
+105801  backend         cpp=97877,ansic=7670,yacc=237,python=17
+71227   frontend        cpp=71227
+56627   3rdparty        cpp=56422,python=165,sh=40
+747     tools           cpp=747
+82      Plugins         cpp=82
+20      top_dir         sh=20
+0       doc             (none)
+
+
+Totals grouped by language (dominant language first):
+cpp:         226355 (96.53%)
+ansic:         7670 (3.27%)
+yacc:           237 (0.10%)
+python:         182 (0.08%)
+sh:              60 (0.03%)
+
+
+* Total Physical Source Lines of Code (SLOC)                = 234,504
+* Development Effort Estimate, Person-Years (Person-Months) = 61.62 (739.38)
+  (Basic COCOMO model, Person-Months = 2.4 * (KSLOC**1.05))
+* Schedule Estimate, Years (Months)                         = 2.56 (30.77)
+  (Basic COCOMO model, Months = 2.5 * (person-months**0.38))
+* Estimated Average Number of Developers (Effort/Schedule)  = 24.03
+* Total Estimated Cost to Develop                           = $ 8,323,374
+  (average salary = $56,286/year, overhead = 2.40).
+
+
 -----2.12-----
 SLOC    Directory       SLOC-by-Language (Sorted)
 94017   backend         cpp=87439,ansic=6324,yacc=237,python=17

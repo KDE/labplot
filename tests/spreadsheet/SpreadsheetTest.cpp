@@ -2075,7 +2075,7 @@ void SpreadsheetTest::testSearchSimple00() {
 	project.addChild(sheet);
 
 	// navigate to the (0,0) cell having the text value "A"
-	auto* view = static_cast<SpreadsheetView*>(sheet->view());
+	auto* view = sheet->view();
 	view->goToCell(0, 0);
 
 	// check the initial selection
@@ -2174,7 +2174,7 @@ void SpreadsheetTest::testSearchExtended00() {
 	project.addChild(sheet);
 
 	// navigate to the (0,0) cell having the text value "A"
-	auto* view = static_cast<SpreadsheetView*>(sheet->view());
+	auto* view = sheet->view();
 	view->goToCell(0, 0);
 
 	// check the initial selection
@@ -2259,7 +2259,7 @@ void SpreadsheetTest::testSearchExtended01() {
 	project.addChild(sheet);
 
 	// navigate to the (0,0) cell having the text value "A"
-	auto* view = static_cast<SpreadsheetView*>(sheet->view());
+	auto* view = sheet->view();
 	view->goToCell(0, 0);
 
 	// check the initial selection
@@ -2344,7 +2344,7 @@ void SpreadsheetTest::testSearchExtended02() {
 	project.addChild(sheet);
 
 	// navigate to the (1,1) cell having the numeric value "2"
-	auto* view = static_cast<SpreadsheetView*>(sheet->view());
+	auto* view = sheet->view();
 	view->goToCell(1, 1);
 
 	// check the initial selection
@@ -2429,7 +2429,7 @@ void SpreadsheetTest::testSearchExtended03() {
 	project.addChild(sheet);
 
 	// navigate to the (1,1) cell having the numeric value "2"
-	auto* view = static_cast<SpreadsheetView*>(sheet->view());
+	auto* view = sheet->view();
 	view->goToCell(1, 1);
 
 	// check the initial selection
@@ -2522,7 +2522,7 @@ void SpreadsheetTest::testSearchFindAll() {
 	searchReplaceWidget->findAll();
 
 	// checks
-	auto* view = static_cast<SpreadsheetView*>(sheet->view());
+	auto* view = sheet->view();
 	auto indexes = view->selectionModel()->selectedIndexes();
 	QCOMPARE(indexes.size(), 2);
 	QCOMPARE(indexes.at(0).row(), 1);
@@ -2544,7 +2544,7 @@ void SpreadsheetTest::testSearchReplaceNumeric() {
 	project.addChild(sheet);
 
 	// navigate to the (1,1) cell having the numeric value 2
-	auto* view = static_cast<SpreadsheetView*>(sheet->view());
+	auto* view = sheet->view();
 	view->goToCell(1, 1);
 
 	// check the initial selection
@@ -2610,7 +2610,7 @@ void SpreadsheetTest::testSearchReplaceText() {
 	project.addChild(sheet);
 
 	// navigate to the (0,0) cell having the text value "A"
-	auto* view = static_cast<SpreadsheetView*>(sheet->view());
+	auto* view = sheet->view();
 	view->goToCell(0, 0);
 
 	// check the initial selection
@@ -2907,18 +2907,10 @@ void SpreadsheetTest::testInsertColumns() {
 	QCOMPARE(model->columnCount(), 5);
 
 	// check the number of signals emitted
-	QCOMPARE(columnsAboutToBeInsertedCounter, 4); // 1 call after setColumnCount, 3 calls after undo since the signal is emitted for every columns
-	QCOMPARE(columnsInsertedCounter, 4); // same as for columnsAboutToBeInsertedCounter
-	QCOMPARE(columnsAboutToBeRemovedCounter, 3); // 3 columns removed in undo()
-	QCOMPARE(columnsRemovedCounter, 3); // same as for columnsAboutToBeRemovedCounter
-
-	// TODO: improve Spreadsheet::insertColumns() to reduce the number of emits and activate the checks below
-	/*
 	QCOMPARE(columnsAboutToBeInsertedCounter, 2); // set and redo()
 	QCOMPARE(columnsInsertedCounter, 2); // set and redo()
-	QCOMPARE(columnsRemovedCounter, 1); // undo()
 	QCOMPARE(columnsAboutToBeRemovedCounter, 1); // undo()
-	*/
+	QCOMPARE(columnsRemovedCounter, 1); // undo()
 }
 
 void SpreadsheetTest::testRemoveColumns() {
@@ -3650,7 +3642,7 @@ void SpreadsheetTest::testStatisticsSpreadsheetChildIndex() {
 	// check also the position when adding new columns via the actions in the view that also
 	// take the current selected column into account and have more logic for "append left to"
 	// and "append right to" - ensure no columns are added after the statistics spreadsheet
-	auto* view = static_cast<SpreadsheetView*>(sheet->view());
+	auto* view = sheet->view();
 
 	// insert a new column right to the last selected column, it should be placed in front of the statistics spreadsheet
 	view->selectColumn(3); // select the last 4th column
@@ -3717,7 +3709,7 @@ Vector::BLF::CanMessage2* createCANMessage(uint32_t id, uint64_t timestamp, cons
 	auto* canMessage = new Vector::BLF::CanMessage2();
 	canMessage->channel = 1;
 	canMessage->flags = 1; // TX
-	canMessage->dlc = std::min<uint8_t>(data.size(), 8);
+	canMessage->dlc = static_cast<uint8_t>(std::min(data.size(), size_t(8)));
 	canMessage->id = id;
 	canMessage->objectTimeStamp = timestamp;
 	canMessage->objectFlags = Vector::BLF::ObjectHeader::ObjectFlags::TimeOneNans;
@@ -4438,6 +4430,74 @@ void SpreadsheetTest::testStatisticsSpreadsheetSaveLoad() {
 		// Mask a row
 		col->setMasked(1, true);
 		QCOMPARE(meanCol->valueAt(0), 6.5); // (10+3)/2
+	}
+}
+
+// **********************************************************
+// ***************** Heatmap formatting *********************
+// **********************************************************
+/*!
+ * check that the color index for the heatmap formatting is properly determined for values
+ * inside, on the boundaries and outside of the intervals.
+ */
+void SpreadsheetTest::testHeatmapFormatColorIndex() {
+	Project project;
+	auto* sheet = new Spreadsheet(QStringLiteral("test"), false);
+	project.addChild(sheet);
+	auto* model = new SpreadsheetModel(sheet);
+
+	const QVector<double> values{-1., 0., 0.5, 1., 1.5, 2., 2.5, 3., 3.5, 4., 5.};
+	sheet->setColumnCount(1);
+	sheet->setRowCount(values.size());
+	auto* col = sheet->column(0);
+	col->setColumnMode(AbstractColumn::ColumnMode::Double);
+	col->replaceValues(0, values);
+
+	// 4 colors for the range [0, 4] -> intervals (-inf, 1], (1, 2], (2, 3], (3, inf)
+	AbstractColumn::HeatmapFormat format;
+	format.min = 0.;
+	format.max = 4.;
+	format.type = AbstractColumn::Formatting::Background;
+	format.colors = {Qt::red, Qt::green, Qt::blue, Qt::yellow};
+	col->setHeatmapFormat(format);
+
+	const QVector<int> expectedIndices{0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 3};
+	for (int row = 0; row < values.size(); ++row) {
+		const auto color = model->data(model->index(row, 0), Qt::BackgroundRole).value<QColor>();
+		QCOMPARE(color, format.colors.at(expectedIndices.at(row)));
+	}
+
+	// no color for the other formatting types
+	QVERIFY(!model->data(model->index(0, 0), Qt::ForegroundRole).isValid());
+}
+
+/*!
+ * check the color index for the heatmap formatting if min and max are equal (zero range).
+ */
+void SpreadsheetTest::testHeatmapFormatColorIndexEqualMinMax() {
+	Project project;
+	auto* sheet = new Spreadsheet(QStringLiteral("test"), false);
+	project.addChild(sheet);
+	auto* model = new SpreadsheetModel(sheet);
+
+	const QVector<double> values{0., 1., 2.};
+	sheet->setColumnCount(1);
+	sheet->setRowCount(values.size());
+	auto* col = sheet->column(0);
+	col->setColumnMode(AbstractColumn::ColumnMode::Double);
+	col->replaceValues(0, values);
+
+	AbstractColumn::HeatmapFormat format;
+	format.min = 1.;
+	format.max = 1.;
+	format.type = AbstractColumn::Formatting::Background;
+	format.colors = {Qt::red, Qt::green, Qt::blue};
+	col->setHeatmapFormat(format);
+
+	const QVector<int> expectedIndices{0, 0, 2};
+	for (int row = 0; row < values.size(); ++row) {
+		const auto color = model->data(model->index(row, 0), Qt::BackgroundRole).value<QColor>();
+		QCOMPARE(color, format.colors.at(expectedIndices.at(row)));
 	}
 }
 

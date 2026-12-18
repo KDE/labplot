@@ -159,25 +159,24 @@ SpreadsheetModel* Spreadsheet::model() const {
   This method may be called multiple times during the life time of an Aspect, or it might not get
   called at all. Aspects must not depend on the existence of a view for their operation.
 */
-QWidget* Spreadsheet::view() const {
+QWidget* Spreadsheet::createView() const {
 #ifndef SDK
-	if (!m_partView) {
-		Q_D(const Spreadsheet);
-		m_view = new SpreadsheetView(const_cast<Spreadsheet*>(this), d->readOnly);
-		m_partView = m_view;
-		connect(this, &Spreadsheet::viewAboutToBeDeleted, [this]() {
-			m_view = nullptr;
-		});
-	}
-	return m_partView;
+	Q_D(const Spreadsheet);
+	return new SpreadsheetView(const_cast<Spreadsheet*>(this), d->readOnly);
 #else
 	return nullptr;
 #endif
 }
 
+#ifndef SDK
+SpreadsheetView* Spreadsheet::view() const {
+	return static_cast<SpreadsheetView*>(AbstractPart::view());
+}
+#endif
+
 bool Spreadsheet::exportView() const {
 #ifndef SDK
-	return m_view->exportView();
+	return view()->exportView();
 #else
 	return true;
 #endif
@@ -185,7 +184,7 @@ bool Spreadsheet::exportView() const {
 
 bool Spreadsheet::printView() {
 #ifndef SDK
-	return m_view->printView();
+	return view()->printView();
 #else
 	return true;
 #endif
@@ -193,7 +192,7 @@ bool Spreadsheet::printView() {
 
 bool Spreadsheet::printPreview() const {
 #ifndef SDK
-	return m_view->printPreview();
+	return view()->printPreview();
 #else
 	return true;
 #endif
@@ -300,11 +299,11 @@ void Spreadsheet::updateHorizontalHeader() {
 
 		// if the header name of the first column has changed (column mode to be shown, etc.),
 		// reset the column widths and request the view to adjuste the column sizes to the  content
-		if (oldHeader != newHeader && m_view) {
+		if (oldHeader != newHeader && hasView()) {
 			const auto& columns = children<Column>();
 			for (auto col : columns)
 				col->setWidth(0);
-			m_view->resizeHeader();
+			view()->resizeHeader();
 		}
 	}
 #endif
@@ -611,25 +610,62 @@ void Spreadsheet::setColumnCount(int new_size) {
 		insertColumns(old_size, new_size - old_size);
 }
 
-class SpreadsheetSetColumnsCountCmd : public QUndoCommand {
+/*!
+ * Notifies about the insertion/removal of columns in Spreadsheet::insertColumns() and Spreadsheet::removeColumns().
+ * Used at the beginning (Stage::Begin) and at the end (Stage::End) of the macro so the signals are also emitted on undo/redo.
+ */
+class SpreadsheetColumnsChangeCmd : public QUndoCommand {
 public:
-	SpreadsheetSetColumnsCountCmd(Spreadsheet* spreadsheet, int oldCount, int newCount)
+	enum class Operation { Insert, Remove };
+	enum class Stage { Begin, End };
+
+	SpreadsheetColumnsChangeCmd(Spreadsheet* spreadsheet, Operation operation, Stage stage, int first, int last, int oldCount, int newCount)
 		: m_spreadsheet(spreadsheet)
+		, m_operation(operation)
+		, m_stage(stage)
+		, m_first(first)
+		, m_last(last)
 		, m_oldCount(oldCount)
 		, m_newCount(newCount) {
 	}
 
-	virtual void redo() override {
-		Q_EMIT m_spreadsheet->columnCountChanged(m_newCount);
+	void redo() override {
+		if (m_stage == Stage::Begin)
+			notifyAboutToChange(m_operation);
+		else
+			notifyChanged(m_operation, m_newCount);
 	}
 
-	virtual void undo() override {
-		qSwap(m_oldCount, m_newCount);
-		redo();
+	void undo() override {
+		// the commands in the macro are undone in reverse order, emit the signals for the inverse operation
+		const auto operation = (m_operation == Operation::Insert) ? Operation::Remove : Operation::Insert;
+		if (m_stage == Stage::End)
+			notifyAboutToChange(operation);
+		else
+			notifyChanged(operation, m_oldCount);
 	}
 
 private:
+	void notifyAboutToChange(Operation operation) {
+		if (operation == Operation::Insert)
+			Q_EMIT m_spreadsheet->aspectsAboutToBeInserted(m_first, m_last);
+		else
+			Q_EMIT m_spreadsheet->aspectsAboutToBeRemoved(m_first, m_last);
+	}
+
+	void notifyChanged(Operation operation, int count) {
+		if (operation == Operation::Insert)
+			Q_EMIT m_spreadsheet->aspectsInserted(m_first, m_last);
+		else
+			Q_EMIT m_spreadsheet->aspectsRemoved();
+		Q_EMIT m_spreadsheet->columnCountChanged(count);
+	}
+
 	Spreadsheet* m_spreadsheet;
+	Operation m_operation;
+	Stage m_stage;
+	int m_first;
+	int m_last;
 	int m_oldCount;
 	int m_newCount;
 };
@@ -659,14 +695,15 @@ void Spreadsheet::removeColumns(int first, int count) {
 	WAIT_CURSOR_AUTO_RESET;
 
 	const int oldCount = columnCount();
-	beginMacro(i18np("%1: remove 1 column", "%1: remove %2 columns", name(), count));
+	const int newCount = oldCount - count;
+	const int last = first + count - 1;
+	using Cmd = SpreadsheetColumnsChangeCmd;
 
-	Q_EMIT aspectsAboutToBeRemoved(first, first + count - 1);
+	beginMacro(i18np("%1: remove 1 column", "%1: remove %2 columns", name(), count));
+	exec(new Cmd(this, Cmd::Operation::Remove, Cmd::Stage::Begin, first, last, oldCount, newCount));
 	for (int i = 0; i < count; i++)
 		child<Column>(first)->remove();
-	Q_EMIT aspectsRemoved();
-
-	exec(new SpreadsheetSetColumnsCountCmd(this, oldCount, columnCount()));
+	exec(new Cmd(this, Cmd::Operation::Remove, Cmd::Stage::End, first, last, oldCount, newCount));
 	endMacro();
 }
 
@@ -676,10 +713,12 @@ void Spreadsheet::removeColumns(int first, int count) {
  * @param before The column index before which the columns are inserted.
  */
 void Spreadsheet::insertColumns(int before, int count) {
+	const int cols = columnCount();
+	if (count < 1 || before < 0 || before > cols)
+		return;
+
 	WAIT_CURSOR_AUTO_RESET;
 
-	beginMacro(i18np("%1: insert 1 column", "%1: insert %2 columns", name(), count));
-	const int cols = columnCount();
 	int rows = rowCount();
 
 	if (cols == 0) {
@@ -689,16 +728,18 @@ void Spreadsheet::insertColumns(int before, int count) {
 	}
 
 	const int last = before + count - 1;
-	Q_EMIT aspectsAboutToBeInserted(before, last);
+	const int newCount = cols + count;
+	using Cmd = SpreadsheetColumnsChangeCmd;
+
+	beginMacro(i18np("%1: insert 1 column", "%1: insert %2 columns", name(), count));
+	exec(new Cmd(this, Cmd::Operation::Insert, Cmd::Stage::Begin, before, last, cols, newCount));
 	for (int i = 0; i < count; i++) {
 		auto* new_col = new Column(QString::number(cols + i + 1), AbstractColumn::ColumnMode::Double);
 		new_col->setPlotDesignation(AbstractColumn::PlotDesignation::Y);
 		new_col->insertRows(0, rows);
 		insertChild(new_col, before + i);
 	}
-	Q_EMIT aspectsInserted(before, last);
-
-	exec(new SpreadsheetSetColumnsCountCmd(this, cols, columnCount()));
+	exec(new Cmd(this, Cmd::Operation::Insert, Cmd::Stage::End, before, last, cols, newCount));
 	endMacro();
 }
 
@@ -930,8 +971,8 @@ QMenu* Spreadsheet::createContextMenu() {
 
 void Spreadsheet::fillColumnContextMenu(QMenu* menu, Column* column) {
 #ifndef SDK
-	if (m_view)
-		m_view->fillColumnContextMenu(menu, column);
+	if (hasView())
+		view()->fillColumnContextMenu(menu, column);
 #else
 	Q_UNUSED(menu)
 	Q_UNUSED(column)
@@ -940,8 +981,8 @@ void Spreadsheet::fillColumnContextMenu(QMenu* menu, Column* column) {
 
 void Spreadsheet::fillColumnsContextMenu(QMenu* menu) {
 #ifndef SDK
-	if (m_view)
-		m_view->fillColumnsContextMenu(menu);
+	if (hasView())
+		view()->fillColumnsContextMenu(menu);
 #else
 	Q_UNUSED(menu)
 #endif
@@ -1985,8 +2026,8 @@ void Spreadsheet::finalizeImport(size_t columnOffset,
 		m_model->suppressSignals(false);
 
 #ifndef SDK
-	if (m_partView && m_view)
-		m_view->resizeHeader();
+	if (hasView())
+		view()->resizeHeader();
 #endif
 
 	// row count most probably changed after the import, notify the dock widget.
@@ -2019,12 +2060,12 @@ QString SpreadsheetPrivate::name() const {
 
 void SpreadsheetPrivate::updateCommentsHeader() {
 #ifndef SDK
-	q->m_view->showComments(q->showComments());
+	q->view()->showComments(q->showComments());
 #endif
 }
 
 void SpreadsheetPrivate::updateSparklinesHeader() {
 #ifndef SDK
-	q->m_view->showSparklines(q->showSparklines());
+	q->view()->showSparklines(q->showSparklines());
 #endif
 }

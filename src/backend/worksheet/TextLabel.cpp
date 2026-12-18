@@ -418,9 +418,37 @@ void TextLabel::setBorderShape(TextLabel::BorderShape shape) {
 
 // misc
 
-QRectF TextLabel::size() {
-	Q_D(TextLabel);
+QRectF TextLabel::size() const {
+	Q_D(const TextLabel);
 	return d->size();
+}
+
+void TextLabel::render(QPainter* painter, const QPointF& pos) const {
+	Q_D(const TextLabel);
+	if (d->textWrapper.text.isEmpty())
+		return;
+
+	painter->save();
+	painter->translate(pos);
+
+	if (d->textWrapper.mode == TextLabel::Mode::LaTeX) {
+		if (!d->teXImage.isNull()) {
+			painter->setRenderHint(QPainter::SmoothPixmapTransform);
+			const auto imageDpr = (d->teXImage.devicePixelRatio() > 0.0) ? d->teXImage.devicePixelRatio() : 1.0;
+			const auto effectiveZoom = (d->zoomFactor > 0.0) ? d->zoomFactor : 1.0;
+			qreal w = (d->teXImage.width() / imageDpr) * d->teXImageScaleFactor / effectiveZoom;
+			qreal h = (d->teXImage.height() / imageDpr) * d->teXImageScaleFactor / effectiveZoom;
+			painter->drawImage(QRectF(0, 0, w, h), d->teXImage);
+		}
+	} else {
+		if (d->m_textItem && d->m_textItem->document()) {
+			qreal s = d->m_textItem->scale();
+			painter->scale(s, s);
+			d->m_textItem->document()->drawContents(painter);
+		}
+	}
+
+	painter->restore();
 }
 
 QPointF TextLabel::findNearestGluePoint(QPointF scenePoint) {
@@ -470,7 +498,7 @@ TextLabelPrivate::TextLabelPrivate(TextLabel* owner)
  * \brief TextLabelPrivate::size
  * \return Size and position of the TextLabel in scene coords
  */
-QRectF TextLabelPrivate::size() {
+QRectF TextLabelPrivate::size() const {
 	double w, h;
 	if (textWrapper.mode == TextLabel::Mode::LaTeX) {
 		// image size is in pixel, convert to scene units

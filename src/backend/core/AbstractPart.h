@@ -28,8 +28,8 @@ public:
 	AbstractPart(const QString& name, AspectType type);
 	~AbstractPart() override;
 
-	virtual QWidget* view() const = 0;
-	bool viewCreated() const;
+	QWidget* view() const;
+	bool hasView() const;
 	void deleteView() const;
 #ifndef SDK
 	virtual ContentDockWidget* dockWidget() const;
@@ -57,6 +57,8 @@ private:
 	bool m_suppressDeletion{false};
 
 protected:
+	virtual QWidget* createView() const = 0;
+
 	mutable QWidget* m_partView{nullptr};
 
 Q_SIGNALS:

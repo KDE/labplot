@@ -51,7 +51,7 @@ public:
 	void updateText();
 	void updateTeXImage();
 	void updateBorder();
-	QRectF size();
+	QRectF size() const;
 	QPointF findNearestGluePoint(QPointF scenePoint);
 	TextLabel::GluePoint gluePointAt(int index);
 

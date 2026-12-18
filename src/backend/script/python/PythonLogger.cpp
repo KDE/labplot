@@ -7,10 +7,12 @@
 	SPDX-License-Identifier: GPL-2.0-or-later
 */
 
+// Python.h must come first to avoid _POSIX_C_SOURCE redefinition warnings
+#include "PythonScriptRuntime.h"
+
 #include <backend/lib/macros.h>
 
 #include "PythonLogger.h"
-#include "PythonScriptRuntime.h"
 
 PythonLogger::PythonLogger(PythonScriptRuntime* pythonScript, bool isStdErr)
 	: m_pythonScript(pythonScript)

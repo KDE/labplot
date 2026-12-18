@@ -15,6 +15,17 @@
 
 #include <KLocalizedString>
 
+void MatioFilterTest::testPreview() {
+	MatioFilter filter;
+	const QString& fileName = QFINDTESTDATA(QLatin1String("data/testdouble_4.2c_SOL2.mat"));
+
+	filter.parse(fileName); // parse first, read variable after this - this is the workflow in the import dialog
+	filter.setCurrentVarName(QLatin1String("testdouble"));
+
+	auto preview = filter.readCurrentVar(fileName, nullptr /* dataSource */, AbstractFileFilter::ImportMode::Replace, 10);
+	QVERIFY(!preview.isEmpty());
+}
+
 void MatioFilterTest::testImportDouble() {
 	Spreadsheet spreadsheet(QStringLiteral("test"), false);
 	MatioFilter filter;

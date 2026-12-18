@@ -56,6 +56,7 @@ private Q_SLOTS:
 	void numericSpacing();
 	void numericSpacingOffsetNonZero();
 	void numericSpacingStartValueNonZero();
+	void numericSpacingLastTickAtRangeEnd();
 
 	void customColumnNumeric();
 	void customColumnNumericMaxValues();
@@ -69,6 +70,8 @@ private Q_SLOTS:
 	void autoScaleLog102Vertical();
 
 	void autoDataRangeUpdate();
+
+	void scaleOffsetText();
 };
 
 #endif // AXISTEST_H

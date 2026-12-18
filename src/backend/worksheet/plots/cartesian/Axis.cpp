@@ -195,6 +195,12 @@ void Axis::init(Orientation orientation, bool loading) {
 		d->retransformRange();
 	});
 
+	// hide gridItem when axis is removed (but kept on undo stack)
+	connect(this, &AbstractAspect::aspectAboutToBeRemoved, this, [this]() {
+		Q_D(Axis);
+		d->gridItem->setVisible(false);
+	});
+
 	if (loading)
 		return;
 
@@ -344,8 +350,8 @@ QMenu* Axis::createContextMenu() {
 	menu->insertMenu(visibilityAction, orientationMenu);
 
 	// Line styles
-	GuiTools::updatePenStyles(lineStyleMenu, lineStyleActionGroup, d->line->pen().color());
-	GuiTools::selectPenStyleAction(lineStyleActionGroup, d->line->pen().style());
+	GuiTools::updateLineStyles(lineStyleMenu, lineStyleActionGroup, d->line->pen().color());
+	GuiTools::selectLineStyleAction(lineStyleActionGroup, d->line->style());
 
 	GuiTools::selectColorAction(lineColorActionGroup, d->line->pen().color());
 
@@ -390,6 +396,11 @@ void Axis::setZValue(qreal) {
 	d->setZValue(std::numeric_limits<double>::max());
 	d->gridItem->setParentItem(d->parentItem());
 	d->gridItem->setZValue(0);
+}
+
+void Axis::setGridVisible(bool on) {
+	Q_D(Axis);
+	d->gridItem->setVisible(on);
 }
 
 void Axis::retransform() {
@@ -1080,7 +1091,7 @@ void Axis::orientationChangedSlot(QAction* action) {
 
 void Axis::lineStyleChanged(QAction* action) {
 	Q_D(const Axis);
-	d->line->setStyle(GuiTools::penStyleFromAction(lineStyleActionGroup, action));
+	d->line->setStyle(GuiTools::lineStyleFromAction(lineStyleActionGroup, action));
 }
 
 void Axis::lineColorChanged(QAction* action) {
@@ -1852,6 +1863,11 @@ void AxisPrivate::retransformTicks() {
 			nextMajorTickPos = nextMajorTickPosDateTime.toMSecsSinceEpoch();
 		}
 
+		// because of rounding errors, the position of a tick that is supposed to be at the end of the range
+		// can slightly exceed it (e.g. 0.1 * 7 > 0.7). use the end of the range for it to not lose this tick.
+		if (!dateTimeSpacing && std::abs(majorTickPos - end) < 1.e-6 * std::abs(nextMajorTickPos - majorTickPos))
+			majorTickPos = end;
+
 		// finish here when out of range
 		if (iMajor > maxNumberMajorTicks)
 			break;
@@ -2088,6 +2104,39 @@ void AxisPrivate::retransformTicks() {
 
 	// tick positions where changed -> update the position of the tick labels and grid lines
 	retransformTickLabelStrings();
+
+	// Reduce font size if tick labels actually overlap (only for auto tick number)
+	if (majorTicksAutoNumber && majorTicksType == Axis::TicksType::TotalNumber && labelsPosition != Axis::LabelsPosition::NoLabels
+		&& tickLabelStrings.size() > 2) {
+		const QRectF dataRect = plot()->dataRect();
+		if (dataRect.isValid() && dataRect.width() > 0 && dataRect.height() > 0) {
+			const double axisLength = (orientation == Axis::Orientation::Horizontal) ? dataRect.width() : dataRect.height();
+			const double availablePerTick = axisLength / (tickLabelStrings.size() - 1);
+
+			// Find the widest label - use QTextDocument for HTML labels (scientific notation uses <sup>)
+			QTextDocument td;
+			td.setDefaultFont(labelsFont);
+			double maxLabelWidth = 0;
+			for (const auto& label : std::as_const(tickLabelStrings)) {
+				td.setHtml(label);
+				const double w = td.idealWidth();
+				if (w > maxLabelWidth)
+					maxLabelWidth = w;
+			}
+
+			// If labels are too close (less than 30% gap), reduce font size (minimum 70% of original)
+			const double desiredSpacing = maxLabelWidth * 1.3; // want 30% gap between labels
+			if (desiredSpacing > availablePerTick) {
+				const double scaleFactor = std::max(0.7, availablePerTick / desiredSpacing);
+				QFont reducedFont = labelsFont;
+				reducedFont.setPointSizeF(labelsFont.pointSizeF() * scaleFactor);
+				labelsFont = reducedFont;
+				// Regenerate label positions with new font (no signal - internal adjustment)
+				retransformTickLabelStrings();
+			}
+		}
+	}
+
 	retransformMajorGrid();
 	retransformMinorGrid();
 }
@@ -2963,13 +3012,24 @@ void AxisPrivate::recalcShapeAndBoundingRect() {
 			QRectF rect = linePath.boundingRect();
 			qreal offsetX = titleOffsetX, offsetY = titleOffsetY;
 
+			// account for outward ticks when labels are also out (title on same side as out ticks)
+			qreal ticksOutLength = 0;
+			if (labelsPosition == Axis::LabelsPosition::Out) {
+				if (majorTicksDirection & Axis::ticksOut)
+					ticksOutLength = majorTicksLength;
+				if ((minorTicksDirection & Axis::ticksOut) && minorTicksLength > ticksOutLength)
+					ticksOutLength = minorTicksLength;
+			}
+
 			if (orientation == Axis::Orientation::Horizontal) {
 				offsetY -= titleRect.height() * title->scale() / 2.;
+				offsetY -= ticksOutLength;
 				if (labelsPosition == Axis::LabelsPosition::Out)
 					offsetY -= labelsOffset + tickLabelsPath.boundingRect().height();
 				title->setPositionScene(QPointF((rect.topLeft().x() + rect.topRight().x()) / 2. + titleOffsetX, rect.bottomLeft().y() - offsetY));
 			} else {
 				offsetX -= titleRect.height() * title->scale() / 2.;
+				offsetX -= ticksOutLength;
 				if (labelsPosition == Axis::LabelsPosition::Out)
 					offsetX -= labelsOffset + tickLabelsPath.boundingRect().width();
 				title->setPositionScene(QPointF(rect.topLeft().x() + offsetX, (rect.topLeft().y() + rect.bottomLeft().y()) / 2. - titleOffsetY));
@@ -3150,15 +3210,7 @@ void AxisPrivate::paint(QPainter* painter, const QStyleOptionGraphicsItem* /*opt
 
 		// scale + offset label
 		if (showScaleOffset && tickLabelPoints.size() > 0) {
-			QString text;
-			const auto numberLocale = QLocale();
-			if (scalingFactor != 1)
-				text += UTF8_QSTRING("×") + numberToString(1. / scalingFactor, numberLocale);
-			if (zeroOffset != 0) {
-				if (zeroOffset < 0)
-					text += QLatin1String("+");
-				text += numberToString(-zeroOffset, numberLocale);
-			}
+			const QString text = scaleOffsetText();
 
 			// used to determinde direction (up/down, left/right)
 			const qreal middleX = plot()->range(Dimension::X, cs->index(Dimension::X)).center();
@@ -3251,6 +3303,23 @@ void AxisPrivate::mouseReleaseEvent(QGraphicsSceneMouseEvent* event) {
 	setCursor(Qt::ArrowCursor);
 	m_panningStarted = false;
 	QGraphicsItem::mouseReleaseEvent(event);
+}
+
+/*!
+ * returns the text of the label showing the scaling factor and the zero offset
+ * which were applied to the values of the tick labels.
+ */
+QString AxisPrivate::scaleOffsetText() const {
+	QString text;
+	const auto numberLocale = QLocale();
+	if (scalingFactor != 1)
+		text += UTF8_QSTRING("×") + numberToString(1. / scalingFactor, numberLocale, 'g', 6);
+	if (zeroOffset != 0) {
+		if (zeroOffset < 0)
+			text += QLatin1String("+");
+		text += numberToString(-zeroOffset, numberLocale, 'g', 6);
+	}
+	return text;
 }
 
 QString AxisPrivate::createScientificRepresentation(const QString& mantissa, const QString& exponent) {
@@ -3559,14 +3628,14 @@ void Axis::loadThemeConfig(const KConfig& config) {
 	const auto* plot = static_cast<const CartesianPlot*>(parentAspect());
 	if (firstAxis && plot->theme() == QLatin1String("Tufte")) {
 		setRangeType(RangeType::AutoData);
-		d->line->setStyle(Qt::SolidLine);
+		d->line->setStyle(Line::Style::SolidLine);
 	} else {
 		// switch back to "Auto" range type when "AutoData" was selected (either because of Tufte or manually selected),
 		// don't do anything if "Custom" is selected
 		if (rangeType() == RangeType::AutoData)
 			setRangeType(RangeType::Auto);
 
-		d->line->setStyle((Qt::PenStyle)group.readEntry(QStringLiteral("LineStyle"), (int)Qt::SolidLine));
+		d->line->setStyle(static_cast<Line::Style>(group.readEntry(QStringLiteral("LineStyle"), static_cast<int>(Line::Style::SolidLine))));
 	}
 
 	// Title
@@ -3575,9 +3644,9 @@ void Axis::loadThemeConfig(const KConfig& config) {
 
 	// Major grid
 	if (firstAxis)
-		d->majorGridLine->setStyle((Qt::PenStyle)group.readEntry(QStringLiteral("MajorGridStyle"), (int)Qt::SolidLine));
+		d->majorGridLine->setStyle(static_cast<Line::Style>(group.readEntry(QStringLiteral("MajorGridStyle"), static_cast<int>(Line::Style::SolidLine))));
 	else
-		d->majorGridLine->setStyle(Qt::NoPen);
+		d->majorGridLine->setStyle(Line::Style::NoPen);
 
 	d->majorGridLine->setColor(group.readEntry(QStringLiteral("MajorGridColor"), QColor(Qt::gray)));
 	d->majorGridLine->setWidth(group.readEntry(QStringLiteral("MajorGridWidth"), 0.0));
@@ -3590,9 +3659,9 @@ void Axis::loadThemeConfig(const KConfig& config) {
 
 	// Minor grid
 	if (firstAxis)
-		d->minorGridLine->setStyle((Qt::PenStyle)group.readEntry(QStringLiteral("MinorGridStyle"), (int)Qt::DotLine));
+		d->minorGridLine->setStyle(static_cast<Line::Style>(group.readEntry(QStringLiteral("MinorGridStyle"), static_cast<int>(Line::Style::DotLine))));
 	else
-		d->minorGridLine->setStyle(Qt::NoPen);
+		d->minorGridLine->setStyle(Line::Style::NoPen);
 
 	d->minorGridLine->setColor(group.readEntry(QStringLiteral("MinorGridColor"), QColor(Qt::gray)));
 	d->minorGridLine->setWidth(group.readEntry(QStringLiteral("MinorGridWidth"), 0.0));

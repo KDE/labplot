@@ -50,6 +50,7 @@ public:
 	void setGeometryAvailable(bool);
 	void setFixedLabelMode(bool);
 	void setBorderAvailable(bool);
+	void setVisibleAvailable(bool);
 
 private:
 	Ui::LabelWidget ui;
@@ -59,6 +60,8 @@ private:
 	QMenu* m_dateTimeMenu;
 	bool m_initializing{false};
 	bool m_teXEnabled{false};
+	bool m_visibleAvailable{true};
+	bool m_geometryAvailable{true};
 	BaseDock::Units m_units{BaseDock::Units::Metric};
 	Worksheet::Unit m_worksheetUnit{Worksheet::Unit::Centimeter};
 #ifdef HAVE_KF_SYNTAX_HIGHLIGHTING

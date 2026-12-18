@@ -4,7 +4,7 @@
 	Description          : dialog to load user-defined plot definitions
 	--------------------------------------------------------------------
 	SPDX-FileCopyrightText: 2022 Martin Marmsoler <martin.marmsoler@gmail.com>
-	SPDX-FileCopyrightText: 2022 Alexander Semke <alexander.semke@web.de>
+	SPDX-FileCopyrightText: 2022-2026 Alexander Semke <alexander.semke@web.de>
 	SPDX-License-Identifier: GPL-2.0-or-later
 */
 
@@ -14,10 +14,11 @@
 #include <QAbstractListModel>
 #include <QDialog>
 
-class Project;
 class Worksheet;
 class TemplateListModel;
 class CartesianPlot;
+class KUrlComboBox;
+class KMessageWidget;
 
 namespace Ui {
 class PlotTemplateDialog;
@@ -35,27 +36,34 @@ public:
 	void showPreview();
 	static const QString format;
 	static QString defaultTemplateInstallPath();
-	static CartesianPlot* loadTemplate(const QString& templatePath, QString* errorMessage = nullptr);
+	static CartesianPlot* loadTemplate(const QString& templatePath, QString* errorMessage = nullptr, QByteArray* thumbnailData = nullptr);
 	CartesianPlot* generatePlot();
+
+protected:
+	bool eventFilter(QObject*, QEvent*) override;
 
 private:
 	void chooseTemplateSearchPath();
 	void listViewTemplateChanged(const QModelIndex& current, const QModelIndex& previous);
 	void changePreviewSource(int row);
 	void customTemplatePathChanged(const QString&);
+	void updateThumbnail();
 
 private:
 	Ui::PlotTemplateDialog* ui;
-	Project* m_project; // TODO: use smart pointer!
-	Worksheet* m_worksheet;
-	QWidget* m_worksheetView;
+	Worksheet* m_worksheet{nullptr};
+	QWidget* m_worksheetView{nullptr};
+	KUrlComboBox* m_cbCustomFolder;
+	KMessageWidget* m_messageWidget{nullptr};
 	TemplateListModel* mTemplateListModelDefault;
 	TemplateListModel* mTemplateListModelCustom;
+	QByteArray m_thumbnailData;
 	bool mLoading{false};
 };
 
 class TemplateListModel : public QAbstractListModel {
 public:
+	explicit TemplateListModel(QObject* parent = nullptr);
 	explicit TemplateListModel(const QString& searchPath, QObject* parent = nullptr);
 	void setSearchPath(const QString& searchPath);
 	virtual QVariant data(const QModelIndex& index, int role = Qt::DisplayRole) const override;

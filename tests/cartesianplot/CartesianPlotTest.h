@@ -74,5 +74,14 @@ private Q_SLOTS:
 
 	// legend
 	void legendSingleInstance();
+	void legendCustomPlotText();
+
+	// PlotDataDialog with error columns
+	void testPlotDataWithErrorColumns();
+	void testPlotDataWithAsymmetricErrors();
+	void testPlotDataWithMinusOnlyError();
+	void testPlotDataWithPrecedingMinusPlusErrors();
+	void testPlotDataWithMultipleYErrors();
+	void testPlotDataErrorColumnsExcluded();
 };
 #endif

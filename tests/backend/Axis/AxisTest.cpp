@@ -1780,6 +1780,90 @@ void AxisTest::numericSpacingStartValueNonZero() {
 }
 
 /*!
+ * \brief AxisTest::numericSpacingLastTickAtRangeEnd
+ * The position of the last tick is calculated as start + n * spacing which can be slightly bigger
+ * than the end of the range because of rounding errors (e.g. 7 * 0.1 > 0.7).
+ * The tick at the end of the range must be shown nevertheless (#1090).
+ */
+void AxisTest::numericSpacingLastTickAtRangeEnd() {
+	QLocale::setDefault(QLocale::C); // use . as decimal separator
+	Project project;
+	auto* ws = new Worksheet(QStringLiteral("worksheet"));
+	QVERIFY(ws != nullptr);
+	project.addChild(ws);
+
+	Spreadsheet* spreadsheetData = new Spreadsheet(QStringLiteral("data"), false);
+	spreadsheetData->setColumnCount(2);
+	spreadsheetData->setRowCount(3);
+	project.addChild(spreadsheetData);
+
+	auto* xCol = spreadsheetData->column(0);
+	xCol->setColumnMode(AbstractColumn::ColumnMode::Double);
+	xCol->replaceValues(-1, QVector<double>({0., 0.35, 0.7}));
+
+	auto* yCol = spreadsheetData->column(1);
+	yCol->replaceValues(-1, QVector<double>({0., 0.3, 0.6}));
+
+	auto* p = new CartesianPlot(QStringLiteral("plot"));
+	p->setType(CartesianPlot::Type::TwoAxes); // Otherwise no axes are created
+	p->setNiceExtend(false);
+	QVERIFY(p != nullptr);
+	ws->addChild(p);
+
+	auto* curve = new XYCurve(QStringLiteral("xy-curve"));
+	curve->setXColumn(xCol);
+	curve->setYColumn(yCol);
+	p->addChild(curve);
+
+	auto axes = p->children<Axis>();
+	QCOMPARE(axes.count(), 2);
+	QCOMPARE(axes.at(0)->name(), QStringLiteral("x"));
+	QCOMPARE(axes.at(1)->name(), QStringLiteral("y"));
+
+	// horizontal axis
+	auto* xAxis = static_cast<Axis*>(axes.at(0));
+	QCOMPARE(xAxis->range().start(), 0.);
+	QCOMPARE(xAxis->range().end(), 0.7);
+	xAxis->setMajorTicksSpacing(0.1);
+	xAxis->setMajorTicksType(Axis::TicksType::Spacing);
+	QCOMPARE(xAxis->majorTicksStartType(), Axis::TicksStartType::Offset);
+	QCOMPARE(xAxis->majorTickStartOffset(), 0.);
+
+	{
+		QStringList expectedStrings{
+			QStringLiteral("0.0"),
+			QStringLiteral("0.1"),
+			QStringLiteral("0.2"),
+			QStringLiteral("0.3"),
+			QStringLiteral("0.4"),
+			QStringLiteral("0.5"),
+			QStringLiteral("0.6"),
+			QStringLiteral("0.7"),
+		};
+		COMPARE_STRING_VECTORS(xAxis->tickLabelStrings(), expectedStrings);
+	}
+
+	// vertical axis
+	auto* yAxis = static_cast<Axis*>(axes.at(1));
+	QCOMPARE(yAxis->range().start(), 0.);
+	QCOMPARE(yAxis->range().end(), 0.6);
+	yAxis->setMajorTicksSpacing(0.2);
+	yAxis->setMajorTicksType(Axis::TicksType::Spacing);
+	QCOMPARE(yAxis->majorTicksStartType(), Axis::TicksStartType::Offset);
+	QCOMPARE(yAxis->majorTickStartOffset(), 0.);
+
+	{
+		QStringList expectedStrings{
+			QStringLiteral("0.0"),
+			QStringLiteral("0.2"),
+			QStringLiteral("0.4"),
+			QStringLiteral("0.6"),
+		};
+		COMPARE_STRING_VECTORS(yAxis->tickLabelStrings(), expectedStrings);
+	}
+}
+
+/*!
  * \brief AxisTest::customColumnNumeric
  * Test setting a custom column as major tick once with the custom column values and
  * once with another column as ticks label
@@ -2600,6 +2684,46 @@ void AxisTest::autoDataRangeUpdate() {
 	// Custom range should remain unchanged
 	VALUES_EQUAL(yAxis->range().start(), 0.0);
 	VALUES_EQUAL(yAxis->range().end(), 10.0);
+}
+
+/*!
+ * scaling factors > 1 and fractional zero offsets must be shown correctly
+ * in the scale and offset label and not be truncated to integers (#1159)
+ */
+void AxisTest::scaleOffsetText() {
+	QLocale::setDefault(QLocale::C); // . as decimal separator
+	Project project;
+	auto* ws = new Worksheet(QStringLiteral("worksheet"));
+	project.addChild(ws);
+
+	auto* p = new CartesianPlot(QStringLiteral("plot"));
+	p->setType(CartesianPlot::Type::TwoAxes); // Otherwise no axis are created
+	ws->addChild(p);
+
+	const auto& axes = p->children<Axis>();
+	QCOMPARE(axes.count(), 2);
+	auto* axis = axes.at(1);
+	const auto* d = axis->d_func();
+
+	// no scaling and no offset
+	QCOMPARE(d->scaleOffsetText(), QString());
+
+	axis->setScalingFactor(1e6);
+	QCOMPARE(d->scaleOffsetText(), QStringLiteral("×1e-06"));
+
+	axis->setScalingFactor(0.001);
+	QCOMPARE(d->scaleOffsetText(), QStringLiteral("×1000"));
+
+	axis->setScalingFactor(4.);
+	QCOMPARE(d->scaleOffsetText(), QStringLiteral("×0.25"));
+
+	axis->setScalingFactor(1.);
+	axis->setZeroOffset(-0.5);
+	QCOMPARE(d->scaleOffsetText(), QStringLiteral("+0.5"));
+
+	axis->setScalingFactor(1e6);
+	axis->setZeroOffset(2.5);
+	QCOMPARE(d->scaleOffsetText(), QStringLiteral("×1e-06") + QString::fromUtf8("−") + QStringLiteral("2.5"));
 }
 
 QTEST_MAIN(AxisTest)

@@ -153,6 +153,10 @@ private Q_SLOTS:
 
 	void testNaming();
 
+	// heatmap formatting
+	void testHeatmapFormatColorIndex();
+	void testHeatmapFormatColorIndexEqualMinMax();
+
 private:
 	Spreadsheet* createSearchReplaceSpreadsheet();
 };

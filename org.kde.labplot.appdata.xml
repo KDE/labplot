@@ -58,6 +58,7 @@
   <summary xml:lang="de">Daten visualisieren and analysieren</summary>
   <summary xml:lang="es">Visualizar y analizar datos</summary>
   <summary xml:lang="eu">Datuak irudikatu eta analizatu</summary>
+  <summary xml:lang="fi">Visualisoi ja analysoi dataa</summary>
   <summary xml:lang="fr">Analyser et afficher des données</summary>
   <summary xml:lang="ga">Sonraí a shamhlú agus a anailísiú</summary>
   <summary xml:lang="gl">Ver e analizar datos</summary>
@@ -565,6 +566,7 @@
   </provides>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="3.0.0" date="2026-12-10"/>
     <release version="2.12.1" date="2025-08-15"/>
     <release version="2.12.0" date="2025-04-25"/>
     <release version="2.11.1" date="2024-07-16"/>

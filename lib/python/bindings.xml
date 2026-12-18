@@ -504,12 +504,13 @@
     <rejection class="Line" field-name="*"/>
     <rejection class="Line" function-name="*"/>
     <object-type name="Line" disable-wrapper="yes">
+        <enum-type name="Style"/>
         <declare-function signature="histogramLineType()const" return-type="Histogram::LineType"/>
         <declare-function signature="setHistogramLineType(Histogram::LineType)" return-type="void"/>
         <declare-function signature="dropLineType()const" return-type="XYCurve::DropLineType"/>
         <declare-function signature="setDropLineType(XYCurve::DropLineType)" return-type="void"/>
-        <declare-function signature="style()const" return-type="Qt::PenStyle"/>
-        <declare-function signature="setStyle(Qt::PenStyle)" return-type="void"/>
+        <declare-function signature="style()const" return-type="Line::Style"/>
+        <declare-function signature="setStyle(Line::Style)" return-type="void"/>
         <declare-function signature="color()const" return-type="QColor"/>
         <declare-function signature="setColor(const QColor&amp;)" return-type="void"/>
         <declare-function signature="width()const" return-type="double"/>
@@ -1463,7 +1464,12 @@
         <declare-function signature="theme()const" return-type="QString"/>
         <declare-function signature="setTheme(const QString&amp;)" return-type="void"/>
         <?if !scripting ?>
-        <declare-function signature="view()const" return-type="QWidget*"/>
+        <add-function signature="view()const" return-type="QWidget*" access="public" static="no" classmethod="no">
+            <inject-code class="target" position="beginning">
+                QWidget* result = %CPPSELF-&gt;AbstractPart::view();
+                return %CONVERTTOPYTHON[QWidget*](result);
+            </inject-code>
+        </add-function>
         <?endif?>
     </object-type>
 

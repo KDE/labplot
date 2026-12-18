@@ -135,6 +135,7 @@ set(GUI_SOURCES
     ${FRONTEND_DIR}/spreadsheet/FormattingHeatmapDialog.cpp
     ${FRONTEND_DIR}/spreadsheet/GoToDialog.cpp
     ${FRONTEND_DIR}/spreadsheet/RandomValuesDialog.cpp
+    ${FRONTEND_DIR}/spreadsheet/ReplicateValuesDialog.cpp
     ${FRONTEND_DIR}/spreadsheet/RescaleDialog.cpp
     ${FRONTEND_DIR}/spreadsheet/SampleValuesDialog.cpp
     ${FRONTEND_DIR}/spreadsheet/SearchReplaceWidget.cpp
@@ -191,6 +192,7 @@ set(GUI_SOURCES
 if(ENABLE_SCRIPTING)
     list(APPEND GUI_SOURCES
         ${FRONTEND_DIR}/dockwidgets/ScriptDock.cpp
+        ${FRONTEND_DIR}/script/FloatingToolBar.cpp
         ${FRONTEND_DIR}/script/ScriptEditor.cpp
         ${FRONTEND_DIR}/script/ScriptCompletionModel.cpp
         ${FRONTEND_DIR}/SettingsEditorPage.cpp
@@ -316,6 +318,7 @@ set(UI_SOURCES
     ${FRONTEND_DIR}/ui/spreadsheet/formattingheatmapwidget.ui
     ${FRONTEND_DIR}/ui/spreadsheet/functionvalueswidget.ui
     ${FRONTEND_DIR}/ui/spreadsheet/randomvalueswidget.ui
+    ${FRONTEND_DIR}/ui/spreadsheet/replicatevalueswidget.ui
     ${FRONTEND_DIR}/ui/spreadsheet/rescalewidget.ui
     ${FRONTEND_DIR}/ui/spreadsheet/samplevalueswidget.ui
     ${FRONTEND_DIR}/ui/spreadsheet/searchwidget.ui
@@ -653,6 +656,11 @@ set_target_properties(labplotbackendlib PROPERTIES POSITION_INDEPENDENT_CODE ON)
 add_library(labplotlib STATIC ${LABPLOT_SRCS} ${CANTOR_SOURCES} ${DATASOURCES_SOURCES} ${FRONTEND_SOURCES} ${TOOLS_SOURCES} ${QTMOC_HDRS})
 set_target_properties(labplotlib PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
+# Pass HAVE_SCRIPTING to moc so #ifdef guards work in Q_OBJECT classes
+if(ENABLE_SCRIPTING)
+    set_target_properties(labplotlib PROPERTIES AUTOMOC_MOC_OPTIONS "-DHAVE_SCRIPTING")
+endif()
+
 # Propagate include path to all OBJECT libs so AUTOMOC and compilation find NumberSpinBox.h, etc.
 foreach(_labplot_obj labplot_core_obj labplot_data_obj labplot_worksheet_obj labplot_datasources_obj)
     target_include_directories(${_labplot_obj} PRIVATE ${FRONTEND_DIR}/widgets)
@@ -763,10 +771,12 @@ target_link_libraries(labplotbackendlib
 if(Arrow_FOUND AND Parquet_FOUND)
     target_link_libraries(labplotbackendlib Arrow::arrow_shared Parquet::parquet_shared)
     # Suppress -Wundef for Arrow/Parquet headers which use #if _WIN32 instead of #ifdef
-    set_source_files_properties(
-        ${CMAKE_CURRENT_SOURCE_DIR}/backend/datasources/filters/ParquetFilter.cpp
-        PROPERTIES COMPILE_OPTIONS "-Wno-undef"
-    )
+    if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+        set_source_files_properties(
+            ${CMAKE_CURRENT_SOURCE_DIR}/backend/datasources/filters/ParquetFilter.cpp
+            PROPERTIES COMPILE_OPTIONS "-Wno-undef"
+        )
+    endif()
 endif()
 
 if(ENABLE_SCRIPTING)
@@ -782,7 +792,7 @@ if(ENABLE_PYTHON_SCRIPTING)
 target_link_libraries(labplot_core_obj PRIVATE ${python_scripting_link_libraries})
 target_include_directories(labplot_core_obj PRIVATE ${python_scripting_includes})
 target_link_libraries(labplotbackendlib ${python_scripting_link_libraries})
-# SettingsScriptingPage.cpp uses Python C-API directly (Py_IsInitialized, etc.)
+# SettingsScriptingPage.cpp uses Python C-API directly (Py_IsInitialized, Py_GetPrefix, etc.)
 set_property(SOURCE ${FRONTEND_DIR}/SettingsScriptingPage.cpp APPEND PROPERTY
     INCLUDE_DIRECTORIES $<TARGET_PROPERTY:Python3::Python,INTERFACE_INCLUDE_DIRECTORIES>)
 endif()

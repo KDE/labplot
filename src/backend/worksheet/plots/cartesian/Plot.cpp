@@ -12,6 +12,7 @@
 #include "backend/lib/commandtemplates.h"
 #include "backend/lib/trace.h"
 #include "backend/worksheet/Background.h"
+#include "backend/worksheet/TextLabel.h"
 
 #include <QGraphicsSceneContextMenuEvent>
 #include <QMenu>
@@ -86,9 +87,33 @@
 Plot::Plot(const QString& name, PlotPrivate* dd, AspectType type)
 	: WorksheetElement(name, dd, type)
 	, d_ptr(dd) {
+	Q_D(Plot);
+	d->legendText = new TextLabel(name + QLatin1String(" - ") + i18n("Legend"), TextLabel::Type::PlotLegendTitle);
+	d->legendText->setBorderShape(TextLabel::BorderShape::NoBorder);
+	addChild(d->legendText);
+	d->legendText->setHidden(true);
+	d->legendText->graphicsItem()->setFlag(QGraphicsItem::ItemIsMovable, false);
+	d->legendText->graphicsItem()->setFlag(QGraphicsItem::ItemIsFocusable, false);
+	d->legendText->graphicsItem()->setAcceptHoverEvents(false);
+	connect(d->legendText, &TextLabel::changed, this, &Plot::appearanceChanged);
 }
 
 Plot::~Plot() = default;
+
+TextLabel* Plot::legendText() const {
+	Q_D(const Plot);
+	return d->legendText;
+}
+
+void Plot::save(QXmlStreamWriter* writer) const {
+	Q_D(const Plot);
+	d->legendText->save(writer);
+}
+
+bool Plot::load(XmlStreamReader* reader, bool preview) {
+	Q_D(Plot);
+	return d->legendText->load(reader, preview);
+}
 
 /*!
  * \brief Plot::activatePlot

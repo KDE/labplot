@@ -172,14 +172,14 @@ MainWin::~MainWin() {
 void MainWin::showPresenter() {
 	const auto* w = dynamic_cast<Worksheet*>(m_currentAspect);
 	if (w) {
-		auto* view = static_cast<WorksheetView*>(w->view());
+		auto* view = w->view();
 		view->presenterMode();
 	} else {
 		// currently active object is not a worksheet but we're asked to start in the presenter mode
 		// determine the first available worksheet and show it in the presenter mode
 		auto worksheets = m_project->children<Worksheet>();
 		if (worksheets.size() > 0) {
-			auto* view = static_cast<WorksheetView*>(worksheets.constFirst()->view());
+			auto* view = worksheets.constFirst()->view();
 			view->presenterMode();
 		} else
 			QMessageBox::information(this, i18n("Presenter Mode"), i18n("No worksheets are available in the project. The presenter mode will not be started."));
@@ -202,7 +202,7 @@ void MainWin::initGUI(const QString& fileName) {
 	setupGUI();
 	m_actionsManager->init();
 
-#ifdef Q_OS_MAC
+#ifdef Q_OS_MACOS
 #ifdef HAVE_TOUCHBAR
 	// setup touchbar before GUI (otherwise actions in the toolbar are not selectable)
 	m_touchBar = new KDMacTouchBar(this);
@@ -917,6 +917,14 @@ void MainWin::openRecentProject(const QUrl& url) {
 bool MainWin::closeProject() {
 	if (m_project == nullptr)
 		return true; // nothing to close
+
+#ifdef HAVE_SCRIPTING
+	// a paused script is still executing (in a nested event loop) and accesses the project, it must be stopped first
+	if (Script::isAnyScriptDebugging()) {
+		KMessageBox::error(this, i18n("A script is being debugged. Stop the debugger before closing the project."));
+		return false;
+	}
+#endif
 
 	if (warnModified())
 		return false;
@@ -1827,7 +1835,7 @@ void MainWin::handleSettingsChanges(QList<Settings::Type> changes) {
 			// worksheet elements
 			const auto& worksheets = m_project->children<Worksheet>(AbstractAspect::ChildIndexFlag::Recursive);
 			for (const auto* worksheet : worksheets) {
-				if (worksheet->viewCreated()) {
+				if (worksheet->hasView()) {
 					const auto& elements = worksheet->children<WorksheetElement>(AbstractAspect::ChildIndexFlag::Recursive);
 					for (auto* element : elements)
 						element->updateLocale();
@@ -1837,14 +1845,14 @@ void MainWin::handleSettingsChanges(QList<Settings::Type> changes) {
 			// spreadsheets
 			const auto& spreadsheets = m_project->children<Spreadsheet>(AbstractAspect::ChildIndexFlag::Recursive);
 			for (auto* spreadsheet : spreadsheets) {
-				if (spreadsheet->viewCreated())
+				if (spreadsheet->hasView())
 					spreadsheet->updateLocale();
 			}
 
 			// matrices
 			const auto& matrices = m_project->children<Matrix>(AbstractAspect::ChildIndexFlag::Recursive);
 			for (auto* matrix : matrices) {
-				if (matrix->viewCreated())
+				if (matrix->hasView())
 					matrix->updateLocale();
 			}
 		}

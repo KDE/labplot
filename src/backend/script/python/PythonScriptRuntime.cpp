@@ -5,6 +5,7 @@
 	--------------------------------------------------------------------
 	SPDX-FileCopyrightText: 2025 Israel Galadima <izzygaladima@gmail.com>
 	SPDX-FileCopyrightText: 2026 Stefan Gerlach <stefan.gerlach@uni.kn>
+	SPDX-FileCopyrightText: 2026 Alexander Semke <alexander.semke@web.de>
 	SPDX-License-Identifier: GPL-2.0-or-later
 */
 
@@ -37,8 +38,12 @@
 
 #include <QCoreApplication>
 #include <QDir>
+#include <QFileInfo>
+#include <QPointer>
+#include <QProcess>
 
 #include <KConfigGroup>
+#include <KLocalizedString>
 
 // PyObject* handling:
 // PySys_GetObject(), PyImport_AddModule() return a borrowed reference so we create own reference with Py_INCREF() and Py_DECREF(o) when done
@@ -62,6 +67,7 @@ extern PyTypeObject** SbkpylabplotTypes;
 bool PythonScriptRuntime::ready{false};
 
 bool PythonScriptRuntime::needsRestart{false};
+QString PythonScriptRuntime::s_initializationError;
 
 // To redirect python stdout and stderr to our output in the ScriptEditor, we temporarily replace the
 // sys.stdout and sys.stderr objects in python with instances of our PythonLogger class. These variables
@@ -78,6 +84,8 @@ PythonScriptRuntime::PythonScriptRuntime(Script* script)
 PythonScriptRuntime::~PythonScriptRuntime() {
 	INFO(Q_FUNC_INFO)
 	if (Py_IsInitialized()) {
+		clearVariableHandles();
+
 		PyGILState_STATE gil = PyGILState_Ensure();
 		// allow python garbage collection
 		Py_XDECREF(m_localDict);
@@ -112,51 +120,32 @@ bool PythonScriptRuntime::init() {
 	// initialize python interpreter and pylabplot module
 	bool init = PythonScriptRuntime::initPython();
 	if (!init) {
+		m_initializationError = s_initializationError;
+		if (m_initializationError.isEmpty())
+			m_initializationError = i18n("Failed to initialize Python. Check the Python interpreter in the scripting settings.");
 		WARN("Failed to initialize python interpreter and pylabplot module")
 		// if (Py_IsInitialized()) {
 		// 	PyGILState_STATE gil = PyGILState_Ensure();
 		// 	Py_Finalize();
 		// }
-		needsRestart = true;
+		needsRestart = Py_IsInitialized();
+		if (needsRestart)
+			m_initializationError += i18n("\n\nRestart LabPlot after correcting the Python configuration.");
 		return false;
 	}
 
-	// Get sys.stdout
+	// Get sys.stdout (may be None on Windows without console)
 	if (!sysStdOut) {
 		sysStdOut = PySys_GetObject("stdout"); // borrowed reference
-		if (!sysStdOut) {
-			WARN("Failed to get sys.stdout")
-			return false;
-		}
-
-		Py_INCREF(sysStdOut); // own it
-		// DEBUG(Q_FUNC_INFO << ", sysStdOut refcnt now = " << Py_REFCNT(sysStdOut));
-
-		// auto* sysStdOutWrite = PyObject_GetAttrString(sysStdOut, "write"); // owned reference
-		/*if (!sysStdOutWrite) {
-			WARN("Failed to get sys.stdout.write")
-			Py_DECREF(sysStdOut);
-			return false;
-		}*/
+		if (sysStdOut)
+			Py_INCREF(sysStdOut); // own it
 	}
 
-	// Get sys.stderr
+	// Get sys.stderr (may be None on Windows without console)
 	if (!sysStdErr) {
 		sysStdErr = PySys_GetObject("stderr"); // borrowed reference
-		if (!sysStdErr) {
-			WARN("Failed to get sys.stderr")
-			return false;
-		}
-
-		Py_INCREF(sysStdErr); // own it
-		// DEBUG(Q_FUNC_INFO << ", sysStdErr refcnt now = " << Py_REFCNT(sysStdErr));
-
-		// auto* sysStdErrWrite = PyObject_GetAttrString(sysStdErr, "write"); // owned reference
-		/*if (!sysStdErrWrite) {
-			WARN("Failed to get sys.stderr.write")
-			Py_DECREF(sysStdErr);
-			return false;
-		}*/
+		if (sysStdErr)
+			Py_INCREF(sysStdErr); // own it
 	}
 
 	// create a fresh local context where we can execute our scripts
@@ -168,6 +157,43 @@ bool PythonScriptRuntime::init() {
 	}
 
 	return true;
+}
+
+QString PythonScriptRuntime::validateInterpreter(const QString& executable) {
+	const QFileInfo interpreter(executable);
+	const QString requiredVersion = QStringLiteral("%1.%2").arg(PY_MAJOR_VERSION).arg(PY_MINOR_VERSION);
+	if (interpreter.isSymbolicLink() && !interpreter.exists())
+		return i18n(
+			"The configured Python interpreter '%1' links to '%2', which no longer exists. "
+			"Recreate the virtual environment using Python %3, or select a valid Python %3 interpreter in the scripting settings.",
+			executable,
+			interpreter.symLinkTarget(),
+			requiredVersion);
+	if (!interpreter.isFile() || !interpreter.isExecutable())
+		return i18n("The configured Python interpreter '%1' does not exist or is not executable. Select a valid interpreter in the scripting settings.",
+					executable);
+
+	QProcess process;
+	process.start(
+		executable,
+		{QStringLiteral("-E"), QStringLiteral("-S"), QStringLiteral("-c"), QStringLiteral("import sys; print('{}.{}'.format(*sys.version_info[:2]))")});
+	if (!process.waitForFinished(5000)) {
+		const QString error = process.errorString();
+		process.kill();
+		process.waitForFinished();
+		return i18n("Could not determine the Python version of '%1': %2", executable, error);
+	}
+	if (process.exitStatus() != QProcess::NormalExit || process.exitCode() != 0)
+		return i18n("Could not determine the Python version of '%1': %2", executable, QString::fromUtf8(process.readAllStandardError()));
+
+	const QString version = QString::fromUtf8(process.readAllStandardOutput()).trimmed();
+	if (version != requiredVersion)
+		return i18n(
+			"The configured interpreter '%1' uses Python %2, but LabPlot requires Python %3. Select a compatible interpreter in the scripting settings.",
+			executable,
+			version,
+			requiredVersion);
+	return {};
 }
 
 // if this fails, set a variable to disable python until app restart
@@ -183,15 +209,48 @@ bool PythonScriptRuntime::initPython() {
 	if (Py_IsInitialized() && ready)
 		return true;
 
+	s_initializationError.clear();
+	const KConfigGroup group = Settings::group(QStringLiteral("Settings_Scripting"));
+	const QString pythonExecutable = group.readEntry(QLatin1String("PythonExecutable"), QString());
+	if (!pythonExecutable.isEmpty()) {
+		s_initializationError = validateInterpreter(pythonExecutable);
+		if (!s_initializationError.isEmpty())
+			return false;
+	}
+
 	if (PyImport_AppendInittab(moduleName, PyInit_pylabplot) == -1) {
+		s_initializationError = i18n("Failed to register the pylabplot module.");
 		WARN("Failed to add the pylabplot module to the table of built-in modules")
 		return false;
 	}
 
-	const KConfigGroup group = Settings::group(QStringLiteral("Settings_Scripting"));
+	// disable colorized output (python >= 3.13) so we don't show any ANSI color codes in the plain text widget
+	qputenv("PYTHON_COLORS", "0");
+	qputenv("NO_COLOR", "1");
+
+#ifdef Q_OS_WIN
+	// On Windows, when launched from desktop shortcut, Python can't auto-detect its home directory.
+	// Set PYTHONHOME to the application directory (bin/) which contains Lib/ and DLLs/.
+	// This must be done BEFORE Py_Initialize() or Python fails to find the encodings module.
+	// Use Py_SetPythonHome() with wide strings to handle paths with spaces/Unicode correctly.
+	if (pythonExecutable.isEmpty() && !qEnvironmentVariableIsSet("PYTHONHOME")) {
+		const QString appDir = QCoreApplication::applicationDirPath();
+		qDebug() << "PythonScriptRuntime: setting PYTHONHOME to" << appDir;
+		static wchar_t pythonHome[PATH_MAX];
+		const std::wstring wideHome = appDir.toStdWString();
+		wcsncpy(pythonHome, wideHome.c_str(), PATH_MAX - 1);
+		pythonHome[PATH_MAX - 1] = L'\0';
+		Py_SetPythonHome(pythonHome);
+
+		// Add application directory to DLL search path for PySide6/shiboken6 DLL loading.
+		// When launched from desktop shortcut, the default DLL search path may not include
+		// the application directory where Qt and Python DLLs reside.
+		SetDllDirectoryW(wideHome.c_str());
+	}
+#endif
+
 	// for a change in this config to take effect the application may need to restart, though can reinitialize python without needing restart
 	// (finalize then initialize)
-	const QString pythonExecutable = group.readEntry(QLatin1String("PythonExecutable"), QString());
 	if (!pythonExecutable.isEmpty()) {
 		// need to validate that the provided python executable exists and matches with the python shared library currently linked to
 		static wchar_t interpreterPath[PATH_MAX];
@@ -217,18 +276,23 @@ bool PythonScriptRuntime::initPython() {
 		static wchar_t sysExecutable[PATH_MAX];
 		PyObject* sysExecutableObj = PySys_GetObject("executable");
 		if (!sysExecutableObj) {
+			s_initializationError = i18n("Failed to read the embedded Python interpreter path.");
 			WARN("Failed to to load sys.executable")
 			return false;
 		}
 		Py_INCREF(sysExecutableObj); // own it
 
-		if (PyUnicode_AsWideChar(sysExecutableObj, sysExecutable, sizeof(sysExecutable)) == -1) {
+		const Py_ssize_t executableLength = PyUnicode_AsWideChar(sysExecutableObj, sysExecutable, PATH_MAX - 1);
+		if (executableLength == -1) {
+			s_initializationError = i18n("Failed to read the embedded Python interpreter path.");
 			WARN("Failed to convert sys.executable to wide string")
 			Py_DECREF(sysExecutableObj);
 			return false;
 		}
+		sysExecutable[executableLength] = L'\0';
 
 		if (wcscmp(interpreterPath, sysExecutable) != 0) {
+			s_initializationError = i18n("The embedded Python interpreter does not match the configured interpreter '%1'.", pythonExecutable);
 			WARN("Unexpected sys.executable value")
 			Py_DECREF(sysExecutableObj);
 			return false;
@@ -241,11 +305,53 @@ bool PythonScriptRuntime::initPython() {
 		Py_Initialize();
 	}
 
+	if (!Py_IsInitialized()) {
+		s_initializationError = i18n("Failed to initialize the Python interpreter.");
+		WARN("Py_Initialize() failed")
+		return false;
+	}
+
 	PySys_SetArgvEx(1, argv, 0); // this will be removed in removed in python 3.15 but there are alternatives
 
 	// need to compile and distribute our own pyside python library to ensure it links with the
 	// same qt6 linked by labplot. then distribute our compiled pyside python library
 	// and add it to sys.path
+
+#ifdef Q_OS_WIN
+	// On Windows, when launched from desktop shortcut (not from command prompt),
+	// Python doesn't inherit PATH and needs explicit sys.path setup to find the bundled
+	// stdlib (bin/Lib/) and site-packages (bin/Lib/site-packages/).
+	{
+		const QString appDir = QCoreApplication::applicationDirPath(); // .../bin
+		// Use absolutePath() not canonicalPath() - canonicalPath() returns empty if path doesn't exist yet
+		const QString pythonLibPath = QDir(appDir).absoluteFilePath(QStringLiteral("Lib"));
+		const QString sitePkgsPath = QDir(appDir).absoluteFilePath(QStringLiteral("Lib/site-packages"));
+
+		qDebug() << "PythonScriptRuntime: appDir=" << appDir;
+		qDebug() << "PythonScriptRuntime: pythonLibPath=" << pythonLibPath;
+		qDebug() << "PythonScriptRuntime: sitePkgsPath=" << sitePkgsPath;
+
+		PyObject* sysPath = PySys_GetObject("path"); // borrowed reference
+		if (sysPath && PyList_Check(sysPath)) {
+			auto prependPath = [sysPath](const QString& path) {
+				if (path.isEmpty())
+					return;
+				PyObject* entry = PyUnicode_FromString(path.toUtf8().constData());
+				if (!entry)
+					return;
+				const int contains = PySequence_Contains(sysPath, entry);
+				if (contains < 0)
+					PyErr_Clear();
+				if (contains != 1)
+					PyList_Insert(sysPath, 0, entry);
+				Py_DECREF(entry);
+			};
+
+			prependPath(sitePkgsPath);
+			prependPath(pythonLibPath);
+		}
+	}
+#endif
 
 #ifdef Q_OS_MACOS
 	// When running from the macOS app bundle with a user-selected virtual environment,
@@ -283,12 +389,33 @@ bool PythonScriptRuntime::initPython() {
 	}
 #endif
 
-	const bool pythonInitialized = PyInit_pylabplot() != nullptr;
+	PyObject* qtCore = PyImport_ImportModule("PySide6.QtCore");
+	const bool pythonInitialized = qtCore && PyInit_pylabplot() != nullptr;
+	Py_XDECREF(qtCore);
 	const bool pyErrorOccurred = PyErr_Occurred() != nullptr;
 	if (!pythonInitialized || pyErrorOccurred) {
+		s_initializationError =
+			i18n("Failed to initialize the pylabplot module. Check the Python interpreter and PySide6 installation in the scripting settings.");
 		WARN("Failed to initialize the pylabplot module")
-		if (pyErrorOccurred)
-			PyErr_Print();
+		if (pyErrorOccurred) {
+			PyObject *errorType = nullptr, *errorValue = nullptr, *errorTraceback = nullptr;
+			PyErr_Fetch(&errorType, &errorValue, &errorTraceback);
+			PyErr_NormalizeException(&errorType, &errorValue, &errorTraceback);
+			PyObject* errorName = errorType ? PyObject_GetAttrString(errorType, "__name__") : nullptr;
+			PyObject* description = errorValue ? PyObject_Str(errorValue) : nullptr;
+			if (description) {
+				s_initializationError += QStringLiteral("\n\n");
+				if (errorName)
+					s_initializationError += pyUnicodeToQString(errorName) + QStringLiteral(": ");
+				s_initializationError += pyUnicodeToQString(description);
+			}
+			Py_XDECREF(errorName);
+			Py_XDECREF(description);
+			Py_XDECREF(errorType);
+			Py_XDECREF(errorValue);
+			Py_XDECREF(errorTraceback);
+			PyErr_Clear();
+		}
 		return false;
 	}
 
@@ -330,39 +457,41 @@ bool PythonScriptRuntime::cancel() {
 
 bool PythonScriptRuntime::redirectStream(const char* streamName, PythonLogger* loggerInstance) {
 	INFO(Q_FUNC_INFO)
-	auto* sysStream = PySys_GetObject(streamName); // borrowed reference
-	if (!sysStream) {
-		WARN("Failed to get" << streamName)
-		return false;
-	}
-	Py_INCREF(sysStream); // own it
 
 	auto* loggerStream = PythonScriptRuntime::shibokenConvertToPyObject(loggerInstance); // owned reference
 	if (!loggerStream) {
 		WARN("Failed to convert PythonLogger instance to PyObject")
-		Py_DECREF(sysStream);
+		m_initializationError = i18n("Failed to create Python logger object for output redirection.");
 		return false;
 	}
 
-	auto* loggerStreamWrite = PyObject_GetAttrString(loggerStream, "write"); // new reference
-	if (!loggerStreamWrite) {
-		WARN("Failed to get write from loggerStream")
-		Py_DECREF(sysStream);
+	// Replace sys.stdout/stderr entirely with our logger object.
+	// On Windows without a console (e.g., launched from desktop shortcut), sys.stdout
+	// may be None or a restricted object that doesn't allow attribute modification.
+	if (PySys_SetObject(streamName, loggerStream) < 0) {
+		WARN("Failed to set sys." << streamName << " to logger")
+		m_initializationError = i18n("Failed to redirect Python stream %1.", QString::fromLatin1(streamName));
+		if (PyErr_Occurred()) {
+			PyObject *errorType = nullptr, *errorValue = nullptr, *errorTraceback = nullptr;
+			PyErr_Fetch(&errorType, &errorValue, &errorTraceback);
+			PyErr_NormalizeException(&errorType, &errorValue, &errorTraceback);
+			if (errorValue) {
+				PyObject* description = PyObject_Str(errorValue);
+				if (description) {
+					m_initializationError += QStringLiteral("\n") + pyUnicodeToQString(description);
+					Py_DECREF(description);
+				}
+			}
+			Py_XDECREF(errorType);
+			Py_XDECREF(errorValue);
+			Py_XDECREF(errorTraceback);
+			PyErr_Clear();
+		}
 		Py_DECREF(loggerStream);
 		return false;
 	}
 
-	if (PyObject_SetAttrString(sysStream, "write", loggerStreamWrite) < 0) {
-		WARN("Failed to set write from loggerStream in" << streamName)
-		Py_DECREF(sysStream);
-		Py_DECREF(loggerStream);
-		Py_DECREF(loggerStreamWrite);
-		return false;
-	}
-	Py_DECREF(sysStream);
 	Py_DECREF(loggerStream);
-	Py_DECREF(loggerStreamWrite);
-
 	return true;
 }
 
@@ -373,6 +502,10 @@ bool PythonScriptRuntime::redirectOutput() {
 
 	if (!Py_IsInitialized() || !ready) {
 		WARN(Q_FUNC_INFO << "Python interpreter or pylabplot module is not initialized")
+		if (!Py_IsInitialized())
+			m_initializationError = i18n("Cannot redirect output: Python interpreter is not initialized.");
+		else
+			m_initializationError = i18n("Cannot redirect output: Python scripting module (pylabplot) is not ready.");
 		return false;
 	}
 
@@ -386,34 +519,15 @@ bool PythonScriptRuntime::redirectOutput() {
 	return true;
 }
 
-bool PythonScriptRuntime::restoreStream(PyObject* sysModule, const char* streamName, PyObject* original) {
+bool PythonScriptRuntime::restoreStream(const char* streamName, PyObject* original) {
 	PyGILState_STATE gil = PyGILState_Ensure();
-	auto* stream = PyObject_GetAttrString(sysModule, streamName); // owned
-	if (!stream) {
-		WARN("Failed to get " << streamName)
+
+	// Restore the original sys.stdout/stderr object
+	if (PySys_SetObject(streamName, original) < 0) {
+		WARN("Failed to restore sys." << streamName)
 		PyGILState_Release(gil);
 		return false;
 	}
-
-	// DEBUG(Q_FUNC_INFO << ", stream refcnt = " << Py_REFCNT(stream));
-	// DEBUG(Q_FUNC_INFO << ", original refcnt = " << Py_REFCNT(original));
-
-	if (stream == original) { // already restored
-		INFO(Q_FUNC_INFO << ", stream already restored")
-		Py_DECREF(stream);
-		return true;
-	}
-
-	if (PyObject_SetAttrString(stream, "write", original) < 0) {
-		WARN(Q_FUNC_INFO << ", Failed to restore " << streamName);
-		Py_DECREF(stream);
-		PyGILState_Release(gil);
-		return false;
-	}
-
-	Py_DECREF(stream);
-	// DEBUG(Q_FUNC_INFO << ", stream refcnt now = " << Py_REFCNT(stream));
-	// DEBUG(Q_FUNC_INFO << ", original now = " << Py_REFCNT(original));
 
 	PyGILState_Release(gil);
 	return true;
@@ -431,32 +545,12 @@ bool PythonScriptRuntime::unRedirectOutput() {
 		return false;
 	}
 
-	PyGILState_STATE gil = PyGILState_Ensure();
 	bool ok = true;
 
-	auto* sysModule = PyImport_ImportModule("sys"); // new reference
-	if (!sysModule) {
-		WARN(Q_FUNC_INFO << "Failed loading sys module")
-		PyGILState_Release(gil);
-		return false;
-	}
-
-	// INFO(Q_FUNC_INFO << ", sysStdOut refcnt = " << Py_REFCNT(sysStdOut));
-	// INFO(Q_FUNC_INFO << ", sysStdErr refcnt = " << Py_REFCNT(sysStdErr));
-
 	if (sysStdOut)
-		ok &= restoreStream(sysModule, "stdout", sysStdOut);
-	bool stderrEqualStdout = (sysStdOut == sysStdErr);
-	if (stderrEqualStdout)
-		WARN("stderr == stdout!")
-	if (sysStdErr && !stderrEqualStdout)
-		ok &= restoreStream(sysModule, "stderr", sysStdErr);
-
-	// INFO(Q_FUNC_INFO << ", sysStdOut refcnt = " << Py_REFCNT(sysStdOut));
-	// INFO(Q_FUNC_INFO << ", sysStdErr refcnt = " << Py_REFCNT(sysStdErr));
-
-	Py_DECREF(sysModule);
-	PyGILState_Release(gil);
+		ok &= restoreStream("stdout", sysStdOut);
+	if (sysStdErr && sysStdErr != sysStdOut)
+		ok &= restoreStream("stderr", sysStdErr);
 
 	m_outputRedirected = false;
 	return ok;
@@ -465,19 +559,26 @@ bool PythonScriptRuntime::unRedirectOutput() {
 bool PythonScriptRuntime::exec(const QString& code) {
 	INFO(Q_FUNC_INFO)
 	// Python interpreter or pylabplot module is not initialized
-	if (!Py_IsInitialized() || !ready)
+	if (!Py_IsInitialized() || !ready) {
+		if (!Py_IsInitialized())
+			m_initializationError = i18n("Python interpreter is not initialized.");
+		else if (!ready)
+			m_initializationError = s_initializationError.isEmpty() ? i18n("Python scripting module (pylabplot) failed to initialize.") : s_initializationError;
 		return false;
+	}
 
 	PyGILState_STATE gil = PyGILState_Ensure();
 
 	if (!reset()) {
 		WARN(Q_FUNC_INFO << ", Failed to create new local context for script execution")
+		m_initializationError = i18n("Failed to create execution context for Python script.");
 		PyGILState_Release(gil);
 		return false;
 	}
 
 	if (!m_localDict) {
 		WARN(Q_FUNC_INFO << ", Failed to create new local context for script execution")
+		m_initializationError = i18n("Failed to create local dictionary for Python script.");
 		PyGILState_Release(gil);
 		return false;
 	}
@@ -485,6 +586,8 @@ bool PythonScriptRuntime::exec(const QString& code) {
 	// Redirect python output to output in our ScriptEditor
 	if (!redirectOutput()) {
 		WARN(Q_FUNC_INFO << ", Redirect python output to output in our ScriptEditor")
+		if (m_initializationError.isEmpty())
+			m_initializationError = i18n("Failed to redirect Python output.");
 		PyGILState_Release(gil);
 		return false;
 	}
@@ -501,6 +604,7 @@ bool PythonScriptRuntime::exec(const QString& code) {
 			PyGILState_Release(gil);
 			return true; // This is ok
 		}
+		m_initializationError = i18n("Failed to compile Python script.");
 		PyGILState_Release(gil);
 		return false;
 	}
@@ -519,6 +623,7 @@ bool PythonScriptRuntime::exec(const QString& code) {
 			PyGILState_Release(gil);
 			return true; // this is ok
 		}
+		m_initializationError = i18n("Failed to execute Python script.");
 		PyGILState_Release(gil);
 		return false;
 	}
@@ -529,6 +634,7 @@ bool PythonScriptRuntime::exec(const QString& code) {
 	// Unredirect python output to output in our ScriptEditor
 	if (!unRedirectOutput()) {
 		WARN("Unredirect python output failed")
+		m_initializationError = i18n("Failed to restore Python output.");
 		PyGILState_Release(gil);
 		return false;
 	}
@@ -536,9 +642,291 @@ bool PythonScriptRuntime::exec(const QString& code) {
 	// fetch new variables
 	if (!populateVariableInfo()) {
 		WARN("fetch new variables failed")
+		m_initializationError = i18n("Failed to fetch Python variables.");
 		PyGILState_Release(gil);
 		return false;
 	}
+
+	return true;
+}
+
+// ##############################################################################
+// ##################################  Debugging  ###############################
+// ##############################################################################
+
+// Python helper driving the execution of the script via bdb. user_line() is called by bdb for every line where the
+// execution should stop (breakpoint or step), it calls back into C++ (debugPauseCallback) which waits for the user's
+// next command and returns it as int (see ScriptRuntime::DebugCommand).
+static const char* debuggerHelperSource = R"PY(
+import bdb
+import linecache
+
+class _LabPlotDebugger(bdb.Bdb):
+    def __init__(self, filename, pause):
+        super().__init__()
+        self._labplot_file = self.canonic(filename)
+        self._labplot_pause = pause
+        self._labplot_started = False
+
+    def user_line(self, frame):
+        if self.canonic(frame.f_code.co_filename) != self._labplot_file:
+            # code outside of the script (e.g. in an imported module), keep stepping until we're back in the script
+            self.set_step()
+            return
+
+        if not self._labplot_started:
+            # bdb starts in single-step mode, run until the first breakpoint instead of stopping at the first line
+            self._labplot_started = True
+            if not self.break_here(frame):
+                self.set_continue()
+                return
+
+        command = self._labplot_pause(frame.f_lineno, frame.f_locals, self)
+        if command == 0:
+            self.set_continue()
+        elif command == 1:
+            self.set_next(frame)
+        elif command == 2:
+            self.set_step()
+        elif command == 3:
+            self.set_return(frame)
+        else:
+            self.set_quit()
+
+    def _labplot_set_breakpoints(self, lines):
+        self.clear_all_file_breaks(self._labplot_file)
+        for line in lines:
+            self.set_break(self._labplot_file, line)
+
+def _labplot_debug_run(code, filename, source, breakpoints, namespace, pause):
+    debugger = _LabPlotDebugger(filename, pause)
+    file = debugger._labplot_file
+    # bdb validates breakpoints against linecache, register the script's source since it isn't a file on disk
+    linecache.cache[file] = (len(source), None, source.splitlines(True), file)
+    try:
+        for line in breakpoints:
+            debugger.set_break(file, line)
+        debugger.run(code, namespace, namespace)
+    finally:
+        debugger.clear_all_breaks()
+        linecache.cache.pop(file, None)
+)PY";
+
+static const char* debuggerCapsuleName = "labplot.PythonScriptRuntime";
+
+static PyMethodDef debugPauseMethodDef = {"_labplot_debug_pause", PythonScriptRuntime::debugPauseCallback, METH_VARARGS, nullptr};
+
+bool PythonScriptRuntime::supportsDebugging() const {
+	return true;
+}
+
+// called from the python debugger helper, self is a capsule holding the PythonScriptRuntime, args are (lineno, locals, debugger)
+PyObject* PythonScriptRuntime::debugPauseCallback(PyObject* self, PyObject* args) {
+	auto* runtime = static_cast<PythonScriptRuntime*>(PyCapsule_GetPointer(self, debuggerCapsuleName));
+	if (!runtime)
+		return nullptr;
+
+	int line = 0;
+	PyObject* locals = nullptr; // borrowed reference
+	PyObject* debugger = nullptr; // borrowed reference
+	if (!PyArg_ParseTuple(args, "iOO", &line, &locals, &debugger))
+		return nullptr;
+
+	const auto command = runtime->debugPause(line - 1, locals, debugger);
+	return PyLong_FromLong(static_cast<long>(command));
+}
+
+ScriptRuntime::DebugCommand PythonScriptRuntime::debugPause(int line, PyObject* locals, PyObject* debugger) {
+	// show the variables of the current frame while paused
+	populateVariableInfo(locals);
+
+	// the debugger object is kept alive by the python call stack while we're paused
+	m_pausedDebugger = debugger;
+	QPointer<PythonScriptRuntime> guard(this);
+	const auto command = waitForDebugCommand(line);
+	if (guard)
+		m_pausedDebugger = nullptr;
+	return command;
+}
+
+void PythonScriptRuntime::setBreakpoints(const QList<int>& breakpoints) {
+	if (!m_pausedDebugger)
+		return;
+
+	PyGILState_STATE gil = PyGILState_Ensure();
+	auto* lines = PyList_New(0);
+	if (lines) {
+		for (int line : breakpoints) {
+			auto* lineObj = PyLong_FromLong(line);
+			PyList_Append(lines, lineObj);
+			Py_DECREF(lineObj);
+		}
+		auto* result = PyObject_CallMethod(m_pausedDebugger, "_labplot_set_breakpoints", "O", lines);
+		if (!result) {
+			WARN(Q_FUNC_INFO << ", failed to update the breakpoints")
+			PyErr_Clear();
+		}
+		Py_XDECREF(result);
+		Py_DECREF(lines);
+	}
+	PyGILState_Release(gil);
+}
+
+// returns a new reference to the function _labplot_debug_run defined in debuggerHelperSource
+PyObject* PythonScriptRuntime::createDebuggerRunFunction() {
+	auto* helperDict = createLocalDict(); // new reference
+	if (!helperDict)
+		return nullptr;
+
+	auto* compiled = Py_CompileString(debuggerHelperSource, "<labplot-debugger>", Py_file_input); // new reference
+	if (!compiled) {
+		Py_DECREF(helperDict);
+		return nullptr;
+	}
+
+	auto* result = PyEval_EvalCode(compiled, helperDict, helperDict); // new reference
+	Py_DECREF(compiled);
+	if (!result) {
+		Py_DECREF(helperDict);
+		return nullptr;
+	}
+	Py_DECREF(result);
+
+	auto* runFunction = PyDict_GetItemString(helperDict, "_labplot_debug_run"); // borrowed reference
+	Py_XINCREF(runFunction);
+	Py_DECREF(helperDict);
+	return runFunction;
+}
+
+/*!
+ * removes the leading traceback entries of the debugger helper (bdb) from the current python error
+ * so the traceback and the error line refer to the script only
+ */
+void PythonScriptRuntime::trimTracebackToScript() {
+	PyObject *type, *value, *traceback;
+	PyErr_Fetch(&type, &value, &traceback);
+	PyErr_NormalizeException(&type, &value, &traceback);
+
+	PyObject* current = traceback;
+	Py_XINCREF(current);
+	while (current && current != Py_None) {
+		bool inScript = false;
+		auto* frame = PyObject_GetAttrString(current, "tb_frame");
+		auto* code = frame ? PyObject_GetAttrString(frame, "f_code") : nullptr;
+		auto* fileName = code ? PyObject_GetAttrString(code, "co_filename") : nullptr;
+		if (fileName)
+			inScript = (pyUnicodeToQString(fileName) == m_name);
+		Py_XDECREF(fileName);
+		Py_XDECREF(code);
+		Py_XDECREF(frame);
+		PyErr_Clear();
+
+		if (inScript)
+			break;
+
+		auto* next = PyObject_GetAttrString(current, "tb_next"); // new reference
+		Py_DECREF(current);
+		current = next;
+	}
+
+	if (current && current != Py_None) {
+		Py_XDECREF(traceback);
+		traceback = current;
+		if (value)
+			PyException_SetTraceback(value, traceback);
+	} else
+		Py_XDECREF(current); // no frame of the script found, keep the full traceback
+
+	PyErr_Clear();
+	PyErr_Restore(type, value, traceback);
+}
+
+/*!
+ * executes the code under the control of bdb, the execution is paused at the given (1-based) lines
+ * and on every step requested via ScriptRuntime::sendDebugCommand()
+ */
+bool PythonScriptRuntime::debug(const QString& code, const QList<int>& breakpoints) {
+	INFO(Q_FUNC_INFO << ", breakpoints: " << breakpoints.size())
+	if (!Py_IsInitialized() || !ready)
+		return false;
+
+	PyGILState_STATE gil = PyGILState_Ensure();
+
+	if (!reset() || !m_localDict) {
+		WARN(Q_FUNC_INFO << ", Failed to create new local context for script execution")
+		PyGILState_Release(gil);
+		return false;
+	}
+
+	if (!redirectOutput()) {
+		WARN(Q_FUNC_INFO << ", Redirect python output to output in our ScriptEditor")
+		PyGILState_Release(gil);
+		return false;
+	}
+
+	PyErr_Clear();
+
+	const QByteArray fileName = m_name.toUtf8();
+	const QByteArray source = code.toUtf8();
+
+	auto* compiled = Py_CompileString(source.constData(), fileName.constData(), Py_file_input); // new reference
+	if (!compiled) {
+		const bool ok = PyErr_Occurred();
+		if (ok) {
+			m_errorLine = PythonScriptRuntime::getPyErrorLine();
+			printPyError();
+		}
+		unRedirectOutput();
+		PyGILState_Release(gil);
+		return ok; // syntax errors are reported in the output
+	}
+
+	auto* runFunction = createDebuggerRunFunction(); // new reference
+	if (!runFunction) {
+		WARN(Q_FUNC_INFO << ", Failed to initialize the debugger")
+		if (PyErr_Occurred())
+			printPyError();
+		Py_DECREF(compiled);
+		unRedirectOutput();
+		PyGILState_Release(gil);
+		return false;
+	}
+
+	auto* capsule = PyCapsule_New(this, debuggerCapsuleName, nullptr); // new reference
+	auto* pauseFunction = capsule ? PyCFunction_New(&debugPauseMethodDef, capsule) : nullptr; // new reference, holds a reference to capsule
+	Py_XDECREF(capsule);
+
+	auto* breakpointList = PyList_New(0);
+	for (int line : breakpoints) {
+		auto* lineObj = PyLong_FromLong(line);
+		PyList_Append(breakpointList, lineObj);
+		Py_DECREF(lineObj);
+	}
+	auto* fileNameObj = PyUnicode_FromString(fileName.constData());
+	auto* sourceObj = PyUnicode_FromString(source.constData());
+
+	PyObject* result = nullptr;
+	if (pauseFunction && breakpointList && fileNameObj && sourceObj)
+		result = PyObject_CallFunctionObjArgs(runFunction, compiled, fileNameObj, sourceObj, breakpointList, m_localDict, pauseFunction, nullptr);
+
+	Py_XDECREF(sourceObj);
+	Py_XDECREF(fileNameObj);
+	Py_XDECREF(breakpointList);
+	Py_XDECREF(pauseFunction);
+	Py_DECREF(runFunction);
+	Py_DECREF(compiled);
+
+	if (result)
+		Py_DECREF(result);
+	else if (PyErr_Occurred()) {
+		trimTracebackToScript();
+		m_errorLine = PythonScriptRuntime::getPyErrorLine();
+		printPyError();
+	}
+
+	unRedirectOutput();
+	populateVariableInfo();
+	PyGILState_Release(gil);
 
 	return true;
 }
@@ -553,12 +941,34 @@ PyTypeObject* PythonScriptRuntime::getPythonLoggerType() {
 	auto* module = PyImport_ImportModule("pylabplot");
 	if (!module) {
 		WARN("Importing module pylabplot failed!")
+		if (PyErr_Occurred()) {
+			PyObject *errorType = nullptr, *errorValue = nullptr, *errorTraceback = nullptr;
+			PyErr_Fetch(&errorType, &errorValue, &errorTraceback);
+			PyErr_NormalizeException(&errorType, &errorValue, &errorTraceback);
+			if (errorValue) {
+				PyObject* description = PyObject_Str(errorValue);
+				if (description) {
+					s_initializationError = i18n("Failed to import pylabplot module: %1", pyUnicodeToQString(description));
+					Py_DECREF(description);
+				}
+			}
+			Py_XDECREF(errorType);
+			Py_XDECREF(errorValue);
+			Py_XDECREF(errorTraceback);
+			PyErr_Clear();
+		} else {
+			s_initializationError = i18n("Failed to import pylabplot module (no Python error available).");
+		}
 		return nullptr;
 	}
 
 	Py_DECREF(module);
 
 	cachedType = Shiboken::SbkType<::PythonLogger>();
+	if (!cachedType) {
+		s_initializationError = i18n("Failed to get shiboken type for PythonLogger.");
+		WARN("Shiboken::SbkType<PythonLogger>() returned nullptr")
+	}
 
 	return cachedType;
 }
@@ -566,16 +976,44 @@ PyTypeObject* PythonScriptRuntime::getPythonLoggerType() {
 // Converts a C++ object to a PyObject (owned reference)
 PyObject* PythonScriptRuntime::shibokenConvertToPyObject(PythonLogger* object) {
 	INFO(Q_FUNC_INFO)
-	if (!Py_IsInitialized() || !ready)
+	if (!Py_IsInitialized() || !ready) {
+		if (!Py_IsInitialized())
+			s_initializationError = i18n("Cannot convert to Python object: interpreter not initialized.");
+		else
+			s_initializationError = i18n("Cannot convert to Python object: pylabplot module not ready.");
 		return nullptr;
+	}
 
 	auto* loggerObject = getPythonLoggerType();
 	if (!loggerObject) {
 		WARN("Failed to get Python type for PythonLogger")
+		if (s_initializationError.isEmpty())
+			s_initializationError = i18n("Failed to get Python type for logger object.");
 		return nullptr;
 	}
 
-	auto* po = Shiboken::Object::newObject(loggerObject, object);
+	// hasOwnership=false: C++ side owns the PythonLogger, Python must not delete it
+	auto* po = Shiboken::Object::newObject(loggerObject, object, /*hasOwnership=*/false);
+	if (!po) {
+		WARN("Shiboken::Object::newObject() returned nullptr")
+		s_initializationError = i18n("Failed to create Python wrapper for logger object.");
+		if (PyErr_Occurred()) {
+			PyObject *errorType = nullptr, *errorValue = nullptr, *errorTraceback = nullptr;
+			PyErr_Fetch(&errorType, &errorValue, &errorTraceback);
+			PyErr_NormalizeException(&errorType, &errorValue, &errorTraceback);
+			if (errorValue) {
+				PyObject* description = PyObject_Str(errorValue);
+				if (description) {
+					s_initializationError += QStringLiteral("\n") + pyUnicodeToQString(description);
+					Py_DECREF(description);
+				}
+			}
+			Py_XDECREF(errorType);
+			Py_XDECREF(errorValue);
+			Py_XDECREF(errorTraceback);
+			PyErr_Clear();
+		}
+	}
 
 	return po;
 }
@@ -726,169 +1164,241 @@ int PythonScriptRuntime::getPyErrorLine() {
 	return errorLine;
 }
 
-bool PythonScriptRuntime::populateVariableInfo() {
-	auto* items = PyDict_Items(m_localDict);
-	if (!items)
+// ##############################################################################
+// ##############################  Variable viewer  #############################
+// ##############################################################################
+
+namespace {
+// max. number of children shown for containers and objects
+constexpr Py_ssize_t maxChildVariables = 1000;
+// max. length of the value representation shown in the variable viewer
+constexpr int maxValueLength = 1000;
+
+// returns the name of the type of obj (type(obj).__name__)
+QString pyTypeName(PyObject* obj) {
+	QString name;
+	auto* type = PyObject_Type(obj); // new reference
+	if (type) {
+		auto* typeName = PyObject_GetAttrString(type, "__name__"); // new reference
+		if (typeName)
+			name = PythonScriptRuntime::pyUnicodeToQString(typeName);
+		Py_XDECREF(typeName);
+		Py_DECREF(type);
+	}
+	PyErr_Clear();
+	return name;
+}
+
+// scalar values without children worth showing
+bool isScalar(PyObject* obj) {
+	return obj == Py_None || PyBool_Check(obj) || PyLong_Check(obj) || PyFloat_Check(obj) || PyComplex_Check(obj) || PyUnicode_Check(obj) || PyBytes_Check(obj)
+		|| PyByteArray_Check(obj);
+}
+
+bool isExpandable(PyObject* obj) {
+	if (isScalar(obj))
 		return false;
+	if (PyDict_Check(obj) || PyList_Check(obj) || PyTuple_Check(obj) || PyAnySet_Check(obj)) {
+		const auto size = PyObject_Size(obj);
+		PyErr_Clear();
+		return size > 0;
+	}
+	return true; // other objects: show their attributes
+}
+}
 
-	QMap<QString, VariableInfo> variablesInfo;
+/*!
+ * creates the info for the variable \c name with the value \c obj (borrowed reference) shown in the variable viewer.
+ * For expandable values a reference is kept in m_variableHandles to fetch the children later.
+ */
+ScriptRuntime::VariableInfo PythonScriptRuntime::variableInfo(const QString& name, PyObject* obj) {
+	VariableInfo info;
+	info.name = name;
 
-	auto size = PyList_Size(items);
-	INFO(Q_FUNC_INFO << ", items in local dictionary:" << size)
+	auto* repr = PyObject_Repr(obj); // new reference
+	if (repr) {
+		info.value = pyUnicodeToQString(repr);
+		Py_DECREF(repr);
+	} else {
+		info.value = QStringLiteral("<repr failed>");
+		PyErr_Clear();
+	}
+	if (info.value.size() > maxValueLength)
+		info.value = info.value.left(maxValueLength) + QStringLiteral("…");
 
-	for (Py_ssize_t i = 0; i < size; ++i) {
-		auto* item = PySequence_GetItem(items, i);
-		if (!item) {
-			Py_DECREF(items);
-			return false;
-		}
+	auto* type = PyObject_Type(obj); // new reference
+	if (type) {
+		auto* typeRepr = PyObject_Repr(type); // new reference, e.g. "<class 'int'>"
+		if (typeRepr)
+			info.type = pyUnicodeToQString(typeRepr);
+		Py_XDECREF(typeRepr);
+		Py_DECREF(type);
+	}
+	PyErr_Clear();
 
-		auto* keyObj = PySequence_GetItem(item, 0);
-		if (!keyObj) {
-			Py_DECREF(items);
-			Py_DECREF(item);
-			return false;
-		}
-
-		const QString& key = PythonScriptRuntime::pyUnicodeToQString(keyObj);
-		if (key.isNull()) {
-			Py_DECREF(items);
-			Py_DECREF(item);
-			Py_DECREF(keyObj);
-			return false;
-		}
-
-		Py_DECREF(keyObj);
-
-		if (key.startsWith(QStringLiteral("__"))) {
-			Py_DECREF(item);
-			continue;
-		}
-
-		if (QString::compare(key, QStringLiteral("project"), Qt::CaseSensitive) == 0) {
-			Py_DECREF(item);
-			continue;
-		}
-
-		auto* valueObj = PySequence_GetItem(item, 1);
-		if (!valueObj) {
-			Py_DECREF(items);
-			Py_DECREF(item);
-			return false;
-		}
-
-		// Use stable ABI: Check type name instead of PyModule_Check
-		auto* typeObj = PyObject_Type(valueObj);
-		if (typeObj) {
-			auto* typeName = PyObject_GetAttrString(typeObj, "__name__");
-			if (typeName) {
-				const QString& name = pyUnicodeToQString(typeName);
-				Py_DECREF(typeName);
-				Py_DECREF(typeObj);
-				if (name == QStringLiteral("module")) {
-					Py_DECREF(item);
-					Py_DECREF(valueObj);
-					continue;
-				}
-			} else {
-				Py_DECREF(typeObj);
-			}
-		}
-
-		// Use stable ABI: PyCallable_Check instead of PyFunction_Check
-		// This filters out functions, methods, and other callables
-		if (PyCallable_Check(valueObj)) {
-			Py_DECREF(item);
-			Py_DECREF(valueObj);
-			continue;
-		}
-
-		// Use stable ABI: Check type name instead of PyType_Check
-		{
-			auto* typeObj = PyObject_Type(valueObj);
-			if (typeObj) {
-				auto* typeName = PyObject_GetAttrString(typeObj, "__name__");
-				if (typeName) {
-					const QString& name = pyUnicodeToQString(typeName);
-					Py_DECREF(typeName);
-					Py_DECREF(typeObj);
-					if (name == QStringLiteral("type")) {
-						Py_DECREF(item);
-						Py_DECREF(valueObj);
-						continue;
-					}
-				} else {
-					Py_DECREF(typeObj);
-				}
-			}
-		}
-
-		auto* valueRepr = PyObject_Repr(valueObj);
-		if (!valueRepr) {
-			Py_DECREF(item);
-			Py_DECREF(valueObj);
-			Py_DECREF(items);
-			return false;
-		}
-
-		Py_DECREF(item);
-		Py_DECREF(valueObj);
-
-		const QString& value = PythonScriptRuntime::pyUnicodeToQString(valueRepr);
-		if (value.isNull()) {
-			Py_DECREF(items);
-			Py_DECREF(valueRepr);
-			return false;
-		}
-		// DEBUG(Q_FUNC_INFO << ", value = " << value.toStdString())
-
-		Py_DECREF(valueRepr);
-
-		// Use stable ABI: Py_CompileString + PyEval_EvalCode instead of PyRun_String
-		const QString& typeQuery = QStringLiteral("type(") + key + QStringLiteral(")");
-		auto* compiledTypeQuery = Py_CompileString(qPrintable(typeQuery), "<type_check>", Py_eval_input);
-		if (!compiledTypeQuery) {
-			Py_DECREF(items);
-			return false;
-		}
-		typeObj = PyEval_EvalCode(compiledTypeQuery, m_localDict, m_localDict);
-		Py_DECREF(compiledTypeQuery);
-		if (!typeObj) {
-			Py_DECREF(items);
-			return false;
-		}
-
-		auto* typeRepr = PyObject_Repr(typeObj);
-		if (!typeRepr) {
-			Py_DECREF(typeObj);
-			Py_DECREF(items);
-			return false;
-		}
-
-		Py_DECREF(typeObj);
-
-		const QString& type = PythonScriptRuntime::pyUnicodeToQString(typeRepr);
-		if (type.isNull()) {
-			Py_DECREF(items);
-			Py_DECREF(typeRepr);
-			return false;
-		}
-		// DEBUG(Q_FUNC_INFO << ", type = " << type.toStdString())
-
-		Py_DECREF(typeRepr);
-
-		ScriptRuntime::VariableInfo variableInfo;
-		variableInfo.value = value;
-		variableInfo.type = type;
-
-		variablesInfo.insert(key, variableInfo);
+	info.hasChildren = isExpandable(obj);
+	if (info.hasChildren) {
+		Py_INCREF(obj);
+		info.handle = m_variableHandles.size();
+		m_variableHandles << obj;
 	}
 
+	return info;
+}
+
+void PythonScriptRuntime::clearVariableHandles() {
+	if (m_variableHandles.isEmpty())
+		return;
+
+	PyGILState_STATE gil = PyGILState_Ensure();
+	for (auto* obj : std::as_const(m_variableHandles))
+		Py_DECREF(obj);
+	m_variableHandles.clear();
+	PyGILState_Release(gil);
+}
+
+/*!
+ * Updates the variable model with the variables in \c variables (a dict or any other mapping like frame.f_locals).
+ * The local context of the script is used if \c variables is null.
+ */
+bool PythonScriptRuntime::populateVariableInfo(PyObject* variables) {
+	if (!variables)
+		variables = m_localDict;
+	if (!variables)
+		return false;
+
+	// the old handles are not used anymore after the model is reset below
+	clearVariableHandles();
+
+	auto* items = PyMapping_Items(variables); // new reference, list of (key, value) tuples
+	if (!items) {
+		PyErr_Clear();
+		m_variableModel->setVariablesInfo({});
+		return false;
+	}
+
+	QList<VariableInfo> variablesInfo;
+	const auto size = PyList_Size(items);
+	for (Py_ssize_t i = 0; i < size; ++i) {
+		auto* item = PyList_GetItem(items, i); // borrowed reference
+		auto* keyObj = item ? PyTuple_GetItem(item, 0) : nullptr; // borrowed reference
+		auto* valueObj = item ? PyTuple_GetItem(item, 1) : nullptr; // borrowed reference
+		if (!keyObj || !valueObj || !PyUnicode_Check(keyObj)) {
+			PyErr_Clear();
+			continue;
+		}
+
+		const QString key = pyUnicodeToQString(keyObj);
+		if (key.isEmpty() || key.startsWith(QStringLiteral("__")) || key == QStringLiteral("project"))
+			continue;
+
+		// skip modules, classes and functions
+		const QString typeName = pyTypeName(valueObj);
+		if (typeName == QStringLiteral("module") || typeName == QStringLiteral("type") || PyCallable_Check(valueObj))
+			continue;
+
+		variablesInfo << variableInfo(key, valueObj);
+	}
 	Py_DECREF(items);
 
-	m_variableModel->setVariablesInfo(variablesInfo);
+	std::sort(variablesInfo.begin(), variablesInfo.end(), [](const VariableInfo& a, const VariableInfo& b) {
+		return a.name < b.name;
+	});
 
+	m_variableModel->setVariablesInfo(variablesInfo);
 	return true;
+}
+
+/*!
+ * returns the elements of containers (dict, list, tuple, set, other sequences)
+ * or the attributes of other objects of the variable with the given handle
+ */
+QList<ScriptRuntime::VariableInfo> PythonScriptRuntime::childVariables(int handle) {
+	QList<VariableInfo> children;
+	if (handle < 0 || handle >= m_variableHandles.size() || !Py_IsInitialized())
+		return children;
+
+	PyGILState_STATE gil = PyGILState_Ensure();
+	auto* obj = m_variableHandles.at(handle); // the handle owns the reference
+
+	auto addMoreItem = [&children](Py_ssize_t size) {
+		VariableInfo info;
+		info.name = QStringLiteral("…");
+		info.value = i18n("%1 more items", size - maxChildVariables);
+		children << info;
+	};
+
+	if (PyDict_Check(obj)) {
+		auto* items = PyDict_Items(obj); // new reference
+		const auto size = items ? PyList_Size(items) : 0;
+		for (Py_ssize_t i = 0; i < std::min(size, maxChildVariables); ++i) {
+			auto* item = PyList_GetItem(items, i); // borrowed
+			auto* key = PyTuple_GetItem(item, 0); // borrowed
+			auto* keyRepr = PyObject_Repr(key); // new reference
+			const QString keyStr = keyRepr ? pyUnicodeToQString(keyRepr) : QString();
+			Py_XDECREF(keyRepr);
+			children << variableInfo(QLatin1Char('[') + keyStr + QLatin1Char(']'), PyTuple_GetItem(item, 1));
+		}
+		if (size > maxChildVariables)
+			addMoreItem(size);
+		Py_XDECREF(items);
+	} else if (PyAnySet_Check(obj)) {
+		auto* iter = PyObject_GetIter(obj); // new reference
+		Py_ssize_t i = 0;
+		const auto size = PyObject_Size(obj);
+		while (iter && i < maxChildVariables) {
+			auto* element = PyIter_Next(iter); // new reference
+			if (!element)
+				break;
+			children << variableInfo(QStringLiteral("{%1}").arg(i++), element);
+			Py_DECREF(element);
+		}
+		if (size > maxChildVariables)
+			addMoreItem(size);
+		Py_XDECREF(iter);
+	} else if (PySequence_Check(obj) && !isScalar(obj)) { // list, tuple, numpy arrays, ...
+		const auto size = PySequence_Size(obj);
+		for (Py_ssize_t i = 0; i < std::min(size, maxChildVariables); ++i) {
+			auto* element = PySequence_GetItem(obj, i); // new reference
+			if (!element) {
+				PyErr_Clear();
+				break;
+			}
+			children << variableInfo(QStringLiteral("[%1]").arg(i), element);
+			Py_DECREF(element);
+		}
+		if (size > maxChildVariables)
+			addMoreItem(size);
+	}
+
+	// attributes of objects, for containers only if no elements were found (e.g. empty sequence-like objects)
+	if (children.isEmpty() && !PyDict_Check(obj) && !PyList_Check(obj) && !PyTuple_Check(obj) && !PyAnySet_Check(obj)) {
+		auto* names = PyObject_Dir(obj); // new reference
+		const auto size = names ? PyList_Size(names) : 0;
+		for (Py_ssize_t i = 0; i < size && children.size() < maxChildVariables; ++i) {
+			auto* nameObj = PyList_GetItem(names, i); // borrowed
+			const QString name = pyUnicodeToQString(nameObj);
+			if (name.isEmpty() || name.startsWith(QLatin1Char('_')))
+				continue;
+
+			auto* attr = PyObject_GetAttr(obj, nameObj); // new reference
+			if (!attr) {
+				PyErr_Clear();
+				continue;
+			}
+
+			// skip methods, classes and modules
+			const QString typeName = pyTypeName(attr);
+			if (!PyCallable_Check(attr) && typeName != QStringLiteral("module") && typeName != QStringLiteral("type"))
+				children << variableInfo(name, attr);
+			Py_DECREF(attr);
+		}
+		Py_XDECREF(names);
+	}
+
+	PyErr_Clear();
+	PyGILState_Release(gil);
+	return children;
 }
 
 QString PythonScriptRuntime::pyUnicodeToQString(PyObject* obj) {

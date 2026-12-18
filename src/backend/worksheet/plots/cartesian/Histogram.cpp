@@ -389,7 +389,7 @@ QColor Histogram::color() const {
 	Q_D(const Histogram);
 	if (d->background->enabled())
 		return d->background->firstColor();
-	else if (d->line->style() != Qt::PenStyle::NoPen)
+	else if (d->line->style() != Line::Style::NoPen)
 		return d->line->pen().color();
 	return QColor();
 }
@@ -1526,7 +1526,14 @@ void HistogramPrivate::draw(QPainter* painter) {
 		background->draw(painter, fillPolygon);
 
 	// draw symbols
-	symbol->draw(painter, pointsScene);
+	if (symbol->clip() && q->plot()) {
+		painter->save();
+		painter->setClipRect(q->plot()->dataRect());
+		symbol->draw(painter, pointsScene);
+		painter->restore();
+	} else {
+		symbol->draw(painter, pointsScene);
+	}
 
 	// draw values
 	value->draw(painter, valuesPoints, valuesStrings);
