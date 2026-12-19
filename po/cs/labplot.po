@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-18 00:57+0000\n"
-"PO-Revision-Date: 2026-12-13 22:56+0100\n"
+"PO-Revision-Date: 2026-12-18 00:30+0100\n"
 "Last-Translator: Libor Filípek <libor.filipek@gmail.com>\n"
 "Language-Team: Czech <kde-i18n-doc@kde.org>\n"
 "Language: cs\n"
@@ -7855,7 +7855,7 @@ msgstr "Nepodařilo se vytvořit wrapper Python pro objekt logger."
 #: src/backend/script/python/PythonScriptRuntime.cpp:1327
 #, kde-format
 msgid "%1 more items"
-msgstr ""
+msgstr "%1 další položky"
 
 #: src/backend/script/Script.cpp:92
 #, kde-format
@@ -7897,16 +7897,14 @@ msgid "%1: run %2 script"
 msgstr "%1: spustit skript %2"
 
 #: src/backend/script/Script.cpp:336
-#, fuzzy, kde-format
-#| msgid "%1: run %2 script"
+#, kde-format
 msgid "%1: debug %2 script"
-msgstr "%1: spustit skript %2"
+msgstr "%1: ladit skript %2"
 
 #: src/backend/script/Script.cpp:354
-#, fuzzy, kde-format
-#| msgid "Failed to run the script."
+#, kde-format
 msgid "Failed to debug the script."
-msgstr "Spuštění skriptu selhalo."
+msgstr "Ladění skriptu selhalo."
 
 #: src/backend/script/Script.cpp:464
 #, kde-format
@@ -18670,6 +18668,7 @@ msgstr "Projekt byl úspěšně spuštěn (za %1 sekund)."
 msgid ""
 "A script is being debugged. Stop the debugger before closing the project."
 msgstr ""
+"Probíhá ladění skriptu. Před zavřením projektu zastavte ladicí program."
 
 #: src/frontend/MainWin.cpp:999
 #, kde-format
@@ -19364,6 +19363,8 @@ msgid ""
 "Run the script in the debugger, the execution pauses at the breakpoints. "
 "Continues the execution if paused."
 msgstr ""
+"Spusťte skript v ladicím programu; provádění se zastaví na bodech přerušení. "
+"Pokud je provádění pozastaveno, pokračuje se v něm."
 
 #: src/frontend/script/ScriptEditor.cpp:165
 #, kde-format
@@ -19383,13 +19384,12 @@ msgstr "Krok ven"
 #: src/frontend/script/ScriptEditor.cpp:168
 #, kde-format
 msgid "Stop Debugging"
-msgstr ""
+msgstr "Zastavit ladění"
 
 #: src/frontend/script/ScriptEditor.cpp:170
-#, fuzzy, kde-format
-#| msgid "Toggle Options"
+#, kde-format
 msgid "Toggle Breakpoint"
-msgstr "Povolit možnosti"
+msgstr "Přepnout bod přerušení"
 
 #: src/frontend/SettingsDatasetsPage.cpp:27
 #, kde-format
