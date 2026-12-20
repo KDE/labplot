@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: labplot\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-20 00:55+0000\n"
-"PO-Revision-Date: 2026-12-16 16:45+0100\n"
+"PO-Revision-Date: 2026-12-20 06:35+0100\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <kde-i18n-doc@kde.org>\n"
 "Language: ka\n"
@@ -21072,10 +21072,9 @@ msgstr "სვეტების გაბრტყელება"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:379
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:3082
-#, fuzzy, kde-format
-#| msgid "Variables"
+#, kde-format
 msgid "Dummy Variables"
-msgstr "ცვლადები"
+msgstr "არაფრისგამკეთებელი ცვლადები"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:382
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:1172
@@ -21454,19 +21453,21 @@ msgid_plural ""
 "%1 dummy variables are going to be created for the selected columns. Do you "
 "really want to continue?"
 msgstr[0] ""
+"მონშნული სვეტებისთვის შეიქმნება %1 არაფრისგამკეთებელი ცვლადი. მართლა გნებავთ "
+"გაგრძელება?"
 msgstr[1] ""
+"მონშნული სვეტებისთვის შეიქმნება %1 არაფრისგამკეთებელი ცვლადი. მართლა გნებავთ "
+"გაგრძელება?"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:3090
-#, fuzzy, kde-format
-#| msgid "%1: replicate values"
+#, kde-format
 msgid "%1: create dummy variables"
-msgstr "%1: მნიშვნელობების რეპლიკაცია"
+msgstr "%1: არაფრისგამკეთებელი ცვლადების შექმნა"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:3118
-#, fuzzy, kde-format
-#| msgid "Number of variables: %1"
+#, kde-format
 msgid "Dummy Variables of %1"
-msgstr "ცვლადების რაოდენობა: %1"
+msgstr "%1-ის არაფრისგამკეთებელი ცვლადები"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:3151
 #, kde-format

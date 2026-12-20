@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-20 00:55+0000\n"
-"PO-Revision-Date: 2026-12-19 09:16+0200\n"
+"PO-Revision-Date: 2026-12-20 07:46+0200\n"
 "Last-Translator: Alexander Yavorsky <kekcuha@gmail.com>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
 "Language: ru\n"
@@ -21429,10 +21429,9 @@ msgstr "Выровнять столбцы"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:379
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:3082
-#, fuzzy, kde-format
-#| msgid "Variables"
+#, kde-format
 msgid "Dummy Variables"
-msgstr "Переменные"
+msgstr "Фиктивные переменные"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:382
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:1172
@@ -21823,21 +21822,23 @@ msgid_plural ""
 "%1 dummy variables are going to be created for the selected columns. Do you "
 "really want to continue?"
 msgstr[0] ""
+"Для выбранных столбцов будет создана %1 фиктивная переменная. Продолжить?"
 msgstr[1] ""
+"Для выбранных столбцов будут созданы %1 фиктивные переменные. Продолжить?"
 msgstr[2] ""
+"Для выбранных столбцов будет создано %1 фиктивных переменных. Продолжить?"
 msgstr[3] ""
+"Для выбранных столбцов будет создана %1 фиктивная переменная. Продолжить?"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:3090
-#, fuzzy, kde-format
-#| msgid "%1: replicate values"
+#, kde-format
 msgid "%1: create dummy variables"
-msgstr "%1: повторение значений"
+msgstr "%1: создание фиктивных переменных"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:3118
-#, fuzzy, kde-format
-#| msgid "Number of variables: %1"
+#, kde-format
 msgid "Dummy Variables of %1"
-msgstr "Число переменных: %1"
+msgstr "Фиктивные переменные для %1"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:3151
 #, kde-format
