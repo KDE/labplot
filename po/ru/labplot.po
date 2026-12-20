@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: labplot\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-13 03:40+0000\n"
-"PO-Revision-Date: 2026-12-13 07:49+0200\n"
+"PO-Revision-Date: 2026-12-19 09:16+0200\n"
 "Last-Translator: Alexander Yavorsky <kekcuha@gmail.com>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
 "Language: ru\n"
@@ -19633,7 +19633,7 @@ msgid ""
 msgstr ""
 "Термины необходимо использовать в соответствии с <a href=\"https://internet-"
 "law.ru/gosts/gost/65118/\">ГОСТ 34100.1-2017 Руководство по выражению "
-"неопределенности измерения</a>"
+"неопределённости измерения</a>"
 
 #: src/frontend/SettingsGeneralPage.cpp:273
 #, kde-format
@@ -26901,7 +26901,7 @@ msgstr ""
 "<html><head/><body><p>Термины необходимо использовать в соответствии с <a "
 "href=\"https://internet-law.ru/gosts/gost/65118/\"><span style=\" text-"
 "decoration: underline; color:#2980b9;\">ГОСТ 34100.1-2017 Руководство по "
-"выражению неопределенности измерения</span></a></p></body></html>"
+"выражению неопределённости измерения</span></a></p></body></html>"
 
 #. i18n: ectx: property (text), widget (QCheckBox, chkGUMTerms)
 #: src/frontend/ui/settingsgeneralpage.ui:142
