@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: labplot2\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-18 00:57+0000\n"
+"POT-Creation-Date: 2026-12-20 00:55+0000\n"
 "PO-Revision-Date: 2025-03-23 07:29+0100\n"
 "Last-Translator: Oliver Kellogg <olivermkellogg@gmail.com>\n"
 "Language-Team: Esperanto <kde-i18n-eo@kde.org>\n"
@@ -52,7 +52,7 @@ msgstr "Alinomi"
 
 #: src/backend/core/AbstractAspect.cpp:453
 #: src/backend/spreadsheet/Spreadsheet.cpp:962
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:542
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:543
 #: src/frontend/widgets/FITSHeaderEditWidget.cpp:266
 #: src/frontend/worksheet/WorksheetView.cpp:139
 #, kde-format
@@ -338,13 +338,13 @@ msgid "%1: unmask cells"
 msgstr "%1: malmaskigi ĉelojn"
 
 #: src/backend/core/abstractcolumncommands.cpp:301
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:2730
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:2734
 #, kde-format
 msgid "%1: set heatmap format"
 msgstr "%1: agordi varmmapformaton"
 
 #: src/backend/core/abstractcolumncommands.cpp:327
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:2748
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:2752
 #, kde-format
 msgid "%1: remove heatmap format"
 msgstr "%1: forigu varmmapformaton"
@@ -626,7 +626,7 @@ msgid "%1: change cell values"
 msgstr "%1: ŝanĝi ĉelvalorojn"
 
 #: src/backend/core/column/columncommands.cpp:541
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:2904
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:2908
 #, kde-format
 msgid "%1: set plot designation"
 msgstr "%1: agordi diagramon"
@@ -2355,10 +2355,10 @@ msgstr "Ŝlosilo"
 #: src/frontend/dockwidgets/XYFitCurveDock.cpp:412
 #: src/frontend/matrix/MatrixView.cpp:643
 #: src/frontend/spreadsheet/FlattenColumnsDialog.cpp:187
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:2636
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:2656
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:2673
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:2689
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:2640
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:2660
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:2677
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:2693
 #: src/frontend/ui/dockwidgets/columndock.ui:542
 #: src/frontend/widgets/FITSHeaderEditWidget.cpp:63
 #, kde-format
@@ -6504,13 +6504,13 @@ msgid "unexpected end of document"
 msgstr "neatendita fino de dokumento"
 
 #: src/backend/matrix/Matrix.cpp:136
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3967
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:4085
 #, kde-format
 msgid "FITS image"
 msgstr "FITS bildo"
 
 #: src/backend/matrix/Matrix.cpp:136
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3967
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:4085
 #, kde-format
 msgid "FITS table"
 msgstr "FITS tablo"
@@ -10130,7 +10130,7 @@ msgstr "Analizaj Diagramoj"
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:553
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2348
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2350
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:616
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:617
 #, kde-format
 msgctxt "Curve fitting"
 msgid "Fit"
@@ -12976,73 +12976,73 @@ msgid "Shift Down Y"
 msgstr "Shift Down Y"
 
 #: src/frontend/ActionsManager.cpp:723
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:545
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:546
 #, kde-format
 msgid "Insert Row Above"
 msgstr "Enigi Vicon Supre"
 
 #: src/frontend/ActionsManager.cpp:726
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:546
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:547
 #, kde-format
 msgid "Insert Row Below"
 msgstr "Enmeti Vicon Malsupre"
 
 #: src/frontend/ActionsManager.cpp:729
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:549
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:550
 #, kde-format
 msgid "Remo&ve Selected Row(s)"
 msgstr "Forigi Elektita(j)n &Vico(j)n"
 
 #: src/frontend/ActionsManager.cpp:733
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:398
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:399
 #, kde-format
 msgid "Insert Column Left"
 msgstr "Enmeti Kolumnon Maldekstre"
 
 #: src/frontend/ActionsManager.cpp:736
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:399
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:400
 #, kde-format
 msgid "Insert Column Right"
 msgstr "Enmeti Kolumnon Dekstre"
 
 #: src/frontend/ActionsManager.cpp:739
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:402
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:403
 #, kde-format
 msgid "Delete Selected Column(s)"
 msgstr "Forigi Elektita(j)n Kolumno(j)n"
 
 #: src/frontend/ActionsManager.cpp:743
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:532
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:533
 #, kde-format
 msgid "&Sort..."
 msgstr "&Ordigi..."
 
 #: src/frontend/ActionsManager.cpp:744
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:533
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:534
 #, kde-format
 msgid "Sort multiple columns together"
 msgstr "Ordigi multoblajn kolumnojn kune"
 
 #: src/frontend/ActionsManager.cpp:747
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:534
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:535
 #, kde-format
 msgid "Sort &Ascending"
 msgstr "Ordigi Kresk&ante"
 
 #: src/frontend/ActionsManager.cpp:748
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:535
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:536
 #, kde-format
 msgid "Sort the selected columns separately in ascending order"
 msgstr "Ordigi la elektitajn kolumnojn aparte en kreska ordo"
 
 #: src/frontend/ActionsManager.cpp:751
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:536
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:537
 #, kde-format
 msgid "Sort &Descending"
 msgstr "Or&digi Malkreske"
 
 #: src/frontend/ActionsManager.cpp:752
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:537
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:538
 #, kde-format
 msgid "Sort the selected columns separately in descending order"
 msgstr "Ordigi la elektitajn kolumnojn aparte en malkreska ordo"
@@ -13502,16 +13502,16 @@ msgid "Curve"
 msgstr "Kurbo"
 
 #: src/frontend/datapicker/DatapickerImageView.cpp:884
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:4210
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:4265
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:4328
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:4383
 #: src/frontend/worksheet/WorksheetView.cpp:2186
 #, kde-format
 msgid "Failed to export"
 msgstr "Malsukcesis eksporti"
 
 #: src/frontend/datapicker/DatapickerImageView.cpp:884
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:4210
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:4265
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:4328
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:4383
 #: src/frontend/worksheet/WorksheetView.cpp:2186
 #, kde-format
 msgid "Failed to write to '%1'. Please check the path."
@@ -18856,13 +18856,13 @@ msgid "Const Values"
 msgstr "Konstantaj Valoroj"
 
 #: src/frontend/matrix/MatrixView.cpp:139
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:403
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:404
 #, kde-format
 msgid "Clear Content"
 msgstr "Klara Enhavo"
 
 #: src/frontend/matrix/MatrixView.cpp:140
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:387
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:388
 #, kde-format
 msgid "&Go to Cell..."
 msgstr "&Iri al Ĉelo..."
@@ -18949,20 +18949,20 @@ msgid "Clea&r Rows"
 msgstr "Fo&rviŝi Vicojn"
 
 #: src/frontend/matrix/MatrixView.cpp:247
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:572
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:573
 #: src/frontend/worksheet/ExportWorksheetDialog.cpp:82
 #, kde-format
 msgid "Selection"
 msgstr "Elekto"
 
 #: src/frontend/matrix/MatrixView.cpp:269
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:668
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:669
 #, kde-format
 msgid "Generate Data"
 msgstr "Generi Datumojn"
 
 #: src/frontend/matrix/MatrixView.cpp:274
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:684
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:686
 #, kde-format
 msgid "Manipulate Data"
 msgstr "Manipuli Datumojn"
@@ -19011,7 +19011,7 @@ msgid "%1: cut selected cell(s)"
 msgstr "%1: tranĉi elektita(j)n ĉelo(j)n"
 
 #: src/frontend/matrix/MatrixView.cpp:715
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:1850
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:1854
 #, kde-format
 msgid "%1: paste from clipboard"
 msgstr "%1: alglui el tondujo"
@@ -19147,20 +19147,20 @@ msgstr "Asistantoj"
 
 #: src/frontend/notebook/NotebookView.cpp:330
 #: src/frontend/ProjectExplorer.cpp:266
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:602
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:603
 #, kde-format
 msgid "Plot Data"
 msgstr "Plot Datumoj"
 
 #: src/frontend/notebook/NotebookView.cpp:334
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:634
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:635
 #, fuzzy, kde-format
 #| msgid "Statistical Plots"
 msgid "Statistical Analysis"
 msgstr "Statistikaj grafikoj"
 
 #: src/frontend/notebook/NotebookView.cpp:335
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:635
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:636
 #, kde-format
 msgid "Hypothesis Test"
 msgstr ""
@@ -19186,7 +19186,7 @@ msgid "Ready"
 msgstr "Preta"
 
 #: src/frontend/notebook/NotebookView.cpp:419
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:919
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:922
 #, kde-format
 msgid "Hypothesis Test for %1"
 msgstr ""
@@ -19305,7 +19305,7 @@ msgid "Search/Filter Options"
 msgstr "Serĉu/Filtrilaj Opcioj"
 
 #: src/frontend/ProjectExplorer.cpp:305 src/frontend/ProjectExplorer.cpp:463
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:1060
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:1063
 #, kde-format
 msgid "Columns"
 msgstr "Kolumnoj"
@@ -21102,370 +21102,377 @@ msgstr "Ekzemplaj Valoroj"
 msgid "Flatten Columns"
 msgstr "Platigi Kolumnojn"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:381
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:1169
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:1575
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:379
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3082
+#, fuzzy, kde-format
+#| msgid "Variables"
+msgid "Dummy Variables"
+msgstr "Variabloj"
+
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:382
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:1172
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:1578
 #, kde-format
 msgid "Show Comments"
 msgstr "Montri Komentojn"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:382
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:1180
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:1580
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:383
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:1183
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:1583
 #, kde-format
 msgid "Show Sparklines"
 msgstr "Montri Sparkliniojn"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:384
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:385
 #, kde-format
 msgid "Clear Spreadsheet"
 msgstr "Klara kalkultabelo"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:385
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:386
 #, kde-format
 msgid "Clear Masks"
 msgstr "Klaraj Maskoj"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:386
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:387
 #, fuzzy, kde-format
 #| msgid "&Transpose"
 msgid "Transpose"
 msgstr "&Transmeti"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:388
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:389
 #, kde-format
 msgid "&Search"
 msgstr "&Serĉi"
 
 #. i18n: ectx: property (text), widget (QPushButton, bReplaceNext)
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:390
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:391
 #: src/frontend/ui/spreadsheet/searchreplacewidget.ui:225
 #, kde-format
 msgid "&Replace"
 msgstr "Ans&tataŭigi"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:392
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:538
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:393
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:539
 #, kde-format
 msgid "Column Statistics..."
 msgstr "Kolumna Statistiko..."
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:394
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:395
 #, fuzzy, kde-format
 #| msgid "Column Statistics Spreadsheet"
 msgid "Columns Statistics Spreadsheet"
 msgstr "Kolumnostatistika Tabelfolio"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:400
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:401
 #, kde-format
 msgid "Insert Multiple Columns Left"
 msgstr "Enmeti Multoblajn Kolumnojn Maldekstre"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:401
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:402
 #, kde-format
 msgid "Insert Multiple Columns Right"
 msgstr "Enmeti Multoblajn Kolumnojn Dekstre"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:404
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:1681
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:405
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:1684
 #, kde-format
 msgid "Freeze Column"
 msgstr "Frostigi Kolumnon"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:439
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:440
 #, kde-format
 msgid "Add"
 msgstr "Aldoni"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:441
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:442
 #, kde-format
 msgid "Subtract"
 msgstr "Subtrahi"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:443
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:444
 #, kde-format
 msgid "Multiply"
 msgstr "Multobligi"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:445
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:446
 #, kde-format
 msgid "Divide"
 msgstr "Dividi"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:447
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:448
 #, kde-format
 msgid "Drop Values"
 msgstr "Faligi Valorojn"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:448
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:449
 #, kde-format
 msgid "Mask Values"
 msgstr "Maski Valorojn"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:450
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:451
 #, kde-format
 msgid "Reverse"
 msgstr "Reverse"
 
 #. i18n("Join"), this);
 #. algorithms - baseline subtraction, outliar removal, etc.
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:454
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:455
 #, kde-format
 msgid "Subtract Baseline"
 msgstr "Subtrahi Bazlinion"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:460
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:461
 #, kde-format
 msgid "Divide by Sum"
 msgstr "Dividi per Sumo"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:463
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:464
 #, kde-format
 msgid "Divide by Min"
 msgstr "Dividi per Min"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:466
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:467
 #, kde-format
 msgid "Divide by Max"
 msgstr "Dividi per Max"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:469
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:470
 #, kde-format
 msgid "Divide by Count"
 msgstr "Dividi per Kalkulo"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:472
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:473
 #, kde-format
 msgid "Divide by Mean"
 msgstr "Dividi per Mezumo"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:475
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:476
 #, kde-format
 msgid "Divide by Median"
 msgstr "Dividi per Mediano"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:478
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:479
 #, kde-format
 msgid "Divide by Mode"
 msgstr "Dividi per Reĝimo"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:481
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:482
 #, kde-format
 msgid "Divide by Range"
 msgstr "Dividi per Gamo"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:484
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:485
 #, kde-format
 msgid "Divide by SD"
 msgstr "Dividi per SD"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:487
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:488
 #, kde-format
 msgid "Divide by MAD"
 msgstr "Dividi per MAD"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:490
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:491
 #, kde-format
 msgid "Divide by IQR"
 msgstr "Dividi per IQR"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:493
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:494
 #, kde-format
 msgid "(x-Mean)/SD"
 msgstr "(x-Media)/SD"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:496
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:497
 #, kde-format
 msgid "(x-Median)/MAD"
 msgstr "(x-Mediano)/MAD"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:499
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:500
 #, kde-format
 msgid "(x-Median)/IQR"
 msgstr "(x-Mediano)/IQR"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:502
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:503
 #, kde-format
 msgid "Rescale to [a, b]"
 msgstr "Reskalo al [a, b]"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:541
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:542
 #, kde-format
 msgid "Heatmap"
 msgstr "Varmomapo"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:547
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:548
 #, kde-format
 msgid "Insert Multiple Rows Above"
 msgstr "Enmeti Multoblajn Vicojn Supre"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:548
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:549
 #, kde-format
 msgid "Insert Multiple Rows Below"
 msgstr "Enmeti Multoblajn Vicojn Malsupre"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:550
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:551
 #, kde-format
 msgid "Delete Rows With Missing Values"
 msgstr "Forigi Vicojn Kun Mankantaj Valoroj"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:551
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:552
 #, kde-format
 msgid "Mask Rows With Missing Values"
 msgstr "Maski Vicojn Kun Mankantaj Valoroj"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:552
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:553
 #, kde-format
 msgid "Row Statisti&cs"
 msgstr "Vico-Statisti&koj"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:560
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:2353
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:561
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:2357
 #, kde-format
 msgid "Seasonal Decomposition"
 msgstr ""
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:606
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:607
 #, kde-format
 msgid "Conditional Formatting"
 msgstr "Kondiĉa Formatado"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:621
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:622
 #, kde-format
 msgctxt "Curve fitting"
 msgid "Fit Distribution"
 msgstr "Fit Distribution"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:626
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:627
 #, kde-format
 msgid "Analyze and Plot Data"
 msgstr "Analizi kaj Diagramigi Datumojn"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:641
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:642
 #, fuzzy, kde-format
 #| msgid "Statistical Plots"
 msgid "Time Series Analysis"
 msgstr "Statistikaj grafikoj"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:650
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:651
 #, kde-format
 msgid "Set Column As"
 msgstr "Agordi Kolumnon Kiel"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:720
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:722
 #, kde-format
 msgid "Normalize"
 msgstr "Normaligi"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:743
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:745
 #, kde-format
 msgid "Ladder of Powers"
 msgstr "Ŝtupetaro de Potencoj"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:1167
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:1573
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:1170
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:1576
 #, kde-format
 msgid "Hide Comments"
 msgstr "Kaŝi Komentojn"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:1178
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:1578
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:1181
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:1581
 #, kde-format
 msgid "Hide Sparklines"
 msgstr "Kaŝi Sparkliniojn"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:1685
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:1688
 #, kde-format
 msgid "Unfreeze Column"
 msgstr "Malfrostigi Kolumnon"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:1962
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:1966
 #, fuzzy, kde-format
 #| msgid "Import as:"
 msgid "Import Headers"
 msgstr "Importi kiel:"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:1963
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:1967
 #, kde-format
 msgid "Do you want to use the first row as column headers?"
 msgstr ""
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:2126
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:2130
 #, kde-format
 msgid "Not enough memory to finalize this operation."
 msgstr "Ne sufiĉa memoro por fini ĉi tiun operacion."
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:2140
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:2144
 #, kde-format
 msgid "%1: mask selected cells"
 msgstr "%1: maski elektitajn ĉelojn"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:2187
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:2191
 #, kde-format
 msgid "%1: unmask selected cells"
 msgstr "%1: malmaskigi elektitajn ĉelojn"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:2361
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:2372
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:2365
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:2376
 #, kde-format
 msgid "Seasonal Decomposition for %1"
 msgstr ""
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:2393
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:2397
 #, kde-format
 msgid "%1: fill cells with row numbers"
 msgstr "%1: plenigi ĉelojn per vicaj nombroj"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:2457
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:2461
 #, kde-format
 msgid "%1: fill column with row numbers"
 msgid_plural "%1: fill columns with row numbers"
 msgstr[0] "%1: plenigi kolumnon per viconombroj"
 msgstr[1] "%1: plenigi kolumnojn per viconombroj"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:2500
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:2504
 #, kde-format
 msgid "%1: fill cells with random values"
 msgstr "%1: plenigi ĉelojn per hazardaj valoroj"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:2625
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:2629
 #, kde-format
 msgid "%1: fill cells with const values"
 msgstr "%1: plenigi ĉelojn kun konst-valoroj"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:2635
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:2656
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:2673
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:2689
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:2639
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:2660
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:2677
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:2693
 #, kde-format
 msgid "Fill the selection with constant value"
 msgstr "Plenigi la elekton per konstanta valoro"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:2768
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:2806
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:2772
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:2810
 #, kde-format
 msgid "Insert empty columns"
 msgstr "Enmeti malplenajn kolumnojn"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:2769
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:2807
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:2773
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:2811
 #, kde-format
 msgid "Enter the number of columns to insert"
 msgstr "Enigi la nombron da kolumnoj por enmeti"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:2840
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:2844
 #, kde-format
 msgid "%1: remove selected columns"
 msgstr "%1: forigi elektitajn kolumnojn"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:2937
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:2941
 #, kde-format
 msgid "%1: reverse column"
 msgid_plural "%1: reverse columns"
 msgstr[0] "%1: renversa kolumno"
 msgstr[1] "%1: renversaj kolumnoj"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3019
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3023
 #, kde-format
 msgid ""
 "The selected columns have different data types and cannot be flattened "
@@ -21474,236 +21481,259 @@ msgstr ""
 "La elektitaj kolumnoj havas malsamajn datumtipojn kaj ne povas esti "
 "platigitaj pro tio."
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3033
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3079
+#, kde-format
+msgid ""
+"%1 dummy variable is going to be created for the selected columns. Do you "
+"really want to continue?"
+msgid_plural ""
+"%1 dummy variables are going to be created for the selected columns. Do you "
+"really want to continue?"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3090
+#, fuzzy, kde-format
+#| msgid "%1: replace values"
+msgid "%1: create dummy variables"
+msgstr "%1: anstataŭigi valorojn"
+
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3118
+#, fuzzy, kde-format
+#| msgid "Number of variables: %1"
+msgid "Dummy Variables of %1"
+msgstr "Nombro da variabloj: %1"
+
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3151
 #, fuzzy, kde-format
 #| msgid "The file already exists. Do you really want to overwrite it?"
 msgid "The spreadsheet has %1 rows. Do you really want to transpose it?"
 msgstr "La dosiero jam ekzistas. Ĉu vi vere volas anstataŭigi ĝin?"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3034
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3152
 #, fuzzy, kde-format
 #| msgctxt "@title:window"
 #| msgid "Print Spreadsheet"
 msgid "Transpose Spreadsheet"
 msgstr "Presi Tabelfolion"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3070
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3188
 #, kde-format
 msgid "%1: normalize columns"
 msgstr "%1: normaligi kolumnojn"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3090
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3208
 #, kde-format
 msgid "Sum = 0"
 msgstr "Sumo = 0"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3101
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3219
 #, kde-format
 msgid "Min = 0"
 msgstr "Min = 0"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3112
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3230
 #, kde-format
 msgid "Max = 0"
 msgstr "Maksimumo = 0"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3123
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3241
 #, kde-format
 msgid "Count = 0"
 msgstr "Nombro = 0"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3134
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3252
 #, kde-format
 msgid "Mean = 0"
 msgstr "Mezumo = 0"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3145
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3263
 #, kde-format
 msgid "Median = 0"
 msgstr "Mediano = 0"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3157
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3275
 #, kde-format
 msgid "Mode = 0"
 msgstr "Reĝimo = 0"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3159
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3277
 #, kde-format
 msgid "'Mode not defined'"
 msgstr "'Reĝimo ne difinita'"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3170
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3288
 #, kde-format
 msgid "Range = 0"
 msgstr "Gamo = 0"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3181
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3215
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3299
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3333
 #, kde-format
 msgid "SD = 0"
 msgstr "SD = 0"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3192
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3227
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3310
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3345
 #, kde-format
 msgid "MAD = 0"
 msgstr "MAD = 0"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3203
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3239
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3321
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3357
 #, kde-format
 msgid "IQR = 0"
 msgstr "IQR = 0"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3251
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3369
 #, kde-format
 msgid "Max - Min = 0"
 msgstr "Maksimumo - Min = 0"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3270
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3388
 #, kde-format
 msgid "Normalization not possible"
 msgstr "Normaligo ne eblas"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3282
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3400
 #, kde-format
 msgid "%1: power transform columns"
 msgstr "%1: kolumnoj de potenco transformo"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3398
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3516
 #, kde-format
 msgid "%1: column statistics"
 msgstr "%1: kolumna statistiko"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3429
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3547
 #, kde-format
 msgid "Selection in %1"
 msgstr "Elekto en %1"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3472
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3590
 #, kde-format
 msgid "%1: row statistics"
 msgstr "%1: vicaj statistikoj"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3482
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3600
 #, kde-format
 msgid "Row %1"
 msgstr "Vico %1"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3507
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3543
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3625
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3661
 #, kde-format
 msgid "Insert multiple rows"
 msgstr "Enmeti plurajn vicojn"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3508
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3544
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3626
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3662
 #, kde-format
 msgid "Enter the number of rows to insert"
 msgstr "Enigi la nombron da vicoj por enmeti"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3579
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3697
 #, kde-format
 msgid "%1: remove selected rows"
 msgstr "%1: forigi elektitajn vicojn"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3634
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:3752
 #, kde-format
 msgid "%1: clear selected cells"
 msgstr "%1: forigi elektitajn ĉelojn"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3902
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:4020
 #, kde-format
 msgid "Selected 1: %1 rows, %2 columns"
 msgstr "Elektita 1: %1 vicoj, %2 kolumnoj"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3911
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:4029
 #, kde-format
 msgid "Selected: %1 cells"
 msgstr "Elektitaj: %1 ĉeloj"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3930
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:4048
 #, kde-format
 msgid "row"
 msgid_plural "rows"
 msgstr[0] "vico"
 msgstr[1] "vicoj"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3931
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:4049
 #, kde-format
 msgid "column"
 msgid_plural "columns"
 msgstr[0] "kolumno"
 msgstr[1] "kolumnoj"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3932
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:4050
 #, kde-format
 msgid "cells"
 msgstr "ĉeloj"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3933
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:4051
 #, kde-format
 msgid "masked value"
 msgstr "maskita valoro"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3933
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:4051
 #, kde-format
 msgid "masked values"
 msgstr "maskitaj valoroj"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3934
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:4052
 #, kde-format
 msgid "missing value"
 msgstr "mankanta valoro"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3934
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:4052
 #, kde-format
 msgid "missing values"
 msgstr "mankantaj valoroj"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3935
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:4053
 #, kde-format
 msgid " , "
 msgstr " , "
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3935
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3936
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:4053
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:4054
 #, kde-format
 msgid "%1"
 msgstr "%1"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3936
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:4054
 #, kde-format
 msgid ", "
 msgstr ", "
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3940
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:4058
 #, kde-format
 msgid "Selected: %1 %2, %3 %4%5 %6 %7 %8"
 msgstr "Elektitaj: %1 %2, %3 %4%5 %6 %7 %8"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:3950
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:4068
 #, kde-format
 msgid "Selected: %1 %2%3 %4 %5 %6"
 msgstr "Elektite: %1 %2%3 %4 %5 %6"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:4029
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:4147
 #, kde-format
 msgctxt "@title:window"
 msgid "Print Spreadsheet"
 msgstr "Presi Tabelfolion"
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:4644
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:4762
 #, kde-format
 msgid "Couldn't create the SQLite database %1."
 msgstr "Ne eblis krei la datumbazon SQLite %1."
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:4676
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:4794
 #, kde-format
 msgid "Failed to create table in the SQLite database %1."
 msgstr "Malsukcesis krei tabelon en la datumbazo SQLite %1."
 
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:4754
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:4872
 #, kde-format
 msgid "Failed to insert values into the table."
 msgstr "Malsukcesis enigi valorojn en la tabelon."
