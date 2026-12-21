@@ -69,6 +69,12 @@
         },
         {
             "name": "eigen",
+	    "config-opts": [
+	        "-DEIGEN_BUILD_TESTING=OFF",
+		"-DEIGEN_BUILD_BLAS=OFF",
+		"-DEIGEN_BUILD_LAPACK=OFF",
+		"-DEIGEN_BUILD_DOC=OFF"
+	    ],
             "buildsystem": "cmake-ninja",
             "builddir": true,
             "sources": [
