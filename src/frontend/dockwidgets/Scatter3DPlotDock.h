@@ -37,6 +37,8 @@ private Q_SLOTS:
 	void yColumnChanged(const QModelIndex&);
 	void zColumnChanged(const QModelIndex&);
 	void pointStyleChanged(int);
+	void itemSizeChanged(double);
+	void opacityChanged(double);
 	void colorChanged(QColor);
 
 	// SLOTs for changes triggered in Scatter3DPlot
@@ -44,6 +46,8 @@ private Q_SLOTS:
 	void plotYColumnChanged(const AbstractColumn*);
 	void plotZColumnChanged(const AbstractColumn*);
 	void plotPointStyleChanged(Scatter3DPlot::PointStyle);
+	void plotItemSizeChanged(float);
+	void plotOpacityChanged(float);
 	void plotColorChanged(QColor);
 
 private:

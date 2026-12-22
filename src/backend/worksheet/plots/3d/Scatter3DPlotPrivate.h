@@ -10,6 +10,8 @@ public:
 	explicit Scatter3DPlotPrivate(Scatter3DPlot*);
 
 	Scatter3DPlot::PointStyle pointStyle{Scatter3DPlot::Sphere};
+	float itemSize{0.1f};
+	float opacity{1.0f};
 	QColor color{Qt::blue};
 
 	const AbstractColumn* xColumn{nullptr};

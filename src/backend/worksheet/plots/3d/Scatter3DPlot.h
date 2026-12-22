@@ -22,6 +22,8 @@ public:
 	};
 
 	BASIC_D_ACCESSOR_DECL(Scatter3DPlot::PointStyle, pointStyle, PointStyle)
+	BASIC_D_ACCESSOR_DECL(float, itemSize, ItemSize)
+	BASIC_D_ACCESSOR_DECL(float, opacity, Opacity)
 	BASIC_D_ACCESSOR_DECL(QColor, color, Color)
 
 	POINTER_D_ACCESSOR_DECL(const AbstractColumn, xColumn, XColumn)
@@ -47,6 +49,8 @@ public:
 
 Q_SIGNALS:
 	void pointStyleChanged(Scatter3DPlot::PointStyle);
+	void itemSizeChanged(float);
+	void opacityChanged(float);
 	void colorChanged(QColor);
 	void xColumnChanged(const AbstractColumn*);
 	void yColumnChanged(const AbstractColumn*);

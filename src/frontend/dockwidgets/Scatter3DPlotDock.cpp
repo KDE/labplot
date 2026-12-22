@@ -32,6 +32,8 @@ Scatter3DPlotDock::Scatter3DPlotDock(QWidget* parent)
 	connect(ui.cbYCoordinate, &TreeViewComboBox::currentModelIndexChanged, this, &Scatter3DPlotDock::yColumnChanged);
 	connect(ui.cbZCoordinate, &TreeViewComboBox::currentModelIndexChanged, this, &Scatter3DPlotDock::zColumnChanged);
 	connect(ui.cbPointStyle, QOverload<int>::of(&QComboBox::currentIndexChanged), this, &Scatter3DPlotDock::pointStyleChanged);
+	connect(ui.sbItemSize, QOverload<double>::of(&QDoubleSpinBox::valueChanged), this, &Scatter3DPlotDock::itemSizeChanged);
+	connect(ui.dsbOpacity, QOverload<double>::of(&QDoubleSpinBox::valueChanged), this, &Scatter3DPlotDock::opacityChanged);
 	connect(ui.kcbColor, &KColorButton::changed, this, &Scatter3DPlotDock::colorChanged);
 }
 
@@ -55,6 +57,8 @@ void Scatter3DPlotDock::setPlots(const QList<Scatter3DPlot*>& plots) {
 	ui.cbYCoordinate->setAspect(m_plot->yColumn());
 	ui.cbZCoordinate->setAspect(m_plot->zColumn());
 	ui.cbPointStyle->setCurrentIndex(static_cast<int>(m_plot->pointStyle()));
+	ui.sbItemSize->setValue(m_plot->itemSize());
+	ui.dsbOpacity->setValue(m_plot->opacity());
 	ui.kcbColor->setColor(m_plot->color());
 
 	// Connect to plot signals
@@ -63,6 +67,8 @@ void Scatter3DPlotDock::setPlots(const QList<Scatter3DPlot*>& plots) {
 		connect(plot, &Scatter3DPlot::yColumnChanged, this, &Scatter3DPlotDock::plotYColumnChanged);
 		connect(plot, &Scatter3DPlot::zColumnChanged, this, &Scatter3DPlotDock::plotZColumnChanged);
 		connect(plot, &Scatter3DPlot::pointStyleChanged, this, &Scatter3DPlotDock::plotPointStyleChanged);
+		connect(plot, &Scatter3DPlot::itemSizeChanged, this, &Scatter3DPlotDock::plotItemSizeChanged);
+		connect(plot, &Scatter3DPlot::opacityChanged, this, &Scatter3DPlotDock::plotOpacityChanged);
 		connect(plot, &Scatter3DPlot::colorChanged, this, &Scatter3DPlotDock::plotColorChanged);
 	}
 
@@ -132,6 +138,18 @@ void Scatter3DPlotDock::pointStyleChanged(int index) {
 		plot->setPointStyle(static_cast<Scatter3DPlot::PointStyle>(index));
 }
 
+void Scatter3DPlotDock::itemSizeChanged(double size) {
+	CONDITIONAL_LOCK_RETURN;
+	for (auto* plot : m_plots)
+		plot->setItemSize(static_cast<float>(size));
+}
+
+void Scatter3DPlotDock::opacityChanged(double opacity) {
+	CONDITIONAL_LOCK_RETURN;
+	for (auto* plot : m_plots)
+		plot->setOpacity(static_cast<float>(opacity));
+}
+
 void Scatter3DPlotDock::colorChanged(QColor color) {
 	CONDITIONAL_LOCK_RETURN;
 	for (auto* plot : m_plots)
@@ -160,6 +178,16 @@ void Scatter3DPlotDock::plotZColumnChanged(const AbstractColumn* column) {
 void Scatter3DPlotDock::plotPointStyleChanged(Scatter3DPlot::PointStyle style) {
 	CONDITIONAL_LOCK_RETURN;
 	ui.cbPointStyle->setCurrentIndex(static_cast<int>(style));
+}
+
+void Scatter3DPlotDock::plotItemSizeChanged(float size) {
+	CONDITIONAL_LOCK_RETURN;
+	ui.sbItemSize->setValue(size);
+}
+
+void Scatter3DPlotDock::plotOpacityChanged(float opacity) {
+	CONDITIONAL_LOCK_RETURN;
+	ui.dsbOpacity->setValue(opacity);
 }
 
 void Scatter3DPlotDock::plotColorChanged(QColor color) {

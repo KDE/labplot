@@ -129,8 +129,6 @@ BASIC_SHARED_D_READER_IMPL(Scatter3DScene, const AbstractColumn*, zColumn, zColu
 BASIC_SHARED_D_READER_IMPL(Scatter3DScene, QString, xColumnPath, xColumnPath)
 BASIC_SHARED_D_READER_IMPL(Scatter3DScene, QString, yColumnPath, yColumnPath)
 BASIC_SHARED_D_READER_IMPL(Scatter3DScene, QString, zColumnPath, zColumnPath)
-BASIC_SHARED_D_READER_IMPL(Scatter3DScene, Scatter3DScene::PointStyle, pointStyle, pointStyle)
-BASIC_SHARED_D_READER_IMPL(Scatter3DScene, QColor, color, color)
 // ##############################################################################
 // #################  setter methods and undo commands ##########################
 // ##############################################################################
@@ -166,20 +164,6 @@ void Scatter3DScene::setZColumn(const AbstractColumn* zCol) {
 		if (zCol->parentAspect())
 			connect(zCol->parentAspect(), &AbstractAspect::childAspectAboutToBeRemoved, this, &Scatter3DScene::zColumnAboutToBeRemoved);
 	}
-}
-
-STD_SETTER_CMD_IMPL_F_S(Scatter3DScene, SetPointStyle, Scatter3DScene::PointStyle, pointStyle, updatePointStyle)
-void Scatter3DScene::setPointStyle(Scatter3DScene::PointStyle pointStyle) {
-	Q_D(Scatter3DScene);
-	if (pointStyle != d->pointStyle)
-		exec(new Scatter3DSceneSetPointStyleCmd(d, pointStyle, ki18n("%1: point style changed")));
-}
-
-STD_SETTER_CMD_IMPL_F_S(Scatter3DScene, SetColor, QColor, color, updateColor)
-void Scatter3DScene::setColor(QColor color) {
-	Q_D(Scatter3DScene);
-	if (color != d->color)
-		exec(new Scatter3DSceneSetColorCmd(d, color, ki18n("%1: color changed")));
 }
 
 void Scatter3DScene::xColumnAboutToBeRemoved(const AbstractAspect*) {
@@ -244,8 +228,6 @@ void Scatter3DScene::handleChildRemoved(const AbstractAspect* child) {
 // #####################################################################
 Scatter3DScenePrivate::Scatter3DScenePrivate(Scatter3DScene* owner)
 	: Base3DScenePrivate(owner)
-	, pointStyle(Scatter3DScene::Sphere)
-	, color(Qt::green)
 	, q(owner) {
 }
 
@@ -300,43 +282,17 @@ void Scatter3DScenePrivate::recalc() {
 		++ptrToDataArray;
 	}
 
-	QScatter3DSeries* series = new QScatter3DSeries;
+	// Use the plot's series instead of creating a new one
+	QScatter3DSeries* series = plot->series();
 	series->dataProxy()->resetArray(*data);
-	q->m_scatter->addSeries(series);
-	Q_EMIT q->changed();
-}
-void Scatter3DScenePrivate::updateColor() {
-	auto* series = q->m_scatter->seriesList().first();
-	if (!series)
-		return;
-	series->setBaseColor(color);
+
+	// Add to scene if not already added
+	if (!q->m_scatter->seriesList().contains(series))
+		q->m_scatter->addSeries(series);
+
 	Q_EMIT q->changed();
 }
 
-void Scatter3DScenePrivate::updatePointStyle() {
-	QScatter3DSeries* series = q->m_scatter->seriesList().at(0);
-	if (!series)
-		return;
-
-	switch (pointStyle) {
-	case Scatter3DScene::Sphere:
-		series->setMesh(QAbstract3DSeries::Mesh::Sphere);
-		break;
-	case Scatter3DScene::Cube:
-		series->setMesh(QAbstract3DSeries::Mesh::Cube);
-		break;
-	case Scatter3DScene::Cone:
-		series->setMesh(QAbstract3DSeries::Mesh::Cone);
-		break;
-	case Scatter3DScene::Pyramid:
-		series->setMesh(QAbstract3DSeries::Mesh::Pyramid);
-		break;
-	default:
-		series->setMesh(QAbstract3DSeries::Mesh::Sphere);
-		break;
-	}
-	Q_EMIT q->changed();
-}
 // ##############################################################################
 // ##################  Serialization/Deserialization  ###########################
 // ##############################################################################
@@ -366,8 +322,6 @@ void Scatter3DScene::save(QXmlStreamWriter* writer) const {
 	writer->writeAttribute("theme", QString::number(static_cast<int>(d->theme)));
 	writer->writeAttribute("zoomLevel", QString::number(d->zoomLevel));
 	writer->writeAttribute("shadowQuality", QString::number(static_cast<int>(d->shadowQuality)));
-	writer->writeAttribute("pointStyle", QString::number(static_cast<int>(d->pointStyle)));
-	writer->writeAttribute("color", d->color.name());
 	writer->writeEndElement();
 
 	// Save x, y, z columns
@@ -435,14 +389,6 @@ bool Scatter3DScene::load(XmlStreamReader* reader, bool preview) {
 			READ_INT_VALUE("theme", theme, Base3DScene::Theme);
 			READ_INT_VALUE("zoomLevel", zoomLevel, int);
 			READ_INT_VALUE("shadowQuality", shadowQuality, Base3DScene::ShadowQuality);
-
-			str = attribs.value(QStringLiteral("color")).toString();
-			if (!str.isEmpty())
-				d->color.setNamedColor(str);
-
-			str = attribs.value(QStringLiteral("pointStyle")).toString();
-			if (!str.isEmpty())
-				d->pointStyle = static_cast<Scatter3DScene::PointStyle>(str.toInt());
 		} else if (reader->name() == QLatin1String("column")) {
 			attribs = reader->attributes();
 

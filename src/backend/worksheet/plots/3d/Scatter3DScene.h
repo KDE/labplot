@@ -18,17 +18,10 @@ public:
 	void init(bool transform = true);
 	void finalizeAdd() override;
 	void retransform() override;
-	enum PointStyle {
-		Sphere = 0,
-		Cube = 1,
-		Cone = 2,
-		Pyramid = 3,
-	};
+
 	POINTER_D_ACCESSOR_DECL(const AbstractColumn, xColumn, XColumn)
 	POINTER_D_ACCESSOR_DECL(const AbstractColumn, yColumn, YColumn)
 	POINTER_D_ACCESSOR_DECL(const AbstractColumn, zColumn, ZColumn)
-	BASIC_D_ACCESSOR_DECL(PointStyle, pointStyle, PointStyle)
-	BASIC_D_ACCESSOR_DECL(QColor, color, Color)
 	CLASS_D_ACCESSOR_DECL(QString, xColumnPath, XColumnPath)
 	CLASS_D_ACCESSOR_DECL(QString, yColumnPath, YColumnPath)
 	CLASS_D_ACCESSOR_DECL(QString, zColumnPath, ZColumnPath)
@@ -63,8 +56,6 @@ Q_SIGNALS:
 	void xColumnChanged(const AbstractColumn*);
 	void yColumnChanged(const AbstractColumn*);
 	void zColumnChanged(const AbstractColumn*);
-	void pointStyleChanged(Scatter3DScene::PointStyle);
-	void colorChanged(QColor);
 };
 
 #endif // SCATTER3DSCENE_H
