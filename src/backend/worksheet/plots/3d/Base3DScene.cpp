@@ -23,6 +23,7 @@ BASIC_SHARED_D_READER_IMPL(Base3DScene, int, xRotation, xRotation)
 BASIC_SHARED_D_READER_IMPL(Base3DScene, int, yRotation, yRotation)
 BASIC_SHARED_D_READER_IMPL(Base3DScene, int, zoomLevel, zoomLevel)
 BASIC_SHARED_D_READER_IMPL(Base3DScene, Base3DScene::Type, type, type)
+BASIC_SHARED_D_READER_IMPL(Base3DScene, bool, orthoProjection, orthoProjection)
 
 // ##############################################################################
 // #################  setter methods and undo commands ##########################
@@ -58,6 +59,13 @@ void Base3DScene::setZoomLevel(int value) {
 	Q_D(Base3DScene);
 	if (value != d->zoomLevel)
 		exec(new Base3DSceneSetZoomLevelCmd(d, value, ki18n("%1: zoom changed")));
+}
+
+STD_SETTER_CMD_IMPL_F_S(Base3DScene, SetOrthoProjection, bool, orthoProjection, updateOrthoProjection)
+void Base3DScene::setOrthoProjection(bool value) {
+	Q_D(Base3DScene);
+	if (value != d->orthoProjection)
+		exec(new Base3DSceneSetOrthoProjectionCmd(d, value, ki18n("%1: projection changed")));
 }
 
 class Base3DSceneSetRectCmd : public QUndoCommand {
@@ -260,5 +268,23 @@ void Base3DScenePrivate::updateYRotation() {
 	}
 	if (proxyWidget)
 		proxyWidget->update();
+	Q_EMIT q->changed();
+}
+
+void Base3DScenePrivate::updateOrthoProjection() {
+	switch (type) {
+	case Base3DScene::Type::Surface:
+		q->m_surface->setOrthoProjection(orthoProjection);
+		break;
+	case Base3DScene::Type::Scatter:
+		q->m_scatter->setOrthoProjection(orthoProjection);
+		break;
+	case Base3DScene::Type::Bar:
+		q->m_bar->setOrthoProjection(orthoProjection);
+		break;
+	default:
+		break;
+	}
+	Q_EMIT q->orthoProjectionChanged(orthoProjection);
 	Q_EMIT q->changed();
 }

@@ -34,6 +34,7 @@ public:
 	BASIC_D_ACCESSOR_DECL(int, xRotation, XRotation)
 	BASIC_D_ACCESSOR_DECL(int, yRotation, YRotation)
 	BASIC_D_ACCESSOR_DECL(Base3DScene::Type, type, Type)
+	BASIC_D_ACCESSOR_DECL(bool, orthoProjection, OrthoProjection)
 
 	void setRect(const QRectF&) override;
 	void setPrevRect(const QRectF&) override;
@@ -55,6 +56,7 @@ Q_SIGNALS:
 	void xRotationChanged(int);
 	void yRotationChanged(int);
 	void zoomLevelChanged(int);
+	void orthoProjectionChanged(bool);
 	void rectChanged(QRectF&);
 };
 

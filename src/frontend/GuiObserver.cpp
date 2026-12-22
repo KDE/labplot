@@ -97,11 +97,9 @@
 // 3d docks
 #include "frontend/dockwidgets/Axis3DDock.h"
 #include "frontend/dockwidgets/Bar3DPlotDock.h"
-#include "frontend/dockwidgets/Bar3DSceneDock.h"
+#include "frontend/dockwidgets/Base3DSceneDock.h"
 #include "frontend/dockwidgets/Scatter3DPlotDock.h"
-#include "frontend/dockwidgets/Scatter3DSceneDock.h"
 #include "frontend/dockwidgets/Surface3DPlotDock.h"
-#include "frontend/dockwidgets/Surface3DSceneDock.h"
 
 #include "frontend/widgets/DatapickerCurveWidget.h"
 #include "frontend/widgets/DatapickerImageWidget.h"
@@ -435,8 +433,8 @@ void GuiObserver::selectedAspectsChanged(const QList<AbstractAspect*>& selectedA
 	// 3d
 	case AspectType::Surface3DScene:
 		m_mainWindow->m_propertiesDock->setWindowTitle(i18nc("@title:window", "3D Surface Scene"));
-		raiseDock(m_surface3DSceneDock, m_mainWindow->stackedWidget);
-		m_surface3DSceneDock->setScenes(castList<Surface3DScene>(selectedAspects));
+		raiseDock(m_base3DSceneDock, m_mainWindow->stackedWidget);
+		m_base3DSceneDock->setScenes(castList<Base3DScene>(selectedAspects));
 		break;
 	case AspectType::Surface3DPlot:
 		m_mainWindow->m_propertiesDock->setWindowTitle(i18nc("@title:window", "3D Surface Plot"));
@@ -445,8 +443,8 @@ void GuiObserver::selectedAspectsChanged(const QList<AbstractAspect*>& selectedA
 		break;
 	case AspectType::Scatter3DScene:
 		m_mainWindow->m_propertiesDock->setWindowTitle(i18nc("@title:window", "3D Scatter Scene"));
-		raiseDock(m_scatter3DSceneDock, m_mainWindow->stackedWidget);
-		m_scatter3DSceneDock->setScenes(castList<Scatter3DScene>(selectedAspects));
+		raiseDock(m_base3DSceneDock, m_mainWindow->stackedWidget);
+		m_base3DSceneDock->setScenes(castList<Base3DScene>(selectedAspects));
 		break;
 	case AspectType::Scatter3DPlot:
 		m_mainWindow->m_propertiesDock->setWindowTitle(i18nc("@title:window", "3D Scatter Plot"));
@@ -460,8 +458,8 @@ void GuiObserver::selectedAspectsChanged(const QList<AbstractAspect*>& selectedA
 		break;
 	case AspectType::Bar3DScene:
 		m_mainWindow->m_propertiesDock->setWindowTitle(i18nc("@title:window", "3D Bar Scene"));
-		raiseDock(m_bar3DSceneDock, m_mainWindow->stackedWidget);
-		m_bar3DSceneDock->setScenes(castList<Bar3DScene>(selectedAspects));
+		raiseDock(m_base3DSceneDock, m_mainWindow->stackedWidget);
+		m_base3DSceneDock->setScenes(castList<Base3DScene>(selectedAspects));
 		break;
 	case AspectType::Bar3DPlot:
 		m_mainWindow->m_propertiesDock->setWindowTitle(i18nc("@title:window", "3D Bar Plot"));
