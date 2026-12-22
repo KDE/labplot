@@ -45,10 +45,29 @@ Bar3DScene::Bar3DScene(const QString& name)
 
 	// Listen for child Plot additions
 	connect(this, &AbstractAspect::childAspectAdded, this, &Bar3DScene::handleChildAdded);
+	connect(this, &AbstractAspect::childAspectAboutToBeRemoved, this, &Bar3DScene::handleChildRemoved);
 }
 
 void Bar3DScene::finalizeAdd() {
 	WorksheetElement::finalizeAdd();
+}
+
+void Bar3DScene::finalizeLoad() {
+	Q_D(Bar3DScene);
+
+	// Bar charts use built-in axes, not custom Axis3D children
+	// Just initialize the widget after load
+	init();
+
+	// Apply loaded properties to the widget (base properties that don't need series)
+	d->updateXRotation();
+	d->updateYRotation();
+	d->updateZoomLevel();
+	d->updateTheme();
+	d->updateShadowQuality();
+
+	// Properties that need series data will be applied when recalc() is called
+	// (updateColor accesses seriesList which is empty until recalc)
 }
 
 Bar3DScene::~Bar3DScene() {
@@ -57,18 +76,24 @@ Bar3DScene::~Bar3DScene() {
 void Bar3DScene::init(bool transform) {
 	Q_D(Bar3DScene);
 
-	// Create proxy widget and set as child of this graphics item
-	if (m_bar && m_bar->widget()) {
+	// Create proxy widget and set as child of this graphics item (only if not already created)
+	if (m_bar && m_bar->widget() && !d->proxyWidget) {
 		auto* widget = m_bar->widget();
-		auto* proxy = new QGraphicsProxyWidget();
-		proxy->setParentItem(static_cast<QGraphicsItem*>(d));
-		proxy->setWidget(widget);
+		d->proxyWidget = new QGraphicsProxyWidget();
+		d->proxyWidget->setParentItem(static_cast<QGraphicsItem*>(d));
+		d->proxyWidget->setWidget(widget);
 
 		// Size from rect
 		QRectF rect = d->rect;
-		proxy->setGeometry(QRectF(-rect.width() / 2, -rect.height() / 2, rect.width(), rect.height()));
+		d->proxyWidget->setGeometry(QRectF(-rect.width() / 2, -rect.height() / 2, rect.width(), rect.height()));
 		widget->resize(rect.width(), rect.height());
 		widget->show();
+	} else if (d->proxyWidget) {
+		// Proxy already exists, just update its size
+		QRectF rect = d->rect;
+		d->proxyWidget->setGeometry(QRectF(-rect.width() / 2, -rect.height() / 2, rect.width(), rect.height()));
+		if (auto* widget = m_bar->widget())
+			widget->resize(rect.width(), rect.height());
 	}
 
 	if (transform)
@@ -96,6 +121,26 @@ void Bar3DScene::handleChildAdded(const AbstractAspect* child) {
 	// Trigger immediate recalc if columns are already set
 	if (!plot->dataColumns().isEmpty())
 		recalc();
+}
+
+void Bar3DScene::handleChildRemoved(const AbstractAspect* child) {
+	auto* plot = dynamic_cast<const Bar3DPlot*>(child);
+	if (!plot)
+		return;
+
+	// Clear all series and recalc from remaining children
+	if (m_bar) {
+		// Remove all series
+		auto seriesList = m_bar->seriesList();
+		for (auto* series : seriesList)
+			m_bar->removeSeries(series);
+
+		// Recalc will rebuild from remaining Plot children
+		recalc();
+
+		if (auto* widget = m_bar->widget())
+			widget->update();
+	}
 }
 
 // ##############################################################################
@@ -294,38 +339,45 @@ void Bar3DScenePrivate::updateColor() {
 void Bar3DScene::save(QXmlStreamWriter* writer) const {
 	Q_D(const Bar3DScene);
 
-	writer->writeStartElement("bar3dplot");
+	writer->writeStartElement("bar3DScene");
 
-	// Saving data columns
-	for (const auto& column : d->dataColumns) {
-		if (column) {
-			writer->writeStartElement("datacolumn");
-			writer->writeAttribute("path", d->columnPaths.value(d->dataColumns.indexOf(column)));
-			writer->writeEndElement(); // datacolumn
-		}
-	}
+	// Save basic attributes
+	writeBasicAttributes(writer);
+	writeCommentElement(writer);
 
-	// Saving color
-	writer->writeStartElement("color");
-	writer->writeAttribute("value", d->color.name());
-	writer->writeEndElement(); // color
+	// Save geometry
+	writer->writeStartElement("geometry");
+	writer->writeAttribute("x", QString::number(d->rect.x()));
+	writer->writeAttribute("y", QString::number(d->rect.y()));
+	writer->writeAttribute("width", QString::number(d->rect.width()));
+	writer->writeAttribute("height", QString::number(d->rect.height()));
+	writer->writeAttribute("visible", QString::number(d->isVisible()));
+	writer->writeEndElement();
 
-	// Saving attributes from the Base3DPlotPrivate class
-	writer->writeStartElement("base3darea");
-
+	// Save general properties
+	writer->writeStartElement("general");
 	writer->writeAttribute("xRotation", QString::number(d->xRotation));
 	writer->writeAttribute("yRotation", QString::number(d->yRotation));
 	writer->writeAttribute("theme", QString::number(static_cast<int>(d->theme)));
 	writer->writeAttribute("zoomLevel", QString::number(d->zoomLevel));
 	writer->writeAttribute("shadowQuality", QString::number(static_cast<int>(d->shadowQuality)));
+	writer->writeAttribute("color", d->color.name());
+	writer->writeEndElement();
 
-	writer->writeEndElement(); // base3darea
+	// Save data columns
+	for (const auto& column : d->dataColumns) {
+		if (column) {
+			writer->writeStartElement("datacolumn");
+			writer->writeAttribute("path", d->columnPaths.value(d->dataColumns.indexOf(column)));
+			writer->writeEndElement();
+		}
+	}
 
-	// Saving basic attributes and comments, similar to the Curve3D example
-	writeBasicAttributes(writer);
-	writeCommentElement(writer);
+	// Save all children (axes and plots)
+	for (auto* child : children<AbstractAspect>(ChildIndexFlag::IncludeHidden))
+		child->save(writer);
 
-	writer->writeEndElement(); // bar3dplot
+	writer->writeEndElement(); // bar3DScene
 }
 
 bool Bar3DScene::load(XmlStreamReader* reader, bool preview) {
@@ -341,7 +393,7 @@ bool Bar3DScene::load(XmlStreamReader* reader, bool preview) {
 	while (!reader->atEnd()) {
 		reader->readNext();
 
-		if (reader->isEndElement() && reader->name() == QLatin1String("bar3dplot"))
+		if (reader->isEndElement() && reader->name() == QLatin1String("bar3DScene"))
 			break;
 
 		if (!reader->isStartElement())
@@ -350,6 +402,28 @@ bool Bar3DScene::load(XmlStreamReader* reader, bool preview) {
 		if (!preview && reader->name() == QLatin1String("comment")) {
 			if (!readCommentElement(reader))
 				return false;
+		} else if (!preview && reader->name() == QLatin1String("geometry")) {
+			attribs = reader->attributes();
+
+			str = attribs.value(QStringLiteral("x")).toString();
+			if (!str.isEmpty())
+				d->rect.setX(str.toDouble());
+
+			str = attribs.value(QStringLiteral("y")).toString();
+			if (!str.isEmpty())
+				d->rect.setY(str.toDouble());
+
+			str = attribs.value(QStringLiteral("width")).toString();
+			if (!str.isEmpty())
+				d->rect.setWidth(str.toDouble());
+
+			str = attribs.value(QStringLiteral("height")).toString();
+			if (!str.isEmpty())
+				d->rect.setHeight(str.toDouble());
+
+			str = attribs.value(QStringLiteral("visible")).toString();
+			if (!str.isEmpty())
+				d->setVisible(str.toInt());
 		} else if (!preview && reader->name() == QLatin1String("general")) {
 			attribs = reader->attributes();
 
@@ -369,6 +443,14 @@ bool Bar3DScene::load(XmlStreamReader* reader, bool preview) {
 			if (!str.isEmpty())
 				d->columnPaths << str;
 			// READ_COLUMN logic can be placed here if needed.
+		} else if (reader->name() == QLatin1String("bar3DPlot")) {
+			auto* plot = new Bar3DPlot(QString());
+			if (plot->load(reader, preview))
+				addChildFast(plot);
+			else {
+				delete plot;
+				return false;
+			}
 		} else { // Unknown element handling
 			reader->raiseWarning(i18n("Unknown element '%1'", reader->name().toString()));
 			if (!reader->skipToEndElement())
@@ -377,6 +459,9 @@ bool Bar3DScene::load(XmlStreamReader* reader, bool preview) {
 	}
 
 	d->dataColumns.resize(d->columnPaths.size());
+
+	// Connect axes after all children are loaded
+	finalizeLoad();
 
 	return true;
 }

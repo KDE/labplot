@@ -16,6 +16,10 @@ public:
 	const AbstractColumn* yColumn{nullptr};
 	const AbstractColumn* zColumn{nullptr};
 
+	QString xColumnPath;
+	QString yColumnPath;
+	QString zColumnPath;
+
 	QScatter3DSeries* series{nullptr};
 
 	Scatter3DPlot* const q;

@@ -38,9 +38,9 @@ public:
 	void setRect(const QRectF&) override;
 	void setPrevRect(const QRectF&) override;
 
-	Q3DSurfaceWidgetItem* m_surface;
-	Q3DScatterWidgetItem* m_scatter;
-	Q3DBarsWidgetItem* m_bar;
+	Q3DSurfaceWidgetItem* m_surface{nullptr};
+	Q3DScatterWidgetItem* m_scatter{nullptr};
+	Q3DBarsWidgetItem* m_bar{nullptr};
 	typedef Base3DPlotPrivate Private;
 
 private:

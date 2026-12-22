@@ -27,6 +27,7 @@ public:
 	bool load(XmlStreamReader*, bool preview) override;
 	void init(bool transform = true);
 	void finalizeAdd() override;
+	void finalizeLoad();
 	void retransform() override;
 	void recalc();
 	BASIC_D_ACCESSOR_DECL(QVector<AbstractColumn*>, dataColumns, DataColumns)
@@ -45,6 +46,7 @@ private:
 	Q_DECLARE_PRIVATE(Bar3DScene)
 	void initMenus();
 	void handleChildAdded(const AbstractAspect*);
+	void handleChildRemoved(const AbstractAspect*);
 	QMenu* m_addNewMenu{nullptr};
 	bool m_menusInitialized{false};
 

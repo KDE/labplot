@@ -20,6 +20,10 @@ public:
 	const AbstractColumn* zColumn{nullptr};
 	const Matrix* matrix{nullptr};
 
+	QString xColumnPath;
+	QString yColumnPath;
+	QString zColumnPath;
+
 	QSurface3DSeries* series{nullptr};
 
 	Surface3DPlot* const q;

@@ -17,9 +17,13 @@ public:
 	BASIC_D_ACCESSOR_DECL(QColor, color, Color)
 
 	QVector<const AbstractColumn*> dataColumns() const;
+	QVector<QString> dataColumnPaths() const;
 	void setDataColumns(const QVector<const AbstractColumn*>&);
 
 	QBar3DSeries* series() const;
+
+	void save(QXmlStreamWriter*) const;
+	bool load(XmlStreamReader*, bool preview);
 
 	void loadThemeConfig(const KConfig&) override;
 	void saveThemeConfig(const KConfig&) override;

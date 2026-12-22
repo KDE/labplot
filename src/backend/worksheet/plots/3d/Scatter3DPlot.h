@@ -28,7 +28,14 @@ public:
 	POINTER_D_ACCESSOR_DECL(const AbstractColumn, yColumn, YColumn)
 	POINTER_D_ACCESSOR_DECL(const AbstractColumn, zColumn, ZColumn)
 
+	QString xColumnPath() const;
+	QString yColumnPath() const;
+	QString zColumnPath() const;
+
 	QScatter3DSeries* series() const;
+
+	void save(QXmlStreamWriter*) const;
+	bool load(XmlStreamReader*, bool preview);
 
 	void loadThemeConfig(const KConfig&) override;
 	void saveThemeConfig(const KConfig&) override;

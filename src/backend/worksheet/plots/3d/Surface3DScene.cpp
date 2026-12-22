@@ -41,6 +41,7 @@ Surface3DScene::Surface3DScene(const QString& name)
 
 	// Listen for child Plot additions
 	connect(this, &AbstractAspect::childAspectAdded, this, &Surface3DScene::handleChildAdded);
+	connect(this, &AbstractAspect::childAspectAboutToBeRemoved, this, &Surface3DScene::handleChildRemoved);
 
 	// Only create default axes when NOT loading from file
 	// Check parent too - if Scene is loading, axes come as separate children
@@ -70,18 +71,24 @@ Surface3DScene::~Surface3DScene() {
 void Surface3DScene::init(bool transform) {
 	Q_D(Surface3DScene);
 
-	// Create proxy widget and set as child of this graphics item
-	if (m_surface && m_surface->widget()) {
+	// Create proxy widget and set as child of this graphics item (only if not already created)
+	if (m_surface && m_surface->widget() && !d->proxyWidget) {
 		auto* widget = m_surface->widget();
-		auto* proxy = new QGraphicsProxyWidget();
-		proxy->setParentItem(static_cast<QGraphicsItem*>(d));
-		proxy->setWidget(widget);
+		d->proxyWidget = new QGraphicsProxyWidget();
+		d->proxyWidget->setParentItem(static_cast<QGraphicsItem*>(d));
+		d->proxyWidget->setWidget(widget);
 
 		// Size from rect
 		QRectF rect = d->rect;
-		proxy->setGeometry(QRectF(-rect.width() / 2, -rect.height() / 2, rect.width(), rect.height()));
+		d->proxyWidget->setGeometry(QRectF(-rect.width() / 2, -rect.height() / 2, rect.width(), rect.height()));
 		widget->resize(rect.width(), rect.height());
 		widget->show();
+	} else if (d->proxyWidget) {
+		// Proxy already exists, just update its size
+		QRectF rect = d->rect;
+		d->proxyWidget->setGeometry(QRectF(-rect.width() / 2, -rect.height() / 2, rect.width(), rect.height()));
+		if (auto* widget = m_surface->widget())
+			widget->resize(rect.width(), rect.height());
 	}
 
 	if (transform)
@@ -94,8 +101,9 @@ void Surface3DScene::retransform() {
 }
 
 void Surface3DScene::finalizeLoad() {
+	Q_D(Surface3DScene);
+
 	// Connect axes to the 3D widget after load
-	/*
 	for (auto* child : children<Axis3D>()) {
 		if (child->type() == Axis3D::X)
 			m_surface->setAxisX(child->m_axis);
@@ -103,7 +111,20 @@ void Surface3DScene::finalizeLoad() {
 			m_surface->setAxisY(child->m_axis);
 		else if (child->type() == Axis3D::Z)
 			m_surface->setAxisZ(child->m_axis);
-	}*/
+	}
+
+	// Initialize the widget after load
+	init();
+
+	// Apply loaded properties to the widget (base properties that don't need series)
+	d->updateXRotation();
+	d->updateYRotation();
+	d->updateZoomLevel();
+	d->updateTheme();
+	d->updateShadowQuality();
+
+	// Properties that need series data will be applied when recalc() is called
+	// (updateDrawMode, updateColor, updateFlatShading, updateSmoothMesh access seriesList which is empty until recalc)
 }
 // Spreadsheet slots
 void Surface3DScene::xColumnAboutToBeRemoved(const AbstractAspect*) {
@@ -194,6 +215,26 @@ void Surface3DScene::handleChildAdded(const AbstractAspect* child) {
 	} else if (plot->dataSource() == Surface3DPlot::DataSource_Matrix) {
 		if (plot->matrix())
 			recalc();
+	}
+}
+
+void Surface3DScene::handleChildRemoved(const AbstractAspect* child) {
+	auto* plot = dynamic_cast<const Surface3DPlot*>(child);
+	if (!plot)
+		return;
+
+	// Clear all series and recalc from remaining children
+	if (m_surface) {
+		// Remove all series
+		auto seriesList = m_surface->seriesList();
+		for (auto* series : seriesList)
+			m_surface->removeSeries(series);
+
+		// Recalc will rebuild from remaining Plot children
+		recalc();
+
+		if (auto* widget = m_surface->widget())
+			widget->update();
 	}
 }
 
@@ -530,10 +571,20 @@ bool Surface3DScenePrivate::loadMatrixConfig(XmlStreamReader* reader) {
 void Surface3DScene::save(QXmlStreamWriter* writer) const {
 	Q_D(const Surface3DScene);
 
-	writer->writeStartElement("surface3dplot");
+	writer->writeStartElement("surface3DScene");
 
 	// Save basic attributes
 	writeBasicAttributes(writer);
+	writeCommentElement(writer);
+
+	// Save geometry
+	writer->writeStartElement("geometry");
+	writer->writeAttribute("x", QString::number(d->rect.x()));
+	writer->writeAttribute("y", QString::number(d->rect.y()));
+	writer->writeAttribute("width", QString::number(d->rect.width()));
+	writer->writeAttribute("height", QString::number(d->rect.height()));
+	writer->writeAttribute("visible", QString::number(d->isVisible()));
+	writer->writeEndElement();
 
 	writer->writeStartElement("general");
 	writer->writeAttribute("color", d->color.name());
@@ -573,6 +624,10 @@ void Surface3DScene::save(QXmlStreamWriter* writer) const {
 		d->saveSpreadsheetConfig(writer);
 	}
 
+	// Save all children (axes and plots)
+	for (auto* child : children<AbstractAspect>(ChildIndexFlag::IncludeHidden))
+		child->save(writer);
+
 	writer->writeEndElement(); // End of "surface3dplot"
 }
 
@@ -589,7 +644,7 @@ bool Surface3DScene::load(XmlStreamReader* reader, bool preview) {
 	while (!reader->atEnd()) {
 		reader->readNext();
 
-		if (reader->isEndElement() && reader->name() == QLatin1String("surface3dplot"))
+		if (reader->isEndElement() && reader->name() == QLatin1String("surface3DScene"))
 			break;
 
 		if (!reader->isStartElement())
@@ -598,6 +653,28 @@ bool Surface3DScene::load(XmlStreamReader* reader, bool preview) {
 		if (!preview && reader->name() == QLatin1String("comment")) {
 			if (!readCommentElement(reader))
 				return false;
+		} else if (!preview && reader->name() == QLatin1String("geometry")) {
+			attribs = reader->attributes();
+
+			str = attribs.value(QStringLiteral("x")).toString();
+			if (!str.isEmpty())
+				d->rect.setX(str.toDouble());
+
+			str = attribs.value(QStringLiteral("y")).toString();
+			if (!str.isEmpty())
+				d->rect.setY(str.toDouble());
+
+			str = attribs.value(QStringLiteral("width")).toString();
+			if (!str.isEmpty())
+				d->rect.setWidth(str.toDouble());
+
+			str = attribs.value(QStringLiteral("height")).toString();
+			if (!str.isEmpty())
+				d->rect.setHeight(str.toDouble());
+
+			str = attribs.value(QStringLiteral("visible")).toString();
+			if (!str.isEmpty())
+				d->setVisible(str.toInt());
 		} else if (!preview && reader->name() == QLatin1String("general")) {
 			attribs = reader->attributes();
 
@@ -637,6 +714,22 @@ bool Surface3DScene::load(XmlStreamReader* reader, bool preview) {
 		} else if (reader->name() == QLatin1String("spreadsheet")) {
 			if (!d->loadSpreadsheetConfig(reader))
 				return false;
+		} else if (!preview && reader->name() == QLatin1String("axis3D")) {
+			auto* axis = new Axis3D(QString(), Axis3D::X);
+			if (axis->load(reader, preview))
+				addChildFast(axis);
+			else {
+				delete axis;
+				return false;
+			}
+		} else if (reader->name() == QLatin1String("surface3DPlot")) {
+			auto* plot = new Surface3DPlot(QString());
+			if (plot->load(reader, preview))
+				addChildFast(plot);
+			else {
+				delete plot;
+				return false;
+			}
 		} else { // Unknown element handling
 			reader->raiseWarning(i18n("Unknown element '%1'", reader->name().toString()));
 			if (!reader->skipToEndElement())

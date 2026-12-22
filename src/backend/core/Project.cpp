@@ -28,6 +28,10 @@
 #include "backend/worksheet/plots/cartesian/Heatmap.h"
 #include "backend/worksheet/plots/cartesian/Value.h"
 #include "backend/worksheet/plots/cartesian/plots.h"
+#include "backend/worksheet/plots/3d/Base3DPlot.h"
+#include "backend/worksheet/plots/3d/Bar3DPlot.h"
+#include "backend/worksheet/plots/3d/Scatter3DPlot.h"
+#include "backend/worksheet/plots/3d/Surface3DPlot.h"
 #ifdef HAVE_LIBORIGIN
 #include "backend/datasources/projects/OriginProjectParser.h"
 #endif
@@ -1263,6 +1267,123 @@ void Project::restorePointers(AbstractAspect* aspect) {
 		if (!plot)
 			continue;
 		RESTORE_COLUMN_POINTER(plot, dataColumn, DataColumn);
+	}
+
+	// 3D plots - restore column pointers
+	// Scatter3DPlot
+	QVector<Scatter3DPlot*> scatter3DPlots;
+	if (hasChildren)
+		scatter3DPlots = aspect->children<Scatter3DPlot>(ChildIndexFlag::Recursive);
+	else if (auto* plot = aspect->castTo<Scatter3DPlot>())
+		scatter3DPlots << plot;
+
+	for (auto* plot : scatter3DPlots) {
+		if (!plot)
+			continue;
+
+		const QString& xPath = plot->xColumnPath();
+		if (!xPath.isEmpty()) {
+			for (auto* column : columns) {
+				if (column && column->path() == xPath) {
+					plot->setXColumn(column);
+					break;
+				}
+			}
+		}
+
+		const QString& yPath = plot->yColumnPath();
+		if (!yPath.isEmpty()) {
+			for (auto* column : columns) {
+				if (column && column->path() == yPath) {
+					plot->setYColumn(column);
+					break;
+				}
+			}
+		}
+
+		const QString& zPath = plot->zColumnPath();
+		if (!zPath.isEmpty()) {
+			for (auto* column : columns) {
+				if (column && column->path() == zPath) {
+					plot->setZColumn(column);
+					break;
+				}
+			}
+		}
+	}
+
+	// Surface3DPlot
+	QVector<Surface3DPlot*> surface3DPlots;
+	if (hasChildren)
+		surface3DPlots = aspect->children<Surface3DPlot>(ChildIndexFlag::Recursive);
+	else if (auto* plot = aspect->castTo<Surface3DPlot>())
+		surface3DPlots << plot;
+
+	for (auto* plot : surface3DPlots) {
+		if (!plot)
+			continue;
+
+		const QString& xPath = plot->xColumnPath();
+		if (!xPath.isEmpty()) {
+			for (auto* column : columns) {
+				if (column && column->path() == xPath) {
+					plot->setXColumn(column);
+					break;
+				}
+			}
+		}
+
+		const QString& yPath = plot->yColumnPath();
+		if (!yPath.isEmpty()) {
+			for (auto* column : columns) {
+				if (column && column->path() == yPath) {
+					plot->setYColumn(column);
+					break;
+				}
+			}
+		}
+
+		const QString& zPath = plot->zColumnPath();
+		if (!zPath.isEmpty()) {
+			for (auto* column : columns) {
+				if (column && column->path() == zPath) {
+					plot->setZColumn(column);
+					break;
+				}
+			}
+		}
+	}
+
+	// Bar3DPlot
+	QVector<Bar3DPlot*> bar3DPlots;
+	if (hasChildren)
+		bar3DPlots = aspect->children<Bar3DPlot>(ChildIndexFlag::Recursive);
+	else if (auto* barPlot = aspect->castTo<Bar3DPlot>())
+		bar3DPlots << barPlot;
+
+	for (auto* barPlot : bar3DPlots) {
+		if (!barPlot)
+			continue;
+
+		const auto& paths = barPlot->dataColumnPaths();
+		int count = paths.count();
+		QVector<const AbstractColumn*> dataColumns;
+		dataColumns.resize(count);
+
+		for (int i = 0; i < count; ++i) {
+			dataColumns[i] = nullptr;
+			const auto& path = paths.at(i);
+			for (auto* column : columns) {
+				if (!column)
+					continue;
+				if (column->path() == path) {
+					dataColumns[i] = column;
+					break;
+				}
+			}
+		}
+
+		barPlot->setDataColumns(std::move(dataColumns));
 	}
 
 	// spreadsheet
