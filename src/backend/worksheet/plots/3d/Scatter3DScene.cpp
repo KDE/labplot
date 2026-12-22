@@ -29,6 +29,8 @@ Scatter3DScene::Scatter3DScene(const QString& name)
 	m_scatter->setCameraXRotation(d->xRotation);
 	m_scatter->setCameraYRotation(d->yRotation);
 	m_scatter->setCameraZoomLevel(d->zoomLevel);
+	m_scatter->setAspectRatio(d->aspectRatio);
+	m_scatter->setHorizontalAspectRatio(d->horizontalAspectRatio);
 
 	// Listen for child Plot additions
 	connect(this, &AbstractAspect::childAspectAdded, this, &Scatter3DScene::handleChildAdded);

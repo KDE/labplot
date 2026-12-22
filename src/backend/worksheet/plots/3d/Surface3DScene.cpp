@@ -38,6 +38,8 @@ Surface3DScene::Surface3DScene(const QString& name)
 	m_surface->setCameraXRotation(d->xRotation);
 	m_surface->setCameraYRotation(d->yRotation);
 	m_surface->setCameraZoomLevel(d->zoomLevel);
+	m_surface->setAspectRatio(d->aspectRatio);
+	m_surface->setHorizontalAspectRatio(d->horizontalAspectRatio);
 
 	// Listen for child Plot additions
 	connect(this, &AbstractAspect::childAspectAdded, this, &Surface3DScene::handleChildAdded);

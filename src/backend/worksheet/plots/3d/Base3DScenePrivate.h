@@ -1,5 +1,5 @@
-#ifndef BASE3DPLOTPRIVATE_H
-#define BASE3DPLOTPRIVATE_H
+#ifndef BASE3DSCENEPRIVATE_H
+#define BASE3DSCENEPRIVATE_H
 #include "Base3DScene.h"
 
 #include <backend/worksheet/WorksheetElementContainerPrivate.h>
@@ -15,6 +15,9 @@ public:
 	Base3DScene::Theme theme{Base3DScene::Qt};
 	int zoomLevel{100};
 	Base3DScene::ShadowQuality shadowQuality{Base3DScene::Medium};
+	double aspectRatio{1.0};
+	double horizontalAspectRatio{1.0};
+	bool orthoProjection{false};
 	void retransform() override;
 	void recalcShapeAndBoundingRect() override;
 
@@ -27,6 +30,7 @@ public:
 	void updateTheme();
 	void updateZoomLevel();
 	void updateShadowQuality();
+	void updateOrthoProjection();
 };
 
-#endif // BASE3DPLOTPRIVATE_H
+#endif // BASE3DSCENEPRIVATE_H

@@ -42,6 +42,8 @@ Bar3DScene::Bar3DScene(const QString& name)
 	m_bar->setCameraXRotation(d->xRotation);
 	m_bar->setCameraYRotation(d->yRotation);
 	m_bar->setCameraZoomLevel(d->zoomLevel);
+	m_bar->setAspectRatio(d->aspectRatio);
+	m_bar->setHorizontalAspectRatio(d->horizontalAspectRatio);
 
 	// Listen for child Plot additions
 	connect(this, &AbstractAspect::childAspectAdded, this, &Bar3DScene::handleChildAdded);
