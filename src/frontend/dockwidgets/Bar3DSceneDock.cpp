@@ -95,14 +95,14 @@ void Bar3DSceneDock::zoomLevelChanged(int value) {
 
 void Bar3DSceneDock::themeChanged(int index) {
 	CONDITIONAL_LOCK_RETURN;
-	auto theme = static_cast<Base3DPlot::Theme>(index);
+	auto theme = static_cast<Base3DScene::Theme>(index);
 	for (auto* scene : m_scenes)
 		scene->setTheme(theme);
 }
 
 void Bar3DSceneDock::shadowQualityChanged(int index) {
 	CONDITIONAL_LOCK_RETURN;
-	auto quality = static_cast<Base3DPlot::ShadowQuality>(index);
+	auto quality = static_cast<Base3DScene::ShadowQuality>(index);
 	for (auto* scene : m_scenes)
 		scene->setShadowQuality(quality);
 }
@@ -125,12 +125,12 @@ void Bar3DSceneDock::sceneZoomChanged(int value) {
 	ui.slZoom->setValue(value);
 }
 
-void Bar3DSceneDock::sceneThemeChanged(Base3DPlot::Theme theme) {
+void Bar3DSceneDock::sceneThemeChanged(Base3DScene::Theme theme) {
 	CONDITIONAL_LOCK_RETURN;
 	ui.cbTheme->setCurrentIndex(static_cast<int>(theme));
 }
 
-void Bar3DSceneDock::sceneShadowsQualityChanged(Base3DPlot::ShadowQuality quality) {
+void Bar3DSceneDock::sceneShadowsQualityChanged(Base3DScene::ShadowQuality quality) {
 	CONDITIONAL_LOCK_RETURN;
 	ui.cbShadowQuality->setCurrentIndex(static_cast<int>(quality));
 }

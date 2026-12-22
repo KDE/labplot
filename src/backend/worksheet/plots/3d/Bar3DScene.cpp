@@ -30,7 +30,7 @@
 #include <KLocalizedString>
 
 Bar3DScene::Bar3DScene(const QString& name)
-	: Base3DPlot(name, new Bar3DScenePrivate(this), Base3DPlot::Bar, AspectType::Bar3DScene) {
+	: Base3DScene(name, new Bar3DScenePrivate(this), Base3DScene::Bar, AspectType::Bar3DScene) {
 	m_bar = new Q3DBarsWidgetItem();
 
 	// Create QQuickWidget and set it on the WidgetItem
@@ -267,7 +267,7 @@ void Bar3DScene::columnAboutToBeRemoved(const AbstractAspect* aspect) {
 // ################### Private implementation ##########################
 // #####################################################################
 Bar3DScenePrivate::Bar3DScenePrivate(Bar3DScene* owner)
-	: Base3DPlotPrivate(owner)
+	: Base3DScenePrivate(owner)
 	, q(owner)
 	, color(Qt::green) {
 }
@@ -429,9 +429,9 @@ bool Bar3DScene::load(XmlStreamReader* reader, bool preview) {
 
 			READ_INT_VALUE("xRotation", xRotation, int);
 			READ_INT_VALUE("yRotation", yRotation, int);
-			READ_INT_VALUE("theme", theme, Base3DPlot::Theme);
+			READ_INT_VALUE("theme", theme, Base3DScene::Theme);
 			READ_INT_VALUE("zoomLevel", zoomLevel, int);
-			READ_INT_VALUE("shadowQuality", shadowQuality, Base3DPlot::ShadowQuality);
+			READ_INT_VALUE("shadowQuality", shadowQuality, Base3DScene::ShadowQuality);
 
 			str = attribs.value(QStringLiteral("color")).toString();
 			if (!str.isEmpty())

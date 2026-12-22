@@ -513,7 +513,7 @@ set(LABPLOT_WORKSHEET_SOURCES
     ${BACKEND_DIR}/worksheet/plots/3d/Axis3D.cpp
     ${BACKEND_DIR}/worksheet/plots/3d/Bar3DScene.cpp
     ${BACKEND_DIR}/worksheet/plots/3d/Bar3DPlot.cpp
-    ${BACKEND_DIR}/worksheet/plots/3d/Base3DPlot.cpp
+    ${BACKEND_DIR}/worksheet/plots/3d/Base3DScene.cpp
     ${BACKEND_DIR}/worksheet/plots/3d/Scatter3DScene.cpp
     ${BACKEND_DIR}/worksheet/plots/3d/Scatter3DPlot.cpp
     ${BACKEND_DIR}/worksheet/plots/3d/Surface3DScene.cpp

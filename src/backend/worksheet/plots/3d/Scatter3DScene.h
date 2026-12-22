@@ -1,14 +1,14 @@
 #ifndef SCATTER3DSCENE_H
 #define SCATTER3DSCENE_H
 
-#include "Base3DPlot.h"
+#include "Base3DScene.h"
 #include "backend/core/AbstractColumn.h"
 #include <QtGraphsWidgets/Q3DScatterWidgetItem>
 #include <backend/worksheet/WorksheetElementContainer.h>
 
 class Scatter3DScenePrivate;
 class WorksheetElementContainer;
-class Scatter3DScene : public Base3DPlot {
+class Scatter3DScene : public Base3DScene {
 	Q_OBJECT
 public:
 	Scatter3DScene(const QString& name);

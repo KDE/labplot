@@ -11,7 +11,7 @@
 #ifndef SURFACE3DSCENE_H
 #define SURFACE3DSCENE_H
 
-#include "Base3DPlot.h"
+#include "Base3DScene.h"
 
 #include <QtGraphsWidgets/Q3DSurfaceWidgetItem>
 
@@ -19,7 +19,7 @@ class AbstractColumn;
 class Matrix;
 class Surface3DScenePrivate;
 
-class Surface3DScene : public Base3DPlot {
+class Surface3DScene : public Base3DScene {
 	Q_OBJECT
 public:
 	Surface3DScene(const QString& name);

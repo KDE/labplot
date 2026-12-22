@@ -11,14 +11,14 @@
 #ifndef SURFACE3DPLOTPRIVATE_H
 #define SURFACE3DPLOTPRIVATE_H
 
-#include "Base3DPlotPrivate.h"
+#include "Base3DScenePrivate.h"
 #include "Surface3DScene.h"
 #include <backend/matrix/Matrix.h>
 
 class Surface3DScene;
 class AbstractColumn;
 
-class Surface3DScenePrivate : public Base3DPlotPrivate {
+class Surface3DScenePrivate : public Base3DScenePrivate {
 public:
 	explicit Surface3DScenePrivate(Surface3DScene* owner);
 	Surface3DScene* const q{nullptr};

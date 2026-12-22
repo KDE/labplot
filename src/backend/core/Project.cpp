@@ -28,7 +28,7 @@
 #include "backend/worksheet/plots/cartesian/Heatmap.h"
 #include "backend/worksheet/plots/cartesian/Value.h"
 #include "backend/worksheet/plots/cartesian/plots.h"
-#include "backend/worksheet/plots/3d/Base3DPlot.h"
+#include "backend/worksheet/plots/3d/Base3DScene.h"
 #include "backend/worksheet/plots/3d/Bar3DPlot.h"
 #include "backend/worksheet/plots/3d/Scatter3DPlot.h"
 #include "backend/worksheet/plots/3d/Surface3DPlot.h"

@@ -1,24 +1,24 @@
 #ifndef BASE3DPLOTPRIVATE_H
 #define BASE3DPLOTPRIVATE_H
-#include "Base3DPlot.h"
+#include "Base3DScene.h"
 
 #include <backend/worksheet/WorksheetElementContainerPrivate.h>
 
 class WorksheetElementContainerPrivate;
 class QGraphicsProxyWidget;
-class Base3DPlotPrivate : public WorksheetElementContainerPrivate {
+class Base3DScenePrivate : public WorksheetElementContainerPrivate {
 public:
-	explicit Base3DPlotPrivate(Base3DPlot* owner);
-	Base3DPlot::Type type{Base3DPlot::Scatter};
+	explicit Base3DScenePrivate(Base3DScene* owner);
+	Base3DScene::Type type{Base3DScene::Scatter};
 	int xRotation{90};
 	int yRotation{0};
-	Base3DPlot::Theme theme{Base3DPlot::Qt};
+	Base3DScene::Theme theme{Base3DScene::Qt};
 	int zoomLevel{100};
-	Base3DPlot::ShadowQuality shadowQuality{Base3DPlot::Medium};
+	Base3DScene::ShadowQuality shadowQuality{Base3DScene::Medium};
 	void retransform() override;
 	void recalcShapeAndBoundingRect() override;
 
-	Base3DPlot* q{nullptr};
+	Base3DScene* q{nullptr};
 	QGraphicsProxyWidget* proxyWidget{nullptr};
 
 	// trigger update

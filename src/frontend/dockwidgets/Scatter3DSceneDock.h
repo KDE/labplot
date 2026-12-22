@@ -38,8 +38,8 @@ private Q_SLOTS:
 	void sceneXRotationChanged(int);
 	void sceneYRotationChanged(int);
 	void sceneZoomChanged(int);
-	void sceneThemeChanged(Base3DPlot::Theme);
-	void sceneShadowsQualityChanged(Base3DPlot::ShadowQuality);
+	void sceneThemeChanged(Base3DScene::Theme);
+	void sceneShadowsQualityChanged(Base3DScene::ShadowQuality);
 
 private:
 	Ui::Scatter3DSceneDock ui;
