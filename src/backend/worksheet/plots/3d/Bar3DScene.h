@@ -11,13 +11,13 @@
 #ifndef BAR3DSCENE_H
 #define BAR3DSCENE_H
 
-#include "Base3DPlot.h"
+#include "Base3DScene.h"
 #include <QtGraphsWidgets/Q3DBarsWidgetItem>
 
 class AbstractColumn;
 class Bar3DScenePrivate;
 
-class Bar3DScene : public Base3DPlot {
+class Bar3DScene : public Base3DScene {
 	Q_OBJECT
 public:
 	explicit Bar3DScene(const QString& name);

@@ -2,12 +2,12 @@
 #define BAR3DPRIVATEPLOTAREA_H
 
 #include "Bar3DScene.h"
-#include "Base3DPlotPrivate.h"
+#include "Base3DScenePrivate.h"
 
 #include <backend/worksheet/WorksheetElementContainerPrivate.h>
 
 class WorksheetElementContainerPrivate;
-class Bar3DScenePrivate : public Base3DPlotPrivate {
+class Bar3DScenePrivate : public Base3DScenePrivate {
 public:
 	explicit Bar3DScenePrivate(Bar3DScene* owner);
 	QVector<AbstractColumn*> dataColumns{nullptr};

@@ -26,7 +26,7 @@
 #include <KLocalizedString>
 
 Surface3DScene::Surface3DScene(const QString& name)
-	: Base3DPlot(name, new Surface3DScenePrivate(this), Base3DPlot::Surface, AspectType::Surface3DScene) {
+	: Base3DScene(name, new Surface3DScenePrivate(this), Base3DScene::Surface, AspectType::Surface3DScene) {
 	m_surface = new Q3DSurfaceWidgetItem();
 
 	// Create QQuickWidget and set it on the WidgetItem
@@ -326,7 +326,7 @@ void Surface3DScene::setZColumn(const AbstractColumn* zCol) {
 // #####################################################################
 
 Surface3DScenePrivate::Surface3DScenePrivate(Surface3DScene* owner)
-	: Base3DPlotPrivate(owner)
+	: Base3DScenePrivate(owner)
 	, q(owner)
 	, sourceType(Surface3DScene::DataSource_Spreadsheet)
 	, drawMode(Surface3DScene::DrawWireframeSurface)
@@ -680,9 +680,9 @@ bool Surface3DScene::load(XmlStreamReader* reader, bool preview) {
 
 			READ_INT_VALUE("xRotation", xRotation, int);
 			READ_INT_VALUE("yRotation", yRotation, int);
-			READ_INT_VALUE("theme", theme, Base3DPlot::Theme);
+			READ_INT_VALUE("theme", theme, Base3DScene::Theme);
 			READ_INT_VALUE("zoomLevel", zoomLevel, int);
-			READ_INT_VALUE("shadowQuality", shadowQuality, Base3DPlot::ShadowQuality);
+			READ_INT_VALUE("shadowQuality", shadowQuality, Base3DScene::ShadowQuality);
 
 			str = attribs.value(QStringLiteral("color")).toString();
 			if (!str.isEmpty())
