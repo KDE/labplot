@@ -14,8 +14,6 @@ public:
 	const AbstractColumn* xColumn{nullptr};
 	const AbstractColumn* yColumn{nullptr};
 	const AbstractColumn* zColumn{nullptr};
-	Scatter3DScene::PointStyle pointStyle{Scatter3DScene::PointStyle::Sphere};
-	QColor color;
 	QString xColumnPath;
 	QString yColumnPath;
 	QString zColumnPath;
@@ -24,9 +22,6 @@ public:
 	void recalc();
 
 	Scatter3DScene* const q{nullptr};
-
-	void updatePointStyle();
-	void updateColor();
 };
 
 #endif // Scatter3DScenePRIVATE_H
