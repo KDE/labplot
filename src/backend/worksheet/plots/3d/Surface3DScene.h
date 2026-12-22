@@ -13,8 +13,6 @@
 
 #include "Base3DScene.h"
 
-#include <QtGraphsWidgets/Q3DSurfaceWidgetItem>
-
 class AbstractColumn;
 class Matrix;
 class Surface3DScenePrivate;

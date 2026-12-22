@@ -12,7 +12,6 @@
 #define BAR3DSCENE_H
 
 #include "Base3DScene.h"
-#include <QtGraphsWidgets/Q3DBarsWidgetItem>
 
 class AbstractColumn;
 class Bar3DScenePrivate;
