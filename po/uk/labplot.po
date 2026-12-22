@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: labplot2\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-21 00:57+0000\n"
-"PO-Revision-Date: 2026-12-20 11:22+0200\n"
+"PO-Revision-Date: 2026-12-21 19:12+0200\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -20802,18 +20802,19 @@ msgid ""
 "gets the rank 1.</li><li>Descending - the largest value gets the rank 1.</"
 "li></ul>Text values are ranked alphabetically."
 msgstr ""
+"Порядок надання рангів:<ul><li>За зростанням — найменше значення отримує "
+"ранг 1.</li><li>За спаданням — найбільше значення отримує ранг 1.</li></"
+"ul>Текстові значення буде упорядковано за абеткою."
 
 #: src/frontend/spreadsheet/RankValuesDialog.cpp:58
-#, fuzzy, kde-format
-#| msgid "Very Dense"
+#, kde-format
 msgid "Dense"
-msgstr "дуже щільно"
+msgstr "Щільний"
 
 #: src/frontend/spreadsheet/RankValuesDialog.cpp:59
-#, fuzzy, kde-format
-#| msgid "Appearance"
+#, kde-format
 msgid "In Order of Appearance"
-msgstr "Вигляд"
+msgstr "Порядок появи"
 
 #: src/frontend/spreadsheet/RankValuesDialog.cpp:62
 #, kde-format
@@ -20827,38 +20828,41 @@ msgid ""
 "consecutive ranks in the order they appear in the column: 1, 2, 3, 4.</li></"
 "ul>"
 msgstr ""
+"Ранги, які буде надано однаковим значенням (збігам), на прикладі значень 10, "
+"20, 20 та 30:<ul><li>Середній — середнє арифметичне рангів для однакових "
+"значень: 1, 2,5, 2,5, 4.</li><li>Мінімальний — найменший із рангів для "
+"однакових значень: 1, 2, 2, 4.</li><li>Максимальний — найбільший із рангів "
+"для однакових значень: 1, 3, 3, 4.</li><li>Щільний — подібно до "
+"мінімального, але наступне відмінне значення отримує наступний за порядком "
+"ранг: 1, 2, 2, 3.</li><li>За порядком появи — однакові значення отримують "
+"послідовні ранги відповідно до черговості їх появи у стовпчику: 1, 2, 3, 4.</"
+"li></ul>"
 
 #: src/frontend/spreadsheet/RankValuesDialog.cpp:76
-#, fuzzy, kde-format
-#| msgid "Rank"
+#, kde-format
 msgid "&Rank"
-msgstr "Ранг"
+msgstr "&Ранг"
 
 #: src/frontend/spreadsheet/RankValuesDialog.cpp:77
-#, fuzzy, kde-format
-#| msgid "Replicate the values in the selected spreadsheet columns"
+#, kde-format
 msgid "Rank the values in the selected spreadsheet columns"
-msgstr "Повторити значення у вибраних стовпчиках електронної таблиці"
+msgstr "Надавати ранг значенням у вибраних стовпчиках електронної таблиці"
 
 #: src/frontend/spreadsheet/RankValuesDialog.cpp:78
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Random Values"
+#, kde-format
 msgctxt "@title:window"
 msgid "Rank Values"
-msgstr "Випадкові значення"
+msgstr "Ранжувати значення"
 
 #: src/frontend/spreadsheet/RankValuesDialog.cpp:190
-#, fuzzy, kde-format
-#| msgid "%1: mask values"
+#, kde-format
 msgid "%1: rank values"
-msgstr "%1: маскування значень"
+msgstr "%1: ранжувати значення"
 
 #: src/frontend/spreadsheet/RankValuesDialog.cpp:218
-#, fuzzy, kde-format
-#| msgid "Rank Sum 1"
+#, kde-format
 msgid "Rank of %1"
-msgstr "Сума рангів 1"
+msgstr "Ранг %1"
 
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:46
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:47
@@ -21263,10 +21267,9 @@ msgid "Equidistant Date&Time Values"
 msgstr "Рівномірно розподілені часові значення"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:377
-#, fuzzy, kde-format
-#| msgid "Random Values"
+#, kde-format
 msgid "Rank Values"
-msgstr "Випадкові значення"
+msgstr "Ранжувати значення"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:378
 #, kde-format
@@ -27779,7 +27782,7 @@ msgstr "База:"
 #: src/frontend/ui/spreadsheet/rankvalueswidget.ui:41
 #, kde-format
 msgid "Ties:"
-msgstr ""
+msgstr "Збіги:"
 
 #. i18n: ectx: property (text), widget (QLabel, lEachValue)
 #: src/frontend/ui/spreadsheet/replicatevalueswidget.ui:24

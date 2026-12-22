@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: labplot2\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-21 00:57+0000\n"
-"PO-Revision-Date: 2026-12-20 13:23+0300\n"
+"PO-Revision-Date: 2026-12-21 17:12+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -20621,18 +20621,19 @@ msgid ""
 "gets the rank 1.</li><li>Descending - the largest value gets the rank 1.</"
 "li></ul>Text values are ranked alphabetically."
 msgstr ""
+"Rütbelerin nice atandığı:<ul><li>Artan — en küçük değer, 1 numaralı sırayı "
+"alır.</li><li>Azalan — en büyük değer, 1 numaralı sırayı alır.</li></"
+"ul>Metin değerleri, abecesel olarak sıralanırlar."
 
 #: src/frontend/spreadsheet/RankValuesDialog.cpp:58
-#, fuzzy, kde-format
-#| msgid "Very Dense"
+#, kde-format
 msgid "Dense"
-msgstr "Çok Yoğun"
+msgstr "Yoğun"
 
 #: src/frontend/spreadsheet/RankValuesDialog.cpp:59
-#, fuzzy, kde-format
-#| msgid "Appearance"
+#, kde-format
 msgid "In Order of Appearance"
-msgstr "Görünüş"
+msgstr "Görünüş sırasında"
 
 #: src/frontend/spreadsheet/RankValuesDialog.cpp:62
 #, kde-format
@@ -20646,38 +20647,40 @@ msgid ""
 "consecutive ranks in the order they appear in the column: 1, 2, 3, 4.</li></"
 "ul>"
 msgstr ""
+"Eşit değerlere atanan sıralar (bağlar); 10, 20, 20 ve 30 değerleri için "
+"gösterilir:<ul><li>Ortalama — eşit değerlerin sıralarının ortalaması: 1, "
+"2,5, 2,5, 4.</li><li>En küçük — eşit değerlerin sıralarının en küçüğü: 1, 2, "
+"2, 4.</li><li>En büyük — eşit değerlerin sıralarının en büyüğü değerler: 1, "
+"3, 3, 4.</li><li>Yoğun — En küçük gibi; ancak sonraki farklı değer bir "
+"sonraki sırayı alır: 1, 2, 2, 3.</li><li>Görünüş sırasına göre — eşit "
+"değerler, sütunda göründükleri sıraya göre ardışık sıralar alır: 1, 2, 3, 4."
+"</li></ul>"
 
 #: src/frontend/spreadsheet/RankValuesDialog.cpp:76
-#, fuzzy, kde-format
-#| msgid "Rank"
+#, kde-format
 msgid "&Rank"
-msgstr "Sıra"
+msgstr "&Sıra"
 
 #: src/frontend/spreadsheet/RankValuesDialog.cpp:77
-#, fuzzy, kde-format
-#| msgid "Replicate the values in the selected spreadsheet columns"
+#, kde-format
 msgid "Rank the values in the selected spreadsheet columns"
-msgstr "Seçili hesap tablosu sütunlarında değerlerin aynısını yinele"
+msgstr "Seçili hesap tablosu sütunlarında değerlerin aynısını sırala"
 
 #: src/frontend/spreadsheet/RankValuesDialog.cpp:78
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Random Values"
+#, kde-format
 msgctxt "@title:window"
 msgid "Rank Values"
-msgstr "Rastgele Değerler"
+msgstr "Sıra Değerleri"
 
 #: src/frontend/spreadsheet/RankValuesDialog.cpp:190
-#, fuzzy, kde-format
-#| msgid "%1: mask values"
+#, kde-format
 msgid "%1: rank values"
-msgstr "%1: Değerleri maskele"
+msgstr "%1: Değerleri sırala"
 
 #: src/frontend/spreadsheet/RankValuesDialog.cpp:218
-#, fuzzy, kde-format
-#| msgid "Rank Sum 1"
+#, kde-format
 msgid "Rank of %1"
-msgstr "Sıra Toplamı 1"
+msgstr "%1 sırası"
 
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:46
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:47
@@ -21074,10 +21077,9 @@ msgid "Equidistant Date&Time Values"
 msgstr "Eşit Uzaklıklı Tarih/Zaman Değerleri"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:377
-#, fuzzy, kde-format
-#| msgid "Random Values"
+#, kde-format
 msgid "Rank Values"
-msgstr "Rastgele Değerler"
+msgstr "Sıra Değerleri"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:378
 #, kde-format
@@ -27569,7 +27571,7 @@ msgstr "Besleme:"
 #: src/frontend/ui/spreadsheet/rankvalueswidget.ui:41
 #, kde-format
 msgid "Ties:"
-msgstr ""
+msgstr "Bağlar:"
 
 #. i18n: ectx: property (text), widget (QLabel, lEachValue)
 #: src/frontend/ui/spreadsheet/replicatevalueswidget.ui:24

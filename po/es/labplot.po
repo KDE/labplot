@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: labplot\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-21 00:57+0000\n"
-"PO-Revision-Date: 2026-12-21 00:00+0100\n"
+"PO-Revision-Date: 2026-12-22 00:47+0100\n"
 "Last-Translator: Eloy Cuadra <ecuadra@eloihr.net>\n"
 "Language-Team: Spanish <kde-l10n-es@kde.org>\n"
 "Language: es\n"
@@ -20798,18 +20798,19 @@ msgid ""
 "gets the rank 1.</li><li>Descending - the largest value gets the rank 1.</"
 "li></ul>Text values are ranked alphabetically."
 msgstr ""
+"Orden en el que se asignan los rangos:<ul><li>Ascendente: el valor más "
+"pequeño obtiene el rango 1.</li><li>Descendente: el valor más grande obtiene "
+"el rango 1.</li></ul>Los valores de texto se clasifican alfabéticamente."
 
 #: src/frontend/spreadsheet/RankValuesDialog.cpp:58
-#, fuzzy, kde-format
-#| msgid "Very Dense"
+#, kde-format
 msgid "Dense"
-msgstr "Muy densa"
+msgstr "Denso"
 
 #: src/frontend/spreadsheet/RankValuesDialog.cpp:59
-#, fuzzy, kde-format
-#| msgid "Appearance"
+#, kde-format
 msgid "In Order of Appearance"
-msgstr "Aspecto"
+msgstr "En orden de aparición"
 
 #: src/frontend/spreadsheet/RankValuesDialog.cpp:62
 #, kde-format
@@ -20823,39 +20824,41 @@ msgid ""
 "consecutive ranks in the order they appear in the column: 1, 2, 3, 4.</li></"
 "ul>"
 msgstr ""
+"Rangos asignados a valores iguales (empates), mostrados para los valores 10, "
+"20, 20 y 30:<ul><li>Media: la media de los rangos de los valores iguales: 1, "
+"2,5, 2,5, 4.</li><li>Mínimo: el más pequeño de los rangos de los valores "
+"iguales: 1, 2, 2, 4.</li><li>Máximo: el más grande de los rangos de los "
+"valores iguales: 1, 3, 3, 4.</li><li>Denso: como el mínimo, pero el "
+"siguiente valor distinto obtiene el siguiente rango: 1, 2, 2, 3.</li><li>En "
+"orden de aparición: los valores iguales obtienen rangos consecutivos en el "
+"orden en que aparecen en la columna: 1, 2, 3, 4.</li></ul>"
 
 #: src/frontend/spreadsheet/RankValuesDialog.cpp:76
-#, fuzzy, kde-format
-#| msgid "Rank"
+#, kde-format
 msgid "&Rank"
-msgstr "Rango"
+msgstr "&Rango"
 
 #: src/frontend/spreadsheet/RankValuesDialog.cpp:77
-#, fuzzy, kde-format
-#| msgid "Replicate the values in the selected spreadsheet columns"
+#, kde-format
 msgid "Rank the values in the selected spreadsheet columns"
 msgstr ""
-"Replicar los valores de las columnas seleccionadas de la hoja de cálculo"
+"Clasificar los valores de las columnas seleccionadas de la hoja de cálculo"
 
 #: src/frontend/spreadsheet/RankValuesDialog.cpp:78
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Random Values"
+#, kde-format
 msgctxt "@title:window"
 msgid "Rank Values"
-msgstr "Valores aleatorios"
+msgstr "Clasificar valores"
 
 #: src/frontend/spreadsheet/RankValuesDialog.cpp:190
-#, fuzzy, kde-format
-#| msgid "%1: mask values"
+#, kde-format
 msgid "%1: rank values"
-msgstr "%1: enmascarar valores"
+msgstr "%1: clasificar valores"
 
 #: src/frontend/spreadsheet/RankValuesDialog.cpp:218
-#, fuzzy, kde-format
-#| msgid "Rank Sum 1"
+#, kde-format
 msgid "Rank of %1"
-msgstr "Suma de rangos 1"
+msgstr "Rango de %1"
 
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:46
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:47
@@ -21255,10 +21258,9 @@ msgid "Equidistant Date&Time Values"
 msgstr "Valores de fecha y hora equidistantes"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:377
-#, fuzzy, kde-format
-#| msgid "Random Values"
+#, kde-format
 msgid "Rank Values"
-msgstr "Valores aleatorios"
+msgstr "Clasificar valores"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:378
 #, kde-format
@@ -27763,7 +27765,7 @@ msgstr "Semilla:"
 #: src/frontend/ui/spreadsheet/rankvalueswidget.ui:41
 #, kde-format
 msgid "Ties:"
-msgstr ""
+msgstr "Empates:"
 
 #. i18n: ectx: property (text), widget (QLabel, lEachValue)
 #: src/frontend/ui/spreadsheet/replicatevalueswidget.ui:24

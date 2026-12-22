@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: labplot 2\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-21 00:57+0000\n"
-"PO-Revision-Date: 2026-12-20 10:43+0100\n"
+"PO-Revision-Date: 2026-12-21 11:50+0100\n"
 "Last-Translator: Matjaž Jeran <matjaz.jeran@amis.net>\n"
 "Language-Team: Slovenian <lugos-slo@lugos.si>\n"
 "Language: sl\n"
@@ -20702,18 +20702,19 @@ msgid ""
 "gets the rank 1.</li><li>Descending - the largest value gets the rank 1.</"
 "li></ul>Text values are ranked alphabetically."
 msgstr ""
+"Vrstni red dodeljevanja rangov:<ul><li>Naraščajoči – najmanjša vrednost dobi "
+"rang 1.</li><li>Padajoči – največja vrednost dobi rang 1.</li></ul>Besedilne "
+"vrednosti se razvrščajo po abecednem vrstnem redu."
 
 #: src/frontend/spreadsheet/RankValuesDialog.cpp:58
-#, fuzzy, kde-format
-#| msgid "Very Dense"
+#, kde-format
 msgid "Dense"
-msgstr "Zelo gosto"
+msgstr "Gosto"
 
 #: src/frontend/spreadsheet/RankValuesDialog.cpp:59
-#, fuzzy, kde-format
-#| msgid "Appearance"
+#, kde-format
 msgid "In Order of Appearance"
-msgstr "Videz"
+msgstr "Po vrstnem redu nastopanja"
 
 #: src/frontend/spreadsheet/RankValuesDialog.cpp:62
 #, kde-format
@@ -20727,38 +20728,40 @@ msgid ""
 "consecutive ranks in the order they appear in the column: 1, 2, 3, 4.</li></"
 "ul>"
 msgstr ""
+"Rangiranje enakih vrednosti (izenačenj), prikazano za vrednosti 10, 20, 20 "
+"in 30:<ul><li>Povprečje – povprečje rangov enakih vrednosti: 1, 2,5, 2,5, 4."
+"</li><li>Minimum – najmanjši izmed rangov enakih vrednosti: 1, 2, 2, 4.</"
+"li><li>Maksimum – največji izmed rangov enakih vrednosti: 1, 3, 3, 4.</"
+"li><li>Gosto (Dense) – podobno kot pri minimumu, vendar naslednja različna "
+"vrednost prejme naslednji rang: 1, 2, 2, 3.</li><li>Po vrstnem redu "
+"pojavljanja – enake vrednosti prejmejo zaporedne range glede na vrstni red, "
+"v katerem se pojavijo v stolpcu: 1, 2, 3, 4.</li></ul>"
 
 #: src/frontend/spreadsheet/RankValuesDialog.cpp:76
-#, fuzzy, kde-format
-#| msgid "Rank"
+#, kde-format
 msgid "&Rank"
 msgstr "Rang"
 
 #: src/frontend/spreadsheet/RankValuesDialog.cpp:77
-#, fuzzy, kde-format
-#| msgid "Replicate the values in the selected spreadsheet columns"
+#, kde-format
 msgid "Rank the values in the selected spreadsheet columns"
-msgstr "Ponovi vrednosti v izbrane stolpce preglednice"
+msgstr "Razvrstite vrednosti v izbranih stolpcih preglednice"
 
 #: src/frontend/spreadsheet/RankValuesDialog.cpp:78
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Random Values"
+#, kde-format
 msgctxt "@title:window"
 msgid "Rank Values"
-msgstr "Naključne vrednosti"
+msgstr "Rangiraj vrednosti"
 
 #: src/frontend/spreadsheet/RankValuesDialog.cpp:190
-#, fuzzy, kde-format
-#| msgid "%1: mask values"
+#, kde-format
 msgid "%1: rank values"
-msgstr "%1: maskiraj vrednosti"
+msgstr "%1: rangiraj vrednosti"
 
 #: src/frontend/spreadsheet/RankValuesDialog.cpp:218
-#, fuzzy, kde-format
-#| msgid "Rank Sum 1"
+#, kde-format
 msgid "Rank of %1"
-msgstr "Rang vsote 1"
+msgstr "Rang %1"
 
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:46
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:47
@@ -21162,10 +21165,9 @@ msgid "Equidistant Date&Time Values"
 msgstr "Ekvidistantne vrednosti datuma in časa"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:377
-#, fuzzy, kde-format
-#| msgid "Random Values"
+#, kde-format
 msgid "Rank Values"
-msgstr "Naključne vrednosti"
+msgstr "Rangiraj vrednosti"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:378
 #, kde-format
@@ -27671,7 +27673,7 @@ msgstr "Brst:"
 #: src/frontend/ui/spreadsheet/rankvalueswidget.ui:41
 #, kde-format
 msgid "Ties:"
-msgstr ""
+msgstr "Neodločeni izidi:"
 
 #. i18n: ectx: property (text), widget (QLabel, lEachValue)
 #: src/frontend/ui/spreadsheet/replicatevalueswidget.ui:24

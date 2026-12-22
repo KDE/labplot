@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-21 00:57+0000\n"
-"PO-Revision-Date: 2026-12-20 23:08+0100\n"
+"PO-Revision-Date: 2026-12-21 12:52+0100\n"
 "Last-Translator: Libor Filípek <libor.filipek@gmail.com>\n"
 "Language-Team: Czech <kde-i18n-doc@kde.org>\n"
 "Language: cs\n"
@@ -20679,18 +20679,19 @@ msgid ""
 "gets the rank 1.</li><li>Descending - the largest value gets the rank 1.</"
 "li></ul>Text values are ranked alphabetically."
 msgstr ""
+"Řád, v jakém jsou pořadí přiřazována:<ul><li>Vzestupně – nejmenší hodnota "
+"dostane pořadí 1.</li><li>Sestupně – největší hodnota dostane pořadí 1.</"
+"li></ul>Textové hodnoty jsou seřazeny abecedně."
 
 #: src/frontend/spreadsheet/RankValuesDialog.cpp:58
-#, fuzzy, kde-format
-#| msgid "Very Dense"
+#, kde-format
 msgid "Dense"
-msgstr "Velmi hustá"
+msgstr "Hustě"
 
 #: src/frontend/spreadsheet/RankValuesDialog.cpp:59
-#, fuzzy, kde-format
-#| msgid "Appearance"
+#, kde-format
 msgid "In Order of Appearance"
-msgstr "Vzhled"
+msgstr "V pořadí výskytu"
 
 #: src/frontend/spreadsheet/RankValuesDialog.cpp:62
 #, kde-format
@@ -20704,38 +20705,40 @@ msgid ""
 "consecutive ranks in the order they appear in the column: 1, 2, 3, 4.</li></"
 "ul>"
 msgstr ""
+"Pořadí přiřazená stejným hodnotám (remízy), zobrazená pro hodnoty 10, 20, 20 "
+"a 30:<ul><li>Průměr – průměr pořadí stejných hodnot: 1, 2,5, 2,5, 4.</"
+"li><li>Minimum – nejmenší z pořadí stejných hodnot: 1, 2, 2, 4.</"
+"li><li>Maximum – největší z pořadí stejných hodnot: 1, 3, 3, 4.</"
+"li><li>Hustě – podobně jako Minimum, ale následující odlišná hodnota dostane "
+"následující pořadí: 1, 2, 2, 3.</li><li>V pořadí výskytu – stejné hodnoty "
+"dostávají po sobě jdoucí pořadí v pořadí, v jakém se vyskytují ve sloupci: "
+"1, 2, 3, 4.</li></ul>"
 
 #: src/frontend/spreadsheet/RankValuesDialog.cpp:76
-#, fuzzy, kde-format
-#| msgid "Rank"
+#, kde-format
 msgid "&Rank"
-msgstr "Řád"
+msgstr "&Pořadí"
 
 #: src/frontend/spreadsheet/RankValuesDialog.cpp:77
-#, fuzzy, kde-format
-#| msgid "Replicate the values in the selected spreadsheet columns"
+#, kde-format
 msgid "Rank the values in the selected spreadsheet columns"
-msgstr "Replikovat hodnoty ve vybraných sloupcích tabulky"
+msgstr "Seřadit hodnoty ve vybraných sloupcích tabulky"
 
 #: src/frontend/spreadsheet/RankValuesDialog.cpp:78
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Random Values"
+#, kde-format
 msgctxt "@title:window"
 msgid "Rank Values"
-msgstr "Náhodné hodnoty"
+msgstr "Hodnoty pořadí"
 
 #: src/frontend/spreadsheet/RankValuesDialog.cpp:190
-#, fuzzy, kde-format
-#| msgid "%1: mask values"
+#, kde-format
 msgid "%1: rank values"
-msgstr "%1: maskovat hodnoty"
+msgstr "%1: hodnoty pořadí"
 
 #: src/frontend/spreadsheet/RankValuesDialog.cpp:218
-#, fuzzy, kde-format
-#| msgid "Rank Sum 1"
+#, kde-format
 msgid "Rank of %1"
-msgstr "Součet pořadí 1"
+msgstr "Pořadí %1"
 
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:46
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:47
@@ -21137,10 +21140,9 @@ msgid "Equidistant Date&Time Values"
 msgstr "Rovnoměrně rozložené hodnoty data a času"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:377
-#, fuzzy, kde-format
-#| msgid "Random Values"
+#, kde-format
 msgid "Rank Values"
-msgstr "Náhodné hodnoty"
+msgstr "Hodnoty pořadí"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:378
 #, kde-format
@@ -27634,13 +27636,13 @@ msgstr ""
 #: src/frontend/ui/spreadsheet/randomvalueswidget.ui:152
 #, kde-format
 msgid "Seed:"
-msgstr "Semínko:"
+msgstr "Seed:"
 
 #. i18n: ectx: property (text), widget (QLabel, lTies)
 #: src/frontend/ui/spreadsheet/rankvalueswidget.ui:41
 #, kde-format
 msgid "Ties:"
-msgstr ""
+msgstr "Remízy:"
 
 #. i18n: ectx: property (text), widget (QLabel, lEachValue)
 #: src/frontend/ui/spreadsheet/replicatevalueswidget.ui:24
