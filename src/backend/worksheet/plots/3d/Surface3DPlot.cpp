@@ -49,6 +49,21 @@ const AbstractColumn* Surface3DPlot::zColumn() const {
 	return d->zColumn;
 }
 
+QString Surface3DPlot::xColumnPath() const {
+	Q_D(const Surface3DPlot);
+	return d->xColumnPath;
+}
+
+QString Surface3DPlot::yColumnPath() const {
+	Q_D(const Surface3DPlot);
+	return d->yColumnPath;
+}
+
+QString Surface3DPlot::zColumnPath() const {
+	Q_D(const Surface3DPlot);
+	return d->zColumnPath;
+}
+
 const Matrix* Surface3DPlot::matrix() const {
 	Q_D(const Surface3DPlot);
 	return d->matrix;
@@ -141,4 +156,82 @@ void Surface3DPlot::handleResize(double horizontalRatio, double verticalRatio, b
 }
 
 void Surface3DPlot::retransform() {
+}
+
+void Surface3DPlot::save(QXmlStreamWriter* writer) const {
+	Q_D(const Surface3DPlot);
+
+	writer->writeStartElement("surface3DPlot");
+	writeBasicAttributes(writer);
+
+	writer->writeStartElement("general");
+	writer->writeAttribute("dataSource", QString::number(static_cast<int>(d->dataSource)));
+	writer->writeAttribute("drawMode", QString::number(static_cast<int>(d->drawMode)));
+	writer->writeAttribute("flatShading", QString::number(d->flatShading));
+	writer->writeAttribute("smooth", QString::number(d->smooth));
+	writer->writeAttribute("color", d->color.name());
+
+	// Write column paths as attributes
+	if (d->xColumn)
+		writer->writeAttribute("xColumn", d->xColumn->path());
+	if (d->yColumn)
+		writer->writeAttribute("yColumn", d->yColumn->path());
+	if (d->zColumn)
+		writer->writeAttribute("zColumn", d->zColumn->path());
+
+	writer->writeEndElement();
+
+	// TODO: Save matrix reference
+
+	writer->writeEndElement();
+}
+
+bool Surface3DPlot::load(XmlStreamReader* reader, bool preview) {
+	Q_D(Surface3DPlot);
+
+	if (!readBasicAttributes(reader))
+		return false;
+
+	QXmlStreamAttributes attribs;
+	QString str;
+
+	while (!reader->atEnd()) {
+		reader->readNext();
+		if (reader->isEndElement() && reader->name() == QLatin1String("surface3DPlot"))
+			break;
+
+		if (!reader->isStartElement())
+			continue;
+
+		if (reader->name() == QLatin1String("general")) {
+			attribs = reader->attributes();
+
+			str = attribs.value(QStringLiteral("dataSource")).toString();
+			if (!str.isEmpty())
+				d->dataSource = static_cast<Surface3DPlot::DataSource>(str.toInt());
+
+			str = attribs.value(QStringLiteral("drawMode")).toString();
+			if (!str.isEmpty())
+				d->drawMode = static_cast<Surface3DPlot::DrawMode>(str.toInt());
+
+			str = attribs.value(QStringLiteral("flatShading")).toString();
+			if (!str.isEmpty())
+				d->flatShading = str.toInt();
+
+			str = attribs.value(QStringLiteral("smooth")).toString();
+			if (!str.isEmpty())
+				d->smooth = str.toInt();
+
+			str = attribs.value(QStringLiteral("color")).toString();
+			if (!str.isEmpty())
+				d->color.setNamedColor(str);
+
+			// Read column paths - will be resolved by Project.cpp
+			d->xColumnPath = attribs.value(QStringLiteral("xColumn")).toString();
+			d->yColumnPath = attribs.value(QStringLiteral("yColumn")).toString();
+			d->zColumnPath = attribs.value(QStringLiteral("zColumn")).toString();
+		}
+	}
+
+	return true;
 }

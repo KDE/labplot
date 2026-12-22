@@ -45,6 +45,21 @@ const AbstractColumn* Scatter3DPlot::zColumn() const {
 	return d->zColumn;
 }
 
+QString Scatter3DPlot::xColumnPath() const {
+	Q_D(const Scatter3DPlot);
+	return d->xColumnPath;
+}
+
+QString Scatter3DPlot::yColumnPath() const {
+	Q_D(const Scatter3DPlot);
+	return d->yColumnPath;
+}
+
+QString Scatter3DPlot::zColumnPath() const {
+	Q_D(const Scatter3DPlot);
+	return d->zColumnPath;
+}
+
 void Scatter3DPlot::setPointStyle(PointStyle style) {
 	Q_D(Scatter3DPlot);
 	if (d->pointStyle != style) {
@@ -100,4 +115,65 @@ void Scatter3DPlot::handleResize(double horizontalRatio, double verticalRatio, b
 }
 
 void Scatter3DPlot::retransform() {
+}
+
+void Scatter3DPlot::save(QXmlStreamWriter* writer) const {
+	Q_D(const Scatter3DPlot);
+
+	writer->writeStartElement("scatter3DPlot");
+	writeBasicAttributes(writer);
+
+	writer->writeStartElement("general");
+	writer->writeAttribute("pointStyle", QString::number(static_cast<int>(d->pointStyle)));
+	writer->writeAttribute("color", d->color.name());
+
+	// Write column paths as attributes
+	if (d->xColumn)
+		writer->writeAttribute("xColumn", d->xColumn->path());
+	if (d->yColumn)
+		writer->writeAttribute("yColumn", d->yColumn->path());
+	if (d->zColumn)
+		writer->writeAttribute("zColumn", d->zColumn->path());
+
+	writer->writeEndElement();
+
+	writer->writeEndElement();
+}
+
+bool Scatter3DPlot::load(XmlStreamReader* reader, bool preview) {
+	Q_D(Scatter3DPlot);
+
+	if (!readBasicAttributes(reader))
+		return false;
+
+	QXmlStreamAttributes attribs;
+	QString str;
+
+	while (!reader->atEnd()) {
+		reader->readNext();
+		if (reader->isEndElement() && reader->name() == QLatin1String("scatter3DPlot"))
+			break;
+
+		if (!reader->isStartElement())
+			continue;
+
+		if (reader->name() == QLatin1String("general")) {
+			attribs = reader->attributes();
+
+			str = attribs.value(QStringLiteral("pointStyle")).toString();
+			if (!str.isEmpty())
+				d->pointStyle = static_cast<Scatter3DPlot::PointStyle>(str.toInt());
+
+			str = attribs.value(QStringLiteral("color")).toString();
+			if (!str.isEmpty())
+				d->color.setNamedColor(str);
+
+			// Read column paths - will be resolved by Project.cpp
+			d->xColumnPath = attribs.value(QStringLiteral("xColumn")).toString();
+			d->yColumnPath = attribs.value(QStringLiteral("yColumn")).toString();
+			d->zColumnPath = attribs.value(QStringLiteral("zColumn")).toString();
+		}
+	}
+
+	return true;
 }

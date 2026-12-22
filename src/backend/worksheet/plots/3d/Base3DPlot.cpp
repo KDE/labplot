@@ -2,6 +2,7 @@
 #include "Base3DPlotPrivate.h"
 #include "backend/lib/commandtemplates.h"
 
+#include <QGraphicsProxyWidget>
 #include <QtGraphsWidgets/Q3DBarsWidgetItem>
 #include <QtGraphsWidgets/Q3DScatterWidgetItem>
 #include <QtGraphsWidgets/Q3DSurfaceWidgetItem>
@@ -21,6 +22,7 @@ BASIC_SHARED_D_READER_IMPL(Base3DPlot, Base3DPlot::ShadowQuality, shadowQuality,
 BASIC_SHARED_D_READER_IMPL(Base3DPlot, int, xRotation, xRotation)
 BASIC_SHARED_D_READER_IMPL(Base3DPlot, int, yRotation, yRotation)
 BASIC_SHARED_D_READER_IMPL(Base3DPlot, int, zoomLevel, zoomLevel)
+BASIC_SHARED_D_READER_IMPL(Base3DPlot, Base3DPlot::Type, type, type)
 
 // ##############################################################################
 // #################  setter methods and undo commands ##########################
@@ -237,6 +239,8 @@ void Base3DPlotPrivate::updateXRotation() {
 	default:
 		break;
 	}
+	if (proxyWidget)
+		proxyWidget->update();
 	Q_EMIT q->changed();
 }
 void Base3DPlotPrivate::updateYRotation() {
@@ -254,5 +258,7 @@ void Base3DPlotPrivate::updateYRotation() {
 	default:
 		break;
 	}
+	if (proxyWidget)
+		proxyWidget->update();
 	Q_EMIT q->changed();
 }

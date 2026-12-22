@@ -65,6 +65,7 @@ public Q_SLOTS:
 private:
 	void initMenus();
 	void handleChildAdded(const AbstractAspect*);
+	void handleChildRemoved(const AbstractAspect*);
 	QMenu* m_addNewMenu{nullptr};
 	bool m_menusInitialized{false};
 

@@ -32,6 +32,7 @@ Scatter3DScene::Scatter3DScene(const QString& name)
 
 	// Listen for child Plot additions
 	connect(this, &AbstractAspect::childAspectAdded, this, &Scatter3DScene::handleChildAdded);
+	connect(this, &AbstractAspect::childAspectAboutToBeRemoved, this, &Scatter3DScene::handleChildRemoved);
 
 	// Only create default axes when NOT loading from file
 	// Check parent too - if Scene is loading, axes come as separate children
@@ -59,18 +60,24 @@ Scatter3DScene::~Scatter3DScene() {
 void Scatter3DScene::init(bool transform) {
 	Q_D(Scatter3DScene);
 
-	// Create proxy widget and set as child of this graphics item
-	if (m_scatter && m_scatter->widget()) {
+	// Create proxy widget and set as child of this graphics item (only if not already created)
+	if (m_scatter && m_scatter->widget() && !d->proxyWidget) {
 		auto* widget = m_scatter->widget();
-		auto* proxy = new QGraphicsProxyWidget();
-		proxy->setParentItem(static_cast<QGraphicsItem*>(d));
-		proxy->setWidget(widget);
+		d->proxyWidget = new QGraphicsProxyWidget();
+		d->proxyWidget->setParentItem(static_cast<QGraphicsItem*>(d));
+		d->proxyWidget->setWidget(widget);
 
 		// Size from rect
 		QRectF rect = d->rect;
-		proxy->setGeometry(QRectF(-rect.width() / 2, -rect.height() / 2, rect.width(), rect.height()));
+		d->proxyWidget->setGeometry(QRectF(-rect.width() / 2, -rect.height() / 2, rect.width(), rect.height()));
 		widget->resize(rect.width(), rect.height());
 		widget->show();
+	} else if (d->proxyWidget) {
+		// Proxy already exists, just update its size
+		QRectF rect = d->rect;
+		d->proxyWidget->setGeometry(QRectF(-rect.width() / 2, -rect.height() / 2, rect.width(), rect.height()));
+		if (auto* widget = m_scatter->widget())
+			widget->resize(rect.width(), rect.height());
 	}
 
 	if (transform)
@@ -83,6 +90,8 @@ void Scatter3DScene::retransform() {
 }
 
 void Scatter3DScene::finalizeLoad() {
+	Q_D(Scatter3DScene);
+
 	// Connect axes to the 3D widget after load
 	for (auto* child : children<Axis3D>()) {
 		if (child->type() == Axis3D::X)
@@ -92,6 +101,19 @@ void Scatter3DScene::finalizeLoad() {
 		else if (child->type() == Axis3D::Z)
 			m_scatter->setAxisZ(child->m_axis);
 	}
+
+	// Initialize the widget after load
+	init();
+
+	// Apply loaded properties to the widget (base properties that don't need series)
+	d->updateXRotation();
+	d->updateYRotation();
+	d->updateZoomLevel();
+	d->updateTheme();
+	d->updateShadowQuality();
+
+	// Properties that need series data will be applied when recalc() is called
+	// (updatePointStyle and updateColor access seriesList which is empty until recalc)
 }
 
 // ##############################################################################
@@ -193,6 +215,26 @@ void Scatter3DScene::handleChildAdded(const AbstractAspect* child) {
 	// Trigger immediate recalc if columns are already set
 	if (plot->xColumn() && plot->yColumn() && plot->zColumn())
 		recalc();
+}
+
+void Scatter3DScene::handleChildRemoved(const AbstractAspect* child) {
+	auto* plot = dynamic_cast<const Scatter3DPlot*>(child);
+	if (!plot)
+		return;
+
+	// Clear all series and recalc from remaining children
+	if (m_scatter) {
+		// Remove all series
+		auto seriesList = m_scatter->seriesList();
+		for (auto* series : seriesList)
+			m_scatter->removeSeries(series);
+
+		// Recalc will rebuild from remaining Plot children
+		recalc();
+
+		if (auto* widget = m_scatter->widget())
+			widget->update();
+	}
 }
 
 // #####################################################################
@@ -300,27 +342,40 @@ void Scatter3DScenePrivate::updatePointStyle() {
 void Scatter3DScene::save(QXmlStreamWriter* writer) const {
 	Q_D(const Scatter3DScene);
 
-	writer->writeStartElement("scatter3dplot");
+	writer->writeStartElement("scatter3DScene");
+
+	// Save base class attributes
+	writeBasicAttributes(writer);
+	writeCommentElement(writer);
+
+	// Save geometry
+	writer->writeStartElement("geometry");
+	writer->writeAttribute("x", QString::number(d->rect.x()));
+	writer->writeAttribute("y", QString::number(d->rect.y()));
+	writer->writeAttribute("width", QString::number(d->rect.width()));
+	writer->writeAttribute("height", QString::number(d->rect.height()));
+	writer->writeAttribute("visible", QString::number(d->isVisible()));
+	writer->writeEndElement();
+
+	// Save general properties
+	writer->writeStartElement("general");
+	writer->writeAttribute("xRotation", QString::number(d->xRotation));
+	writer->writeAttribute("yRotation", QString::number(d->yRotation));
+	writer->writeAttribute("theme", QString::number(static_cast<int>(d->theme)));
+	writer->writeAttribute("zoomLevel", QString::number(d->zoomLevel));
+	writer->writeAttribute("shadowQuality", QString::number(static_cast<int>(d->shadowQuality)));
+	writer->writeAttribute("pointStyle", QString::number(static_cast<int>(d->pointStyle)));
+	writer->writeAttribute("color", d->color.name());
+	writer->writeEndElement();
 
 	// Save x, y, z columns
 	WRITE_COLUMN(d->xColumn, xColumn);
 	WRITE_COLUMN(d->yColumn, yColumn);
 	WRITE_COLUMN(d->zColumn, zColumn);
 
-	// Save Scatter3DScene specific attributes
-	writer->writeAttribute("pointStyle", QString::number(static_cast<int>(d->pointStyle)));
-	writer->writeAttribute("color", d->color.name());
-
-	// Save Base3DPlotPrivate attributes
-	writer->writeAttribute("xRotation", QString::number(d->xRotation));
-	writer->writeAttribute("yRotation", QString::number(d->yRotation));
-	writer->writeAttribute("theme", QString::number(static_cast<int>(d->theme)));
-	writer->writeAttribute("zoomLevel", QString::number(d->zoomLevel));
-	writer->writeAttribute("shadowQuality", QString::number(static_cast<int>(d->shadowQuality)));
-
-	// Save base class attributes
-	writeBasicAttributes(writer);
-	writeCommentElement(writer);
+	// Save all children (axes and plots)
+	for (auto* child : children<AbstractAspect>(ChildIndexFlag::IncludeHidden))
+		child->save(writer);
 
 	writer->writeEndElement();
 }
@@ -339,7 +394,7 @@ bool Scatter3DScene::load(XmlStreamReader* reader, bool preview) {
 	while (!reader->atEnd()) {
 		reader->readNext();
 
-		if (reader->isEndElement() && reader->name() == QLatin1String("scatter3dplot"))
+		if (reader->isEndElement() && reader->name() == QLatin1String("scatter3DScene"))
 			break;
 
 		if (!reader->isStartElement())
@@ -348,6 +403,28 @@ bool Scatter3DScene::load(XmlStreamReader* reader, bool preview) {
 		if (!preview && reader->name() == QLatin1String("comment")) {
 			if (!readCommentElement(reader))
 				return false;
+		} else if (!preview && reader->name() == QLatin1String("geometry")) {
+			attribs = reader->attributes();
+
+			str = attribs.value(QStringLiteral("x")).toString();
+			if (!str.isEmpty())
+				d->rect.setX(str.toDouble());
+
+			str = attribs.value(QStringLiteral("y")).toString();
+			if (!str.isEmpty())
+				d->rect.setY(str.toDouble());
+
+			str = attribs.value(QStringLiteral("width")).toString();
+			if (!str.isEmpty())
+				d->rect.setWidth(str.toDouble());
+
+			str = attribs.value(QStringLiteral("height")).toString();
+			if (!str.isEmpty())
+				d->rect.setHeight(str.toDouble());
+
+			str = attribs.value(QStringLiteral("visible")).toString();
+			if (!str.isEmpty())
+				d->setVisible(str.toInt());
 		} else if (!preview && reader->name() == QLatin1String("general")) {
 			attribs = reader->attributes();
 
@@ -370,6 +447,22 @@ bool Scatter3DScene::load(XmlStreamReader* reader, bool preview) {
 			str = attribs.value(QStringLiteral("path")).toString();
 			if (!str.isEmpty())
 				d->xColumnPath = str; // Assuming xColumnPath should be set here. Adapt as needed.
+		} else if (!preview && reader->name() == QLatin1String("axis3D")) {
+			auto* axis = new Axis3D(QString(), Axis3D::X);
+			if (axis->load(reader, preview))
+				addChildFast(axis);
+			else {
+				delete axis;
+				return false;
+			}
+		} else if (reader->name() == QLatin1String("scatter3DPlot")) {
+			auto* plot = new Scatter3DPlot(QString());
+			if (plot->load(reader, preview))
+				addChildFast(plot);
+			else {
+				delete plot;
+				return false;
+			}
 		} else { // Unknown element handling
 			reader->raiseWarning(i18n("Unknown element '%1'", reader->name().toString()));
 			if (!reader->skipToEndElement())
