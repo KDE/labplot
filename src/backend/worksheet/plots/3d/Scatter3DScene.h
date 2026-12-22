@@ -3,11 +3,9 @@
 
 #include "Base3DScene.h"
 #include "backend/core/AbstractColumn.h"
-#include <QtGraphsWidgets/Q3DScatterWidgetItem>
-#include <backend/worksheet/WorksheetElementContainer.h>
 
 class Scatter3DScenePrivate;
-class WorksheetElementContainer;
+
 class Scatter3DScene : public Base3DScene {
 	Q_OBJECT
 public:
@@ -20,26 +18,6 @@ public:
 	void init(bool transform = true);
 	void finalizeAdd() override;
 	void retransform() override;
-	enum Theme {
-		Qt = 0,
-		PrimaryColors = 1,
-		StoneMoss = 2,
-		ArmyBlue = 3,
-		Retro = 4,
-		Ebony = 5,
-		Isabelle = 6,
-	};
-
-	enum ShadowQuality {
-		None = 0,
-		Low = 1,
-		Medium = 2,
-		High = 3,
-		SoftLow = 4,
-		SoftMedium = 5,
-		SoftHigh = 6,
-	};
-
 	enum PointStyle {
 		Sphere = 0,
 		Cube = 1,
