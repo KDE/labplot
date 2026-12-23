@@ -58,9 +58,10 @@ Surface3DScene::Surface3DScene(const QString& name)
 		addChild(xAxis);
 		addChild(yAxis);
 		addChild(zAxis);
+		// Swap Y and Z for scientific convention (Z vertical)
 		m_surface->setAxisX(xAxis->m_axis);
-		m_surface->setAxisY(yAxis->m_axis);
-		m_surface->setAxisZ(zAxis->m_axis);
+		m_surface->setAxisZ(yAxis->m_axis);  // Y → depth
+		m_surface->setAxisY(zAxis->m_axis);  // Z → vertical
 	}
 }
 
@@ -107,13 +108,15 @@ void Surface3DScene::finalizeLoad() {
 	Q_D(Surface3DScene);
 
 	// Connect axes to the 3D widget after load
+	// Qt Graphs uses Y as vertical axis, but we want Z vertical (scientific convention)
+	// So we swap Y and Z assignments
 	for (auto* child : children<Axis3D>()) {
 		if (child->type() == Axis3D::X)
 			m_surface->setAxisX(child->m_axis);
 		else if (child->type() == Axis3D::Y)
-			m_surface->setAxisY(child->m_axis);
+			m_surface->setAxisZ(child->m_axis);  // Y data → Z axis (depth)
 		else if (child->type() == Axis3D::Z)
-			m_surface->setAxisZ(child->m_axis);
+			m_surface->setAxisY(child->m_axis);  // Z data → Y axis (vertical)
 	}
 
 	// Initialize the widget after load
@@ -397,7 +400,8 @@ void Surface3DScenePrivate::generateDemoData() const {
 			float x = radius * sin(theta) * cos(phi);
 			float y = radius * sin(theta) * sin(phi);
 			float z = radius * cos(theta);
-			newRow[j].setPosition(QVector3D(x, y, z));
+			// Swap y and z for scientific convention (Z vertical)
+			newRow[j].setPosition(QVector3D(x, z, y));
 		}
 		dataArray->append(newRow);
 	}
@@ -511,7 +515,8 @@ void Surface3DScenePrivate::generateSpreadsheetData() const {
 			float xVal = xColumn->valueAt(index);
 			float yVal = yColumn->valueAt(index);
 			float zVal = zColumn->valueAt(index);
-			dataRow[x] = QSurfaceDataItem(QVector3D(xVal, yVal, zVal));
+			// Swap y and z for scientific convention (Z vertical)
+			dataRow[x] = QSurfaceDataItem(QVector3D(xVal, zVal, yVal));
 
 			minX = std::min(minX, xVal);
 			maxX = std::max(maxX, xVal);
