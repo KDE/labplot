@@ -193,6 +193,9 @@ void Base3DScenePrivate::updateTheme() {
 		break;
 	}
 
+	// Theme application overwrites series colors - restore custom colors
+	q->restorePlotColors();
+
 	Q_EMIT q->changed();
 }
 

@@ -104,18 +104,23 @@ void Scatter3DScene::finalizeLoad() {
 			m_scatter->setAxisZ(child->m_axis);
 	}
 
+	// Add all plot series to the scene now that they have loaded their properties
+	for (auto* plot : children<Scatter3DPlot>()) {
+		QScatter3DSeries* series = plot->series();
+		if (!m_scatter->seriesList().contains(series))
+			m_scatter->addSeries(series);
+	}
+
 	// Initialize the widget after load
 	init();
 
-	// Apply loaded properties to the widget (base properties that don't need series)
+	// Apply loaded properties to the widget
 	d->updateXRotation();
 	d->updateYRotation();
 	d->updateZoomLevel();
-	d->updateTheme();
+	// NOTE: Don't call updateTheme() here - it would override plot colors loaded from the project.
+	// Theme colors are only defaults for new plots. Loaded plots keep their saved colors.
 	d->updateShadowQuality();
-
-	// Properties that need series data will be applied when recalc() is called
-	// (updatePointStyle and updateColor access seriesList which is empty until recalc)
 }
 
 // ##############################################################################
@@ -183,6 +188,19 @@ void Scatter3DScene::zColumnAboutToBeRemoved(const AbstractAspect*) {
 void Scatter3DScene::handleResize(double horizontalRatio, double verticalRatio, bool pageResize) {
 }
 
+void Scatter3DScene::restorePlotColors() {
+	// After theme change, Qt Graphs assigns new colors from the theme palette.
+	// Read those colors back and update each plot so the dock widget shows the correct values.
+	for (auto* plot : children<Scatter3DPlot>()) {
+		QScatter3DSeries* series = plot->series();
+		QColor themeColor = series->baseColor();
+
+		// Update plot's internal color to match what the theme assigned
+		// This ensures the dock widget displays the actual series color
+		const_cast<Scatter3DPlot*>(plot)->setColor(themeColor);
+	}
+}
+
 void Scatter3DScene::recalc() {
 	Q_D(Scatter3DScene);
 	d->recalc();
@@ -193,14 +211,18 @@ void Scatter3DScene::handleChildAdded(const AbstractAspect* child) {
 	if (!plot)
 		return;
 
-	// Connect to Plot column changes to trigger recalc
-	connect(plot, &Scatter3DPlot::xColumnChanged, this, &Scatter3DScene::recalc);
-	connect(plot, &Scatter3DPlot::yColumnChanged, this, &Scatter3DScene::recalc);
-	connect(plot, &Scatter3DPlot::zColumnChanged, this, &Scatter3DScene::recalc);
+	// Don't add series during load - finalizeLoad will handle it
+	if (isLoading())
+		return;
 
-	// Trigger immediate recalc if columns are already set
+	// Add the plot's series to the scene
+	QScatter3DSeries* series = plot->series();
+	if (!m_scatter->seriesList().contains(series))
+		m_scatter->addSeries(series);
+
+	// Trigger retransform if columns are already set
 	if (plot->xColumn() && plot->yColumn() && plot->zColumn())
-		recalc();
+		const_cast<Scatter3DPlot*>(plot)->retransform();
 }
 
 void Scatter3DScene::handleChildRemoved(const AbstractAspect* child) {
@@ -208,15 +230,11 @@ void Scatter3DScene::handleChildRemoved(const AbstractAspect* child) {
 	if (!plot)
 		return;
 
-	// Clear all series and recalc from remaining children
+	// Remove the plot's series from the scene
 	if (m_scatter) {
-		// Remove all series
-		auto seriesList = m_scatter->seriesList();
-		for (auto* series : seriesList)
+		QScatter3DSeries* series = plot->series();
+		if (m_scatter->seriesList().contains(series))
 			m_scatter->removeSeries(series);
-
-		// Recalc will rebuild from remaining Plot children
-		recalc();
 
 		if (auto* widget = m_scatter->widget())
 			widget->update();
@@ -250,45 +268,46 @@ void Scatter3DScenePrivate::retransform() {
 void Scatter3DScenePrivate::recalcShapeAndBoundingRect() {
 }
 void Scatter3DScenePrivate::recalc() {
-	// Get columns from first child Scatter3DPlot
+	// Process all child Scatter3DPlots
 	auto plots = q->children<Scatter3DPlot>(AbstractAspect::ChildIndexFlag::IncludeHidden);
 	if (plots.isEmpty())
 		return;
 
-	auto* plot = plots.first();
-	const AbstractColumn* xCol = plot->xColumn();
-	const AbstractColumn* yCol = plot->yColumn();
-	const AbstractColumn* zCol = plot->zColumn();
-
-	if (!xCol || !yCol || !zCol)
-		return;
-
-	qDebug() << Q_FUNC_INFO << "Columns have been set";
 	PERFTRACE(QLatin1String(Q_FUNC_INFO));
-	const int numPoints = std::min(xCol->availableRowCount(), std::min(yCol->availableRowCount(), zCol->availableRowCount()));
-	if (numPoints == 0)
-		return;
 
-	QScatterDataArray* data = new QScatterDataArray;
-	data->resize(numPoints);
+	for (auto* plot : plots) {
+		const AbstractColumn* xCol = plot->xColumn();
+		const AbstractColumn* yCol = plot->yColumn();
+		const AbstractColumn* zCol = plot->zColumn();
 
-	QScatterDataItem* ptrToDataArray = &data->first();
-	for (int i = 0; i < numPoints; ++i) {
-		const float x = static_cast<float>(xCol->valueAt(i));
-		const float y = static_cast<float>(yCol->valueAt(i));
-		const float z = static_cast<float>(zCol->valueAt(i));
+		if (!xCol || !yCol || !zCol)
+			continue;
 
-		ptrToDataArray->setPosition(QVector3D(x, y, z));
-		++ptrToDataArray;
+		const int numPoints = std::min(xCol->availableRowCount(), std::min(yCol->availableRowCount(), zCol->availableRowCount()));
+		if (numPoints == 0)
+			continue;
+
+		QScatterDataArray* data = new QScatterDataArray;
+		data->resize(numPoints);
+
+		QScatterDataItem* ptrToDataArray = &data->first();
+		for (int i = 0; i < numPoints; ++i) {
+			const float x = static_cast<float>(xCol->valueAt(i));
+			const float y = static_cast<float>(yCol->valueAt(i));
+			const float z = static_cast<float>(zCol->valueAt(i));
+
+			ptrToDataArray->setPosition(QVector3D(x, y, z));
+			++ptrToDataArray;
+		}
+
+		// Use the plot's series instead of creating a new one
+		QScatter3DSeries* series = plot->series();
+		series->dataProxy()->resetArray(*data);
+
+		// Add to scene if not already added
+		if (!q->m_scatter->seriesList().contains(series))
+			q->m_scatter->addSeries(series);
 	}
-
-	// Use the plot's series instead of creating a new one
-	QScatter3DSeries* series = plot->series();
-	series->dataProxy()->resetArray(*data);
-
-	// Add to scene if not already added
-	if (!q->m_scatter->seriesList().contains(series))
-		q->m_scatter->addSeries(series);
 
 	Q_EMIT q->changed();
 }

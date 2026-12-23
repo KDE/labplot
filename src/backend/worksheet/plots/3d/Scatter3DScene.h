@@ -47,6 +47,7 @@ private Q_SLOTS:
 
 protected:
 	void handleResize(double horizontalRatio, double verticalRatio, bool pageResize = false) override;
+	void restorePlotColors() override;
 
 private:
 	Q_DECLARE_PRIVATE(Scatter3DScene)
