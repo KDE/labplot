@@ -30,6 +30,11 @@ public:
 	}
 	void recalcShapeAndBoundingRect() override {
 	}
+
+	void updatePointStyle();
+	void updateItemSize();
+	void updateOpacity();
+	void updateColor();
 };
 
 #endif // SCATTER3DPLOTPRIVATE_H

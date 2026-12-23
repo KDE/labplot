@@ -3,7 +3,9 @@
 #include "backend/core/AbstractColumn.h"
 
 #include <KConfig>
+#include <QVector3D>
 #include <QtGraphs/QScatter3DSeries>
+#include <QtGraphs/QScatterDataProxy>
 
 Scatter3DPlot::Scatter3DPlot(const QString& name)
 	: WorksheetElement(name, new Scatter3DPlotPrivate(this), AspectType::Scatter3DPlot) {
@@ -69,68 +71,39 @@ QString Scatter3DPlot::zColumnPath() const {
 	return d->zColumnPath;
 }
 
+STD_SETTER_CMD_IMPL_F_S(Scatter3DPlot, SetPointStyle, Scatter3DPlot::PointStyle, pointStyle, updatePointStyle)
 void Scatter3DPlot::setPointStyle(PointStyle style) {
 	Q_D(Scatter3DPlot);
-	if (d->pointStyle != style) {
-		d->pointStyle = style;
-
-		// Apply to series
-		switch (style) {
-		case Sphere:
-			d->series->setMesh(QAbstract3DSeries::Mesh::Sphere);
-			break;
-		case Cube:
-			d->series->setMesh(QAbstract3DSeries::Mesh::Cube);
-			break;
-		case Cone:
-			d->series->setMesh(QAbstract3DSeries::Mesh::Cone);
-			break;
-		case Pyramid:
-			d->series->setMesh(QAbstract3DSeries::Mesh::Pyramid);
-			break;
-		}
-
-		Q_EMIT pointStyleChanged(style);
-	}
+	if (d->pointStyle != style)
+		exec(new Scatter3DPlotSetPointStyleCmd(d, style, ki18n("%1: point style changed")));
 }
 
+STD_SETTER_CMD_IMPL_F_S(Scatter3DPlot, SetItemSize, float, itemSize, updateItemSize)
 void Scatter3DPlot::setItemSize(float size) {
 	Q_D(Scatter3DPlot);
-	if (d->itemSize != size) {
-		d->itemSize = size;
-		d->series->setItemSize(size);
-		Q_EMIT itemSizeChanged(size);
-	}
+	if (d->itemSize != size)
+		exec(new Scatter3DPlotSetItemSizeCmd(d, size, ki18n("%1: item size changed")));
 }
 
+STD_SETTER_CMD_IMPL_F_S(Scatter3DPlot, SetOpacity, float, opacity, updateOpacity)
 void Scatter3DPlot::setOpacity(float opacity) {
 	Q_D(Scatter3DPlot);
-	if (d->opacity != opacity) {
-		d->opacity = opacity;
-		// Apply opacity to color's alpha channel
-		QColor c = d->color;
-		c.setAlphaF(opacity);
-		d->series->setBaseColor(c);
-		Q_EMIT opacityChanged(opacity);
-	}
+	if (d->opacity != opacity)
+		exec(new Scatter3DPlotSetOpacityCmd(d, opacity, ki18n("%1: opacity changed")));
 }
 
+STD_SETTER_CMD_IMPL_F_S(Scatter3DPlot, SetColor, QColor, color, updateColor)
 void Scatter3DPlot::setColor(QColor color) {
 	Q_D(Scatter3DPlot);
-	if (d->color != color) {
-		d->color = color;
-		// Apply with current opacity
-		QColor c = color;
-		c.setAlphaF(d->opacity);
-		d->series->setBaseColor(c);
-		Q_EMIT colorChanged(color);
-	}
+	if (d->color != color)
+		exec(new Scatter3DPlotSetColorCmd(d, color, ki18n("%1: color changed")));
 }
 
 void Scatter3DPlot::setXColumn(const AbstractColumn* column) {
 	Q_D(Scatter3DPlot);
 	if (d->xColumn != column) {
 		d->xColumn = column;
+		retransform();
 		Q_EMIT xColumnChanged(column);
 	}
 }
@@ -139,6 +112,7 @@ void Scatter3DPlot::setYColumn(const AbstractColumn* column) {
 	Q_D(Scatter3DPlot);
 	if (d->yColumn != column) {
 		d->yColumn = column;
+		retransform();
 		Q_EMIT yColumnChanged(column);
 	}
 }
@@ -147,6 +121,7 @@ void Scatter3DPlot::setZColumn(const AbstractColumn* column) {
 	Q_D(Scatter3DPlot);
 	if (d->zColumn != column) {
 		d->zColumn = column;
+		retransform();
 		Q_EMIT zColumnChanged(column);
 	}
 }
@@ -166,6 +141,72 @@ void Scatter3DPlot::handleResize(double horizontalRatio, double verticalRatio, b
 }
 
 void Scatter3DPlot::retransform() {
+	Q_D(Scatter3DPlot);
+
+	const AbstractColumn* xCol = d->xColumn;
+	const AbstractColumn* yCol = d->yColumn;
+	const AbstractColumn* zCol = d->zColumn;
+
+	if (!xCol || !yCol || !zCol)
+		return;
+
+	const int numPoints = std::min(xCol->availableRowCount(), std::min(yCol->availableRowCount(), zCol->availableRowCount()));
+	if (numPoints == 0)
+		return;
+
+	QScatterDataArray* data = new QScatterDataArray;
+	data->resize(numPoints);
+
+	QScatterDataItem* ptrToDataArray = &data->first();
+	for (int i = 0; i < numPoints; ++i) {
+		const float x = static_cast<float>(xCol->valueAt(i));
+		const float y = static_cast<float>(yCol->valueAt(i));
+		const float z = static_cast<float>(zCol->valueAt(i));
+
+		ptrToDataArray->setPosition(QVector3D(x, y, z));
+		++ptrToDataArray;
+	}
+
+	d->series->dataProxy()->resetArray(*data);
+}
+
+void Scatter3DPlotPrivate::updatePointStyle() {
+	switch (pointStyle) {
+	case Scatter3DPlot::Sphere:
+		series->setMesh(QAbstract3DSeries::Mesh::Sphere);
+		break;
+	case Scatter3DPlot::Cube:
+		series->setMesh(QAbstract3DSeries::Mesh::Cube);
+		break;
+	case Scatter3DPlot::Cone:
+		series->setMesh(QAbstract3DSeries::Mesh::Cone);
+		break;
+	case Scatter3DPlot::Pyramid:
+		series->setMesh(QAbstract3DSeries::Mesh::Pyramid);
+		break;
+	}
+	Q_EMIT q->pointStyleChanged(pointStyle);
+}
+
+void Scatter3DPlotPrivate::updateItemSize() {
+	series->setItemSize(itemSize);
+	Q_EMIT q->itemSizeChanged(itemSize);
+}
+
+void Scatter3DPlotPrivate::updateOpacity() {
+	// Apply opacity to color's alpha channel
+	QColor c = color;
+	c.setAlphaF(opacity);
+	series->setBaseColor(c);
+	Q_EMIT q->opacityChanged(opacity);
+}
+
+void Scatter3DPlotPrivate::updateColor() {
+	// Apply with current opacity
+	QColor c = color;
+	c.setAlphaF(opacity);
+	series->setBaseColor(c);
+	Q_EMIT q->colorChanged(color);
 }
 
 void Scatter3DPlot::save(QXmlStreamWriter* writer) const {
@@ -235,6 +276,26 @@ bool Scatter3DPlot::load(XmlStreamReader* reader, bool preview) {
 			d->zColumnPath = attribs.value(QStringLiteral("zColumn")).toString();
 		}
 	}
+
+	// Apply loaded properties to series
+	switch (d->pointStyle) {
+	case Sphere:
+		d->series->setMesh(QAbstract3DSeries::Mesh::Sphere);
+		break;
+	case Cube:
+		d->series->setMesh(QAbstract3DSeries::Mesh::Cube);
+		break;
+	case Cone:
+		d->series->setMesh(QAbstract3DSeries::Mesh::Cone);
+		break;
+	case Pyramid:
+		d->series->setMesh(QAbstract3DSeries::Mesh::Pyramid);
+		break;
+	}
+	d->series->setItemSize(d->itemSize);
+	QColor c = d->color;
+	c.setAlphaF(d->opacity);
+	d->series->setBaseColor(c);
 
 	return true;
 }

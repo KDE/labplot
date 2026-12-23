@@ -50,6 +50,8 @@ private:
 protected:
 	void handleResize(double horizontalRatio, double verticalRatio, bool pageResize = false) override;
 	void retransform() override;
+	virtual void restorePlotColors() {
+	} // Override in subclasses to restore custom colors after theme change
 Q_SIGNALS:
 	void themeChanged(Base3DScene::Theme);
 	void shadowQualityChanged(Base3DScene::ShadowQuality);
