@@ -102,7 +102,15 @@ void Scatter3DPlot::setColor(QColor color) {
 void Scatter3DPlot::setXColumn(const AbstractColumn* column) {
 	Q_D(Scatter3DPlot);
 	if (d->xColumn != column) {
+		if (d->xColumn)
+			disconnect(d->xColumn, nullptr, this, nullptr);
+
 		d->xColumn = column;
+
+		if (column) {
+			connect(column, &AbstractColumn::dataChanged, this, [this]() { retransform(); });
+		}
+
 		retransform();
 		Q_EMIT xColumnChanged(column);
 	}
@@ -111,7 +119,15 @@ void Scatter3DPlot::setXColumn(const AbstractColumn* column) {
 void Scatter3DPlot::setYColumn(const AbstractColumn* column) {
 	Q_D(Scatter3DPlot);
 	if (d->yColumn != column) {
+		if (d->yColumn)
+			disconnect(d->yColumn, nullptr, this, nullptr);
+
 		d->yColumn = column;
+
+		if (column) {
+			connect(column, &AbstractColumn::dataChanged, this, [this]() { retransform(); });
+		}
+
 		retransform();
 		Q_EMIT yColumnChanged(column);
 	}
@@ -120,7 +136,15 @@ void Scatter3DPlot::setYColumn(const AbstractColumn* column) {
 void Scatter3DPlot::setZColumn(const AbstractColumn* column) {
 	Q_D(Scatter3DPlot);
 	if (d->zColumn != column) {
+		if (d->zColumn)
+			disconnect(d->zColumn, nullptr, this, nullptr);
+
 		d->zColumn = column;
+
+		if (column) {
+			connect(column, &AbstractColumn::dataChanged, this, [this]() { retransform(); });
+		}
+
 		retransform();
 		Q_EMIT zColumnChanged(column);
 	}

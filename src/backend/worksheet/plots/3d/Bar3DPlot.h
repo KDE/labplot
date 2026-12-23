@@ -22,8 +22,8 @@ public:
 
 	QBar3DSeries* series() const;
 
-	void save(QXmlStreamWriter*) const;
-	bool load(XmlStreamReader*, bool preview);
+	void save(QXmlStreamWriter*) const override;
+	bool load(XmlStreamReader*, bool preview) override;
 
 	void loadThemeConfig(const KConfig&) override;
 	void saveThemeConfig(const KConfig&) override;

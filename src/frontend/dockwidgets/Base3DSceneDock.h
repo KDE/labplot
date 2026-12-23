@@ -31,7 +31,7 @@ private Q_SLOTS:
 	void zoomLevelChanged(int);
 	void themeChanged(int);
 	void shadowQualityChanged(int);
-	void orthoProjectionChanged(bool);
+	void projectionChanged(int);
 
 	// SLOTs for changes triggered in Base3DScene
 	void sceneXRotationChanged(int);
@@ -39,7 +39,7 @@ private Q_SLOTS:
 	void sceneZoomChanged(int);
 	void sceneThemeChanged(Base3DScene::Theme);
 	void sceneShadowsQualityChanged(Base3DScene::ShadowQuality);
-	void sceneOrthoProjectionChanged(bool);
+	void sceneProjectionChanged(bool);
 
 private:
 	Ui::Base3DSceneDock ui;

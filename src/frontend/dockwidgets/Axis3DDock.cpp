@@ -25,6 +25,7 @@ Axis3DDock::Axis3DDock(QWidget* parent)
 
 	// SIGNALs/SLOTs
 	connect(ui.leXLabel, &QLineEdit::textChanged, this, &Axis3DDock::titleChanged);
+	connect(ui.chkAutoRange, &QCheckBox::toggled, this, &Axis3DDock::autoRangeChanged);
 	connect(ui.dsbMinRange, QOverload<double>::of(&QDoubleSpinBox::valueChanged), this, &Axis3DDock::minRangeChanged);
 	connect(ui.dsbMaxRange, QOverload<double>::of(&QDoubleSpinBox::valueChanged), this, &Axis3DDock::maxRangeChanged);
 	connect(ui.sbSegmentCount, QOverload<int>::of(&QSpinBox::valueChanged), this, &Axis3DDock::segmentCountChanged);
@@ -42,6 +43,7 @@ void Axis3DDock::setAxes(const QList<Axis3D*>& axes) {
 	for (auto* axis : m_axes) {
 		connect(axis, &Axis3D::minRangeChanged, this, &Axis3DDock::axisMinRangeChanged);
 		connect(axis, &Axis3D::maxRangeChanged, this, &Axis3DDock::axisMaxRangeChanged);
+		connect(axis, &Axis3D::autoRangeChanged, this, &Axis3DDock::axisAutoRangeChanged);
 		connect(axis, &Axis3D::segmentCountChanged, this, &Axis3DDock::axisSegmentCountChanged);
 		connect(axis, &Axis3D::subSegmentCountChanged, this, &Axis3DDock::axisSubSegmentCountChanged);
 		connect(axis, &Axis3D::titleChanged, this, &Axis3DDock::axisTitleChanged);
@@ -55,8 +57,11 @@ void Axis3DDock::updateUiVisibility() {
 
 void Axis3DDock::load() {
 	ui.leXLabel->setText(m_axis->title());
+	ui.chkAutoRange->setChecked(m_axis->autoRange());
 	ui.dsbMinRange->setValue(m_axis->minRange());
 	ui.dsbMaxRange->setValue(m_axis->maxRange());
+	ui.dsbMinRange->setEnabled(!m_axis->autoRange());
+	ui.dsbMaxRange->setEnabled(!m_axis->autoRange());
 	ui.sbSegmentCount->setValue(m_axis->segmentCount());
 	ui.sbSubSegmentCount->setValue(m_axis->subSegmentCount());
 	ui.cbXLabelFormat->setCurrentIndex(static_cast<int>(m_axis->axisFormat()));
@@ -81,6 +86,16 @@ void Axis3DDock::titleChanged(const QString& text) {
 	for (auto* axis : m_axes) {
 		axis->setTitle(text);
 	}
+}
+
+void Axis3DDock::autoRangeChanged(bool enabled) {
+	CONDITIONAL_LOCK_RETURN;
+	for (auto* axis : m_axes) {
+		axis->setAutoRange(enabled);
+	}
+	// Enable/disable manual range controls
+	ui.dsbMinRange->setEnabled(!enabled);
+	ui.dsbMaxRange->setEnabled(!enabled);
 }
 
 void Axis3DDock::minRangeChanged(double value) {
@@ -129,6 +144,13 @@ void Axis3DDock::axisMaxRangeChanged(double value) {
 	CONDITIONAL_LOCK_RETURN;
 	ui.dsbMaxRange->setValue(value);
 	ui.dsbMinRange->setMaximum(value);
+}
+
+void Axis3DDock::axisAutoRangeChanged(bool enabled) {
+	CONDITIONAL_LOCK_RETURN;
+	ui.chkAutoRange->setChecked(enabled);
+	ui.dsbMinRange->setEnabled(!enabled);
+	ui.dsbMaxRange->setEnabled(!enabled);
 }
 
 void Axis3DDock::axisSegmentCountChanged(qsizetype count) {

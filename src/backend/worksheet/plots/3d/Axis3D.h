@@ -28,6 +28,7 @@ public:
 	void setRange(float min, float max);
 	BASIC_D_ACCESSOR_DECL(float, minRange, MinRange)
 	BASIC_D_ACCESSOR_DECL(float, maxRange, MaxRange)
+	BASIC_D_ACCESSOR_DECL(bool, autoRange, AutoRange)
 	BASIC_D_ACCESSOR_DECL(QString, title, Title)
 	BASIC_D_ACCESSOR_DECL(qsizetype, segmentCount, SegmentCount)
 	BASIC_D_ACCESSOR_DECL(qsizetype, subSegmentCount, SubSegmentCount)
@@ -51,6 +52,7 @@ Q_SIGNALS:
 	void titleChanged(QString);
 	void maxRangeChanged(double);
 	void minRangeChanged(double);
+	void autoRangeChanged(bool);
 	void segmentCountChanged(qsizetype);
 	void subSegmentCountChanged(qsizetype);
 	void axisFormatChanged(Axis3D::Format);
