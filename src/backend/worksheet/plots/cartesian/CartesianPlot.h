@@ -362,7 +362,6 @@ Q_SIGNALS:
 	void rangeChanged(const Dimension, int, Range<double>);
 	void minChanged(const Dimension, int rangeIndex, double);
 	void maxChanged(const Dimension, int rangeIndex, double);
-	void scaleChanged(const Dimension, int rangeIndex, RangeT::Scale);
 	void defaultCoordinateSystemIndexChanged(int);
 
 	void xRangeBreakingEnabledChanged(bool);

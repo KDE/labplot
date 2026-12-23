@@ -1662,39 +1662,6 @@ void CartesianPlot::setMax(const Dimension dim, int index, double value) {
 
 // x/y scale
 
-class CartesianPlotSetScaleIndexCmd : public QUndoCommand {
-public:
-	CartesianPlotSetScaleIndexCmd(CartesianPlotPrivate* private_obj, const Dimension dim, RangeT::Scale scale, int index)
-		: m_private(private_obj)
-		, m_dimension(dim)
-		, m_scale(scale)
-		, m_index(index) {
-		setText(i18n("%1: change x-range %2 scale", m_private->name(), index + 1));
-	}
-
-	void redo() override {
-		m_scaleOld = m_private->rangeConst(m_dimension, m_index).scale();
-		m_private->setScale(m_dimension, m_index, m_scale);
-		m_private->retransformScale(m_dimension, m_index);
-		m_private->q->WorksheetElementContainer::retransform();
-		Q_EMIT m_private->q->scaleChanged(m_dimension, m_index, m_scale);
-	}
-
-	void undo() override {
-		m_private->setScale(m_dimension, m_index, m_scaleOld);
-		m_private->retransformScale(m_dimension, m_index);
-		m_private->q->WorksheetElementContainer::retransform();
-		Q_EMIT m_private->q->scaleChanged(m_dimension, m_index, m_scaleOld);
-	}
-
-private:
-	CartesianPlotPrivate* m_private;
-	Dimension m_dimension;
-	RangeT::Scale m_scale;
-	int m_index;
-	RangeT::Scale m_scaleOld{RangeT::Scale::Linear};
-};
-
 RangeT::Scale CartesianPlot::rangeScale(const Dimension dim, const int index) const {
 	if (index < 0 || index > rangeCount(dim)) {
 		DEBUG(Q_FUNC_INFO << ", index " << index << " out of range")
@@ -1724,23 +1691,16 @@ void CartesianPlot::setYRangeScale(const RangeT::Scale scale) {
 }
 
 void CartesianPlot::setRangeScale(const Dimension dim, const int index, const RangeT::Scale scale) {
-	Q_D(CartesianPlot);
-	if (index < 0 || index > rangeCount(dim)) {
+	if (index < 0 || index >= rangeCount(dim)) {
 		DEBUG(Q_FUNC_INFO << ", index " << index << " out of range")
 		return;
 	}
 
-	auto newRange = range(Dimension::X, index);
+	auto newRange = range(dim, index);
 	newRange.setScale(scale);
-	auto r = newRange.checkRange();
-	if (index >= 0 && index < rangeCount(dim) && r.finite() && r != d->rangeConst(dim, index)) {
-		if (r == newRange) {
-			exec(new CartesianPlotSetScaleIndexCmd(d, dim, scale, index));
-			if (project())
-				setProjectChanged(true);
-		} else
-			setRange(dim, index, r);
-	}
+	const auto r = newRange.checkRange();
+	if (r.finite())
+		setRange(dim, index, r);
 }
 
 void CartesianPlot::setXRangeScale(const int index, const RangeT::Scale scale) {
@@ -3836,11 +3796,6 @@ void CartesianPlotPrivate::retransformScale(const Dimension dim, int index, bool
 		return;
 	}
 
-	// we have to recalculate the data range and auto scale in case of scale changes
-	if (range(dim, index).scale() != dataRange(dim, index).scale() && autoScale(dim, index)) {
-		q->calculateDataRange(dim, index);
-		q->scaleAuto(dim, index, true, true);
-	}
 	auto r = range(dim, index);
 	QDEBUG(Q_FUNC_INFO << CartesianCoordinateSystem::dimensionToString(dim) << "range =" << r.toString() << ", scale =" << r.scale()
 					   << ", auto scale = " << r.autoScale())

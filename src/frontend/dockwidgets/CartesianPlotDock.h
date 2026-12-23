@@ -138,7 +138,6 @@ private Q_SLOTS:
 	void plotMaxChanged(const Dimension, int rangeIndex, double);
 	void plotRangeChanged(const Dimension, int, Range<double>);
 	void plotRangeFormatChanged(const Dimension, int rangeIndex, RangeT::Format);
-	void plotScaleChanged(const Dimension, int rangeIndex, RangeT::Scale);
 
 	void defaultPlotRangeChanged();
 
