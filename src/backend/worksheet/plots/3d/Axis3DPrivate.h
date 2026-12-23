@@ -16,6 +16,7 @@ public:
 	QString name() const;
 	float minRange;
 	float maxRange;
+	bool autoRange{true};
 	QString title;
 	qsizetype segmentCount;
 	qsizetype subSegmentCount;
@@ -23,6 +24,7 @@ public:
 	void updateTitle();
 	void updateMaxRange();
 	void updateMinRange();
+	void updateAutoRange();
 	void updateSegmentCount();
 	void updateSubSegmentCount();
 	void updateFormat();

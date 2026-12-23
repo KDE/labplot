@@ -31,10 +31,8 @@ Axis3D::Axis3D(QString name, Type type)
 }
 
 void Axis3D::setRange(float min, float max) {
-	Q_D(Axis3D);
-	m_axis->setRange(min, max);
-	d->minRange = min;
-	d->maxRange = max;
+	setMinRange(min);
+	setMaxRange(max);
 }
 void Axis3D::save(QXmlStreamWriter*) const {
 }
@@ -50,6 +48,7 @@ BASIC_SHARED_D_READER_IMPL(Axis3D, Axis3D::Format, axisFormat, axisFormat);
 BASIC_SHARED_D_READER_IMPL(Axis3D, QString, title, title);
 BASIC_SHARED_D_READER_IMPL(Axis3D, float, minRange, minRange);
 BASIC_SHARED_D_READER_IMPL(Axis3D, float, maxRange, maxRange);
+BASIC_SHARED_D_READER_IMPL(Axis3D, bool, autoRange, autoRange);
 BASIC_SHARED_D_READER_IMPL(Axis3D, qsizetype, subSegmentCount, subSegmentCount);
 BASIC_SHARED_D_READER_IMPL(Axis3D, qsizetype, segmentCount, segmentCount);
 BASIC_SHARED_D_READER_IMPL(Axis3D, Axis3D::Type, type, type);
@@ -79,6 +78,12 @@ void Axis3D::setMinRange(float min) {
 	Q_D(Axis3D);
 	if (min != d->minRange)
 		exec(new Axis3DSetMinRangeCmd(d, min, ki18n("%1: Axis3D min range changed")));
+}
+STD_SETTER_CMD_IMPL_F_S(Axis3D, SetAutoRange, bool, autoRange, updateAutoRange)
+void Axis3D::setAutoRange(bool enabled) {
+	Q_D(Axis3D);
+	if (enabled != d->autoRange)
+		exec(new Axis3DSetAutoRangeCmd(d, enabled, ki18n("%1: Axis3D auto range changed")));
 }
 STD_SETTER_CMD_IMPL_F_S(Axis3D, SetSegmentCount, qsizetype, segmentCount, updateSegmentCount)
 void Axis3D::setSegmentCount(qsizetype count) {
@@ -151,6 +156,14 @@ void Axis3DPrivate::updateMinRange() {
 	WorksheetElement* element = static_cast<WorksheetElement*>(q->parentAspect());
 	if (element)
 		element->changed();
+}
+
+void Axis3DPrivate::updateAutoRange() {
+	q->m_axis->setAutoAdjustRange(autoRange);
+	WorksheetElement* element = static_cast<WorksheetElement*>(q->parentAspect());
+	if (element)
+		element->changed();
+	Q_EMIT q->autoRangeChanged(autoRange);
 }
 
 void Axis3DPrivate::updateSegmentCount() {

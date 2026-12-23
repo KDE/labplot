@@ -38,6 +38,7 @@ private Q_SLOTS:
 	// SLOTs for changes triggered in Axis3DDock
 	void minRangeChanged(double);
 	void maxRangeChanged(double);
+	void autoRangeChanged(bool);
 	void segmentCountChanged(int);
 	void subSegmentCountChanged(int);
 	void titleChanged(const QString&);
@@ -46,6 +47,7 @@ private Q_SLOTS:
 	// SLOTs for changes triggered in Axis3D
 	void axisMinRangeChanged(double);
 	void axisMaxRangeChanged(double);
+	void axisAutoRangeChanged(bool);
 	void axisSegmentCountChanged(qsizetype);
 	void axisSubSegmentCountChanged(qsizetype);
 	void axisTitleChanged(const QString&);

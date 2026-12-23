@@ -109,6 +109,16 @@
          </property>
         </widget>
        </item>
+       <item row="1" column="0">
+        <widget class="QCheckBox" name="chkAutoRange">
+         <property name="text">
+          <string>Auto Range</string>
+         </property>
+         <property name="checked">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
        <item row="1" column="2">
         <widget class="QComboBox" name="cbXLabelFormat">
          <property name="sizePolicy">
