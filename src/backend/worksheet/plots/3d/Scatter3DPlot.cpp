@@ -107,9 +107,10 @@ void Scatter3DPlot::setXColumn(const AbstractColumn* column) {
 
 		d->xColumn = column;
 
-		if (column) {
-			connect(column, &AbstractColumn::dataChanged, this, [this]() { retransform(); });
-		}
+		if (column)
+			connect(column, &AbstractColumn::dataChanged, this, [this]() {
+				retransform();
+			});
 
 		retransform();
 		Q_EMIT xColumnChanged(column);
@@ -124,9 +125,10 @@ void Scatter3DPlot::setYColumn(const AbstractColumn* column) {
 
 		d->yColumn = column;
 
-		if (column) {
-			connect(column, &AbstractColumn::dataChanged, this, [this]() { retransform(); });
-		}
+		if (column)
+			connect(column, &AbstractColumn::dataChanged, this, [this]() {
+				retransform();
+			});
 
 		retransform();
 		Q_EMIT yColumnChanged(column);
@@ -141,9 +143,10 @@ void Scatter3DPlot::setZColumn(const AbstractColumn* column) {
 
 		d->zColumn = column;
 
-		if (column) {
-			connect(column, &AbstractColumn::dataChanged, this, [this]() { retransform(); });
-		}
+		if (column)
+			connect(column, &AbstractColumn::dataChanged, this, [this]() {
+				retransform();
+			});
 
 		retransform();
 		Q_EMIT zColumnChanged(column);
@@ -258,7 +261,7 @@ void Scatter3DPlot::save(QXmlStreamWriter* writer) const {
 	writer->writeEndElement();
 }
 
-bool Scatter3DPlot::load(XmlStreamReader* reader, bool preview) {
+bool Scatter3DPlot::load(XmlStreamReader* reader, bool /* preview */) {
 	Q_D(Scatter3DPlot);
 
 	if (!readBasicAttributes(reader))
