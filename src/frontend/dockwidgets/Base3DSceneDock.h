@@ -23,7 +23,7 @@ public:
 	void setScenes(const QList<Base3DScene*>&);
 
 private Q_SLOTS:
-	void retranslateUi();
+	void retranslateUi() override;
 
 	// SLOTs for changes triggered in Base3DSceneDock
 	void xRotationChanged(int);

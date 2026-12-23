@@ -30,7 +30,7 @@ private:
 	void loadConfig(KConfig&);
 
 private Q_SLOTS:
-	void retranslateUi();
+	void retranslateUi() override;
 
 	// SLOTs for changes triggered in Scatter3DPlotDock
 	void xColumnChanged(const QModelIndex&);

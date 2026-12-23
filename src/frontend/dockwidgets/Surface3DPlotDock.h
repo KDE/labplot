@@ -33,7 +33,7 @@ private:
 	void updateUiVisibility();
 
 private Q_SLOTS:
-	void retranslateUi();
+	void retranslateUi() override;
 
 	// SLOTs for changes triggered in Surface3DPlotDock
 	void dataSourceTypeChanged(int);

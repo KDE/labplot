@@ -455,6 +455,7 @@ void WorksheetView::initMenus() {
 	m_addNewMenu = new QMenu(i18n("Add New"), this);
 	m_addNewMenu->setIcon(QIcon::fromTheme(QStringLiteral("list-add")));
 	m_addNewMenu->addMenu(m_addNewPlotMenu)->setIcon(QIcon::fromTheme(QStringLiteral("office-chart-line")));
+	m_addNewMenu->addSeparator();
 	m_addNewMenu->addAction(add3DScatterAction);
 	m_addNewMenu->addAction(add3DSurfaceAction);
 	m_addNewMenu->addAction(add3DBarAction);
