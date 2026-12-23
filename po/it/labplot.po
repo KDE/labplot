@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: labplot\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-21 00:57+0000\n"
-"PO-Revision-Date: 2026-11-29 10:09+0100\n"
+"PO-Revision-Date: 2026-12-18 18:11+0100\n"
 "Last-Translator: Paolo Zamponi <feus73@gmail.com>\n"
 "Language-Team: Italian <kde-i18n-it@kde.org>\n"
 "Language: it\n"
@@ -16,7 +16,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Lokalize 26.08.3\n"
+"X-Generator: Lokalize 26.12.0\n"
 
 #: src/backend/core/AbstractAspect.cpp:240
 #, kde-format
@@ -7763,10 +7763,9 @@ msgstr ""
 "dell'output."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:473
-#, fuzzy, kde-format
-#| msgid "Failed to redirect Python %1."
+#, kde-format
 msgid "Failed to redirect Python stream %1."
-msgstr "Impossibile reindirizzare Python %1."
+msgstr "Impossibile reindirizzare il flusso Python %1."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:506
 #, kde-format
@@ -7868,7 +7867,7 @@ msgstr "Impossibile creare il wrapper Python per l'oggetto registratore."
 #: src/backend/script/python/PythonScriptRuntime.cpp:1327
 #, kde-format
 msgid "%1 more items"
-msgstr ""
+msgstr "Altre %1 voci"
 
 #: src/backend/script/Script.cpp:92
 #, kde-format
@@ -7910,28 +7909,24 @@ msgid "%1: run %2 script"
 msgstr "%1: esegui script %2"
 
 #: src/backend/script/Script.cpp:336
-#, fuzzy, kde-format
-#| msgid "%1: run %2 script"
+#, kde-format
 msgid "%1: debug %2 script"
-msgstr "%1: esegui script %2"
+msgstr "%1: esegui il debug dello script %2"
 
 #: src/backend/script/Script.cpp:354
-#, fuzzy, kde-format
-#| msgid "Failed to run the script."
+#, kde-format
 msgid "Failed to debug the script."
-msgstr "Impossibile eseguire lo script."
+msgstr "Impossibile eseguire il debug dello script."
 
 #: src/backend/script/Script.cpp:464
-#, fuzzy, kde-format
-#| msgid "Break Layout"
+#, kde-format
 msgid "Breakpoint"
-msgstr "Rompi lo schema"
+msgstr "Punto di interruzione"
 
 #: src/backend/script/Script.cpp:466
-#, fuzzy, kde-format
-#| msgid "Center Line"
+#, kde-format
 msgid "Current Line"
-msgstr "Centra linea"
+msgstr "Riga attuale"
 
 #: src/backend/script/Script.cpp:468
 #: src/frontend/datasources/ROOTOptionsWidget.cpp:102
@@ -11091,10 +11086,9 @@ msgid "%1: set symbols opacity"
 msgstr "%1: imposta l'opacità dei simboli"
 
 #: src/backend/worksheet/plots/cartesian/Symbol.cpp:201
-#, fuzzy, kde-format
-#| msgid "%1: set symbol filling"
+#, kde-format
 msgid "%1: set symbol clipping"
-msgstr "%1: imposta il riempimento dei simboli"
+msgstr "%1: imposta il ritaglio dei simboli"
 
 #: src/backend/worksheet/plots/cartesian/Symbol.cpp:305
 #, kde-format
@@ -15597,6 +15591,8 @@ msgstr ""
 msgid ""
 "If checked, narrowing of the box around the median (\"notch\") is drawn."
 msgstr ""
+"Se selezionato, viene disegnato un restringimento del riquadro attorno alla "
+"mediana (“tacca”)."
 
 #: src/frontend/dockwidgets/BoxPlotDock.cpp:240
 #, kde-format
@@ -18771,6 +18767,8 @@ msgstr "Progetto aperto correttamente (in %1 secondi)."
 msgid ""
 "A script is being debugged. Stop the debugger before closing the project."
 msgstr ""
+"È in corso il debug di uno script. Arresta il debugger prima di chiudere il "
+"progetto."
 
 #: src/frontend/MainWin.cpp:999
 #, kde-format
@@ -19466,34 +19464,33 @@ msgid ""
 "Run the script in the debugger, the execution pauses at the breakpoints. "
 "Continues the execution if paused."
 msgstr ""
+"Esegui lo script nel debugger: l'esecuzione si interrompe ai punti di "
+"interruzione. Se l'esecuzione è in pausa, riprendila."
 
 #: src/frontend/script/ScriptEditor.cpp:165
-#, fuzzy, kde-format
-#| msgid "Step size:"
+#, kde-format
 msgid "Step Over"
-msgstr "Dimensione del passo:"
+msgstr "Passa oltre"
 
 #: src/frontend/script/ScriptEditor.cpp:166
 #, kde-format
 msgid "Step Into"
-msgstr ""
+msgstr "Passo dentro"
 
 #: src/frontend/script/ScriptEditor.cpp:167
-#, fuzzy, kde-format
-#| msgid "Strike Out"
+#, kde-format
 msgid "Step Out"
-msgstr "Barrato"
+msgstr "Esci"
 
 #: src/frontend/script/ScriptEditor.cpp:168
 #, kde-format
 msgid "Stop Debugging"
-msgstr ""
+msgstr "Ferma il debug"
 
 #: src/frontend/script/ScriptEditor.cpp:170
-#, fuzzy, kde-format
-#| msgid "Toggle Options"
+#, kde-format
 msgid "Toggle Breakpoint"
-msgstr "Attiva/disattiva opzioni"
+msgstr "Attiva/disattiva breakpoint"
 
 #: src/frontend/SettingsDatasetsPage.cpp:27
 #, kde-format
@@ -20862,8 +20859,8 @@ msgstr "Somma dei ranghi 1"
 msgctxt "@label:spinbox"
 msgid "%v time"
 msgid_plural "%v times"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%v volta"
+msgstr[1] "%v volte"
 
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:49
 #, kde-format
@@ -20871,6 +20868,8 @@ msgid ""
 "Number of times every value is repeated, e.g. the values a, b, c replicated "
 "two times result in a, a, b, b, c, c."
 msgstr ""
+"Numero di volte in cui ogni valore viene ripetuto. Ad esempio, se i valori "
+"a, b, c vengono replicati due volte, si ottiene a, a, b, b, c, c."
 
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:53
 #, kde-format
@@ -20878,26 +20877,25 @@ msgid ""
 "Number of times the whole sequence of values is repeated, e.g. the values a, "
 "b, c replicated two times result in a, b, c, a, b, c."
 msgstr ""
+"Numero di volte in cui l'intera sequenza di valori viene ripetuta. Ad "
+"esempio, se i valori a, b, c vengono replicati due volte, si ottiene  a, b, "
+"c, a, b, c."
 
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:60
-#, fuzzy, kde-format
-#| msgid "&Replace"
+#, kde-format
 msgid "&Replicate"
-msgstr "&Sostituisci"
+msgstr "&Replica"
 
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:61
-#, fuzzy, kde-format
-#| msgid "Sample values in the selected spreadsheet columns"
+#, kde-format
 msgid "Replicate the values in the selected spreadsheet columns"
-msgstr "Valori campione nelle colonne del foglio elettronico selezionate"
+msgstr "Replica i valori delle colonne selezionate del foglio elettronico"
 
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:62
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Sample Values"
+#, kde-format
 msgctxt "@title:window"
 msgid "Replicate Values"
-msgstr "Valori campione"
+msgstr "Replica valori"
 
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:190
 #, kde-format
@@ -20905,25 +20903,24 @@ msgid ""
 "The number of replicated values (%1) is too large. Please reduce the number "
 "of replications."
 msgstr ""
+"Il numero di valori replicati (%1) è troppo elevato. Riduci il numero di "
+"repliche."
 
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:191
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:379
-#, fuzzy, kde-format
-#| msgid "Sample Values"
+#, kde-format
 msgid "Replicate Values"
-msgstr "Valori campione"
+msgstr "Replica valori"
 
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:207
-#, fuzzy, kde-format
-#| msgid "%1: replace values"
+#, kde-format
 msgid "%1: replicate values"
-msgstr "%1: sostituisci i valori"
+msgstr "%1: replica i valori"
 
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:210
-#, fuzzy, kde-format
-#| msgid "Flatten of %1"
+#, kde-format
 msgid "Replicate of %1"
-msgstr "Appiattimento di %1"
+msgstr "Replica di %1"
 
 #: src/frontend/spreadsheet/RescaleDialog.cpp:31
 #, kde-format
@@ -24372,10 +24369,9 @@ msgstr "%"
 
 #. i18n: ectx: property (text), widget (QLabel, lNotches)
 #: src/frontend/ui/dockwidgets/boxplotdock.ui:30
-#, fuzzy, kde-format
-#| msgid "Notches"
+#, kde-format
 msgid "Notches:"
-msgstr "Tacche"
+msgstr "Tacche:"
 
 #. i18n: ectx: property (text), widget (QLabel, lOrdering)
 #: src/frontend/ui/dockwidgets/boxplotdock.ui:37
@@ -27770,14 +27766,13 @@ msgstr ""
 #: src/frontend/ui/spreadsheet/replicatevalueswidget.ui:24
 #, kde-format
 msgid "Replicate Each Value:"
-msgstr ""
+msgstr "Replica ogni valore:"
 
 #. i18n: ectx: property (text), widget (QLabel, lSequence)
 #: src/frontend/ui/spreadsheet/replicatevalueswidget.ui:47
-#, fuzzy, kde-format
-#| msgid "Duplicate Here"
+#, kde-format
 msgid "Replicate Sequence:"
-msgstr "Duplica qui"
+msgstr "Replica sequenza"
 
 #. i18n: ectx: property (text), widget (QLabel, lMin)
 #: src/frontend/ui/spreadsheet/rescalewidget.ui:69
@@ -27906,7 +27901,7 @@ msgstr "Ordina per"
 #: src/frontend/ui/symbolwidget.ui:154
 #, kde-format
 msgid "Clip:"
-msgstr ""
+msgstr "Ritaglia:"
 
 #. i18n: ectx: property (text), widget (QLabel, lExportTo)
 #: src/frontend/ui/worksheet/exportworksheetwidget.ui:73
@@ -28619,7 +28614,7 @@ msgstr "Valore inserito non valido. Valore valido: %1"
 #: src/frontend/widgets/SymbolWidget.cpp:47
 #, kde-format
 msgid "Clip symbols at the boundaries of the plot area,"
-msgstr ""
+msgstr "Simboli di ritaglio ai bordi dell'area del grafico,"
 
 #: src/frontend/widgets/TreeViewComboBox.cpp:56
 #, kde-format

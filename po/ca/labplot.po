@@ -11,7 +11,7 @@ msgstr ""
 "Project-Id-Version: labplot\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-21 00:57+0000\n"
-"PO-Revision-Date: 2026-12-21 11:29+0100\n"
+"PO-Revision-Date: 2026-12-22 11:43+0100\n"
 "Last-Translator: Josep M. Ferrer <txemaq@gmail.com>\n"
 "Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
 "Language: ca\n"
@@ -13017,13 +13017,13 @@ msgstr "Desplaça Y avall"
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:548
 #, kde-format
 msgid "Insert Row Above"
-msgstr "Insereix una fila a sobre"
+msgstr "Insereix una fila a dalt"
 
 #: src/frontend/ActionsManager.cpp:726
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:549
 #, kde-format
 msgid "Insert Row Below"
-msgstr "Insereix una fila a sota"
+msgstr "Insereix una fila a baix"
 
 #: src/frontend/ActionsManager.cpp:729
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:552
