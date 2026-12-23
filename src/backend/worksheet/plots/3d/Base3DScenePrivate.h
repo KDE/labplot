@@ -13,7 +13,9 @@ public:
 	int xRotation{90};
 	int yRotation{0};
 	Base3DScene::Theme theme{Base3DScene::Qt};
-	int zoomLevel{100};
+	// Camera zoom level (100-500): controls 3D camera zoom, NOT worksheet view scaling.
+	// Higher values = camera zooms in (scene appears larger). Separate from worksheet zoom.
+	int zoomLevel{150};
 	Base3DScene::ShadowQuality shadowQuality{Base3DScene::Medium};
 	double aspectRatio{1.0};
 	double horizontalAspectRatio{1.0};

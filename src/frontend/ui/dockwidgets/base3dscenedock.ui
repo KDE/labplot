@@ -135,7 +135,7 @@
        <item row="7" column="0">
         <widget class="QLabel" name="lZoom">
          <property name="text">
-          <string>Zoom:</string>
+          <string>Camera Zoom:</string>
          </property>
         </widget>
        </item>
