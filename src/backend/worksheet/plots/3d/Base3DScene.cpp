@@ -150,12 +150,16 @@ Base3DScenePrivate::Base3DScenePrivate(Base3DScene* owner)
 	, xRotation(90)
 	, yRotation(0)
 	, theme(Base3DScene::Qt)
-	, zoomLevel(100)
 	, shadowQuality(Base3DScene::Medium)
 	, q(owner) {
 }
 
 void Base3DScenePrivate::recalcShapeAndBoundingRect() {
+	// The shape is a rectangle matching the scene's rect
+	prepareGeometryChange();
+	m_shape = QPainterPath();
+	m_shape.addRect(QRectF(-rect.width() / 2, -rect.height() / 2, rect.width(), rect.height()));
+	m_boundingRectangle = m_shape.boundingRect();
 }
 void Base3DScenePrivate::retransform() {
 	const bool suppress = suppressRetransform || q->isLoading();

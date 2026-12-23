@@ -69,17 +69,24 @@ void Scatter3DScene::init(bool transform) {
 		d->proxyWidget->setParentItem(static_cast<QGraphicsItem*>(d));
 		d->proxyWidget->setWidget(widget);
 
-		// Size from rect
+		// Size from rect - only initialize if rect has valid size
 		QRectF rect = d->rect;
-		d->proxyWidget->setGeometry(QRectF(-rect.width() / 2, -rect.height() / 2, rect.width(), rect.height()));
-		widget->resize(rect.width(), rect.height());
-		widget->show();
+		if (rect.width() > 0 && rect.height() > 0) {
+			d->proxyWidget->setGeometry(QRectF(-rect.width() / 2, -rect.height() / 2, rect.width(), rect.height()));
+			widget->resize(rect.width(), rect.height());
+			widget->show();
+		}
 	} else if (d->proxyWidget) {
 		// Proxy already exists, just update its size
 		QRectF rect = d->rect;
-		d->proxyWidget->setGeometry(QRectF(-rect.width() / 2, -rect.height() / 2, rect.width(), rect.height()));
-		if (auto* widget = m_scatter->widget())
-			widget->resize(rect.width(), rect.height());
+		if (rect.width() > 0 && rect.height() > 0) {
+			d->proxyWidget->setGeometry(QRectF(-rect.width() / 2, -rect.height() / 2, rect.width(), rect.height()));
+			if (auto* widget = m_scatter->widget()) {
+				widget->resize(rect.width(), rect.height());
+				widget->updateGeometry();
+				widget->update();
+			}
+		}
 	}
 
 	if (transform)
@@ -186,6 +193,17 @@ void Scatter3DScene::zColumnAboutToBeRemoved(const AbstractAspect*) {
 }
 
 void Scatter3DScene::handleResize(double horizontalRatio, double verticalRatio, bool pageResize) {
+	Q_D(Scatter3DScene);
+	Q_UNUSED(horizontalRatio);
+	Q_UNUSED(verticalRatio);
+	Q_UNUSED(pageResize);
+
+	// Resize the 3D widget to match the scene's rect
+	if (d->proxyWidget && m_scatter && m_scatter->widget()) {
+		const QRectF& rect = d->rect;
+		d->proxyWidget->setGeometry(QRectF(-rect.width() / 2, -rect.height() / 2, rect.width(), rect.height()));
+		m_scatter->widget()->resize(rect.width(), rect.height());
+	}
 }
 
 void Scatter3DScene::restorePlotColors() {
