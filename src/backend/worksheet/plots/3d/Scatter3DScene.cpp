@@ -103,13 +103,15 @@ void Scatter3DScene::finalizeLoad() {
 	Q_D(Scatter3DScene);
 
 	// Connect axes to the 3D widget after load
+	// Qt Graphs uses Y as vertical axis, but we want Z vertical (scientific convention)
+	// So we swap Y and Z assignments
 	for (auto* child : children<Axis3D>()) {
 		if (child->type() == Axis3D::X)
 			m_scatter->setAxisX(child->m_axis);
 		else if (child->type() == Axis3D::Y)
-			m_scatter->setAxisY(child->m_axis);
+			m_scatter->setAxisZ(child->m_axis);  // Y data → Z axis (depth)
 		else if (child->type() == Axis3D::Z)
-			m_scatter->setAxisZ(child->m_axis);
+			m_scatter->setAxisY(child->m_axis);  // Z data → Y axis (vertical)
 	}
 
 	// Add all plot series to the scene now that they have loaded their properties
