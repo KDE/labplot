@@ -24,12 +24,12 @@ Axis3DDock::Axis3DDock(QWidget* parent)
 	ui.dsbMinRange->setMinimum(-std::numeric_limits<double>::max());
 
 	// SIGNALs/SLOTs
-	connect(ui.leXLabel, &QLineEdit::textChanged, this, &Axis3DDock::titleChanged);
+	connect(ui.leName, &QLineEdit::textChanged, this, &Axis3DDock::titleChanged);
 	connect(ui.chkAutoRange, &QCheckBox::toggled, this, &Axis3DDock::autoRangeChanged);
 	connect(ui.dsbMinRange, QOverload<double>::of(&QDoubleSpinBox::valueChanged), this, &Axis3DDock::minRangeChanged);
 	connect(ui.dsbMaxRange, QOverload<double>::of(&QDoubleSpinBox::valueChanged), this, &Axis3DDock::maxRangeChanged);
-	connect(ui.sbSegmentCount, QOverload<int>::of(&QSpinBox::valueChanged), this, &Axis3DDock::segmentCountChanged);
-	connect(ui.sbSubSegmentCount, QOverload<int>::of(&QSpinBox::valueChanged), this, &Axis3DDock::subSegmentCountChanged);
+	connect(ui.sbMajorTicksNumber, QOverload<int>::of(&QSpinBox::valueChanged), this, &Axis3DDock::segmentCountChanged);
+	connect(ui.sbMinorTicksNumber, QOverload<int>::of(&QSpinBox::valueChanged), this, &Axis3DDock::subSegmentCountChanged);
 	connect(ui.cbXLabelFormat, QOverload<int>::of(&QComboBox::currentIndexChanged), this, &Axis3DDock::formatChanged);
 }
 
@@ -56,18 +56,18 @@ void Axis3DDock::updateUiVisibility() {
 }
 
 void Axis3DDock::load() {
-	ui.leXLabel->setText(m_axis->title());
+	ui.leName->setText(m_axis->title());
 	ui.chkAutoRange->setChecked(m_axis->autoRange());
 	ui.dsbMinRange->setValue(m_axis->minRange());
 	ui.dsbMaxRange->setValue(m_axis->maxRange());
 	ui.dsbMinRange->setEnabled(!m_axis->autoRange());
 	ui.dsbMaxRange->setEnabled(!m_axis->autoRange());
-	ui.sbSegmentCount->setValue(m_axis->segmentCount());
-	ui.sbSubSegmentCount->setValue(m_axis->subSegmentCount());
+	ui.sbMajorTicksNumber->setValue(m_axis->segmentCount());
+	ui.sbMinorTicksNumber->setValue(m_axis->subSegmentCount());
 	ui.cbXLabelFormat->setCurrentIndex(static_cast<int>(m_axis->axisFormat()));
 }
 
-void Axis3DDock::loadConfig(KConfig& config) {
+void Axis3DDock::loadConfig(KConfig&) {
 	// Implement loading from config logic here
 }
 
@@ -155,17 +155,17 @@ void Axis3DDock::axisAutoRangeChanged(bool enabled) {
 
 void Axis3DDock::axisSegmentCountChanged(qsizetype count) {
 	CONDITIONAL_LOCK_RETURN;
-	ui.sbSegmentCount->setValue(count);
+	ui.sbMajorTicksNumber->setValue(count);
 }
 
 void Axis3DDock::axisSubSegmentCountChanged(qsizetype count) {
 	CONDITIONAL_LOCK_RETURN;
-	ui.sbSubSegmentCount->setValue(count);
+	ui.sbMinorTicksNumber->setValue(count);
 }
 
 void Axis3DDock::axisTitleChanged(const QString& text) {
 	CONDITIONAL_LOCK_RETURN;
-	ui.leXLabel->setText(text);
+	ui.leName->setText(text);
 }
 
 void Axis3DDock::axisFormatChanged(Axis3D::Format format) {

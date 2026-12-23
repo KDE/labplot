@@ -37,7 +37,7 @@ private:
 	void loadConfig(KConfig&);
 
 private Q_SLOTS:
-	void retranslateUi();
+	void retranslateUi() override;
 	void addDataColumn();
 	void removeDataColumn();
 
