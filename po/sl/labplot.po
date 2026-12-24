@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: labplot 2\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-21 00:57+0000\n"
+"POT-Creation-Date: 2026-12-24 00:54+0000\n"
 "PO-Revision-Date: 2026-12-21 11:50+0100\n"
 "Last-Translator: Matjaž Jeran <matjaz.jeran@amis.net>\n"
 "Language-Team: Slovenian <lugos-slo@lugos.si>\n"
@@ -81,7 +81,7 @@ msgstr "Dol"
 #: src/backend/core/AbstractAspect.cpp:563
 #: src/backend/core/aspectcommands.h:171
 #: src/backend/datapicker/Datapicker.cpp:213
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2465
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2425
 #, kde-format
 msgid "%1: add %2"
 msgstr "%1: dodaj %2"
@@ -831,16 +831,16 @@ msgstr "neznan element delovnega zvezka »%1«"
 #. i18n: ectx: property (text), widget (QLabel, label)
 #: src/backend/datapicker/Datapicker.cpp:48
 #: src/backend/datapicker/Datapicker.cpp:365
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1948
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1954
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1960
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1966
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1972
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1978
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1984
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1990
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1996
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2002
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1908
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1914
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1920
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1926
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1932
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1938
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1944
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1950
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1956
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1962
 #: src/frontend/CLIProcessor.cpp:114 src/frontend/CLIProcessor.cpp:116
 #: src/frontend/ui/datapickerimagewidget.ui:260
 #, kde-format
@@ -1937,7 +1937,7 @@ msgstr "UInt61"
 #: src/backend/datasources/filters/MatioFilter.cpp:455
 #: src/backend/nsl/nsl_interp.c:26
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:807
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2379
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2339
 #, kde-format
 msgid "Function"
 msgstr "Funkcija"
@@ -6976,7 +6976,7 @@ msgid "Raw"
 msgstr "Neobdelano"
 
 #: src/backend/nsl/nsl_dft.c:30 src/backend/nsl/nsl_filter.c:24
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2850
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2810
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:1197
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:235
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:334
@@ -7242,7 +7242,7 @@ msgstr "Radialna razdalja"
 
 #. i18n: ectx: property (text), widget (QLabel, lInterpolation)
 #: src/backend/nsl/nsl_geom_linesim.c:23
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2282
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2242
 #: src/frontend/ui/dockwidgets/xyinterpolationcurvedockgeneraltab.ui:455
 #, kde-format
 msgid "Interpolation"
@@ -9446,13 +9446,13 @@ msgstr "%1: nastavite prosojnost črte"
 
 #: src/backend/worksheet/plots/AbstractPlot.cpp:93
 #: src/backend/worksheet/plots/AbstractPlot.cpp:121
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1406
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1405
 #, kde-format
 msgid "%1: set horizontal padding"
 msgstr "%1: nastavite vodoravno oblazinjenje"
 
 #: src/backend/worksheet/plots/AbstractPlot.cpp:100
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1432
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1431
 #, kde-format
 msgid "%1: set vertical padding"
 msgstr "%1: nastavite navpično oblazinjenje"
@@ -9494,8 +9494,8 @@ msgstr "Vodoravno"
 #: src/frontend/dockwidgets/AxisDock.cpp:255
 #: src/frontend/dockwidgets/BarPlotDock.cpp:184
 #: src/frontend/dockwidgets/BoxPlotDock.cpp:212
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:925
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:929
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:924
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:928
 #: src/frontend/dockwidgets/HistogramDock.cpp:261
 #: src/frontend/dockwidgets/LollipopPlotDock.cpp:160
 #: src/frontend/dockwidgets/ReferenceLineDock.cpp:91
@@ -9965,7 +9965,7 @@ msgstr "informacije niso na voljo"
 #. i18n: ectx: attribute (title), widget (QWidget, tabTitle)
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:142
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:143
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:5681
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:5636
 #: src/frontend/ui/dockwidgets/axisdock.ui:487
 #: src/frontend/ui/dockwidgets/cartesianplotdock.ui:623
 #: src/frontend/ui/dockwidgets/cartesianplotlegenddock.ui:481
@@ -9977,7 +9977,7 @@ msgstr "Naslov"
 #. i18n: ectx: property (text), widget (QCheckBox, chkLegendVisible)
 #. i18n: ectx: attribute (title), widget (QWidget, tabLegend)
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:449
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2395
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2355
 #: src/backend/worksheet/plots/cartesian/Plot.cpp:91
 #: src/frontend/dockwidgets/XYCurveDock.cpp:454
 #: src/frontend/ui/dockwidgets/barplotdock.ui:229
@@ -10021,7 +10021,7 @@ msgid "Vertical Axis"
 msgstr "Navpična os"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:456
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2442
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2402
 #: src/frontend/ActionsManager.cpp:556
 #: src/frontend/datasources/ImportFileWidget.cpp:115
 #: src/frontend/matrix/MatrixView.cpp:133
@@ -10034,34 +10034,34 @@ msgid "Image"
 msgstr "Slika"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:457
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2418
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2378
 #, kde-format
 msgid "Info Element"
 msgstr "Element informacije"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:458
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2462
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2422
 #, kde-format
 msgid "Custom Point"
 msgstr "Točka po meri"
 
 #. i18n: ectx: attribute (title), widget (QWidget, tabReferenceLine)
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:459
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2487
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2447
 #: src/frontend/ui/dockwidgets/qqplotdock.ui:180
 #, kde-format
 msgid "Reference Line"
 msgstr "Referenčna črta"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:460
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2546
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2506
 #, kde-format
 msgid "Reference Range"
 msgstr "Referenčni interval"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:479
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2506
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2528
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2466
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2488
 #, kde-format
 msgid "Inset Plot Area"
 msgstr "Vstavljeno območje izrisa"
@@ -10097,8 +10097,8 @@ msgstr "Graf analize"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:518
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:553
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2348
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2350
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2308
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2310
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:619
 #, kde-format
 msgctxt "Curve fitting"
@@ -10112,7 +10112,7 @@ msgid "Analysis"
 msgstr "Analiza"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:566
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:933
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:932
 #: src/frontend/ThemeHandler.cpp:49 src/frontend/ThemeHandler.cpp:144
 #: src/frontend/worksheet/WorksheetView.cpp:546
 #, kde-format
@@ -10187,7 +10187,7 @@ msgid "Bar Plots"
 msgstr "Stolpični grafi"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:644
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2029
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1989
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:1039
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:1041
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:156
@@ -10196,7 +10196,7 @@ msgid "Bar Plot"
 msgstr "Stolpični graf"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:648
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2032
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1992
 #, kde-format
 msgid "Lollipop Plot"
 msgstr "Grafikon lizike"
@@ -10207,7 +10207,7 @@ msgid "Statistical Plots"
 msgstr "Statistični diagrami"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:658
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2018
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1978
 #: src/frontend/dockwidgets/XYFitCurveDock.cpp:409
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:150
 #, kde-format
@@ -10215,7 +10215,7 @@ msgid "Histogram"
 msgstr "Histogram"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:662
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2015
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1975
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:1037
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:153
 #, kde-format
@@ -10223,13 +10223,13 @@ msgid "Box Plot"
 msgstr "Grafikon kvantilov"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:666
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2021
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1981
 #, kde-format
 msgid "Q-Q Plot"
 msgstr "Graf Q-Q"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:670
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2024
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1984
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:151
 #, kde-format
 msgid "KDE Plot"
@@ -10241,19 +10241,19 @@ msgid "Continual Improvement Plots"
 msgstr "Diagrami nenehnega izboljševanja"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:679
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2040
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2000
 #, kde-format
 msgid "Run Chart"
 msgstr "Zaženi diagram"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:683
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2037
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1997
 #, kde-format
 msgid "Process Behavior Chart"
 msgstr "Grafikon obnašanja procesa"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:687
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2043
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2003
 #, kde-format
 msgid "Pareto Chart"
 msgstr "Paretov diagram"
@@ -10285,7 +10285,7 @@ msgstr "Funkcija napake"
 
 #. i18n: ectx: property (text), widget (QLabel, lSmooth)
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:752
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2295
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2255
 #: src/frontend/ui/dockwidgets/xysmoothcurvedockgeneraltab.ui:294
 #, kde-format
 msgid "Smooth"
@@ -10307,25 +10307,25 @@ msgid "Integrate"
 msgstr "Integriraj"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:771
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2088
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2048
 #, kde-format
 msgid "Fourier Transform"
 msgstr "Fourierova transformacija"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:775
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2367
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2327
 #, kde-format
 msgid "Fourier Filter"
 msgstr "Fourierjev filter"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:779
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2092
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2052
 #, kde-format
 msgid "Hilbert Transform"
 msgstr "Hilbertova transformacija"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:786
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2100
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2060
 #, kde-format
 msgid "Auto-/Cross-Correlation"
 msgstr "Samodejna/navzkrižna korelacija"
@@ -10341,7 +10341,7 @@ msgid "Correct Baseline"
 msgstr "Popravi osnovnico"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:801
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2243
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2203
 #, kde-format
 msgid "Line Simplification"
 msgstr "Poenostavitev črte"
@@ -10398,191 +10398,186 @@ msgstr "%1: spremeni %2-obseg %3 samodejno merilo"
 msgid "%1: change %2-range %3"
 msgstr "%1: spremeni %2-obseg %3"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1672
-#, kde-format
-msgid "%1: change x-range %2 scale"
-msgstr "%1: spremeni merilo %2 x-obsega"
-
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1800
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1760
 #, kde-format
 msgid "%1: set default plot range"
 msgstr "%1: nastavi privzeti obseg izrisa"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1818
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1778
 #, kde-format
 msgid "%1: x-range breaking enabled"
 msgstr "%1: omogočeni prelomi x-obsega"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1827
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1787
 #, kde-format
 msgid "%1: x-range breaks changed"
 msgstr "%1: prelomi x-obsega so spremenjeni"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1836
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1796
 #, kde-format
 msgid "%1: y-range breaking enabled"
 msgstr "%1: omogočeni prelomi y-obsega"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1845
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1805
 #, kde-format
 msgid "%1: y-range breaks changed"
 msgstr "%1: prelomi y-obsega so spremenjeni"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1859
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1819
 #, kde-format
 msgid "%1: Cursor0 enable"
 msgstr "%1: omogoči Kazalec0"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1871
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1831
 #, kde-format
 msgid "%1: Cursor1 enable"
 msgstr "%1: omogoči Kazalec1"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1880
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1881
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1840
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1841
 #, kde-format
 msgid "%1: set plot color mode"
 msgstr "%1: nastavi barvni način risanja"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1892
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1852
 #: src/backend/worksheet/Worksheet.cpp:892
 #, kde-format
 msgid "%1: load theme %2"
 msgstr "%1: naloži temo %2"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1894
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1854
 #: src/backend/worksheet/Worksheet.cpp:894
 #, kde-format
 msgid "%1: load default theme"
 msgstr "%1: naloži privzeto temo"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1896
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:6032
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1856
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:5987
 #: src/backend/worksheet/Worksheet.cpp:896
 #, kde-format
 msgid "%1: set theme"
 msgstr "%1: določi temo"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1905
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1906
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1865
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1866
 #, kde-format
 msgid "%1: set plot color map"
 msgstr "%1: nastavi barvno karto grafa"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1917
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1877
 #, kde-format
 msgid "%1: set y-offset"
 msgstr "%1: določi odmik y"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1925
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1885
 #, kde-format
 msgid "%1: border type changed"
 msgstr "%1: spremenjena vrsta obrobe"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1932
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1892
 #: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:237
 #, kde-format
 msgid "%1: set border corner radius"
 msgstr "%1: nastavi polmer kota obrobe"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2096
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2056
 #: src/frontend/dockwidgets/XYConvolutionCurveDock.cpp:327
 #: src/frontend/dockwidgets/XYConvolutionCurveDock.cpp:332
 #, kde-format
 msgid "Convolution"
 msgstr "Konvolucija"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2189
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2149
 #, kde-format
 msgid "%1: distribution fit to '%2'"
 msgstr "%1: prileganje razporeditve na '%2'"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2190
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2150
 #, kde-format
 msgid "Distribution Fit to '%1'"
 msgstr "Prileganje porazdelitve na '%1'"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2237
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2197
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:951
 #, kde-format
 msgid "Simplification of '%1'"
 msgstr "Poenostavitev '%1'"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2250
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2210
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:924
 #, kde-format
 msgid "Derivative of '%1'"
 msgstr "Odvod '%1'"
 
 #. i18n: ectx: property (text), widget (QLabel, lDifferentiation)
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2256
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2216
 #: src/frontend/notebook/NotebookView.cpp:156
 #: src/frontend/ui/dockwidgets/xydifferentiationcurvedockgeneraltab.ui:255
 #, kde-format
 msgid "Differentiation"
 msgstr "Odvajanje"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2263
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2223
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:927
 #, kde-format
 msgid "Integral of '%1'"
 msgstr "Integral '%1'"
 
 #. i18n: ectx: property (text), widget (QLabel, lIntegration)
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2269
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2229
 #: src/frontend/notebook/NotebookView.cpp:162
 #: src/frontend/ui/dockwidgets/xyintegrationcurvedockgeneraltab.ui:424
 #, kde-format
 msgid "Integration"
 msgstr "Integracija"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2276
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2236
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:930
 #, kde-format
 msgid "Interpolation of '%1'"
 msgstr "Interpolacija '%1'"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2289
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2249
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:933
 #, kde-format
 msgid "Smoothing of '%1'"
 msgstr "Glajenje '%1'"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2302
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2262
 #, kde-format
 msgid "Baseline correction for '%1'"
 msgstr "Popravek osnovnice za '%1'"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2308
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2268
 #, kde-format
 msgid "Baseline Correction"
 msgstr "Popravek osnovnice"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2323
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2338
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2283
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2298
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:913
 #, kde-format
 msgctxt "Curve fitting"
 msgid "Fit to '%1'"
 msgstr "Prilegaj na '%1'"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2361
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2321
 #, kde-format
 msgid "Fourier filtering of '%1'"
 msgstr "Fourierjevo filtriranje »%1«"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2374
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2334
 #, kde-format
 msgid "Function of '%1'"
 msgstr "Funkcija od '%1'"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2425
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2385
 #: src/frontend/worksheet/WorksheetView.cpp:1355
 #, kde-format
 msgid "Text Label"
 msgstr "Besedilna oznaka"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2426
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2386
 #: src/frontend/CLIProcessor.cpp:275 src/frontend/CLIProcessor.cpp:276
 #: src/frontend/CLIProcessor.cpp:277
 #: src/frontend/worksheet/WorksheetView.cpp:1356
@@ -10590,80 +10585,80 @@ msgstr "Besedilna oznaka"
 msgid "text"
 msgstr "besedilo"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2505
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2465
 #, kde-format
 msgid "%1: add inset plot"
 msgstr "%1: dodaj vstavljeni graf"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2519
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2479
 #, kde-format
 msgid "%1: add inset plot with data"
 msgstr "%1: dodaj vstavljeni graf s podatki"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2856
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2816
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:636
 #, kde-format
 msgid "Cumulative Percentage"
 msgstr "Kumulativni odstotki"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:3472
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:3432
 #, kde-format
 msgid "%1: zoom in"
 msgstr "%1: približaj"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:3487
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:3447
 #, kde-format
 msgid "%1: zoom out"
 msgstr "%1: oddalji"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:3518
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:3478
 #, kde-format
 msgid "in"
 msgstr "v"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:3518
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:3478
 #, kde-format
 msgid "out"
 msgstr "iz"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:3518
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:3478
 #, kde-format
 msgid "%1: zoom %2 %3"
 msgstr "%1: zoom %2 %3"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4381
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4336
 #, kde-format
 msgid "Not inside of the bounding rect"
 msgstr "Ne znotraj omejevalnega pravok"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4505
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4526
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4460
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4481
 #, kde-format
 msgid "from x=%1 to x=%2"
 msgstr "od x=%1 do x=%2"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4513
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4539
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4468
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4494
 #, kde-format
 msgid "from y=%1 to y=%2"
 msgstr "od y=%1 do y=%2"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4558
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4513
 #, kde-format
 msgid "x=%1"
 msgstr "x=%1"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4576
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4531
 #, kde-format
 msgid "%1: pan"
 msgstr "%1: pomakni"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4654
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4609
 #, kde-format
 msgid "%1: zoom selection"
 msgstr "%1: izbira povećave"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4777
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4732
 #, kde-format
 msgid "%1: wheel zoom"
 msgstr "%1: kolesce za povečavo"
@@ -15423,7 +15418,7 @@ msgstr "%1 osi: naložena predloga »%2«"
 #: src/frontend/dockwidgets/AxisDock.cpp:2118
 #: src/frontend/dockwidgets/BarPlotDock.cpp:410
 #: src/frontend/dockwidgets/BoxPlotDock.cpp:645
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1970
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1966
 #: src/frontend/dockwidgets/CartesianPlotLegendDock.cpp:814
 #: src/frontend/dockwidgets/CustomPointDock.cpp:395
 #: src/frontend/dockwidgets/HistogramDock.cpp:576
@@ -15648,7 +15643,7 @@ msgid "%1 box plots: template \"%2\" loaded"
 msgstr "%1 grafikoni kvantilov: predloga \"%2\" naložena"
 
 #: src/frontend/dockwidgets/CartesianPlotDock.cpp:146
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:574
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:573
 #: src/frontend/dockwidgets/CartesianPlotLegendDock.cpp:56
 #: src/frontend/dockwidgets/CartesianPlotLegendDock.cpp:208
 #: src/frontend/dockwidgets/CartesianPlotLegendDock.cpp:373
@@ -15667,7 +15662,7 @@ msgid "%v cm"
 msgstr "%v cm"
 
 #: src/frontend/dockwidgets/CartesianPlotDock.cpp:148
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:587
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:586
 #: src/frontend/dockwidgets/CartesianPlotLegendDock.cpp:58
 #: src/frontend/dockwidgets/CartesianPlotLegendDock.cpp:224
 #: src/frontend/dockwidgets/CartesianPlotLegendDock.cpp:375
@@ -15690,32 +15685,32 @@ msgstr "%v in"
 msgid "Save current plot area definition as template"
 msgstr "Shrani trenutna določila grafikona kot predlogo"
 
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:645
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:644
 #, kde-format
 msgid "%1-Ranges:"
 msgstr "%1-obsegi:"
 
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:647
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:646
 #, kde-format
 msgid "%1-Range:"
 msgstr "%1-obseg:"
 
 #. i18n: ectx: property (text), widget (QLabel, lNumeric)
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:671
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:670
 #: src/frontend/spreadsheet/SearchReplaceWidget.cpp:210
 #: src/frontend/ui/spreadsheet/equidistantvalueswidget.ui:53
 #, kde-format
 msgid "Numeric"
 msgstr "Število"
 
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:817
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:816
 #, kde-format
 msgid "Plot Ranges:"
 msgstr "Obsegi izrisa:"
 
 #. i18n: ectx: property (text), widget (QLabel, lPlotRange)
 #. i18n: ectx: property (text), widget (QLabel, lPlotRanges)
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:819
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:818
 #: src/frontend/ui/dockwidgets/axisdock.ui:262
 #: src/frontend/ui/dockwidgets/barplotdock.ui:176
 #: src/frontend/ui/dockwidgets/boxplotdock.ui:84
@@ -15744,39 +15739,39 @@ msgstr "Obsegi izrisa:"
 msgid "Plot Range:"
 msgstr "Obseg izrisa:"
 
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:918
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:917
 #, kde-format
 msgid "Free"
 msgstr "Prosto"
 
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:919
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:918
 #, kde-format
 msgid "Last Points"
 msgstr "Zadnje točke"
 
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:920
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:919
 #, kde-format
 msgid "First Points"
 msgstr "Prve točke"
 
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:924
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:928
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:923
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:927
 #, kde-format
 msgid "Simple"
 msgstr "Enostavno"
 
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:926
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:930
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:925
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:929
 #, kde-format
 msgid "Sloped"
 msgstr "Nagnjeno"
 
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:934
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:933
 #, kde-format
 msgid "Color Map"
 msgstr "Barvna karta"
 
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:940
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:939
 #, kde-format
 msgid ""
 "Data Range:<ul><li>Free - full data range is plotted</li><li>Last Points - "
@@ -15787,12 +15782,12 @@ msgstr ""
 "li><li>Zadnje točke - izriše se določeno število zadnjih točk</li><li>Prve "
 "točke - izriše se določeno število prvih točk</li></ul>"
 
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:949
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:948
 #, kde-format
 msgid "If checked, automatically extend the plot range to nice values"
 msgstr "Če je potrjeno, samodejno razširi obseg izrisa na lepe vrednosti"
 
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:954
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:953
 #, kde-format
 msgid ""
 "Defines which colors to use for plots:<ul><li>Theme - colors are taken from "
@@ -15803,25 +15798,25 @@ msgstr ""
 "iz trenutne teme in veljajo za območje grafa</li><li>Barvna karta – barve so "
 "vzete iz določene barvne karte</li></ul>"
 
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1231
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1230
 #, kde-format
 msgid "%1 range %2 is used in plot range %3. "
 msgstr "%1 obseg %2 se uporablja v obsegu izrisa %3. "
 
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1232
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1285
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1231
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1284
 #, kde-format
 msgid "Really remove it?"
 msgstr "Ali res želite odstraniti?"
 
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1285
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1284
 #, kde-format
 msgid "Plot range %1 is used by element \"%2\". "
 msgstr "Obseg grafa %1 uporablja element \"%2\". "
 
 #. i18n: ectx: property (text), widget (QLabel, lPaddingHorizontal)
 #. i18n: ectx: property (text), widget (QLabel, lHorizontalSpacing)
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1378
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1377
 #: src/frontend/ui/dockwidgets/cartesianplotdock.ui:641
 #: src/frontend/ui/dockwidgets/cartesianplotlegenddock.ui:772
 #: src/frontend/ui/dockwidgets/worksheetdock.ui:344
@@ -15831,7 +15826,7 @@ msgstr "Vodoravno:"
 
 #. i18n: ectx: property (text), widget (QLabel, lPaddingVertical)
 #. i18n: ectx: property (text), widget (QLabel, lVerticalSpacing)
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1379
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1378
 #: src/frontend/ui/dockwidgets/cartesianplotdock.ui:942
 #: src/frontend/ui/dockwidgets/cartesianplotlegenddock.ui:727
 #: src/frontend/ui/dockwidgets/worksheetdock.ui:429
@@ -15841,7 +15836,7 @@ msgstr "Navpično:"
 
 #. i18n: ectx: property (text), widget (QLabel, lTopMargin)
 #. i18n: ectx: property (text), widget (QLabel, lLeftMargin)
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1381
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1380
 #: src/frontend/ui/dockwidgets/cartesianplotdock.ui:877
 #: src/frontend/ui/dockwidgets/cartesianplotlegenddock.ui:720
 #: src/frontend/ui/dockwidgets/worksheetdock.ui:415
@@ -15851,7 +15846,7 @@ msgstr "Levo:"
 
 #. i18n: ectx: property (text), widget (QLabel, lLeftMargin)
 #. i18n: ectx: property (text), widget (QLabel, lTopMargin)
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1382
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1381
 #: src/frontend/ui/dockwidgets/cartesianplotdock.ui:884
 #: src/frontend/ui/dockwidgets/cartesianplotlegenddock.ui:669
 #: src/frontend/ui/dockwidgets/worksheetdock.ui:408
@@ -15859,18 +15854,18 @@ msgstr "Levo:"
 msgid "Top:"
 msgstr "Zgoraj:"
 
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1728
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1727
 #, kde-format
 msgctxt "@title:window"
 msgid "Choose Template Save File"
 msgstr "Izberi predlogo shranjevanja datoteke"
 
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1730
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1729
 #, kde-format
 msgid "Labplot Plot Templates (*%1)"
 msgstr "Predloge grafikonov LabPlot (*%1)"
 
-#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1968
+#: src/frontend/dockwidgets/CartesianPlotDock.cpp:1964
 #, kde-format
 msgid "%1 cartesian plots: template \"%2\" loaded"
 msgstr "%1 kartezijskih grafov: naložena predloga »%2«"
@@ -28930,6 +28925,9 @@ msgstr "proces convert je izpadel, izhodna koda ="
 #, kde-format
 msgid "Unable to open file:"
 msgstr "Ni mogoče odpreti datoteke:"
+
+#~ msgid "%1: change x-range %2 scale"
+#~ msgstr "%1: spremeni merilo %2 x-obsega"
 
 #, fuzzy
 #~| msgid "Failed to run the script."
