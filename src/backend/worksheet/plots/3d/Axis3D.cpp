@@ -28,6 +28,22 @@ Axis3D::Axis3D(QString name, Type type)
 		m_axis->setTitle(QLatin1String("Y"));
 	if (type == Axis3D::Type::Z)
 		m_axis->setTitle(QLatin1String("Z"));
+
+	// Connect to Qt Graphs axis signals to sync auto-calculated ranges back to our object
+	connect(m_axis, &QValue3DAxis::minChanged, this, [this](float min) {
+		Q_D(Axis3D);
+		if (d->autoRange && d->minRange != min) {
+			d->minRange = min;
+			Q_EMIT minRangeChanged(min);
+		}
+	});
+	connect(m_axis, &QValue3DAxis::maxChanged, this, [this](float max) {
+		Q_D(Axis3D);
+		if (d->autoRange && d->maxRange != max) {
+			d->maxRange = max;
+			Q_EMIT maxRangeChanged(max);
+		}
+	});
 }
 
 void Axis3D::setRange(float min, float max) {
