@@ -60,8 +60,8 @@ Surface3DScene::Surface3DScene(const QString& name)
 		addChild(zAxis);
 		// Swap Y and Z for scientific convention (Z vertical)
 		m_surface->setAxisX(xAxis->m_axis);
-		m_surface->setAxisZ(yAxis->m_axis);  // Y → depth
-		m_surface->setAxisY(zAxis->m_axis);  // Z → vertical
+		m_surface->setAxisZ(yAxis->m_axis); // Y → depth
+		m_surface->setAxisY(zAxis->m_axis); // Z → vertical
 	}
 }
 
@@ -114,9 +114,9 @@ void Surface3DScene::finalizeLoad() {
 		if (child->type() == Axis3D::X)
 			m_surface->setAxisX(child->m_axis);
 		else if (child->type() == Axis3D::Y)
-			m_surface->setAxisZ(child->m_axis);  // Y data → Z axis (depth)
+			m_surface->setAxisZ(child->m_axis); // Y data → Z axis (depth)
 		else if (child->type() == Axis3D::Z)
-			m_surface->setAxisY(child->m_axis);  // Z data → Y axis (vertical)
+			m_surface->setAxisY(child->m_axis); // Z data → Y axis (vertical)
 	}
 
 	// Initialize the widget after load
