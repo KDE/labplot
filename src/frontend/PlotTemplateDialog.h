@@ -1,7 +1,7 @@
 /*
-	File                 : TemplateChooserDialog.cpp
+	File                 : PlotTemplateDialog.h
 	Project              : LabPlot
-	Description          : dialog to load user-defined plot definitions
+	Description          : dialog to load user-defined and built-in plot templates
 	--------------------------------------------------------------------
 	SPDX-FileCopyrightText: 2022 Martin Marmsoler <martin.marmsoler@gmail.com>
 	SPDX-FileCopyrightText: 2022-2026 Alexander Semke <alexander.semke@web.de>
@@ -19,6 +19,8 @@ class TemplateListModel;
 class CartesianPlot;
 class KUrlComboBox;
 class KMessageWidget;
+class PlotTemplateManager;
+class QStandardItemModel;
 
 namespace Ui {
 class PlotTemplateDialog;
@@ -45,9 +47,11 @@ protected:
 private:
 	void chooseTemplateSearchPath();
 	void listViewTemplateChanged(const QModelIndex& current, const QModelIndex& previous);
+	void treeViewTemplateChanged(const QModelIndex& current, const QModelIndex& previous);
 	void changePreviewSource(int row);
 	void customTemplatePathChanged(const QString&);
 	void updateThumbnail();
+	void loadBuiltinTemplates();
 
 private:
 	Ui::PlotTemplateDialog* ui;
@@ -57,6 +61,8 @@ private:
 	KMessageWidget* m_messageWidget{nullptr};
 	TemplateListModel* mTemplateListModelDefault;
 	TemplateListModel* mTemplateListModelCustom;
+	QStandardItemModel* m_builtinModel{nullptr};
+	PlotTemplateManager* m_builtinManager{nullptr};
 	QByteArray m_thumbnailData;
 	bool mLoading{false};
 };

@@ -7,6 +7,7 @@ add_subdirectory(pics/colorchooser)
 add_subdirectory(themes)
 add_subdirectory(datasets)
 add_subdirectory(examples)
+add_subdirectory(plot_templates)
 add_subdirectory(whats-new)
 
 # Function metadata for tooltips

@@ -1,0 +1,58 @@
+[
+    {
+        "name": "Pharmacology",
+        "description": "Plot templates for pharmacokinetics and drug discovery: PK profiles, dose-response curves, elimination kinetics"
+    },
+    {
+        "name": "Enzyme Kinetics",
+        "description": "Templates for enzyme kinetics and biochemistry: Michaelis-Menten plots, Lineweaver-Burk transformations"
+    },
+    {
+        "name": "Cell Biology",
+        "description": "Templates for cell biology: growth curves, viability assays, cell cycle analysis"
+    },
+    {
+        "name": "Microbiology",
+        "description": "Templates for microbiology: bacterial growth curves, MIC determination, survival curves"
+    },
+    {
+        "name": "Immunology",
+        "description": "Templates for immunology: ELISA curves, flow cytometry, antibody titration"
+    },
+    {
+        "name": "Analytical Chemistry",
+        "description": "Templates for analytical chemistry: calibration curves, chromatograms, spectra"
+    },
+    {
+        "name": "Neuroscience",
+        "description": "Templates for neuroscience: electrophysiology, calcium imaging, behavioral data"
+    },
+    {
+        "name": "Environmental Science",
+        "description": "Templates for environmental science: growth curves, population dynamics, water quality"
+    },
+    {
+        "name": "Materials Science",
+        "description": "Templates for materials science: stress-strain curves, thermal analysis, XRD patterns"
+    },
+    {
+        "name": "Physics",
+        "description": "Templates for physics: spectra, beam profiles, oscillations, interference patterns"
+    },
+    {
+        "name": "Food Science",
+        "description": "Templates for food science: shelf life, sensory analysis, quality control"
+    },
+    {
+        "name": "Clinical & Medical",
+        "description": "Templates for clinical and medical research: ROC curves, survival analysis, Bland-Altman plots"
+    },
+    {
+        "name": "Economics",
+        "description": "Templates for economics and finance: time series, supply-demand, market analysis"
+    },
+    {
+        "name": "Psychology",
+        "description": "Templates for psychology: psychometric functions, learning curves, reaction time analysis"
+    }
+]

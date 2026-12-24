@@ -24,6 +24,7 @@ set(GUI_SOURCES
     ${FRONTEND_DIR}/CLIProcessor.cpp
     ${FRONTEND_DIR}/WhatsNewDialog.cpp
     ${FRONTEND_DIR}/PlotTemplateDialog.cpp
+    ${FRONTEND_DIR}/PlotTemplateManager.cpp
     ${FRONTEND_DIR}/ProjectExplorer.cpp
     ${FRONTEND_DIR}/SettingsDialog.cpp
     ${FRONTEND_DIR}/SettingsGeneralPage.cpp

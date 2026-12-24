@@ -1,7 +1,7 @@
 /*
 	File                 : PlotTemplateDialog.cpp
 	Project              : LabPlot
-	Description          : dialog to load user-defined plot definitions
+	Description          : dialog to load user-defined and built-in plot templates
 	--------------------------------------------------------------------
 	SPDX-FileCopyrightText: 2022 Martin Marmsoler <martin.marmsoler@gmail.com>
 	SPDX-FileCopyrightText: 2022-2026 Alexander Semke <alexander.semke@web.de>
@@ -18,12 +18,14 @@
 #include "backend/worksheet/plots/cartesian/XYAnalysisCurve.h"
 #include "backend/worksheet/plots/cartesian/XYEquationCurve.h"
 #include "frontend/GuiTools.h"
+#include "frontend/PlotTemplateManager.h"
 #include "frontend/worksheet/WorksheetView.h"
 
 #include <QDirIterator>
 #include <QFileDialog>
 #include <QFileInfo>
 #include <QSizePolicy>
+#include <QStandardItemModel>
 #include <QTimer>
 #include <QWindow>
 
@@ -36,6 +38,12 @@
 
 namespace {
 const QLatin1String lastDirConfigEntry = QLatin1String("LastPlotTemplateDir");
+
+enum LocationIndex {
+	BuiltIn = 0,
+	UserTemplates = 1,
+	CustomFolder = 2
+};
 }
 
 const QString PlotTemplateDialog::format = QLatin1String(".labplot_template");
@@ -48,7 +56,8 @@ PlotTemplateDialog::PlotTemplateDialog(QWidget* parent)
 	setWindowTitle(i18nc("@title:window", "Plot Area Templates"));
 	setWindowIcon(QIcon::fromTheme(QLatin1String("document-new-from-template")));
 
-	ui->cbLocation->addItem(i18n("Default"));
+	ui->cbLocation->addItem(i18n("Built-in Templates"));
+	ui->cbLocation->addItem(i18n("User Templates"));
 	ui->cbLocation->addItem(i18n("Custom Folder"));
 	ui->pbCustomFolder->setIcon(QIcon::fromTheme(QLatin1String("document-open-folder")));
 
@@ -73,9 +82,11 @@ PlotTemplateDialog::PlotTemplateDialog(QWidget* parent)
 
 	ui->lThumbnail->hide();
 	ui->lThumbnail->installEventFilter(this);
+	ui->lDescription->hide();
 
 	mTemplateListModelDefault = new TemplateListModel(this);
 	mTemplateListModelCustom = new TemplateListModel(this);
+	m_builtinManager = PlotTemplateManager::instance();
 
 	connect(ui->pbCustomFolder, &QPushButton::pressed, this, &PlotTemplateDialog::chooseTemplateSearchPath);
 	connect(m_cbCustomFolder, &KUrlComboBox::urlActivated, this, [this](const QUrl& url) {
@@ -83,6 +94,7 @@ PlotTemplateDialog::PlotTemplateDialog(QWidget* parent)
 	});
 	connect(ui->lvInstalledTemplates->selectionModel(), &QItemSelectionModel::currentChanged, this, &PlotTemplateDialog::listViewTemplateChanged);
 	connect(ui->lvInstalledTemplates, &QListView::doubleClicked, this, &QDialog::accept);
+	connect(ui->tvBuiltinTemplates, &QTreeView::doubleClicked, this, &QDialog::accept);
 	connect(ui->cbLocation, QOverload<int>::of(&QComboBox::currentIndexChanged), this, &PlotTemplateDialog::changePreviewSource);
 
 	// restore saved settings if available
@@ -99,12 +111,12 @@ PlotTemplateDialog::PlotTemplateDialog(QWidget* parent)
 
 	// defer the template scanning until the dialog is shown
 	QTimer::singleShot(0, this, [this, customPath]() {
+		loadBuiltinTemplates();
 		mTemplateListModelDefault->setSearchPath(defaultTemplateInstallPath());
 		mTemplateListModelCustom->setSearchPath(customPath.isEmpty() ? defaultTemplateInstallPath() : customPath);
 		m_cbCustomFolder->setUrl(QUrl::fromLocalFile(mTemplateListModelCustom->searchPath()));
 
-		if (ui->cbLocation->currentIndex() == 0)
-			changePreviewSource(0);
+		changePreviewSource(ui->cbLocation->currentIndex());
 	});
 }
 
@@ -116,6 +128,44 @@ PlotTemplateDialog::~PlotTemplateDialog() {
 	conf.writeEntry(QLatin1String("CustomFolderHistory"), m_cbCustomFolder->urls());
 
 	delete ui;
+}
+
+void PlotTemplateDialog::loadBuiltinTemplates() {
+	if (m_builtinModel)
+		return; // already loaded
+
+	m_builtinModel = new QStandardItemModel(this);
+
+	const auto& collections = m_builtinManager->collectionNames();
+	for (const auto& collection : collections) {
+		auto* collectionItem = new QStandardItem(collection);
+		collectionItem->setEditable(false);
+		collectionItem->setSelectable(false);
+		collectionItem->setData(QString(), Qt::UserRole + 1); // no path for category items
+
+		const auto& templates = m_builtinManager->templateNames(collection);
+		for (const auto& templateName : templates) {
+			auto* templateItem = new QStandardItem(templateName);
+			templateItem->setEditable(false);
+			templateItem->setData(m_builtinManager->path(templateName), Qt::UserRole + 1); // file path
+			templateItem->setData(m_builtinManager->description(templateName), Qt::UserRole + 2); // description
+
+			// set thumbnail as decoration if available
+			const QPixmap& thumb = m_builtinManager->thumbnail(templateName);
+			if (!thumb.isNull())
+				templateItem->setIcon(QIcon(thumb.scaled(32, 32, Qt::KeepAspectRatio, Qt::SmoothTransformation)));
+
+			collectionItem->appendRow(templateItem);
+		}
+
+		if (collectionItem->rowCount() > 0)
+			m_builtinModel->appendRow(collectionItem);
+	}
+
+	ui->tvBuiltinTemplates->setModel(m_builtinModel);
+	ui->tvBuiltinTemplates->expandAll();
+
+	connect(ui->tvBuiltinTemplates->selectionModel(), &QItemSelectionModel::currentChanged, this, &PlotTemplateDialog::treeViewTemplateChanged);
 }
 
 void PlotTemplateDialog::customTemplatePathChanged(const QString& path) {
@@ -330,6 +380,22 @@ void PlotTemplateDialog::showPreview() {
 		m_worksheetView->show();
 		m_worksheet->addChild(plot);
 	}
+
+	// show description for built-in templates
+	if (ui->cbLocation->currentIndex() == LocationIndex::BuiltIn) {
+		const auto& index = ui->tvBuiltinTemplates->currentIndex();
+		if (index.isValid()) {
+			const QString& desc = index.data(Qt::UserRole + 2).toString();
+			if (!desc.isEmpty()) {
+				ui->lDescription->setText(desc);
+				ui->lDescription->show();
+			} else {
+				ui->lDescription->hide();
+			}
+		}
+	} else {
+		ui->lDescription->hide();
+	}
 }
 
 void PlotTemplateDialog::updateErrorMessage(const QString& message) {
@@ -362,6 +428,17 @@ void PlotTemplateDialog::updateErrorMessage(const QString& message) {
 }
 
 QString PlotTemplateDialog::templatePath() const {
+	const int locationIndex = ui->cbLocation->currentIndex();
+
+	if (locationIndex == LocationIndex::BuiltIn) {
+		// built-in templates - get path from tree view
+		const auto& index = ui->tvBuiltinTemplates->currentIndex();
+		if (index.isValid())
+			return index.data(Qt::UserRole + 1).toString();
+		return {};
+	}
+
+	// user templates or custom folder - get path from list view
 	return ui->lvInstalledTemplates->model()->data(ui->lvInstalledTemplates->currentIndex(), TemplateListModel::Roles::FilePathRole).toString();
 }
 
@@ -375,27 +452,71 @@ void PlotTemplateDialog::listViewTemplateChanged(const QModelIndex& current, con
 	showPreview();
 }
 
+void PlotTemplateDialog::treeViewTemplateChanged(const QModelIndex& current, const QModelIndex& previous) {
+	Q_UNUSED(previous);
+	if (mLoading)
+		return;
+
+	// only show preview for template items (not category items)
+	const QString& path = current.data(Qt::UserRole + 1).toString();
+	if (path.isEmpty()) {
+		// category item selected - disable OK button
+		auto* button = ui->buttonBox->button(QDialogButtonBox::StandardButton::Ok);
+		if (button)
+			button->setEnabled(false);
+		ui->lThumbnail->hide();
+		ui->lDescription->hide();
+		return;
+	}
+
+	Lock lock(mLoading);
+	showPreview();
+}
+
 void PlotTemplateDialog::changePreviewSource(int row) {
 	if (mLoading)
 		return;
 
-	TemplateListModel* model = mTemplateListModelDefault;
-	if (row == 1)
-		model = mTemplateListModelCustom;
+	// show/hide custom folder controls
+	const bool showCustomFolder = (row == LocationIndex::CustomFolder);
+	ui->lCustomFolder->setVisible(showCustomFolder);
+	m_cbCustomFolder->setVisible(showCustomFolder);
+	ui->pbCustomFolder->setVisible(showCustomFolder);
 
-	ui->cbLocation->setToolTip(model->searchPath());
+	if (row == LocationIndex::BuiltIn) {
+		// built-in templates - show tree view
+		ui->stackedWidget->setCurrentIndex(1); // tree view page
+		ui->cbLocation->setToolTip(i18n("Pre-defined plot templates shipped with LabPlot"));
 
-	ui->lCustomFolder->setVisible(row == 1);
-	m_cbCustomFolder->setVisible(row == 1);
-	ui->pbCustomFolder->setVisible(row == 1);
-	ui->lvInstalledTemplates->setModel(model);
+		// select first template if nothing selected
+		if (!ui->tvBuiltinTemplates->currentIndex().isValid() && m_builtinModel && m_builtinModel->rowCount() > 0) {
+			auto firstCollection = m_builtinModel->index(0, 0);
+			if (m_builtinModel->hasChildren(firstCollection)) {
+				auto firstTemplate = m_builtinModel->index(0, 0, firstCollection);
+				ui->tvBuiltinTemplates->setCurrentIndex(firstTemplate);
+			}
+		}
 
-	// must be done every time the model changes
-	connect(ui->lvInstalledTemplates->selectionModel(), &QItemSelectionModel::currentChanged, this, &PlotTemplateDialog::listViewTemplateChanged);
-	ui->lvInstalledTemplates->setCurrentIndex(model->index(0, 0));
+		if (ui->tvBuiltinTemplates->currentIndex().isValid())
+			treeViewTemplateChanged(ui->tvBuiltinTemplates->currentIndex(), QModelIndex());
+	} else {
+		// user templates or custom folder - show list view
+		ui->stackedWidget->setCurrentIndex(0); // list view page
 
-	if (!model->index(0, 0).isValid())
-		showPreview();
+		TemplateListModel* model = mTemplateListModelDefault;
+		if (row == LocationIndex::CustomFolder)
+			model = mTemplateListModelCustom;
+
+		ui->cbLocation->setToolTip(model->searchPath());
+		ui->lvInstalledTemplates->setModel(model);
+
+		// must be done every time the model changes
+		connect(ui->lvInstalledTemplates->selectionModel(), &QItemSelectionModel::currentChanged, this, &PlotTemplateDialog::listViewTemplateChanged);
+		ui->lvInstalledTemplates->setCurrentIndex(model->index(0, 0));
+
+		if (!model->index(0, 0).isValid())
+			showPreview();
+	}
 }
 
 // ##########################################################################################################
