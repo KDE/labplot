@@ -178,10 +178,14 @@ void Scatter3DPlot::retransform() {
 		return;
 
 	const int numPoints = std::min(xCol->availableRowCount(), std::min(yCol->availableRowCount(), zCol->availableRowCount()));
-	if (numPoints == 0)
-		return;
 
 	QScatterDataArray* data = new QScatterDataArray;
+	if (numPoints == 0) {
+		// Clear the plot when there's no data
+		d->series->dataProxy()->resetArray(*data);
+		return;
+	}
+
 	data->resize(numPoints);
 
 	QScatterDataItem* ptrToDataArray = &data->first();
