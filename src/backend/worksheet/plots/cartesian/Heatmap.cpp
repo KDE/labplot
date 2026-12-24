@@ -889,9 +889,11 @@ void HeatmapPrivate::recalc() {
 	}
 	}
 
-	if (automaticLimits) {
+	// Adjust formatting and notify color bar
+	if (automaticLimits && (format.min != minValue || format.max != maxValue)) {
 		format.min = minValue;
 		format.max = maxValue;
+		Q_EMIT q->formatChanged(format);
 	}
 }
 
@@ -1250,10 +1252,16 @@ void Heatmap::loadThemeConfig(const KConfig& config) {
 	d->format.colors.clear();
 
 	KConfigGroup themeGroup = group.group(configTheme);
-	const auto numberColors = themeGroup.readEntry(configNumberColors, 3);
-	d->format.name = themeGroup.readEntry(configColorName, QStringLiteral());
-	for (int i = 0; i < numberColors; i++) {
-		d->format.colors.append(themeGroup.readEntry(configColor + QString::number(i + 1), QColor()));
+	const auto numberColors = themeGroup.readEntry(configNumberColors, 0);
+	if (numberColors == 0) {
+		auto format = Format();
+		d->format.colors = format.colors;
+		d->format.name = format.name;
+	} else {
+		d->format.name = themeGroup.readEntry(configColorName, QStringLiteral());
+		for (int i = 0; i < numberColors; i++) {
+			d->format.colors.append(themeGroup.readEntry(configColor + QString::number(i + 1), QColor()));
+		}
 	}
 
 	d->suppressRecalc = false;

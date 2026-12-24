@@ -250,8 +250,11 @@ private:
 	double m_zoomFactor{1.2};
 	bool m_menusInitialized{false};
 
+	Axis* addColorBar(WorksheetElement::Orientation, const Heatmap* = nullptr);
 	QAction* addHorizontalAxisAction{nullptr};
 	QAction* addVerticalAxisAction{nullptr};
+	QAction* addHorizontalColorBarAction{nullptr};
+	QAction* addVerticalColorBarAction{nullptr};
 	QAction* addLegendAction{nullptr};
 	QAction* addTextLabelAction{nullptr};
 	QAction* addImageAction{nullptr};
@@ -282,6 +285,7 @@ private:
 public Q_SLOTS:
 	void addHistogramFit(Histogram*, nsl_sf_stats_distribution);
 	void addLegend();
+	void addHeatmap(Heatmap*);
 
 	bool scaleAuto(int xIndex = -1, int yIndex = -1, bool fullRange = true, bool suppressRetransformScale = false);
 	bool scaleAuto(const Dimension, int index = -1, bool fullRange = true, bool suppressRetransformScale = false);
@@ -320,6 +324,8 @@ private Q_SLOTS:
 
 	void addHorizontalAxis();
 	void addVerticalAxis();
+	void addHorizontalColorBar();
+	void addVerticalColorBar();
 	void addTextLabel();
 	void addImage();
 	void addCustomPoint();

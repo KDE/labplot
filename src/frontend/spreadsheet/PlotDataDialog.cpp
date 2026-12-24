@@ -460,7 +460,7 @@ void PlotDataDialog::plotMatrix() {
 			heatmap->setDataSource(Heatmap::DataSource::Matrix);
 			heatmap->setMatrix(m_matrix);
 			heatmap->setSuppressRetransform(false);
-			plot->addChild(heatmap);
+			plot->addHeatmap(heatmap);
 		}
 		default: {}
 		}

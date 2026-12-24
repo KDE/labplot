@@ -16,12 +16,14 @@
 #include "backend/worksheet/WorksheetElementPrivate.h"
 #include <QFont>
 #include <QPen>
+#include <memory>
 
 class QGraphicsSceneHoverEvent;
 
 class AxisGrid;
 class Line;
 class TextLabel;
+class Heatmap;
 
 class AxisPrivate : public WorksheetElementPrivate {
 public:
@@ -31,6 +33,15 @@ public:
 	void retransformRange();
 	void retransformLine();
 	void retransformArrow();
+	void retransformColorBar();
+	void connectHeatmap();
+	bool hasColorBar() const {
+		return axisType == Axis::AxisType::ColorBar;
+	}
+	Range<double> coordinateRange(Dimension) const;
+	QPointF colorBarCenter() const;
+	QPointF colorBarOutward(const QPointF&) const;
+	void addColorBarTick(QPainterPath&, const QPointF&, Axis::TicksDirection, double) const;
 	void retransformTicks();
 	void retransformTickLabelPositions();
 	void retransformTickLabelStrings();
@@ -115,6 +126,16 @@ public:
 	QString labelsPrefix;
 	QString labelsSuffix;
 
+	Axis::AxisType axisType{Axis::AxisType::Normal};
+	const Heatmap* heatmap{nullptr};
+	QVector<QMetaObject::Connection> heatmapConnections;
+	QRectF colorBarRect;
+	QVector<QPair<QRectF, QColor>> colorBarBands;
+	QString heatmapPath;
+	double colorBarWidth{Worksheet::convertToSceneUnits(0.5, Worksheet::Unit::Centimeter)};
+	double colorBarLength{Worksheet::convertToSceneUnits(5., Worksheet::Unit::Centimeter)};
+	QPointF colorBarPosition; //!< custom lower-left corner relative to the data rectangle, x rightwards and y upwards
+
 	// Grid
 	AxisGrid* gridItem{nullptr};
 	Line* majorGridLine{nullptr};
@@ -168,12 +189,19 @@ private:
 	static double calculateStartFromIncrement(double start, RangeT::Scale scale, double increment, bool& ok);
 	static int calculateTicksNumberFromIncrement(double start, double end, RangeT::Scale scale, double increment);
 
+	CartesianCoordinateSystem* colorBarSystem();
+
 	QPainterPath arrowPath;
 	QPainterPath majorTicksPath;
 	QPainterPath minorTicksPath;
 
 	bool m_panningStarted{false};
 	QPointF m_panningStart;
+
+	// The color bar has it's own coordinate system. So we can map the heatmap range on it
+	// and don't depend on a CartesianPlot
+	// Do not access this member directly but use `colorBarSystem()`
+	std::unique_ptr<CartesianCoordinateSystem> m_colorBarSystem;
 
 	friend class AxisTest;
 };
