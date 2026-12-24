@@ -109,9 +109,9 @@ void Scatter3DScene::finalizeLoad() {
 		if (child->type() == Axis3D::X)
 			m_scatter->setAxisX(child->m_axis);
 		else if (child->type() == Axis3D::Y)
-			m_scatter->setAxisZ(child->m_axis);  // Y data → Z axis (depth)
+			m_scatter->setAxisZ(child->m_axis); // Y data → Z axis (depth)
 		else if (child->type() == Axis3D::Z)
-			m_scatter->setAxisY(child->m_axis);  // Z data → Y axis (vertical)
+			m_scatter->setAxisY(child->m_axis); // Z data → Y axis (vertical)
 	}
 
 	// Add all plot series to the scene now that they have loaded their properties

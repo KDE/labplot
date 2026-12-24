@@ -193,7 +193,7 @@ void Scatter3DPlot::retransform() {
 		// Qt Graphs: X=horizontal, Y=vertical, Z=depth
 		// Scientific: X=horizontal, Y=depth, Z=vertical
 		// So we swap y and z in the data
-		ptrToDataArray->setPosition(QVector3D(x, z, y));  // (x, z_data→Y_axis, y_data→Z_axis)
+		ptrToDataArray->setPosition(QVector3D(x, z, y)); // (x, z_data→Y_axis, y_data→Z_axis)
 		++ptrToDataArray;
 	}
 

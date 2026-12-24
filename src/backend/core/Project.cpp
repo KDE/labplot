@@ -24,14 +24,14 @@
 #include "backend/timeseriesanalysis/SeasonalDecomposition.h"
 #include "backend/worksheet/InfoElement.h"
 #include "backend/worksheet/Worksheet.h"
-#include "backend/worksheet/plots/cartesian/ErrorBar.h"
-#include "backend/worksheet/plots/cartesian/Heatmap.h"
-#include "backend/worksheet/plots/cartesian/Value.h"
-#include "backend/worksheet/plots/cartesian/plots.h"
 #include "backend/worksheet/plots/3d/Base3DScene.h"
 #include "backend/worksheet/plots/3d/Bar3DPlot.h"
 #include "backend/worksheet/plots/3d/Scatter3DPlot.h"
 #include "backend/worksheet/plots/3d/Surface3DPlot.h"
+#include "backend/worksheet/plots/cartesian/ErrorBar.h"
+#include "backend/worksheet/plots/cartesian/Heatmap.h"
+#include "backend/worksheet/plots/cartesian/Value.h"
+#include "backend/worksheet/plots/cartesian/plots.h"
 #ifdef HAVE_LIBORIGIN
 #include "backend/datasources/projects/OriginProjectParser.h"
 #endif
