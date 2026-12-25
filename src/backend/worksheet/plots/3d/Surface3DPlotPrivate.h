@@ -28,6 +28,12 @@ public:
 
 	Surface3DPlot* const q;
 
+	// Update methods to apply properties to the series
+	void updateDrawMode();
+	void updateColor();
+	void updateFlatShading();
+	void updateSmooth();
+
 	void retransform() override {
 	}
 	void recalcShapeAndBoundingRect() override {

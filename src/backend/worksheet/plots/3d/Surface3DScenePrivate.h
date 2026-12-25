@@ -54,9 +54,9 @@ public:
 	bool loadSpreadsheetConfig(XmlStreamReader*);
 	bool loadMatrixConfig(XmlStreamReader*);
 	void recalc();
-	void updateDrawMode();
-	void updateColor();
-	void updateFlatShading();
-	void updateSmoothMesh();
+	void updateDrawMode() const;
+	void updateColor() const;
+	void updateFlatShading() const;
+	void updateSmoothMesh() const;
 };
 #endif // SURFACE3DPLOTPRIVATE_H

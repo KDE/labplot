@@ -105,7 +105,6 @@ void Surface3DPlotDock::retranslateUi() {
 	ui.cbDataSourceType->clear();
 	ui.cbDataSourceType->addItem(i18n("Spreadsheet"));
 	ui.cbDataSourceType->addItem(i18n("Matrix"));
-	ui.cbDataSourceType->addItem(i18n("Demo"));
 
 	ui.cbDrawType->clear();
 	ui.cbDrawType->addItem(i18n("Wireframe"));
