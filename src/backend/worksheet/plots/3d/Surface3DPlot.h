@@ -32,6 +32,7 @@ public:
 	BASIC_D_ACCESSOR_DECL(bool, flatShading, FlatShading)
 	BASIC_D_ACCESSOR_DECL(bool, smooth, Smooth)
 	BASIC_D_ACCESSOR_DECL(QColor, color, Color)
+	BASIC_D_ACCESSOR_DECL(QString, colorMap, ColorMap)
 
 	POINTER_D_ACCESSOR_DECL(const AbstractColumn, xColumn, XColumn)
 	POINTER_D_ACCESSOR_DECL(const AbstractColumn, yColumn, YColumn)
@@ -61,6 +62,7 @@ Q_SIGNALS:
 	void flatShadingChanged(bool);
 	void smoothChanged(bool);
 	void colorChanged(QColor);
+	void colorMapChanged(QString);
 	void xColumnChanged(const AbstractColumn*);
 	void yColumnChanged(const AbstractColumn*);
 	void zColumnChanged(const AbstractColumn*);

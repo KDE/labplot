@@ -45,6 +45,7 @@ private Q_SLOTS:
 	void flatShadingChanged(bool);
 	void smoothChanged(bool);
 	void colorChanged(QColor);
+	void selectColorMap();
 
 	// SLOTs for changes triggered in Surface3DPlot
 	void plotDrawModeChanged(Surface3DPlot::DrawMode);

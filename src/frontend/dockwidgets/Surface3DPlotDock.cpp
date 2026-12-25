@@ -12,6 +12,8 @@
 #include "TreeViewComboBox.h"
 #include "backend/core/AbstractColumn.h"
 #include "backend/matrix/Matrix.h"
+#include "frontend/colormaps/ColorMapsDialog.h"
+#include "tools/ColorMapsManager.h"
 #include <backend/core/AspectTreeModel.h>
 
 #include <KLocalizedString>
@@ -22,6 +24,10 @@ Surface3DPlotDock::Surface3DPlotDock(QWidget* parent)
 	setBaseWidgets(ui.leName, ui.teComment);
 	setVisibilityWidgets(ui.chkVisible);
 	this->retranslateUi();
+
+	// Setup color map button
+	ui.bColorMap->setIcon(QIcon::fromTheme(QLatin1String("color-management")));
+	ui.lColorMapPreview->setMaximumHeight(ui.bColorMap->height());
 
 	const QVector<TreeViewComboBox*> treeViews(QVector<TreeViewComboBox*>() << ui.cbXColumn << ui.cbYColumn << ui.cbZColumn);
 
@@ -44,6 +50,7 @@ Surface3DPlotDock::Surface3DPlotDock(QWidget* parent)
 	connect(ui.chkFlatShading, &QCheckBox::toggled, this, &Surface3DPlotDock::flatShadingChanged);
 	connect(ui.chkSmooth, &QCheckBox::toggled, this, &Surface3DPlotDock::smoothChanged);
 	connect(ui.kcbColor, &KColorButton::changed, this, &Surface3DPlotDock::colorChanged);
+	connect(ui.bColorMap, &QPushButton::clicked, this, &Surface3DPlotDock::selectColorMap);
 }
 
 void Surface3DPlotDock::setPlots(const QList<Surface3DPlot*>& plots) {
@@ -79,6 +86,11 @@ void Surface3DPlotDock::setPlots(const QList<Surface3DPlot*>& plots) {
 	ui.chkFlatShading->setChecked(m_plot->flatShading());
 	ui.chkSmooth->setChecked(m_plot->smooth());
 	ui.kcbColor->setColor(m_plot->color());
+
+	// Load color map preview
+	const QString& colorMap = m_plot->colorMap();
+	if (!colorMap.isEmpty())
+		ui.lColorMapPreview->setPixmap(ColorMapsManager::instance()->previewPixmap(colorMap));
 
 	dataSourceTypeChanged(m_plot->dataSource());
 
@@ -285,6 +297,19 @@ void Surface3DPlotDock::plotSmoothChanged(bool checked) {
 void Surface3DPlotDock::plotColorChanged(QColor color) {
 	CONDITIONAL_LOCK_RETURN;
 	ui.kcbColor->setColor(color);
+}
+
+void Surface3DPlotDock::selectColorMap() {
+	auto* dlg = new ColorMapsDialog(this);
+	if (dlg->exec() == QDialog::Accepted) {
+		const auto& name = dlg->name();
+		ui.lColorMapPreview->setPixmap(ColorMapsManager::instance()->previewPixmap(name));
+		ui.lColorMapPreview->setFocus();
+
+		for (auto* plot : m_plots)
+			plot->setColorMap(name);
+	}
+	delete dlg;
 }
 
 //*************************************************************
