@@ -856,7 +856,6 @@ endif()
 
 ### Scripting (optional) #############################
 if(ENABLE_PYTHON_SCRIPTING #[[OR ENABLE_JULIA_SCRIPTING OR ENABLE_LUA_SCRIPTING ...]])
-    find_package(KF${KF_MAJOR_VERSION} ${KF_MIN_VERSION} REQUIRED COMPONENTS TextEditor) # KTextEditor is required for the script editor
     set(ENABLE_SCRIPTING ON) # at least one scripting runtime is enabled
 else()
     set(ENABLE_SCRIPTING OFF) # no scripting runtime is enabled
@@ -913,8 +912,6 @@ get_directory_property(DIRECTORY_DEFINITIONS COMPILE_DEFINITIONS)
 message(STATUS "DIRECTORY DEFINITIONS = ${DIRECTORY_DEFINITIONS}\n")
 
 feature_summary(WHAT ALL INCLUDE_QUIET_PACKAGES FATAL_ON_MISSING_REQUIRED_PACKAGES)
-
-find_package(KF${KF_MAJOR_VERSION}I18n CONFIG REQUIRED)
 
 if(KF${KF_MAJOR_VERSION}I18n_FOUND)
     ki18n_install(po)
