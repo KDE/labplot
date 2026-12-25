@@ -14,6 +14,7 @@ public:
 	bool flatShading{false};
 	bool smooth{false};
 	QColor color{Qt::blue};
+	QString colorMap;
 
 	const AbstractColumn* xColumn{nullptr};
 	const AbstractColumn* yColumn{nullptr};
@@ -31,6 +32,7 @@ public:
 	// Update methods to apply properties to the series
 	void updateDrawMode();
 	void updateColor();
+	void updateColorMap();
 	void updateFlatShading();
 	void updateSmooth();
 

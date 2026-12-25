@@ -3,6 +3,7 @@
 #include "backend/core/AbstractColumn.h"
 #include "backend/matrix/Matrix.h"
 #include "backend/lib/commandtemplates.h"
+#include "tools/ColorMapsManager.h"
 
 #include <KConfig>
 #include <KLocalizedString>
@@ -35,6 +36,7 @@ BASIC_D_READER_IMPL(Surface3DPlot, Surface3DPlot::DataSource, dataSource, dataSo
 BASIC_D_READER_IMPL(Surface3DPlot, bool, flatShading, flatShading)
 BASIC_D_READER_IMPL(Surface3DPlot, bool, smooth, smooth)
 BASIC_D_READER_IMPL(Surface3DPlot, QColor, color, color)
+BASIC_D_READER_IMPL(Surface3DPlot, QString, colorMap, colorMap)
 
 const AbstractColumn* Surface3DPlot::xColumn() const {
 	Q_D(const Surface3DPlot);
@@ -98,6 +100,13 @@ void Surface3DPlot::setColor(QColor color) {
 	Q_D(Surface3DPlot);
 	if (d->color != color)
 		exec(new Surface3DPlotSetColorCmd(d, color, ki18n("%1: color changed")));
+}
+
+STD_SETTER_CMD_IMPL_F_S(Surface3DPlot, SetColorMap, QString, colorMap, updateColorMap)
+void Surface3DPlot::setColorMap(QString name) {
+	Q_D(Surface3DPlot);
+	if (d->colorMap != name)
+		exec(new Surface3DPlotSetColorMapCmd(d, name, ki18n("%1: color map changed")));
 }
 
 void Surface3DPlot::setDataSource(DataSource source) {
@@ -201,6 +210,7 @@ void Surface3DPlot::save(QXmlStreamWriter* writer) const {
 	writer->writeAttribute("flatShading", QString::number(d->flatShading));
 	writer->writeAttribute("smooth", QString::number(d->smooth));
 	writer->writeAttribute("color", d->color.name());
+	writer->writeAttribute("colorMap", d->colorMap);
 
 	// Write column paths as attributes
 	if (d->xColumn)
@@ -257,6 +267,10 @@ bool Surface3DPlot::load(XmlStreamReader* reader, bool preview) {
 			if (!str.isEmpty())
 				d->color.setNamedColor(str);
 
+			str = attribs.value(QStringLiteral("colorMap")).toString();
+			if (!str.isEmpty())
+				d->colorMap = str;
+
 			// Read column paths - will be resolved by Project.cpp
 			d->xColumnPath = attribs.value(QStringLiteral("xColumn")).toString();
 			d->yColumnPath = attribs.value(QStringLiteral("yColumn")).toString();
@@ -291,6 +305,29 @@ void Surface3DPlotPrivate::updateDrawMode() {
 void Surface3DPlotPrivate::updateColor() {
 	series->setBaseColor(color);
 	Q_EMIT q->colorChanged(color);
+}
+
+void Surface3DPlotPrivate::updateColorMap() {
+	// If color map is set, use gradient; otherwise use solid color
+	if (colorMap.isEmpty()) {
+		series->setBaseColor(color);
+	} else {
+		// Get colors from ColorMapsManager and create gradient
+		auto colors = ColorMapsManager::instance()->colors(colorMap);
+		if (!colors.isEmpty()) {
+			QLinearGradient gradient;
+			gradient.setCoordinateMode(QGradient::ObjectMode);
+
+			// Distribute colors evenly across the gradient
+			for (int i = 0; i < colors.size(); ++i) {
+				qreal position = static_cast<qreal>(i) / (colors.size() - 1);
+				gradient.setColorAt(position, colors[i]);
+			}
+
+			series->setBaseGradient(gradient);
+		}
+	}
+	Q_EMIT q->colorMapChanged(colorMap);
 }
 
 void Surface3DPlotPrivate::updateFlatShading() {

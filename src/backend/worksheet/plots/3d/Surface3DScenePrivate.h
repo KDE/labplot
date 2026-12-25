@@ -42,7 +42,6 @@ public:
 	QString zColumnPath;
 
 	// Data generation
-	void generateDemoData() const;
 	void generateMatrixData() const;
 	void generateSpreadsheetData() const;
 
