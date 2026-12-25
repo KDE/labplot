@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: labplot\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-24 00:54+0000\n"
-"PO-Revision-Date: 2026-12-19 08:30+0400\n"
+"POT-Creation-Date: 2026-12-25 00:57+0000\n"
+"PO-Revision-Date: 2026-12-24 10:26+0400\n"
 "Last-Translator: Zayed Al-Saidi <zayed.alsaidi@gmail.com>\n"
 "Language-Team: ar\n"
 "Language: ar\n"
@@ -76,7 +76,7 @@ msgstr "لأسفل"
 #: src/backend/core/AbstractAspect.cpp:563
 #: src/backend/core/aspectcommands.h:171
 #: src/backend/datapicker/Datapicker.cpp:213
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2425
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2473
 #, kde-format
 msgid "%1: add %2"
 msgstr "‏%1: أضف %2"
@@ -171,8 +171,8 @@ msgstr "أيام"
 #. i18n: ectx: property (text), widget (QRadioButton, rbNone)
 #: src/backend/core/AbstractColumn.cpp:160 src/backend/nsl/nsl_conv.c:22
 #: src/backend/nsl/nsl_conv.c:23 src/backend/nsl/nsl_corr.c:19
-#: src/backend/nsl/nsl_smooth.c:27 src/frontend/dockwidgets/AxisDock.cpp:275
-#: src/frontend/dockwidgets/AxisDock.cpp:291
+#: src/backend/nsl/nsl_smooth.c:27 src/frontend/dockwidgets/AxisDock.cpp:314
+#: src/frontend/dockwidgets/AxisDock.cpp:330
 #: src/frontend/dockwidgets/BoxPlotDock.cpp:215
 #: src/frontend/dockwidgets/XYCurveDock.cpp:458 src/frontend/GuiTools.cpp:271
 #: src/frontend/ui/spreadsheet/exportspreadsheetwidget.ui:198
@@ -264,11 +264,11 @@ msgstr "عدد صحيح كبير"
 #. i18n: ectx: property (text), widget (QLabel, lText)
 #: src/backend/core/AbstractColumn.cpp:230
 #: src/backend/datasources/filters/AsciiFilter.cpp:751
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:455
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:458
 #: src/frontend/ActionsManager.cpp:552
 #: src/frontend/notebook/NotebookView.cpp:104
 #: src/frontend/spreadsheet/SearchReplaceWidget.cpp:209
-#: src/frontend/ui/dockwidgets/axisdock.ui:1528
+#: src/frontend/ui/dockwidgets/axisdock.ui:1600
 #: src/frontend/ui/dockwidgets/processbehaviorchartdock.ui:634
 #: src/frontend/ui/dockwidgets/valuewidget.ui:269
 #: src/frontend/widgets/LabelWidget.cpp:487
@@ -413,7 +413,7 @@ msgid "incompatible filter type"
 msgstr "نوع مرشح غير متوافق"
 
 #: src/backend/core/AbstractSimpleFilter.cpp:366
-#: src/backend/core/Folder.cpp:161 src/backend/core/Project.cpp:714
+#: src/backend/core/Folder.cpp:161 src/backend/core/Project.cpp:717
 #: src/backend/datasources/MQTTClient.cpp:1364
 #: src/backend/datasources/MQTTSubscription.cpp:168
 #: src/backend/datasources/MQTTTopic.cpp:271
@@ -711,53 +711,53 @@ msgid "Not yet loaded."
 msgstr "لَم يحمّل بعد."
 
 #. i18n: ectx: property (title), widget (QGroupBox, gbProject)
-#: src/backend/core/Project.cpp:177
+#: src/backend/core/Project.cpp:180
 #: src/frontend/ui/datasources/importprojectwidget.ui:17
 #, kde-format
 msgid "Project"
 msgstr "المشروع"
 
-#: src/backend/core/Project.cpp:295
+#: src/backend/core/Project.cpp:298
 #, kde-format
 msgid "%1: set author"
 msgstr "‏%1: اضبط المؤلف"
 
-#: src/backend/core/Project.cpp:302
+#: src/backend/core/Project.cpp:305
 #, kde-format
 msgid "%1: save dock state changed"
 msgstr "‏%1: غيّر حالة حفظ الرصيف"
 
-#: src/backend/core/Project.cpp:309
+#: src/backend/core/Project.cpp:312
 #, kde-format
 msgid "%1: save calculation changed"
 msgstr "‏%1: غيّر حفظ الحساب"
 
-#: src/backend/core/Project.cpp:558 src/backend/core/Project.cpp:588
+#: src/backend/core/Project.cpp:561 src/backend/core/Project.cpp:591
 #, kde-format
 msgid "Sorry. Could not open file for reading."
 msgstr "آسف. لَم أتمكن من فتح الملف للقراءة."
 
-#: src/backend/core/Project.cpp:569 src/backend/core/Project.cpp:595
+#: src/backend/core/Project.cpp:572 src/backend/core/Project.cpp:598
 #, kde-format
 msgid "The project file is empty."
 msgstr "ملف المشروع فارغ."
 
-#: src/backend/core/Project.cpp:569 src/backend/core/Project.cpp:595
+#: src/backend/core/Project.cpp:572 src/backend/core/Project.cpp:598
 #, kde-format
 msgid "Error opening project"
 msgstr "خطأ في فتح المشروع"
 
-#: src/backend/core/Project.cpp:614
+#: src/backend/core/Project.cpp:617
 #, kde-format
 msgid "Unknown error when opening the project %1."
 msgstr "حدث خطأ غير معروف أثناء فتح المشروع %1."
 
-#: src/backend/core/Project.cpp:615
+#: src/backend/core/Project.cpp:618
 #, kde-format
 msgid "Error when opening the project"
 msgstr "خطأ عند فتح المشروع"
 
-#: src/backend/core/Project.cpp:635
+#: src/backend/core/Project.cpp:638
 #, kde-format
 msgid ""
 "The project has content written with %1. Your installation of LabPlot lacks "
@@ -775,43 +775,43 @@ msgstr ""
 "\n"
 "هل ترغب في المتابعة؟"
 
-#: src/backend/core/Project.cpp:641
+#: src/backend/core/Project.cpp:644
 #, kde-format
 msgid "Missing Support for CAS"
 msgstr "دعم CAS مفقود"
 
-#: src/backend/core/Project.cpp:671
+#: src/backend/core/Project.cpp:674
 #, kde-format
 msgid "Attribute 'version' is missing."
 msgstr "السمة 'version' مفقودة."
 
-#: src/backend/core/Project.cpp:721
+#: src/backend/core/Project.cpp:724
 #, kde-format
 msgid "no project element found"
 msgstr "لَم يعثر على عنصر مشروع"
 
-#: src/backend/core/Project.cpp:723
+#: src/backend/core/Project.cpp:726
 #, kde-format
 msgid "no valid XML document found"
 msgstr "لَم يعثر على مستند XML صالح"
 
-#: src/backend/core/Project.cpp:773 src/backend/core/Project.cpp:779
-#: src/backend/core/Project.cpp:830
+#: src/backend/core/Project.cpp:776 src/backend/core/Project.cpp:782
+#: src/backend/core/Project.cpp:833
 #, kde-format
 msgid "Failed to open the file '%1'."
 msgstr "فشل في فتح الملفّ '%1'."
 
-#: src/backend/core/Project.cpp:836
+#: src/backend/core/Project.cpp:839
 #, kde-format
 msgid "Failed to process the content of the file '%1'."
 msgstr "فشل معالجة محتوى الملف '%1'."
 
-#: src/backend/core/Project.cpp:839
+#: src/backend/core/Project.cpp:842
 #, kde-format
 msgid "Failed to open project"
 msgstr "فشل فتح المشروع"
 
-#: src/backend/core/Project.cpp:1350
+#: src/backend/core/Project.cpp:1371
 #, kde-format
 msgid "Invalid project modification time. Using current time."
 msgstr "وقت تعديل المشروع غير صالح. استخدِم الوقت الحالي."
@@ -829,16 +829,16 @@ msgstr "عنصر مصنف غير معروف '%1'"
 #. i18n: ectx: property (text), widget (QLabel, label)
 #: src/backend/datapicker/Datapicker.cpp:48
 #: src/backend/datapicker/Datapicker.cpp:365
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1908
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1914
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1920
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1926
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1932
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1938
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1944
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1950
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1956
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1962
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1921
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1927
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1933
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1939
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1945
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1951
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1957
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1963
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1969
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1975
 #: src/frontend/CLIProcessor.cpp:114 src/frontend/CLIProcessor.cpp:116
 #: src/frontend/ui/datapickerimagewidget.ui:260
 #, kde-format
@@ -864,11 +864,11 @@ msgstr "عنصر منتقي بيانات غير معروف '%1'"
 #. i18n: ectx: property (text), widget (QLabel, lData)
 #. i18n: ectx: property (text), widget (QLabel, label)
 #: src/backend/datapicker/DatapickerCurve.cpp:175
-#: src/frontend/matrix/MatrixView.cpp:130
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:380
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:397
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:411
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:420
+#: src/frontend/matrix/MatrixView.cpp:131
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:393
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:410
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:424
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:433
 #: src/frontend/ui/dockwidgets/boxplotdock.ui:213
 #: src/frontend/ui/dockwidgets/columndock.ui:84
 #: src/frontend/ui/dockwidgets/livedatadock.ui:419
@@ -1932,8 +1932,8 @@ msgstr "UInt64"
 #: src/backend/datasources/filters/MatioFilter.cpp:405
 #: src/backend/datasources/filters/MatioFilter.cpp:455
 #: src/backend/nsl/nsl_interp.c:26
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:807
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2339
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:818
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2387
 #, kde-format
 msgid "Function"
 msgstr "الدالة"
@@ -1956,7 +1956,8 @@ msgid "Unknown"
 msgstr "مجهول"
 
 #: src/backend/datasources/filters/MatioFilter.cpp:437
-#: src/frontend/ActionsManager.cpp:240 src/frontend/MainWin.cpp:1272
+#: src/frontend/ActionsManager.cpp:240
+#: src/frontend/dockwidgets/HeatmapDock.cpp:48 src/frontend/MainWin.cpp:1272
 #: src/frontend/workbook/WorkbookView.cpp:53
 #: src/frontend/workbook/WorkbookView.cpp:160
 #, kde-format
@@ -2337,7 +2338,7 @@ msgstr "المفتاح"
 #: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1894
 #: src/frontend/colormaps/ColorMapsWidget.cpp:189
 #: src/frontend/dockwidgets/XYFitCurveDock.cpp:412
-#: src/frontend/matrix/MatrixView.cpp:643
+#: src/frontend/matrix/MatrixView.cpp:653
 #: src/frontend/spreadsheet/FlattenColumnsDialog.cpp:187
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:2645
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:2665
@@ -2429,6 +2430,7 @@ msgstr "فشل تحليل الملف."
 #: src/backend/datasources/MQTTClient.cpp:1188
 #: src/backend/datasources/MQTTTopic.cpp:206
 #: src/backend/lib/XmlStreamReader.cpp:99
+#: src/backend/worksheet/plots/cartesian/Heatmap.cpp:1174
 #: src/backend/worksheet/plots/cartesian/KDEPlot.cpp:498
 #, kde-format
 msgid "Attribute '%1' missing or empty, default value is used"
@@ -2827,7 +2829,7 @@ msgid "Stefan-Boltzmann constant"
 msgstr "ثابت ستيفان-بولتزمان"
 
 #: src/backend/gsl/constants.cpp:83
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:721
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:732
 #: src/frontend/dockwidgets/KDEPlotDock.cpp:158
 #, kde-format
 msgid "Gauss"
@@ -6429,7 +6431,7 @@ msgid "ep"
 msgstr "ep"
 
 #: src/backend/lib/Range.h:57 src/backend/nsl/nsl_interp.c:14
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:695
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:706
 #, kde-format
 msgid "Linear"
 msgstr "خطّي"
@@ -6776,14 +6778,14 @@ msgstr "دائري"
 #. i18n: ectx: property (text), widget (QCheckBox, chbSTLSeasonalJumpAuto)
 #. i18n: ectx: property (text), widget (QCheckBox, chbSTLTrendJumpAuto)
 #. i18n: ectx: property (text), widget (QCheckBox, chbSTLLowPassJumpAuto)
-#: src/backend/nsl/nsl_conv.c:21 src/frontend/dockwidgets/AxisDock.cpp:232
+#: src/backend/nsl/nsl_conv.c:21 src/frontend/dockwidgets/AxisDock.cpp:271
 #: src/frontend/dockwidgets/InfoElementDock.cpp:126
 #: src/frontend/dockwidgets/InfoElementDock.cpp:288
-#: src/frontend/ui/dockwidgets/axisdock.ui:477
-#: src/frontend/ui/dockwidgets/axisdock.ui:674
-#: src/frontend/ui/dockwidgets/axisdock.ui:908
-#: src/frontend/ui/dockwidgets/axisdock.ui:1216
-#: src/frontend/ui/dockwidgets/axisdock.ui:1610
+#: src/frontend/ui/dockwidgets/axisdock.ui:549
+#: src/frontend/ui/dockwidgets/axisdock.ui:746
+#: src/frontend/ui/dockwidgets/axisdock.ui:980
+#: src/frontend/ui/dockwidgets/axisdock.ui:1288
+#: src/frontend/ui/dockwidgets/axisdock.ui:1682
 #: src/frontend/ui/dockwidgets/cartesianplotdock.ui:160
 #: src/frontend/ui/dockwidgets/cartesianplotdock.ui:354
 #: src/frontend/ui/dockwidgets/cartesianplotdock.ui:413
@@ -6934,7 +6936,7 @@ msgid "Imaginary Part"
 msgstr "جزء تخيلي"
 
 #: src/backend/nsl/nsl_dft.c:23 src/backend/nsl/nsl_fit.c:26
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:703
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:714
 #, kde-format
 msgid "Power"
 msgstr "الطاقة"
@@ -6970,8 +6972,8 @@ msgid "Raw"
 msgstr "خام"
 
 #: src/backend/nsl/nsl_dft.c:30 src/backend/nsl/nsl_filter.c:24
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2810
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:1197
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2867
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:1317
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:235
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:334
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:493
@@ -7092,10 +7094,11 @@ msgid "Statistics (Distributions)"
 msgstr "الإحصائيات (التوزيعات)"
 
 #: src/backend/nsl/nsl_fit.c:24
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:745
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:756
 #: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1880
 #: src/frontend/datasources/ImportFileWidget.cpp:1447
-#: src/frontend/dockwidgets/AxisDock.cpp:234
+#: src/frontend/dockwidgets/AxisDock.cpp:273
+#: src/frontend/dockwidgets/AxisDock.cpp:646
 #: src/frontend/dockwidgets/KDEPlotDock.cpp:170
 #: src/frontend/dockwidgets/WorksheetDock.cpp:265
 #: src/frontend/dockwidgets/XYInterpolationCurveDock.cpp:571
@@ -7104,14 +7107,14 @@ msgid "Custom"
 msgstr "مخصّص"
 
 #: src/backend/nsl/nsl_fit.c:26
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:715
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:726
 #, kde-format
 msgid "Inverse Exponential"
 msgstr "دالة أسية معكوسة"
 
 #: src/backend/nsl/nsl_fit.c:26 src/backend/nsl/nsl_interp.c:22
 #: src/backend/nsl/nsl_sf_stats.c:15
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:817
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:828
 #, kde-format
 msgid "Exponential"
 msgstr "أسي"
@@ -7132,8 +7135,8 @@ msgid "Gaussian (normal)"
 msgstr "غاوسي (طبيعي)"
 
 #: src/backend/nsl/nsl_fit.c:31
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:725
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:825
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:736
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:836
 #, kde-format
 msgid "Cauchy-Lorentz"
 msgstr "كوشي-لورنتز"
@@ -7164,7 +7167,7 @@ msgid "Inverse Tangent"
 msgstr "الظل المعكوس"
 
 #: src/backend/nsl/nsl_fit.c:45
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:735
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:746
 #, kde-format
 msgid "Hyperbolic Tangent"
 msgstr "الظل الزائد"
@@ -7236,7 +7239,7 @@ msgstr "المسافة نصف القطرية"
 
 #. i18n: ectx: property (text), widget (QLabel, lInterpolation)
 #: src/backend/nsl/nsl_geom_linesim.c:23
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2242
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2290
 #: src/frontend/ui/dockwidgets/xyinterpolationcurvedockgeneraltab.ui:455
 #, kde-format
 msgid "Interpolation"
@@ -7343,7 +7346,7 @@ msgid "Integral"
 msgstr "تكامل"
 
 #: src/backend/nsl/nsl_sf_stats.c:13
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:813
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:824
 #, kde-format
 msgid "Gaussian (Normal)"
 msgstr "غاوسي (طبيعي)"
@@ -7354,7 +7357,7 @@ msgid "Gaussian Tail"
 msgstr "ذيل غاوسي"
 
 #: src/backend/nsl/nsl_sf_stats.c:16
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:821
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:832
 #, kde-format
 msgid "Laplace"
 msgstr "لابلاس"
@@ -7455,7 +7458,7 @@ msgid "Gumbel Type-2"
 msgstr "جومبل نوع-2"
 
 #: src/backend/nsl/nsl_sf_stats.c:36
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:835
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:846
 #, kde-format
 msgid "Poisson"
 msgstr "بواسون"
@@ -7466,7 +7469,7 @@ msgid "Bernoulli"
 msgstr "بيرنولي"
 
 #: src/backend/nsl/nsl_sf_stats.c:38 src/backend/nsl/nsl_smooth.c:30
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:839
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:850
 #, kde-format
 msgid "Binomial"
 msgstr "ذو حدين"
@@ -9105,12 +9108,14 @@ msgid "Residual Component"
 msgstr "مكوِّن الباقي"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:281
+#: src/backend/worksheet/plots/cartesian/Heatmap.cpp:268
 #: src/backend/worksheet/plots/cartesian/XYCurve.cpp:543
 #, kde-format
 msgid "%1: x-data source changed"
 msgstr "%1: غيِّر مصدر بيانات س"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:288
+#: src/backend/worksheet/plots/cartesian/Heatmap.cpp:275
 #: src/backend/worksheet/plots/cartesian/XYCurve.cpp:550
 #, kde-format
 msgid "%1: y-data source changed"
@@ -9450,13 +9455,13 @@ msgstr "%1: اضبط الحشو الأيمن"
 msgid "%1: set bottom padding"
 msgstr "%1: اضبط الحشو السفلي"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:294
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:310
 #: src/backend/worksheet/plots/cartesian/BarPlot.cpp:87
 #: src/backend/worksheet/plots/cartesian/BoxPlot.cpp:232
 #: src/backend/worksheet/plots/cartesian/LollipopPlot.cpp:106
 #: src/backend/worksheet/plots/cartesian/ReferenceLine.cpp:98
 #: src/backend/worksheet/plots/cartesian/ReferenceRange.cpp:119
-#: src/frontend/dockwidgets/AxisDock.cpp:254
+#: src/frontend/dockwidgets/AxisDock.cpp:293
 #: src/frontend/dockwidgets/BarPlotDock.cpp:183
 #: src/frontend/dockwidgets/BoxPlotDock.cpp:211
 #: src/frontend/dockwidgets/HistogramDock.cpp:262
@@ -9468,13 +9473,13 @@ msgstr "%1: اضبط الحشو السفلي"
 msgid "Horizontal"
 msgstr "أفقي"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:297
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:313
 #: src/backend/worksheet/plots/cartesian/BarPlot.cpp:90
 #: src/backend/worksheet/plots/cartesian/BoxPlot.cpp:235
 #: src/backend/worksheet/plots/cartesian/LollipopPlot.cpp:109
 #: src/backend/worksheet/plots/cartesian/ReferenceLine.cpp:101
 #: src/backend/worksheet/plots/cartesian/ReferenceRange.cpp:122
-#: src/frontend/dockwidgets/AxisDock.cpp:255
+#: src/frontend/dockwidgets/AxisDock.cpp:294
 #: src/frontend/dockwidgets/BarPlotDock.cpp:184
 #: src/frontend/dockwidgets/BoxPlotDock.cpp:212
 #: src/frontend/dockwidgets/CartesianPlotDock.cpp:924
@@ -9488,7 +9493,7 @@ msgstr "أفقي"
 msgid "Vertical"
 msgstr "عمودي"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:317
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:333
 #: src/backend/worksheet/plots/cartesian/BarPlot.cpp:98
 #: src/backend/worksheet/plots/cartesian/BoxPlot.cpp:243
 #: src/backend/worksheet/plots/cartesian/LollipopPlot.cpp:117
@@ -9504,12 +9509,12 @@ msgstr "الاتّجاه"
 #. i18n: ectx: property (text), widget (QLabel, lLine)
 #. i18n: ectx: property (text), widget (QLabel, lCenter)
 #. i18n: ectx: property (text), widget (QLabel, lWhiskersFormat)
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:323
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:590
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:339
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:597
 #: src/backend/worksheet/plots/cartesian/ReferenceLine.cpp:124
 #: src/frontend/dockwidgets/XYCurveDock.cpp:459
-#: src/frontend/ui/dockwidgets/axisdock.ui:492
-#: src/frontend/ui/dockwidgets/axisdock.ui:632
+#: src/frontend/ui/dockwidgets/axisdock.ui:564
+#: src/frontend/ui/dockwidgets/axisdock.ui:704
 #: src/frontend/ui/dockwidgets/boxplotdock.ui:674
 #: src/frontend/ui/dockwidgets/cartesianplotdock.ui:1567
 #: src/frontend/ui/dockwidgets/kdeplotdock.ui:237
@@ -9526,271 +9531,302 @@ msgstr "الاتّجاه"
 msgid "Line"
 msgstr "السّطر"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:325
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:341
 #: src/backend/worksheet/plots/cartesian/ReferenceLine.cpp:126
 #: src/backend/worksheet/plots/cartesian/ReferenceRange.cpp:147
 #, kde-format
 msgid "Style"
 msgstr "النّمط"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:330
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:346
 #: src/backend/worksheet/plots/cartesian/ReferenceLine.cpp:131
 #: src/backend/worksheet/plots/cartesian/ReferenceRange.cpp:152
 #: src/frontend/colormaps/ColorMapsWidget.cpp:189
-#: src/frontend/dockwidgets/AxisDock.cpp:324
+#: src/frontend/dockwidgets/AxisDock.cpp:363
 #: src/frontend/widgets/BackgroundWidget.cpp:132
 #, kde-format
 msgid "Color"
 msgstr "اللون"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:556
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:573
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:574
+#, fuzzy, kde-format
+#| msgid "%1: set axis range type"
+msgid "%1: set axis type"
+msgstr "%1: اضبط نوع نطاق المحور"
+
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:585
+#, fuzzy, kde-format
+#| msgid "%1: set bin width"
+msgid "%1: set color bar width"
+msgstr "%1: اضبط عرض الصندوق"
+
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:592
+#, fuzzy, kde-format
+#| msgid "%1: set error bar filling"
+msgid "%1: set color bar length"
+msgstr "‏%1: اضبط تعبئة شريط الخطأ"
+
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:599
+#, fuzzy, kde-format
+#| msgid "%1: set logical position"
+msgid "%1: set color bar position"
+msgstr "%1: اِضبط الموضع المنطقي"
+
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:606
+#, fuzzy, kde-format
+#| msgid "%1: set heatmap format"
+msgid "%1: set heatmap"
+msgstr "‏%1: اضبط تنسيق الخريطة الحرارية"
+
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:664
 #, kde-format
 msgid "%1: set axis range type"
 msgstr "%1: اضبط نوع نطاق المحور"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:581
-#: src/frontend/dockwidgets/AxisDock.cpp:680
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:693
+#: src/frontend/dockwidgets/AxisDock.cpp:900
 #, kde-format
 msgid "%1: set axis orientation"
 msgstr "%1: اضبط اتجاه المحور"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:588
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:702
 #, kde-format
 msgid "%1: set axis position"
 msgstr "%1: اضبط موضع المحور"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:596
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:710
 #, kde-format
 msgid "%1: set axis offset"
 msgstr "%1: اضبط إزاحة المحور"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:611
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:725
 #, kde-format
 msgid "%1: set axis range"
 msgstr "%1: اضبط نطاق المحور"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:646
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:760
 #, kde-format
 msgid "%1: set range scale"
 msgstr "%1: اضبط مقياس النطاق"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:653
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:767
 #, kde-format
 msgid "%1: set scale"
 msgstr "%1: اضبط المقياس"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:660
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:774
 #, kde-format
 msgid "%1: set major tick start type"
 msgstr "%1: اضبط نوع بدء العلامة الرئيسة"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:667
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:781
 #, kde-format
 msgid "%1: set major tick start offset"
 msgstr "%1: اضبط إزاحة بدء العلامة الرئيسة"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:675
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:789
 #, kde-format
 msgid "%1: set major tick start value"
 msgstr "%1: اضبط قيمة بدء العلامة الرئيسة"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:687
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:801
 #, kde-format
 msgid "%1: set axis scaling factor"
 msgstr "%1: اضبط عامل قياس المحور"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:696
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:810
 #, kde-format
 msgid "%1: set axis zero offset"
 msgstr "%1: اضبط إزاحة صفر المحور"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:702
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:816
 #, kde-format
 msgid "%1: show scale and offset"
 msgstr "%1: اعرض المقياس والإزاحة"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:709
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:823
 #, kde-format
 msgid "%1: set axis logical position"
 msgstr "%1: اضبط الموضع المنطقي للمحور"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:717
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:724
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:831
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:838
 #, kde-format
 msgid "%1: set title offset"
 msgstr "%1: اضبط إزاحة العنوان"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:732
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:846
 #, kde-format
 msgid "%1: set arrow type"
 msgstr "%1: اضبط نوع السهم"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:739
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:853
 #, kde-format
 msgid "%1: set arrow position"
 msgstr "%1: اضبط موضع السهم"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:746
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:860
 #, kde-format
 msgid "%1: set arrow size"
 msgstr "%1: اضبط حجم السهم"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:754
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:868
 #, kde-format
 msgid "%1: set major ticks direction"
 msgstr "%1: اضبط اتجاه علامات التدريج الرئيسة"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:761
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:875
 #, kde-format
 msgid "%1: set major ticks type"
 msgstr "%1: اضبط نوع علامات التدريج الرئيسة"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:769
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:883
 #, kde-format
 msgid "%1: enable/disable major automatic tick numbers"
 msgstr "%1: فعّل/عطّل أرقام علامات التدريج الرئيسة الآلية"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:772
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:787
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:886
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:901
 #, kde-format
 msgid "%1: set the total number of the major ticks"
 msgstr "%1: اضبط العدد الإجمالي لعلامات التدريج الرئيسة"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:810
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:924
 #, kde-format
 msgid "%1: set the spacing of the major ticks"
 msgstr "%1: اضبط تباعد علامات التدريج الرئيسة"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:817
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:931
 #, kde-format
 msgid "%1: assign major ticks' values"
 msgstr "%1: عيّن قيم علامات التدريج الرئيسة"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:831
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:945
 #, kde-format
 msgid "%1: set major ticks length"
 msgstr "%1: اضبط طول علامات التدريج الرئيسة"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:839
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:953
 #, kde-format
 msgid "%1: set minor ticks direction"
 msgstr "%1: اضبط اتجاه علامات التدريج الفرعية"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:846
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:960
 #, kde-format
 msgid "%1: set minor ticks type"
 msgstr "%1: اضبط نوع علامات التدريج الفرعية"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:854
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:968
 #, kde-format
 msgid "%1: enable/disable minor automatic tick numbers"
 msgstr "%1: فعّل/عطّل أرقام علامات التدريج الفرعية الآلية"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:857
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:868
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:971
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:982
 #, kde-format
 msgid "%1: set the total number of the minor ticks"
 msgstr "%1: اضبط العدد الإجمالي لعلامات التدريج الفرعية"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:869
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:983
 #, kde-format
 msgid "%1: disable major automatic tick numbers"
 msgstr "%1: عطّل أرقام علامات التدريج الرئيسة الآلية"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:901
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:1015
 #, kde-format
 msgid "%1: set the spacing of the minor ticks"
 msgstr "%1: اضبط تباعد علامات التدريج الفرعية"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:908
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:1022
 #, kde-format
 msgid "%1: assign minor ticks' values"
 msgstr "%1: عيّن قيم علامات التدريج الفرعية"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:922
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:1036
 #, kde-format
 msgid "%1: set minor ticks length"
 msgstr "%1: اضبط طول علامات التدريج الفرعية"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:931
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:1045
 #, kde-format
 msgid "%1: set labels format"
 msgstr "%1: اضبط تنسيق اللصائق"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:938
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:1052
 #, kde-format
 msgid "%1: set labels format automatic"
 msgstr "%1: اضبط تنسيق اللصائق آليًا"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:945
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:952
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:1059
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:1066
 #: src/backend/worksheet/plots/cartesian/ProcessBehaviorChart.cpp:638
 #: src/backend/worksheet/plots/cartesian/ProcessBehaviorChart.cpp:645
 #, kde-format
 msgid "%1: set labels precision"
 msgstr "%1: اضبط دقة اللصائق"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:959
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:1073
 #, kde-format
 msgid "%1: set labels datetime format"
 msgstr "%1: اضبط تنسيق التاريخ والوقت لللصائق"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:966
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:1080
 #, kde-format
 msgid "%1: set labels position"
 msgstr "%1: اضبط موضع اللصائق"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:973
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:1087
 #, kde-format
 msgid "%1: set label offset"
 msgstr "%1: اضبط إزاحة اللصيقة"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:980
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:1094
 #, kde-format
 msgid "%1: set label rotation angle"
 msgstr "%1: اضبط زاوية دوران اللصيقة"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:987
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:1101
 #, kde-format
 msgid "%1: set labels text type"
 msgstr "%1: اضبط نوع نص اللصائق"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:994
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:1108
 #, kde-format
 msgid "%1: set labels text column"
 msgstr "%1: اضبط عمود نص اللصائق"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:1008
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:1122
 #, kde-format
 msgid "%1: set label color"
 msgstr "%1: اضبط لون اللصيقة"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:1015
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:1129
 #, kde-format
 msgid "%1: set label font"
 msgstr "%1: اضبط خط اللصيقة"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:1022
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:1136
 #, kde-format
 msgid "%1: set labels background type"
 msgstr "%1: اضبط نوع خلفية اللصائق"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:1029
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:1143
 #, kde-format
 msgid "%1: set label background color"
 msgstr "%1: اضبط لون خلفية اللصيقة"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:1036
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:1150
 #, kde-format
 msgid "%1: set label prefix"
 msgstr "%1: اضبط بادئة اللصيقة"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:1043
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:1157
 #, kde-format
 msgid "%1: set label suffix"
 msgstr "%1: اضبط لاحقة اللصيقة"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:1050
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:1164
 #, kde-format
 msgid "%1: set labels opacity"
 msgstr "%1: اضبط عتامة اللصائق"
@@ -9946,10 +9982,10 @@ msgid "no info available"
 msgstr "لا معلومات متوفرة"
 
 #. i18n: ectx: attribute (title), widget (QWidget, tabTitle)
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:142
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:143
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:5636
-#: src/frontend/ui/dockwidgets/axisdock.ui:487
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:144
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:5696
+#: src/frontend/ui/dockwidgets/axisdock.ui:559
 #: src/frontend/ui/dockwidgets/cartesianplotdock.ui:623
 #: src/frontend/ui/dockwidgets/cartesianplotlegenddock.ui:481
 #: src/frontend/ui/dockwidgets/infoelementdock.ui:227
@@ -9959,8 +9995,8 @@ msgstr "العنوان"
 
 #. i18n: ectx: property (text), widget (QCheckBox, chkLegendVisible)
 #. i18n: ectx: attribute (title), widget (QWidget, tabLegend)
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:449
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2355
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:450
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2403
 #: src/backend/worksheet/plots/cartesian/Plot.cpp:91
 #: src/frontend/dockwidgets/XYCurveDock.cpp:454
 #: src/frontend/ui/dockwidgets/barplotdock.ui:229
@@ -9993,21 +10029,33 @@ msgstr "العنوان"
 msgid "Legend"
 msgstr "المفتاح"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:453
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:454
 #, kde-format
 msgid "Horizontal Axis"
 msgstr "المحور الأفقي"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:454
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:455
 #, kde-format
 msgid "Vertical Axis"
 msgstr "المحور العمودي"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:456
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2402
+#, fuzzy, kde-format
+#| msgid "Horizontal Gradient"
+msgid "Horizontal Color Bar"
+msgstr "تدرج أفقي"
+
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:457
+#, fuzzy, kde-format
+#| msgid "Vertical Gradient"
+msgid "Vertical Color Bar"
+msgstr "تدرج عمودي"
+
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:459
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2450
 #: src/frontend/ActionsManager.cpp:556
 #: src/frontend/datasources/ImportFileWidget.cpp:115
-#: src/frontend/matrix/MatrixView.cpp:133
+#: src/frontend/matrix/MatrixView.cpp:134
 #: src/frontend/notebook/NotebookView.cpp:117
 #: src/frontend/widgets/BackgroundWidget.cpp:133
 #: src/frontend/worksheet/WorksheetView.cpp:242
@@ -10016,45 +10064,45 @@ msgstr "المحور العمودي"
 msgid "Image"
 msgstr "صورة"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:457
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2378
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:460
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2426
 #, kde-format
 msgid "Info Element"
 msgstr "عنصر المعلومات"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:458
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2422
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:461
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2470
 #, kde-format
 msgid "Custom Point"
 msgstr "نقطة مخصصة"
 
 #. i18n: ectx: attribute (title), widget (QWidget, tabReferenceLine)
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:459
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2447
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:462
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2495
 #: src/frontend/ui/dockwidgets/qqplotdock.ui:180
 #, kde-format
 msgid "Reference Line"
 msgstr "خط مرجعي"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:460
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2506
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:463
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2554
 #, kde-format
 msgid "Reference Range"
 msgstr "نطاق مرجعي"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:479
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2466
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2488
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:482
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2514
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2536
 #, kde-format
 msgid "Inset Plot Area"
 msgstr "منطقة الرسم المدرجة"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:480
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:483
 #, kde-format
 msgid "Inset Plot Area with Data"
 msgstr "منطقة الرسم المدرجة مع البيانات"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:499
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:504
 #: src/frontend/ActionsManager.cpp:891
 #: src/frontend/notebook/NotebookView.cpp:175
 #: src/frontend/workbook/WorkbookView.cpp:135
@@ -10063,38 +10111,38 @@ msgstr "منطقة الرسم المدرجة مع البيانات"
 msgid "Add New"
 msgstr "أضف جديد"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:508
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:513
 #, kde-format
 msgid "Formula Plot"
 msgstr "رسم بياني من صيغة"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:509
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:514
 #, kde-format
 msgid "Add a new xy-plot that is defined via a mathematical expression."
 msgstr "أضف رسم س-ص بياني جديدًا معرّفًا عبر تعبير رياضي."
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:516
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:521
 #, kde-format
 msgid "Analysis Plots"
 msgstr "رسوم بيانية للتحليل"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:518
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:553
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2308
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2310
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:523
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:560
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2356
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2358
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:619
 #, kde-format
 msgctxt "Curve fitting"
 msgid "Fit"
 msgstr "مطابقة"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:552
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:559
 #: src/backend/worksheet/plots/cartesian/Histogram.cpp:188
 #, kde-format
 msgid "Analysis"
 msgstr "تحليل"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:566
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:573
 #: src/frontend/dockwidgets/CartesianPlotDock.cpp:932
 #: src/frontend/ThemeHandler.cpp:49 src/frontend/ThemeHandler.cpp:144
 #: src/frontend/worksheet/WorksheetView.cpp:546
@@ -10102,465 +10150,485 @@ msgstr "تحليل"
 msgid "Theme"
 msgstr "السمة"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:588
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:595
 #, kde-format
 msgid "Line Plots"
 msgstr "رسوم بيانية خطية"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:594
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:601
 #, kde-format
 msgid "Horizontal Step"
 msgstr "خطوة أفقية"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:598
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:605
 #, kde-format
 msgid "Vertical Step"
 msgstr "خطوة عمودية"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:602
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:609
 #, kde-format
 msgid "Spline Interpolated"
 msgstr "استكمال شريحي"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:609
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:616
 #, kde-format
 msgid "Scatter Plots"
 msgstr "رسوم بيانية مبعثرة"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:611
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:618
 #, kde-format
 msgid "Scatter"
 msgstr "مبعثر"
 
 #. i18n: ectx: property (text), widget (QLabel, lYError)
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:615
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:622
 #: src/frontend/ui/dockwidgets/errorbarwidget.ui:218
 #, kde-format
 msgid "Y Error"
 msgstr "خطأ في ص"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:619
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:626
 #, kde-format
 msgid "XY Error"
 msgstr "خطأ في س ص"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:626
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:633
 #, kde-format
 msgid "Line and Symbol Plots"
 msgstr "رسوم بيانية خط ورمز"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:628
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:635
 #, kde-format
 msgid "Line + Symbol"
 msgstr "خط + رمز"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:632
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:639
 #, kde-format
 msgid "2 Point Segment"
 msgstr "مقطع نقطتين"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:636
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:643
 #, kde-format
 msgid "3 Point Segment"
 msgstr "مقطع 3 نقاط"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:642
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:649
 #, kde-format
 msgid "Bar Plots"
 msgstr "رسوم بيانية شريطية"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:644
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1989
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:1039
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:1041
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:651
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2002
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:1153
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:1155
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:156
 #, kde-format
 msgid "Bar Plot"
 msgstr "رسم شريطي"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:648
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1992
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:655
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2005
 #, kde-format
 msgid "Lollipop Plot"
 msgstr "رسم المصاصة البياني"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:656
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:663
 #, kde-format
 msgid "Statistical Plots"
 msgstr "رسوم بيانية إحصائية"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:658
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1978
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:665
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1991
 #: src/frontend/dockwidgets/XYFitCurveDock.cpp:409
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:150
 #, kde-format
 msgid "Histogram"
 msgstr "المخطّط الدّرجيّ"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:662
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1975
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:1037
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:669
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1988
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:1151
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:153
 #, kde-format
 msgid "Box Plot"
 msgstr "مخطط صندوق"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:666
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1981
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:673
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1994
 #, kde-format
 msgid "Q-Q Plot"
 msgstr "رسم Q-Q البياني"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:670
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1984
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:677
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1997
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:151
 #, kde-format
 msgid "KDE Plot"
 msgstr "رسم KDE البياني"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:677
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:684
 #, kde-format
 msgid "Continual Improvement Plots"
 msgstr "رسوم بيانية للتحسين المستمر"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:679
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2000
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:686
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2013
 #, kde-format
 msgid "Run Chart"
 msgstr "مخطط التشغيل"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:683
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1997
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:690
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2010
 #, kde-format
 msgid "Process Behavior Chart"
 msgstr "مخطط سلوك العملية"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:687
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2003
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:694
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2016
 #, kde-format
 msgid "Pareto Chart"
 msgstr "مخطط باريتو"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:699
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:700
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2020
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:544
+#, kde-format
+msgid "Heatmap"
+msgstr "خريطة حرارية"
+
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:710
 #, kde-format
 msgid "Piecewise Linear"
 msgstr "خطي متعدد الأجزاء"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:707
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:718
 #, kde-format
 msgid "Exponential (degree 1)"
 msgstr "أُسّي (الدرجة 1)"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:711
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:722
 #, kde-format
 msgid "Exponential (degree 2)"
 msgstr "أُسّي (الدرجة 2)"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:731
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:742
 #, kde-format
 msgid "Arc Tangent"
 msgstr "قوس الظل"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:739
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:750
 #, kde-format
 msgid "Error Function"
 msgstr "دالة الخطأ"
 
 #. i18n: ectx: property (text), widget (QLabel, lSmooth)
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:752
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2255
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:763
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2303
 #: src/frontend/ui/dockwidgets/xysmoothcurvedockgeneraltab.ui:294
 #, kde-format
 msgid "Smooth"
 msgstr "سَلِس"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:756
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:767
 #, kde-format
 msgid "Interpolate"
 msgstr "استكمل"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:760
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:771
 #, kde-format
 msgid "Differentiate"
 msgstr "فاضل"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:764
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:775
 #, kde-format
 msgid "Integrate"
 msgstr "كامِل"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:771
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2048
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:782
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2073
 #, kde-format
 msgid "Fourier Transform"
 msgstr "تحويل فورييه"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:775
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2327
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:786
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2375
 #, kde-format
 msgid "Fourier Filter"
 msgstr "مرشح فورييه"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:779
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2052
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:790
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2077
 #, kde-format
 msgid "Hilbert Transform"
 msgstr "تحويل هيلبرت"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:786
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2060
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:797
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2085
 #, kde-format
 msgid "Auto-/Cross-Correlation"
 msgstr "الارتباط التلقائي/المتبادل"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:790
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:801
 #, kde-format
 msgid "Convolute/Deconvolute"
 msgstr "التف/فك الالتفاف"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:797
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:808
 #, kde-format
 msgid "Correct Baseline"
 msgstr "صحح خط الأساس"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:801
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2203
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:812
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2251
 #, kde-format
 msgid "Line Simplification"
 msgstr "تبسيط الخط"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:829
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:840
 #, kde-format
 msgid "Log-normal"
 msgstr "لوغاريتمي عادي"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:860
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:871
 #, kde-format
 msgid "No curves inside the plot area."
 msgstr "لا منحنيات داخل منطقة الرسم."
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:979
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:990
 #, kde-format
 msgid "%1: auto scale"
 msgstr "%1: تحجيم آليّ"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1224
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1258
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1235
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1269
 #, kde-format
 msgid "%1: change geometry rect"
 msgstr "%1: غيِّر مستطيل الأبعاد الهندسية"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1293
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1304
 #, kde-format
 msgid "%1: set range type"
 msgstr "%1: اضبط نوع النطاق"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1300
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1311
 #, kde-format
 msgid "%1: set nice extend"
 msgstr "%1: اضبط تمديدًا ملائمًا"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1307
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1314
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1318
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1325
 #, kde-format
 msgid "%1: set range"
 msgstr "%1: عين المدى"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1325
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1336
 #, kde-format
 msgid "%1: change %2-range %3 format"
 msgstr "%1: غيِّر تنسيق النطاق %3 لـ %2"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1415
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1426
 #, kde-format
 msgid "%1: change %2-range %3 auto scaling"
 msgstr "%1: غيِّر قياس النطاق %3 لـ %2 الآلي"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1495
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1506
 #, kde-format
 msgid "%1: change %2-range %3"
 msgstr "%1: غيَّر %2- نطاق %3"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1760
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1773
 #, kde-format
 msgid "%1: set default plot range"
 msgstr "%1: اضبط نطاق الرسم المبدئي"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1778
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1791
 #, kde-format
 msgid "%1: x-range breaking enabled"
 msgstr "%1: فعِّل كسر نطاق س"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1787
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1800
 #, kde-format
 msgid "%1: x-range breaks changed"
 msgstr "%1: غيِّر فواصل كسر نطاق س"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1796
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1809
 #, kde-format
 msgid "%1: y-range breaking enabled"
 msgstr "%1: فعِّل كسر نطاق ص"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1805
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1818
 #, kde-format
 msgid "%1: y-range breaks changed"
 msgstr "%1: غيِّر فواصل كسر نطاق ص"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1819
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1832
 #, kde-format
 msgid "%1: Cursor0 enable"
 msgstr "%1: فعّل المؤشر 0"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1831
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1844
 #, kde-format
 msgid "%1: Cursor1 enable"
 msgstr "%1: فعّل المؤشر 1"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1840
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1841
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1853
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1854
 #, kde-format
 msgid "%1: set plot color mode"
 msgstr "%1: اضبط وضع لون الرسم البياني"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1852
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1865
 #: src/backend/worksheet/Worksheet.cpp:892
 #, kde-format
 msgid "%1: load theme %2"
 msgstr "%1: حمّل السمة %2"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1854
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1867
 #: src/backend/worksheet/Worksheet.cpp:894
 #, kde-format
 msgid "%1: load default theme"
 msgstr "%1: حمّل السمة المبدئية"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1856
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:5987
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1869
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:6056
 #: src/backend/worksheet/Worksheet.cpp:896
 #, kde-format
 msgid "%1: set theme"
 msgstr "%1: اضبط السمة"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1865
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1866
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1878
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1879
 #, kde-format
 msgid "%1: set plot color map"
 msgstr "%1: اضبط خريطة ألوان الرسم البياني"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1877
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1890
 #, kde-format
 msgid "%1: set y-offset"
 msgstr "%1: اضبط إزاحة ص"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1885
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1898
 #, kde-format
 msgid "%1: border type changed"
 msgstr "%1: غيِّر نوع الحد"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1892
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1905
 #: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:237
 #, kde-format
 msgid "%1: set border corner radius"
 msgstr "%1: اضبط نصف قطر زاوية الحدود"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2056
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2028
+#, fuzzy, kde-format
+#| msgid "%1: add inset plot with data"
+msgid "%1: add heatmap with color bar"
+msgstr "%1: أضف رسم بياني مدرج مع البيانات"
+
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2081
 #: src/frontend/dockwidgets/XYConvolutionCurveDock.cpp:327
 #: src/frontend/dockwidgets/XYConvolutionCurveDock.cpp:332
 #, kde-format
 msgid "Convolution"
 msgstr "الطي"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2149
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2171
+#: src/frontend/dockwidgets/AxisDock.cpp:255
+#, fuzzy, kde-format
+#| msgid "Color Map"
+msgid "Color Bar"
+msgstr "خريطة الألوان"
+
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2197
 #, kde-format
 msgid "%1: distribution fit to '%2'"
 msgstr "%1: طابق التوزيع مع '%2'"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2150
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2198
 #, kde-format
 msgid "Distribution Fit to '%1'"
 msgstr "مطابقة التوزيع لـ «%1»"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2197
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:951
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2245
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:1065
 #, kde-format
 msgid "Simplification of '%1'"
 msgstr "تبسيط '%1'"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2210
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:924
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2258
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:1038
 #, kde-format
 msgid "Derivative of '%1'"
 msgstr "مشتقة «%1»"
 
 #. i18n: ectx: property (text), widget (QLabel, lDifferentiation)
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2216
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2264
 #: src/frontend/notebook/NotebookView.cpp:156
 #: src/frontend/ui/dockwidgets/xydifferentiationcurvedockgeneraltab.ui:255
 #, kde-format
 msgid "Differentiation"
 msgstr "تمايز"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2223
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:927
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2271
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:1041
 #, kde-format
 msgid "Integral of '%1'"
 msgstr "تكامل «%1»"
 
 #. i18n: ectx: property (text), widget (QLabel, lIntegration)
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2229
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2277
 #: src/frontend/notebook/NotebookView.cpp:162
 #: src/frontend/ui/dockwidgets/xyintegrationcurvedockgeneraltab.ui:424
 #, kde-format
 msgid "Integration"
 msgstr "التكامل"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2236
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:930
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2284
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:1044
 #, kde-format
 msgid "Interpolation of '%1'"
 msgstr "استكمال «%1»"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2249
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:933
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2297
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:1047
 #, kde-format
 msgid "Smoothing of '%1'"
 msgstr "تنعيم «%1»"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2262
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2310
 #, kde-format
 msgid "Baseline correction for '%1'"
 msgstr "تصحيح خط الأساس لـ '%1'"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2268
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2316
 #, kde-format
 msgid "Baseline Correction"
 msgstr "تصحيح خط الأساس"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2283
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2298
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:913
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2331
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2346
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:1027
 #, kde-format
 msgctxt "Curve fitting"
 msgid "Fit to '%1'"
 msgstr "طابق مع «%1»"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2321
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2369
 #, kde-format
 msgid "Fourier filtering of '%1'"
 msgstr "تصفية «%1» بمرشح فورييه"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2334
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2382
 #, kde-format
 msgid "Function of '%1'"
 msgstr "دالة لـ «%1»"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2385
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2433
 #: src/frontend/worksheet/WorksheetView.cpp:1355
 #, kde-format
 msgid "Text Label"
 msgstr "اللصيقة النصية"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2386
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2434
 #: src/frontend/CLIProcessor.cpp:275 src/frontend/CLIProcessor.cpp:276
 #: src/frontend/CLIProcessor.cpp:277
 #: src/frontend/worksheet/WorksheetView.cpp:1356
@@ -10568,80 +10636,80 @@ msgstr "اللصيقة النصية"
 msgid "text"
 msgstr "نص"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2465
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2513
 #, kde-format
 msgid "%1: add inset plot"
 msgstr "%1: أضف رسم بياني مدرج"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2479
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2527
 #, kde-format
 msgid "%1: add inset plot with data"
 msgstr "%1: أضف رسم بياني مدرج مع البيانات"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2816
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2873
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:636
 #, kde-format
 msgid "Cumulative Percentage"
 msgstr "النسبة المئوية التراكمية"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:3432
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:3490
 #, kde-format
 msgid "%1: zoom in"
 msgstr "%1: قرّب"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:3447
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:3505
 #, kde-format
 msgid "%1: zoom out"
 msgstr "%1: بعّد"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:3478
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:3536
 #, kde-format
 msgid "in"
 msgstr "(تقريب)"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:3478
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:3536
 #, kde-format
 msgid "out"
 msgstr "(تبعيد)"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:3478
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:3536
 #, kde-format
 msgid "%1: zoom %2 %3"
 msgstr "‏%1: تغيير العرض %2 %3"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4336
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4396
 #, kde-format
 msgid "Not inside of the bounding rect"
 msgstr "ليس داخل المستطيل المحيط"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4460
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4481
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4520
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4541
 #, kde-format
 msgid "from x=%1 to x=%2"
 msgstr "من س=%1 إلى س=%2"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4468
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4494
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4528
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4554
 #, kde-format
 msgid "from y=%1 to y=%2"
 msgstr "من ص=%1 إلى ص=%2"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4513
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4573
 #, kde-format
 msgid "x=%1"
 msgstr "س=%1"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4531
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4591
 #, kde-format
 msgid "%1: pan"
 msgstr "‏%1: تحرك"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4609
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4669
 #, kde-format
 msgid "%1: zoom selection"
 msgstr "%1: تكبير التحديد"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4732
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4792
 #, kde-format
 msgid "%1: wheel zoom"
 msgstr "%1: تكبير بالعجلة"
@@ -10744,6 +10812,95 @@ msgstr "%1: غيِّر نوع شريط الخطأ"
 #, kde-format
 msgid "%1: set error bar cap size"
 msgstr "%1: اضبط حجم غطاء شريط الخطأ"
+
+#: src/backend/worksheet/plots/cartesian/Heatmap.cpp:194
+#, fuzzy, kde-format
+#| msgid "%1: x-data source changed"
+msgid "%1: Datasource changed"
+msgstr "%1: غيِّر مصدر بيانات س"
+
+#: src/backend/worksheet/plots/cartesian/Heatmap.cpp:201
+#, fuzzy, kde-format
+#| msgid "%1: numeric format changed"
+msgid "%1: format changed"
+msgstr "%1: غير التنسيق العددي"
+
+#: src/backend/worksheet/plots/cartesian/Heatmap.cpp:208
+#, fuzzy, kde-format
+#| msgid "%1: auto recalculate changed"
+msgid "%1: automatic limits changed"
+msgstr "%1: أُعيد الحساب آليًا"
+
+#: src/backend/worksheet/plots/cartesian/Heatmap.cpp:219
+#, fuzzy, kde-format
+#| msgid "%1: orientation changed"
+msgid "%1: format min changed"
+msgstr "%1: تغير الاتجاه"
+
+#: src/backend/worksheet/plots/cartesian/Heatmap.cpp:230
+#, fuzzy, kde-format
+#| msgid "%1: numeric format changed"
+msgid "%1: format max changed"
+msgstr "%1: غير التنسيق العددي"
+
+#: src/backend/worksheet/plots/cartesian/Heatmap.cpp:237
+#, fuzzy, kde-format
+#| msgid "%1: orientation changed"
+msgid "%1: format name changed"
+msgstr "%1: تغير الاتجاه"
+
+#: src/backend/worksheet/plots/cartesian/Heatmap.cpp:254
+#, fuzzy, kde-format
+#| msgid "%1: orientation changed"
+msgid "%1: format colors changed"
+msgstr "%1: تغير الاتجاه"
+
+#: src/backend/worksheet/plots/cartesian/Heatmap.cpp:261
+#, fuzzy, kde-format
+#| msgid "%1: border type changed"
+msgid "%1: drawEmpty changed"
+msgstr "%1: غيِّر نوع الحد"
+
+#: src/backend/worksheet/plots/cartesian/Heatmap.cpp:340
+#, fuzzy, kde-format
+#| msgid "matrix"
+msgid "set matrix"
+msgstr "مصفوفة"
+
+#: src/backend/worksheet/plots/cartesian/Heatmap.cpp:353
+#, fuzzy, kde-format
+#| msgid "%1: jittering changed"
+msgid "%1: matrix changed"
+msgstr "%1: غيِّر الارتعاش"
+
+#: src/backend/worksheet/plots/cartesian/Heatmap.cpp:361
+#, fuzzy, kde-format
+#| msgid "%1: set matrix coordinates"
+msgid "%1: Set matrix number bins"
+msgstr "%1: اضبط إحداثيات المصفوفة"
+
+#: src/backend/worksheet/plots/cartesian/Heatmap.cpp:368
+#, kde-format
+msgid "%1: Set number bins equal"
+msgstr ""
+
+#: src/backend/worksheet/plots/cartesian/Heatmap.cpp:375
+#, fuzzy, kde-format
+#| msgid "%1: numeric format changed"
+msgid "%1: number bins for x changed"
+msgstr "%1: غير التنسيق العددي"
+
+#: src/backend/worksheet/plots/cartesian/Heatmap.cpp:382
+#, fuzzy, kde-format
+#| msgid "%1: numeric format changed"
+msgid "%1: number bins for y changed"
+msgstr "%1: غير التنسيق العددي"
+
+#: src/backend/worksheet/plots/cartesian/Heatmap.cpp:389
+#, fuzzy, kde-format
+#| msgid "%1: jittering changed"
+msgid "%1: center bins changed"
+msgstr "%1: غيِّر الارتعاش"
 
 #: src/backend/worksheet/plots/cartesian/Histogram.cpp:168
 #, kde-format
@@ -12041,7 +12198,7 @@ msgstr "%1: اِفتح القفل"
 #: src/backend/worksheet/WorksheetElement.cpp:215
 #: src/frontend/ui/datapickercurvewidget.ui:178
 #: src/frontend/ui/datapickerimagewidget.ui:826
-#: src/frontend/ui/dockwidgets/axisdock.ui:58
+#: src/frontend/ui/dockwidgets/axisdock.ui:130
 #: src/frontend/ui/dockwidgets/boxplotdock.ui:234
 #: src/frontend/ui/dockwidgets/cartesianplotdock.ui:55
 #: src/frontend/ui/dockwidgets/cartesianplotlegenddock.ui:296
@@ -12422,6 +12579,7 @@ msgstr "ينشئ مستخرج بيانات للحصول على بيانات من
 
 #: src/frontend/ActionsManager.cpp:234
 #: src/frontend/datasources/ImportSQLDatabaseDialog.cpp:113
+#: src/frontend/dockwidgets/HeatmapDock.cpp:49
 #: src/frontend/dockwidgets/XYAnalysisCurveDock.cpp:76
 #: src/frontend/dockwidgets/XYFitCurveDock.cpp:407
 #: src/frontend/MainWin.cpp:1244 src/frontend/SettingsDialog.cpp:67
@@ -12801,7 +12959,7 @@ msgstr "تحجيم آلي لص"
 
 #: src/frontend/ActionsManager.cpp:674 src/frontend/ActionsManager.cpp:777
 #: src/frontend/datapicker/DatapickerImageView.cpp:119
-#: src/frontend/matrix/MatrixView.cpp:192
+#: src/frontend/matrix/MatrixView.cpp:195
 #: src/frontend/notebook/NotebookView.cpp:61
 #: src/frontend/worksheet/WorksheetView.cpp:149
 #: src/frontend/worksheet/WorksheetView.cpp:394
@@ -12811,7 +12969,7 @@ msgstr "قرّب"
 
 #: src/frontend/ActionsManager.cpp:678 src/frontend/ActionsManager.cpp:780
 #: src/frontend/datapicker/DatapickerImageView.cpp:122
-#: src/frontend/matrix/MatrixView.cpp:193
+#: src/frontend/matrix/MatrixView.cpp:196
 #: src/frontend/notebook/NotebookView.cpp:65
 #: src/frontend/worksheet/WorksheetView.cpp:152
 #: src/frontend/worksheet/WorksheetView.cpp:398
@@ -13276,7 +13434,7 @@ msgid "Copy All"
 msgstr "انسخ الكلّ"
 
 #: src/frontend/datapicker/DatapickerImageView.cpp:125
-#: src/frontend/matrix/MatrixView.cpp:194
+#: src/frontend/matrix/MatrixView.cpp:197
 #: src/frontend/worksheet/WorksheetView.cpp:155
 #, kde-format
 msgid "Original Size"
@@ -13688,7 +13846,7 @@ msgid "All"
 msgstr "الكلّ"
 
 #: src/frontend/datasources/ImportDatasetWidget.cpp:173
-#: src/tools/ColorMapsManager.cpp:181
+#: src/tools/ColorMapsManager.cpp:183
 #, kde-format
 msgid "File not found"
 msgstr "الملف غير موجود"
@@ -13749,11 +13907,11 @@ msgstr "أَضِف حاوية بيانات جديدة إلى المشروع"
 #. i18n: ectx: property (text), widget (QLabel, lLabelsPosition)
 #. i18n: ectx: property (text), widget (QLabel, lPositionDateTime)
 #: src/frontend/datasources/ImportDialog.cpp:100
-#: src/frontend/ui/dockwidgets/axisdock.ui:65
-#: src/frontend/ui/dockwidgets/axisdock.ui:620
-#: src/frontend/ui/dockwidgets/axisdock.ui:715
-#: src/frontend/ui/dockwidgets/axisdock.ui:1102
-#: src/frontend/ui/dockwidgets/axisdock.ui:1276
+#: src/frontend/ui/dockwidgets/axisdock.ui:137
+#: src/frontend/ui/dockwidgets/axisdock.ui:692
+#: src/frontend/ui/dockwidgets/axisdock.ui:787
+#: src/frontend/ui/dockwidgets/axisdock.ui:1174
+#: src/frontend/ui/dockwidgets/axisdock.ui:1348
 #: src/frontend/ui/dockwidgets/cartesianplotdock.ui:1076
 #: src/frontend/ui/dockwidgets/cartesianplotdock.ui:1238
 #: src/frontend/ui/dockwidgets/infoelementdock.ui:42
@@ -14254,7 +14412,9 @@ msgstr "جزء البيانات للقراءة"
 msgid "Data format && preview"
 msgstr "شكل البيانات ومعاينتها"
 
+#. i18n: ectx: property (text), widget (QLabel, label_3)
 #: src/frontend/datasources/ImportFileWidget.cpp:1446
+#: src/frontend/ui/dockwidgets/heatmapdock.ui:41
 #, kde-format
 msgid "Automatic"
 msgstr "آليّ"
@@ -14987,11 +15147,17 @@ msgstr "حجم المصفوفة"
 msgid "Data regions"
 msgstr "مناطق البيانات"
 
+#: src/frontend/dockwidgets/AxisDock.cpp:254
+#, fuzzy, kde-format
+#| msgid "Normalize"
+msgid "Normal"
+msgstr "تطبيع"
+
 #. i18n("Center") ); // must not updated
-#: src/frontend/dockwidgets/AxisDock.cpp:225
-#: src/frontend/dockwidgets/AxisDock.cpp:304
-#: src/frontend/dockwidgets/AxisDock.cpp:547
-#: src/frontend/dockwidgets/AxisDock.cpp:550
+#: src/frontend/dockwidgets/AxisDock.cpp:258
+#: src/frontend/dockwidgets/AxisDock.cpp:343
+#: src/frontend/dockwidgets/AxisDock.cpp:651
+#: src/frontend/dockwidgets/AxisDock.cpp:654
 #: src/frontend/dockwidgets/CartesianPlotLegendDock.cpp:273
 #: src/frontend/dockwidgets/CartesianPlotLegendDock.cpp:284
 #: src/frontend/dockwidgets/CustomPointDock.cpp:144
@@ -15003,10 +15169,10 @@ msgstr "مناطق البيانات"
 msgid "Top"
 msgstr "الأعلى"
 
-#: src/frontend/dockwidgets/AxisDock.cpp:226
-#: src/frontend/dockwidgets/AxisDock.cpp:305
-#: src/frontend/dockwidgets/AxisDock.cpp:548
-#: src/frontend/dockwidgets/AxisDock.cpp:551
+#: src/frontend/dockwidgets/AxisDock.cpp:259
+#: src/frontend/dockwidgets/AxisDock.cpp:344
+#: src/frontend/dockwidgets/AxisDock.cpp:652
+#: src/frontend/dockwidgets/AxisDock.cpp:655
 #: src/frontend/dockwidgets/CartesianPlotLegendDock.cpp:275
 #: src/frontend/dockwidgets/CartesianPlotLegendDock.cpp:286
 #: src/frontend/dockwidgets/CustomPointDock.cpp:146
@@ -15018,25 +15184,102 @@ msgstr "الأعلى"
 msgid "Bottom"
 msgstr "الأسفل"
 
-#: src/frontend/dockwidgets/AxisDock.cpp:227
+#: src/frontend/dockwidgets/AxisDock.cpp:260
 #: src/frontend/widgets/BackgroundWidget.cpp:148
 #, kde-format
 msgid "Centered"
 msgstr "موسّطة"
 
 #. i18n: ectx: property (text), widget (QTableWidget, twContent)
-#: src/frontend/dockwidgets/AxisDock.cpp:228
+#: src/frontend/dockwidgets/AxisDock.cpp:261
+#: src/frontend/dockwidgets/AxisDock.cpp:646
 #: src/frontend/ui/datasources/matiooptionswidget.ui:57
 #, kde-format
 msgid "Logical"
 msgstr "منطقي"
 
-#: src/frontend/dockwidgets/AxisDock.cpp:233
+#. i18n: ectx: property (suffix), widget (NumberSpinBox, sbTop)
+#. i18n: ectx: property (suffix), widget (NumberSpinBox, sbPaddingHorizontal)
+#. i18n: ectx: property (suffix), widget (NumberSpinBox, sbWidth)
+#. i18n: ectx: property (suffix), widget (NumberSpinBox, sbPaddingVertical)
+#. i18n: ectx: property (suffix), widget (NumberSpinBox, sbPaddingRight)
+#. i18n: ectx: property (suffix), widget (NumberSpinBox, sbLeft)
+#. i18n: ectx: property (suffix), widget (NumberSpinBox, sbHeight)
+#. i18n: ectx: property (suffix), widget (NumberSpinBox, sbPaddingBottom)
+#. i18n: ectx: property (suffix), widget (NumberSpinBox, sbBorderCornerRadius)
+#. i18n: ectx: property (suffix), widget (NumberSpinBox, sbPositionX)
+#. i18n: ectx: property (suffix), widget (NumberSpinBox, sbPositionY)
+#. i18n: ectx: property (suffix), widget (NumberSpinBox, sbLineSymbolWidth)
+#. i18n: ectx: property (suffix), widget (NumberSpinBox, sbLayoutBottomMargin)
+#. i18n: ectx: property (suffix), widget (NumberSpinBox, sbLayoutRightMargin)
+#. i18n: ectx: property (suffix), widget (NumberSpinBox, sbLayoutLeftMargin)
+#. i18n: ectx: property (suffix), widget (NumberSpinBox, sbLayoutHorizontalSpacing)
+#. i18n: ectx: property (suffix), widget (NumberSpinBox, sbLayoutTopMargin)
+#. i18n: ectx: property (suffix), widget (NumberSpinBox, sbLayoutVerticalSpacing)
+#: src/frontend/dockwidgets/AxisDock.cpp:263
+#: src/frontend/dockwidgets/AxisDock.cpp:624
+#: src/frontend/ui/dockwidgets/cartesianplotdock.ui:660
+#: src/frontend/ui/dockwidgets/cartesianplotdock.ui:694
+#: src/frontend/ui/dockwidgets/cartesianplotdock.ui:749
+#: src/frontend/ui/dockwidgets/cartesianplotdock.ui:771
+#: src/frontend/ui/dockwidgets/cartesianplotdock.ui:793
+#: src/frontend/ui/dockwidgets/cartesianplotdock.ui:851
+#: src/frontend/ui/dockwidgets/cartesianplotdock.ui:910
+#: src/frontend/ui/dockwidgets/cartesianplotdock.ui:932
+#: src/frontend/ui/dockwidgets/cartesianplotdock.ui:1428
+#: src/frontend/ui/dockwidgets/cartesianplotlegenddock.ui:116
+#: src/frontend/ui/dockwidgets/cartesianplotlegenddock.ui:181
+#: src/frontend/ui/dockwidgets/cartesianplotlegenddock.ui:393
+#: src/frontend/ui/dockwidgets/cartesianplotlegenddock.ui:516
+#: src/frontend/ui/dockwidgets/cartesianplotlegenddock.ui:688
+#: src/frontend/ui/dockwidgets/cartesianplotlegenddock.ui:710
+#: src/frontend/ui/dockwidgets/cartesianplotlegenddock.ui:746
+#: src/frontend/ui/dockwidgets/cartesianplotlegenddock.ui:798
+#: src/frontend/ui/dockwidgets/cartesianplotlegenddock.ui:820
+#: src/frontend/ui/dockwidgets/cartesianplotlegenddock.ui:862
+#: src/frontend/ui/dockwidgets/imagedock.ui:177
+#: src/frontend/ui/dockwidgets/imagedock.ui:251
+#: src/frontend/ui/dockwidgets/imagedock.ui:292
+#: src/frontend/ui/dockwidgets/imagedock.ui:332
+#: src/frontend/ui/dockwidgets/worksheetdock.ui:199
+#: src/frontend/ui/dockwidgets/worksheetdock.ui:218
+#: src/frontend/ui/dockwidgets/worksheetdock.ui:479
+#: src/frontend/ui/dockwidgets/worksheetdock.ui:498
+#: src/frontend/ui/dockwidgets/worksheetdock.ui:517
+#: src/frontend/ui/dockwidgets/worksheetdock.ui:536
+#: src/frontend/ui/dockwidgets/worksheetdock.ui:555
+#: src/frontend/ui/dockwidgets/worksheetdock.ui:574
+#, kde-format
+msgid " cm"
+msgstr "سم"
+
+#: src/frontend/dockwidgets/AxisDock.cpp:263
+#: src/frontend/dockwidgets/AxisDock.cpp:624
+#, fuzzy, kde-format
+#| msgid "in"
+msgid " in"
+msgstr "(تقريب)"
+
+#: src/frontend/dockwidgets/AxisDock.cpp:266
+#, kde-format
+msgid ""
+"Horizontal distance from the left edge of the plot area to the left edge of "
+"the color bar."
+msgstr ""
+
+#: src/frontend/dockwidgets/AxisDock.cpp:267
+#, kde-format
+msgid ""
+"Vertical distance upwards from the bottom edge of the plot area to the "
+"bottom edge of the color bar."
+msgstr ""
+
+#: src/frontend/dockwidgets/AxisDock.cpp:272
 #, kde-format
 msgid "Auto Data"
 msgstr "بيانات آليّة"
 
-#: src/frontend/dockwidgets/AxisDock.cpp:237
+#: src/frontend/dockwidgets/AxisDock.cpp:276
 #, kde-format
 msgid ""
 "Axis range:<ul><li>Auto - automatically set the start and end points of the "
@@ -15050,7 +15293,7 @@ msgstr ""
 "الحدّ الأدنى والحدّ الأقصى لنقاط البيانات المرسومة، على التّوالي</li><li>مُخصَّص - "
 "حدِّد يدويًّا نقاط بداية ونهاية المحور</li></ul>"
 
-#: src/frontend/dockwidgets/AxisDock.cpp:246
+#: src/frontend/dockwidgets/AxisDock.cpp:285
 #, kde-format
 msgid ""
 "If enabled: Use the major tick number as base to determine the new number of "
@@ -15060,44 +15303,44 @@ msgstr ""
 "إذا فُعِّل: استخدم رقم العلامة الرّئيسيّة كأساس لتحديد عدد العلامات الجديدة لقيم "
 "ذات مظهر جيد. قد يكون عدد العلامات مختلفًا عن العدد المضبوط سابقًا."
 
-#: src/frontend/dockwidgets/AxisDock.cpp:259
+#: src/frontend/dockwidgets/AxisDock.cpp:298
 #, kde-format
 msgid "No arrow"
 msgstr "لا يوجد سهم"
 
-#: src/frontend/dockwidgets/AxisDock.cpp:260
+#: src/frontend/dockwidgets/AxisDock.cpp:299
 #, kde-format
 msgid "Simple, Small"
 msgstr "بسيط، صغير"
 
-#: src/frontend/dockwidgets/AxisDock.cpp:261
+#: src/frontend/dockwidgets/AxisDock.cpp:300
 #, kde-format
 msgid "Simple, Big"
 msgstr "بسيط، كبير"
 
-#: src/frontend/dockwidgets/AxisDock.cpp:262
+#: src/frontend/dockwidgets/AxisDock.cpp:301
 #, kde-format
 msgid "Filled, Small"
 msgstr "مملوء، صغير"
 
-#: src/frontend/dockwidgets/AxisDock.cpp:263
+#: src/frontend/dockwidgets/AxisDock.cpp:302
 #, kde-format
 msgid "Filled, Big"
 msgstr "مملوء، كبير"
 
-#: src/frontend/dockwidgets/AxisDock.cpp:264
+#: src/frontend/dockwidgets/AxisDock.cpp:303
 #, kde-format
 msgid "Semi-filled, Small"
 msgstr "نصف مملوء، صغير"
 
-#: src/frontend/dockwidgets/AxisDock.cpp:265
+#: src/frontend/dockwidgets/AxisDock.cpp:304
 #, kde-format
 msgid "Semi-filled, Big"
 msgstr "نصف مملوء، كبير"
 
-#: src/frontend/dockwidgets/AxisDock.cpp:270
-#: src/frontend/dockwidgets/AxisDock.cpp:555
-#: src/frontend/dockwidgets/AxisDock.cpp:559
+#: src/frontend/dockwidgets/AxisDock.cpp:309
+#: src/frontend/dockwidgets/AxisDock.cpp:659
+#: src/frontend/dockwidgets/AxisDock.cpp:663
 #: src/frontend/dockwidgets/CartesianPlotLegendDock.cpp:267
 #: src/frontend/dockwidgets/CartesianPlotLegendDock.cpp:279
 #: src/frontend/dockwidgets/CustomPointDock.cpp:139
@@ -15112,9 +15355,9 @@ msgid "Left"
 msgstr "اليسار"
 
 #. i18n("Center") ); // must not updated
-#: src/frontend/dockwidgets/AxisDock.cpp:271
-#: src/frontend/dockwidgets/AxisDock.cpp:556
-#: src/frontend/dockwidgets/AxisDock.cpp:558
+#: src/frontend/dockwidgets/AxisDock.cpp:310
+#: src/frontend/dockwidgets/AxisDock.cpp:660
+#: src/frontend/dockwidgets/AxisDock.cpp:662
 #: src/frontend/dockwidgets/CartesianPlotLegendDock.cpp:269
 #: src/frontend/dockwidgets/CartesianPlotLegendDock.cpp:281
 #: src/frontend/dockwidgets/CustomPointDock.cpp:141
@@ -15128,124 +15371,124 @@ msgstr "اليسار"
 msgid "Right"
 msgstr "اليمين"
 
-#: src/frontend/dockwidgets/AxisDock.cpp:272
+#: src/frontend/dockwidgets/AxisDock.cpp:311
 #: src/frontend/dockwidgets/XYCurveDock.cpp:475
 #, kde-format
 msgid "Both"
 msgstr "كليهما"
 
-#: src/frontend/dockwidgets/AxisDock.cpp:276
-#: src/frontend/dockwidgets/AxisDock.cpp:292
+#: src/frontend/dockwidgets/AxisDock.cpp:315
+#: src/frontend/dockwidgets/AxisDock.cpp:331
 #, kde-format
 msgid "In"
 msgstr "في"
 
-#: src/frontend/dockwidgets/AxisDock.cpp:277
-#: src/frontend/dockwidgets/AxisDock.cpp:293
+#: src/frontend/dockwidgets/AxisDock.cpp:316
+#: src/frontend/dockwidgets/AxisDock.cpp:332
 #, kde-format
 msgid "Out"
 msgstr "خارج"
 
-#: src/frontend/dockwidgets/AxisDock.cpp:278
-#: src/frontend/dockwidgets/AxisDock.cpp:294
+#: src/frontend/dockwidgets/AxisDock.cpp:317
+#: src/frontend/dockwidgets/AxisDock.cpp:333
 #, kde-format
 msgid "In and Out"
 msgstr "في الداخل والخارج"
 
-#: src/frontend/dockwidgets/AxisDock.cpp:281
-#: src/frontend/dockwidgets/AxisDock.cpp:297
+#: src/frontend/dockwidgets/AxisDock.cpp:320
+#: src/frontend/dockwidgets/AxisDock.cpp:336
 #: src/frontend/spreadsheet/EquidistantValuesDialog.cpp:59
 #, kde-format
 msgid "Number"
 msgstr "الرقم"
 
 #. i18n: ectx: property (text), widget (QLabel, lSpacing)
-#: src/frontend/dockwidgets/AxisDock.cpp:282
-#: src/frontend/dockwidgets/AxisDock.cpp:298
+#: src/frontend/dockwidgets/AxisDock.cpp:321
+#: src/frontend/dockwidgets/AxisDock.cpp:337
 #: src/frontend/ui/dockwidgets/cartesianplotlegenddock.ui:662
 #: src/frontend/ui/dockwidgets/worksheetdock.ui:453
 #, kde-format
 msgid "Spacing"
 msgstr "التّباعد"
 
-#: src/frontend/dockwidgets/AxisDock.cpp:283
-#: src/frontend/dockwidgets/AxisDock.cpp:299
-#: src/frontend/dockwidgets/AxisDock.cpp:309
+#: src/frontend/dockwidgets/AxisDock.cpp:322
+#: src/frontend/dockwidgets/AxisDock.cpp:338
+#: src/frontend/dockwidgets/AxisDock.cpp:348
 #, kde-format
 msgid "Custom Column Values"
 msgstr "قيم عمود مخصصة"
 
-#: src/frontend/dockwidgets/AxisDock.cpp:284
+#: src/frontend/dockwidgets/AxisDock.cpp:323
 #, kde-format
 msgid "Custom Column Labels"
 msgstr "لصائق عمود مخصصة"
 
-#: src/frontend/dockwidgets/AxisDock.cpp:287
+#: src/frontend/dockwidgets/AxisDock.cpp:326
 #, kde-format
 msgid "Absolute Value"
 msgstr "قيمة مطلقة"
 
-#: src/frontend/dockwidgets/AxisDock.cpp:288
+#: src/frontend/dockwidgets/AxisDock.cpp:327
 #, kde-format
 msgid "Offset"
 msgstr "الإزاحة"
 
-#: src/frontend/dockwidgets/AxisDock.cpp:303
+#: src/frontend/dockwidgets/AxisDock.cpp:342
 #, kde-format
 msgid "No labels"
 msgstr "بلا تسميات"
 
-#: src/frontend/dockwidgets/AxisDock.cpp:308
+#: src/frontend/dockwidgets/AxisDock.cpp:347
 #, kde-format
 msgid "Position Values"
 msgstr "قيم الموضع"
 
-#: src/frontend/dockwidgets/AxisDock.cpp:313
+#: src/frontend/dockwidgets/AxisDock.cpp:352
 #, kde-format
 msgid "Decimal notation"
 msgstr "ترميز عشري"
 
-#: src/frontend/dockwidgets/AxisDock.cpp:314
+#: src/frontend/dockwidgets/AxisDock.cpp:353
 #, kde-format
 msgid "Scientific notation"
 msgstr "كتابة علمية"
 
-#: src/frontend/dockwidgets/AxisDock.cpp:315
+#: src/frontend/dockwidgets/AxisDock.cpp:354
 #, kde-format
 msgid "Scientific E notation"
 msgstr "ترميز علمي E"
 
-#: src/frontend/dockwidgets/AxisDock.cpp:316
+#: src/frontend/dockwidgets/AxisDock.cpp:355
 #, kde-format
 msgid "Powers of 10"
 msgstr "قوى العدد 10"
 
-#: src/frontend/dockwidgets/AxisDock.cpp:317
+#: src/frontend/dockwidgets/AxisDock.cpp:356
 #, kde-format
 msgid "Powers of 2"
 msgstr "قوى العدد 2"
 
-#: src/frontend/dockwidgets/AxisDock.cpp:318
+#: src/frontend/dockwidgets/AxisDock.cpp:357
 #, kde-format
 msgid "Powers of e"
 msgstr "قوى العدد e"
 
-#: src/frontend/dockwidgets/AxisDock.cpp:319
+#: src/frontend/dockwidgets/AxisDock.cpp:358
 #, kde-format
 msgid "Multiples of π"
 msgstr "مضاعفات العدد π"
 
-#: src/frontend/dockwidgets/AxisDock.cpp:320
+#: src/frontend/dockwidgets/AxisDock.cpp:359
 #, kde-format
 msgid "Angle (DMS)"
 msgstr "الزاوية (DMS)"
 
-#: src/frontend/dockwidgets/AxisDock.cpp:323
+#: src/frontend/dockwidgets/AxisDock.cpp:362
 #, kde-format
 msgid "Transparent"
 msgstr "شفاف"
 
-#: src/frontend/dockwidgets/AxisDock.cpp:335
+#: src/frontend/dockwidgets/AxisDock.cpp:374
 #, kde-format
 msgid ""
 "Defines how and where to position the major ticks on the axis:<ul><li>Number "
@@ -15263,7 +15506,7 @@ msgstr ""
 "العمود المخصص المذكور أدناه.</li><li>لصائق عمود مخصصة - تحدد المواقع بناءً "
 "على لصائق القيم في العمود المخصص المذكور أدناه.</li></ul></ul>"
 
-#: src/frontend/dockwidgets/AxisDock.cpp:347
+#: src/frontend/dockwidgets/AxisDock.cpp:386
 #, kde-format
 msgid ""
 "Defines where to position the first major tick:<ul><li>Absolute Value - the "
@@ -15275,7 +15518,7 @@ msgstr ""
 "عند القيمة المطلقة المحددة أدناه.</li><li>الإزاحة - توضع العلامة الأولى عند "
 "إزاحة محددة بالنسبة لبداية نطاق المحور.</li></ul></ul>"
 
-#: src/frontend/dockwidgets/AxisDock.cpp:356
+#: src/frontend/dockwidgets/AxisDock.cpp:395
 #, kde-format
 msgid ""
 "Column with the values that should be used as the positions of the major "
@@ -15283,7 +15526,7 @@ msgid ""
 msgstr ""
 "العمود الذي يحتوي على القيم التي ينبغي استخدامها كمواقع للعلامات الرئيسة."
 
-#: src/frontend/dockwidgets/AxisDock.cpp:360
+#: src/frontend/dockwidgets/AxisDock.cpp:399
 #, kde-format
 msgid ""
 "Defines which text labels to show for the major ticks:<ul><li>Position "
@@ -15295,7 +15538,7 @@ msgstr ""
 "مواقع العلامات كلصائق نصية.</li><li>قيم عمود مخصصة - تستخدم القيم الموجودة "
 "في العمود المخصص المذكور أدناه كلصائق نصية.</li></ul></ul>"
 
-#: src/frontend/dockwidgets/AxisDock.cpp:369
+#: src/frontend/dockwidgets/AxisDock.cpp:408
 #, kde-format
 msgid ""
 "Column with the values that should be used as the text labels for the major "
@@ -15304,7 +15547,7 @@ msgstr ""
 "العمود الذي يحتوي على القيم التي ينبغي استخدامها كلصائق نصية للعلامات "
 "الرئيسة."
 
-#: src/frontend/dockwidgets/AxisDock.cpp:375
+#: src/frontend/dockwidgets/AxisDock.cpp:414
 #, kde-format
 msgid ""
 "Defines how and where to position the minor ticks on the axis:<ul><li>Number "
@@ -15320,7 +15563,7 @@ msgstr ""
 "بينها.</li><li>قيم عمود مخصصة - تحدد المواقع بناءً على القيم الموجودة في "
 "العمود المخصص المذكور أدناه.</li></ul></ul>"
 
-#: src/frontend/dockwidgets/AxisDock.cpp:385
+#: src/frontend/dockwidgets/AxisDock.cpp:424
 #, kde-format
 msgid ""
 "Column with the values that should be used as the positions of the minor "
@@ -15328,37 +15571,97 @@ msgid ""
 msgstr ""
 "العمود الذي يحتوي على القيم التي ينبغي استخدامها كمواقع للعلامات الفرعية."
 
-#: src/frontend/dockwidgets/AxisDock.cpp:635
+#: src/frontend/dockwidgets/AxisDock.cpp:670
+#, kde-format
+msgid "Inside"
+msgstr ""
+
+#: src/frontend/dockwidgets/AxisDock.cpp:671
+#, kde-format
+msgid "Outside"
+msgstr ""
+
+#: src/frontend/dockwidgets/AxisDock.cpp:707
+#, kde-format
+msgid ""
+"The length follows the plot area. Select Custom position to set it manually."
+msgstr ""
+
+#: src/frontend/dockwidgets/AxisDock.cpp:776
+#, kde-format
+msgid ""
+"Auto and Auto Data use the heatmap color limits. Custom allows entering a "
+"range manually."
+msgstr ""
+
+#: src/frontend/dockwidgets/AxisDock.cpp:777
+#, kde-format
+msgid ""
+"Auto uses the plot range. Auto Data uses the plotted data range. Custom "
+"allows entering a range manually."
+msgstr ""
+
+#: src/frontend/dockwidgets/AxisDock.cpp:787
+#, fuzzy, kde-format
+#| msgid "%1: set axis range type"
+msgid "Set axis type"
+msgstr "%1: اضبط نوع نطاق المحور"
+
+#: src/frontend/dockwidgets/AxisDock.cpp:805
+#, kde-format
+msgid "Set color bar heatmap"
+msgstr ""
+
+#: src/frontend/dockwidgets/AxisDock.cpp:863
 #, kde-format
 msgid "%1: set axis color"
 msgstr "%1: حدد لون المحور"
 
-#: src/frontend/dockwidgets/AxisDock.cpp:637
+#: src/frontend/dockwidgets/AxisDock.cpp:865
 #, kde-format
 msgid "%1 axes: set color"
 msgstr "%1 محور: حدد اللون"
 
-#: src/frontend/dockwidgets/AxisDock.cpp:1659
+#: src/frontend/dockwidgets/AxisDock.cpp:919
+#, fuzzy, kde-format
+#| msgid "%1: set axis position"
+msgid "Set axis position"
+msgstr "%1: اضبط موضع المحور"
+
+#: src/frontend/dockwidgets/AxisDock.cpp:928
+#, fuzzy, kde-format
+#| msgid "%1: set logical position"
+msgid "Set color bar position"
+msgstr "%1: اِضبط الموضع المنطقي"
+
+#: src/frontend/dockwidgets/AxisDock.cpp:946
+#, fuzzy, kde-format
+#| msgid "%1: set error bar size"
+msgid "Set color bar size"
+msgstr "‏%1: اضبط حجم شريط الخطأ"
+
+#: src/frontend/dockwidgets/AxisDock.cpp:1864
 #, kde-format
 msgid "Scale is in sync with the plot scale"
 msgstr "المقياس متزامن مع مقياس الرسم البياني"
 
-#: src/frontend/dockwidgets/AxisDock.cpp:1662
+#: src/frontend/dockwidgets/AxisDock.cpp:1867
 #, kde-format
 msgid "Scale is async with the plot"
 msgstr "المقياس غير متزامن مع الرسم البياني"
 
-#: src/frontend/dockwidgets/AxisDock.cpp:2116
+#: src/frontend/dockwidgets/AxisDock.cpp:2296
 #, kde-format
 msgid "%1 axes: template \"%2\" loaded"
 msgstr "%1 محور: قالب \"%2\" حُمل"
 
-#: src/frontend/dockwidgets/AxisDock.cpp:2118
+#: src/frontend/dockwidgets/AxisDock.cpp:2298
 #: src/frontend/dockwidgets/BarPlotDock.cpp:410
 #: src/frontend/dockwidgets/BoxPlotDock.cpp:645
 #: src/frontend/dockwidgets/CartesianPlotDock.cpp:1966
 #: src/frontend/dockwidgets/CartesianPlotLegendDock.cpp:814
 #: src/frontend/dockwidgets/CustomPointDock.cpp:395
+#: src/frontend/dockwidgets/HeatmapDock.cpp:476
 #: src/frontend/dockwidgets/HistogramDock.cpp:576
 #: src/frontend/dockwidgets/KDEPlotDock.cpp:376
 #: src/frontend/dockwidgets/LollipopPlotDock.cpp:337
@@ -15643,10 +15946,11 @@ msgstr "نطاقات الرسم البياني:"
 #. i18n: ectx: property (text), widget (QLabel, lPlotRange)
 #. i18n: ectx: property (text), widget (QLabel, lPlotRanges)
 #: src/frontend/dockwidgets/CartesianPlotDock.cpp:818
-#: src/frontend/ui/dockwidgets/axisdock.ui:262
+#: src/frontend/ui/dockwidgets/axisdock.ui:334
 #: src/frontend/ui/dockwidgets/barplotdock.ui:176
 #: src/frontend/ui/dockwidgets/boxplotdock.ui:84
 #: src/frontend/ui/dockwidgets/custompointdock.ui:158
+#: src/frontend/ui/dockwidgets/heatmapdock.ui:62
 #: src/frontend/ui/dockwidgets/histogramdock.ui:128
 #: src/frontend/ui/dockwidgets/infoelementdock.ui:197
 #: src/frontend/ui/dockwidgets/lollipopplotdock.ui:182
@@ -16102,6 +16406,22 @@ msgstr "وسع جميع المنحنيات"
 msgid "%1 custom points: template \"%2\" loaded"
 msgstr "%1 نقاط مخصصة: قالب \"%2\" حُمل"
 
+#: src/frontend/dockwidgets/HeatmapDock.cpp:90
+#, kde-format
+msgid "Use the row/column count as number bins"
+msgstr ""
+
+#: src/frontend/dockwidgets/HeatmapDock.cpp:93
+#, kde-format
+msgid "Use equal number bins for x and y"
+msgstr ""
+
+#: src/frontend/dockwidgets/HeatmapDock.cpp:474
+#, fuzzy, kde-format
+#| msgid "%1 bar plots: template \"%2\" loaded"
+msgid "%1 heatmap plots: template \"%2\" loaded"
+msgstr "%1 رسوم بيانية شريطية: قالب \"%2\" حُمل"
+
 #: src/frontend/dockwidgets/HistogramDock.cpp:245
 #, kde-format
 msgid "By Number"
@@ -16336,19 +16656,19 @@ msgid "Automatic (G)"
 msgstr "آلي (G)"
 
 #: src/frontend/dockwidgets/MatrixDock.cpp:88
-#: src/frontend/matrix/MatrixView.cpp:162
+#: src/frontend/matrix/MatrixView.cpp:165
 #, kde-format
 msgid "Rows and Columns"
 msgstr "الصفوف والأعمدة"
 
 #: src/frontend/dockwidgets/MatrixDock.cpp:89
-#: src/frontend/matrix/MatrixView.cpp:164
+#: src/frontend/matrix/MatrixView.cpp:167
 #, kde-format
 msgid "xy-Values"
 msgstr "قيم س-ص"
 
 #: src/frontend/dockwidgets/MatrixDock.cpp:90
-#: src/frontend/matrix/MatrixView.cpp:166
+#: src/frontend/matrix/MatrixView.cpp:169
 #, kde-format
 msgid "Rows, Columns and xy-Values"
 msgstr "الصفوف والأعمدة وقيم س-ص"
@@ -17533,326 +17853,334 @@ msgctxt "@title:window"
 msgid "Example Projects"
 msgstr "مشاريع مثال"
 
-#: src/frontend/GuiObserver.cpp:195 src/frontend/MainWin.cpp:632
+#: src/frontend/GuiObserver.cpp:197 src/frontend/MainWin.cpp:632
 #, kde-format
 msgctxt "@title:window"
 msgid "Properties"
 msgstr "الخصائص"
 
-#: src/frontend/GuiObserver.cpp:231
+#: src/frontend/GuiObserver.cpp:233
 #, kde-format
 msgctxt "@title:window"
 msgid "Properties: Spreadsheet"
 msgstr "الخصائص: جدول بيانات"
 
-#: src/frontend/GuiObserver.cpp:236
+#: src/frontend/GuiObserver.cpp:238
 #, kde-format
 msgctxt "@title:window"
 msgid "Properties: Column Statistics"
 msgstr "الخصائص: إحصائيات العمود"
 
-#: src/frontend/GuiObserver.cpp:246
+#: src/frontend/GuiObserver.cpp:248
 #, kde-format
 msgctxt "@title:window %1 is a Cantor backend"
 msgid "%1 Worksheet"
 msgstr "ورقة العمل %1"
 
-#: src/frontend/GuiObserver.cpp:251
+#: src/frontend/GuiObserver.cpp:253
 #, kde-format
 msgctxt "@title:window"
 msgid "Properties: Column"
 msgstr "الخصائص: عمود"
 
-#: src/frontend/GuiObserver.cpp:258
+#: src/frontend/GuiObserver.cpp:260
 #, kde-format
 msgctxt "@title:window"
 msgid "Properties: Matrix"
 msgstr "الخصائص: مصفوفة"
 
-#: src/frontend/GuiObserver.cpp:263
+#: src/frontend/GuiObserver.cpp:265
 #, kde-format
 msgctxt "@title:window"
 msgid "Properties: Worksheet"
 msgstr "الخصائص: ورقة عمل"
 
-#: src/frontend/GuiObserver.cpp:269
+#: src/frontend/GuiObserver.cpp:271
 #, kde-format
 msgctxt "@title:window"
 msgid "Properties: Plot Area"
 msgstr "الخصائص: منطقة الرسم البياني"
 
-#: src/frontend/GuiObserver.cpp:275
+#: src/frontend/GuiObserver.cpp:277
 #, kde-format
 msgctxt "@title:window"
 msgid "Properties: Legend"
 msgstr "الخصائص: دليل الألوان"
 
-#: src/frontend/GuiObserver.cpp:280
+#: src/frontend/GuiObserver.cpp:282
 #, kde-format
 msgctxt "@title:window"
 msgid "Properties: Axis"
 msgstr "الخصائص: محور"
 
-#: src/frontend/GuiObserver.cpp:285
+#: src/frontend/GuiObserver.cpp:287
 #, kde-format
 msgctxt "@title:window"
 msgid "Properties: XY-Curve"
 msgstr "الخصائص: منحنى س-ص"
 
-#: src/frontend/GuiObserver.cpp:290
+#: src/frontend/GuiObserver.cpp:292
 #, kde-format
 msgctxt "@title:window"
 msgid "Properties: XY-Equation"
 msgstr "الخصائص: معادلة س-ص"
 
-#: src/frontend/GuiObserver.cpp:295
+#: src/frontend/GuiObserver.cpp:297
 #, kde-format
 msgctxt "@title:window"
 msgid "Properties: Function Curve"
 msgstr "الخصائص: منحنى الدالة"
 
-#: src/frontend/GuiObserver.cpp:300
+#: src/frontend/GuiObserver.cpp:302
 #, kde-format
 msgctxt "@title:window"
 msgid "Properties: Line Simplification"
 msgstr "الخصائص: تبسيط الخط"
 
-#: src/frontend/GuiObserver.cpp:305
+#: src/frontend/GuiObserver.cpp:307
 #, kde-format
 msgctxt "@title:window"
 msgid "Properties: Differentiation"
 msgstr "الخصائص: تفاضل"
 
-#: src/frontend/GuiObserver.cpp:310
+#: src/frontend/GuiObserver.cpp:312
 #, kde-format
 msgctxt "@title:window"
 msgid "Properties: Integration"
 msgstr "الخصائص: تكامل"
 
-#: src/frontend/GuiObserver.cpp:315
+#: src/frontend/GuiObserver.cpp:317
 #, kde-format
 msgctxt "@title:window"
 msgid "Properties: Interpolation"
 msgstr "الخصائص: استيفاء"
 
-#: src/frontend/GuiObserver.cpp:320
+#: src/frontend/GuiObserver.cpp:322
 #, kde-format
 msgctxt "@title:window"
 msgid "Properties: Smoothing"
 msgstr "الخصائص: تنعيم"
 
-#: src/frontend/GuiObserver.cpp:325
+#: src/frontend/GuiObserver.cpp:327
 #, kde-format
 msgctxt "@title:window"
 msgid "Properties: Fit"
 msgstr "الخصائص: ملاءمة"
 
-#: src/frontend/GuiObserver.cpp:330
+#: src/frontend/GuiObserver.cpp:332
 #, kde-format
 msgctxt "@title:window"
 msgid "Properties: Piecewise Linear Fit"
 msgstr "الخصائص: ملاءمة خطية متعددة الأجزاء"
 
-#: src/frontend/GuiObserver.cpp:335
+#: src/frontend/GuiObserver.cpp:337
 #, kde-format
 msgctxt "@title:window"
 msgid "Properties: Fourier Transform"
 msgstr "الخصائص: تحويل فورييه"
 
-#: src/frontend/GuiObserver.cpp:340
+#: src/frontend/GuiObserver.cpp:342
 #, kde-format
 msgctxt "@title:window"
 msgid "Properties: Hilbert Transform"
 msgstr "الخصائص: تحويل هيلبرت"
 
-#: src/frontend/GuiObserver.cpp:345
+#: src/frontend/GuiObserver.cpp:347
 #, kde-format
 msgctxt "@title:window"
 msgid "Properties: Fourier Filter"
 msgstr "الخصائص: مرشح فورييه"
 
-#: src/frontend/GuiObserver.cpp:350
+#: src/frontend/GuiObserver.cpp:352
 #, kde-format
 msgctxt "@title:window"
 msgid "Properties: Convolution/Deconvolution"
 msgstr "الخصائص: الالتفاف/فك الالتفاف"
 
-#: src/frontend/GuiObserver.cpp:355
+#: src/frontend/GuiObserver.cpp:357
 #, kde-format
 msgctxt "@title:window"
 msgid "Properties: Baseline Correction"
 msgstr "الخصائص: تصحيح خط الأساس"
 
-#: src/frontend/GuiObserver.cpp:360
+#: src/frontend/GuiObserver.cpp:362
 #, kde-format
 msgctxt "@title:window"
 msgid "Properties: Auto-/Cross-Correlation"
 msgstr "الخصائص: الارتباط الذاتي/المتقاطع"
 
-#: src/frontend/GuiObserver.cpp:365
+#: src/frontend/GuiObserver.cpp:367
+#, fuzzy, kde-format
+#| msgctxt "@title:window"
+#| msgid "Properties: Image"
+msgctxt "@title:window"
+msgid "Properties: Heatmap"
+msgstr "الخصائص: صورة"
+
+#: src/frontend/GuiObserver.cpp:372
 #, kde-format
 msgctxt "@title:window"
 msgid "Properties: Histogram"
 msgstr "الخصائص: مدرج تكراري"
 
-#: src/frontend/GuiObserver.cpp:371
+#: src/frontend/GuiObserver.cpp:378
 #, kde-format
 msgctxt "@title:window"
 msgid "Properties: Bar Plot"
 msgstr "الخصائص: رسم بياني شريطي"
 
-#: src/frontend/GuiObserver.cpp:376
+#: src/frontend/GuiObserver.cpp:383
 #, kde-format
 msgctxt "@title:window"
 msgid "Properties: Lollipop Plot"
 msgstr "الخصائص: رسم بياني مصاصة"
 
-#: src/frontend/GuiObserver.cpp:382
+#: src/frontend/GuiObserver.cpp:389
 #, kde-format
 msgctxt "@title:window"
 msgid "Properties: Box Plot"
 msgstr "الخصائص: رسم بياني صندوقي"
 
-#: src/frontend/GuiObserver.cpp:387
+#: src/frontend/GuiObserver.cpp:394
 #, kde-format
 msgctxt "@title:window"
 msgid "KDE Plot"
 msgstr "رسم بياني KDE"
 
-#: src/frontend/GuiObserver.cpp:392
+#: src/frontend/GuiObserver.cpp:399
 #, kde-format
 msgctxt "@title:window"
 msgid "Q-Q Plot"
 msgstr "رسم بياني Q-Q"
 
-#: src/frontend/GuiObserver.cpp:398
+#: src/frontend/GuiObserver.cpp:405
 #, kde-format
 msgctxt "@title:window"
 msgid "Process Behavior Chart"
 msgstr "مخطط سلوك العملية"
 
-#: src/frontend/GuiObserver.cpp:403
+#: src/frontend/GuiObserver.cpp:410
 #, kde-format
 msgctxt "@title:window"
 msgid "Run Chart"
 msgstr "مخطط الجريان"
 
-#: src/frontend/GuiObserver.cpp:408
+#: src/frontend/GuiObserver.cpp:415
 #, kde-format
 msgctxt "@title:window"
 msgid "Pareto Chart"
 msgstr "مخطط باريتو"
 
-#: src/frontend/GuiObserver.cpp:413
+#: src/frontend/GuiObserver.cpp:420
 #, kde-format
 msgctxt "@title:window"
 msgid "Properties: Text Label"
 msgstr "الخصائص: لصيقة نصية"
 
-#: src/frontend/GuiObserver.cpp:418
+#: src/frontend/GuiObserver.cpp:425
 #, kde-format
 msgctxt "@title:window"
 msgid "Properties: Image"
 msgstr "الخصائص: صورة"
 
-#: src/frontend/GuiObserver.cpp:423
+#: src/frontend/GuiObserver.cpp:430
 #, kde-format
 msgctxt "@title:window"
 msgid "Properties: Custom Point"
 msgstr "الخصائص: نقطة مخصصة"
 
-#: src/frontend/GuiObserver.cpp:428
+#: src/frontend/GuiObserver.cpp:435
 #, kde-format
 msgctxt "@title:window"
 msgid "Properties: Reference Line"
 msgstr "الخصائص: خط مرجعي"
 
-#: src/frontend/GuiObserver.cpp:433
+#: src/frontend/GuiObserver.cpp:440
 #, kde-format
 msgctxt "@title:window"
 msgid "Reference Range"
 msgstr "نطاق مرجعي"
 
-#: src/frontend/GuiObserver.cpp:438
+#: src/frontend/GuiObserver.cpp:445
 #, kde-format
 msgctxt "@title:window"
 msgid "Properties: Datapicker Curve"
 msgstr "الخصائص: منحنى منتقي البيانات"
 
-#: src/frontend/GuiObserver.cpp:443
+#: src/frontend/GuiObserver.cpp:450
 #, kde-format
 msgctxt "@title:window"
 msgid "Properties: Data Extractor"
 msgstr "الخصائص: مستخرج البيانات"
 
-#: src/frontend/GuiObserver.cpp:455
+#: src/frontend/GuiObserver.cpp:462
 #, kde-format
 msgctxt "@title:window"
 msgid "Properties: Hypothesis Test"
 msgstr "خصائص: اختبار الفرضية"
 
-#: src/frontend/GuiObserver.cpp:462
+#: src/frontend/GuiObserver.cpp:469
 #, kde-format
 msgctxt "@title:window"
 msgid "Properties: Seasonal Decomposition"
 msgstr "الخصائص: فك التعمية الموسمي"
 
-#: src/frontend/GuiObserver.cpp:468
+#: src/frontend/GuiObserver.cpp:475
 #, kde-format
 msgctxt "@title:window"
 msgid "Properties: Project"
 msgstr "الخصائص: مشروع"
 
-#: src/frontend/GuiObserver.cpp:478
+#: src/frontend/GuiObserver.cpp:485
 #, kde-format
 msgctxt "@title:window %1 is a Cantor backend"
 msgid "%1 Notebook"
 msgstr "دفتر %1"
 
-#: src/frontend/GuiObserver.cpp:480
+#: src/frontend/GuiObserver.cpp:487
 #, kde-format
 msgctxt "@title:window"
 msgid "Properties: Notebook"
 msgstr "خصائص: كُرّاس"
 
-#: src/frontend/GuiObserver.cpp:486
+#: src/frontend/GuiObserver.cpp:493
 #, kde-format
 msgctxt "@title:window"
 msgid "Properties: Notes"
 msgstr "خصائص: مُدوّنات"
 
-#: src/frontend/GuiObserver.cpp:491
+#: src/frontend/GuiObserver.cpp:498
 #, kde-format
 msgctxt "@title:window"
 msgid "Properties: Info Element"
 msgstr "خصائص: عنصر معلومة"
 
-#: src/frontend/GuiObserver.cpp:498 src/frontend/GuiObserver.cpp:505
-#: src/frontend/GuiObserver.cpp:512
+#: src/frontend/GuiObserver.cpp:505 src/frontend/GuiObserver.cpp:512
+#: src/frontend/GuiObserver.cpp:519
 #, kde-format
 msgctxt "@title:window"
 msgid "Properties: MQTT Data Source"
 msgstr "خصائص: مصدر بيانات MQTT"
 
-#: src/frontend/GuiObserver.cpp:518
+#: src/frontend/GuiObserver.cpp:525
 #, kde-format
 msgctxt "@title:window"
 msgid "Properties: Live Data Source"
 msgstr "خصائص: مصدر بيانات حيّ"
 
-#: src/frontend/GuiObserver.cpp:532
+#: src/frontend/GuiObserver.cpp:539
 #, kde-format
 msgctxt "@title:window"
 msgid "Properties: Folder"
 msgstr "خصائص: مجلّد"
 
-#: src/frontend/GuiObserver.cpp:539
+#: src/frontend/GuiObserver.cpp:546
 #, kde-format
 msgctxt "@title:window"
 msgid "Properties: Workbook"
 msgstr "خصائص: مُصنَّف"
 
-#: src/frontend/GuiObserver.cpp:545
+#: src/frontend/GuiObserver.cpp:552
 #, kde-format
 msgctxt "@title:window"
 msgid "Properties: Script"
@@ -18115,13 +18443,14 @@ msgstr "اِختر ملفًّا لحفظ تعريف الدالّة"
 #: src/frontend/GuiTools.cpp:743 src/frontend/ui/datapickercurvewidget.ui:49
 #: src/frontend/ui/datapickerimagewidget.ui:689
 #: src/frontend/ui/dockwidgets/aspectdock.ui:40
-#: src/frontend/ui/dockwidgets/axisdock.ui:181
+#: src/frontend/ui/dockwidgets/axisdock.ui:253
 #: src/frontend/ui/dockwidgets/barplotdock.ui:147
 #: src/frontend/ui/dockwidgets/boxplotdock.ui:179
 #: src/frontend/ui/dockwidgets/cartesianplotdock.ui:264
 #: src/frontend/ui/dockwidgets/cartesianplotlegenddock.ui:283
 #: src/frontend/ui/dockwidgets/columndock.ui:352
 #: src/frontend/ui/dockwidgets/custompointdock.ui:267
+#: src/frontend/ui/dockwidgets/heatmapdock.ui:241
 #: src/frontend/ui/dockwidgets/histogramdock.ui:37
 #: src/frontend/ui/dockwidgets/hypothesistestdock.ui:70
 #: src/frontend/ui/dockwidgets/imagedock.ui:377
@@ -18699,31 +19028,31 @@ msgstr "ولّد قيم الدّالّة"
 msgid "%1: fill matrix with function values"
 msgstr "%1: اِملأ المصفوفة بقيم الدّالّة"
 
-#: src/frontend/matrix/MatrixView.cpp:121
+#: src/frontend/matrix/MatrixView.cpp:122
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:356
 #, kde-format
 msgid "Cu&t"
 msgstr "ق&صّ"
 
-#: src/frontend/matrix/MatrixView.cpp:122
+#: src/frontend/matrix/MatrixView.cpp:123
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:357
 #, kde-format
 msgid "&Copy"
 msgstr "ا&نسخ"
 
-#: src/frontend/matrix/MatrixView.cpp:123
+#: src/frontend/matrix/MatrixView.cpp:124
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:358
 #, kde-format
 msgid "Past&e"
 msgstr "أ&لصق"
 
-#: src/frontend/matrix/MatrixView.cpp:124
+#: src/frontend/matrix/MatrixView.cpp:125
 #, kde-format
 msgid "Clea&r Selection"
 msgstr "امحُ التّحديد"
 
 #. i18n: ectx: property (text), widget (QPushButton, bSelectAll)
-#: src/frontend/matrix/MatrixView.cpp:125
+#: src/frontend/matrix/MatrixView.cpp:126
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:363
 #: src/frontend/ui/datasources/parquetoptionswidget.ui:102
 #: src/frontend/ui/dockwidgets/statisticsspreadsheetdock.ui:292
@@ -18732,209 +19061,223 @@ msgstr "امحُ التّحديد"
 msgid "Select All"
 msgstr "حدّد الكلّ"
 
-#: src/frontend/matrix/MatrixView.cpp:137
+#: src/frontend/matrix/MatrixView.cpp:138
 #, kde-format
 msgid "Function Values"
 msgstr "قيم الدّالّة"
 
-#: src/frontend/matrix/MatrixView.cpp:138
+#: src/frontend/matrix/MatrixView.cpp:139
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:375
 #, kde-format
 msgid "Const Values"
 msgstr "قيم ثابتة"
 
-#: src/frontend/matrix/MatrixView.cpp:139
+#: src/frontend/matrix/MatrixView.cpp:140
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:406
 #, kde-format
 msgid "Clear Content"
 msgstr "اِمسح المحتوى"
 
-#: src/frontend/matrix/MatrixView.cpp:140
+#: src/frontend/matrix/MatrixView.cpp:141
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:390
 #, kde-format
 msgid "&Go to Cell..."
 msgstr "&اذهب إلى خليّة..."
 
-#: src/frontend/matrix/MatrixView.cpp:142
+#: src/frontend/matrix/MatrixView.cpp:143
+#, fuzzy, kde-format
+#| msgid "Plot data"
+msgid "Plot Heatmap"
+msgstr "ارسم البيانات"
+
+#: src/frontend/matrix/MatrixView.cpp:145
 #, kde-format
 msgid "&Transpose"
 msgstr "ا&نقل مصفوفة"
 
-#: src/frontend/matrix/MatrixView.cpp:143
+#: src/frontend/matrix/MatrixView.cpp:146
 #, kde-format
 msgid "Mirror &Horizontally"
 msgstr "اعكس أفقيّا"
 
-#: src/frontend/matrix/MatrixView.cpp:144
+#: src/frontend/matrix/MatrixView.cpp:147
 #, kde-format
 msgid "Mirror &Vertically"
 msgstr "اعكس عموديًا"
 
-#: src/frontend/matrix/MatrixView.cpp:147
+#: src/frontend/matrix/MatrixView.cpp:150
 #, kde-format
 msgid "Add Value"
 msgstr "أضف قيمة"
 
-#: src/frontend/matrix/MatrixView.cpp:149
+#: src/frontend/matrix/MatrixView.cpp:152
 #, kde-format
 msgid "Subtract Value"
 msgstr "اِطرح قيمة"
 
-#: src/frontend/matrix/MatrixView.cpp:151
+#: src/frontend/matrix/MatrixView.cpp:154
 #, kde-format
 msgid "Multiply Value"
 msgstr "اِضرب قيمة"
 
-#: src/frontend/matrix/MatrixView.cpp:153
+#: src/frontend/matrix/MatrixView.cpp:156
 #, kde-format
 msgid "Divide Value"
 msgstr "اِقسم قيمة"
 
-#: src/frontend/matrix/MatrixView.cpp:178
+#: src/frontend/matrix/MatrixView.cpp:181
 #, kde-format
 msgid "&Add Columns"
 msgstr "&أضف أعمدة"
 
-#: src/frontend/matrix/MatrixView.cpp:179
+#: src/frontend/matrix/MatrixView.cpp:182
 #, kde-format
 msgid "&Insert Empty Columns"
 msgstr "&أدرج أعمدة فارغة"
 
-#: src/frontend/matrix/MatrixView.cpp:180
+#: src/frontend/matrix/MatrixView.cpp:183
 #, kde-format
 msgid "Remo&ve Columns"
 msgstr "أزل الأ&عمدة"
 
-#: src/frontend/matrix/MatrixView.cpp:181
+#: src/frontend/matrix/MatrixView.cpp:184
 #, kde-format
 msgid "Clea&r Columns"
 msgstr "اِم&سح الأعمدة"
 
-#: src/frontend/matrix/MatrixView.cpp:182
-#: src/frontend/matrix/MatrixView.cpp:189
+#: src/frontend/matrix/MatrixView.cpp:185
+#: src/frontend/matrix/MatrixView.cpp:192
 #, kde-format
 msgid "Statisti&cs"
 msgstr "الإ&حصائيّات"
 
-#: src/frontend/matrix/MatrixView.cpp:185
+#: src/frontend/matrix/MatrixView.cpp:188
 #, kde-format
 msgid "&Add Rows"
 msgstr "&أضف صفوفًا"
 
-#: src/frontend/matrix/MatrixView.cpp:186
+#: src/frontend/matrix/MatrixView.cpp:189
 #, kde-format
 msgid "&Insert Empty Rows"
 msgstr "&أدرج صفوفًا فارغة"
 
-#: src/frontend/matrix/MatrixView.cpp:187
+#: src/frontend/matrix/MatrixView.cpp:190
 #, kde-format
 msgid "Remo&ve Rows"
 msgstr "أ&زل الصفوف"
 
-#: src/frontend/matrix/MatrixView.cpp:188
+#: src/frontend/matrix/MatrixView.cpp:191
 #, kde-format
 msgid "Clea&r Rows"
 msgstr "اِم&سح الصفوف"
 
-#: src/frontend/matrix/MatrixView.cpp:247
+#: src/frontend/matrix/MatrixView.cpp:251
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:575
 #: src/frontend/worksheet/ExportWorksheetDialog.cpp:82
 #, kde-format
 msgid "Selection"
 msgstr "التحديد"
 
-#: src/frontend/matrix/MatrixView.cpp:269
+#: src/frontend/matrix/MatrixView.cpp:273
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:671
 #, kde-format
 msgid "Generate Data"
 msgstr "ولّد بيانات"
 
-#: src/frontend/matrix/MatrixView.cpp:274
+#: src/frontend/matrix/MatrixView.cpp:277
+#: src/frontend/notebook/NotebookView.cpp:330
+#: src/frontend/ProjectExplorer.cpp:266
+#: src/frontend/spreadsheet/SpreadsheetView.cpp:605
+#, kde-format
+msgid "Plot Data"
+msgstr "ارسم البيانات"
+
+#: src/frontend/matrix/MatrixView.cpp:281
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:689
 #, kde-format
 msgid "Manipulate Data"
 msgstr "تلاعب بالبيانات"
 
 #. i18n: ectx: property (text), widget (QToolButton, bViewMode)
-#: src/frontend/matrix/MatrixView.cpp:285 src/frontend/ui/colormapswidget.ui:60
+#: src/frontend/matrix/MatrixView.cpp:292 src/frontend/ui/colormapswidget.ui:60
 #, kde-format
 msgid "View"
 msgstr "العرض"
 
-#: src/frontend/matrix/MatrixView.cpp:290
+#: src/frontend/matrix/MatrixView.cpp:297
 #, kde-format
 msgid "Header Format"
 msgstr "تنسيق الترويسة"
 
-#: src/frontend/matrix/MatrixView.cpp:296
+#: src/frontend/matrix/MatrixView.cpp:303
 #: src/frontend/worksheet/WorksheetView.cpp:455
 #, kde-format
 msgid "Zoom"
 msgstr "تكبير"
 
-#: src/frontend/matrix/MatrixView.cpp:605
-#: src/frontend/matrix/MatrixView.cpp:609
+#: src/frontend/matrix/MatrixView.cpp:615
+#: src/frontend/matrix/MatrixView.cpp:619
 #, kde-format
 msgid "Go to Cell"
 msgstr "اذهب إلى خليّة"
 
-#: src/frontend/matrix/MatrixView.cpp:605
+#: src/frontend/matrix/MatrixView.cpp:615
 #, kde-format
 msgid "Enter column"
 msgstr "اِدخل العمود"
 
-#: src/frontend/matrix/MatrixView.cpp:609
+#: src/frontend/matrix/MatrixView.cpp:619
 #, kde-format
 msgid "Enter row"
 msgstr "اِدخل الصّف"
 
-#: src/frontend/matrix/MatrixView.cpp:643
+#: src/frontend/matrix/MatrixView.cpp:653
 #, kde-format
 msgid "Fill the matrix with constant value"
 msgstr "اِملأ المصفوفة بقيمة ثابتة"
 
-#: src/frontend/matrix/MatrixView.cpp:666
+#: src/frontend/matrix/MatrixView.cpp:676
 #, kde-format
 msgid "%1: cut selected cell(s)"
 msgstr "%1: اِقطع الخليّة (الخلايا) المنتقاة"
 
-#: src/frontend/matrix/MatrixView.cpp:715
+#: src/frontend/matrix/MatrixView.cpp:725
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:1859
 #, kde-format
 msgid "%1: paste from clipboard"
 msgstr "%1: ألصق من الحافظة"
 
-#: src/frontend/matrix/MatrixView.cpp:785
+#: src/frontend/matrix/MatrixView.cpp:795
 #, kde-format
 msgid "%1: clear selected cell(s)"
 msgstr "%1: اِمسح الخليّة (الخلايا) المنتقاة"
 
-#: src/frontend/matrix/MatrixView.cpp:933
+#: src/frontend/matrix/MatrixView.cpp:950
 #, kde-format
 msgid "%1: insert empty column(s)"
 msgstr "%1: أدرج عمودًا (أعمدة) فارغًا"
 
-#: src/frontend/matrix/MatrixView.cpp:956
+#: src/frontend/matrix/MatrixView.cpp:973
 #, kde-format
 msgid "%1: remove selected column(s)"
 msgstr "%1: أزل العمود (الأعمدة) المنتقاة"
 
-#: src/frontend/matrix/MatrixView.cpp:965
+#: src/frontend/matrix/MatrixView.cpp:982
 #, kde-format
 msgid "%1: clear selected column(s)"
 msgstr "%1: اِمسح العمود (الأعمدة) المنتقاة"
 
-#: src/frontend/matrix/MatrixView.cpp:990
+#: src/frontend/matrix/MatrixView.cpp:1007
 #, kde-format
 msgid "%1: insert empty rows(s)"
 msgstr "%1: أدرج صفًّا (صفوفًا) فارغًا"
 
-#: src/frontend/matrix/MatrixView.cpp:1013
+#: src/frontend/matrix/MatrixView.cpp:1030
 #, kde-format
 msgid "%1: remove selected rows(s)"
 msgstr "%1: أزل الصّف (الصفوف) المنتقاة"
 
-#: src/frontend/matrix/MatrixView.cpp:1027
+#: src/frontend/matrix/MatrixView.cpp:1044
 #, kde-format
 msgid "%1: clear selected rows(s)"
 msgstr "%1: اِمسح الصّف (الصفوف) المنتقاة"
@@ -19031,13 +19374,6 @@ msgstr "إعدادات"
 #, kde-format
 msgid "Assistants"
 msgstr "مُساعدون"
-
-#: src/frontend/notebook/NotebookView.cpp:330
-#: src/frontend/ProjectExplorer.cpp:266
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:605
-#, kde-format
-msgid "Plot Data"
-msgstr "ارسم البيانات"
 
 #: src/frontend/notebook/NotebookView.cpp:334
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:637
@@ -19364,6 +19700,7 @@ msgstr "تفضيلات"
 #: src/frontend/ui/dockwidgets/cartesianplotlegenddock.ui:24
 #: src/frontend/ui/dockwidgets/columndock.ui:21
 #: src/frontend/ui/dockwidgets/custompointdock.ui:21
+#: src/frontend/ui/dockwidgets/heatmapdock.ui:21
 #: src/frontend/ui/dockwidgets/histogramdock.ui:21
 #: src/frontend/ui/dockwidgets/imagedock.ui:21
 #: src/frontend/ui/dockwidgets/infoelementdock.ui:21
@@ -20290,7 +20627,7 @@ msgstr "&هيء"
 #. i18n: ectx: property (text), widget (QLabel, lLabelsBackground)
 #. i18n: ectx: attribute (title), widget (QWidget, tabBackground)
 #: src/frontend/spreadsheet/FormattingHeatmapDialog.cpp:57
-#: src/frontend/ui/dockwidgets/axisdock.ui:1436
+#: src/frontend/ui/dockwidgets/axisdock.ui:1508
 #: src/frontend/ui/dockwidgets/cartesianplotdock.ui:1475
 #: src/frontend/ui/dockwidgets/cartesianplotlegenddock.ui:486
 #: src/frontend/ui/dockwidgets/cartesianplotlegenddock.ui:497
@@ -20337,175 +20674,190 @@ msgstr "ارسم البيانات المحددة"
 msgid "&Plot"
 msgstr "ا&رسم"
 
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:319
+#. i18n: ectx: property (text), widget (QLabel, lMatrix)
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:233
+#: src/frontend/ui/dockwidgets/heatmapdock.ui:234
+#, fuzzy, kde-format
+#| msgid "Matrix"
+msgid "Matrix:"
+msgstr "المصفوفة"
+
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:332
 #, kde-format
 msgid "Y-data"
 msgstr "بيانات Y"
 
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:329
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:393
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:403
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:342
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:406
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:416
 #, kde-format
 msgid "Add Plot to"
 msgstr "أضف الرسم إلى"
 
 #. i18n: ectx: attribute (title), widget (QWidget, tabLabels)
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:373
-#: src/frontend/ui/dockwidgets/axisdock.ui:1163
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:386
+#: src/frontend/ui/dockwidgets/axisdock.ui:1235
 #: src/frontend/ui/dockwidgets/columndock.ui:446
 #, kde-format
 msgid "Labels"
 msgstr "التسميات"
 
 #. i18n: ectx: property (title), widget (QGroupBox, gbPlotPlacement)
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:407
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:420
 #: src/frontend/ui/spreadsheet/plotdatawidget.ui:180
 #, kde-format
 msgid "Add Plots to"
 msgstr "أضف الرسوم إلى"
 
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:439
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:449
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:471
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:472
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:480
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:494
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:524
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:534
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:556
 #, kde-format
 msgid "Plot Area - %1"
 msgstr "منطقة الرسم - %1"
 
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:445
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:466
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:739
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:763
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:783
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:478
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:491
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:530
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:551
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:853
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:877
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:897
 #, kde-format
 msgid "Worksheet - %1"
 msgstr "ورقة العمل - %1"
 
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:465
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:497
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:490
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:505
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:550
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:582
 #, kde-format
 msgid "Plot data from %1"
 msgstr "ارسم البيانات من %1"
 
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:648
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:673
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:694
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:742
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:766
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:786
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:762
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:787
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:808
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:856
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:880
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:900
 #, kde-format
 msgid "Plot Area %1"
 msgstr "منطقة الرسم %1"
 
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:921
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:1035
 #, kde-format
 msgctxt "Curve fitting"
 msgid "Piecewise Linear Fit to '%1'"
 msgstr "ملاءمة خطية متعددة الأجزاء لـ'%1'"
 
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:936
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:1050
 #, kde-format
 msgid "Fourier Filter of '%1'"
 msgstr "مرشح فورييه لـ '%1'"
 
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:939
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:1053
 #, kde-format
 msgid "Fourier Transform of '%1'"
 msgstr "تحويل فورييه لـ '%1'"
 
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:942
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:1056
 #, kde-format
 msgid "Hilbert Transform of '%1'"
 msgstr "تحويل هيلبرت لـ '%1'"
 
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:945
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:1059
 #, kde-format
 msgid "Convolution of '%1'"
 msgstr "طي لـ '%1'"
 
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:948
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:1062
 #, kde-format
 msgid "Correlation of '%1'"
 msgstr "استكمال لـ '%1'"
 
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:954
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:1068
 #, kde-format
 msgid "Baseline Correction of '%1'"
 msgstr "تصحيح خط الأساس لـ ”%1“"
 
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:985
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:1099
 #, kde-format
 msgid "Probability Density of '%1'"
 msgstr "كثافة الاحتمال لـ '%1'"
 
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:991
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:1105
 #, kde-format
 msgctxt "Curve fitting"
 msgid "Distribution Fit to '%1'"
 msgstr "ملاءمة التوزيع لـ '%1'"
 
 #. i18n: ectx: property (text), widget (QLabel, lDensity)
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:1199
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:1319
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:357
 #: src/frontend/ui/plotsurfacestylewidget.ui:23
 #, kde-format
 msgid "Density"
 msgstr "الكثافة"
 
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:1205
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:1325
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:387
 #, kde-format
 msgid "Theoretical Quantiles"
 msgstr "الكمّيَات النظريّة"
 
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:1208
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:1328
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:389
 #, kde-format
 msgid "Sample Quantiles"
 msgstr "الكمّيَات العيّنة"
 
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:1297
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:1417
 #, kde-format
 msgid "Sample"
 msgstr "عيّنة"
 
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:1340
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:1460
 #, kde-format
 msgid "New Plot Area in an Existing Worksheet"
 msgstr "منطقة رسم جديدة في ورقة عمل موجودة"
 
 #. i18n: ectx: property (text), widget (QRadioButton, rbPlotPlacementNewWorksheet)
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:1341
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:1461
 #: src/frontend/ui/spreadsheet/plotdatawidget.ui:202
 #, kde-format
 msgid "New Plot Area in a New Worksheet"
 msgstr "منطقة رسم جديدة في ورقة عمل جديدة"
 
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:1348
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:1468
 #, kde-format
 msgid "New Plot Areas in an Existing Worksheet"
 msgstr "مناطق رسم جديدة في ورقة عمل موجودة"
 
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:1349
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:1469
 #, kde-format
 msgid "New Plot Areas in a New Worksheet"
 msgstr "مناطق رسم جديدة في ورقة عمل جديدة"
 
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:1376
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:1496
 #, kde-format
 msgid "No data selected to plot."
 msgstr "لم تحدد بيانات للرسم."
 
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:1380
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:1500
 #, kde-format
 msgid "An already existing plot area has to be selected."
 msgstr "يجب اختيار منطقة رسم موجودة مسبقًا."
 
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:1384
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:1504
 #, kde-format
 msgid "An already existing worksheet has to be selected."
 msgstr "يجب اختيار ورقة عمل موجودة مسبقًا."
 
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:1390
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:1510
 #, kde-format
 msgid "Close the dialog and plot the data."
 msgstr "أغلق الحوار وارسم البيانات."
@@ -20576,18 +20928,19 @@ msgid ""
 "gets the rank 1.</li><li>Descending - the largest value gets the rank 1.</"
 "li></ul>Text values are ranked alphabetically."
 msgstr ""
+"الترتيب الذي تُعيَّن به الرُتب:<ul><li>تصاعدي - تحصل أصغر قيمة على الرتبة 1.</"
+"li><li>تنازلي - تحصل أكبر قيمة على الرتبة 1.</li></ul>تُرتَّب القيم النصية "
+"أبجديًا."
 
 #: src/frontend/spreadsheet/RankValuesDialog.cpp:58
-#, fuzzy, kde-format
-#| msgid "Very Dense"
+#, kde-format
 msgid "Dense"
-msgstr "كثيف جدًّا"
+msgstr "كثيف"
 
 #: src/frontend/spreadsheet/RankValuesDialog.cpp:59
-#, fuzzy, kde-format
-#| msgid "Appearance"
+#, kde-format
 msgid "In Order of Appearance"
-msgstr "المظهر"
+msgstr "حسب ترتيب الظهور"
 
 #: src/frontend/spreadsheet/RankValuesDialog.cpp:62
 #, kde-format
@@ -20601,38 +20954,39 @@ msgid ""
 "consecutive ranks in the order they appear in the column: 1, 2, 3, 4.</li></"
 "ul>"
 msgstr ""
+"الرُتب المعيَّنة للقيم المتساوية (التعادلات)، معروضة للقيم 10 و20 و20 و30:"
+"<ul><li>المتوسط - متوسط رُتب القيم المتساوية: 1، 2.5، 2.5، 4.</li><li>الأدنى "
+"- أصغر رُتب القيم المتساوية: 1، 2، 2، 4.</li><li>الأقصى - أكبر رُتب القيم "
+"المتساوية: 1، 3، 3، 4.</li><li>كثيف - مثل الأدنى، لكن القيمة المختلفة "
+"التالية تحصل على الرتبة التالية: 1، 2، 2، 3.</li><li>حسب ترتيب الظهور - تحصل "
+"القيم المتساوية على رُتب متتالية حسب ترتيب ظهورها في العمود: 1، 2، 3، 4.</"
+"li></ul>"
 
 #: src/frontend/spreadsheet/RankValuesDialog.cpp:76
-#, fuzzy, kde-format
-#| msgid "Rank"
+#, kde-format
 msgid "&Rank"
-msgstr "الرتبة"
+msgstr "&رتبة"
 
 #: src/frontend/spreadsheet/RankValuesDialog.cpp:77
-#, fuzzy, kde-format
-#| msgid "Replicate the values in the selected spreadsheet columns"
+#, kde-format
 msgid "Rank the values in the selected spreadsheet columns"
-msgstr "كرر القيم في أعمدة جدول البيانات المحددة"
+msgstr "رتّب القيم في أعمدة الجدول المحددة"
 
 #: src/frontend/spreadsheet/RankValuesDialog.cpp:78
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Random Values"
+#, kde-format
 msgctxt "@title:window"
 msgid "Rank Values"
-msgstr "قيم عشوائية"
+msgstr "رتب القيم"
 
 #: src/frontend/spreadsheet/RankValuesDialog.cpp:190
-#, fuzzy, kde-format
-#| msgid "%1: mask values"
+#, kde-format
 msgid "%1: rank values"
-msgstr "%1: اِقنع قيمًا"
+msgstr "%1: رتب القيم"
 
 #: src/frontend/spreadsheet/RankValuesDialog.cpp:218
-#, fuzzy, kde-format
-#| msgid "Rank Sum 1"
+#, kde-format
 msgid "Rank of %1"
-msgstr "مجموع الرتب 1"
+msgstr "رتبة %1"
 
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:46
 #: src/frontend/spreadsheet/ReplicateValuesDialog.cpp:47
@@ -21038,10 +21392,9 @@ msgid "Equidistant Date&Time Values"
 msgstr "قيم تاريخ ووقت متساوية المسافة"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:377
-#, fuzzy, kde-format
-#| msgid "Random Values"
+#, kde-format
 msgid "Rank Values"
-msgstr "قيم عشوائية"
+msgstr "رتب القيم"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:378
 #, kde-format
@@ -21055,10 +21408,9 @@ msgstr "سوِّ الأعمدة"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:381
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:3097
-#, fuzzy, kde-format
-#| msgid "Variables"
+#, kde-format
 msgid "Dummy Variables"
-msgstr "المتغيّرات"
+msgstr "المتغيرات الوهمية"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:384
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:1176
@@ -21244,11 +21596,6 @@ msgstr "(س - الوسيط) / IQR"
 #, kde-format
 msgid "Rescale to [a, b]"
 msgstr "أعِد التحجيم إلى [أ، ب]"
-
-#: src/frontend/spreadsheet/SpreadsheetView.cpp:544
-#, kde-format
-msgid "Heatmap"
-msgstr "خريطة حرارية"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:550
 #, kde-format
@@ -21442,24 +21789,22 @@ msgid ""
 msgid_plural ""
 "%1 dummy variables are going to be created for the selected columns. Do you "
 "really want to continue?"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
-msgstr[4] ""
-msgstr[5] ""
+msgstr[0] "لن يُنشأ أي متغير وهمي للأعمدة المحددة. هل تريد المتابعة حقًا؟"
+msgstr[1] "سيُنشأ متغير وهمي واحد للأعمدة المحددة. هل تريد المتابعة حقًا؟"
+msgstr[2] "سيُنشأ متغيران وهميان للأعمدة المحددة. هل تريد المتابعة حقًا؟"
+msgstr[3] "ستُنشأ %1 متغيرات وهمية للأعمدة المحددة. هل تريد المتابعة حقًا؟"
+msgstr[4] "سيُنشأ %1 متغيرًا وهميًا للأعمدة المحددة. هل تريد المتابعة حقًا؟"
+msgstr[5] "سيُنشأ %1 متغير وهمي للأعمدة المحددة. هل تريد المتابعة حقًا؟"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:3105
-#, fuzzy, kde-format
-#| msgid "%1: replicate values"
+#, kde-format
 msgid "%1: create dummy variables"
-msgstr "%1: كرر القيم"
+msgstr "%1: أنشئ متغيرات وهمية"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:3133
-#, fuzzy, kde-format
-#| msgid "Number of variables: %1"
+#, kde-format
 msgid "Dummy Variables of %1"
-msgstr "عدد المتغيرات: %1"
+msgstr "المتغيرات الوهمية لـ %1"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:3166
 #, kde-format
@@ -21986,13 +22331,14 @@ msgstr "نوع خطأ Y:"
 #: src/frontend/ui/datasources/importfilewidget.ui:147
 #: src/frontend/ui/datasources/mqttconnectionmanagerwidget.ui:136
 #: src/frontend/ui/dockwidgets/aspectdock.ui:17
-#: src/frontend/ui/dockwidgets/axisdock.ui:345
+#: src/frontend/ui/dockwidgets/axisdock.ui:417
 #: src/frontend/ui/dockwidgets/barplotdock.ui:101
 #: src/frontend/ui/dockwidgets/boxplotdock.ui:61
 #: src/frontend/ui/dockwidgets/cartesianplotdock.ui:512
 #: src/frontend/ui/dockwidgets/cartesianplotlegenddock.ui:452
 #: src/frontend/ui/dockwidgets/columndock.ui:329
 #: src/frontend/ui/dockwidgets/custompointdock.ui:208
+#: src/frontend/ui/dockwidgets/heatmapdock.ui:95
 #: src/frontend/ui/dockwidgets/histogramdock.ui:27
 #: src/frontend/ui/dockwidgets/hypothesistestdock.ui:341
 #: src/frontend/ui/dockwidgets/imagedock.ui:357
@@ -22093,8 +22439,8 @@ msgstr "النمط:"
 #. i18n: ectx: property (text), widget (QLabel, lColor)
 #. i18n: ectx: property (text), widget (QLabel, lFontColor)
 #: src/frontend/ui/datapickercurvewidget.ui:236
-#: src/frontend/ui/dockwidgets/axisdock.ui:442
-#: src/frontend/ui/dockwidgets/axisdock.ui:1384
+#: src/frontend/ui/dockwidgets/axisdock.ui:514
+#: src/frontend/ui/dockwidgets/axisdock.ui:1456
 #: src/frontend/ui/dockwidgets/cartesianplotlegenddock.ui:303
 #: src/frontend/ui/dockwidgets/linewidget.ui:92
 #: src/frontend/ui/dockwidgets/valuewidget.ui:320
@@ -22114,7 +22460,7 @@ msgstr "اللون:"
 #. i18n: ectx: property (text), widget (QLabel, lArrowSize)
 #. i18n: ectx: property (text), widget (QLabel, lSizeType)
 #: src/frontend/ui/datapickercurvewidget.ui:253
-#: src/frontend/ui/dockwidgets/axisdock.ui:543
+#: src/frontend/ui/dockwidgets/axisdock.ui:615
 #: src/frontend/ui/dockwidgets/boxplotdock.ui:681
 #: src/frontend/ui/dockwidgets/worksheetdock.ui:183
 #: src/frontend/ui/labelwidget.ui:323 src/frontend/ui/symbolwidget.ui:77
@@ -22207,19 +22553,19 @@ msgstr "الحجم:"
 #: src/frontend/ui/datapickerimagewidget.ui:538
 #: src/frontend/ui/datapickerimagewidget.ui:573
 #: src/frontend/ui/datapickerimagewidget.ui:618
-#: src/frontend/ui/dockwidgets/axisdock.ui:116
-#: src/frontend/ui/dockwidgets/axisdock.ui:212
-#: src/frontend/ui/dockwidgets/axisdock.ui:231
-#: src/frontend/ui/dockwidgets/axisdock.ui:294
-#: src/frontend/ui/dockwidgets/axisdock.ui:413
-#: src/frontend/ui/dockwidgets/axisdock.ui:432
-#: src/frontend/ui/dockwidgets/axisdock.ui:705
-#: src/frontend/ui/dockwidgets/axisdock.ui:824
-#: src/frontend/ui/dockwidgets/axisdock.ui:879
-#: src/frontend/ui/dockwidgets/axisdock.ui:928
-#: src/frontend/ui/dockwidgets/axisdock.ui:979
-#: src/frontend/ui/dockwidgets/axisdock.ui:1139
-#: src/frontend/ui/dockwidgets/axisdock.ui:1563
+#: src/frontend/ui/dockwidgets/axisdock.ui:188
+#: src/frontend/ui/dockwidgets/axisdock.ui:284
+#: src/frontend/ui/dockwidgets/axisdock.ui:303
+#: src/frontend/ui/dockwidgets/axisdock.ui:366
+#: src/frontend/ui/dockwidgets/axisdock.ui:485
+#: src/frontend/ui/dockwidgets/axisdock.ui:504
+#: src/frontend/ui/dockwidgets/axisdock.ui:777
+#: src/frontend/ui/dockwidgets/axisdock.ui:896
+#: src/frontend/ui/dockwidgets/axisdock.ui:951
+#: src/frontend/ui/dockwidgets/axisdock.ui:1000
+#: src/frontend/ui/dockwidgets/axisdock.ui:1051
+#: src/frontend/ui/dockwidgets/axisdock.ui:1211
+#: src/frontend/ui/dockwidgets/axisdock.ui:1635
 #: src/frontend/ui/dockwidgets/boxplotdock.ui:697
 #: src/frontend/ui/dockwidgets/boxplotdock.ui:859
 #: src/frontend/ui/dockwidgets/boxplotdock.ui:881
@@ -22321,10 +22667,10 @@ msgstr "مربع تدوير للأرقام."
 #. i18n: ectx: property (suffix), widget (NumberSpinBox, sbWidth)
 #. i18n: ectx: property (suffix), widget (NumberSpinBox, sbCapSize)
 #: src/frontend/ui/datapickercurvewidget.ui:272
-#: src/frontend/ui/dockwidgets/axisdock.ui:575
-#: src/frontend/ui/dockwidgets/axisdock.ui:982
-#: src/frontend/ui/dockwidgets/axisdock.ui:1142
-#: src/frontend/ui/dockwidgets/axisdock.ui:1566
+#: src/frontend/ui/dockwidgets/axisdock.ui:647
+#: src/frontend/ui/dockwidgets/axisdock.ui:1054
+#: src/frontend/ui/dockwidgets/axisdock.ui:1214
+#: src/frontend/ui/dockwidgets/axisdock.ui:1638
 #: src/frontend/ui/dockwidgets/boxplotdock.ui:700
 #: src/frontend/ui/dockwidgets/boxplotdock.ui:862
 #: src/frontend/ui/dockwidgets/boxplotdock.ui:884
@@ -22395,7 +22741,7 @@ msgstr "x+y+z="
 #. i18n: ectx: property (text), widget (QLabel, lRotation)
 #. i18n: ectx: property (text), widget (QLabel, lLabelsRotation)
 #: src/frontend/ui/datapickerimagewidget.ui:188
-#: src/frontend/ui/dockwidgets/axisdock.ui:1283
+#: src/frontend/ui/dockwidgets/axisdock.ui:1355
 #: src/frontend/ui/dockwidgets/cartesianplotlegenddock.ui:357
 #: src/frontend/ui/dockwidgets/imagedock.ui:87
 #: src/frontend/ui/dockwidgets/valuewidget.ui:108
@@ -22414,7 +22760,7 @@ msgstr "قطاعات"
 #. i18n: ectx: property (suffix), widget (QSpinBox, sbLabelsRotation)
 #. i18n: ectx: property (suffix), widget (NumberSpinBox, sbRotation)
 #: src/frontend/ui/datapickerimagewidget.ui:219
-#: src/frontend/ui/dockwidgets/axisdock.ui:1257
+#: src/frontend/ui/dockwidgets/axisdock.ui:1329
 #: src/frontend/ui/dockwidgets/cartesianplotlegenddock.ui:68
 #: src/frontend/ui/dockwidgets/imagedock.ui:390
 #: src/frontend/ui/dockwidgets/valuewidget.ui:121
@@ -22511,6 +22857,7 @@ msgstr "مسار نسبي"
 #. i18n: ectx: property (text), widget (QLabel, lUpdateType)
 #. i18n: ectx: property (text), widget (QLabel, label_10)
 #. i18n: ectx: property (text), widget (QLabel, lType)
+#. i18n: ectx: property (text), widget (QLabel, lAxisType)
 #. i18n: ectx: property (text), widget (QLabel, lArrowType)
 #. i18n: ectx: property (text), widget (QLabel, lLabelsBackgroundType)
 #. i18n: ectx: property (text), widget (QLabel, lLineType)
@@ -22521,8 +22868,9 @@ msgstr "مسار نسبي"
 #. i18n: ectx: property (text), widget (QLabel, lPlotType)
 #: src/frontend/ui/datapickerimagewidget.ui:746
 #: src/frontend/ui/datasources/importfilewidget.ui:140
-#: src/frontend/ui/dockwidgets/axisdock.ui:597
-#: src/frontend/ui/dockwidgets/axisdock.ui:1502
+#: src/frontend/ui/dockwidgets/axisdock.ui:94
+#: src/frontend/ui/dockwidgets/axisdock.ui:669
+#: src/frontend/ui/dockwidgets/axisdock.ui:1574
 #: src/frontend/ui/dockwidgets/backgroundwidget.ui:59
 #: src/frontend/ui/dockwidgets/barplotdock.ui:111
 #: src/frontend/ui/dockwidgets/cartesianplotdock.ui:1288
@@ -23214,7 +23562,7 @@ msgstr "المواضيع:"
 #. i18n: ectx: property (text), widget (QLabel, lLabelsPrecision)
 #. i18n: ectx: property (text), widget (QLabel, label)
 #: src/frontend/ui/datasources/importfilewidget.ui:476
-#: src/frontend/ui/dockwidgets/axisdock.ui:1172
+#: src/frontend/ui/dockwidgets/axisdock.ui:1244
 #: src/frontend/ui/dockwidgets/columndock.ui:30
 #: src/frontend/ui/dockwidgets/matrixdock.ui:285
 #: src/frontend/ui/dockwidgets/processbehaviorchartdock.ui:683
@@ -23588,99 +23936,154 @@ msgstr "الصف الأول:"
 msgid "Last row:"
 msgstr "الصف الأخير:"
 
+#. i18n: ectx: property (text), widget (QLabel, lPositionXLogical)
+#. i18n: ectx: property (text), widget (QLabel, lColorBarPositionX)
+#: src/frontend/ui/dockwidgets/axisdock.ui:42
+#: src/frontend/ui/dockwidgets/imagedock.ui:215
+#: src/frontend/ui/labelwidget.ui:689
+#, kde-format
+msgid "X:"
+msgstr "س:"
+
+#. i18n: ectx: property (text), widget (QLabel, lPositionYLogical)
+#. i18n: ectx: property (text), widget (QLabel, lColorBarPositionY)
+#: src/frontend/ui/dockwidgets/axisdock.ui:55
+#: src/frontend/ui/dockwidgets/imagedock.ui:189
+#: src/frontend/ui/labelwidget.ui:659
+#, kde-format
+msgid "Y:"
+msgstr "ص:"
+
+#. i18n: ectx: property (text), widget (QLabel, lBorderWidth)
+#. i18n: ectx: property (text), widget (QLabel, lBottomMargin)
+#. i18n: ectx: property (text), widget (QLabel, lRugWidth)
+#. i18n: ectx: property (text), widget (QLabel, lWidth)
+#. i18n: ectx: property (text), widget (QLabel, lColorBarWidth)
+#: src/frontend/ui/dockwidgets/axisdock.ui:68
+#: src/frontend/ui/dockwidgets/boxplotdock.ui:823
+#: src/frontend/ui/dockwidgets/cartesianplotdock.ui:634
+#: src/frontend/ui/dockwidgets/histogramdock.ui:500
+#: src/frontend/ui/dockwidgets/imagedock.ui:73
+#: src/frontend/ui/dockwidgets/kdeplotdock.ui:404
+#: src/frontend/ui/dockwidgets/linewidget.ui:71
+#: src/frontend/ui/dockwidgets/worksheetdock.ui:114
+#: src/frontend/ui/dockwidgets/xycurvedock.ui:316
+#: src/frontend/ui/symbolwidget.ui:278
+#, kde-format
+msgid "Width:"
+msgstr "العرض:"
+
+#. i18n: ectx: property (text), widget (QLabel, lRightMargin)
+#. i18n: ectx: property (text), widget (QLabel, lHeight)
+#. i18n: ectx: property (text), widget (QLabel, lColorBarHeight)
+#: src/frontend/ui/dockwidgets/axisdock.ui:81
+#: src/frontend/ui/dockwidgets/cartesianplotdock.ui:832
+#: src/frontend/ui/dockwidgets/imagedock.ui:525
+#: src/frontend/ui/dockwidgets/worksheetdock.ui:33
+#, kde-format
+msgid "Height:"
+msgstr "الارتفاع:"
+
+#. i18n: ectx: property (text), widget (QLabel, lHeatmap)
+#: src/frontend/ui/dockwidgets/axisdock.ui:104
+#, fuzzy, kde-format
+#| msgid "Heatmap"
+msgid "Heatmap:"
+msgstr "خريطة حرارية"
+
 #. i18n: ectx: property (text), widget (QLabel, lStartDateTime)
 #. i18n: ectx: property (text), widget (QLabel, lStart)
-#: src/frontend/ui/dockwidgets/axisdock.ui:72
-#: src/frontend/ui/dockwidgets/axisdock.ui:269
+#: src/frontend/ui/dockwidgets/axisdock.ui:144
+#: src/frontend/ui/dockwidgets/axisdock.ui:341
 #, kde-format
 msgid "Start:"
 msgstr "البدء:"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, chkShowScaleOffset)
-#: src/frontend/ui/dockwidgets/axisdock.ui:79
+#: src/frontend/ui/dockwidgets/axisdock.ui:151
 #, kde-format
 msgid "Show scale and offset beside axis"
 msgstr "أظهر المقياس والإزاحة بجانب المحور"
 
 #. i18n: ectx: property (text), widget (QCheckBox, chkShowScaleOffset)
-#: src/frontend/ui/dockwidgets/axisdock.ui:82
+#: src/frontend/ui/dockwidgets/axisdock.ui:154
 #, kde-format
 msgid "Show scale and offset"
 msgstr "أظهر المقياس والإزاحة"
 
 #. i18n: ectx: property (toolTip), widget (QToolButton, tbUnityScale)
-#: src/frontend/ui/dockwidgets/axisdock.ui:126
+#: src/frontend/ui/dockwidgets/axisdock.ui:198
 #, kde-format
 msgid "Set factor to unity scale"
 msgstr "عين العامل إلى مقياس الوحدة"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, cbWillQoS)
 #. i18n: ectx: property (text), widget (QToolButton, tbUnityScale)
-#: src/frontend/ui/dockwidgets/axisdock.ui:129
+#: src/frontend/ui/dockwidgets/axisdock.ui:201
 #: src/frontend/ui/mqttwillsettingswidget.ui:211
 #, kde-format
 msgid "1"
 msgstr "1"
 
 #. i18n: ectx: property (toolTip), widget (QToolButton, tbUnityRange)
-#: src/frontend/ui/dockwidgets/axisdock.ui:136
+#: src/frontend/ui/dockwidgets/axisdock.ui:208
 #, kde-format
 msgid "Set factor and offset to get 0 .. 1"
 msgstr "عين العامل والإزاحة للحصول على 0 .. 1"
 
 #. i18n: ectx: property (text), widget (QToolButton, tbUnityRange)
-#: src/frontend/ui/dockwidgets/axisdock.ui:139
+#: src/frontend/ui/dockwidgets/axisdock.ui:211
 #, kde-format
 msgid "0 .. 1"
 msgstr "0 .. 1"
 
 #. i18n: ectx: property (text), widget (QLabel, lScale)
-#: src/frontend/ui/dockwidgets/axisdock.ui:151
+#: src/frontend/ui/dockwidgets/axisdock.ui:223
 #, kde-format
 msgid "Scale:"
 msgstr "المقياس:"
 
 #. i18n: ectx: property (text), widget (QLabel, lZeroOffset)
-#: src/frontend/ui/dockwidgets/axisdock.ui:174
+#: src/frontend/ui/dockwidgets/axisdock.ui:246
 #, kde-format
 msgid "Zero Offset:"
 msgstr "إزاحة الصفر:"
 
 #. i18n: ectx: property (text), widget (QLabel, lEndDateTime)
 #. i18n: ectx: property (text), widget (QLabel, lEnd)
-#: src/frontend/ui/dockwidgets/axisdock.ui:191
-#: src/frontend/ui/dockwidgets/axisdock.ui:397
+#: src/frontend/ui/dockwidgets/axisdock.ui:263
+#: src/frontend/ui/dockwidgets/axisdock.ui:469
 #, kde-format
 msgid "End:"
 msgstr "الانتهاء:"
 
 #. i18n: ectx: property (toolTip), widget (QToolButton, tbOffsetLeft)
-#: src/frontend/ui/dockwidgets/axisdock.ui:304
+#: src/frontend/ui/dockwidgets/axisdock.ui:376
 #, kde-format
 msgid "Set offset to start at zero"
 msgstr "عين الإزاحة للبدء عند الصفر"
 
 #. i18n: ectx: property (toolTip), widget (QToolButton, tbOffsetCenter)
-#: src/frontend/ui/dockwidgets/axisdock.ui:317
+#: src/frontend/ui/dockwidgets/axisdock.ui:389
 #, kde-format
 msgid "Set offset to center around zero"
 msgstr "عين الإزاحة للتمركز حول الصفر"
 
 #. i18n: ectx: property (toolTip), widget (QToolButton, tbOffsetRight)
-#: src/frontend/ui/dockwidgets/axisdock.ui:330
+#: src/frontend/ui/dockwidgets/axisdock.ui:402
 #, kde-format
 msgid "Set offset to end at zero"
 msgstr "عين الإزاحة للانتهاء عند الصفر"
 
 #. i18n: ectx: property (text), widget (QLabel, lScalingFactor)
-#: src/frontend/ui/dockwidgets/axisdock.ui:376
+#: src/frontend/ui/dockwidgets/axisdock.ui:448
 #, kde-format
 msgid "Scaling Factor:"
 msgstr "عامل القياس:"
 
 #. i18n: ectx: property (text), widget (QLabel, lAutoScale)
 #. i18n: ectx: property (text), widget (QLabel, lRangeType)
-#: src/frontend/ui/dockwidgets/axisdock.ui:383
+#: src/frontend/ui/dockwidgets/axisdock.ui:455
 #: src/frontend/ui/spreadsheet/formattingheatmapwidget.ui:85
 #, kde-format
 msgid "Range:"
@@ -23688,7 +24091,7 @@ msgstr "المدى:"
 
 #. i18n: ectx: property (text), widget (QLabel, lOrientation)
 #. i18n: ectx: property (text), widget (QLabel, lRugOrientation)
-#: src/frontend/ui/dockwidgets/axisdock.ui:390
+#: src/frontend/ui/dockwidgets/axisdock.ui:462
 #: src/frontend/ui/dockwidgets/barplotdock.ui:199
 #: src/frontend/ui/dockwidgets/histogramdock.ui:102
 #: src/frontend/ui/dockwidgets/lollipopplotdock.ui:212
@@ -23701,7 +24104,7 @@ msgid "Orientation:"
 msgstr "الاتّجاه:"
 
 #. i18n: ectx: property (text), widget (QLabel, lArrow)
-#: src/frontend/ui/dockwidgets/axisdock.ui:516
+#: src/frontend/ui/dockwidgets/axisdock.ui:588
 #, kde-format
 msgid "Arrow"
 msgstr "سهم"
@@ -23709,8 +24112,8 @@ msgstr "سهم"
 #. i18n: ectx: property (toolTip), widget (QSpinBox, sbOpacity)
 #. i18n: ectx: property (toolTip), widget (QSpinBox, sbArrowSize)
 #. i18n: ectx: property (toolTip), widget (QSpinBox, sbLabelsOpacity)
-#: src/frontend/ui/dockwidgets/axisdock.ui:572
-#: src/frontend/ui/dockwidgets/axisdock.ui:1397
+#: src/frontend/ui/dockwidgets/axisdock.ui:644
+#: src/frontend/ui/dockwidgets/axisdock.ui:1469
 #: src/frontend/ui/dockwidgets/backgroundwidget.ui:181
 #: src/frontend/ui/dockwidgets/imagedock.ui:462
 #: src/frontend/ui/dockwidgets/linewidget.ui:105
@@ -23724,7 +24127,7 @@ msgstr ""
 "تتراوح التعتيم من 0 إلى 100، حيث 0 هو شفاف بالكامل و 100 هو معتم بالكامل."
 
 #. i18n: ectx: attribute (title), widget (QWidget, tabTicks)
-#: src/frontend/ui/dockwidgets/axisdock.ui:656
+#: src/frontend/ui/dockwidgets/axisdock.ui:728
 #, kde-format
 msgid "Ticks"
 msgstr "علامات التجزئة"
@@ -23732,8 +24135,8 @@ msgstr "علامات التجزئة"
 #. i18n: ectx: property (text), widget (QLabel, lNumber)
 #. i18n: ectx: property (text), widget (QLabel, lMajorTicksNumber)
 #. i18n: ectx: property (text), widget (QLabel, lMinorTicksNumber)
-#: src/frontend/ui/dockwidgets/axisdock.ui:722
-#: src/frontend/ui/dockwidgets/axisdock.ui:1123
+#: src/frontend/ui/dockwidgets/axisdock.ui:794
+#: src/frontend/ui/dockwidgets/axisdock.ui:1195
 #: src/frontend/ui/spreadsheet/equidistantvalueswidget.ui:157
 #, kde-format
 msgid "Number:"
@@ -23741,22 +24144,22 @@ msgstr "العدد:"
 
 #. i18n: ectx: property (text), widget (QLabel, lMajorTickStartValue)
 #. i18n: ectx: property (text), widget (QLabel, lMajorTickStartDateTime)
-#: src/frontend/ui/dockwidgets/axisdock.ui:729
-#: src/frontend/ui/dockwidgets/axisdock.ui:1152
+#: src/frontend/ui/dockwidgets/axisdock.ui:801
+#: src/frontend/ui/dockwidgets/axisdock.ui:1224
 #, kde-format
 msgid "1st Tick Value:"
 msgstr "قيمة علامة التجزئة الأولى:"
 
 #. i18n: ectx: property (text), widget (QLabel, lMajorTicksSpacingNumeric)
 #. i18n: ectx: property (text), widget (QLabel, lMinorTicksSpacingNumeric)
-#: src/frontend/ui/dockwidgets/axisdock.ui:736
-#: src/frontend/ui/dockwidgets/axisdock.ui:1004
+#: src/frontend/ui/dockwidgets/axisdock.ui:808
+#: src/frontend/ui/dockwidgets/axisdock.ui:1076
 #, kde-format
 msgid "Spacing:"
 msgstr "التّباعد:"
 
 #. i18n: ectx: property (text), widget (QLabel, lMajorTicks)
-#: src/frontend/ui/dockwidgets/axisdock.ui:764
+#: src/frontend/ui/dockwidgets/axisdock.ui:836
 #, kde-format
 msgid "Major Ticks"
 msgstr "علامات التجزئة الرئيسة"
@@ -23765,8 +24168,8 @@ msgstr "علامات التجزئة الرئيسة"
 #. i18n: ectx: property (text), widget (QLabel, lIncrement)
 #. i18n: ectx: property (text), widget (QLabel, lMajorTicksIncrementDateTime)
 #. i18n: ectx: property (text), widget (QLabel, lMinorTicksIncrementDateTime)
-#: src/frontend/ui/dockwidgets/axisdock.ui:771
-#: src/frontend/ui/dockwidgets/axisdock.ui:889
+#: src/frontend/ui/dockwidgets/axisdock.ui:843
+#: src/frontend/ui/dockwidgets/axisdock.ui:961
 #: src/frontend/ui/spreadsheet/equidistantvalueswidget.ui:34
 #: src/frontend/ui/spreadsheet/equidistantvalueswidget.ui:137
 #, kde-format
@@ -23774,21 +24177,21 @@ msgid "Increment:"
 msgstr "الزيادة:"
 
 #. i18n: ectx: property (text), widget (QLabel, lLabelsTextType)
-#: src/frontend/ui/dockwidgets/axisdock.ui:778
+#: src/frontend/ui/dockwidgets/axisdock.ui:850
 #, kde-format
 msgid "Label Type:"
 msgstr "نوع لصائق:"
 
 #. i18n: ectx: property (text), widget (QLabel, lLabelsTextColumn)
-#: src/frontend/ui/dockwidgets/axisdock.ui:785
+#: src/frontend/ui/dockwidgets/axisdock.ui:857
 #, kde-format
 msgid "Label Column:"
 msgstr "عمود اللصائق:"
 
 #. i18n: ectx: property (text), widget (QLabel, lMinorTicksColumn)
 #. i18n: ectx: property (text), widget (QLabel, lMajorTicksColumn)
-#: src/frontend/ui/dockwidgets/axisdock.ui:808
-#: src/frontend/ui/dockwidgets/axisdock.ui:1116
+#: src/frontend/ui/dockwidgets/axisdock.ui:880
+#: src/frontend/ui/dockwidgets/axisdock.ui:1188
 #, kde-format
 msgid "Position Column:"
 msgstr "موضع العمود:"
@@ -23798,8 +24201,8 @@ msgstr "موضع العمود:"
 #. i18n: ectx: property (text), widget (QLabel, lMajorTicksDirection)
 #. i18n: ectx: property (text), widget (QLabel, lMinorTicksDirection)
 #. i18n: ectx: property (text), widget (QLabel, lDirection)
-#: src/frontend/ui/dockwidgets/axisdock.ui:850
-#: src/frontend/ui/dockwidgets/axisdock.ui:1079
+#: src/frontend/ui/dockwidgets/axisdock.ui:922
+#: src/frontend/ui/dockwidgets/axisdock.ui:1151
 #: src/frontend/ui/dockwidgets/backgroundwidget.ui:35
 #: src/frontend/ui/dockwidgets/boxplotdock.ui:124
 #: src/frontend/ui/dockwidgets/xyconvolutioncurvedockgeneraltab.ui:423
@@ -23808,7 +24211,7 @@ msgid "Direction:"
 msgstr "الاتّجاه:"
 
 #. i18n: ectx: property (toolTip), widget (QToolButton, tbFirstTickData)
-#: src/frontend/ui/dockwidgets/axisdock.ui:938
+#: src/frontend/ui/dockwidgets/axisdock.ui:1010
 #, kde-format
 msgid ""
 "<html><head/><body><p>Set offset to start ticks at first data point</p></"
@@ -23818,7 +24221,7 @@ msgstr ""
 "الأولى</p></body></html>"
 
 #. i18n: ectx: property (toolTip), widget (QToolButton, tbFirstTickAuto)
-#: src/frontend/ui/dockwidgets/axisdock.ui:948
+#: src/frontend/ui/dockwidgets/axisdock.ui:1020
 #, kde-format
 msgid ""
 "<html><head/><body><p>Set offset to start ticks at round value before first "
@@ -23830,8 +24233,8 @@ msgstr ""
 #. i18n: ectx: property (text), widget (QLabel, lRugLength)
 #. i18n: ectx: property (text), widget (QLabel, lMajorTicksLength)
 #. i18n: ectx: property (text), widget (QLabel, lMinorTicksLength)
-#: src/frontend/ui/dockwidgets/axisdock.ui:963
-#: src/frontend/ui/dockwidgets/axisdock.ui:1011
+#: src/frontend/ui/dockwidgets/axisdock.ui:1035
+#: src/frontend/ui/dockwidgets/axisdock.ui:1083
 #: src/frontend/ui/dockwidgets/boxplotdock.ui:816
 #: src/frontend/ui/dockwidgets/histogramdock.ui:457
 #: src/frontend/ui/dockwidgets/kdeplotdock.ui:372
@@ -23841,13 +24244,13 @@ msgid "Length:"
 msgstr "الطّول:"
 
 #. i18n: ectx: property (text), widget (QLabel, lMinorTicks)
-#: src/frontend/ui/dockwidgets/axisdock.ui:997
+#: src/frontend/ui/dockwidgets/axisdock.ui:1069
 #, kde-format
 msgid "Minor Ticks"
 msgstr "علامات التجزئة الثانوية"
 
 #. i18n: ectx: property (toolTip), widget (QLabel, lMajorTickStartOffset)
-#: src/frontend/ui/dockwidgets/axisdock.ui:1037
+#: src/frontend/ui/dockwidgets/axisdock.ui:1109
 #, kde-format
 msgid ""
 "<html><head/><body><p>Offset of the first tick from the start of the axis</"
@@ -23857,21 +24260,21 @@ msgstr ""
 "html>"
 
 #. i18n: ectx: property (text), widget (QLabel, lMajorTickStartOffset)
-#: src/frontend/ui/dockwidgets/axisdock.ui:1040
+#: src/frontend/ui/dockwidgets/axisdock.ui:1112
 #, kde-format
 msgid "1st Tick Offset:"
 msgstr "إزاحة علامة التجزئة الأولى:"
 
 #. i18n: ectx: property (text), widget (QLabel, lMajorTicksStartType)
-#: src/frontend/ui/dockwidgets/axisdock.ui:1109
+#: src/frontend/ui/dockwidgets/axisdock.ui:1181
 #, kde-format
 msgid "1st Tick at:"
 msgstr "علامة التجزئة الأولى عند:"
 
 #. i18n: ectx: property (toolTip), widget (QLabel, lLabelsPrecision)
 #. i18n: ectx: property (toolTip), widget (QSpinBox, sbLabelsPrecision)
-#: src/frontend/ui/dockwidgets/axisdock.ui:1169
-#: src/frontend/ui/dockwidgets/axisdock.ui:1206
+#: src/frontend/ui/dockwidgets/axisdock.ui:1241
+#: src/frontend/ui/dockwidgets/axisdock.ui:1278
 #: src/frontend/ui/dockwidgets/processbehaviorchartdock.ui:680
 #: src/frontend/ui/dockwidgets/processbehaviorchartdock.ui:717
 #, kde-format
@@ -23879,7 +24282,7 @@ msgid "Number of digits after the decimal point"
 msgstr "عدد الأرقام بعد الفاصلة العشرية"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, chkLabelsAutoPrecision)
-#: src/frontend/ui/dockwidgets/axisdock.ui:1213
+#: src/frontend/ui/dockwidgets/axisdock.ui:1285
 #: src/frontend/ui/dockwidgets/processbehaviorchartdock.ui:724
 #, kde-format
 msgid ""
@@ -23889,7 +24292,7 @@ msgstr "حدد آليًا العدد الأمثل من الأرقام بعد ا�
 #. i18n: ectx: property (text), widget (QLabel, lPosition_2)
 #. i18n: ectx: property (text), widget (QLabel, lPosition)
 #. i18n: ectx: property (text), widget (QLabel, lMajorGrid_2)
-#: src/frontend/ui/dockwidgets/axisdock.ui:1241
+#: src/frontend/ui/dockwidgets/axisdock.ui:1313
 #: src/frontend/ui/dockwidgets/custompointdock.ui:318
 #: src/frontend/ui/dockwidgets/imagedock.ui:102
 #: src/frontend/ui/dockwidgets/referencelinedock.ui:75
@@ -23902,8 +24305,8 @@ msgstr "الموضع"
 #. i18n: ectx: property (text), widget (QLabel, lLabelsFont)
 #. i18n: ectx: property (text), widget (QLabel, label_4)
 #. i18n: ectx: property (text), widget (QLabel, lTextFont)
-#: src/frontend/ui/dockwidgets/axisdock.ui:1290
-#: src/frontend/ui/dockwidgets/axisdock.ui:1424
+#: src/frontend/ui/dockwidgets/axisdock.ui:1362
+#: src/frontend/ui/dockwidgets/axisdock.ui:1496
 #: src/frontend/ui/dockwidgets/cartesianplotlegenddock.ui:126
 #: src/frontend/ui/dockwidgets/notedock.ui:75
 #: src/frontend/ui/dockwidgets/processbehaviorchartdock.ui:551
@@ -23915,7 +24318,7 @@ msgstr "الخط:"
 
 #. i18n: ectx: property (text), widget (QLabel, lLabelsSuffix)
 #. i18n: ectx: property (text), widget (QLabel, lSuffix)
-#: src/frontend/ui/dockwidgets/axisdock.ui:1316
+#: src/frontend/ui/dockwidgets/axisdock.ui:1388
 #: src/frontend/ui/dockwidgets/valuewidget.ui:293
 #, kde-format
 msgid "Suffix:"
@@ -23924,7 +24327,7 @@ msgstr "اللاحقة:"
 #. i18n: ectx: property (text), widget (QLabel, lStackYOffset)
 #. i18n: ectx: property (text), widget (QLabel, lRugOffset)
 #. i18n: ectx: property (text), widget (QLabel, lLabelsOffset)
-#: src/frontend/ui/dockwidgets/axisdock.ui:1333
+#: src/frontend/ui/dockwidgets/axisdock.ui:1405
 #: src/frontend/ui/dockwidgets/boxplotdock.ui:830
 #: src/frontend/ui/dockwidgets/cartesianplotdock.ui:1519
 #: src/frontend/ui/dockwidgets/histogramdock.ui:519
@@ -23936,7 +24339,7 @@ msgstr "الإزاحة:"
 
 #. i18n: ectx: property (text), widget (QLabel, lOpacity)
 #. i18n: ectx: property (text), widget (QLabel, lLabelsOpacity)
-#: src/frontend/ui/dockwidgets/axisdock.ui:1370
+#: src/frontend/ui/dockwidgets/axisdock.ui:1442
 #: src/frontend/ui/dockwidgets/backgroundwidget.ui:168
 #: src/frontend/ui/dockwidgets/imagedock.ui:126
 #: src/frontend/ui/dockwidgets/linewidget.ui:127
@@ -23952,8 +24355,8 @@ msgstr "الشّفافيّة:"
 #. i18n: ectx: property (text), widget (QLabel, lLabelsFormat)
 #. i18n: ectx: property (text), widget (QLabel, lNumericFormat)
 #. i18n: ectx: property (text), widget (QLabel, lDateTimeFormat)
-#: src/frontend/ui/dockwidgets/axisdock.ui:1377
-#: src/frontend/ui/dockwidgets/axisdock.ui:1482
+#: src/frontend/ui/dockwidgets/axisdock.ui:1449
+#: src/frontend/ui/dockwidgets/axisdock.ui:1554
 #: src/frontend/ui/dockwidgets/columndock.ui:72
 #: src/frontend/ui/dockwidgets/columndock.ui:91
 #: src/frontend/ui/spreadsheet/exportspreadsheetwidget.ui:65
@@ -23966,7 +24369,7 @@ msgstr "النّسق:"
 #. i18n: ectx: property (suffix), widget (QSpinBox, sbYBreakPosition)
 #. i18n: ectx: property (suffix), widget (QSpinBox, sbXBreakPosition)
 #. i18n: ectx: property (suffix), widget (QSpinBox, sbLabelsOpacity)
-#: src/frontend/ui/dockwidgets/axisdock.ui:1400
+#: src/frontend/ui/dockwidgets/axisdock.ui:1472
 #: src/frontend/ui/dockwidgets/backgroundwidget.ui:184
 #: src/frontend/ui/dockwidgets/cartesianplotdock.ui:1093
 #: src/frontend/ui/dockwidgets/cartesianplotdock.ui:1228
@@ -23980,7 +24383,7 @@ msgstr "٪"
 
 #. i18n: ectx: property (text), widget (QLabel, lLabelsPrefix)
 #. i18n: ectx: property (text), widget (QLabel, lPrefix)
-#: src/frontend/ui/dockwidgets/axisdock.ui:1509
+#: src/frontend/ui/dockwidgets/axisdock.ui:1581
 #: src/frontend/ui/dockwidgets/valuewidget.ui:276
 #, kde-format
 msgid "Prefix:"
@@ -23989,7 +24392,7 @@ msgstr "البادئة:"
 #. i18n: ectx: property (text), widget (QLabel, lFontColor)
 #. i18n: ectx: property (text), widget (QLabel, lLabelsColor)
 #. i18n: ectx: property (text), widget (QLabel, lLabelsFontColor)
-#: src/frontend/ui/dockwidgets/axisdock.ui:1516
+#: src/frontend/ui/dockwidgets/axisdock.ui:1588
 #: src/frontend/ui/dockwidgets/processbehaviorchartdock.ui:661
 #: src/frontend/ui/labelwidget.ui:68
 #, kde-format
@@ -23998,7 +24401,7 @@ msgstr "لون الخطّ:"
 
 #. i18n: ectx: attribute (title), widget (QWidget, tabGrid)
 #. i18n: ectx: property (text), widget (QLabel, lGrid)
-#: src/frontend/ui/dockwidgets/axisdock.ui:1624
+#: src/frontend/ui/dockwidgets/axisdock.ui:1696
 #: src/frontend/ui/dockwidgets/worksheetdock.ui:441
 #: src/frontend/worksheet/WorksheetView.cpp:480
 #, kde-format
@@ -24006,13 +24409,13 @@ msgid "Grid"
 msgstr "الشّبكة"
 
 #. i18n: ectx: property (text), widget (QLabel, lMinorGrid)
-#: src/frontend/ui/dockwidgets/axisdock.ui:1667
+#: src/frontend/ui/dockwidgets/axisdock.ui:1739
 #, kde-format
 msgid "Minor Grid"
 msgstr "شبكة ثانوية"
 
 #. i18n: ectx: property (text), widget (QLabel, lMajorGrid)
-#: src/frontend/ui/dockwidgets/axisdock.ui:1679
+#: src/frontend/ui/dockwidgets/axisdock.ui:1751
 #, kde-format
 msgid "Major Grid"
 msgstr "شبكة رئيسة"
@@ -24051,6 +24454,7 @@ msgstr "اللون الثاني:"
 
 #. i18n: ectx: property (text), widget (QCheckBox, chkVisible)
 #: src/frontend/ui/dockwidgets/barplotdock.ui:61
+#: src/frontend/ui/dockwidgets/heatmapdock.ui:125
 #: src/frontend/ui/dockwidgets/histogramdock.ui:301
 #: src/frontend/ui/dockwidgets/lollipopplotdock.ui:205
 #, kde-format
@@ -24279,23 +24683,6 @@ msgstr "الهوامش"
 msgid "Rug Plot"
 msgstr "رسم سجادة"
 
-#. i18n: ectx: property (text), widget (QLabel, lBorderWidth)
-#. i18n: ectx: property (text), widget (QLabel, lBottomMargin)
-#. i18n: ectx: property (text), widget (QLabel, lRugWidth)
-#. i18n: ectx: property (text), widget (QLabel, lWidth)
-#: src/frontend/ui/dockwidgets/boxplotdock.ui:823
-#: src/frontend/ui/dockwidgets/cartesianplotdock.ui:634
-#: src/frontend/ui/dockwidgets/histogramdock.ui:500
-#: src/frontend/ui/dockwidgets/imagedock.ui:73
-#: src/frontend/ui/dockwidgets/kdeplotdock.ui:404
-#: src/frontend/ui/dockwidgets/linewidget.ui:71
-#: src/frontend/ui/dockwidgets/worksheetdock.ui:114
-#: src/frontend/ui/dockwidgets/xycurvedock.ui:316
-#: src/frontend/ui/symbolwidget.ui:278
-#, kde-format
-msgid "Width:"
-msgstr "العرض:"
-
 #. i18n: ectx: property (text), widget (QLabel, lPlotColorMode)
 #: src/frontend/ui/dockwidgets/cartesianplotdock.ui:48
 #, kde-format
@@ -24366,6 +24753,7 @@ msgstr "..."
 
 #. i18n: ectx: property (text), widget (QLabel, lColorMap)
 #: src/frontend/ui/dockwidgets/cartesianplotdock.ui:248
+#: src/frontend/ui/dockwidgets/heatmapdock.ui:132
 #: src/frontend/ui/spreadsheet/formattingheatmapwidget.ui:171
 #, kde-format
 msgid "Color Map:"
@@ -24465,59 +24853,6 @@ msgstr "أزل نطاق ص المحدد حاليًا"
 msgid "Layout"
 msgstr "التخطيط"
 
-#. i18n: ectx: property (suffix), widget (NumberSpinBox, sbTop)
-#. i18n: ectx: property (suffix), widget (NumberSpinBox, sbPaddingHorizontal)
-#. i18n: ectx: property (suffix), widget (NumberSpinBox, sbWidth)
-#. i18n: ectx: property (suffix), widget (NumberSpinBox, sbPaddingVertical)
-#. i18n: ectx: property (suffix), widget (NumberSpinBox, sbPaddingRight)
-#. i18n: ectx: property (suffix), widget (NumberSpinBox, sbLeft)
-#. i18n: ectx: property (suffix), widget (NumberSpinBox, sbHeight)
-#. i18n: ectx: property (suffix), widget (NumberSpinBox, sbPaddingBottom)
-#. i18n: ectx: property (suffix), widget (NumberSpinBox, sbBorderCornerRadius)
-#. i18n: ectx: property (suffix), widget (NumberSpinBox, sbPositionX)
-#. i18n: ectx: property (suffix), widget (NumberSpinBox, sbPositionY)
-#. i18n: ectx: property (suffix), widget (NumberSpinBox, sbLineSymbolWidth)
-#. i18n: ectx: property (suffix), widget (NumberSpinBox, sbLayoutBottomMargin)
-#. i18n: ectx: property (suffix), widget (NumberSpinBox, sbLayoutRightMargin)
-#. i18n: ectx: property (suffix), widget (NumberSpinBox, sbLayoutLeftMargin)
-#. i18n: ectx: property (suffix), widget (NumberSpinBox, sbLayoutHorizontalSpacing)
-#. i18n: ectx: property (suffix), widget (NumberSpinBox, sbLayoutTopMargin)
-#. i18n: ectx: property (suffix), widget (NumberSpinBox, sbLayoutVerticalSpacing)
-#: src/frontend/ui/dockwidgets/cartesianplotdock.ui:660
-#: src/frontend/ui/dockwidgets/cartesianplotdock.ui:694
-#: src/frontend/ui/dockwidgets/cartesianplotdock.ui:749
-#: src/frontend/ui/dockwidgets/cartesianplotdock.ui:771
-#: src/frontend/ui/dockwidgets/cartesianplotdock.ui:793
-#: src/frontend/ui/dockwidgets/cartesianplotdock.ui:851
-#: src/frontend/ui/dockwidgets/cartesianplotdock.ui:910
-#: src/frontend/ui/dockwidgets/cartesianplotdock.ui:932
-#: src/frontend/ui/dockwidgets/cartesianplotdock.ui:1428
-#: src/frontend/ui/dockwidgets/cartesianplotlegenddock.ui:116
-#: src/frontend/ui/dockwidgets/cartesianplotlegenddock.ui:181
-#: src/frontend/ui/dockwidgets/cartesianplotlegenddock.ui:393
-#: src/frontend/ui/dockwidgets/cartesianplotlegenddock.ui:516
-#: src/frontend/ui/dockwidgets/cartesianplotlegenddock.ui:688
-#: src/frontend/ui/dockwidgets/cartesianplotlegenddock.ui:710
-#: src/frontend/ui/dockwidgets/cartesianplotlegenddock.ui:746
-#: src/frontend/ui/dockwidgets/cartesianplotlegenddock.ui:798
-#: src/frontend/ui/dockwidgets/cartesianplotlegenddock.ui:820
-#: src/frontend/ui/dockwidgets/cartesianplotlegenddock.ui:862
-#: src/frontend/ui/dockwidgets/imagedock.ui:177
-#: src/frontend/ui/dockwidgets/imagedock.ui:251
-#: src/frontend/ui/dockwidgets/imagedock.ui:292
-#: src/frontend/ui/dockwidgets/imagedock.ui:332
-#: src/frontend/ui/dockwidgets/worksheetdock.ui:199
-#: src/frontend/ui/dockwidgets/worksheetdock.ui:218
-#: src/frontend/ui/dockwidgets/worksheetdock.ui:479
-#: src/frontend/ui/dockwidgets/worksheetdock.ui:498
-#: src/frontend/ui/dockwidgets/worksheetdock.ui:517
-#: src/frontend/ui/dockwidgets/worksheetdock.ui:536
-#: src/frontend/ui/dockwidgets/worksheetdock.ui:555
-#: src/frontend/ui/dockwidgets/worksheetdock.ui:574
-#, kde-format
-msgid " cm"
-msgstr "سم"
-
 #. i18n: ectx: property (text), widget (QLabel, lGeometry)
 #. i18n: ectx: property (text), widget (QLabel, lPosition)
 #: src/frontend/ui/dockwidgets/cartesianplotdock.ui:675
@@ -24548,15 +24883,6 @@ msgstr "متماثل:"
 #, kde-format
 msgid "Bottom:"
 msgstr "الأسفل:"
-
-#. i18n: ectx: property (text), widget (QLabel, lRightMargin)
-#. i18n: ectx: property (text), widget (QLabel, lHeight)
-#: src/frontend/ui/dockwidgets/cartesianplotdock.ui:832
-#: src/frontend/ui/dockwidgets/imagedock.ui:525
-#: src/frontend/ui/dockwidgets/worksheetdock.ui:33
-#, kde-format
-msgid "Height:"
-msgstr "الارتفاع:"
 
 #. i18n: ectx: property (text), widget (QLabel, lPaddingHorizontalRight)
 #. i18n: ectx: property (text), widget (QLabel, lRightMargin)
@@ -24863,6 +25189,76 @@ msgstr "البيانات، -:"
 msgid "Cap size:"
 msgstr "حجم الغطاء:"
 
+#. i18n: ectx: property (text), widget (QLabel, lEqualNumberBins)
+#: src/frontend/ui/dockwidgets/heatmapdock.ui:27
+#, fuzzy, kde-format
+#| msgid "Number Options:"
+msgid "Equal Number Bins"
+msgstr "خيارات الرقم:"
+
+#. i18n: ectx: property (text), widget (QLabel, lSourceNumberBins)
+#: src/frontend/ui/dockwidgets/heatmapdock.ui:48
+#, fuzzy, kde-format
+#| msgid "Row Numbers"
+msgid "Source Number Bins"
+msgstr "أرقام الصفوف"
+
+#. i18n: ectx: property (text), widget (QLabel, lxNumberBins)
+#: src/frontend/ui/dockwidgets/heatmapdock.ui:55
+#, fuzzy, kde-format
+#| msgid "Number Options:"
+msgid "Number Bins X"
+msgstr "خيارات الرقم:"
+
+#. i18n: ectx: property (text), widget (QLabel, label)
+#: src/frontend/ui/dockwidgets/heatmapdock.ui:69
+#, fuzzy, kde-format
+#| msgid "in"
+msgid "Min"
+msgstr "(تقريب)"
+
+#. i18n: ectx: property (text), widget (QLabel, lYColumn)
+#: src/frontend/ui/dockwidgets/heatmapdock.ui:118
+#, fuzzy, kde-format
+#| msgid "Column:"
+msgid "Y Column:"
+msgstr "العمود:"
+
+#. i18n: ectx: property (text), widget (QLabel, lyNumberBins)
+#: src/frontend/ui/dockwidgets/heatmapdock.ui:139
+#, fuzzy, kde-format
+#| msgid "Number Options:"
+msgid "Number Bins Y"
+msgstr "خيارات الرقم:"
+
+#. i18n: ectx: property (text), widget (QLabel, label_2)
+#: src/frontend/ui/dockwidgets/heatmapdock.ui:175
+#, fuzzy, kde-format
+#| msgid "max"
+msgid "Max"
+msgstr "أقصى"
+
+#. i18n: ectx: property (text), widget (QLabel, lDataSource)
+#: src/frontend/ui/dockwidgets/heatmapdock.ui:283
+#, fuzzy, kde-format
+#| msgid "Data Source"
+msgid "Data Source:"
+msgstr "مصدر البيانات"
+
+#. i18n: ectx: property (text), widget (QLabel, lXColumn)
+#: src/frontend/ui/dockwidgets/heatmapdock.ui:290
+#, fuzzy, kde-format
+#| msgid "Column:"
+msgid "X Column:"
+msgstr "العمود:"
+
+#. i18n: ectx: property (text), widget (QLabel, label_4)
+#: src/frontend/ui/dockwidgets/heatmapdock.ui:313
+#, fuzzy, kde-format
+#| msgid "Center Line"
+msgid "Center Bins"
+msgstr "خط المركز"
+
 #. i18n: ectx: property (text), widget (QLabel, lMinimum)
 #. i18n: ectx: property (text), widget (QLabel, lMinDateTime)
 #. i18n: ectx: property (text), widget (QLabel, lMin)
@@ -25033,20 +25429,6 @@ msgstr "الاختبار:"
 #, kde-format
 msgid "Position Y:"
 msgstr "موضع ص:"
-
-#. i18n: ectx: property (text), widget (QLabel, lPositionYLogical)
-#: src/frontend/ui/dockwidgets/imagedock.ui:189
-#: src/frontend/ui/labelwidget.ui:659
-#, kde-format
-msgid "Y:"
-msgstr "ص:"
-
-#. i18n: ectx: property (text), widget (QLabel, lPositionXLogical)
-#: src/frontend/ui/dockwidgets/imagedock.ui:215
-#: src/frontend/ui/labelwidget.ui:689
-#, kde-format
-msgid "X:"
-msgstr "س:"
 
 #. i18n: ectx: property (text), widget (QCheckBox, chbBindLogicalPos)
 #: src/frontend/ui/dockwidgets/imagedock.ui:222
@@ -27542,7 +27924,7 @@ msgstr "البذرة:"
 #: src/frontend/ui/spreadsheet/rankvalueswidget.ui:41
 #, kde-format
 msgid "Ties:"
-msgstr ""
+msgstr "التعادلات:"
 
 #. i18n: ectx: property (text), widget (QLabel, lEachValue)
 #: src/frontend/ui/spreadsheet/replicatevalueswidget.ui:24
@@ -28738,7 +29120,7 @@ msgstr[5] "أترغب حقًا بحذف الكائنات الـ %1 المنتق�
 msgid "%1: Remove selected worksheet elements."
 msgstr "%1: أزل عناصر ورقة العمل المنتقاة."
 
-#: src/tools/ColorMapsManager.cpp:182
+#: src/tools/ColorMapsManager.cpp:184
 #, kde-format
 msgid ""
 "Couldn't open the color map collections file %1. Please check your "
