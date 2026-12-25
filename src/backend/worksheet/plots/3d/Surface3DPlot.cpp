@@ -2,8 +2,10 @@
 #include "Surface3DPlotPrivate.h"
 #include "backend/core/AbstractColumn.h"
 #include "backend/matrix/Matrix.h"
+#include "backend/lib/commandtemplates.h"
 
 #include <KConfig>
+#include <KLocalizedString>
 #include <QtGraphs/QSurface3DSeries>
 
 Surface3DPlot::Surface3DPlot(const QString& name)
@@ -69,12 +71,33 @@ const Matrix* Surface3DPlot::matrix() const {
 	return d->matrix;
 }
 
+// Setters with undo/redo support
+STD_SETTER_CMD_IMPL_F_S(Surface3DPlot, SetDrawMode, Surface3DPlot::DrawMode, drawMode, updateDrawMode)
 void Surface3DPlot::setDrawMode(DrawMode mode) {
 	Q_D(Surface3DPlot);
-	if (d->drawMode != mode) {
-		d->drawMode = mode;
-		Q_EMIT drawModeChanged(mode);
-	}
+	if (d->drawMode != mode)
+		exec(new Surface3DPlotSetDrawModeCmd(d, mode, ki18n("%1: draw mode changed")));
+}
+
+STD_SETTER_CMD_IMPL_F_S(Surface3DPlot, SetFlatShading, bool, flatShading, updateFlatShading)
+void Surface3DPlot::setFlatShading(bool enable) {
+	Q_D(Surface3DPlot);
+	if (d->flatShading != enable)
+		exec(new Surface3DPlotSetFlatShadingCmd(d, enable, ki18n("%1: flat shading changed")));
+}
+
+STD_SETTER_CMD_IMPL_F_S(Surface3DPlot, SetSmooth, bool, smooth, updateSmooth)
+void Surface3DPlot::setSmooth(bool enable) {
+	Q_D(Surface3DPlot);
+	if (d->smooth != enable)
+		exec(new Surface3DPlotSetSmoothCmd(d, enable, ki18n("%1: smooth changed")));
+}
+
+STD_SETTER_CMD_IMPL_F_S(Surface3DPlot, SetColor, QColor, color, updateColor)
+void Surface3DPlot::setColor(QColor color) {
+	Q_D(Surface3DPlot);
+	if (d->color != color)
+		exec(new Surface3DPlotSetColorCmd(d, color, ki18n("%1: color changed")));
 }
 
 void Surface3DPlot::setDataSource(DataSource source) {
@@ -85,34 +108,18 @@ void Surface3DPlot::setDataSource(DataSource source) {
 	}
 }
 
-void Surface3DPlot::setFlatShading(bool enable) {
-	Q_D(Surface3DPlot);
-	if (d->flatShading != enable) {
-		d->flatShading = enable;
-		Q_EMIT flatShadingChanged(enable);
-	}
-}
-
-void Surface3DPlot::setSmooth(bool enable) {
-	Q_D(Surface3DPlot);
-	if (d->smooth != enable) {
-		d->smooth = enable;
-		Q_EMIT smoothChanged(enable);
-	}
-}
-
-void Surface3DPlot::setColor(QColor color) {
-	Q_D(Surface3DPlot);
-	if (d->color != color) {
-		d->color = color;
-		Q_EMIT colorChanged(color);
-	}
-}
-
 void Surface3DPlot::setXColumn(const AbstractColumn* column) {
 	Q_D(Surface3DPlot);
 	if (d->xColumn != column) {
+		if (d->xColumn)
+			disconnect(d->xColumn, nullptr, this, nullptr);
+
 		d->xColumn = column;
+
+		if (column)
+			connect(column, &AbstractColumn::dataChanged, this, [this]() { retransform(); });
+
+		retransform();
 		Q_EMIT xColumnChanged(column);
 	}
 }
@@ -120,7 +127,15 @@ void Surface3DPlot::setXColumn(const AbstractColumn* column) {
 void Surface3DPlot::setYColumn(const AbstractColumn* column) {
 	Q_D(Surface3DPlot);
 	if (d->yColumn != column) {
+		if (d->yColumn)
+			disconnect(d->yColumn, nullptr, this, nullptr);
+
 		d->yColumn = column;
+
+		if (column)
+			connect(column, &AbstractColumn::dataChanged, this, [this]() { retransform(); });
+
+		retransform();
 		Q_EMIT yColumnChanged(column);
 	}
 }
@@ -128,7 +143,15 @@ void Surface3DPlot::setYColumn(const AbstractColumn* column) {
 void Surface3DPlot::setZColumn(const AbstractColumn* column) {
 	Q_D(Surface3DPlot);
 	if (d->zColumn != column) {
+		if (d->zColumn)
+			disconnect(d->zColumn, nullptr, this, nullptr);
+
 		d->zColumn = column;
+
+		if (column)
+			connect(column, &AbstractColumn::dataChanged, this, [this]() { retransform(); });
+
+		retransform();
 		Q_EMIT zColumnChanged(column);
 	}
 }
@@ -136,7 +159,15 @@ void Surface3DPlot::setZColumn(const AbstractColumn* column) {
 void Surface3DPlot::setMatrix(const Matrix* matrix) {
 	Q_D(Surface3DPlot);
 	if (d->matrix != matrix) {
+		if (d->matrix)
+			disconnect(d->matrix, nullptr, this, nullptr);
+
 		d->matrix = matrix;
+
+		if (matrix)
+			connect(matrix, &Matrix::dataChanged, this, [this]() { retransform(); });
+
+		retransform();
 		Q_EMIT matrixChanged(matrix);
 	}
 }
@@ -234,4 +265,40 @@ bool Surface3DPlot::load(XmlStreamReader* reader, bool preview) {
 	}
 
 	return true;
+}
+
+// ##############################################################################
+// ################### Private implementation ##########################
+// ##############################################################################
+
+void Surface3DPlotPrivate::updateDrawMode() {
+	QSurface3DSeries::DrawFlags flags;
+	switch (drawMode) {
+	case Surface3DPlot::DrawWireframe:
+		flags = QSurface3DSeries::DrawWireframe;
+		break;
+	case Surface3DPlot::DrawSurface:
+		flags = QSurface3DSeries::DrawSurface;
+		break;
+	case Surface3DPlot::DrawWireframeSurface:
+		flags = QSurface3DSeries::DrawWireframe | QSurface3DSeries::DrawSurface;
+		break;
+	}
+	series->setDrawMode(flags);
+	Q_EMIT q->drawModeChanged(drawMode);
+}
+
+void Surface3DPlotPrivate::updateColor() {
+	series->setBaseColor(color);
+	Q_EMIT q->colorChanged(color);
+}
+
+void Surface3DPlotPrivate::updateFlatShading() {
+	series->setShading(flatShading ? QSurface3DSeries::Shading::Flat : QSurface3DSeries::Shading::Smooth);
+	Q_EMIT q->flatShadingChanged(flatShading);
+}
+
+void Surface3DPlotPrivate::updateSmooth() {
+	series->setShading(smooth ? QSurface3DSeries::Shading::Smooth : QSurface3DSeries::Shading::Flat);
+	Q_EMIT q->smoothChanged(smooth);
 }

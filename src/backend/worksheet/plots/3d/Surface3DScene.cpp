@@ -117,6 +117,9 @@ void Surface3DScene::finalizeLoad() {
 			m_surface->setAxisZ(child->m_axis); // Y data → Z axis (depth)
 		else if (child->type() == Axis3D::Z)
 			m_surface->setAxisY(child->m_axis); // Z data → Y axis (vertical)
+
+		// Apply loaded axis properties
+		child->applyProperties();
 	}
 
 	// Initialize the widget after load
@@ -213,6 +216,29 @@ void Surface3DScene::handleChildAdded(const AbstractAspect* child) {
 	connect(plot, &Surface3DPlot::yColumnChanged, this, &Surface3DScene::recalc);
 	connect(plot, &Surface3DPlot::zColumnChanged, this, &Surface3DScene::recalc);
 	connect(plot, &Surface3DPlot::matrixChanged, this, &Surface3DScene::recalc);
+
+	// Connect visual property changes to update the series
+	connect(plot, &Surface3DPlot::drawModeChanged, this, [this](Surface3DPlot::DrawMode mode) {
+		if (!m_surface->seriesList().isEmpty()) {
+			auto* series = m_surface->seriesList().first();
+			series->setDrawMode(static_cast<QSurface3DSeries::DrawFlags>(mode));
+			Q_EMIT changed();
+		}
+	});
+	connect(plot, &Surface3DPlot::colorChanged, this, [this](QColor color) {
+		if (!m_surface->seriesList().isEmpty()) {
+			auto* series = m_surface->seriesList().first();
+			series->setBaseColor(color);
+			Q_EMIT changed();
+		}
+	});
+	connect(plot, &Surface3DPlot::flatShadingChanged, this, [this](bool flat) {
+		if (!m_surface->seriesList().isEmpty()) {
+			auto* series = m_surface->seriesList().first();
+			series->setShading(flat ? QSurface3DSeries::Shading::Flat : QSurface3DSeries::Shading::Smooth);
+			Q_EMIT changed();
+		}
+	});
 
 	// Trigger immediate recalc if data is already set
 	if (plot->dataSource() == Surface3DPlot::DataSource_Spreadsheet) {
@@ -350,14 +376,13 @@ void Surface3DScenePrivate::recalc() {
 	Q_EMIT q->changed();
 }
 
-void Surface3DScenePrivate::updateDrawMode() {
-	qDebug() << Q_FUNC_INFO;
+void Surface3DScenePrivate::updateDrawMode() const {
 	QSurface3DSeries* series = q->m_surface->seriesList().first();
 	series->setDrawMode(static_cast<QSurface3DSeries::DrawFlags>(drawMode));
 	Q_EMIT q->changed();
 }
 
-void Surface3DScenePrivate::updateColor() {
+void Surface3DScenePrivate::updateColor() const {
 	auto* series = q->m_surface->seriesList().first();
 	if (!series)
 		return;
@@ -365,16 +390,14 @@ void Surface3DScenePrivate::updateColor() {
 	Q_EMIT q->changed();
 }
 
-void Surface3DScenePrivate::updateFlatShading() {
-	qDebug() << Q_FUNC_INFO;
+void Surface3DScenePrivate::updateFlatShading() const {
 	QSurface3DSeries* series = q->m_surface->seriesList().first();
 	// QtGraphs API: use setShading() instead of setFlatShadingEnabled()
 	series->setShading(flatShading ? QSurface3DSeries::Shading::Flat : QSurface3DSeries::Shading::Smooth);
 	Q_EMIT q->changed();
 }
 
-void Surface3DScenePrivate::updateSmoothMesh() {
-	qDebug() << Q_FUNC_INFO;
+void Surface3DScenePrivate::updateSmoothMesh() const {
 	QSurface3DSeries* series = q->m_surface->seriesList().first();
 	// QtGraphs API: setShading() handles both flat and smooth
 	series->setShading(smooth ? QSurface3DSeries::Shading::Smooth : QSurface3DSeries::Shading::Flat);
@@ -410,24 +433,40 @@ void Surface3DScenePrivate::generateDemoData() const {
 	proxy->resetArray(*dataArray);
 
 	auto* series = new QSurface3DSeries(proxy);
+
+	// Get the first Surface3DPlot child for properties
+	auto plots = q->children<Surface3DPlot>();
+	if (!plots.isEmpty()) {
+		auto* plot = plots.first();
+		series->setDrawMode(static_cast<QSurface3DSeries::DrawFlags>(plot->drawMode()));
+		series->setBaseColor(plot->color());
+		series->setShading(plot->flatShading() ? QSurface3DSeries::Shading::Flat : QSurface3DSeries::Shading::Smooth);
+	}
+
 	q->m_surface->addSeries(series);
 	q->m_surface->axisX()->setRange(-radius, radius);
 	q->m_surface->axisY()->setRange(-radius, radius);
 	q->m_surface->axisZ()->setRange(-radius, radius);
+
 	Q_EMIT q->changed();
 }
 
 void Surface3DScenePrivate::generateMatrixData() const {
-	if (!matrix) {
-		qDebug() << Q_FUNC_INFO << q->name() << "Matrix has not been set";
+	// Get the first Surface3DPlot child
+	auto plots = q->children<Surface3DPlot>();
+	if (plots.isEmpty())
 		return;
-	}
+
+	auto* plot = plots.first();
+	const Matrix* matrix = plot->matrix();
+
+	if (!matrix)
+		return;
 	if (!matrix->rowCount())
 		return;
 	if (!q->m_surface->seriesList().empty())
 		q->m_surface->removeSeries(q->m_surface->seriesList().first());
 
-	qDebug() << Q_FUNC_INFO << q->name() << "Matrix has been set!";
 	auto* dataArray = new QSurfaceDataArray;
 	dataArray->reserve(matrix->rowCount());
 
@@ -451,52 +490,55 @@ void Surface3DScenePrivate::generateMatrixData() const {
 	auto* series = new QSurface3DSeries;
 	series->dataProxy()->resetArray(*dataArray);
 
+	// Apply plot properties to the series
+	series->setDrawMode(static_cast<QSurface3DSeries::DrawFlags>(plot->drawMode()));
+	series->setBaseColor(plot->color());
+	series->setShading(plot->flatShading() ? QSurface3DSeries::Shading::Flat : QSurface3DSeries::Shading::Smooth);
+
 	// Add the series to the Q3DSurface
 	q->m_surface->addSeries(series);
+
 	Q_EMIT q->changed();
 }
 
 void Surface3DScenePrivate::generateSpreadsheetData() const {
-	qDebug() << Q_FUNC_INFO;
-
-	if (!q->m_surface) {
-		qDebug() << "m_surface is null";
+	if (!q->m_surface)
 		return;
-	}
 
 	// Widget must exist to access seriesList - defer if not ready
 	// The widget is created when added to QGraphicsScene in Scene::init
-	if (!q->m_surface->widget()) {
-		qDebug() << "Widget not ready, will be called again after widget is shown";
+	if (!q->m_surface->widget())
 		return;
-	}
-
-	qDebug() << "Widget is ready, generating data";
 
 	// Remove existing series if any
 	if (!q->m_surface->seriesList().empty())
 		q->m_surface->removeSeries(q->m_surface->seriesList().first());
 
-	if (!xColumn || !yColumn || !zColumn) {
-		qDebug() << "Missing columns:" << (xColumn ? "X OK" : "X NULL") << (yColumn ? "Y OK" : "Y NULL") << (zColumn ? "Z OK" : "Z NULL");
+	// Get the first Surface3DPlot child
+	auto plots = q->children<Surface3DPlot>();
+	if (plots.isEmpty())
 		return;
-	}
+
+	auto* plot = plots.first();
+	const AbstractColumn* xColumn = plot->xColumn();
+	const AbstractColumn* yColumn = plot->yColumn();
+	const AbstractColumn* zColumn = plot->zColumn();
+
+	if (!xColumn || !yColumn || !zColumn)
+		return;
 
 	int xRowCount = xColumn->availableRowCount();
 	int yRowCount = yColumn->availableRowCount();
 	int zRowCount = zColumn->availableRowCount();
 
-	qDebug() << "Row counts: X=" << xRowCount << "Y=" << yRowCount << "Z=" << zRowCount;
-
 	if (xRowCount < 1 || yRowCount < 1 || zRowCount < 1 || xRowCount != yRowCount || yRowCount != zRowCount)
 		return;
 	int numPoints = xRowCount;
 	int numRows = std::sqrt(numPoints);
-	qDebug() << "numPoints=" << numPoints << "numRows=" << numRows << "check:" << (numRows * numRows);
 	if (numRows * numRows != numPoints)
 		return;
-	auto dataArray = std::make_unique<QSurfaceDataArray>();
-	dataArray->reserve(numRows);
+
+	auto* dataArray = new QSurfaceDataArray();
 
 	// Track min/max for axis ranges
 	float minX = std::numeric_limits<float>::max();
@@ -527,18 +569,33 @@ void Surface3DScenePrivate::generateSpreadsheetData() const {
 		}
 		dataArray->append(dataRow);
 	}
-	auto* dataProxy = new QSurfaceDataProxy();
-	dataProxy->resetArray(std::move(*dataArray));
-	auto* series = new QSurface3DSeries(dataProxy);
+
+	auto* series = new QSurface3DSeries();
+	series->dataProxy()->resetArray(*dataArray);
+
+	// Apply plot properties to the series
+	series->setDrawMode(static_cast<QSurface3DSeries::DrawFlags>(plot->drawMode()));
+	series->setBaseColor(plot->color());
+	series->setShading(plot->flatShading() ? QSurface3DSeries::Shading::Flat : QSurface3DSeries::Shading::Smooth);
+
 	q->m_surface->addSeries(series);
 
 	// Set axis ranges based on data
-	q->m_surface->axisX()->setRange(minX, maxX);
-	q->m_surface->axisY()->setRange(minY, maxY);
-	q->m_surface->axisZ()->setRange(minZ, maxZ);
 
-	qDebug() << "Series added, total series count:" << q->m_surface->seriesList().size();
-	qDebug() << "Axis ranges - X:" << minX << "to" << maxX << "Y:" << minY << "to" << maxY << "Z:" << minZ << "to" << maxZ;
+	// Only set manual ranges if the axes don't have auto-range enabled
+	// Otherwise Qt Graphs will auto-calculate them
+	auto axes = q->children<Axis3D>();
+	for (auto* axis : axes) {
+		if (!axis->autoRange()) {
+			if (axis->type() == Axis3D::X)
+				q->m_surface->axisX()->setRange(axis->minRange(), axis->maxRange());
+			else if (axis->type() == Axis3D::Y)
+				q->m_surface->axisZ()->setRange(axis->minRange(), axis->maxRange());
+			else if (axis->type() == Axis3D::Z)
+				q->m_surface->axisY()->setRange(axis->minRange(), axis->maxRange());
+		}
+	}
+
 	Q_EMIT q->changed();
 }
 

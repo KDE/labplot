@@ -112,6 +112,9 @@ void Scatter3DScene::finalizeLoad() {
 			m_scatter->setAxisZ(child->m_axis); // Y data → Z axis (depth)
 		else if (child->type() == Axis3D::Z)
 			m_scatter->setAxisY(child->m_axis); // Z data → Y axis (vertical)
+
+		// Apply loaded axis properties
+		child->applyProperties();
 	}
 
 	// Add all plot series to the scene now that they have loaded their properties
