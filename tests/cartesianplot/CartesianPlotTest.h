@@ -82,6 +82,7 @@ private Q_SLOTS:
 	void testPlotDataWithErrorColumns();
 	void testPlotDataPadding_data();
 	void testPlotDataPadding();
+	void testPlotDataPaddingMultiplePlots();
 	void testPlotDataWithAsymmetricErrors();
 	void testPlotDataWithMinusOnlyError();
 	void testPlotDataWithPrecedingMinusPlusErrors();

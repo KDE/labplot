@@ -1449,10 +1449,28 @@ void PlotDataDialog::setAxesTitles(CartesianPlot* plot, const QString& name) con
  * This is done once after the plots were created with their final size, data and axis titles. \c existingPlots are not changed.
  */
 void PlotDataDialog::adjustNewPlotsPadding(const Worksheet* worksheet, const QVector<CartesianPlot*>& existingPlots) const {
-	const auto& plots = worksheet->children<CartesianPlot>();
-	for (auto* plot : plots) {
-		if (!existingPlots.contains(plot))
-			plot->adjustPadding();
+	auto plots = worksheet->children<CartesianPlot>();
+	plots.removeIf([&existingPlots](CartesianPlot* plot) {
+		return existingPlots.contains(plot);
+	});
+
+	double left = 0., right = 0.;
+	for (auto* plot : std::as_const(plots)) {
+		plot->adjustPadding();
+		plot->adjustPaddingHorizontalAxes();
+		left = std::max(left, plot->horizontalPadding());
+		right = std::max(right, plot->rightPadding());
+	}
+
+	// use the same padding for plots placed below each other to keep their axes aligned
+	if (plots.size() > 1 && worksheet->layout() == Worksheet::Layout::VerticalLayout) {
+		for (auto* plot : std::as_const(plots)) {
+			plot->setUndoAware(false);
+			plot->setSymmetricPadding(false);
+			plot->setHorizontalPadding(left);
+			plot->setRightPadding(right);
+			plot->setUndoAware(true);
+		}
 	}
 }
 

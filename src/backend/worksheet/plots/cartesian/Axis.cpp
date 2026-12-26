@@ -647,12 +647,7 @@ void AxisPrivate::connectHeatmap() {
  */
 double Axis::requiredLeft() const {
 	Q_D(const Axis);
-	const double left = d->boundingRect().left();
-	if (d->titleShift <= 0.)
-		return left;
-
-	const auto* item = d->title->graphicsItem();
-	return std::min(left, item->mapRectToParent(item->boundingRect()).left() - d->titleShift);
+	return std::min(d->boundingRect().left(), d->titleRequiredLeft);
 }
 
 int Axis::maxNumberMajorTicksCustomColumn() {
@@ -3496,7 +3491,7 @@ void AxisPrivate::recalcShapeAndBoundingRect() {
 	if (hasMajorTicks || hasMinorTicks || !tickLabelsPath.isEmpty())
 		tmpPath.addRect(axisRect);
 	// add title label, if available
-	titleShift = 0.;
+	titleRequiredLeft = INFINITY;
 	QTextDocument doc; // text may be Html, so check if plain text is empty
 	// DEBUG(Q_FUNC_INFO << ", AXIS TITLE = " << title->text().text.toStdString())
 	doc.setHtml(title->text().text);
@@ -3507,6 +3502,7 @@ void AxisPrivate::recalcShapeAndBoundingRect() {
 		if (titleRect.size() != QSizeF(0, 0)) {
 			QRectF rect = linePath.boundingRect();
 			qreal offsetX = titleOffsetX, offsetY = titleOffsetY;
+			double titleShift = 0.; // distance the title was moved to the right to not be outside of the plot
 
 			if (hasColorBar() && !lines.isEmpty()) {
 				const auto direction = colorBarOutward(lines.first().p1());
@@ -3552,6 +3548,7 @@ void AxisPrivate::recalcShapeAndBoundingRect() {
 			}
 
 			titlePath = WorksheetElement::shapeFromPath(title->graphicsItem()->mapToParent(title->graphicsItem()->shape()), linePen);
+			titleRequiredLeft = titlePath.boundingRect().left() - titleShift;
 			const auto& axisTopLeft = axisRect.topLeft();
 			const auto& axisTopRight = axisRect.topRight();
 			const auto& axisBottomLeft = axisRect.bottomLeft();

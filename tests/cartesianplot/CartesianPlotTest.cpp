@@ -2070,7 +2070,7 @@ void CartesianPlotTest::testPlotDataPadding() {
 	spreadsheet->setRowCount(rows);
 	QVector<double> x(rows), y(rows);
 	for (int i = 0; i < rows; ++i) {
-		x[i] = i;
+		x[i] = i * 2.6; // wide label close to the right end of the axis
 		y[i] = i < 100 ? i * 3500. : 0.;
 	}
 	auto* colX = spreadsheet->column(0);
@@ -2101,6 +2101,9 @@ void CartesianPlotTest::testPlotDataPadding() {
 	const double plotLeft = plot->dataRect().left() - padding;
 	QVERIFY(axis->graphicsItem()->boundingRect().left() >= plotLeft - 1.e-6);
 
+	const double rightPadding = plot->rightPadding();
+	QVERIFY(plot->horizontalAxis()->graphicsItem()->boundingRect().right() <= plot->dataRect().right() + rightPadding + 1.e-2);
+
 	// the title doesn't overlap with the labels
 	const auto* title = axis->title()->graphicsItem();
 	const double titleRight = title->mapRectToParent(title->boundingRect()).right();
@@ -2120,6 +2123,49 @@ void CartesianPlotTest::testPlotDataPadding() {
 	for (int i = 0; i < 20; ++i)
 		plot->zoomOut();
 	QCOMPARE(plot->horizontalPadding(), padding);
+	QCOMPARE(plot->rightPadding(), rightPadding);
+}
+
+/*!
+ * plots placed below each other must have the same left and right padding, also if the widths of their labels are different
+ */
+void CartesianPlotTest::testPlotDataPaddingMultiplePlots() {
+	Project project;
+	auto* spreadsheet = new Spreadsheet(QStringLiteral("Spreadsheet"));
+	project.addChild(spreadsheet);
+	const int rows = 100;
+	spreadsheet->setColumnCount(3);
+	spreadsheet->setRowCount(rows);
+	const QVector<double> factors{1560., 0.05, 3900.};
+	for (int c = 0; c < factors.size(); ++c) {
+		QVector<double> values(rows);
+		for (int i = 0; i < rows; ++i)
+			values[i] = i * factors.at(c);
+		auto* column = spreadsheet->column(c);
+		column->setPlotDesignation(c == 0 ? AbstractColumn::PlotDesignation::X : AbstractColumn::PlotDesignation::Y);
+		column->replaceValues(0, values);
+	}
+
+	PlotDataDialog dlg(spreadsheet, Plot::PlotType::Line);
+	dlg.setSelectedColumns(spreadsheet->children<Column>());
+	for (const auto& name : {QStringLiteral("rbPlotPlacementNewWorksheet"), QStringLiteral("rbCurvePlacementAllInOwnPlotArea")}) {
+		auto* button = dlg.findChild<QRadioButton*>(name);
+		QVERIFY(button);
+		button->setChecked(true);
+	}
+	dlg.plot();
+
+	const auto& worksheets = project.children<Worksheet>(AbstractAspect::ChildIndexFlag::Recursive);
+	QCOMPARE(worksheets.size(), 1);
+	QCOMPARE(worksheets.first()->layout(), Worksheet::Layout::VerticalLayout);
+	const auto& plots = worksheets.first()->children<CartesianPlot>();
+	QCOMPARE(plots.size(), 2);
+	QCOMPARE(plots.at(0)->horizontalPadding(), plots.at(1)->horizontalPadding());
+	QCOMPARE(plots.at(0)->rightPadding(), plots.at(1)->rightPadding());
+	for (const auto* plot : plots) {
+		QVERIFY(plot->verticalAxis()->graphicsItem()->boundingRect().left() >= plot->dataRect().left() - plot->horizontalPadding() - 1.e-6);
+		QVERIFY(plot->horizontalAxis()->graphicsItem()->boundingRect().right() <= plot->dataRect().right() + plot->rightPadding() + 1.e-2);
+	}
 }
 
 void CartesianPlotTest::testPlotDataWithAsymmetricErrors() {

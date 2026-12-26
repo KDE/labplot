@@ -2918,6 +2918,35 @@ void CartesianPlot::adjustPadding() {
 	}
 }
 
+/*!
+ * Increases the right padding if the last tick label of a horizontal axis extends beyond the right edge of the plot area.
+ */
+void CartesianPlot::adjustPaddingHorizontalAxes() {
+	if (isLoading())
+		return;
+
+	Q_D(CartesianPlot);
+	const auto& axes = children<Axis>();
+
+	// The last label is moved together with its tick when the data rect gets smaller. If the tick is not exactly at the end of the axis,
+	// it's moved a bit less than the padding is increased and a small part remains outside -> repeat until everything fits.
+	for (int i = 0; i < 10; ++i) {
+		const double plotRight = d->mapRectFromScene(d->rect).right();
+		double delta = 0.;
+		for (const auto* axis : axes) {
+			if (axis->orientation() == WorksheetElement::Orientation::Horizontal && axis->isVisible())
+				delta = std::max(delta, d->mapRectFromItem(axis->graphicsItem(), axis->graphicsItem()->boundingRect()).right() - plotRight);
+		}
+		if (delta < 1.e-3)
+			break;
+
+		setUndoAware(false);
+		setSymmetricPadding(false);
+		setRightPadding(rightPadding() + delta);
+		setUndoAware(true);
+	}
+}
+
 // set format of axis from data column
 void CartesianPlot::checkAxisFormat(const int cSystemIndex, const AbstractColumn* column, Axis::Orientation orientation) {
 	if (isLoading())

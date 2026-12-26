@@ -83,7 +83,7 @@ public:
 	qreal titleOffsetX{Worksheet::convertToSceneUnits(2, Worksheet::Unit::Point)}; // distance to the axis line
 	qreal titleOffsetY{Worksheet::convertToSceneUnits(2, Worksheet::Unit::Point)}; // distance to the axis line
 
-	qreal titleShift{0.}; //!< distance the title of a vertical axis was moved to the right to not be outside of the plot, s.a. Axis::requiredLeft()
+	double titleRequiredLeft{INFINITY}; //!< left edge of the title if there was enough space for it in the plot, s.a. Axis::requiredLeft()
 
 	// Ticks
 	Axis::TicksDirection majorTicksDirection{Axis::ticksOut}; //!< major ticks direction: inwards, outwards, both, or none
