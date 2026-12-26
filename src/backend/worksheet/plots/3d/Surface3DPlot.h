@@ -27,8 +27,14 @@ public:
 		DataSource_Empty = 2,
 	};
 
+	enum ColorType {
+		SingleColor,
+		ColorMap,
+	};
+
 	BASIC_D_ACCESSOR_DECL(Surface3DPlot::DrawMode, drawMode, DrawMode)
 	BASIC_D_ACCESSOR_DECL(Surface3DPlot::DataSource, dataSource, DataSource)
+	BASIC_D_ACCESSOR_DECL(Surface3DPlot::ColorType, colorType, ColorType)
 	BASIC_D_ACCESSOR_DECL(bool, flatShading, FlatShading)
 	BASIC_D_ACCESSOR_DECL(bool, smooth, Smooth)
 	BASIC_D_ACCESSOR_DECL(QColor, color, Color)
@@ -42,6 +48,7 @@ public:
 	QString yColumnPath() const;
 	QString zColumnPath() const;
 	POINTER_D_ACCESSOR_DECL(const Matrix, matrix, Matrix)
+	QString matrixPath() const;
 
 	QSurface3DSeries* series() const;
 
@@ -59,6 +66,7 @@ public:
 Q_SIGNALS:
 	void drawModeChanged(Surface3DPlot::DrawMode);
 	void sourceTypeChanged(Surface3DPlot::DataSource);
+	void colorTypeChanged(Surface3DPlot::ColorType);
 	void flatShadingChanged(bool);
 	void smoothChanged(bool);
 	void colorChanged(QColor);

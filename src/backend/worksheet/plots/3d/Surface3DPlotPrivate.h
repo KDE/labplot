@@ -11,6 +11,7 @@ public:
 
 	Surface3DPlot::DrawMode drawMode{Surface3DPlot::DrawSurface};
 	Surface3DPlot::DataSource dataSource{Surface3DPlot::DataSource_Empty};
+	Surface3DPlot::ColorType colorType{Surface3DPlot::SingleColor};
 	bool flatShading{false};
 	bool smooth{false};
 	QColor color{Qt::blue};
@@ -24,6 +25,7 @@ public:
 	QString xColumnPath;
 	QString yColumnPath;
 	QString zColumnPath;
+	QString matrixPath;
 
 	QSurface3DSeries* series{nullptr};
 

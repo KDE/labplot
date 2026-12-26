@@ -41,6 +41,7 @@ private Q_SLOTS:
 	void yColumnChanged(const QModelIndex&);
 	void zColumnChanged(const QModelIndex&);
 	void matrixChanged(const QModelIndex&);
+	void colorTypeChanged(int);
 	void drawModeChanged(int);
 	void flatShadingChanged(bool);
 	void smoothChanged(bool);
@@ -48,6 +49,7 @@ private Q_SLOTS:
 	void selectColorMap();
 
 	// SLOTs for changes triggered in Surface3DPlot
+	void plotColorTypeChanged(Surface3DPlot::ColorType);
 	void plotDrawModeChanged(Surface3DPlot::DrawMode);
 	void plotFlatShadingChanged(bool);
 	void plotSourceTypeChanged(Surface3DPlot::DataSource);
