@@ -273,6 +273,9 @@ void AxisTest::majorTicksStartValue() {
 
 	auto* xAxis = axes.at(0);
 	QCOMPARE(xAxis->majorTicksAutoNumber(), true);
+	auto font = xAxis->labelsFont();
+	font.setPointSizeF(font.pointSizeF() / 4.); // enough space for all labels, otherwise less ticks are used
+	xAxis->setLabelsFont(font);
 	xAxis->setMajorTicksNumber(5); // Expected might different because of auto
 
 	{
@@ -3300,6 +3303,7 @@ void AxisTest::effectiveLabelsFont() {
 	CREATE_PLOT_WITH_AXES
 	Q_UNUSED(yAxis)
 	const auto* d = xAxis->d_func();
+	xAxis->setMajorTicksAutoNumber(false); // fixed number of ticks, only the font can be modified
 
 	// small font, no reduction required
 	QFont small = xAxis->labelsFont();
@@ -3336,29 +3340,58 @@ void AxisTest::effectiveLabelsFontTickDistance() {
 	const auto* d = xAxis->d_func();
 	const double size = xAxis->labelsFont().pointSizeF();
 
+	const int number = xAxis->majorTicksNumber();
+	const auto checkOverlaps = [d]() {
+		QTextDocument doc;
+		doc.setDocumentMargin(0);
+		doc.setDefaultFont(d->m_effectiveLabelsFont);
+		double previousWidth = 0.;
+		for (int i = 0; i < d->majorTickPoints.size(); ++i) {
+			doc.setHtml(d->tickLabelStrings.at(i));
+			const double width = doc.idealWidth();
+			if (i > 0 && (width + previousWidth) / 2. >= d->majorTickPoints.at(i).x() - d->majorTickPoints.at(i - 1).x())
+				return true;
+			previousWidth = width;
+		}
+		return false;
+	};
+
 	int full = 0, reduced = 0;
-	for (double max = 1.; max < 9000.; max *= 1.13) {
+	for (double max = 1.; max < 1.e8; max *= 1.13) {
 		p->setXRange(0, Range<double>(-0.9 * max, 1.1 * max));
-		const auto count = std::min(d->majorTickPoints.size(), d->tickLabelStrings.size());
-		QVERIFY(count > 1);
+		QVERIFY(d->majorTickPoints.size() > 1);
+		QCOMPARE(d->tickLabelStrings.size(), d->majorTickPoints.size());
 
 		const double effectiveSize = d->m_effectiveLabelsFont.pointSizeF();
 		QVERIFY(effectiveSize <= size);
-		QVERIFY(effectiveSize >= 0.5 * size - 1.e-6);
+		// less ticks are used instead of a smaller font unless there are only a few of them
+		QVERIFY(effectiveSize >= (d->majorTickPoints.size() > 4 ? 0.7 : 0.5) * size - 1.e-6);
 		effectiveSize < size ? reduced++ : full++;
-		if (effectiveSize < 0.5 * size + 1.e-6)
-			continue; // smallest size, overlaps are possible
-
-		const QFontMetricsF fm(d->m_effectiveLabelsFont);
-		for (int i = 1; i < count; ++i) {
-			const double distance = d->majorTickPoints.at(i).x() - d->majorTickPoints.at(i - 1).x();
-			const double width = std::max(fm.horizontalAdvance(d->tickLabelStrings.at(i - 1)), fm.horizontalAdvance(d->tickLabelStrings.at(i)));
-			QVERIFY2(width < distance, qPrintable(QStringLiteral("max: %1, width: %2, distance: %3").arg(max).arg(width).arg(distance)));
-		}
+		QVERIFY2(!checkOverlaps(), qPrintable(QStringLiteral("max: %1").arg(max)));
 	}
 	// both cases must be covered
 	QVERIFY(full > 0);
 	QVERIFY(reduced > 0);
+
+	// auto number: less ticks for wide labels, all of them are shown again if there is enough space
+	p->setXRange(0, Range<double>(0., 10.));
+	const auto values = d->tickLabelValues;
+	xAxis->setLabelsPrefix(QStringLiteral("long prefix "));
+	QVERIFY(d->tickLabelValues.size() < values.size());
+	QVERIFY(d->tickLabelValues.size() > 1);
+	QVERIFY(!checkOverlaps());
+	QCOMPARE(xAxis->majorTicksNumber(), number); // the property is not modified
+	xAxis->setLabelsPrefix(QString());
+	QCOMPARE(d->tickLabelValues, values);
+
+	// number set by the user: the number of ticks is not changed, only the font is reduced
+	xAxis->setMajorTicksAutoNumber(false);
+	xAxis->setMajorTicksNumber(11);
+	QCOMPARE(d->tickLabelValues.size(), 11);
+	xAxis->setLabelsPrefix(QStringLiteral("long prefix "));
+	QCOMPARE(d->tickLabelValues.size(), 11);
+	QCOMPARE(d->m_effectiveLabelsFont.pointSizeF(), 0.5 * size);
+	QCOMPARE(xAxis->labelsFont().pointSizeF(), size);
 }
 
 /*!
@@ -3367,18 +3400,19 @@ void AxisTest::effectiveLabelsFontTickDistance() {
 void AxisTest::effectiveLabelsFontOrientation() {
 	CREATE_PLOT_WITH_AXES
 	p->setSymmetricPadding(false);
-	p->setHorizontalPadding(Worksheet::convertToSceneUnits(10., Worksheet::Unit::Centimeter)); // enough space left of the vertical axis
+	p->setHorizontalPadding(Worksheet::convertToSceneUnits(6., Worksheet::Unit::Centimeter)); // enough space left of the vertical axis
 	for (auto* axis : {xAxis, yAxis})
-		axis->setLabelsPrefix(QStringLiteral("a very long prefix "));
+		axis->setLabelsPrefix(QStringLiteral("a long prefix "));
 
 	QVERIFY(xAxis->d_func()->m_effectiveLabelsFont.pointSizeF() < xAxis->labelsFont().pointSizeF());
 	QCOMPARE(yAxis->d_func()->m_effectiveLabelsFont, yAxis->labelsFont());
 
+	const auto count = yAxis->tickLabelValues().size();
 	for (auto* axis : {xAxis, yAxis})
 		axis->setLabelsRotationAngle(90.);
 
 	QCOMPARE(xAxis->d_func()->m_effectiveLabelsFont, xAxis->labelsFont());
-	QVERIFY(yAxis->d_func()->m_effectiveLabelsFont.pointSizeF() < yAxis->labelsFont().pointSizeF());
+	QVERIFY(yAxis->tickLabelValues().size() < count);
 }
 
 /*!

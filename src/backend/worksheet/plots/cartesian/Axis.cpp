@@ -455,7 +455,7 @@ void Axis::handleResize(double horizontalRatio, double verticalRatio, bool pageR
 
 void Axis::updateLocale() {
 	Q_D(Axis);
-	d->retransformTickLabelStrings();
+	d->retransformTicks();
 }
 
 /* ============================ getter methods ================= */
@@ -1052,28 +1052,28 @@ void Axis::setLabelsFormatAuto(bool automatic) {
 		exec(new AxisSetLabelsFormatAutoCmd(d, automatic, ki18n("%1: set labels format automatic")));
 }
 
-STD_SETTER_CMD_IMPL_F_S(Axis, SetLabelsAutoPrecision, bool, labelsAutoPrecision, retransformTickLabelStrings)
+STD_SETTER_CMD_IMPL_F_S(Axis, SetLabelsAutoPrecision, bool, labelsAutoPrecision, retransformTicks)
 void Axis::setLabelsAutoPrecision(bool labelsAutoPrecision) {
 	Q_D(Axis);
 	if (labelsAutoPrecision != d->labelsAutoPrecision)
 		exec(new AxisSetLabelsAutoPrecisionCmd(d, labelsAutoPrecision, ki18n("%1: set labels precision")));
 }
 
-STD_SETTER_CMD_IMPL_F_S(Axis, SetLabelsPrecision, int, labelsPrecision, retransformTickLabelStrings)
+STD_SETTER_CMD_IMPL_F_S(Axis, SetLabelsPrecision, int, labelsPrecision, retransformTicks)
 void Axis::setLabelsPrecision(int labelsPrecision) {
 	Q_D(Axis);
 	if (labelsPrecision != d->labelsPrecision)
 		exec(new AxisSetLabelsPrecisionCmd(d, labelsPrecision, ki18n("%1: set labels precision")));
 }
 
-STD_SETTER_CMD_IMPL_F_S(Axis, SetLabelsDateTimeFormat, QString, labelsDateTimeFormat, retransformTickLabelStrings)
+STD_SETTER_CMD_IMPL_F_S(Axis, SetLabelsDateTimeFormat, QString, labelsDateTimeFormat, retransformTicks)
 void Axis::setLabelsDateTimeFormat(const QString& format) {
 	Q_D(Axis);
 	if (format != d->labelsDateTimeFormat)
 		exec(new AxisSetLabelsDateTimeFormatCmd(d, format, ki18n("%1: set labels datetime format")));
 }
 
-STD_SETTER_CMD_IMPL_F_S(Axis, SetLabelsPosition, Axis::LabelsPosition, labelsPosition, retransformTickLabelPositions)
+STD_SETTER_CMD_IMPL_F_S(Axis, SetLabelsPosition, Axis::LabelsPosition, labelsPosition, retransformTicks)
 void Axis::setLabelsPosition(LabelsPosition labelsPosition) {
 	Q_D(Axis);
 	if (labelsPosition != d->labelsPosition)
@@ -1087,7 +1087,7 @@ void Axis::setLabelsOffset(double offset) {
 		exec(new AxisSetLabelsOffsetCmd(d, offset, ki18n("%1: set label offset")));
 }
 
-STD_SETTER_CMD_IMPL_F_S(Axis, SetLabelsRotationAngle, qreal, labelsRotationAngle, retransformTickLabelPositions)
+STD_SETTER_CMD_IMPL_F_S(Axis, SetLabelsRotationAngle, qreal, labelsRotationAngle, retransformTicks)
 void Axis::setLabelsRotationAngle(qreal angle) {
 	Q_D(Axis);
 	if (angle != d->labelsRotationAngle)
@@ -1122,7 +1122,7 @@ void Axis::setLabelsColor(const QColor& color) {
 		exec(new AxisSetLabelsColorCmd(d, color, ki18n("%1: set label color")));
 }
 
-STD_SETTER_CMD_IMPL_F_S(Axis, SetLabelsFont, QFont, labelsFont, retransformTickLabelStrings)
+STD_SETTER_CMD_IMPL_F_S(Axis, SetLabelsFont, QFont, labelsFont, retransformTicks)
 void Axis::setLabelsFont(const QFont& font) {
 	Q_D(Axis);
 	if (font != d->labelsFont)
@@ -1143,14 +1143,14 @@ void Axis::setLabelsBackgroundColor(const QColor& color) {
 		exec(new AxisSetLabelsBackgroundColorCmd(d, color, ki18n("%1: set label background color")));
 }
 
-STD_SETTER_CMD_IMPL_F_S(Axis, SetLabelsPrefix, QString, labelsPrefix, retransformTickLabelStrings)
+STD_SETTER_CMD_IMPL_F_S(Axis, SetLabelsPrefix, QString, labelsPrefix, retransformTicks)
 void Axis::setLabelsPrefix(const QString& prefix) {
 	Q_D(Axis);
 	if (prefix != d->labelsPrefix)
 		exec(new AxisSetLabelsPrefixCmd(d, prefix, ki18n("%1: set label prefix")));
 }
 
-STD_SETTER_CMD_IMPL_F_S(Axis, SetLabelsSuffix, QString, labelsSuffix, retransformTickLabelStrings)
+STD_SETTER_CMD_IMPL_F_S(Axis, SetLabelsSuffix, QString, labelsSuffix, retransformTicks)
 void Axis::setLabelsSuffix(const QString& suffix) {
 	Q_D(Axis);
 	if (suffix != d->labelsSuffix)
@@ -1932,6 +1932,8 @@ double AxisPrivate::calculateAutoParameters(int& majorTickCount, const Range<dou
 
 /*!
 	recalculates the position of the axis ticks.
+	If the number of ticks is determined automatically, less ticks are used if there is not enough space for the labels.
+	This is done for the current range only, \c majorTicksNumber is not modified.
  */
 void AxisPrivate::retransformTicks() {
 #if PERFTRACE_AXIS
@@ -1941,6 +1943,43 @@ void AxisPrivate::retransformTicks() {
 	if (suppressRetransform)
 		return;
 
+	double spacing = 0.; // determined automatically
+	if (!calculateTicks(spacing))
+		return;
+
+	// The texts for custom labels are assigned to the ticks by index, the number of ticks must not be changed for them.
+	if (majorTicksAutoNumber && majorTicksType == Axis::TicksType::TotalNumber && labelsTextType == Axis::LabelsTextType::PositionValues) {
+		constexpr double minScaleFactor = 0.7; // use less ticks instead of reducing the font size of the labels further
+		while (m_labelsOverlapScaleFactor < minScaleFactor && spacing != 0. && std::isfinite(spacing)) {
+			double newSpacing = nextTicksSpacing(spacing);
+			calculateTicks(newSpacing);
+			if (majorTickPoints.size() < 2) { // at least two ticks are required to be able to read the scale
+				calculateTicks(spacing);
+				break;
+			}
+			spacing = newSpacing;
+		}
+	}
+
+	retransformMajorGrid();
+	retransformMinorGrid();
+}
+
+/*!
+	returns the next larger spacing in the sequence 1, 2, 5, 10, ... used in \c calculateAutoParameters().
+ */
+double AxisPrivate::nextTicksSpacing(double spacing) {
+	const double base = std::pow(10., std::floor(std::log10(std::abs(spacing)) + 1.e-9));
+	const double factor = std::round(std::abs(spacing) / base);
+	return std::copysign((factor < 2. ? 2. : (factor < 5. ? 5. : 10.)) * base, spacing);
+}
+
+/*!
+	calculates the ticks and their labels. Returns \c false if there are no ticks to be shown.
+	\c autoSpacing is the spacing to be used if the number of major ticks is determined automatically.
+	If it is 0, the spacing is determined based on \c majorTicksNumber and returned in \c autoSpacing.
+ */
+bool AxisPrivate::calculateTicks(double& autoSpacing) {
 	majorTicksPath = QPainterPath();
 	minorTicksPath = QPainterPath();
 	majorTickPoints.clear();
@@ -1952,7 +1991,7 @@ void AxisPrivate::retransformTicks() {
 		tickLabelStrings.clear();
 		tickLabelPoints.clear();
 		DEBUG(Q_FUNC_INFO << ", WARNING: axis has no coordinate system!")
-		return;
+		return false;
 	}
 
 	// determine the increment for the major ticks
@@ -1983,7 +2022,15 @@ void AxisPrivate::retransformTicks() {
 			auto r = range;
 			r.setStart(start);
 			r.setEnd(end);
-			start = calculateAutoParameters(tmpMajorTicksNumber, r, majorTicksIncrement);
+			if (autoSpacing == 0.) {
+				start = calculateAutoParameters(tmpMajorTicksNumber, r, majorTicksIncrement);
+				autoSpacing = majorTicksIncrement;
+			} else {
+				majorTicksIncrement = autoSpacing;
+				bool ok = false;
+				start = calculateStartFromIncrement(r.start(), r.scale(), majorTicksIncrement, ok);
+				tmpMajorTicksNumber = ok ? calculateTicksNumberFromIncrement(start, r.end(), r.scale(), majorTicksIncrement) : 0;
+			}
 		} else {
 			majorTicksIncrement = Range<double>::diff(q->scale(), start, end);
 			if (tmpMajorTicksNumber > 1)
@@ -1993,7 +2040,7 @@ void AxisPrivate::retransformTicks() {
 
 	if (majorTicksNumber < 1 || (majorTicksDirection == Axis::noTicks && minorTicksDirection == Axis::noTicks)) {
 		retransformTickLabelPositions(); // this calls recalcShapeAndBoundingRect()
-		return;
+		return false;
 	}
 
 	bool tmpMajorTicksNumberLimited = false;
@@ -2022,7 +2069,7 @@ void AxisPrivate::retransformTicks() {
 			firstIndexCustomColumn = majorTicksColumn->indexForValue(start, true);
 		} else {
 			retransformTickLabelPositions(); // this calls recalcShapeAndBoundingRect()
-			return;
+			return false;
 		}
 	} else if (majorTicksType == Axis::TicksType::CustomColumnLabels) {
 		const Column* c = dynamic_cast<const Column*>(majorTicksColumn);
@@ -2051,7 +2098,7 @@ void AxisPrivate::retransformTicks() {
 			firstIndexCustomColumn = c->valueLabelsIndexForValue(start, true);
 		} else {
 			retransformTickLabelPositions(); // this calls recalcShapeAndBoundingRect()
-			return;
+			return false;
 		}
 	}
 
@@ -2415,8 +2462,7 @@ void AxisPrivate::retransformTicks() {
 	// tick positions where changed -> update the position of the tick labels and grid lines
 	retransformTickLabelStrings();
 
-	retransformMajorGrid();
-	retransformMinorGrid();
+	return true;
 }
 
 /*!
@@ -2936,9 +2982,10 @@ double AxisPrivate::horizontalLabelsSpace(bool includeTitle) const {
  */
 void AxisPrivate::updateEffectiveLabelsFont() {
 	m_effectiveLabelsFont = labelsFont;
+	m_labelsOverlapScaleFactor = 1.;
 
-	// only for auto tick number
-	if (!majorTicksAutoNumber || majorTicksType != Axis::TicksType::TotalNumber || labelsPosition == Axis::LabelsPosition::NoLabels)
+	// not for ticks at the positions provided by a column, they can be arbitrarily close to each other
+	if ((majorTicksType != Axis::TicksType::TotalNumber && majorTicksType != Axis::TicksType::Spacing) || labelsPosition == Axis::LabelsPosition::NoLabels)
 		return;
 
 	constexpr double minScaleFactor = 0.5; // never use less than 50% of the original size
@@ -2957,33 +3004,33 @@ void AxisPrivate::updateEffectiveLabelsFont() {
 	td.setDocumentMargin(0);
 	td.setDefaultFont(labelsFont);
 
-	double scaleFactor = 1.;
 	double maxHorizontalExtent = 0.; // of the rotated labels
-	QSizeF previousSize;
-	QPointF previousPoint;
-	bool hasPrevious = false;
 	const auto count = std::min(majorTickPoints.size(), tickLabelStrings.size());
+	QVector<QSizeF> sizes(count);
 	for (qsizetype i = 0; i < count; ++i) {
-		const auto& label = tickLabelStrings.at(i);
-		if (label.isEmpty())
+		if (tickLabelStrings.at(i).isEmpty())
 			continue;
-
-		td.setHtml(label);
-		const QSizeF size(td.idealWidth(), td.size().height());
-		maxHorizontalExtent = std::max(maxHorizontalExtent, size.width() * std::abs(std::cos(angle)) + size.height() * std::abs(std::sin(angle)));
-		const auto& point = majorTickPoints.at(i);
-		if (hasPrevious) {
-			// use the actual distance of the ticks, they don't need to start and to end at the ends of the axis
-			const double distance = QLineF(previousPoint, point).length();
-			const double width = std::max(previousSize.width(), size.width()) * widthFactor;
-			const double height = std::max(previousSize.height(), size.height());
-			if (width > 0. && height > 0.)
-				scaleFactor = std::min(scaleFactor, std::max(distance * textDirection / width, distance * heightDirection / height));
-		}
-		previousSize = size;
-		previousPoint = point;
-		hasPrevious = true;
+		td.setHtml(tickLabelStrings.at(i));
+		sizes[i] = QSizeF(td.idealWidth(), td.size().height());
+		maxHorizontalExtent =
+			std::max(maxHorizontalExtent, sizes.at(i).width() * std::abs(std::cos(angle)) + sizes.at(i).height() * std::abs(std::sin(angle)));
 	}
+
+	qsizetype previous = -1;
+	for (qsizetype i = 0; i < count; ++i) {
+		if (sizes.at(i).isEmpty())
+			continue;
+		if (previous >= 0) {
+			// use the actual distance of the ticks, they don't need to start and to end at the ends of the axis
+			const double distance = QLineF(majorTickPoints.at(previous), majorTickPoints.at(i)).length();
+			const double width = std::max(sizes.at(previous).width(), sizes.at(i).width()) * widthFactor;
+			const double height = std::max(sizes.at(previous).height(), sizes.at(i).height());
+			m_labelsOverlapScaleFactor = std::min(m_labelsOverlapScaleFactor, std::max(distance * textDirection / width, distance * heightDirection / height));
+		}
+		previous = i;
+	}
+
+	double scaleFactor = m_labelsOverlapScaleFactor;
 
 	// the labels of a vertical axis must also fit between the axis and the edge of the plot
 	if (orientation == Axis::Orientation::Vertical && !hasColorBar() && maxHorizontalExtent > 0.) {

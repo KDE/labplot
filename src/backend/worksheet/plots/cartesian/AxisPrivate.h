@@ -156,6 +156,8 @@ public:
 
 private:
 	void updateEffectiveLabelsFont();
+	bool calculateTicks(double& autoSpacing);
+	static double nextTicksSpacing(double spacing);
 	double horizontalLabelsSpace(bool includeTitle) const;
 	CartesianPlot* plot() const {
 		return m_plot; // convenience method
@@ -199,6 +201,8 @@ private:
 	// Font used to draw the tick labels: labelsFont, or a smaller version of it
 	// if the labels would overlap or not fit into the plot otherwise. Not saved in the project.
 	QFont m_effectiveLabelsFont;
+	// Scale factor for the font size required to avoid overlaps of the tick labels, without any lower limit
+	double m_labelsOverlapScaleFactor{1.};
 
 	bool m_panningStarted{false};
 	QPointF m_panningStart;
