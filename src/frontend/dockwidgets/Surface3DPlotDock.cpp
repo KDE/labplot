@@ -29,6 +29,10 @@ Surface3DPlotDock::Surface3DPlotDock(QWidget* parent)
 	ui.bColorMap->setIcon(QIcon::fromTheme(QLatin1String("color-management")));
 	ui.lColorMapPreview->setMaximumHeight(ui.bColorMap->height());
 
+	// Populate color type combo box
+	ui.cbColorType->addItem(i18n("Single Color"));
+	ui.cbColorType->addItem(i18n("Color Map"));
+
 	const QVector<TreeViewComboBox*> treeViews(QVector<TreeViewComboBox*>() << ui.cbXColumn << ui.cbYColumn << ui.cbZColumn);
 
 	for (auto* view : treeViews)
@@ -46,6 +50,7 @@ Surface3DPlotDock::Surface3DPlotDock(QWidget* parent)
 	connect(ui.cbMatrix, &TreeViewComboBox::currentModelIndexChanged, this, &Surface3DPlotDock::matrixChanged);
 
 	// Mesh
+	connect(ui.cbColorType, QOverload<int>::of(&QComboBox::currentIndexChanged), this, &Surface3DPlotDock::colorTypeChanged);
 	connect(ui.cbDrawType, QOverload<int>::of(&QComboBox::currentIndexChanged), this, &Surface3DPlotDock::drawModeChanged);
 	connect(ui.chkFlatShading, &QCheckBox::toggled, this, &Surface3DPlotDock::flatShadingChanged);
 	connect(ui.chkSmooth, &QCheckBox::toggled, this, &Surface3DPlotDock::smoothChanged);
@@ -82,6 +87,7 @@ void Surface3DPlotDock::setPlots(const QList<Surface3DPlot*>& plots) {
 	ui.cbMatrix->setAspect(m_plot->matrix());
 
 	// tab "Mesh"
+	ui.cbColorType->setCurrentIndex(static_cast<int>(m_plot->colorType()));
 	ui.cbDrawType->setCurrentIndex(static_cast<int>(m_plot->drawMode()) - 1);
 	ui.chkFlatShading->setChecked(m_plot->flatShading());
 	ui.chkSmooth->setChecked(m_plot->smooth());
@@ -92,10 +98,12 @@ void Surface3DPlotDock::setPlots(const QList<Surface3DPlot*>& plots) {
 	if (!colorMap.isEmpty())
 		ui.lColorMapPreview->setPixmap(ColorMapsManager::instance()->previewPixmap(colorMap));
 
+	colorTypeChanged(m_plot->colorType());
 	dataSourceTypeChanged(m_plot->dataSource());
 
 	// Connect to plot signals
 	for (auto* plot : m_plots) {
+		connect(plot, &Surface3DPlot::colorTypeChanged, this, &Surface3DPlotDock::plotColorTypeChanged);
 		connect(plot, &Surface3DPlot::drawModeChanged, this, &Surface3DPlotDock::plotDrawModeChanged);
 		connect(plot, &Surface3DPlot::sourceTypeChanged, this, &Surface3DPlotDock::plotSourceTypeChanged);
 		connect(plot, &Surface3DPlot::flatShadingChanged, this, &Surface3DPlotDock::plotFlatShadingChanged);
@@ -225,6 +233,23 @@ void Surface3DPlotDock::updateUiVisibility() {
 }
 
 // Tab "Mesh"
+void Surface3DPlotDock::colorTypeChanged(int index) {
+	CONDITIONAL_LOCK_RETURN;
+
+	auto colorType = static_cast<Surface3DPlot::ColorType>(index);
+
+	// Show/hide relevant widgets
+	bool singleColor = (colorType == Surface3DPlot::SingleColor);
+	ui.lColor->setVisible(singleColor);
+	ui.kcbColor->setVisible(singleColor);
+	ui.lColorMap->setVisible(!singleColor);
+	ui.lColorMapPreview->setVisible(!singleColor);
+	ui.bColorMap->setVisible(!singleColor);
+
+	for (auto* plot : m_plots)
+		plot->setColorType(colorType);
+}
+
 void Surface3DPlotDock::drawModeChanged(int index) {
 	CONDITIONAL_LOCK_RETURN;
 	for (auto* plot : m_plots)
@@ -274,6 +299,11 @@ void Surface3DPlotDock::plotZColumnChanged(const AbstractColumn* column) {
 }
 
 // Tab "Mesh"
+void Surface3DPlotDock::plotColorTypeChanged(Surface3DPlot::ColorType type) {
+	CONDITIONAL_LOCK_RETURN;
+	ui.cbColorType->setCurrentIndex(static_cast<int>(type));
+}
+
 void Surface3DPlotDock::plotDrawModeChanged(Surface3DPlot::DrawMode mode) {
 	CONDITIONAL_LOCK_RETURN;
 	ui.cbDrawType->setCurrentIndex(static_cast<int>(mode) - 1);

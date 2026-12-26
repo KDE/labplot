@@ -599,21 +599,27 @@ void Surface3DScenePrivate::generateSpreadsheetData() const {
 	series->setDrawMode(static_cast<QSurface3DSeries::DrawFlags>(plot->drawMode()));
 	series->setShading(plot->flatShading() ? QSurface3DSeries::Shading::Flat : QSurface3DSeries::Shading::Smooth);
 
-	// Apply color or color map
-	const QString& colorMap = plot->colorMap();
-	if (colorMap.isEmpty()) {
+	// Apply color or color map based on colorType
+	if (plot->colorType() == Surface3DPlot::SingleColor) {
 		series->setBaseColor(plot->color());
 		series->setColorStyle(QGraphsTheme::ColorStyle::Uniform);
 	} else {
-		auto colors = ColorMapsManager::instance()->colors(colorMap);
-		if (!colors.isEmpty()) {
-			QLinearGradient gradient;
-			for (int i = 0; i < colors.size(); ++i) {
-				qreal position = static_cast<qreal>(i) / (colors.size() - 1);
-				gradient.setColorAt(position, colors[i]);
+		const QString& colorMap = plot->colorMap();
+		if (!colorMap.isEmpty()) {
+			auto colors = ColorMapsManager::instance()->colors(colorMap);
+			if (!colors.isEmpty()) {
+				QLinearGradient gradient;
+				for (int i = 0; i < colors.size(); ++i) {
+					qreal position = static_cast<qreal>(i) / (colors.size() - 1);
+					gradient.setColorAt(position, colors[i]);
+				}
+				series->setBaseGradient(gradient);
+				series->setColorStyle(QGraphsTheme::ColorStyle::RangeGradient);
 			}
-			series->setBaseGradient(gradient);
-			series->setColorStyle(QGraphsTheme::ColorStyle::RangeGradient);
+		} else {
+			// Fallback to solid color if no color map set
+			series->setBaseColor(plot->color());
+			series->setColorStyle(QGraphsTheme::ColorStyle::Uniform);
 		}
 	}
 

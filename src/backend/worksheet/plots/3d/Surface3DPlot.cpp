@@ -33,6 +33,7 @@ QSurface3DSeries* Surface3DPlot::series() const {
 // Accessor implementations
 BASIC_D_READER_IMPL(Surface3DPlot, Surface3DPlot::DrawMode, drawMode, drawMode)
 BASIC_D_READER_IMPL(Surface3DPlot, Surface3DPlot::DataSource, dataSource, dataSource)
+BASIC_D_READER_IMPL(Surface3DPlot, Surface3DPlot::ColorType, colorType, colorType)
 BASIC_D_READER_IMPL(Surface3DPlot, bool, flatShading, flatShading)
 BASIC_D_READER_IMPL(Surface3DPlot, bool, smooth, smooth)
 BASIC_D_READER_IMPL(Surface3DPlot, QColor, color, color)
@@ -73,12 +74,24 @@ const Matrix* Surface3DPlot::matrix() const {
 	return d->matrix;
 }
 
+QString Surface3DPlot::matrixPath() const {
+	Q_D(const Surface3DPlot);
+	return d->matrixPath;
+}
+
 // Setters with undo/redo support
 STD_SETTER_CMD_IMPL_F_S(Surface3DPlot, SetDrawMode, Surface3DPlot::DrawMode, drawMode, updateDrawMode)
 void Surface3DPlot::setDrawMode(DrawMode mode) {
 	Q_D(Surface3DPlot);
 	if (d->drawMode != mode)
 		exec(new Surface3DPlotSetDrawModeCmd(d, mode, ki18n("%1: draw mode changed")));
+}
+
+STD_SETTER_CMD_IMPL_S(Surface3DPlot, SetColorType, Surface3DPlot::ColorType, colorType)
+void Surface3DPlot::setColorType(ColorType type) {
+	Q_D(Surface3DPlot);
+	if (d->colorType != type)
+		exec(new Surface3DPlotSetColorTypeCmd(d, type, ki18n("%1: color type changed")));
 }
 
 STD_SETTER_CMD_IMPL_F_S(Surface3DPlot, SetFlatShading, bool, flatShading, updateFlatShading)
@@ -207,6 +220,7 @@ void Surface3DPlot::save(QXmlStreamWriter* writer) const {
 	writer->writeStartElement("general");
 	writer->writeAttribute("dataSource", QString::number(static_cast<int>(d->dataSource)));
 	writer->writeAttribute("drawMode", QString::number(static_cast<int>(d->drawMode)));
+	writer->writeAttribute("colorType", QString::number(static_cast<int>(d->colorType)));
 	writer->writeAttribute("flatShading", QString::number(d->flatShading));
 	writer->writeAttribute("smooth", QString::number(d->smooth));
 	writer->writeAttribute("color", d->color.name());
@@ -220,9 +234,11 @@ void Surface3DPlot::save(QXmlStreamWriter* writer) const {
 	if (d->zColumn)
 		writer->writeAttribute("zColumn", d->zColumn->path());
 
-	writer->writeEndElement();
+	// Write matrix path
+	if (d->matrix)
+		writer->writeAttribute("matrix", d->matrix->path());
 
-	// TODO: Save matrix reference
+	writer->writeEndElement();
 
 	writer->writeEndElement();
 }
@@ -255,6 +271,10 @@ bool Surface3DPlot::load(XmlStreamReader* reader, bool preview) {
 			if (!str.isEmpty())
 				d->drawMode = static_cast<Surface3DPlot::DrawMode>(str.toInt());
 
+			str = attribs.value(QStringLiteral("colorType")).toString();
+			if (!str.isEmpty())
+				d->colorType = static_cast<Surface3DPlot::ColorType>(str.toInt());
+
 			str = attribs.value(QStringLiteral("flatShading")).toString();
 			if (!str.isEmpty())
 				d->flatShading = str.toInt();
@@ -275,6 +295,9 @@ bool Surface3DPlot::load(XmlStreamReader* reader, bool preview) {
 			d->xColumnPath = attribs.value(QStringLiteral("xColumn")).toString();
 			d->yColumnPath = attribs.value(QStringLiteral("yColumn")).toString();
 			d->zColumnPath = attribs.value(QStringLiteral("zColumn")).toString();
+
+			// Read matrix path - will be resolved by Project.cpp
+			d->matrixPath = attribs.value(QStringLiteral("matrix")).toString();
 		}
 	}
 
