@@ -3279,4 +3279,173 @@ void AxisTest::scaleOffsetText() {
 	QCOMPARE(d->scaleOffsetText(), QStringLiteral("×1e-06") + QString::fromUtf8("−") + QStringLiteral("2.5"));
 }
 
+#define CREATE_PLOT_WITH_AXES                                                                                                                                  \
+	Project project;                                                                                                                                           \
+	auto* ws = new Worksheet(QStringLiteral("worksheet"));                                                                                                     \
+	project.addChild(ws);                                                                                                                                      \
+	auto* p = new CartesianPlot(QStringLiteral("plot"));                                                                                                       \
+	p->setType(CartesianPlot::Type::TwoAxes);                                                                                                                  \
+	ws->addChild(p);                                                                                                                                           \
+	const auto& axes = p->children<Axis>();                                                                                                                    \
+	QCOMPARE(axes.count(), 2);                                                                                                                                 \
+	auto* xAxis = axes.at(0);                                                                                                                                  \
+	auto* yAxis = axes.at(1);                                                                                                                                  \
+	QCOMPARE(xAxis->orientation(), Axis::Orientation::Horizontal);                                                                                             \
+	QCOMPARE(yAxis->orientation(), Axis::Orientation::Vertical);
+
+/*!
+ * the reduced font is only used for drawing, the font set by the user must not be changed
+ */
+void AxisTest::effectiveLabelsFont() {
+	CREATE_PLOT_WITH_AXES
+	Q_UNUSED(yAxis)
+	const auto* d = xAxis->d_func();
+
+	// small font, no reduction required
+	QFont small = xAxis->labelsFont();
+	small.setPointSizeF(5.);
+	xAxis->setLabelsFont(small);
+	QCOMPARE(d->m_effectiveLabelsFont, small);
+	const auto points = d->tickLabelPoints;
+
+	// too large font
+	QFont large = small;
+	large.setPointSizeF(400.);
+	xAxis->setLabelsFont(large);
+	QCOMPARE(xAxis->labelsFont(), large);
+	QCOMPARE(d->m_effectiveLabelsFont.pointSizeF(), 400. * 0.5);
+
+	// must not be reduced further
+	xAxis->retransformTicks();
+	xAxis->retransformTicks();
+	QCOMPARE(xAxis->labelsFont(), large);
+	QCOMPARE(d->m_effectiveLabelsFont.pointSizeF(), 400. * 0.5);
+
+	// back to the small font
+	xAxis->setLabelsFont(small);
+	QCOMPARE(d->m_effectiveLabelsFont, small);
+	QCOMPARE(d->tickLabelPoints, points);
+}
+
+/*!
+ * the real distance between the ticks is relevant, also if the first and the last tick are not at the ends of the axis
+ */
+void AxisTest::effectiveLabelsFontTickDistance() {
+	CREATE_PLOT_WITH_AXES
+	Q_UNUSED(yAxis)
+	const auto* d = xAxis->d_func();
+	const double size = xAxis->labelsFont().pointSizeF();
+
+	int full = 0, reduced = 0;
+	for (double max = 1.; max < 9000.; max *= 1.13) {
+		p->setXRange(0, Range<double>(-0.9 * max, 1.1 * max));
+		const auto count = std::min(d->majorTickPoints.size(), d->tickLabelStrings.size());
+		QVERIFY(count > 1);
+
+		const double effectiveSize = d->m_effectiveLabelsFont.pointSizeF();
+		QVERIFY(effectiveSize <= size);
+		QVERIFY(effectiveSize >= 0.5 * size - 1.e-6);
+		effectiveSize < size ? reduced++ : full++;
+		if (effectiveSize < 0.5 * size + 1.e-6)
+			continue; // smallest size, overlaps are possible
+
+		const QFontMetricsF fm(d->m_effectiveLabelsFont);
+		for (int i = 1; i < count; ++i) {
+			const double distance = d->majorTickPoints.at(i).x() - d->majorTickPoints.at(i - 1).x();
+			const double width = std::max(fm.horizontalAdvance(d->tickLabelStrings.at(i - 1)), fm.horizontalAdvance(d->tickLabelStrings.at(i)));
+			QVERIFY2(width < distance, qPrintable(QStringLiteral("max: %1, width: %2, distance: %3").arg(max).arg(width).arg(distance)));
+		}
+	}
+	// both cases must be covered
+	QVERIFY(full > 0);
+	QVERIFY(reduced > 0);
+}
+
+/*!
+ * wide labels overlap on a horizontal axis but not on a vertical one, and vice versa if they are rotated by 90 degrees
+ */
+void AxisTest::effectiveLabelsFontOrientation() {
+	CREATE_PLOT_WITH_AXES
+	p->setSymmetricPadding(false);
+	p->setHorizontalPadding(Worksheet::convertToSceneUnits(10., Worksheet::Unit::Centimeter)); // enough space left of the vertical axis
+	for (auto* axis : {xAxis, yAxis})
+		axis->setLabelsPrefix(QStringLiteral("a very long prefix "));
+
+	QVERIFY(xAxis->d_func()->m_effectiveLabelsFont.pointSizeF() < xAxis->labelsFont().pointSizeF());
+	QCOMPARE(yAxis->d_func()->m_effectiveLabelsFont, yAxis->labelsFont());
+
+	for (auto* axis : {xAxis, yAxis})
+		axis->setLabelsRotationAngle(90.);
+
+	QCOMPARE(xAxis->d_func()->m_effectiveLabelsFont, xAxis->labelsFont());
+	QVERIFY(yAxis->d_func()->m_effectiveLabelsFont.pointSizeF() < yAxis->labelsFont().pointSizeF());
+}
+
+/*!
+ * the labels of the vertical axis must not exceed the plot
+ */
+void AxisTest::effectiveLabelsFontPlotEdge() {
+	CREATE_PLOT_WITH_AXES
+	Q_UNUSED(xAxis)
+	p->setSymmetricPadding(false);
+	p->setHorizontalPadding(Worksheet::convertToSceneUnits(2.5, Worksheet::Unit::Centimeter));
+	const auto* d = yAxis->d_func();
+	const double size = yAxis->labelsFont().pointSizeF();
+	const double plotLeft = p->dataRect().left() - p->horizontalPadding();
+
+	int full = 0, reduced = 0;
+	for (double max = 1.; max < 1.e7; max *= 1.7) {
+		p->setYRange(0, Range<double>(-0.9 * max, 1.1 * max));
+		QVERIFY(!d->tickLabelPoints.isEmpty());
+
+		const double effectiveSize = d->m_effectiveLabelsFont.pointSizeF();
+		effectiveSize < size ? reduced++ : full++;
+		if (effectiveSize < 0.5 * size + 1.e-6)
+			continue; // smallest size, labels can be outside
+
+		for (const auto& point : d->tickLabelPoints)
+			QVERIFY2(point.x() >= plotLeft, qPrintable(QStringLiteral("max: %1, label: %2, plot: %3").arg(max).arg(point.x()).arg(plotLeft)));
+	}
+	// both cases must be covered
+	QVERIFY(full > 0);
+	QVERIFY(reduced > 0);
+}
+
+/*!
+ * wide labels must not move the title of the vertical axis out of the plot
+ */
+void AxisTest::titlePlotEdge() {
+	CREATE_PLOT_WITH_AXES
+	Q_UNUSED(xAxis)
+	yAxis->title()->setText(TextLabel::TextWrapper(QStringLiteral("title")));
+	const auto* d = yAxis->d_func();
+	const auto* item = yAxis->title()->graphicsItem();
+	const double minSize = 0.5 * yAxis->labelsFont().pointSizeF() + 1.e-6;
+	const double plotLeft = p->dataRect().left() - p->horizontalPadding();
+
+	int limited = 0, notLimited = 0;
+	for (double max = 1.; max < 1.e7; max *= 1.7) {
+		p->setYRange(0, Range<double>(-0.9 * max, 1.1 * max));
+		QVERIFY(!d->tickLabelPoints.isEmpty());
+
+		const auto rect = item->mapRectToParent(item->boundingRect());
+		const auto message = QStringLiteral("max: %1, title: %2 .. %3, plot: %4").arg(max).arg(rect.left()).arg(rect.right()).arg(plotLeft);
+		QVERIFY2(rect.left() >= plotLeft - 1.e-6, qPrintable(message));
+		rect.left() < plotLeft + 1.e-3 ? limited++ : notLimited++;
+
+		if (d->m_effectiveLabelsFont.pointSizeF() < minSize)
+			continue; // smallest size, labels can overlap with the title
+		for (const auto& point : d->tickLabelPoints)
+			QVERIFY2(point.x() >= rect.right() - 1., qPrintable(message + QStringLiteral(", label: %1").arg(point.x())));
+	}
+	// both cases must be covered
+	QVERIFY(limited > 0);
+	QVERIFY(notLimited > 0);
+
+	// offset set by the user, the title can still be moved outside of the plot
+	const double offset = -Worksheet::convertToSceneUnits(5., Worksheet::Unit::Centimeter);
+	yAxis->setTitleOffsetX(offset);
+	QVERIFY(item->mapRectToParent(item->boundingRect()).left() < plotLeft);
+}
+
 QTEST_MAIN(AxisTest)

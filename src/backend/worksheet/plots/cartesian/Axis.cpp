@@ -2415,38 +2415,6 @@ void AxisPrivate::retransformTicks() {
 	// tick positions where changed -> update the position of the tick labels and grid lines
 	retransformTickLabelStrings();
 
-	// Reduce font size if tick labels actually overlap (only for auto tick number)
-	if (majorTicksAutoNumber && majorTicksType == Axis::TicksType::TotalNumber && labelsPosition != Axis::LabelsPosition::NoLabels
-		&& tickLabelStrings.size() > 2) {
-		const QRectF dataRect = plot()->dataRect();
-		if (dataRect.isValid() && dataRect.width() > 0 && dataRect.height() > 0) {
-			const double axisLength = (orientation == Axis::Orientation::Horizontal) ? dataRect.width() : dataRect.height();
-			const double availablePerTick = axisLength / (tickLabelStrings.size() - 1);
-
-			// Find the widest label - use QTextDocument for HTML labels (scientific notation uses <sup>)
-			QTextDocument td;
-			td.setDefaultFont(labelsFont);
-			double maxLabelWidth = 0;
-			for (const auto& label : std::as_const(tickLabelStrings)) {
-				td.setHtml(label);
-				const double w = td.idealWidth();
-				if (w > maxLabelWidth)
-					maxLabelWidth = w;
-			}
-
-			// If labels are too close (less than 30% gap), reduce font size (minimum 70% of original)
-			const double desiredSpacing = maxLabelWidth * 1.3; // want 30% gap between labels
-			if (desiredSpacing > availablePerTick) {
-				const double scaleFactor = std::max(0.7, availablePerTick / desiredSpacing);
-				QFont reducedFont = labelsFont;
-				reducedFont.setPointSizeF(labelsFont.pointSizeF() * scaleFactor);
-				labelsFont = reducedFont;
-				// Regenerate label positions with new font (no signal - internal adjustment)
-				retransformTickLabelStrings();
-			}
-		}
-	}
-
 	retransformMajorGrid();
 	retransformMinorGrid();
 }
@@ -2937,6 +2905,98 @@ int AxisPrivate::lowerLabelsPrecision(const int precision, const Axis::LabelsFor
 }
 
 /*!
+	returns the horizontal space available for the tick labels of a vertical axis up to the edge of the plot,
+	taking into account the ticks, the offset of the labels and, if \c includeTitle is \c true, the title of the axis.
+ */
+double AxisPrivate::horizontalLabelsSpace(bool includeTitle) const {
+	const auto& dataRect = plot()->dataRect();
+	double space = -labelsOffset - 2. * QTextDocument().documentMargin(); // the margin is part of HTML labels
+	if (majorTicksDirection & Axis::ticksOut)
+		space -= majorTicksLength;
+
+	// see retransformTickLabelPositions(), labels are left of the axis for "Out" and right of it for "In"
+	const double position = majorTickPoints.first().x();
+	if (labelsPosition == Axis::LabelsPosition::In) {
+		const double padding = plot()->symmetricPadding() ? plot()->horizontalPadding() : plot()->rightPadding();
+		return space + dataRect.right() + padding - position;
+	}
+
+	space += position - (dataRect.left() - plot()->horizontalPadding());
+
+	// the title is placed left of the labels but not outside of the plot, see recalcShapeAndBoundingRect().
+	// a negative offset (additional distance to the labels) is given up first if there is not enough space.
+	if (includeTitle && title->isVisible() && !title->text().text.isEmpty())
+		space -= std::max(0., title->graphicsItem()->boundingRect().height() * title->scale() - std::max(0., titleOffsetX));
+	return space;
+}
+
+/*!
+	determines the font that is actually used to draw the tick labels: \c labelsFont or, if the labels would overlap or not fit into the plot, a reduced version of it.
+	\c labelsFont itself is the user's setting and must not be modified here.
+ */
+void AxisPrivate::updateEffectiveLabelsFont() {
+	m_effectiveLabelsFont = labelsFont;
+
+	// only for auto tick number
+	if (!majorTicksAutoNumber || majorTicksType != Axis::TicksType::TotalNumber || labelsPosition == Axis::LabelsPosition::NoLabels)
+		return;
+
+	constexpr double minScaleFactor = 0.5; // never use less than 50% of the original size
+	constexpr double widthFactor = 1.3; // want 30% gap between the labels in text direction, the line height already contains some spacing
+
+	// Neighboring labels are parallel to each other. They don't overlap if they are separated either in the direction of the text (label width)
+	// or perpendicular to it (label height). Project the direction of the axis onto these two directions.
+	const double angle = qDegreesToRadians(labelsRotationAngle);
+	double textDirection = std::abs(std::cos(angle));
+	double heightDirection = std::abs(std::sin(angle));
+	if (orientation == Axis::Orientation::Vertical)
+		std::swap(textDirection, heightDirection);
+
+	// use QTextDocument for HTML labels (scientific notation uses <sup>)
+	QTextDocument td;
+	td.setDocumentMargin(0);
+	td.setDefaultFont(labelsFont);
+
+	double scaleFactor = 1.;
+	double maxHorizontalExtent = 0.; // of the rotated labels
+	QSizeF previousSize;
+	QPointF previousPoint;
+	bool hasPrevious = false;
+	const auto count = std::min(majorTickPoints.size(), tickLabelStrings.size());
+	for (qsizetype i = 0; i < count; ++i) {
+		const auto& label = tickLabelStrings.at(i);
+		if (label.isEmpty())
+			continue;
+
+		td.setHtml(label);
+		const QSizeF size(td.idealWidth(), td.size().height());
+		maxHorizontalExtent = std::max(maxHorizontalExtent, size.width() * std::abs(std::cos(angle)) + size.height() * std::abs(std::sin(angle)));
+		const auto& point = majorTickPoints.at(i);
+		if (hasPrevious) {
+			// use the actual distance of the ticks, they don't need to start and to end at the ends of the axis
+			const double distance = QLineF(previousPoint, point).length();
+			const double width = std::max(previousSize.width(), size.width()) * widthFactor;
+			const double height = std::max(previousSize.height(), size.height());
+			if (width > 0. && height > 0.)
+				scaleFactor = std::min(scaleFactor, std::max(distance * textDirection / width, distance * heightDirection / height));
+		}
+		previousSize = size;
+		previousPoint = point;
+		hasPrevious = true;
+	}
+
+	// the labels of a vertical axis must also fit between the axis and the edge of the plot
+	if (orientation == Axis::Orientation::Vertical && !hasColorBar() && maxHorizontalExtent > 0.) {
+		// if there is no padding available at all, the labels are outside of the plot independent of their size
+		if (horizontalLabelsSpace(false) > 0.)
+			scaleFactor = std::min(scaleFactor, horizontalLabelsSpace(true) / maxHorizontalExtent);
+	}
+
+	if (scaleFactor < 1.)
+		m_effectiveLabelsFont.setPointSizeF(labelsFont.pointSizeF() * std::max(minScaleFactor, scaleFactor));
+}
+
+/*!
 	recalculates the position of the tick labels.
 	Called when the geometry related properties (position, offset, font size, suffix, prefix) of the labels are changed.
  */
@@ -2947,7 +3007,8 @@ void AxisPrivate::retransformTickLabelPositions() {
 		return;
 	}
 
-	QFontMetricsF fm(labelsFont);
+	updateEffectiveLabelsFont();
+	QFontMetricsF fm(m_effectiveLabelsFont);
 	double width = 0, height = 0;
 	QPointF pos;
 
@@ -2966,7 +3027,7 @@ void AxisPrivate::retransformTickLabelPositions() {
 	//	QPointF startPoint, endPoint, anchorPoint;
 
 	QTextDocument td;
-	td.setDefaultFont(labelsFont);
+	td.setDefaultFont(m_effectiveLabelsFont);
 	const double cosine = std::cos(qDegreesToRadians(labelsRotationAngle)); // calculate only once
 	const double sine = std::sin(qDegreesToRadians(labelsRotationAngle)); // calculate only once
 
@@ -3310,9 +3371,9 @@ void AxisPrivate::recalcShapeAndBoundingRect() {
 	if (labelsPosition != Axis::LabelsPosition::NoLabels) {
 		QTransform trafo;
 		QPainterPath tempPath;
-		QFontMetricsF fm(labelsFont);
+		QFontMetricsF fm(m_effectiveLabelsFont);
 		QTextDocument td;
-		td.setDefaultFont(labelsFont);
+		td.setDefaultFont(m_effectiveLabelsFont);
 		for (int i = 0; i < tickLabelPoints.size(); i++) {
 			tempPath = QPainterPath();
 			if (labelsFormat == Axis::LabelsFormat::Decimal || labelsFormat == Axis::LabelsFormat::ScientificE) {
@@ -3379,8 +3440,14 @@ void AxisPrivate::recalcShapeAndBoundingRect() {
 				} else {
 					offsetX -= titleRect.height() * title->scale() / 2.;
 					offsetX -= ticksOutLength;
-					if (labelsPosition == Axis::LabelsPosition::Out)
-						offsetX -= labelsOffset + tickLabelsPath.boundingRect().width();
+					if (labelsPosition == Axis::LabelsPosition::Out) {
+						offsetX -= labelsOffset;
+						// wide labels must not move the title out of the plot. If it's already outside because of
+						// the offset set by the user or because of the missing padding, keep it there.
+						const double plotLeft = plot()->dataRect().left() - plot()->horizontalPadding();
+						const double minOffsetX = plotLeft + titleRect.height() * title->scale() / 2. - rect.topLeft().x();
+						offsetX = std::max(offsetX - tickLabelsPath.boundingRect().width(), std::min(offsetX, minOffsetX));
+					}
 					title->setPositionScene(QPointF(rect.topLeft().x() + offsetX, (rect.topLeft().y() + rect.bottomLeft().y()) / 2. - titleOffsetY));
 				}
 			}
@@ -3516,10 +3583,10 @@ void AxisPrivate::paint(QPainter* painter, const QStyleOptionGraphicsItem* /*opt
 	if (labelsPosition != Axis::LabelsPosition::NoLabels) {
 		painter->setOpacity(labelsOpacity);
 		painter->setPen(QPen(labelsColor));
-		painter->setFont(labelsFont);
+		painter->setFont(m_effectiveLabelsFont);
 		QTextDocument doc;
-		doc.setDefaultFont(labelsFont);
-		QFontMetricsF fm(labelsFont);
+		doc.setDefaultFont(m_effectiveLabelsFont);
+		QFontMetricsF fm(m_effectiveLabelsFont);
 		auto xRangeFormat{coordinateRange(Dimension::X).format()};
 		auto yRangeFormat{coordinateRange(Dimension::Y).format()};
 		if ((orientation == Axis::Orientation::Horizontal && xRangeFormat == RangeT::Format::Numeric)

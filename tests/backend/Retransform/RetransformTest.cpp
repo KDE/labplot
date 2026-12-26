@@ -2018,9 +2018,9 @@ void RetransformTest::xyFunctionCurve() {
 
 	{
 		const auto stat = c.statistic(false);
-		// equationCurve, functionCurve, xAxis and yAxis are inside
-		// (padding may not be adjusted if tick label font was auto-reduced to prevent overlap)
-		QCOMPARE(stat.count(), 4);
+		// equationCurve, functionCurve, xAxis and yAxis are inside as well as the plot itself if its padding was adjusted.
+		// This depends on the width of the tick labels and therefore on the font used.
+		QCOMPARE(stat.count(), stat.contains(p->path()) ? 5 : 4);
 		QCOMPARE(stat.contains(equationCurve->path()), true);
 		QCOMPARE(stat.contains(functionCurve->path()), true);
 		QCOMPARE(stat.contains(axes.at(0)->path()), true);

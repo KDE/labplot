@@ -83,6 +83,12 @@ private Q_SLOTS:
 	void autoDataRangeUpdate();
 
 	void scaleOffsetText();
+
+	void effectiveLabelsFont();
+	void effectiveLabelsFontTickDistance();
+	void effectiveLabelsFontOrientation();
+	void effectiveLabelsFontPlotEdge();
+	void titlePlotEdge();
 };
 
 #endif // AXISTEST_H

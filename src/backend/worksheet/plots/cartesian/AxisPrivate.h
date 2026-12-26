@@ -155,6 +155,8 @@ public:
 	QVector<QString> tickLabelStrings; //!< the actual text of the major tick labels
 
 private:
+	void updateEffectiveLabelsFont();
+	double horizontalLabelsSpace(bool includeTitle) const;
 	CartesianPlot* plot() const {
 		return m_plot; // convenience method
 	}
@@ -194,6 +196,9 @@ private:
 	QPainterPath arrowPath;
 	QPainterPath majorTicksPath;
 	QPainterPath minorTicksPath;
+	// Font used to draw the tick labels: labelsFont, or a smaller version of it
+	// if the labels would overlap or not fit into the plot otherwise. Not saved in the project.
+	QFont m_effectiveLabelsFont;
 
 	bool m_panningStarted{false};
 	QPointF m_panningStart;
