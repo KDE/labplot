@@ -651,6 +651,12 @@ void RetransformTest::TestAddCurve() {
 	p->setType(CartesianPlot::Type::TwoAxes); // Otherwise no axis are created
 	QVERIFY(p != nullptr);
 	ws->addChild(p);
+	// use a small font for the tick labels, otherwise the padding is adjusted for wide labels depending on the font available on the system
+	for (auto* axis : p->children<Axis>()) {
+		auto font = axis->labelsFont();
+		font.setPointSizeF(font.pointSizeF() / 2.);
+		axis->setLabelsFont(font);
+	}
 
 	RetransformCallCounter c;
 
@@ -845,6 +851,12 @@ void RetransformTest::TestImportCSV() {
 	p->setType(CartesianPlot::Type::TwoAxes); // Otherwise no axis are created
 	QVERIFY(p != nullptr);
 	ws->addChild(p);
+	// use a small font for the tick labels, otherwise the padding is adjusted for wide labels depending on the font available on the system
+	for (auto* axis : p->children<Axis>()) {
+		auto font = axis->labelsFont();
+		font.setPointSizeF(font.pointSizeF() / 2.);
+		axis->setLabelsFont(font);
+	}
 
 	auto* curve = new XYCurve(QStringLiteral("xy-curve"));
 	curve->setXColumn(xCol);

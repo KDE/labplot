@@ -1266,6 +1266,12 @@ void CartesianPlotTest::wheelEventOutsideTopLeft() {
 	auto* plot = new CartesianPlot(QStringLiteral("plot"));
 	worksheet->addChild(plot);
 	plot->setType(CartesianPlot::Type::TwoAxes); // Otherwise no axis are created
+	// use a small font for the tick labels, otherwise the padding is adjusted for wide labels depending on the font available on the system
+	for (auto* axis : plot->children<Axis>()) {
+		auto font = axis->labelsFont();
+		font.setPointSizeF(font.pointSizeF() / 2.);
+		axis->setLabelsFont(font);
+	}
 	plot->setNiceExtend(false);
 	plot->setHorizontalPadding(Worksheet::convertToSceneUnits(1.5, Worksheet::Unit::Centimeter));
 	plot->setVerticalPadding(Worksheet::convertToSceneUnits(1.5, Worksheet::Unit::Centimeter));
@@ -1326,6 +1332,12 @@ void CartesianPlotTest::wheelEventOutsideBottomRight() {
 	auto* plot = new CartesianPlot(QStringLiteral("plot"));
 	worksheet->addChild(plot);
 	plot->setType(CartesianPlot::Type::TwoAxes); // Otherwise no axis are created
+	// use a small font for the tick labels, otherwise the padding is adjusted for wide labels depending on the font available on the system
+	for (auto* axis : plot->children<Axis>()) {
+		auto font = axis->labelsFont();
+		font.setPointSizeF(font.pointSizeF() / 2.);
+		axis->setLabelsFont(font);
+	}
 	plot->setNiceExtend(false);
 	plot->setHorizontalPadding(Worksheet::convertToSceneUnits(1.5, Worksheet::Unit::Centimeter));
 	plot->setVerticalPadding(Worksheet::convertToSceneUnits(1.5, Worksheet::Unit::Centimeter));

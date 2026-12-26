@@ -3297,54 +3297,19 @@ void AxisTest::scaleOffsetText() {
 	QCOMPARE(yAxis->orientation(), Axis::Orientation::Vertical);
 
 /*!
- * the reduced font is only used for drawing, the font set by the user must not be changed
+ * the automatically determined number of ticks is reduced if there is not enough space for the labels
  */
-void AxisTest::effectiveLabelsFont() {
+void AxisTest::autoTicksLabelsOverlap() {
 	CREATE_PLOT_WITH_AXES
 	Q_UNUSED(yAxis)
 	const auto* d = xAxis->d_func();
-	xAxis->setMajorTicksAutoNumber(false); // fixed number of ticks, only the font can be modified
-
-	// small font, no reduction required
-	QFont small = xAxis->labelsFont();
-	small.setPointSizeF(5.);
-	xAxis->setLabelsFont(small);
-	QCOMPARE(d->m_effectiveLabelsFont, small);
-	const auto points = d->tickLabelPoints;
-
-	// too large font
-	QFont large = small;
-	large.setPointSizeF(400.);
-	xAxis->setLabelsFont(large);
-	QCOMPARE(xAxis->labelsFont(), large);
-	QCOMPARE(d->m_effectiveLabelsFont.pointSizeF(), 400. * 0.5);
-
-	// must not be reduced further
-	xAxis->retransformTicks();
-	xAxis->retransformTicks();
-	QCOMPARE(xAxis->labelsFont(), large);
-	QCOMPARE(d->m_effectiveLabelsFont.pointSizeF(), 400. * 0.5);
-
-	// back to the small font
-	xAxis->setLabelsFont(small);
-	QCOMPARE(d->m_effectiveLabelsFont, small);
-	QCOMPARE(d->tickLabelPoints, points);
-}
-
-/*!
- * the real distance between the ticks is relevant, also if the first and the last tick are not at the ends of the axis
- */
-void AxisTest::effectiveLabelsFontTickDistance() {
-	CREATE_PLOT_WITH_AXES
-	Q_UNUSED(yAxis)
-	const auto* d = xAxis->d_func();
-	const double size = xAxis->labelsFont().pointSizeF();
-
+	const auto font = xAxis->labelsFont();
 	const int number = xAxis->majorTicksNumber();
+
 	const auto checkOverlaps = [d]() {
 		QTextDocument doc;
 		doc.setDocumentMargin(0);
-		doc.setDefaultFont(d->m_effectiveLabelsFont);
+		doc.setDefaultFont(d->labelsFont);
 		double previousWidth = 0.;
 		for (int i = 0; i < d->majorTickPoints.size(); ++i) {
 			doc.setHtml(d->tickLabelStrings.at(i));
@@ -3356,93 +3321,54 @@ void AxisTest::effectiveLabelsFontTickDistance() {
 		return false;
 	};
 
-	int full = 0, reduced = 0;
 	for (double max = 1.; max < 1.e8; max *= 1.13) {
 		p->setXRange(0, Range<double>(-0.9 * max, 1.1 * max));
 		QVERIFY(d->majorTickPoints.size() > 1);
 		QCOMPARE(d->tickLabelStrings.size(), d->majorTickPoints.size());
-
-		const double effectiveSize = d->m_effectiveLabelsFont.pointSizeF();
-		QVERIFY(effectiveSize <= size);
-		// less ticks are used instead of a smaller font unless there are only a few of them
-		QVERIFY(effectiveSize >= (d->majorTickPoints.size() > 4 ? 0.7 : 0.5) * size - 1.e-6);
-		effectiveSize < size ? reduced++ : full++;
 		QVERIFY2(!checkOverlaps(), qPrintable(QStringLiteral("max: %1").arg(max)));
 	}
-	// both cases must be covered
-	QVERIFY(full > 0);
-	QVERIFY(reduced > 0);
 
-	// auto number: less ticks for wide labels, all of them are shown again if there is enough space
+	// less ticks for wide labels, all of them are shown again if there is enough space
 	p->setXRange(0, Range<double>(0., 10.));
 	const auto values = d->tickLabelValues;
 	xAxis->setLabelsPrefix(QStringLiteral("long prefix "));
 	QVERIFY(d->tickLabelValues.size() < values.size());
 	QVERIFY(d->tickLabelValues.size() > 1);
 	QVERIFY(!checkOverlaps());
-	QCOMPARE(xAxis->majorTicksNumber(), number); // the property is not modified
 	xAxis->setLabelsPrefix(QString());
 	QCOMPARE(d->tickLabelValues, values);
 
-	// number set by the user: the number of ticks is not changed, only the font is reduced
+	// number set by the user, must not be changed
 	xAxis->setMajorTicksAutoNumber(false);
 	xAxis->setMajorTicksNumber(11);
-	QCOMPARE(d->tickLabelValues.size(), 11);
 	xAxis->setLabelsPrefix(QStringLiteral("long prefix "));
 	QCOMPARE(d->tickLabelValues.size(), 11);
-	QCOMPARE(d->m_effectiveLabelsFont.pointSizeF(), 0.5 * size);
-	QCOMPARE(xAxis->labelsFont().pointSizeF(), size);
+	xAxis->setMajorTicksNumber(number);
+	xAxis->setMajorTicksAutoNumber(true);
+	QVERIFY(d->tickLabelValues.size() < values.size());
+
+	// the properties are not modified
+	QCOMPARE(xAxis->majorTicksNumber(), number);
+	QCOMPARE(xAxis->labelsFont(), font);
 }
 
 /*!
  * wide labels overlap on a horizontal axis but not on a vertical one, and vice versa if they are rotated by 90 degrees
  */
-void AxisTest::effectiveLabelsFontOrientation() {
+void AxisTest::autoTicksLabelsOverlapOrientation() {
 	CREATE_PLOT_WITH_AXES
-	p->setSymmetricPadding(false);
-	p->setHorizontalPadding(Worksheet::convertToSceneUnits(6., Worksheet::Unit::Centimeter)); // enough space left of the vertical axis
+	const auto xCount = xAxis->tickLabelValues().size();
+	const auto yCount = yAxis->tickLabelValues().size();
+
 	for (auto* axis : {xAxis, yAxis})
 		axis->setLabelsPrefix(QStringLiteral("a long prefix "));
+	QVERIFY(xAxis->tickLabelValues().size() < xCount);
+	QCOMPARE(yAxis->tickLabelValues().size(), yCount);
 
-	QVERIFY(xAxis->d_func()->m_effectiveLabelsFont.pointSizeF() < xAxis->labelsFont().pointSizeF());
-	QCOMPARE(yAxis->d_func()->m_effectiveLabelsFont, yAxis->labelsFont());
-
-	const auto count = yAxis->tickLabelValues().size();
 	for (auto* axis : {xAxis, yAxis})
 		axis->setLabelsRotationAngle(90.);
-
-	QCOMPARE(xAxis->d_func()->m_effectiveLabelsFont, xAxis->labelsFont());
-	QVERIFY(yAxis->tickLabelValues().size() < count);
-}
-
-/*!
- * the labels of the vertical axis must not exceed the plot
- */
-void AxisTest::effectiveLabelsFontPlotEdge() {
-	CREATE_PLOT_WITH_AXES
-	Q_UNUSED(xAxis)
-	p->setSymmetricPadding(false);
-	p->setHorizontalPadding(Worksheet::convertToSceneUnits(2.5, Worksheet::Unit::Centimeter));
-	const auto* d = yAxis->d_func();
-	const double size = yAxis->labelsFont().pointSizeF();
-	const double plotLeft = p->dataRect().left() - p->horizontalPadding();
-
-	int full = 0, reduced = 0;
-	for (double max = 1.; max < 1.e7; max *= 1.7) {
-		p->setYRange(0, Range<double>(-0.9 * max, 1.1 * max));
-		QVERIFY(!d->tickLabelPoints.isEmpty());
-
-		const double effectiveSize = d->m_effectiveLabelsFont.pointSizeF();
-		effectiveSize < size ? reduced++ : full++;
-		if (effectiveSize < 0.5 * size + 1.e-6)
-			continue; // smallest size, labels can be outside
-
-		for (const auto& point : d->tickLabelPoints)
-			QVERIFY2(point.x() >= plotLeft, qPrintable(QStringLiteral("max: %1, label: %2, plot: %3").arg(max).arg(point.x()).arg(plotLeft)));
-	}
-	// both cases must be covered
-	QVERIFY(full > 0);
-	QVERIFY(reduced > 0);
+	QCOMPARE(xAxis->tickLabelValues().size(), xCount);
+	QVERIFY(yAxis->tickLabelValues().size() < yCount);
 }
 
 /*!
@@ -3452,9 +3378,10 @@ void AxisTest::titlePlotEdge() {
 	CREATE_PLOT_WITH_AXES
 	Q_UNUSED(xAxis)
 	yAxis->title()->setText(TextLabel::TextWrapper(QStringLiteral("title")));
+	p->setSymmetricPadding(false);
+	p->setHorizontalPadding(Worksheet::convertToSceneUnits(2.5, Worksheet::Unit::Centimeter));
 	const auto* d = yAxis->d_func();
 	const auto* item = yAxis->title()->graphicsItem();
-	const double minSize = 0.5 * yAxis->labelsFont().pointSizeF() + 1.e-6;
 	const double plotLeft = p->dataRect().left() - p->horizontalPadding();
 
 	int limited = 0, notLimited = 0;
@@ -3466,11 +3393,6 @@ void AxisTest::titlePlotEdge() {
 		const auto message = QStringLiteral("max: %1, title: %2 .. %3, plot: %4").arg(max).arg(rect.left()).arg(rect.right()).arg(plotLeft);
 		QVERIFY2(rect.left() >= plotLeft - 1.e-6, qPrintable(message));
 		rect.left() < plotLeft + 1.e-3 ? limited++ : notLimited++;
-
-		if (d->m_effectiveLabelsFont.pointSizeF() < minSize)
-			continue; // smallest size, labels can overlap with the title
-		for (const auto& point : d->tickLabelPoints)
-			QVERIFY2(point.x() >= rect.right() - 1., qPrintable(message + QStringLiteral(", label: %1").arg(point.x())));
 	}
 	// both cases must be covered
 	QVERIFY(limited > 0);
