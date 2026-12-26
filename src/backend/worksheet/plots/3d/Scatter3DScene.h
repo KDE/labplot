@@ -9,7 +9,7 @@ class Scatter3DScenePrivate;
 class Scatter3DScene : public Base3DScene {
 	Q_OBJECT
 public:
-	Scatter3DScene(const QString& name);
+	Scatter3DScene(const QString& name, bool loading = false);
 	~Scatter3DScene() override;
 
 	void save(QXmlStreamWriter*) const override;

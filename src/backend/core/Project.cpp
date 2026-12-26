@@ -1352,6 +1352,17 @@ void Project::restorePointers(AbstractAspect* aspect) {
 				}
 			}
 		}
+
+		// Restore matrix pointer
+		const QString& matrixPath = plot->matrixPath();
+		if (!matrixPath.isEmpty()) {
+			for (auto* matrix : matrices) {
+				if (matrix && matrix->path() == matrixPath) {
+					plot->setMatrix(matrix);
+					break;
+				}
+			}
+		}
 	}
 
 	// Bar3DPlot

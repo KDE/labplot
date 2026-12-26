@@ -26,7 +26,7 @@
 
 #include <KLocalizedString>
 
-Surface3DScene::Surface3DScene(const QString& name)
+Surface3DScene::Surface3DScene(const QString& name, bool loading)
 	: Base3DScene(name, new Surface3DScenePrivate(this), Base3DScene::Surface, AspectType::Surface3DScene) {
 	m_surface = new Q3DSurfaceWidgetItem();
 
@@ -48,11 +48,7 @@ Surface3DScene::Surface3DScene(const QString& name)
 	connect(this, &AbstractAspect::childAspectAboutToBeRemoved, this, &Surface3DScene::handleChildRemoved);
 
 	// Only create default axes when NOT loading from file
-	// Check parent too - if Scene is loading, axes come as separate children
-	auto* parent = parentAspect();
-	bool parentLoading = parent && parent->isLoading();
-
-	if (!isLoading() && !parentLoading) {
+	if (!loading) {
 		Axis3D* xAxis = new Axis3D(QStringLiteral("x-axis"), Axis3D::X);
 		Axis3D* yAxis = new Axis3D(QStringLiteral("y-axis"), Axis3D::Y);
 		Axis3D* zAxis = new Axis3D(QStringLiteral("z-axis"), Axis3D::Z);
@@ -133,8 +129,8 @@ void Surface3DScene::finalizeLoad() {
 	d->updateTheme();
 	d->updateShadowQuality();
 
-	// Properties that need series data will be applied when recalc() is called
-	// (updateDrawMode, updateColor, updateFlatShading, updateSmoothMesh access seriesList which is empty until recalc)
+	// Trigger recalc to generate data and apply axis ranges
+	recalc();
 }
 // Spreadsheet slots
 void Surface3DScene::xColumnAboutToBeRemoved(const AbstractAspect*) {
@@ -632,12 +628,16 @@ void Surface3DScenePrivate::generateSpreadsheetData() const {
 	auto axes = q->children<Axis3D>();
 	for (auto* axis : axes) {
 		if (!axis->autoRange()) {
-			if (axis->type() == Axis3D::X)
+			if (axis->type() == Axis3D::X) {
+				q->m_surface->axisX()->setAutoAdjustRange(false);
 				q->m_surface->axisX()->setRange(axis->minRange(), axis->maxRange());
-			else if (axis->type() == Axis3D::Y)
+			} else if (axis->type() == Axis3D::Y) {
+				q->m_surface->axisZ()->setAutoAdjustRange(false);
 				q->m_surface->axisZ()->setRange(axis->minRange(), axis->maxRange());
-			else if (axis->type() == Axis3D::Z)
+			} else if (axis->type() == Axis3D::Z) {
+				q->m_surface->axisY()->setAutoAdjustRange(false);
 				q->m_surface->axisY()->setRange(axis->minRange(), axis->maxRange());
+			}
 		}
 	}
 
@@ -824,7 +824,7 @@ bool Surface3DScene::load(XmlStreamReader* reader, bool preview) {
 		} else if (reader->name() == QLatin1String("spreadsheet")) {
 			if (!d->loadSpreadsheetConfig(reader))
 				return false;
-		} else if (!preview && reader->name() == QLatin1String("axis3D")) {
+		} else if (!preview && reader->name() == QLatin1String("axis3d")) {
 			auto* axis = new Axis3D(QString(), Axis3D::X);
 			if (axis->load(reader, preview))
 				addChildFast(axis);
