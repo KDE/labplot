@@ -372,6 +372,9 @@ bool Folder::readChildAspectElement(XmlStreamReader* reader, bool preview) {
 			return false;
 		}
 		addChildFast(script);
+#else
+		reader->raiseError(i18n("Loaded project requires scripting, but scripting is not bundled in this version"));
+		return false;
 #endif
 #endif
 	} else if (element_name == QLatin1String("hypothesisTest")) {
