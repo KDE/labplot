@@ -1894,21 +1894,21 @@ bool Worksheet::load(XmlStreamReader* reader, bool preview) {
 			} else
 				addChildFast(plot);
 		} else if (reader->name() == QLatin1String("surface3DScene")) {
-			auto* scene = new Surface3DScene(QString());
+			auto* scene = new Surface3DScene(QString(), true);
 			if (!scene->load(reader, preview)) {
 				delete scene;
 				return false;
 			} else
 				addChildFast(scene);
 		} else if (reader->name() == QLatin1String("scatter3DScene")) {
-			auto* scene = new Scatter3DScene(QString());
+			auto* scene = new Scatter3DScene(QString(), true);
 			if (!scene->load(reader, preview)) {
 				delete scene;
 				return false;
 			} else
 				addChildFast(scene);
 		} else if (reader->name() == QLatin1String("bar3DScene")) {
-			auto* scene = new Bar3DScene(QString());
+			auto* scene = new Bar3DScene(QString(), true);
 			if (!scene->load(reader, preview)) {
 				delete scene;
 				return false;

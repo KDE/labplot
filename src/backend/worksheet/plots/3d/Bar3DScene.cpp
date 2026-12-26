@@ -29,7 +29,7 @@
 
 #include <KLocalizedString>
 
-Bar3DScene::Bar3DScene(const QString& name)
+Bar3DScene::Bar3DScene(const QString& name, bool loading)
 	: Base3DScene(name, new Bar3DScenePrivate(this), Base3DScene::Bar, AspectType::Bar3DScene) {
 	m_bar = new Q3DBarsWidgetItem();
 
@@ -49,6 +49,8 @@ Bar3DScene::Bar3DScene(const QString& name)
 	// Listen for child Plot additions
 	connect(this, &AbstractAspect::childAspectAdded, this, &Bar3DScene::handleChildAdded);
 	connect(this, &AbstractAspect::childAspectAboutToBeRemoved, this, &Bar3DScene::handleChildRemoved);
+
+	// Bar3D uses built-in category axes, not custom Axis3D children
 }
 
 void Bar3DScene::finalizeAdd() {

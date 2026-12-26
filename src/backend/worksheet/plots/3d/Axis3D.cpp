@@ -11,8 +11,10 @@
 #include "Axis3D.h"
 #include "backend/lib/commandtemplates.h"
 #include "backend/lib/macros.h"
+#include "backend/lib/XmlStreamReader.h"
 #include "backend/worksheet/plots/3d/Axis3DPrivate.h"
 
+#include <QXmlStreamWriter>
 #include <QtGraphs/QValue3DAxis>
 
 class Axis3DPrivate;
@@ -50,10 +52,88 @@ void Axis3D::setRange(float min, float max) {
 	setMinRange(min);
 	setMaxRange(max);
 }
-void Axis3D::save(QXmlStreamWriter*) const {
+void Axis3D::save(QXmlStreamWriter* writer) const {
+	Q_D(const Axis3D);
+
+	writer->writeStartElement(QStringLiteral("axis3d"));
+	writeBasicAttributes(writer);
+
+	writer->writeStartElement(QStringLiteral("general"));
+	writer->writeAttribute(QStringLiteral("type"), QString::number(d->type));
+	writer->writeAttribute(QStringLiteral("title"), d->title);
+	writer->writeAttribute(QStringLiteral("minRange"), QString::number(d->minRange));
+	writer->writeAttribute(QStringLiteral("maxRange"), QString::number(d->maxRange));
+	writer->writeAttribute(QStringLiteral("autoRange"), QString::number(d->autoRange));
+	writer->writeAttribute(QStringLiteral("segmentCount"), QString::number(d->segmentCount));
+	writer->writeAttribute(QStringLiteral("subSegmentCount"), QString::number(d->subSegmentCount));
+	writer->writeEndElement();
+
+	writer->writeEndElement();
 }
-bool Axis3D::load(XmlStreamReader*, bool preview) {
-	return false;
+
+bool Axis3D::load(XmlStreamReader* reader, bool /* preview */) {
+	Q_D(Axis3D);
+
+	if (!readBasicAttributes(reader))
+		return false;
+
+	QXmlStreamAttributes attribs;
+	QString str;
+
+	while (!reader->atEnd()) {
+		reader->readNext();
+		if (reader->isEndElement() && reader->name() == QLatin1String("axis3d"))
+			break;
+
+		if (!reader->isStartElement())
+			continue;
+
+		if (reader->name() == QLatin1String("general")) {
+			attribs = reader->attributes();
+
+			str = attribs.value(QStringLiteral("type")).toString();
+			if (!str.isEmpty())
+				d->type = static_cast<Axis3D::Type>(str.toInt());
+
+			READ_STRING_VALUE("title", title);
+
+			str = attribs.value(QStringLiteral("minRange")).toString();
+			if (!str.isEmpty())
+				d->minRange = str.toFloat();
+
+			str = attribs.value(QStringLiteral("maxRange")).toString();
+			if (!str.isEmpty())
+				d->maxRange = str.toFloat();
+
+			str = attribs.value(QStringLiteral("autoRange")).toString();
+			if (!str.isEmpty())
+				d->autoRange = str.toInt();
+
+			str = attribs.value(QStringLiteral("segmentCount")).toString();
+			if (!str.isEmpty())
+				d->segmentCount = str.toInt();
+
+			str = attribs.value(QStringLiteral("subSegmentCount")).toString();
+			if (!str.isEmpty())
+				d->subSegmentCount = str.toInt();
+		}
+	}
+
+	return true;
+}
+
+void Axis3D::applyProperties() {
+	Q_D(Axis3D);
+	d->updateTitle();
+	d->updateSegmentCount();
+	d->updateSubSegmentCount();
+	d->updateFormat();
+	d->updateAutoRange();
+	// Only set manual ranges when autoRange is false
+	if (!d->autoRange) {
+		d->updateMinRange();
+		d->updateMaxRange();
+	}
 }
 
 // ##############################################################################

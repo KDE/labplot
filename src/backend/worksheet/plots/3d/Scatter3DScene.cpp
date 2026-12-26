@@ -16,7 +16,7 @@
 
 #include <KLocalizedString>
 
-Scatter3DScene::Scatter3DScene(const QString& name)
+Scatter3DScene::Scatter3DScene(const QString& name, bool loading)
 	: Base3DScene(name, new Scatter3DScenePrivate(this), Base3DScene::Scatter, AspectType::Scatter3DScene) {
 	m_scatter = new Q3DScatterWidgetItem();
 
@@ -38,23 +38,20 @@ Scatter3DScene::Scatter3DScene(const QString& name)
 	connect(this, &AbstractAspect::childAspectAboutToBeRemoved, this, &Scatter3DScene::handleChildRemoved);
 
 	// Only create default axes when NOT loading from file
-	// Check parent too - if Scene is loading, axes come as separate children
-	auto* parent = parentAspect();
-	bool parentLoading = parent && parent->isLoading();
-
-	if (!isLoading() && !parentLoading) {
+	if (!loading) {
 		Axis3D* xAxis = new Axis3D(QStringLiteral("x-axis"), Axis3D::X);
 		Axis3D* yAxis = new Axis3D(QStringLiteral("y-axis"), Axis3D::Y);
 		Axis3D* zAxis = new Axis3D(QStringLiteral("z-axis"), Axis3D::Z);
 		addChild(xAxis);
 		addChild(yAxis);
 		addChild(zAxis);
-		finalizeLoad(); // Connect axes immediately for new plots
 	}
 }
 
 void Scatter3DScene::finalizeAdd() {
 	WorksheetElement::finalizeAdd();
+	// Connect axes for newly created scenes (not loaded from file)
+	finalizeLoad();
 }
 
 Scatter3DScene::~Scatter3DScene() {
@@ -134,6 +131,23 @@ void Scatter3DScene::finalizeLoad() {
 	// NOTE: Don't call updateTheme() here - it would override plot colors loaded from the project.
 	// Theme colors are only defaults for new plots. Loaded plots keep their saved colors.
 	d->updateShadowQuality();
+
+	// Apply axis ranges after series are added
+	auto axes = children<Axis3D>();
+	for (auto* axis : axes) {
+		if (!axis->autoRange()) {
+			if (axis->type() == Axis3D::X) {
+				m_scatter->axisX()->setAutoAdjustRange(false);
+				m_scatter->axisX()->setRange(axis->minRange(), axis->maxRange());
+			} else if (axis->type() == Axis3D::Y) {
+				m_scatter->axisZ()->setAutoAdjustRange(false);
+				m_scatter->axisZ()->setRange(axis->minRange(), axis->maxRange());
+			} else if (axis->type() == Axis3D::Z) {
+				m_scatter->axisY()->setAutoAdjustRange(false);
+				m_scatter->axisY()->setRange(axis->minRange(), axis->maxRange());
+			}
+		}
+	}
 }
 
 // ##############################################################################
@@ -438,7 +452,7 @@ bool Scatter3DScene::load(XmlStreamReader* reader, bool preview) {
 			str = attribs.value(QStringLiteral("path")).toString();
 			if (!str.isEmpty())
 				d->xColumnPath = str; // Assuming xColumnPath should be set here. Adapt as needed.
-		} else if (!preview && reader->name() == QLatin1String("axis3D")) {
+		} else if (!preview && reader->name() == QLatin1String("axis3d")) {
 			auto* axis = new Axis3D(QString(), Axis3D::X);
 			if (axis->load(reader, preview))
 				addChildFast(axis);

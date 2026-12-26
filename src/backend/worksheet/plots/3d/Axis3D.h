@@ -38,6 +38,8 @@ public:
 	void save(QXmlStreamWriter*) const override;
 	bool load(XmlStreamReader*, bool preview) override;
 
+	void applyProperties();
+
 	QValue3DAxis* m_axis;
 	typedef Axis3DPrivate Private;
 

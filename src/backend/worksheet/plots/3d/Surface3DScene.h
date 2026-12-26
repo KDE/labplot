@@ -20,7 +20,7 @@ class Surface3DScenePrivate;
 class Surface3DScene : public Base3DScene {
 	Q_OBJECT
 public:
-	Surface3DScene(const QString& name);
+	Surface3DScene(const QString& name, bool loading = false);
 	~Surface3DScene() override;
 	enum DataSource { DataSource_Spreadsheet = 0, DataSource_Matrix = 1, DataSource_Empty = 2 };
 	enum DrawMode { DrawWireframe = 1, DrawSurface = 2, DrawWireframeSurface = 3 };

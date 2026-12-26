@@ -19,7 +19,7 @@ class Bar3DScenePrivate;
 class Bar3DScene : public Base3DScene {
 	Q_OBJECT
 public:
-	explicit Bar3DScene(const QString& name);
+	explicit Bar3DScene(const QString& name, bool loading = false);
 	~Bar3DScene() override;
 
 	void save(QXmlStreamWriter*) const override;
