@@ -20,6 +20,7 @@
 #include "backend/core/datatypes/DateTime2StringFilter.h"
 #include "backend/core/datatypes/Double2StringFilter.h"
 #include "backend/core/datatypes/String2DateTimeFilter.h"
+#include "backend/gsl/ExpressionParser.h"
 #include "backend/lib/XmlStreamReader.h"
 #include "backend/lib/commandtemplates.h"
 #include "backend/lib/trace.h"
@@ -27,6 +28,8 @@
 #include "backend/worksheet/plots/cartesian/CartesianPlot.h"
 #include "backend/worksheet/plots/cartesian/Plot.h"
 #include "frontend/spreadsheet/SpreadsheetView.h"
+
+#include <limits>
 
 #include <QActionGroup>
 #include <QClipboard>
@@ -117,7 +120,7 @@ QMenu* Column::createContextMenu() {
 
 	auto* usedInActionGroup = new QActionGroup(this);
 	connect(usedInActionGroup, &QActionGroup::triggered, this, &Column::navigateTo);
-	connect(this, &AbstractColumn::maskingChanged, this, [=] {
+	connect(this, &AbstractColumn::maskingChanged, this, [=, this] {
 		d->invalidate();
 	});
 
@@ -302,7 +305,7 @@ void Column::pasteData() {
 #ifndef SDK
 	auto* spreadsheet = dynamic_cast<Spreadsheet*>(parentAspect());
 	if (spreadsheet)
-		static_cast<SpreadsheetView*>(spreadsheet->view())->pasteIntoSelection();
+		spreadsheet->view()->pasteIntoSelection();
 #endif
 }
 
@@ -513,10 +516,62 @@ bool Column::formulaAutoResize() const {
 }
 
 /**
- * \brief Sets the formula used to generate column values
+ * \brief Sets the formula used to generate column values with explicit variable mapping.
+ *
+ * Use this overload when you need full control over variable-to-column mapping,
+ * such as when referencing columns from different spreadsheets or when variable
+ * names in the formula don't match the actual column names.
+ *
+ * \param formula The formula expression (e.g., "x + y * 2")
+ * \param variableNames List of variable names used in the formula (e.g., ["x", "y"])
+ * \param columns List of Column pointers corresponding to each variable name
+ * \param autoUpdate If true, the formula recalculates when source columns change
+ * \param autoResize If true, the column resizes to match source column sizes
+ *
+ * \note Call updateFormula() after this to evaluate the formula.
+ * \sa setFormula(const QString&, bool, bool) for auto-discovery of columns
  */
 void Column::setFormula(const QString& formula, const QStringList& variableNames, const QVector<Column*>& columns, bool autoUpdate, bool autoResize) {
 	exec(new ColumnSetGlobalFormulaCmd(d, formula, variableNames, columns, autoUpdate, autoResize));
+}
+
+/**
+ * \brief Sets the formula with auto-discovery of variable columns from the parent spreadsheet.
+ *
+ * This convenience overload parses the formula to find variable names and automatically
+ * looks them up as columns in the parent spreadsheet. Use this for simple cases where
+ * variable names in the formula match column names in the same spreadsheet.
+ *
+ * \param formula The formula expression (e.g., "x + y * 2")
+ * \param autoUpdate If true, the formula recalculates when source columns change
+ * \param autoResize If true, the column resizes to match source column sizes
+ *
+ * \note Variables that don't match any column name are ignored.
+ * \note Call updateFormula() after this to evaluate the formula.
+ * \sa setFormula(const QString&, const QStringList&, const QVector<Column*>&, bool, bool) for explicit mapping
+ */
+void Column::setFormula(const QString& formula, bool autoUpdate, bool autoResize) {
+	auto* spreadsheet = parentAspect()->castTo<Spreadsheet>();
+	if (!spreadsheet) {
+		setFormula(formula, QStringList(), QVector<Column*>(), autoUpdate, autoResize);
+		return;
+	}
+
+	// Extract potential variable names from the formula
+	const QStringList parameters = ExpressionParser::getInstance()->getParameter(formula, QStringList());
+
+	// Match parameters to columns in the spreadsheet
+	QStringList variableNames;
+	QVector<Column*> columns;
+	for (const QString& param : parameters) {
+		Column* col = spreadsheet->column(param);
+		if (col && col != this) { // Don't reference self
+			variableNames << param;
+			columns << col;
+		}
+	}
+
+	setFormula(formula, variableNames, columns, autoUpdate, autoResize);
 }
 
 /**
@@ -1050,6 +1105,7 @@ QString Column::caption() const {
 	QString caption = AbstractAspect::caption();
 
 	caption += QLatin1String("<br>");
+	caption += QLatin1String("<br>") + i18n("Path: %1", path());
 	caption += QLatin1String("<br>") + i18n("Size: %1", rowCount());
 	// TODO: active this once we have a more efficient implementation of this function
 	// caption += QLatin1String("<br>") + i18n("Values: %1", col->availableRowCount());
@@ -1360,9 +1416,20 @@ void Column::save(QXmlStreamWriter* writer) const {
 		case ColumnMode::Day:
 		case ColumnMode::DateTime: {
 			// convert QDateTime values to milliseconds since epoch and serialize them using Base64 encoding
+			// Use std::numeric_limits<qint64>::min() as sentinel for invalid/empty DateTimes
 			QByteArray bytes;
 			for (int i = 0; i < rowCount(); ++i) {
-				qint64 msecs = dateTimeAt(i).toMSecsSinceEpoch();
+				auto dt = dateTimeAt(i);
+				qint64 msecs;
+				if (!dt.isValid()) {
+					msecs = std::numeric_limits<qint64>::min(); // Sentinel for empty cells
+				} else {
+					// If DateTime is not in UTC, convert it to UTC preserving the date/time values
+					// This ensures DateTimes created without explicit UTC timezone are treated consistently
+					if (dt.timeZone() != QTimeZone::UTC)
+						dt = QDateTime(dt.date(), dt.time(), QTimeZone::UTC);
+					msecs = dt.toMSecsSinceEpoch();
+				}
 				bytes.append(reinterpret_cast<const char*>(&msecs), sizeof(qint64));
 			}
 			writer->writeCharacters(QLatin1String(bytes.toBase64()));
@@ -1421,11 +1488,17 @@ public:
 		case AbstractColumn::ColumnMode::Day:
 		case AbstractColumn::ColumnMode::DateTime: {
 			// deserialize QDateTime values from milliseconds since epoch
+			// std::numeric_limits<qint64>::min() is sentinel for invalid/empty DateTimes
 			QVector<QDateTime> dateTimeVector;
 			for (int i = 0; i < bytes.size(); i += sizeof(qint64)) {
 				qint64 msecs;
 				memcpy(&msecs, bytes.data() + i, sizeof(qint64));
-				dateTimeVector.append(QDateTime::fromMSecsSinceEpoch(msecs));
+				if (msecs == std::numeric_limits<qint64>::min()) {
+					dateTimeVector.append(QDateTime()); // Invalid QDateTime for empty cells
+				} else {
+					// Interpret stored milliseconds since epoch as UTC to preserve original timezone
+					dateTimeVector.append(QDateTime::fromMSecsSinceEpoch(msecs, QTimeZone::UTC));
+				}
 			}
 			m_private->replaceDateTimes(-1, dateTimeVector);
 			break;

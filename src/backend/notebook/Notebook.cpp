@@ -22,6 +22,7 @@
 #include "frontend/notebook/NotebookView.h"
 #endif
 
+#include <cantor/cantorlibs_version.h>
 #include <cantor/panelplugin.h>
 #include <cantor/panelpluginhandler.h>
 #include <cantor/worksheetaccess.h>
@@ -31,11 +32,13 @@
 #include <KParts/ReadWritePart>
 #include <KPluginFactory>
 #include <KPluginMetaData>
-#include <kcoreaddons_version.h>
 
 #include <QAction>
+#include <QApplication>
 #include <QFileInfo>
 #include <QModelIndex>
+#include <QPalette>
+#include <QTimer>
 
 Notebook::Notebook(const QString& name, bool loading)
 	: AbstractPart(name, AspectType::Notebook)
@@ -94,6 +97,13 @@ bool Notebook::init(QByteArray* content) {
 
 		// default settings
 		const auto group = Settings::group(QStringLiteral("Settings_Notebook"));
+
+#if CANTOR_VERSION >= QT_VERSION_CHECK(26, 7, 70)
+		QTimer::singleShot(0, this, &Notebook::updateSettings);
+		const QString theme = group.readEntry(QLatin1String("Theme"), QString());
+		if (m_worksheetAccess && !theme.isEmpty())
+			m_worksheetAccess->setTheme(theme);
+#endif
 
 		// TODO: right now we don't have the direct accces to Cantor's worksheet and to all its public methods
 		// and we need to go through the actions provided in cantor_part.
@@ -272,6 +282,43 @@ QList<Cantor::PanelPlugin*> Notebook::getPlugins() {
 	return m_plugins;
 }
 
+void Notebook::updateSettings() {
+	const auto group = Settings::group(QStringLiteral("Settings_Notebook"));
+
+	if (m_part) {
+		auto* action = m_part->action(QStringLiteral("enable_highlighting"));
+		if (action)
+			action->setChecked(group.readEntry(QLatin1String("SyntaxHighlighting"), true));
+
+		action = m_part->action(QStringLiteral("enable_completion"));
+		if (action)
+			action->setChecked(group.readEntry(QLatin1String("SyntaxCompletion"), true));
+
+		action = m_part->action(QStringLiteral("enable_expression_numbers"));
+		if (action)
+			action->setChecked(group.readEntry(QLatin1String("LineNumbers"), false));
+
+		action = m_part->action(QStringLiteral("enable_typesetting"));
+		if (action)
+			action->setChecked(group.readEntry(QLatin1String("LatexTypesetting"), false));
+
+		action = m_part->action(QStringLiteral("enable_animations"));
+		if (action)
+			action->setChecked(group.readEntry(QLatin1String("Animations"), true));
+	}
+
+#if CANTOR_VERSION >= QT_VERSION_CHECK(26, 7, 70)
+	if (m_worksheetAccess) {
+		QString theme = group.readEntry(QLatin1String("Theme"), QString());
+		if (theme.isEmpty()) {
+			const bool isDarkMode = (QApplication::palette().color(QPalette::Base).lightness() < 128);
+			theme = isDarkMode ? QStringLiteral("Breeze Dark") : QStringLiteral("Breeze Light");
+		}
+		m_worksheetAccess->setTheme(theme);
+	}
+#endif
+}
+
 KParts::ReadWritePart* Notebook::part() {
 	return m_part;
 }
@@ -282,29 +329,29 @@ QIcon Notebook::icon() const {
 	return {};
 }
 
-QWidget* Notebook::view() const {
+QWidget* Notebook::createView() const {
 #ifndef SDK
-	if (!m_partView) {
-		m_view = new NotebookView(const_cast<Notebook*>(this));
-		m_view->setBaseSize(1500, 1500);
-		m_partView = m_view;
-		connect(this, &Notebook::viewAboutToBeDeleted, [this]() {
-			m_view = nullptr;
-		});
-		// 	connect(m_view, SIGNAL(statusInfo(QString)), this, SIGNAL(statusInfo(QString)));
+	auto* newView = new NotebookView(const_cast<Notebook*>(this));
+	newView->setBaseSize(1500, 1500);
+	// 	connect(newView, SIGNAL(statusInfo(QString)), this, SIGNAL(statusInfo(QString)));
 
-		// set the current path in the session to the path of the project file
-		if (m_session) {
-			const Project* project = const_cast<Notebook*>(this)->project();
-			const QString& fileName = project->fileName();
-			if (!fileName.isEmpty()) {
-				QFileInfo fi(fileName);
-				m_session->setWorksheetPath(fi.filePath());
-			}
+	// set the current path in the session to the path of the project file
+	if (m_session) {
+		const Project* project = const_cast<Notebook*>(this)->project();
+		const QString& fileName = project->fileName();
+		if (!fileName.isEmpty()) {
+			QFileInfo fi(fileName);
+			m_session->setWorksheetPath(fi.filePath());
 		}
 	}
+	return newView;
+#else
+	return nullptr;
 #endif
-	return m_partView;
+}
+
+NotebookView* Notebook::view() const {
+	return static_cast<NotebookView*>(AbstractPart::view());
 }
 
 //! Return a new context menu.
@@ -324,8 +371,8 @@ void Notebook::fillColumnContextMenu(QMenu* menu, Column* column) {
 
 void Notebook::fillColumnsContextMenu(QMenu* menu, const QVector<Column*>& columns) {
 #ifndef SDK
-	if (m_view)
-		m_view->fillColumnsContextMenu(menu, columns);
+	if (hasView())
+		view()->fillColumnsContextMenu(menu, columns);
 #else
 	Q_UNUSED(menu)
 	Q_UNUSED(columns)

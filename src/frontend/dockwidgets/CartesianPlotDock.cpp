@@ -29,7 +29,11 @@
 #include <KMessageBox>
 
 #include <QButtonGroup>
+#include <QBuffer>
 #include <QFileDialog>
+#include <QFileInfo>
+#include <QGraphicsItem>
+#include <QGraphicsScene>
 #include <QIntValidator>
 #include <QPainter>
 #include <QRadioButton>
@@ -443,7 +447,6 @@ void CartesianPlotDock::setPlots(QList<CartesianPlot*> list) {
 	connect(m_plot, &CartesianPlot::minChanged, this, &CartesianPlotDock::plotMinChanged);
 	connect(m_plot, &CartesianPlot::maxChanged, this, &CartesianPlotDock::plotMaxChanged);
 	connect(m_plot, &CartesianPlot::rangeChanged, this, &CartesianPlotDock::plotRangeChanged);
-	connect(m_plot, &CartesianPlot::scaleChanged, this, &CartesianPlotDock::plotScaleChanged);
 	connect(m_plot, &CartesianPlot::rangeFormatChanged, this, &CartesianPlotDock::plotRangeFormatChanged);
 
 	// range breaks
@@ -928,6 +931,8 @@ void CartesianPlotDock::retranslateUi() {
 	ui.cbPlotColorMode->clear();
 	ui.cbPlotColorMode->addItem(i18n("Theme"));
 	ui.cbPlotColorMode->addItem(i18n("Color Map"));
+
+	borderLineWidget->retranslateUi();
 
 	// tooltip texts
 	QString msg = i18n(
@@ -1717,11 +1722,17 @@ void CartesianPlotDock::stackYOffsetChanged() {
 void CartesianPlotDock::exportPlotTemplate() {
 	KConfig config;
 	KConfigGroup group = config.group(QStringLiteral("PlotTemplate"));
-	const QString dir = group.readEntry(QStringLiteral("ExportPath"), PlotTemplateDialog::defaultTemplateInstallPath());
+	const QString dir = group.readEntry(QStringLiteral("TemplatePath"), PlotTemplateDialog::defaultTemplateInstallPath());
 	QString path = QFileDialog::getSaveFileName(nullptr,
 												i18nc("@title:window", "Choose Template Save File"),
 												dir,
 												i18n("Labplot Plot Templates (*%1)", PlotTemplateDialog::format));
+
+	if (path.isEmpty())
+		return;
+
+	// save the directory for next time
+	group.writeEntry(QStringLiteral("TemplatePath"), QFileInfo(path).absolutePath());
 
 	if (path.split(PlotTemplateDialog::format).count() < 2)
 		path.append(PlotTemplateDialog::format); // Sometimes the format is not added to the file. Don't know why
@@ -1736,6 +1747,34 @@ void CartesianPlotDock::exportPlotTemplate() {
 	writer.writeDTD(QStringLiteral("<!DOCTYPE LabPlotXML>"));
 	writer.writeStartElement(QStringLiteral("PlotTemplate"));
 	writer.writeAttribute(QStringLiteral("xmlVersion"), QString::number(Project::currentBuildXmlVersion()));
+
+	// save the preview as PNG thumbnail
+	const auto* item = m_plot->graphicsItem();
+	const QRectF sceneRect = item->mapRectToScene(item->boundingRect());
+
+	// render at 150 DPI - compromise between the good quality of the preview and for good quality but small file size
+	const double dpi = 150.0;
+	const int w = qRound(Worksheet::convertFromSceneUnits(sceneRect.width(), Worksheet::Unit::Inch) * dpi);
+	const int h = qRound(Worksheet::convertFromSceneUnits(sceneRect.height(), Worksheet::Unit::Inch) * dpi);
+
+	QImage image(w, h, QImage::Format_ARGB32_Premultiplied);
+	image.fill(Qt::white);
+
+	QPainter painter(&image);
+	painter.setRenderHint(QPainter::Antialiasing);
+	m_plot->setPrinting(true);
+	item->scene()->render(&painter, QRectF(0, 0, w, h), sceneRect);
+	m_plot->setPrinting(false);
+	painter.end();
+
+	QByteArray ba;
+	QBuffer buffer(&ba);
+	buffer.open(QIODevice::WriteOnly);
+	image.save(&buffer, "PNG");
+	buffer.close();
+
+	writer.writeAttribute(QStringLiteral("thumbnail"), QString::fromLatin1(ba.toBase64().data()));
+
 	m_plot->save(&writer);
 	writer.writeEndElement();
 	writer.writeEndDocument();
@@ -1805,6 +1844,7 @@ void CartesianPlotDock::plotRangeChanged(const Dimension dim, int rangeIndex, Ra
 	// The ranges can change on multiple ways
 	// - setting autoscale
 	// - setting min/max
+	// - changing the scale
 	// - but also when changing datarange type or the datarange points.
 	// If the datarange type/points changes, CONDITIONAL_LOCK_RETURN locks already and then the ranges would not update.
 	// To update also in those cases the cells will be updated all the time regardless of the m_initializing member state
@@ -1813,6 +1853,7 @@ void CartesianPlotDock::plotRangeChanged(const Dimension dim, int rangeIndex, Ra
 		CELLWIDGET(dim, rangeIndex, TwRangesColumn::Min, UTCDateTimeEdit, setMSecsSinceEpochUTC(range.start()));
 		CELLWIDGET(dim, rangeIndex, TwRangesColumn::Max, NumberSpinBox, setValue(range.end()));
 		CELLWIDGET(dim, rangeIndex, TwRangesColumn::Max, UTCDateTimeEdit, setMSecsSinceEpochUTC(range.end()));
+		CELLWIDGET(dim, rangeIndex, TwRangesColumn::Scale, QComboBox, setCurrentIndex(static_cast<int>(range.scale())));
 	} else {
 		// Must be copied, because the Lock would otherwise be in it's own space and therefore it would not make any sense
 		CONDITIONAL_LOCK_RETURN;
@@ -1820,14 +1861,9 @@ void CartesianPlotDock::plotRangeChanged(const Dimension dim, int rangeIndex, Ra
 		CELLWIDGET(dim, rangeIndex, TwRangesColumn::Min, UTCDateTimeEdit, setMSecsSinceEpochUTC(range.start()));
 		CELLWIDGET(dim, rangeIndex, TwRangesColumn::Max, NumberSpinBox, setValue(range.end()));
 		CELLWIDGET(dim, rangeIndex, TwRangesColumn::Max, UTCDateTimeEdit, setMSecsSinceEpochUTC(range.end()));
+		CELLWIDGET(dim, rangeIndex, TwRangesColumn::Scale, QComboBox, setCurrentIndex(static_cast<int>(range.scale())));
 	}
 	updatePlotRangeListValues(dim, rangeIndex);
-}
-
-void CartesianPlotDock::plotScaleChanged(const Dimension dim, int rangeIndex, RangeT::Scale scale) {
-	DEBUG(Q_FUNC_INFO << ", scale = " << ENUM_TO_STRING(RangeT, Scale, scale))
-	CONDITIONAL_LOCK_RETURN;
-	CELLWIDGET(dim, rangeIndex, TwRangesColumn::Scale, QComboBox, setCurrentIndex(static_cast<int>(scale)));
 }
 
 void CartesianPlotDock::plotRangeFormatChanged(const Dimension dim, int rangeIndex, RangeT::Format format) {

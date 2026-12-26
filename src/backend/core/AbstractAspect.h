@@ -64,6 +64,8 @@ enum class AspectType : quint64 {
 	QQPlot,
 	KDEPlot,
 
+	Heatmap,
+
 	// continuous improvement plots
 	ProcessBehaviorChart,
 	RunChart,
@@ -84,6 +86,7 @@ enum class AspectType : quint64 {
 	XYLineSimplificationCurve,
 	XYDifferentiationCurve,
 	XYFitCurve,
+	XYPiecewiseLinearFitCurve,
 	XYFourierFilterCurve,
 	XYFourierTransformCurve,
 	XYInterpolationCurve,
@@ -213,6 +216,8 @@ public:
 			return std::string_view("XYBaselineCorrectionCurve");
 		case AspectType::XYFitCurve:
 			return std::string_view("XYFitCurve");
+		case AspectType::XYPiecewiseLinearFitCurve:
+			return std::string_view("XYPiecewiseLinearFitCurve");
 		case AspectType::XYFourierFilterCurve:
 			return std::string_view("XYFourierFilterCurve");
 		case AspectType::XYFourierTransformCurve:
@@ -233,6 +238,8 @@ public:
 			return std::string_view("QQPlot");
 		case AspectType::KDEPlot:
 			return std::string_view("KDEPlot");
+		case AspectType::Heatmap:
+			return std::string_view("Heatmap");
 		case AspectType::LollipopPlot:
 			return std::string_view("LollipopPlot");
 		case AspectType::ParetoChart:

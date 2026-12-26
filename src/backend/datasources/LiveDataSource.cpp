@@ -82,13 +82,10 @@ LiveDataSource::~LiveDataSource() {
 	delete m_device;
 }
 
-QWidget* LiveDataSource::view() const {
-	if (!m_partView) {
-		m_view = new SpreadsheetView(const_cast<LiveDataSource*>(this), true);
-		m_view->setSuppressResizeHeader(true);
-		m_partView = m_view;
-	}
-	return m_partView;
+QWidget* LiveDataSource::createView() const {
+	auto* newView = new SpreadsheetView(const_cast<LiveDataSource*>(this), true);
+	newView->setSuppressResizeHeader(true);
+	return newView;
 }
 
 /*!
@@ -444,6 +441,9 @@ QIcon LiveDataSource::icon() const {
 	case AbstractFileFilter::FileType::NETCDF:
 	case AbstractFileFilter::FileType::VECTOR_BLF:
 	case AbstractFileFilter::FileType::MCAP:
+	case AbstractFileFilter::FileType::Parquet:
+	case AbstractFileFilter::FileType::ArrowIPC:
+	case AbstractFileFilter::FileType::ORC:
 		break;
 	}
 
@@ -617,6 +617,9 @@ void LiveDataSource::read() {
 		case AbstractFileFilter::FileType::READSTAT:
 		case AbstractFileFilter::FileType::MATIO:
 		case AbstractFileFilter::FileType::MCAP:
+		case AbstractFileFilter::FileType::Parquet:
+		case AbstractFileFilter::FileType::ArrowIPC:
+		case AbstractFileFilter::FileType::ORC:
 			break;
 		}
 		break;

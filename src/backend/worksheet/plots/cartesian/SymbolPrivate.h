@@ -30,6 +30,7 @@ public:
 	qreal opacity{1.0};
 	qreal rotationAngle{0.0};
 	qreal size{1.0};
+	bool clip{false};
 
 	Symbol* const q{nullptr};
 };

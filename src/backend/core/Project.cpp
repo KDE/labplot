@@ -16,6 +16,7 @@
 #include "backend/lib/UndoStack.h"
 #include "backend/lib/XmlStreamReader.h"
 #include "backend/lib/commandtemplates.h"
+#include "backend/matrix/Matrix.h"
 #include "backend/spreadsheet/Spreadsheet.h"
 #ifndef SDK
 #include "backend/statistics/HypothesisTest.h"
@@ -23,6 +24,8 @@
 #include "backend/timeseriesanalysis/SeasonalDecomposition.h"
 #include "backend/worksheet/InfoElement.h"
 #include "backend/worksheet/Worksheet.h"
+#include "backend/worksheet/plots/cartesian/ErrorBar.h"
+#include "backend/worksheet/plots/cartesian/Heatmap.h"
 #include "backend/worksheet/plots/cartesian/Value.h"
 #include "backend/worksheet/plots/cartesian/plots.h"
 #ifdef HAVE_LIBORIGIN
@@ -42,7 +45,6 @@
 #include <KConfigGroup>
 #include <KLocalizedString>
 #include <KMessageBox>
-#include <kwidgetsaddons_version.h>
 
 #include <QBuffer>
 #include <QDateTime>
@@ -67,7 +69,7 @@ namespace {
 // the project version will be compared with this.
 // if you make any incompatible changes to the xmlfile
 // or the function in labplot, increase this number.
-int buildXmlVersion = 21;
+int buildXmlVersion = 22;
 }
 
 /**
@@ -443,6 +445,11 @@ bool Project::isSupportedProject(const QString& fileName) {
 		QFileInfo fi(fileName);
 		open = (fi.completeSuffix() == QLatin1String("cws")) || (fi.completeSuffix() == QLatin1String("ipynb"));
 	}
+#endif
+
+#ifdef HAVE_SCRIPTING
+	if (!open)
+		open = fileName.endsWith(QLatin1String(".py"), Qt::CaseInsensitive);
 #endif
 
 	return open;
@@ -960,6 +967,7 @@ void Project::restorePointers(AbstractAspect* aspect) {
 	const auto& columns = project->children<Column>(ChildIndexFlag::Recursive);
 	const auto& histogramsAll = project->children<Histogram>(ChildIndexFlag::Recursive); // needed for fit curves only.
 	const auto& curvesAll = project->children<XYCurve>(ChildIndexFlag::Recursive);
+	const auto& matrices = aspect->project()->children<Matrix>(ChildIndexFlag::Recursive);
 
 	// assign to all markers the curves they need
 	QVector<InfoElement*> elements;
@@ -979,6 +987,22 @@ void Project::restorePointers(AbstractAspect* aspect) {
 		const auto& path = column->path();
 		for (auto* aspect : aaaa) {
 			aspect->handleAspectUpdated(path, column);
+		}
+	}
+
+	for (auto* matrix : matrices) {
+		const auto& path = matrix->path();
+		for (auto* aspect : aaaa) {
+			aspect->handleAspectUpdated(path, matrix);
+		}
+	}
+
+	// needed for the color bars of the axes
+	const auto& heatmaps = project->children<Heatmap>(ChildIndexFlag::Recursive);
+	for (auto* heatmap : heatmaps) {
+		const auto& path = heatmap->path();
+		for (auto* aspect : aaaa) {
+			aspect->handleAspectUpdated(path, heatmap);
 		}
 	}
 

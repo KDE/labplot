@@ -4,7 +4,7 @@
 	Description          : definition of functions
 	--------------------------------------------------------------------
 	SPDX-FileCopyrightText: 2014 Alexander Semke <alexander.semke@web.de>
-	SPDX-FileCopyrightText: 2014-2024 Stefan Gerlach <stefan.gerlach@uni.kn>
+	SPDX-FileCopyrightText: 2014-2026 Stefan Gerlach <stefan.gerlach@uni.kn>
 	SPDX-License-Identifier: GPL-2.0-or-later
 */
 
@@ -76,6 +76,7 @@ enum class FunctionGroups : int {
 	StandardMathematicalFunctions,
 	ComparisonFunctions,
 	LogicalFunctions,
+	DatetimeFunctions,
 	ColumnStatistics,
 	MovingStatistics,
 	AiryFunctionsAndDerivatives,
@@ -189,14 +190,50 @@ extern const char* specialfun_sma;
 extern const char* specialfun_smr;
 extern const char* specialfun_psample;
 extern const char* specialfun_rsample;
+extern const char* specialfun_unwrap;
+extern const char* specialfun_unwrap_period;
+extern const char* specialfun_diff;
+extern const char* specialfun_cumsum;
+extern const char* specialfun_cumprod;
+extern const char* specialfun_lag;
+extern const char* specialfun_lead;
 
 double andFunction(const double v1, const double v2);
 double orFunction(const double v1, const double v2);
 double notFunction(const double v);
+double todayFunction();
+double nowFunction();
+double dateFunction(const double year, const double month, const double day);
+double datedifFunction(const double start_date, const double end_date, const double unit);
+double eomonthFunction(const double start_date, const double months);
+double weekdayFunction(const double date);
+double networkdaysFunction(const double start_date, const double end_date);
+double yearFunction(const double date);
+double monthFunction(const double date);
+double dayFunction(const double date);
+double weeknumFunction(const double date);
+double hourFunction(const double dateTime);
+double minuteFunction(const double dateTime);
+double secondFunction(const double dateTime);
+double timeFunction(const double hour, const double minute, const double second);
 double greaterThan(const double v1, const double v2);
 double greaterEqualThan(const double v1, const double v2);
 double lessThan(const double v1, const double v2);
 double lessEqualThan(const double v1, const double v2);
+
+// NumPy-like utility functions
+double deg2rad(double degrees);
+double rad2deg(double radians);
+double clipFunction(double value, double min, double max);
+double floorFunction(double x);
+double exp2Function(double x);
+double fmodFunction(double x, double y);
+double remainderFunction(double x, double y);
+double squareFunction(double x);
+double reciprocalFunction(double x);
+double heavisideFunction(double x, double h0);
+double gcdFunction(double a, double b);
+double lcmFunction(double a, double b);
 
 } // namespace Parsing
 

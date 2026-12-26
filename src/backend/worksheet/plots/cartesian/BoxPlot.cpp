@@ -509,7 +509,7 @@ QColor BoxPlot::colorAt(int index) const {
 		return background->firstColor();
 	else {
 		const auto* borderLine = d->borderLines.at(index);
-		if (borderLine->style() != Qt::PenStyle::NoPen)
+		if (borderLine->style() != Line::Style::NoPen)
 			return borderLine->pen().color();
 		else
 			return QColor();
@@ -669,7 +669,7 @@ Background* BoxPlotPrivate::addBackground(const KConfigGroup& group) {
 	if (!q->isLoading())
 		background->init(group);
 
-	q->connect(background, &Background::updateRequested, [=] {
+	q->connect(background, &Background::updateRequested, [=, this] {
 		updatePixmap();
 		// TODO: Q_EMIT q->updateLegendRequested();
 	});
@@ -687,12 +687,12 @@ Line* BoxPlotPrivate::addBorderLine(const KConfigGroup& group) {
 	if (!q->isLoading())
 		line->init(group);
 
-	q->connect(line, &Line::updatePixmapRequested, [=] {
+	q->connect(line, &Line::updatePixmapRequested, [=, this] {
 		updatePixmap();
 		// Q_EMIT q->updateLegendRequested();
 	});
 
-	q->connect(line, &Line::updateRequested, [=] {
+	q->connect(line, &Line::updateRequested, [=, this] {
 		recalcShapeAndBoundingRect();
 		// Q_EMIT q->updateLegendRequested();
 	});
@@ -710,12 +710,12 @@ Line* BoxPlotPrivate::addMedianLine(const KConfigGroup& group) {
 	if (!q->isLoading())
 		line->init(group);
 
-	q->connect(line, &Line::updatePixmapRequested, [=] {
+	q->connect(line, &Line::updatePixmapRequested, [=, this] {
 		updatePixmap();
 		// Q_EMIT q->updateLegendRequested();
 	});
 
-	q->connect(line, &Line::updateRequested, [=] {
+	q->connect(line, &Line::updateRequested, [=, this] {
 		recalcShapeAndBoundingRect();
 		// Q_EMIT q->updateLegendRequested();
 	});
@@ -1148,6 +1148,13 @@ void BoxPlotPrivate::verticalBoxPlot(int index) {
 	} else {
 		auto* column = static_cast<const Column*>(dataColumnsOrdered.at(index));
 		const auto& statistics = column->statistics();
+
+		// the common formula for notch is notch = 1.7 * 1.25 * IQR / 1.35 / sqrt(n) where
+		// 1.7 comes from the asymptotic 95% confidence interval for the median: ±1.7 * σ / sqrt(n) (approximation using normal distribution, where 1.7 ≈ 1.57
+		// × 1.07 adjustment) 1.25 is the relationship between IQR and standard deviation for a normal distribution: σ ≈ IQR / 1.35, so 1.25 × IQR / 1.35 ≈
+		// 0.926 × IQR ≈ σ 1.35 converts IQR to σ (for normal data: IQR = 1.35 × σ) Combined: 1.7 × 1.25 / 1.35 ≈ 1.57 This gives the McGill/Tukey/Larsen notch:
+		// if two boxes' notches don't overlap, their medians differ at roughly the 95% confidence level.
+		// The exact formula is often cited as ±1.58 × IQR / sqrt(n).
 		const double notch = 1.7 * 1.25 * statistics.iqr / 1.35 / std::sqrt(statistics.size);
 		const double notchMax = median + notch;
 		const double notchMin = median - notch;
@@ -2027,10 +2034,10 @@ void BoxPlot::loadThemeConfig(const KConfig& config) {
 			background->setEnabled(false);
 
 		for (auto* line : d->borderLines)
-			line->setStyle(Qt::NoPen);
+			line->setStyle(Line::Style::NoPen);
 
 		for (auto* line : d->medianLines)
-			line->setStyle(Qt::NoPen);
+			line->setStyle(Line::Style::NoPen);
 
 		d->symbolMean->setStyle(Symbol::Style::NoSymbols);
 		d->symbolMedian->setStyle(Symbol::Style::Circle);

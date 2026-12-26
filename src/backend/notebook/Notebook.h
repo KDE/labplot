@@ -38,7 +38,7 @@ public:
 	bool init(QByteArray* content = nullptr);
 	const QString& error() const;
 
-	QWidget* view() const override;
+	NotebookView* view() const;
 	QMenu* createContextMenu() override;
 	void fillColumnContextMenu(QMenu*, Column*);
 	void fillColumnsContextMenu(QMenu*, const QVector<Column*>&);
@@ -58,8 +58,11 @@ public:
 	KParts::ReadWritePart* part();
 	QList<Cantor::PanelPlugin*> getPlugins();
 
+public Q_SLOTS:
+	void updateSettings();
+
 private:
-	mutable NotebookView* m_view{nullptr};
+	QWidget* createView() const override;
 	QString m_backendName;
 	QString m_error;
 #ifdef HAVE_CANTOR_LIBS

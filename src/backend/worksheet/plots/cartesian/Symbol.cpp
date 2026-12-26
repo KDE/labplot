@@ -123,6 +123,7 @@ void Symbol::init(const KConfigGroup& group) {
 	d->size = group.readEntry("SymbolSize", defaultSize);
 	d->rotationAngle = group.readEntry("SymbolRotation", 0.0);
 	d->opacity = group.readEntry("SymbolOpacity", 1.0);
+	d->clip = group.readEntry("SymbolClip", false);
 	d->brush.setStyle((Qt::BrushStyle)group.readEntry("SymbolFillingStyle", (int)Qt::SolidPattern));
 	d->brush.setColor(group.readEntry("SymbolFillingColor", QColor(Qt::red)));
 	d->pen.setStyle((Qt::PenStyle)group.readEntry("SymbolBorderStyle", (int)Qt::SolidLine));
@@ -137,6 +138,7 @@ BASIC_SHARED_D_READER_IMPL(Symbol, Symbol::Style, style, style)
 BASIC_SHARED_D_READER_IMPL(Symbol, qreal, opacity, opacity)
 BASIC_SHARED_D_READER_IMPL(Symbol, qreal, rotationAngle, rotationAngle)
 BASIC_SHARED_D_READER_IMPL(Symbol, qreal, size, size)
+BASIC_SHARED_D_READER_IMPL(Symbol, bool, clip, clip)
 BASIC_SHARED_D_READER_IMPL(Symbol, QBrush, brush, brush)
 BASIC_SHARED_D_READER_IMPL(Symbol, QPen, pen, pen)
 
@@ -192,6 +194,13 @@ void Symbol::setOpacity(qreal opacity) {
 		exec(new SymbolSetOpacityCmd(d, opacity, ki18n("%1: set symbols opacity")));
 }
 
+STD_SETTER_CMD_IMPL_F_S(Symbol, SetClip, bool, clip, updatePixmap)
+void Symbol::setClip(bool clip) {
+	Q_D(Symbol);
+	if (clip != d->clip)
+		exec(new SymbolSetClipCmd(d, clip, ki18n("%1: set symbol clipping")));
+}
+
 // ##############################################################################
 // ####################### Private implementation ###############################
 // ##############################################################################
@@ -235,6 +244,7 @@ void Symbol::save(QXmlStreamWriter* writer) const {
 	writer->writeAttribute(QStringLiteral("opacity"), QString::number(d->opacity));
 	writer->writeAttribute(QStringLiteral("rotation"), QString::number(d->rotationAngle));
 	writer->writeAttribute(QStringLiteral("size"), QString::number(d->size));
+	writer->writeAttribute(QStringLiteral("clip"), QString::number(d->clip));
 	WRITE_QBRUSH(d->brush);
 	WRITE_QPEN(d->pen);
 	writer->writeEndElement(); // close "Symbol" section
@@ -252,6 +262,7 @@ bool Symbol::load(XmlStreamReader* reader, bool preview) {
 	READ_DOUBLE_VALUE("opacity", opacity);
 	READ_DOUBLE_VALUE("rotation", rotationAngle);
 	READ_DOUBLE_VALUE("size", size);
+	READ_INT_VALUE("clip", clip, bool);
 	READ_QBRUSH(d->brush);
 	READ_QPEN(d->pen);
 

@@ -161,7 +161,7 @@ void TextLabel::init() {
 	connect(d->borderLine, &Line::updatePixmapRequested, [=] {
 		d->update();
 	});
-	connect(d->borderLine, &Line::updateRequested, [=] {
+	connect(d->borderLine, &Line::updateRequested, [=, this] {
 		d->recalcShapeAndBoundingRect();
 		Q_EMIT changed();
 	});
@@ -418,9 +418,37 @@ void TextLabel::setBorderShape(TextLabel::BorderShape shape) {
 
 // misc
 
-QRectF TextLabel::size() {
-	Q_D(TextLabel);
+QRectF TextLabel::size() const {
+	Q_D(const TextLabel);
 	return d->size();
+}
+
+void TextLabel::render(QPainter* painter, const QPointF& pos) const {
+	Q_D(const TextLabel);
+	if (d->textWrapper.text.isEmpty())
+		return;
+
+	painter->save();
+	painter->translate(pos);
+
+	if (d->textWrapper.mode == TextLabel::Mode::LaTeX) {
+		if (!d->teXImage.isNull()) {
+			painter->setRenderHint(QPainter::SmoothPixmapTransform);
+			const auto imageDpr = (d->teXImage.devicePixelRatio() > 0.0) ? d->teXImage.devicePixelRatio() : 1.0;
+			const auto effectiveZoom = (d->zoomFactor > 0.0) ? d->zoomFactor : 1.0;
+			qreal w = (d->teXImage.width() / imageDpr) * d->teXImageScaleFactor / effectiveZoom;
+			qreal h = (d->teXImage.height() / imageDpr) * d->teXImageScaleFactor / effectiveZoom;
+			painter->drawImage(QRectF(0, 0, w, h), d->teXImage);
+		}
+	} else {
+		if (d->m_textItem && d->m_textItem->document()) {
+			qreal s = d->m_textItem->scale();
+			painter->scale(s, s);
+			d->m_textItem->document()->drawContents(painter);
+		}
+	}
+
+	painter->restore();
 }
 
 QPointF TextLabel::findNearestGluePoint(QPointF scenePoint) {
@@ -470,12 +498,15 @@ TextLabelPrivate::TextLabelPrivate(TextLabel* owner)
  * \brief TextLabelPrivate::size
  * \return Size and position of the TextLabel in scene coords
  */
-QRectF TextLabelPrivate::size() {
+QRectF TextLabelPrivate::size() const {
 	double w, h;
 	if (textWrapper.mode == TextLabel::Mode::LaTeX) {
 		// image size is in pixel, convert to scene units
-		w = teXImage.width() * teXImageScaleFactor;
-		h = teXImage.height() * teXImageScaleFactor;
+		const qreal imageDpr = (teXImage.devicePixelRatio() > 0.0) ? teXImage.devicePixelRatio() : 1.0;
+		const qreal effectiveZoom = (zoomFactor > 0.0) ? zoomFactor : 1.0;
+
+		w = (teXImage.width() / imageDpr) * teXImageScaleFactor / effectiveZoom;
+		h = (teXImage.height() / imageDpr) * teXImageScaleFactor / effectiveZoom;
 	} else {
 		// size is in points, convert to scene units
 		//  TODO: the shift and scaling is just a workaround to avoid the big bounding box
@@ -697,8 +728,11 @@ void TextLabelPrivate::updateBoundingRect() {
 		// image size is in pixel, convert to scene units.
 		// the image is scaled so we have a good image quality when the worksheet was zoomed,
 		// for the bounding rect we need to scale back since it's scaled again in paint() when drawing the rect
-		w = teXImage.width() * teXImageScaleFactor / zoomFactor;
-		h = teXImage.height() * teXImageScaleFactor / zoomFactor;
+		const qreal imageDpr = (teXImage.devicePixelRatio() > 0.0) ? teXImage.devicePixelRatio() : 1.0;
+		const qreal effectiveZoom = (zoomFactor > 0.0) ? zoomFactor : 1.0;
+
+		w = (teXImage.width() / imageDpr) * teXImageScaleFactor / effectiveZoom;
+		h = (teXImage.height() / imageDpr) * teXImageScaleFactor / effectiveZoom;
 	} else {
 		// size is in points, convert to scene units
 		// QDEBUG(" BOUNDING RECT = " << m_textItem->scaledBoundingRect())

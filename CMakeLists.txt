@@ -1,7 +1,10 @@
+# SPDX-FileCopyrightText: 2026 LabPlot Team
+# SPDX-License-Identifier: BSD-2-Clause
+
 # see https://community.kde.org/Policies/CMake_Coding_Style
 cmake_minimum_required(VERSION 3.17.0)
-project(labplot VERSION 2.12.80 LANGUAGES CXX C)
-set(YEAR 2025)
+project(labplot VERSION 3.0.80 LANGUAGES CXX C)
+set(YEAR 2026)
 
 # Use ccache if available to speed up incremental builds by caching compiled objects
 find_program(CCACHE_PROGRAM ccache)
@@ -14,7 +17,7 @@ endif()
 set(CMAKE_C_STANDARD 99)
 set(CMAKE_C_STANDARD_REQUIRED ON)
 set(CMAKE_C_EXTENSIONS OFF)
-set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
@@ -28,7 +31,15 @@ set(KF_MIN_VERSION "6.5.0")
 
 set(APPLE_SUPPRESS_X11_WARNING ON)
 
-find_package(ECM ${KF_MIN_VERSION} REQUIRED NO_MODULE)
+include(FeatureSummary)
+find_package(ECM ${KF_MIN_VERSION} NO_MODULE)
+set_package_properties(ECM PROPERTIES
+    TYPE REQUIRED
+    DESCRIPTION "Extra CMake Modules."
+    URL "https://commits.kde.org/extra-cmake-modules"
+)
+feature_summary(WHAT REQUIRED_PACKAGES_NOT_FOUND FATAL_ON_MISSING_REQUIRED_PACKAGES)
+
 set(CMAKE_MODULE_PATH ${CMAKE_CURRENT_SOURCE_DIR}/cmake/ ${ECM_MODULE_PATH})
 # used by modern fnd_package (<Pkg>Config.cmake)
 #set(CMAKE_PREFIX_PATH ${CMAKE_MODULE_PATH})
@@ -76,34 +87,33 @@ find_package(KF${KF_MAJOR_VERSION} ${KF_MIN_VERSION} REQUIRED COMPONENTS
     Crash
     I18n
     IconThemes
-    KIO
     TextWidgets
     WidgetsAddons
     XmlGui
-    NewStuffCore
-    NewStuff
+    # NewStuffCore
+    # NewStuff
+    TextEditor
+    SyntaxHighlighting
 OPTIONAL_COMPONENTS
     DocTools
-    Service
-    Parts
     Purpose
-    SyntaxHighlighting
 )
 
 # TODO: make NewStuff optional?
-if(KF${KF_MAJOR_VERSION}NewStuff_FOUND)
-    add_definitions(-DHAVE_KF_NEW_STUFF)
-else()
-    message(STATUS "KF NewStuff not found")
-endif()
+# if(KF${KF_MAJOR_VERSION}NewStuff_FOUND)
+#    add_definitions(-DHAVE_KF_NEW_STUFF)
+#else()
+#    message(STATUS "KF NewStuff not found")
+#endif()
+
 # TODO: service not used?
-if(NOT KF${KF_MAJOR_VERSION}Service_FOUND)
-    message(STATUS "KF Service not found")
-endif()
+# if(NOT KF${KF_MAJOR_VERSION}Service_FOUND)
+#    message(STATUS "KF Service not found")
+# endif()
 # TODO: parts not used?
-if(NOT KF${KF_MAJOR_VERSION}Parts_FOUND)
-    message(STATUS "KF Parts not found")
-endif()
+# if(NOT KF${KF_MAJOR_VERSION}Parts_FOUND)
+#    message(STATUS "KF Parts not found")
+# endif()
 
 if(KF${KF_MAJOR_VERSION}Purpose_FOUND)
     add_definitions(-DHAVE_PURPOSE)
@@ -128,6 +138,7 @@ find_package(BISON REQUIRED)
 ### compiler flags ######################################
 if(CMAKE_BUILD_TYPE STREQUAL "debug")
     option (ENABLE_COMPILER_OPTIMIZATION "Optimization: -OX" OFF)
+    option (CUSTOM_DATA_DIR "Use custom data dir folder for example and colormaps" ON)
 else ()
     option (ENABLE_COMPILER_OPTIMIZATION "Optimization: -OX" ON)
 endif()
@@ -136,15 +147,19 @@ if(${ENABLE_COMPILER_OPTIMIZATION})
 else()
     set(COMPILER_OPTIMIZATION_FLAG "-O0")
 endif()
+if(${CUSTOM_DATA_DIR})
+  add_definitions(-DCOLOR_MAP_PATH=\"${CMAKE_CURRENT_SOURCE_DIR}/data/colormaps\")
+  add_definitions(-DEXAMPLES_PATH=\"${CMAKE_CURRENT_SOURCE_DIR}/data/examples\")
+endif()
 set (GENERIC_FLAGS "-Wall -Wextra -Wundef -Wpointer-arith -Wunreachable-code -Wunused -Wdeprecated-declarations -Wshadow -fno-omit-frame-pointer -fstack-protector-strong")
 #set (GENERIC_GNU_FLAGS "${COMPILER_OPTIMIZATION_FLAG} -Wcast-align -Wswitch-enum -fvisibility=default -pedantic")
 set (GENERIC_GNU_FLAGS "${COMPILER_OPTIMIZATION_FLAG} -Wcast-align -Wswitch-enum -fvisibility=default -pedantic -ffunction-sections -fdata-sections -pipe")
-if(NOT APPLE)
+if(UNIX AND NOT APPLE)
     set (GENERIC_GNU_LINK_FLAGS "-Wl,--gc-sections -Wl,--as-needed -Wl,--no-undefined")
 endif()
 set (GENERIC_C_FLAGS "${GENERIC_FLAGS} -fno-exceptions")
 # liborigin needs exceptions
-set (GENERIC_CXX_FLAGS "${GENERIC_FLAGS} -fexceptions -std=c++17")
+set (GENERIC_CXX_FLAGS "${GENERIC_FLAGS} -fexceptions")
 
 if("${CMAKE_C_COMPILER_ID}" MATCHES "GNU")
     message(STATUS "GNU C compiler ${CMAKE_C_COMPILER_VERSION} detected, adding compile flags")
@@ -320,6 +335,7 @@ option(ENABLE_XLSX "Build with XLSX (Excel) support" ON)
 option(ENABLE_MCAP "Build with MCAP support" ON)
 option(ENABLE_ORCUS "Build with Orcus support" ON)
 option(ENABLE_VECTOR_BLF "Build with Vector BLF file format support" ON)
+option(ENABLE_PARQUET "Build with Apache Parquet/Arrow IPC/ORC support" ON)
 option(ENABLE_EIGEN3 "Build with Eigen3 support" ON)
 if(APPLE)
     # touch bar is Qt5 only
@@ -334,17 +350,14 @@ option(ENABLE_TESTS "Build with tests" ON)
 option(ENABLE_SDK "Build with SDK support" ON)
 option(ENABLE_SDK_EXAMPLES "Build SDK examples" OFF)
 if(ENABLE_SDK)
-if(WIN32 OR APPLE)
-option(ENABLE_PYTHON_SDK "Build with Python SDK support" OFF)
-else()
 option(ENABLE_PYTHON_SDK "Build with Python SDK support" ON)
+# pylabplot fails to link with MSVC (unresolved externals in the shiboken wrappers)
+if(MSVC AND ENABLE_PYTHON_SDK)
+    message(STATUS "Python SDK is not supported with MSVC, disabling")
+    set(ENABLE_PYTHON_SDK OFF CACHE BOOL "Build with Python SDK support" FORCE)
 endif()
 endif()
-if(WIN32 OR APPLE)
-option(ENABLE_PYTHON_SCRIPTING "Build with Python scripting support" OFF)
-else()
 option(ENABLE_PYTHON_SCRIPTING "Build with Python scripting support" ON)
-endif()
 
 #################################################
 if(ENABLE_REPRODUCIBLE)
@@ -401,7 +414,11 @@ endif()
 if(ENABLE_CANTOR)
     find_package(Cantor "24.11.70" QUIET)
     if(Cantor_FOUND)
-        message(STATUS "Found Cantor: ${Cantor_LIBRARIES}, ${Cantor_INCLUDE_DIR} (version \"${Cantor_VERSION}\")")
+	if (Cantor_LIBRARIES AND Cantor_INCLUDE_DIR)
+		message(STATUS "Found Cantor: ${Cantor_LIBRARIES}, ${Cantor_INCLUDE_DIR} (version \"${Cantor_VERSION}\")")
+	else()
+		message(STATUS "Found Cantor version \"${Cantor_VERSION}\"")
+	endif()
         add_definitions(-DHAVE_CANTOR_LIBS)
 	add_definitions(-DCANTOR_VERSION_STRING=\"${Cantor_VERSION}\")
     else()
@@ -600,6 +617,28 @@ else()
     message(STATUS "MCAP DISABLED")
 endif()
 
+### Apache Arrow / Parquet / ORC (optional) #############################
+if(ENABLE_PARQUET)
+    find_package(Arrow QUIET)
+    find_package(Parquet QUIET)
+    if(Arrow_FOUND AND Parquet_FOUND)
+        add_definitions(-DHAVE_PARQUET)
+        message(STATUS "Found Apache Arrow (version \"${Arrow_VERSION}\") and Parquet")
+        # ORC support is optional — detect via Arrow's ORC adapter header
+        get_target_property(_arrow_include_dir Arrow::arrow_shared INTERFACE_INCLUDE_DIRECTORIES)
+        if(EXISTS "${_arrow_include_dir}/arrow/adapters/orc/adapter.h")
+            add_definitions(-DHAVE_ORC)
+            message(STATUS "Found Apache ORC support in Arrow")
+        else()
+            message(STATUS "Apache ORC support NOT FOUND (ORC import disabled)")
+        endif()
+    else()
+        message(STATUS "Apache Arrow/Parquet libraries NOT FOUND.")
+    endif()
+else()
+    message(STATUS "Apache Parquet/Arrow IPC/ORC support DISABLED")
+endif()
+
 ### ROOT (optional) #############################
 if(ENABLE_ROOT)
     if(ZLIB_FOUND AND LZ4_FOUND)
@@ -743,34 +782,59 @@ else()
     message(STATUS "Eigen3 support DISABLED")
 endif()
 
-### Python3 (optional) #############################
+### Python3 SDK and scripting (optional) #############################
 if(ENABLE_PYTHON_SDK OR ENABLE_PYTHON_SCRIPTING)
-    find_package(Python3 COMPONENTS Development REQUIRED)
-    find_package(PySide6 QUIET REQUIRED)
+    # minimum stable ABI: 3.9
+    set(PYTHON_ABI_MAJOR_VERSION "3")
+    set(PYTHON_ABI_MINOR_VERSION "9")
+    set(PYTHON_ABI_VERSION "${PYTHON_ABI_MAJOR_VERSION}.${PYTHON_ABI_MINOR_VERSION}")
+    find_package(Python3 "${PYTHON_ABI_VERSION}" COMPONENTS Development REQUIRED)
+    message(STATUS "Building with Python ${Python3_VERSION} (stable ABI minimum: ${PYTHON_ABI_VERSION})")
+    find_package(PySide6 QUIET)
     if(PySide6_FOUND)
         message(STATUS "Found PySide6: ${PySide6_PATH}, ${PySide6_INCLUDE_DIRS}, ${PySide6_TYPESYSTEMS}, ${PySide6_ABI3_LIBRARY}")
+        find_package(Shiboken6 QUIET)
+        if(Shiboken6_FOUND)
+            get_target_property(Shiboken6_LIBRARY Shiboken6::libshiboken IMPORTED_LOCATION)
+	    message(STATUS "Found Shiboken6: ${Shiboken6_PATH}, ${Shiboken6_INCLUDE_DIRS}, ${Shiboken6_EXECUTABLE}, ${Shiboken6_LIBRARY}")
+        else()
+		message(STATUS "Shiboken6 NOT FOUND")
+        endif()
+    else()
+	    message(STATUS "PySide6 NOT FOUND")
     endif()
-    find_package(Shiboken6 QUIET REQUIRED)
-    if(Shiboken6_FOUND)
-        get_target_property(Shiboken6_LIBRARY Shiboken6::libshiboken IMPORTED_LOCATION)
-	message(STATUS "Found Shiboken6: ${Shiboken6_PATH}, ${Shiboken6_INCLUDE_DIRS}, ${Shiboken6_EXECUTABLE}, ${Shiboken6_LIBRARY}")
+    if (NOT PySide6_FOUND OR NOT Shiboken6_FOUND)
+	    set(ENABLE_PYTHON_SDK OFF CACHE BOOL "Build the Python SDK" FORCE)
+	    set(ENABLE_PYTHON_SCRIPTING OFF CACHE BOOL "Support Python Scripting" FORCE)
     endif()
-endif()
-if(ENABLE_PYTHON_SDK)
-    find_package(Python3 COMPONENTS Interpreter REQUIRED)
-endif()
-if(ENABLE_PYTHON_SCRIPTING)
-    find_package(Python3 COMPONENTS Development.Embed REQUIRED)
-    add_definitions(-DHAVE_PYTHON_SCRIPTING)
-    add_definitions(-DPYTHON3_VERSION_STRING=\"${Python3_VERSION}\")
 endif()
 
-# Qt Advanced Docking System (required) #####################
-#find_package(qt${QT_VERSION_MAJOR}advanceddocking CONFIG QUIET NAMES qt${QT_VERSION_MAJOR}advanceddocking qtadvanceddocking-qt${QT_VERSION_MAJOR})
-#if(qt${QT_VERSION_MAJOR}advanceddocking_FOUND AND NOT TARGET ads::qt${QT_VERSION_MAJOR}advanceddocking)
-#    add_library(ads::qt${QT_VERSION_MAJOR}advanceddocking ALIAS ads::qtadvanceddocking-qt${QT_VERSION_MAJOR})
-#endif()
-#if(NOT qt${QT_VERSION_MAJOR}advanceddocking_FOUND)
+if(ENABLE_PYTHON_SDK)
+    find_package(Python3 "${PYTHON_ABI_VERSION}" COMPONENTS Interpreter REQUIRED)
+endif()
+
+if(ENABLE_PYTHON_SCRIPTING)
+    find_package(Python3 "${PYTHON_ABI_VERSION}" COMPONENTS Development.Embed REQUIRED)
+    add_definitions(-DHAVE_PYTHON_SCRIPTING)
+    # Windows: Python headers contain #pragma comment(lib, "python3XX.lib") which forces the
+    # linker to search for the versioned lib. Add Python's library directory to the search path.
+    if(WIN32 AND Python3_LIBRARY_DIRS)
+        link_directories(${Python3_LIBRARY_DIRS})
+    endif()
+    math(EXPR PYTHON_ABI_VERSION_HEX
+        "(((${PYTHON_ABI_MAJOR_VERSION}) & 0xff) << 24) |
+        (((${PYTHON_ABI_MINOR_VERSION}) & 0xff) << 16) |
+        (((0) & 0xff) << 8) |
+        (((0) & 0xf) << 4) |
+        (((0) & 0xf) << 0)"
+        OUTPUT_FORMAT HEXADECIMAL
+    )
+    add_definitions(-DPYTHON3_VERSION_STRING="${PYTHON_ABI_VERSION}")
+endif()
+
+### Qt Advanced Docking System (required) #####################
+option(ENABLE_LOCAL_QADS "Build with the bundled Qt Advanced Docking System" ON)
+if(ENABLE_LOCAL_QADS)
     option(LOCAL_QT_ADVANCED_DOCK_DOWNLOAD "Use local build of qt advanced dock downloaded directly from the git repository" OFF)
     option(LOCAL_QT_ADVANCED_DOCK_COPY "Use local build of qt advanced dock copied into the Qt-Advanced-Docking-System subfolder" ON)
     if(TARGET Qt${QT_VERSION_MAJOR}::GuiPrivate)
@@ -778,7 +842,12 @@ endif()
     else ()
         message(FATAL_ERROR "Missing Qt${QT_VERSION_MAJOR}::GuiPrivate to build local version of Qt-Advanced-Docking-System.")
     endif()
-#endif()
+else()
+    find_package(qt${QT_VERSION_MAJOR}advanceddocking CONFIG REQUIRED NAMES qt${QT_VERSION_MAJOR}advanceddocking qtadvanceddocking-qt${QT_VERSION_MAJOR})
+    if(NOT TARGET ads::qt${QT_VERSION_MAJOR}advanceddocking)
+        add_library(ads::qt${QT_VERSION_MAJOR}advanceddocking ALIAS ads::qtadvanceddocking-qt${QT_VERSION_MAJOR})
+    endif()
+endif()
 
 ### Touch bar on macOS (optional) #############################
 if(APPLE AND ENABLE_TOUCHBAR)
@@ -787,11 +856,13 @@ endif()
 
 ### Scripting (optional) #############################
 if(ENABLE_PYTHON_SCRIPTING #[[OR ENABLE_JULIA_SCRIPTING OR ENABLE_LUA_SCRIPTING ...]])
-    find_package(KF${KF_MAJOR_VERSION} ${KF_MIN_VERSION} REQUIRED COMPONENTS TextEditor) # KTextEditor is required for the script editor
     set(ENABLE_SCRIPTING ON) # at least one scripting runtime is enabled
-    add_definitions(-DHAVE_SCRIPTING)
 else()
     set(ENABLE_SCRIPTING OFF) # no scripting runtime is enabled
+endif()
+
+if(ENABLE_SCRIPTING)
+    list(APPEND LABPLOT_COMPILE_DEFINITIONS -DHAVE_SCRIPTING)
 endif()
 
 message(STATUS "CXXFLAGS =${CMAKE_CXX_FLAGS}")
@@ -841,8 +912,6 @@ get_directory_property(DIRECTORY_DEFINITIONS COMPILE_DEFINITIONS)
 message(STATUS "DIRECTORY DEFINITIONS = ${DIRECTORY_DEFINITIONS}\n")
 
 feature_summary(WHAT ALL INCLUDE_QUIET_PACKAGES FATAL_ON_MISSING_REQUIRED_PACKAGES)
-
-find_package(KF${KF_MAJOR_VERSION}I18n CONFIG REQUIRED)
 
 if(KF${KF_MAJOR_VERSION}I18n_FOUND)
     ki18n_install(po)

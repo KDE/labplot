@@ -21,6 +21,7 @@
 #include "frontend/matrix/MatrixFunctionDialog.h"
 #include "frontend/spreadsheet/AddSubtractValueDialog.h"
 #endif
+#include "frontend/spreadsheet/PlotDataDialog.h"
 #include "frontend/spreadsheet/StatisticsDialog.h"
 #include "tools/ColorMapsManager.h"
 
@@ -45,6 +46,7 @@
 #include <QStackedWidget>
 #include <QTableView>
 #include <QThreadPool>
+#include <QTimer>
 
 #include <cfloat>
 #include <cmath>
@@ -138,6 +140,8 @@ void MatrixView::initActions() {
 	action_clear_matrix = new QAction(QIcon::fromTheme(QStringLiteral("edit-clear")), i18n("Clear Content"), this);
 	action_go_to_cell = new QAction(QIcon::fromTheme(QStringLiteral("go-jump")), i18n("&Go to Cell..."), this);
 
+	plot_heatmap = new QAction(QIcon::fromTheme(QStringLiteral("labplot-heatmap")), i18n("Plot Heatmap"), this);
+
 	action_transpose = new QAction(i18n("&Transpose"), this);
 	action_mirror_horizontally = new QAction(QIcon::fromTheme(QStringLiteral("object-flip-horizontal")), i18n("Mirror &Horizontally"), this);
 	action_mirror_vertically = new QAction(QIcon::fromTheme(QStringLiteral("object-flip-vertical")), i18n("Mirror &Vertically"), this);
@@ -207,6 +211,7 @@ void MatrixView::initActions() {
 	connect(action_fill_const, &QAction::triggered, this, &MatrixView::fillWithConstValues);
 
 	connect(action_go_to_cell, &QAction::triggered, this, QOverload<>::of(&MatrixView::goToCell));
+	connect(plot_heatmap, &QAction::triggered, this, &MatrixView::plotMatrix);
 	// connect(action_duplicate, &QAction::triggered, this, &MatrixView::duplicate);
 	connect(action_clear_matrix, &QAction::triggered, m_matrix, &Matrix::clear);
 	connect(action_transpose, &QAction::triggered, m_matrix, &Matrix::transpose);
@@ -269,6 +274,9 @@ void MatrixView::initMenus() {
 	m_generateDataMenu->addAction(action_fill_const);
 	m_generateDataMenu->addAction(action_fill_function);
 
+	m_plotDataMenu = new QMenu(i18n("Plot Data"), this);
+	m_plotDataMenu->addAction(plot_heatmap);
+
 	// Data manipulation sub-menu
 	m_manipulateDataMenu = new QMenu(i18n("Manipulate Data"), this);
 	m_manipulateDataMenu->addAction(action_add_value);
@@ -319,6 +327,9 @@ void MatrixView::createContextMenu(QMenu* menu) {
 	// and insert the action at the beginning of the menu.
 	if (menu->actions().size() > 1)
 		firstAction = menu->actions().at(1);
+
+	menu->insertMenu(firstAction, m_plotDataMenu);
+	menu->insertSeparator(firstAction);
 
 	const bool dataView = (m_stackedWidget->currentIndex() == 0);
 	if (dataView) {
@@ -372,9 +383,14 @@ void MatrixView::adjustHeaders() {
 	// resize rows to the saved sizes or to fit the contents if the height is 0
 	int rows = m_matrix->rowCount();
 	for (int i = 0; i < rows; i++) {
-		if (m_matrix->rowHeight(i) == 0)
-			m_tableView->resizeRowToContents(i);
-		else
+		if (m_matrix->rowHeight(i) == 0) {
+			if (rows > 10000)
+				m_tableView->setRowHeight(i, 10);
+			else {
+				// Takes too long if there are too many rows
+				m_tableView->resizeRowToContents(i);
+			}
+		} else
 			m_tableView->setRowHeight(i, m_matrix->rowHeight(i));
 	}
 
@@ -567,6 +583,20 @@ void MatrixView::wheelEvent(QWheelEvent* event) {
 		QWidget::wheelEvent(event);
 }
 
+void MatrixView::showEvent(QShowEvent* event) {
+	QWidget::showEvent(event);
+	if (!m_initialNavigationDone) {
+		m_initialNavigationDone = true;
+		// Navigate to the first cell and set the focus so the user can start directly entering new data.
+		// Defer by one event loop iteration so the native platform widget (Cocoa on macOS) has time
+		// to fully initialize its internal data structures after the widget becomes visible.
+		QTimer::singleShot(0, this, [this]() {
+			goToCell(0, 0);
+			setFocus();
+		});
+	}
+}
+
 // ##############################################################################
 // ####################################  SLOTs   ################################
 // ##############################################################################
@@ -595,6 +625,9 @@ void MatrixView::goToCell() {
 
 void MatrixView::goToCell(int row, int col) {
 	const auto& index = m_model->index(row, col);
+	if (!index.isValid())
+		return;
+
 	m_tableView->scrollTo(index);
 	m_tableView->setCurrentIndex(index);
 }
@@ -889,6 +922,13 @@ void MatrixView::headerFormatChanged(QAction* action) {
 		m_matrix->setHeaderFormat(Matrix::HeaderFormat::HeaderValues);
 	else
 		m_matrix->setHeaderFormat(Matrix::HeaderFormat::HeaderRowsColumnsValues);
+}
+
+void MatrixView::plotMatrix() {
+	auto type = Plot::PlotType::Heatmap;
+	auto* dlg = new PlotDataDialog(m_matrix, type);
+	dlg->setSelectedMatrix(m_matrix);
+	dlg->exec();
 }
 
 // ############################# column related slots ###########################

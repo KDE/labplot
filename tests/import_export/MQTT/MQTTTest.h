@@ -11,9 +11,9 @@
 #ifndef MQTTTEST_H
 #define MQTTTEST_H
 
-#include "../../CommonTest.h"
+#include "../../CommonMetaTest.h"
 
-class MQTTTest : public CommonTest {
+class MQTTTest : public CommonMetaTest {
 #ifdef HAVE_MQTT
 	Q_OBJECT
 

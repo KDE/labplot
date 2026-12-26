@@ -73,11 +73,11 @@ void XYCurve::init(bool loading) {
 	d->line->setCreateXmlElement(false);
 	d->line->setHidden(true);
 	addChild(d->line);
-	connect(d->line, &Line::updatePixmapRequested, [=] {
+	connect(d->line, &Line::updatePixmapRequested, [=, this] {
 		d->updatePixmap();
 		Q_EMIT appearanceChanged();
 	});
-	connect(d->line, &Line::updateRequested, [=] {
+	connect(d->line, &Line::updateRequested, [=, this] {
 		d->recalcShapeAndBoundingRect();
 		Q_EMIT appearanceChanged();
 	});
@@ -101,11 +101,11 @@ void XYCurve::init(bool loading) {
 	d->symbol = new Symbol(QStringLiteral("symbol"));
 	addChild(d->symbol);
 	d->symbol->setHidden(true);
-	connect(d->symbol, &Symbol::updateRequested, [=] {
+	connect(d->symbol, &Symbol::updateRequested, [=, this] {
 		d->updateSymbols();
 		Q_EMIT appearanceChanged();
 	});
-	connect(d->symbol, &Symbol::updatePixmapRequested, [=] {
+	connect(d->symbol, &Symbol::updatePixmapRequested, [=, this] {
 		d->updatePixmap();
 		Q_EMIT appearanceChanged();
 	});
@@ -176,29 +176,29 @@ void XYCurve::init(bool loading) {
 
 void XYCurve::setPlotType(PlotType type) {
 	Q_D(XYCurve);
-	d->dropLine->setStyle(Qt::NoPen);
+	d->dropLine->setStyle(Line::Style::NoPen);
 	d->background->setEnabled(false);
 
 	if (type == PlotType::Line) {
-		d->line->setStyle(Qt::SolidLine);
+		d->line->setStyle(Line::Style::SolidLine);
 		d->lineType = LineType::Line;
 		d->symbol->setStyle(Symbol::Style::NoSymbols);
 		d->errorBar->setXErrorType(ErrorBar::ErrorType::NoError);
 		d->errorBar->setYErrorType(ErrorBar::ErrorType::NoError);
 	} else if (type == PlotType::LineHorizontalStep) {
-		d->line->setStyle(Qt::SolidLine);
+		d->line->setStyle(Line::Style::SolidLine);
 		d->lineType = LineType::StartHorizontal;
 		d->symbol->setStyle(Symbol::Style::NoSymbols);
 		d->errorBar->setXErrorType(ErrorBar::ErrorType::NoError);
 		d->errorBar->setYErrorType(ErrorBar::ErrorType::NoError);
 	} else if (type == PlotType::LineVerticalStep) {
-		d->line->setStyle(Qt::SolidLine);
+		d->line->setStyle(Line::Style::SolidLine);
 		d->lineType = LineType::StartVertical;
 		d->symbol->setStyle(Symbol::Style::NoSymbols);
 		d->errorBar->setXErrorType(ErrorBar::ErrorType::NoError);
 		d->errorBar->setYErrorType(ErrorBar::ErrorType::NoError);
 	} else if (type == PlotType::LineSpline) {
-		d->line->setStyle(Qt::SolidLine);
+		d->line->setStyle(Line::Style::SolidLine);
 		d->lineType = LineType::SplineCubicNatural;
 		d->symbol->setStyle(Symbol::Style::NoSymbols);
 		d->errorBar->setXErrorType(ErrorBar::ErrorType::NoError);
@@ -219,19 +219,19 @@ void XYCurve::setPlotType(PlotType type) {
 		d->errorBar->setXErrorType(ErrorBar::ErrorType::Symmetric);
 		d->errorBar->setYErrorType(ErrorBar::ErrorType::Symmetric);
 	} else if (type == PlotType::LineSymbol) {
-		d->line->setStyle(Qt::SolidLine);
+		d->line->setStyle(Line::Style::SolidLine);
 		d->lineType = LineType::Line;
 		d->symbol->setStyle(Symbol::Style::Circle);
 		d->errorBar->setXErrorType(ErrorBar::ErrorType::NoError);
 		d->errorBar->setYErrorType(ErrorBar::ErrorType::NoError);
 	} else if (type == PlotType::LineSymbol2PointSegment) {
-		d->line->setStyle(Qt::SolidLine);
+		d->line->setStyle(Line::Style::SolidLine);
 		d->lineType = LineType::Segments2;
 		d->symbol->setStyle(Symbol::Style::Circle);
 		d->errorBar->setXErrorType(ErrorBar::ErrorType::NoError);
 		d->errorBar->setYErrorType(ErrorBar::ErrorType::NoError);
 	} else if (type == PlotType::LineSymbol3PointSegment) {
-		d->line->setStyle(Qt::SolidLine);
+		d->line->setStyle(Line::Style::SolidLine);
 		d->lineType = LineType::Segments3;
 		d->symbol->setStyle(Symbol::Style::Circle);
 		d->errorBar->setXErrorType(ErrorBar::ErrorType::NoError);
@@ -518,7 +518,7 @@ QColor XYCurve::color() const {
 	if (d->lineType != XYCurve::LineType::NoLine)
 		return d->line->pen().color();
 	else if (d->symbol->style() != Symbol::Style::NoSymbols)
-		return d->symbol->pen().color();
+		return d->symbol->brush().color();
 	return QColor();
 }
 
@@ -645,7 +645,7 @@ void XYCurve::recalc() {
  */
 void XYCurve::enableLineOptimization(bool enable) {
 	Q_D(XYCurve);
-	if (d->line->style() != Qt::NoPen) {
+	if (d->line->style() != Line::Style::NoPen) {
 		d->suppressRecalc = true;
 		d->updateLines(enable);
 		d->suppressRecalc = false;
@@ -763,7 +763,6 @@ void XYCurve::navigateTo() {
 XYCurvePrivate::XYCurvePrivate(XYCurve* owner)
 	: PlotPrivate(owner)
 	, q(owner) {
-	setFlag(QGraphicsItem::ItemIsSelectable, true);
 	setFlag(QGraphicsItem::ItemSendsGeometryChanges, true);
 	setAcceptHoverEvents(false);
 }
@@ -1874,7 +1873,8 @@ void XYCurvePrivate::updateValues() {
 			}
 		}
 	}
-	case Value::Type::BinEntries: {
+	case Value::Type::BinEntries:
+	case Value::Type::Values: {
 		break;
 	}
 	}
@@ -1945,7 +1945,7 @@ void XYCurvePrivate::updateFilling() {
 	//  - no filling was enabled
 	//  - the number of visible points on the scene is too high
 	//  - no scene points available, everything outside of the plot region or no scene points calculated yet
-	auto fillingPosition = background->position();
+	const auto fillingPosition = background->position();
 	if (fillingPosition == Background::Position::No) {
 		recalcShapeAndBoundingRect();
 		return;
@@ -2342,9 +2342,9 @@ bool XYCurve::minMax(const AbstractColumn* column1,
 					 const AbstractColumn* errorMinusColumn,
 					 const Range<int>& indexRange,
 					 Range<double>& range,
-					 bool includeErrorBars) const {
+					 bool includeErrorBars) {
 #ifdef PERFTRACE_AUTOSCALE
-	PERFTRACE(name() + QLatin1String(Q_FUNC_INFO));
+	PERFTRACE(QLatin1String(Q_FUNC_INFO));
 #endif
 	if (!column1)
 		return false;
@@ -2758,7 +2758,14 @@ void XYCurvePrivate::draw(QPainter* painter) {
 	// draw symbols
 	if (symbol->style() != Symbol::Style::NoSymbols) {
 		calculateScenePoints();
-		symbol->draw(painter, m_scenePoints);
+		if (symbol->clip() && plot()) {
+			painter->save();
+			painter->setClipRect(plot()->dataRect());
+			symbol->draw(painter, m_scenePoints);
+			painter->restore();
+		} else {
+			symbol->draw(painter, m_scenePoints);
+		}
 	}
 
 	// draw values
@@ -2960,6 +2967,9 @@ void XYCurve::save(QXmlStreamWriter* writer) const {
 	writer->writeAttribute(QStringLiteral("rugOffset"), QString::number(d->rugOffset));
 	writer->writeEndElement();
 
+	// legend text
+	Plot::save(writer);
+
 	writer->writeEndElement(); // close "xyCurve" section
 }
 
@@ -3023,6 +3033,8 @@ bool XYCurve::load(XmlStreamReader* reader, bool preview) {
 			READ_DOUBLE_VALUE("rugLength", rugLength);
 			READ_DOUBLE_VALUE("rugWidth", rugWidth);
 			READ_DOUBLE_VALUE("rugOffset", rugOffset);
+		} else if (reader->name() == QLatin1String("textLabel")) {
+			Plot::load(reader, preview);
 		} else { // unknown element
 			reader->raiseUnknownElementWarning();
 			if (!reader->skipToEndElement())

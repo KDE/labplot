@@ -15,12 +15,14 @@
 #endif
 
 #include "backend/core/column/ColumnStringIO.h"
+#include "backend/core/datatypes/DateTime2StringFilter.h"
 #include "backend/datasources/filters/XLSXFilter.h"
 #include "backend/datasources/filters/XLSXFilterPrivate.h"
 #include "backend/matrix/Matrix.h"
 #include "backend/spreadsheet/Spreadsheet.h"
 
 #include <KLocalizedString>
+#include <QTimeZone>
 #include <QTreeWidgetItem>
 
 XLSXFilter::XLSXFilter()
@@ -92,6 +94,8 @@ bool XLSXFilter::isValidCellReference(const QString& cellRefString) {
 }
 
 void XLSXFilter::readDataFromFile(const QString& fileName, AbstractDataSource* dataSource, ImportMode importMode) {
+	if (!validateFileName(fileName))
+		return;
 	d->readDataFromFile(fileName, dataSource, importMode);
 }
 void XLSXFilter::write(const QString& fileName, AbstractDataSource* dataSource) {
@@ -415,6 +419,7 @@ void XLSXFilterPrivate::readDataRegion(const QXlsx::CellRange& region, AbstractD
 	const auto colCount = currentRange.columnCount();
 	auto regionToRead = region;
 	bool isDateOnly = true;
+	QVector<bool> timeOnlyColumns; // for every imported column, true if it contains only time values
 
 	if (auto* spreadsheet = dynamic_cast<Spreadsheet*>(dataSource)) {
 		std::vector<void*> numericDataPointers;
@@ -427,7 +432,9 @@ void XLSXFilterPrivate::readDataRegion(const QXlsx::CellRange& region, AbstractD
 
 		// determine column type (numeric or not)
 		for (int col = regionToRead.firstColumn(); col <= regionToRead.lastColumn(); ++col) {
-			columnNumericTypes.push_back(columnTypeInRange(col, regionToRead));
+			const auto type = columnTypeInRange(col, regionToRead);
+			columnNumericTypes.push_back(type);
+			timeOnlyColumns.push_back(type == QXlsx::Cell::CellType::DateType);
 			if (firstRowAsColumnNames)
 				columnNames.push_back(read(regionToRead.firstRow() - 1, col).toString());
 			else
@@ -478,16 +485,27 @@ void XLSXFilterPrivate::readDataRegion(const QXlsx::CellRange& region, AbstractD
 			int datetimeidx = 0;
 			int stringidx = 0;
 			for (int col = regionToRead.firstColumn(); col <= regionToRead.lastColumn(); ++col) {
-				const auto val = read(row, col);
+				const bool rawNumeric = columnNumericTypes.at(j) == QXlsx::Cell::CellType::NumberType;
+				const auto val = read(row, col, rawNumeric);
 				if (columnNumericTypes.at(j) == QXlsx::Cell::CellType::NumberType) {
 					if (numericidx < numericDataPointers.size())
 						static_cast<QVector<double>*>(numericDataPointers[numericidx++])->push_back(val.toDouble());
 				} else if (columnNumericTypes.at(j) == QXlsx::Cell::CellType::DateType) {
 					// QDEBUG("DATETIME:" << val.toDateTime())
 					if (datetimeidx < datetimeDataPointers.size()) {
-						if (val.toDateTime().time() != QTime(0, 0))
-							isDateOnly = false;
-						static_cast<QVector<QDateTime>*>(datetimeDataPointers[datetimeidx++])->push_back(val.toDateTime());
+						QDateTime dateTime;
+						if (val.userType() == QMetaType::QTime) {
+							// QXlsx returns cells with an Excel serial number < 1 (time without date) as QTime
+							// which cannot be converted to QDateTime. Use the same date as QDateTime::fromString() does
+							// for time-only strings, see also String2DateTimeFilter.
+							dateTime = QDateTime(QDate(1900, 1, 1), val.toTime(), QTimeZone::UTC);
+						} else if (val.isValid()) {
+							dateTime = val.toDateTime();
+							if (dateTime.time() != QTime(0, 0))
+								isDateOnly = false;
+							timeOnlyColumns[j] = false;
+						}
+						datetimeDataPointers[datetimeidx++]->push_back(dateTime);
 					}
 				} else {
 					if (!stringDataPointers.isEmpty() && stringidx < stringDataPointers.size()) {
@@ -529,6 +547,16 @@ void XLSXFilterPrivate::readDataRegion(const QXlsx::CellRange& region, AbstractD
 
 	if (dataSource)
 		dataSource->finalizeImport(columnOffset, 1, colCount, datetimeFormat, importMode);
+
+	// show the time values without the (artificial) date
+	if (auto* spreadsheet = dynamic_cast<Spreadsheet*>(dataSource)) {
+		for (int n = 0; n < timeOnlyColumns.size(); ++n) {
+			if (timeOnlyColumns.at(n)) {
+				auto* filter = static_cast<DateTime2StringFilter*>(spreadsheet->column(columnOffset + n)->outputFilter());
+				filter->setFormat(QStringLiteral("hh:mm:ss"));
+			}
+		}
+	}
 }
 #endif
 
@@ -793,6 +821,22 @@ QXlsx::Cell::CellType XLSXFilterPrivate::columnTypeInRange(const int column, con
 				continue;
 
 			// QDEBUG(" cell type =" << cell->cellType())
+			bool isNumeric = false;
+			cell->value().toDouble(&isNumeric);
+
+			// Formulas keep their cached Excel serial value, even when formatted as dates.
+			if (cell->hasFormula() && isNumeric) {
+				numeric = true;
+				continue;
+			}
+
+			// QXlsx 1.5.1.1 may classify General-formatted numeric cells as dates
+			// when General is stored as a custom number format.
+			if (isNumeric && cell->format().numberFormat() == QLatin1String("General")) {
+				numeric = true;
+				continue;
+			}
+
 			if (cell->cellType() == QXlsx::Cell::CellType::StringType)
 				return QXlsx::Cell::CellType::StringType;
 			if (cell->cellType() == QXlsx::Cell::CellType::NumberType)
@@ -814,18 +858,22 @@ QXlsx::Cell::CellType XLSXFilterPrivate::columnTypeInRange(const int column, con
 	if (datetime && !numeric)
 		return QXlsx::Cell::CellType::DateType;
 
-	// numeric and datetime
+	// Date-formatted Excel cells are still stored as numbers. If the column mixes
+	// date-formatted and regular numeric cells, keep the Excel serial values.
+	if (numeric && datetime)
+		return QXlsx::Cell::CellType::NumberType;
+
 	return QXlsx::Cell::CellType::StringType;
 }
 #endif
 
 #ifdef HAVE_QXLSX
-QVariant XLSXFilterPrivate::read(int row, int column) const {
+QVariant XLSXFilterPrivate::read(int row, int column, bool rawNumeric) const {
 	auto cell = m_document->cellAt(row, column);
 	if (!cell)
 		return QVariant();
 
-	if (cell->isDateTime())
+	if (!rawNumeric && cell->isDateTime())
 		return cell->dateTime();
 
 	return cell->value();

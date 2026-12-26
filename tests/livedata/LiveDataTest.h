@@ -10,12 +10,12 @@
 #ifndef LIVEDATATEST_H
 #define LIVEDATATEST_H
 
-#include "tests/CommonTest.h"
+#include "../CommonMetaTest.h"
 
 class QTcpServer;
 class QUdpSocket;
 
-class LiveDataTest : public CommonTest {
+class LiveDataTest : public CommonMetaTest {
 	Q_OBJECT
 
 private:

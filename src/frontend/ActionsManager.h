@@ -16,9 +16,6 @@ class DatapickerImageView;
 class LiveDataSource;
 class NotebookView;
 class MainWin;
-#ifdef HAVE_SCRIPTING
-class ScriptEditor;
-#endif
 class SpreadsheetView;
 class ToggleActionMenu;
 class WorksheetView;
@@ -31,7 +28,6 @@ class KActionMenu;
 class KHamburgerMenu;
 class KRecentFilesAction;
 class KToggleAction;
-class KToggleFullScreenAction;
 
 #ifdef HAVE_PURPOSE
 namespace Purpose {
@@ -76,15 +72,11 @@ private:
 	void connectNotebookToolbarActions(const NotebookView*);
 #endif
 
-#ifdef HAVE_SCRIPTING
-	void initScriptToolbarActions();
-	void connectScriptToolbarActions(const ScriptEditor*);
-#endif
 
 	MainWin* m_mainWindow{nullptr};
 	friend class MainWin;
 
-#ifdef Q_OS_MAC
+#ifdef Q_OS_MACOS
 #ifdef HAVE_TOUCHBAR
 	KDMacTouchBar* m_touchBar;
 #endif
@@ -144,7 +136,7 @@ private:
 	QAction* m_worksheetPreviewAction;
 	KToggleAction* m_statusBarAction;
 	QAction* m_memoryInfoAction;
-	KToggleFullScreenAction* m_fullScreenAction;
+	QAction* m_fullScreenAction;
 	QAction* m_configureNotebookAction;
 
 	// window visibility
@@ -196,11 +188,6 @@ private:
 	QAction* m_notebookFindAction{nullptr};
 #endif
 
-	// script
-#ifdef HAVE_SCRIPTING
-	QAction* m_scriptRunAction{nullptr};
-	QAction* m_scriptClearAction{nullptr};
-#endif
 
 	// Menus
 	QMenu* m_visibilityMenu{nullptr};

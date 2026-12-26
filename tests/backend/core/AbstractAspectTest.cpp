@@ -4,7 +4,7 @@
 	Description          : Tests for AbstractAspect
 	--------------------------------------------------------------------
 	SPDX-FileCopyrightText: 2023 Martin Marmsoler <martin.marmsoler@gmail.com>
-	SPDX-FileCopyrightText: 2023-2025 Alexander Semke <alexander.semke@web.de>
+	SPDX-FileCopyrightText: 2023-2026 Alexander Semke <alexander.semke@web.de>
 
 	SPDX-License-Identifier: GPL-2.0-or-later
 */
@@ -22,6 +22,8 @@
 #include "backend/worksheet/plots/cartesian/XYFitCurve.h"
 
 #include "backend/lib/UndoStack.h"
+
+#include <QDir>
 
 void AbstractAspectTest::name() {
 	Project project;
@@ -174,6 +176,40 @@ void AbstractAspectTest::testAddChildUndoRedoTwice() {
 
 	// make sure the plot is visible after the redo steps
 	QVERIFY(plot->isVisible());
+}
+
+/*!
+ * \brief Test that adding a child that already has a parent fails gracefully
+ * instead of crashing. This can happen in Python scripts where the user
+ * accidentally tries to add the same object to multiple parents.
+ */
+void AbstractAspectTest::testAddChildAlreadyHasParent() {
+	Project project;
+
+	auto* folder1 = new Folder(QStringLiteral("Folder1"));
+	auto* folder2 = new Folder(QStringLiteral("Folder2"));
+	project.addChild(folder1);
+	project.addChild(folder2);
+
+	auto* spreadsheet = new Spreadsheet(QStringLiteral("Spreadsheet"));
+
+	// First add should succeed
+	bool result1 = folder1->addChild(spreadsheet);
+	QVERIFY(result1);
+	QCOMPARE(spreadsheet->parentAspect(), folder1);
+
+	// Second add to a different parent should fail (not crash)
+	bool result2 = folder2->addChild(spreadsheet);
+	QVERIFY(!result2);
+
+	// Parent should still be the original
+	QCOMPARE(spreadsheet->parentAspect(), folder1);
+
+	// folder2 should have no children
+	QCOMPARE(folder2->childCount<Spreadsheet>(), 0);
+
+	// folder1 should still have the spreadsheet
+	QCOMPARE(folder1->childCount<Spreadsheet>(), 1);
 }
 
 void AbstractAspectTest::testDuplicateChildUndoRedo() {
@@ -961,6 +997,37 @@ void AbstractAspectTest::reparentPreservesOrder() {
 	QCOMPARE(project.childCount<AbstractAspect>(), 1);
 	QCOMPARE(treeModel.rowCount(projectIdx), 1);
 	QCOMPARE(treeModel.data(treeModel.index(0, 0, projectIdx)).toString(), QStringLiteral("Folder"));
+}
+
+/*!
+ * \brief AbstractAspectTest::loadExampleProjects
+ * Load all example projects in the examples directory and verify that they can be loaded without errors.
+ */
+void AbstractAspectTest::loadExampleProjects() {
+	const QDir examplesDir(QStringLiteral(LABPLOT_DATA_DIR "/examples"));
+	QVERIFY2(examplesDir.exists(), "examples directory not found");
+
+	// collect .lml files from all subdirectories
+	QFileInfoList files;
+	QDirIterator it(examplesDir.absolutePath(), {QStringLiteral("*.lml")}, QDir::Files, QDirIterator::Subdirectories);
+	while (it.hasNext())
+		files << QFileInfo(it.next());
+
+	QVERIFY2(!files.isEmpty(), "no .lml example files found");
+
+	for (const auto& fi : files) {
+		// skip project that require python or Maxima runtimes that are not available in the CI environment
+		if (fi.fileName() == QLatin1String("Seasonal Decomposition with STL and MSTL.lml")
+			|| fi.fileName() == QLatin1String("Maxima Tutorial for Beginners.lml") || fi.fileName() == QLatin1String("Duffing Oscillator in Maxima.lml")
+			|| fi.fileName() == QLatin1String("Matplotlib - Quick Start.lml") || fi.fileName() == QLatin1String("NumPy - Quick Start.lml"))
+			continue;
+
+		// QDEBUG(QStringLiteral("loading example project: %1").arg(fi.absoluteFilePath()));
+
+		Project project;
+		const bool ok = project.load(fi.absoluteFilePath());
+		QVERIFY2(ok, qPrintable(QStringLiteral("failed to load: ") + fi.fileName()));
+	}
 }
 
 QTEST_MAIN(AbstractAspectTest)

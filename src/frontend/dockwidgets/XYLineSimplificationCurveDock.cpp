@@ -31,7 +31,7 @@ void XYLineSimplificationCurveDock::setupGeneral() {
 	auto* generalTab = new QWidget(ui.tabGeneral);
 	uiGeneralTab.setupUi(generalTab);
 	setPlotRangeCombobox(uiGeneralTab.cbPlotRanges);
-	setBaseWidgets(uiGeneralTab.leName, uiGeneralTab.teComment, uiGeneralTab.pbRecalculate, uiGeneralTab.cbDataSourceType);
+	setBaseWidgets(uiGeneralTab.leName, uiGeneralTab.teComment, uiGeneralTab.pbRecalculate, uiGeneralTab.cbAutoRecalculate, uiGeneralTab.cbDataSourceType);
 	setVisibilityWidgets(uiGeneralTab.chkVisible, uiGeneralTab.chkLegendVisible);
 
 	auto* gridLayout = static_cast<QGridLayout*>(generalTab->layout());
@@ -148,6 +148,11 @@ void XYLineSimplificationCurveDock::initGeneralTab() {
 */
 void XYLineSimplificationCurveDock::setCurves(QList<XYCurve*> list) {
 	CONDITIONAL_LOCK_RETURN;
+
+	// disconnect from the old curve
+	if (m_lineSimplificationCurve)
+		disconnect(m_lineSimplificationCurve, nullptr, this, nullptr);
+
 	m_curvesList = list;
 	m_curve = list.first();
 	setAspects(list);
@@ -169,6 +174,7 @@ void XYLineSimplificationCurveDock::setCurves(QList<XYCurve*> list) {
 void XYLineSimplificationCurveDock::retranslateUi() {
 	CONDITIONAL_LOCK_RETURN;
 	ui.retranslateUi(this);
+	XYAnalysisCurveDock::retranslateUi();
 
 	uiGeneralTab.cbMethod->clear();
 	for (int i = 0; i < NSL_GEOM_LINESIM_TYPE_COUNT; ++i)
@@ -562,6 +568,7 @@ void XYLineSimplificationCurveDock::tolerance2Changed(double value) {
 }
 
 void XYLineSimplificationCurveDock::recalculateClicked() {
+	CONDITIONAL_LOCK_RETURN;
 	for (auto* curve : m_curvesList)
 		static_cast<XYLineSimplificationCurve*>(curve)->setLineSimplificationData(m_lineSimplificationData);
 

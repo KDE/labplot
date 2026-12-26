@@ -54,7 +54,7 @@ void ReferenceRange::init(bool loading) {
 	d->background->setEnabledAvailable(true);
 	addChild(d->background);
 	d->background->setHidden(true);
-	connect(d->background, &Background::updateRequested, [=] {
+	connect(d->background, &Background::updateRequested, [=, this] {
 		d->update();
 		Q_EMIT changed();
 	});
@@ -63,7 +63,7 @@ void ReferenceRange::init(bool loading) {
 	d->line = new Line(QString());
 	d->line->setHidden(true);
 	addChild(d->line);
-	connect(d->line, &Line::updatePixmapRequested, [=] {
+	connect(d->line, &Line::updatePixmapRequested, [=, this] {
 		d->update();
 		Q_EMIT changed();
 	});
@@ -173,8 +173,8 @@ QMenu* ReferenceRange::createContextMenu() {
 
 	// Border line styles
 	const auto& pen = d->line->pen();
-	GuiTools::updatePenStyles(lineStyleMenu, lineStyleActionGroup, pen.color());
-	GuiTools::selectPenStyleAction(lineStyleActionGroup, pen.style());
+	GuiTools::updateLineStyles(lineStyleMenu, lineStyleActionGroup, pen.color());
+	GuiTools::selectLineStyleAction(lineStyleActionGroup, d->line->style());
 	GuiTools::selectColorAction(lineColorActionGroup, pen.color());
 
 	menu->insertMenu(visibilityAction, lineMenu);
@@ -240,7 +240,7 @@ void ReferenceRange::orientationChangedSlot(QAction* action) {
 
 void ReferenceRange::lineStyleChanged(QAction* action) {
 	Q_D(const ReferenceRange);
-	d->line->setStyle(GuiTools::penStyleFromAction(lineStyleActionGroup, action));
+	d->line->setStyle(GuiTools::lineStyleFromAction(lineStyleActionGroup, action));
 }
 
 void ReferenceRange::lineColorChanged(QAction* action) {
@@ -535,7 +535,7 @@ void ReferenceRangePrivate::paint(QPainter* painter, const QStyleOptionGraphicsI
 		background->draw(painter, QPolygonF(rect));
 
 	// draw the border
-	if (line->style() != Qt::NoPen) {
+	if (line->style() != Line::Style::NoPen) {
 		painter->setPen(line->pen());
 		painter->setBrush(Qt::NoBrush);
 		painter->setOpacity(line->opacity());

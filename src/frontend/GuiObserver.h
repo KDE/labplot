@@ -21,6 +21,7 @@ class AxisDock;
 class InfoElementDock;
 class NoteDock;
 class CartesianPlotDock;
+class HeatmapDock;
 class HistogramDock;
 class BarPlotDock;
 class LollipopPlotDock;
@@ -50,6 +51,7 @@ class XYIntegrationCurveDock;
 class XYInterpolationCurveDock;
 class XYSmoothCurveDock;
 class XYFitCurveDock;
+class XYPiecewiseLinearFitCurveDock;
 class XYFourierFilterCurveDock;
 class XYFourierTransformCurveDock;
 class XYHilbertTransformCurveDock;
@@ -116,6 +118,7 @@ private:
 	// statistical plots
 	BoxPlotDock* m_boxPlotDock{nullptr};
 	HistogramDock* m_histogramDock{nullptr};
+	HeatmapDock* m_heatmapDock {nullptr};
 	KDEPlotDock* m_kdePlotDock{nullptr};
 	QQPlotDock* m_qqPlotDock{nullptr};
 
@@ -131,6 +134,7 @@ private:
 	XYInterpolationCurveDock* m_xyInterpolationCurveDock{nullptr};
 	XYSmoothCurveDock* m_xySmoothCurveDock{nullptr};
 	XYFitCurveDock* m_xyFitCurveDock{nullptr};
+	XYPiecewiseLinearFitCurveDock* m_xyPiecewiseLinearFitCurveDock{nullptr};
 	XYFourierFilterCurveDock* m_xyFourierFilterCurveDock{nullptr};
 	XYFourierTransformCurveDock* m_xyFourierTransformCurveDock{nullptr};
 	XYHilbertTransformCurveDock* m_xyHilbertTransformCurveDock{nullptr};

@@ -74,7 +74,7 @@ public:
 	bool setCoordinateBindingEnabled(bool);
 	bool coordinateBindingEnabled() const;
 	BASIC_D_ACCESSOR_DECL(QPointF, positionLogical, PositionLogical)
-	void setPosition(QPointF);
+	BASIC_D_ACCESSOR_DECL(QPointF, positionScene, PositionScene)
 	void setPositionInvalid(bool);
 	BASIC_D_ACCESSOR_DECL(HorizontalAlignment, horizontalAlignment, HorizontalAlignment)
 	BASIC_D_ACCESSOR_DECL(VerticalAlignment, verticalAlignment, VerticalAlignment)
@@ -127,6 +127,15 @@ private:
 	void init();
 	QAction* m_visibilityAction{nullptr};
 	QAction* m_lockingAction{nullptr};
+	bool m_themeInitialized{false};
+
+public:
+	bool themeInitialized() const {
+		return m_themeInitialized;
+	}
+	void setThemeInitialized(bool b) {
+		m_themeInitialized = b;
+	}
 
 protected:
 	WorksheetElement(const QString&, WorksheetElementPrivate* dd, AspectType);
@@ -186,6 +195,8 @@ Q_SIGNALS:
 	friend class WorksheetElementTest;
 	friend class SetCoordinateSystemIndexCmd;
 	friend class DecompositionTest;
+	friend class AxisTest;
+	friend class CartesianPlotTest;
 };
 
 #endif

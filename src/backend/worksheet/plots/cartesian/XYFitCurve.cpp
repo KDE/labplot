@@ -931,7 +931,7 @@ void XYFitCurve::setXErrorColumn(const AbstractColumn* column) {
 		exec(new XYFitCurveSetXErrorColumnCmd(d, column, ki18n("%1: assign x-error")));
 		handleSourceDataChanged();
 		if (column) {
-			connect(column, &AbstractColumn::dataChanged, this, [=]() {
+			connect(column, &AbstractColumn::dataChanged, this, [=, this]() {
 				handleSourceDataChanged();
 			});
 			// TODO: disconnect on undo
@@ -946,7 +946,7 @@ void XYFitCurve::setYErrorColumn(const AbstractColumn* column) {
 		exec(new XYFitCurveSetYErrorColumnCmd(d, column, ki18n("%1: assign y-error")));
 		handleSourceDataChanged();
 		if (column) {
-			connect(column, &AbstractColumn::dataChanged, this, [=]() {
+			connect(column, &AbstractColumn::dataChanged, this, [=, this]() {
 				handleSourceDataChanged();
 			});
 			// TODO: disconnect on undo
@@ -1057,6 +1057,7 @@ int func_df(const gsl_vector* paramValues, void* params, gsl_matrix* J) {
 	// DEBUG(Q_FUNC_INFO);
 	const size_t n = ((struct data*)params)->n;
 	double* xVector = ((struct data*)params)->x;
+	double* yVector = ((struct data*)params)->y;
 	double* weight = ((struct data*)params)->weight;
 	auto modelCategory = ((struct data*)params)->modelCategory;
 	unsigned int modelType = ((struct data*)params)->modelType;
@@ -1072,11 +1073,20 @@ int func_df(const gsl_vector* paramValues, void* params, gsl_matrix* J) {
 	// Y_i = model and the x_j are the parameters
 	double x;
 
+	for (size_t i = 0; i < n; ++i) {
+		if (!std::isfinite(xVector[i]) || !std::isfinite(yVector[i]) || !std::isfinite(weight[i])) {
+			for (unsigned int j = 0; j < (unsigned int)paramNames->size(); ++j)
+				gsl_matrix_set(J, (size_t)i, (size_t)j, 0.);
+		}
+	}
+
 	switch (modelCategory) {
 	case nsl_fit_model_basic:
 		switch (modelType) {
 		case nsl_fit_model_polynomial: // Y(x) = c0 + c1*x + ... + cn*x^n
 			for (size_t i = 0; i < n; i++) {
+				if (!std::isfinite(xVector[i]) || !std::isfinite(yVector[i]) || !std::isfinite(weight[i]))
+					continue;
 				x = xVector[i];
 				for (unsigned int j = 0; j < (unsigned int)paramNames->size(); ++j) {
 					if (fixed[j])
@@ -2322,6 +2332,8 @@ void XYFitCurvePrivate::runLevenbergMarquardt(const AbstractColumn* tmpXDataColu
 	const auto np = fitData.paramNames.size(); // number of fit parameters
 	if (np == 0) {
 		DEBUG(Q_FUNC_INFO << ", WARNING: no parameter found.")
+		xVector->clear();
+		yVector->clear();
 		fitResult.available = true;
 		fitResult.valid = false;
 		fitResult.status = i18n("Model has no parameters!");
@@ -2329,9 +2341,12 @@ void XYFitCurvePrivate::runLevenbergMarquardt(const AbstractColumn* tmpXDataColu
 	}
 
 	if (yErrorColumn && yErrorColumn->rowCount() < tmpXDataColumn->rowCount()) {
+		xVector->clear();
+		yVector->clear();
 		fitResult.available = true;
 		fitResult.valid = false;
-		fitResult.status = i18n("Not sufficient weight data points provided!");
+		fitResult.status =
+			i18n("Insufficient weight data points. X has %1 points, y-error has %2 points.", tmpXDataColumn->rowCount(), yErrorColumn->rowCount());
 		return;
 	}
 
@@ -2406,6 +2421,8 @@ void XYFitCurvePrivate::runLevenbergMarquardt(const AbstractColumn* tmpXDataColu
 	const auto n = xdataVector.size();
 	DEBUG(Q_FUNC_INFO << ", number of data points: " << n);
 	if (n == 0) {
+		xVector->clear();
+		yVector->clear();
 		fitResult.available = true;
 		fitResult.valid = false;
 		fitResult.status = i18n("No X data available!");
@@ -2413,13 +2430,17 @@ void XYFitCurvePrivate::runLevenbergMarquardt(const AbstractColumn* tmpXDataColu
 	}
 
 	if (n < np) {
+		xVector->clear();
+		yVector->clear();
 		fitResult.available = true;
 		fitResult.valid = false;
-		fitResult.status = i18n("The number of data points (%1) must be greater than or equal to the number of parameters (%2)!", n, np);
+		fitResult.status = i18n("Number of data points (%1) must be greater than or equal to the number of parameters (%2).", n, np);
 		return;
 	}
 
 	if (fitData.model.simplified().isEmpty()) {
+		xVector->clear();
+		yVector->clear();
 		fitResult.available = true;
 		fitResult.valid = false;
 		fitResult.status = i18n("Fit model not specified!");
@@ -2826,7 +2847,18 @@ bool XYFitCurvePrivate::evaluate(bool preview) {
 	if (preview) // results not available yet
 		paramValues = fitData.paramStartValues;
 
-	bool valid = parser->tryEvaluateCartesian(fitData.model, xRange, nrPoints, xVector, yVector, fitData.paramNames, paramValues);
+	// check the axis scale from the parent plot to enable logarithmic spacing, if needed
+	RangeT::Scale xScale = RangeT::Scale::Linear; // default to linear
+	auto* parentPlot = q->plot();
+	if (parentPlot) {
+		auto cs = parentPlot->coordinateSystem(q->coordinateSystemIndex());
+		if (cs) {
+			xScale = parentPlot->xRangeScale(cs->index(Dimension::X));
+			DEBUG(Q_FUNC_INFO << ", use x-axis scale = " << (int)xScale);
+		}
+	}
+
+	bool valid = parser->tryEvaluateCartesian(fitData.model, xRange, nrPoints, xVector, yVector, fitData.paramNames, paramValues, xScale);
 
 	if (!valid) {
 		DEBUG(Q_FUNC_INFO << ", ERROR: Parsing fit function failed")
@@ -2919,16 +2951,15 @@ void XYFitCurve::save(QXmlStreamWriter* writer) const {
 		writer->writeTextElement(QStringLiteral("startValue"), QString::number(value, 'g', 15));
 	writer->writeEndElement();
 
-	// use 16 digits to handle -DBL_MAX
 	writer->writeStartElement(QStringLiteral("paramLowerLimits"));
+	const double max = std::numeric_limits<double>::max();
 	for (const double& limit : d->fitData.paramLowerLimits)
-		writer->writeTextElement(QStringLiteral("lowerLimit"), QString::number(limit, 'g', 16));
+		writer->writeTextElement(QStringLiteral("lowerLimit"), limit == -max ? QString() : QString::number(limit, 'g', 16));
 	writer->writeEndElement();
 
-	// use 16 digits to handle DBL_MAX
 	writer->writeStartElement(QStringLiteral("paramUpperLimits"));
 	for (const double& limit : d->fitData.paramUpperLimits)
-		writer->writeTextElement(QStringLiteral("upperLimit"), QString::number(limit, 'g', 16));
+		writer->writeTextElement(QStringLiteral("upperLimit"), limit == max ? QString() : QString::number(limit, 'g', 16));
 	writer->writeEndElement();
 
 	writer->writeStartElement(QStringLiteral("paramFixed"));
@@ -3074,20 +3105,24 @@ bool XYFitCurve::load(XmlStreamReader* reader, bool preview) {
 			d->fitData.paramLowerLimits.clear();
 		} else if (!preview && reader->name() == QLatin1String("lowerLimit")) {
 			bool ok;
-			double x = reader->readElementText().toDouble(&ok);
-			if (ok) // -DBL_MAX results in conversion error
+			const QString value = reader->readElementText();
+			const double x = value.toDouble(&ok);
+			const double max = std::numeric_limits<double>::max();
+			if (ok && x != -max && value != QString::number(-max))
 				d->fitData.paramLowerLimits << x;
 			else
-				d->fitData.paramLowerLimits << -std::numeric_limits<double>::max();
+				d->fitData.paramLowerLimits << -max;
 		} else if (!preview && reader->name() == QLatin1String("paramUpperLimits")) {
 			d->fitData.paramUpperLimits.clear();
 		} else if (!preview && reader->name() == QLatin1String("upperLimit")) {
 			bool ok;
-			double x = reader->readElementText().toDouble(&ok);
-			if (ok) // DBL_MAX results in conversion error
+			const QString value = reader->readElementText();
+			const double x = value.toDouble(&ok);
+			const double max = std::numeric_limits<double>::max();
+			if (ok && x != max && value != QString::number(max))
 				d->fitData.paramUpperLimits << x;
 			else
-				d->fitData.paramUpperLimits << std::numeric_limits<double>::max();
+				d->fitData.paramUpperLimits << max;
 		} else if (!preview && reader->name() == QLatin1String("paramFixed")) {
 			d->fitData.paramFixed.clear();
 		} else if (!preview && reader->name() == QLatin1String("fixed")) {

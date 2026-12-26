@@ -16,7 +16,11 @@
 
 #include <KLocalizedString>
 
+#include <QFile>
+#include <QJsonDocument>
+#include <QJsonObject>
 #include <QRegularExpression>
+#include <QStandardPaths>
 
 #include <random>
 
@@ -51,6 +55,17 @@ ExpressionParser::ExpressionParser() {
 	init_table();
 	initFunctions();
 	initConstants();
+
+	// Load function metadata (syntax/example) from JSON
+	const QString path = QStandardPaths::locate(QStandardPaths::AppDataLocation, QStringLiteral("functions.json"));
+	if (!path.isEmpty()) {
+		QFile file(path);
+		if (file.open(QIODevice::ReadOnly)) {
+			const QJsonDocument doc = QJsonDocument::fromJson(file.readAll());
+			if (doc.isObject())
+				m_functionMetadata = doc.object().value(QLatin1String("functions")).toObject();
+		}
+	}
 }
 
 // initialize function list	(sync with functions.h and FunctionsWidget.cpp!)
@@ -253,6 +268,62 @@ QString ExpressionParser::functionDescription(const QString& function) {
 	}
 	return QStringLiteral("");
 }
+
+QString ExpressionParser::functionSyntax(const QString& function) {
+	if (m_functionMetadata.contains(function)) {
+		const QJsonObject& obj = m_functionMetadata.value(function).toObject();
+		return obj.value(QLatin1String("syntax")).toString();
+	}
+	return QString();
+}
+
+QString ExpressionParser::functionDetailedDescription(const QString& function) {
+	if (m_functionMetadata.contains(function)) {
+		const QJsonObject& obj = m_functionMetadata.value(function).toObject();
+		return obj.value(QLatin1String("description")).toString();
+	}
+	return QString();
+}
+
+QString ExpressionParser::functionExample(const QString& function) {
+	if (m_functionMetadata.contains(function)) {
+		const QJsonObject& obj = m_functionMetadata.value(function).toObject();
+		return obj.value(QLatin1String("example")).toString();
+	}
+	return QString();
+}
+
+QString ExpressionParser::functionRemark(const QString& function) {
+	if (m_functionMetadata.contains(function)) {
+		const QJsonObject& obj = m_functionMetadata.value(function).toObject();
+		return obj.value(QLatin1String("remark")).toString();
+	}
+	return QString();
+}
+
+QString ExpressionParser::functionTooltip(const QString& function) {
+	const QString& brief = functionDescription(function);
+	const QString& detailed = functionDetailedDescription(function);
+	const QString& syntax = functionSyntax(function);
+	const QString& example = functionExample(function);
+	const QString& remark = functionRemark(function);
+
+	// Use detailed description if available, otherwise fall back to brief
+	const QString& description = detailed.isEmpty() ? brief : detailed;
+
+	QString tip = QStringLiteral("<html><body><b>%1</b>").arg(function.toHtmlEscaped());
+	if (!description.isEmpty())
+		tip += QStringLiteral(" — %1").arg(description.toHtmlEscaped());
+	if (!syntax.isEmpty())
+		tip += QStringLiteral("<br><br><b>Syntax:<br></b> <code>%1</code>").arg(syntax.toHtmlEscaped());
+	if (!example.isEmpty())
+		tip += QStringLiteral("<br><br><b>Example:<br></b> <code>%1</code>").arg(example.toHtmlEscaped());
+	if (!remark.isEmpty())
+		tip += QStringLiteral("<br><br><b>Note:<br></b> %1").arg(remark.toHtmlEscaped());
+	tip += QStringLiteral("</body></html>");
+	return tip;
+}
+
 QString ExpressionParser::constantDescription(const QString& constant) {
 	for (int index = 0; index < _number_constants; index++) {
 		if (constant == QLatin1String(_constants[index].name))
@@ -293,6 +364,7 @@ bool ExpressionParser::isValid(const QString& expr, const QStringList& vars) {
 	gsl_set_error_handler_off();
 
 	Parser parser(false);
+	ParserLastErrorMessage lock(parser, getInstance()->m_lastErrorMessage);
 	parser.setSkipSpecialFunctionEvaluation(true);
 
 	for (const auto& var : vars)
@@ -352,10 +424,11 @@ bool ExpressionParser::tryEvaluateCartesian(const QString& expr,
 											QVector<double>* xVector,
 											QVector<double>* yVector,
 											const QStringList& paramNames,
-											const QVector<double>& paramValues) {
+											const QVector<double>& paramValues,
+											RangeT::Scale scale) {
 	DEBUG(Q_FUNC_INFO << ", v0: range = " << range.toStdString())
 	const double step = range.stepSize(count);
-	DEBUG(Q_FUNC_INFO << ", range = " << range.toStdString() << ", step = " << step)
+	DEBUG(Q_FUNC_INFO << ", range = " << range.toStdString() << ", step = " << step << ", scale = " << (int)scale)
 
 	Parser parser(true);
 	ParserLastErrorMessage lock(parser, m_lastErrorMessage);
@@ -365,8 +438,53 @@ bool ExpressionParser::tryEvaluateCartesian(const QString& expr,
 
 	const auto numberLocale = QLocale();
 	gsl_set_error_handler_off();
+
+	// Generate points based on the axis scale
 	for (int i = 0; i < count; i++) {
-		const double x{range.start() + step * i};
+		double x;
+
+		// Use logarithmic spacing for log scales, linear spacing otherwise
+		switch (scale) {
+		case RangeT::Scale::Log10:
+			if (range.start() > 0 && range.end() > 0) {
+				const double logStart = log10(range.start());
+				const double logEnd = log10(range.end());
+				const double logStep = (logEnd - logStart) / (count - 1);
+				x = pow(10.0, logStart + logStep * i);
+			} else {
+				x = range.start() + step * i; // fallback to linear
+			}
+			break;
+		case RangeT::Scale::Log2:
+			if (range.start() > 0 && range.end() > 0) {
+				const double logStart = log2(range.start());
+				const double logEnd = log2(range.end());
+				const double logStep = (logEnd - logStart) / (count - 1);
+				x = exp2(logStart + logStep * i);
+			} else {
+				x = range.start() + step * i; // fallback to linear
+			}
+			break;
+		case RangeT::Scale::Ln:
+			if (range.start() > 0 && range.end() > 0) {
+				const double logStart = log(range.start());
+				const double logEnd = log(range.end());
+				const double logStep = (logEnd - logStart) / (count - 1);
+				x = exp(logStart + logStep * i);
+			} else {
+				x = range.start() + step * i; // fallback to linear
+			}
+			break;
+		case RangeT::Scale::Linear:
+		case RangeT::Scale::Sqrt:
+		case RangeT::Scale::Square:
+		case RangeT::Scale::Inverse:
+		default:
+			// Linear spacing for unhandled enum values
+			x = range.start() + step * i;
+			break;
+		}
+
 		parser.assign_symbol("x", x);
 
 		double y = parser.parse(qPrintable(expr), qPrintable(numberLocale.name()));
@@ -375,8 +493,8 @@ bool ExpressionParser::tryEvaluateCartesian(const QString& expr,
 		if (parser.parseErrors() > 0)
 			return false;
 
-		if (std::isnan(y))
-			WARN(Q_FUNC_INFO << ", WARNING: expression " << STDSTRING(expr) << " evaluated @ " << x << " is NAN")
+		// if (std::isnan(y))
+		//	WARN(Q_FUNC_INFO << ", WARNING: expression " << STDSTRING(expr) << " evaluated @ " << x << " is NAN")
 
 		(*xVector)[i] = x;
 		(*yVector)[i] = y;
@@ -436,8 +554,8 @@ bool ExpressionParser::tryEvaluateCartesian(const QString& expr,
 		if (parser.parseErrors() > 0)
 			return false;
 
-		if (std::isnan(y))
-			WARN(Q_FUNC_INFO << ", WARNING: expression " << STDSTRING(expr) << " evaluated @ " << xVector->at(i) << " is NAN")
+		// if (std::isnan(y))
+		//	WARN(Q_FUNC_INFO << ", WARNING: expression " << STDSTRING(expr) << " evaluated @ " << xVector->at(i) << " is NAN")
 
 		(*yVector)[i] = y;
 	}
@@ -532,6 +650,175 @@ double ma(const std::string_view& variable, const std::weak_ptr<Payload> payload
 		return NAN;
 	}
 	return (cell(p->rowIndex - 1, variable, payload) + cell(p->rowIndex, variable, payload)) / 2.;
+}
+
+/**
+ * \brief Unwrap phase angles by changing deltas greater than period/2 to their period complement.
+ *
+ * Implements the NumPy unwrap algorithm. Discontinuities larger than period/2 are corrected
+ * by adding multiples of period to restore continuity.
+ *
+ * \param period The wrapping period (e.g., 2π for radians, 360 for degrees, or any custom value)
+ * \param variable Column name containing the wrapped phase data
+ * \param payload Parser context with row index and column data
+ * \return Unwrapped value at the current row
+ */
+double unwrapWithPeriod(double period, const std::string_view& variable, const std::weak_ptr<Payload> payload) {
+	const auto p = std::dynamic_pointer_cast<PayloadExpressionParser>(payload.lock());
+	if (!p) {
+		Q_ASSERT(p);
+		return NAN;
+	}
+
+	// Find the variable's data vector
+	for (int i = 0; i < p->vars->length(); i++) {
+		if (p->vars->at(i).compare(QLatin1String(variable)) == 0) {
+			const auto& data = *p->xVectors->at(i);
+			const auto currentRow = p->rowIndex;
+
+			if (currentRow < 0 || currentRow >= data.size())
+				return NAN;
+
+			// First row: return as-is
+			if (currentRow == 0)
+				return data[0];
+
+			// NumPy unwrap algorithm with custom period
+			// discont = period/2 (default behavior)
+			const double discont = period / 2.0;
+			const double halfPeriod = period / 2.0;
+			double cumsum = 0.0;
+
+			for (qsizetype row = 1; row <= currentRow; row++) {
+				double diff = data[row] - data[row - 1];
+				// Only correct if |diff| > discont
+				if (fabs(diff) > discont) {
+					// Wrap diff to [-period/2, period/2]
+					double diff_wrapped = fmod(diff + halfPeriod, period);
+					if (diff_wrapped < 0)
+						diff_wrapped += period;
+					diff_wrapped -= halfPeriod;
+					// Correction is the difference between wrapped and original
+					cumsum += diff_wrapped - diff;
+				}
+			}
+
+			return data[currentRow] + cumsum;
+		}
+	}
+	return NAN;
+}
+
+/**
+ * \brief Unwrap phase angles with default period of 2π.
+ * \sa unwrapWithPeriod
+ */
+double unwrap(const std::string_view& variable, const std::weak_ptr<Payload> payload) {
+	// Default period = 2*pi
+	return unwrapWithPeriod(2.0 * M_PI, variable, payload);
+}
+
+/**
+ * \brief Calculate the difference between consecutive elements.
+ *
+ * Returns current_value - previous_value. First row returns NaN (no previous value).
+ * Equivalent to NumPy's diff() with prepend=NaN.
+ */
+double diff(const std::string_view& variable, const std::weak_ptr<Payload> payload) {
+	const auto p = std::dynamic_pointer_cast<PayloadExpressionParser>(payload.lock());
+	if (!p) {
+		Q_ASSERT(p);
+		return NAN;
+	}
+	if (p->rowIndex == 0)
+		return NAN; // No previous value for first row
+	return cell(p->rowIndex, variable, payload) - cell(p->rowIndex - 1, variable, payload);
+}
+
+/**
+ * \brief Calculate the cumulative sum of elements up to and including the current row.
+ *
+ * Returns sum(data[0:current_row+1]). Equivalent to NumPy's cumsum().
+ */
+double cumsum(const std::string_view& variable, const std::weak_ptr<Payload> payload) {
+	const auto p = std::dynamic_pointer_cast<PayloadExpressionParser>(payload.lock());
+	if (!p) {
+		Q_ASSERT(p);
+		return NAN;
+	}
+
+	for (int i = 0; i < p->vars->length(); i++) {
+		if (p->vars->at(i).compare(QLatin1String(variable)) == 0) {
+			const auto& data = *p->xVectors->at(i);
+			double sum = 0.0;
+			for (qsizetype row = 0; row <= p->rowIndex && row < data.size(); row++)
+				sum += data[row];
+			return sum;
+		}
+	}
+	return NAN;
+}
+
+/**
+ * \brief Calculate the cumulative product of elements up to and including the current row.
+ *
+ * Returns prod(data[0:current_row+1]). Equivalent to NumPy's cumprod().
+ */
+double cumprod(const std::string_view& variable, const std::weak_ptr<Payload> payload) {
+	const auto p = std::dynamic_pointer_cast<PayloadExpressionParser>(payload.lock());
+	if (!p) {
+		Q_ASSERT(p);
+		return NAN;
+	}
+
+	for (int i = 0; i < p->vars->length(); i++) {
+		if (p->vars->at(i).compare(QLatin1String(variable)) == 0) {
+			const auto& data = *p->xVectors->at(i);
+			double prod = 1.0;
+			for (qsizetype row = 0; row <= p->rowIndex && row < data.size(); row++)
+				prod *= data[row];
+			return prod;
+		}
+	}
+	return NAN;
+}
+
+/**
+ * \brief Get the value from n rows before the current row.
+ *
+ * Returns the value of the column at (current_row - n). Returns NaN if the
+ * resulting index is out of bounds. Equivalent to SQL's LAG() window function.
+ *
+ * \param n Number of rows to look back (must be positive)
+ * \param variable Column name
+ * \param payload Parser context with row index and column data
+ */
+double lag(double n, const std::string_view& variable, const std::weak_ptr<Payload> payload) {
+	const auto p = std::dynamic_pointer_cast<PayloadExpressionParser>(payload.lock());
+	if (!p) {
+		Q_ASSERT(p);
+		return NAN;
+	}
+	return cell(p->rowIndex - static_cast<qsizetype>(n), variable, payload);
+}
+
+/**
+ * \brief Get the value from n rows after the current row.
+ *
+ * Returns the value of the column at (current_row + n). Returns NaN if the
+ * resulting index is out of bounds. Equivalent to SQL's LEAD() window function.
+ *
+ * \param n Number of rows to look ahead (must be positive)
+ * \param variable Column name
+ * \param payload Parser context with row index and column data
+ */
+double lead(double n, const std::string_view& variable, const std::weak_ptr<Payload> payload) {
+	const auto p = std::dynamic_pointer_cast<PayloadExpressionParser>(payload.lock());
+	if (!p) {
+		Q_ASSERT(p);
+		return NAN;
+	}
+	return cell(p->rowIndex + static_cast<qsizetype>(n), variable, payload);
 }
 
 double mr(const std::string_view& variable, const std::weak_ptr<Payload> payload) {
@@ -656,19 +943,19 @@ double rsample(const std::string_view& variable, const std::weak_ptr<Payload> pa
 }
 
 void ExpressionParser::setSpecialFunctionValuePayload(const char* function_name, func_tValuePayload funct, std::shared_ptr<Payload> payload) {
-	Parser::set_specialfunctionValuePayload(function_name, funct, payload);
+	Parser::set_specialfunctionValuePayload(function_name, std::move(funct), std::move(payload));
 }
 
 void ExpressionParser::setSpecialFunction2ValuePayload(const char* function_name, func_t2ValuePayload funct, std::shared_ptr<Payload> payload) {
-	Parser::set_specialfunction2ValuePayload(function_name, funct, payload);
+	Parser::set_specialfunction2ValuePayload(function_name, std::move(funct), std::move(payload));
 }
 
 void ExpressionParser::setSpecialFunctionVariablePayload(const char* function_name, func_tVariablePayload funct, std::shared_ptr<Payload> payload) {
-	Parser::set_specialfunctionVariablePayload(function_name, funct, payload);
+	Parser::set_specialfunctionVariablePayload(function_name, std::move(funct), std::move(payload));
 }
 
 void ExpressionParser::setSpecialFunctionValueVariablePayload(const char* function_name, func_tValueVariablePayload funct, std::shared_ptr<Payload> payload) {
-	Parser::set_specialfunctionValueVariablePayload(function_name, funct, payload);
+	Parser::set_specialfunctionValueVariablePayload(function_name, std::move(funct), std::move(payload));
 }
 
 /*!
@@ -716,6 +1003,13 @@ bool ExpressionParser::tryEvaluateCartesian(const QString& expr,
 	parser.set_specialfunctionValueVariablePayload(specialfun_smr, smr, payload);
 	parser.set_specialfunctionValueVariablePayload(specialfun_psample, psample, payload);
 	parser.set_specialfunctionVariablePayload(specialfun_rsample, rsample, payload);
+	parser.set_specialfunctionVariablePayload(specialfun_unwrap, unwrap, payload);
+	parser.set_specialfunctionValueVariablePayload(specialfun_unwrap_period, unwrapWithPeriod, payload);
+	parser.set_specialfunctionVariablePayload(specialfun_diff, diff, payload);
+	parser.set_specialfunctionVariablePayload(specialfun_cumsum, cumsum, payload);
+	parser.set_specialfunctionVariablePayload(specialfun_cumprod, cumprod, payload);
+	parser.set_specialfunctionValueVariablePayload(specialfun_lag, lag, payload);
+	parser.set_specialfunctionValueVariablePayload(specialfun_lead, lead, payload);
 
 	bool constExpression = false;
 	for (qsizetype i = 0; i < minSize || (constExpression && i < yVector->size()); i++) {
@@ -741,8 +1035,8 @@ bool ExpressionParser::tryEvaluateCartesian(const QString& expr,
 		// if (parser.parseErrors() > 0)
 		//	return false;
 
-		if (std::isnan(y))
-			WARN(Q_FUNC_INFO << ", WARNING: expression " << STDSTRING(tmpExpr) << " evaluated to NAN")
+		// if (std::isnan(y))
+		//	WARN(Q_FUNC_INFO << ", WARNING: expression " << STDSTRING(tmpExpr) << " evaluated to NAN")
 
 		(*yVector)[i] = y;
 	}
@@ -804,30 +1098,43 @@ bool ExpressionParser::tryEvaluateParametric(const QString& xexpr,
 	const Range<double> range{min, max};
 	const double step = range.stepSize(count);
 
-	Parser parser(true);
-	ParserLastErrorMessage lock(parser, m_lastErrorMessage);
+	// use two separate parser instances for the x- and y-expressions:
+	// the "high performance" mode of the parser records, on its very first parse() call,
+	// which symbols are actually used and restricts all subsequent parse() calls to only
+	// those symbols. since xexpr and yexpr are generally different expressions that may use
+	// different sets of symbols/functions (e.g. xexpr = "1+sin(t)", yexpr = "cos(t)*(1+sin(t))"),
+	// sharing a single parser between them would incorrectly reject symbols in yexpr that
+	// don't happen to appear in xexpr (and vice versa).
+	Parser xParser(true);
+	Parser yParser(true);
 
 	const auto numberLocale = QLocale();
 	for (int i = 0; i < count; i++) {
-		parser.assign_symbol("t", range.start() + step * i);
-		parser.assign_symbol("i", i + 1);
+		xParser.assign_symbol("t", range.start() + step * i);
+		xParser.assign_symbol("i", i + 1);
+		yParser.assign_symbol("t", range.start() + step * i);
+		yParser.assign_symbol("i", i + 1);
 
-		double x = parser.parse(qPrintable(xexpr), qPrintable(numberLocale.name()));
-		if (parser.parseErrors() > 0) // try default locale if failing
-			x = parser.parse(qPrintable(xexpr), "en_US");
-		if (parser.parseErrors() > 0)
+		double x = xParser.parse(qPrintable(xexpr), qPrintable(numberLocale.name()));
+		if (xParser.parseErrors() > 0) // try default locale if failing
+			x = xParser.parse(qPrintable(xexpr), "en_US");
+		if (xParser.parseErrors() > 0) {
+			m_lastErrorMessage = QString::fromStdString(xParser.lastErrorMessage());
 			return false;
+		}
 
-		double y = parser.parse(qPrintable(yexpr), qPrintable(numberLocale.name()));
-		if (parser.parseErrors() > 0) // try default locale if failing
-			y = parser.parse(qPrintable(yexpr), "en_US");
-		if (parser.parseErrors() > 0)
+		double y = yParser.parse(qPrintable(yexpr), qPrintable(numberLocale.name()));
+		if (yParser.parseErrors() > 0) // try default locale if failing
+			y = yParser.parse(qPrintable(yexpr), "en_US");
+		if (yParser.parseErrors() > 0) {
+			m_lastErrorMessage = QString::fromStdString(yParser.lastErrorMessage());
 			return false;
+		}
 
-		if (std::isnan(x))
-			WARN(Q_FUNC_INFO << ", WARNING: X expression " << STDSTRING(xexpr) << " evaluated @ " << range.start() + step * i << " is NAN")
-		if (std::isnan(y))
-			WARN(Q_FUNC_INFO << ", WARNING: Y expression " << STDSTRING(yexpr) << " evaluated @ " << range.start() + step * i << " is NAN")
+		// if (std::isnan(x))
+		//	WARN(Q_FUNC_INFO << ", WARNING: X expression " << STDSTRING(xexpr) << " evaluated @ " << range.start() + step * i << " is NAN")
+		// if (std::isnan(y))
+		//	WARN(Q_FUNC_INFO << ", WARNING: Y expression " << STDSTRING(yexpr) << " evaluated @ " << range.start() + step * i << " is NAN")
 
 		(*xVector)[i] = x;
 		(*yVector)[i] = y;

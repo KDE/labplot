@@ -19,12 +19,15 @@
 #include <KLineEdit>
 #include <KLocalizedString>
 #include <KUrlComboBox>
+#include <KWindowConfig>
 
 #include <QActionGroup>
 #include <QApplication>
 #include <QColor>
 #include <QComboBox>
+#include <QDir>
 #include <QFileDialog>
+#include <QFileInfo>
 #include <QImageReader>
 #include <QCheckBox>
 #include <QLabel>
@@ -86,6 +89,115 @@ void GuiTools::updatePenStyles(QComboBox* comboBox, const QColor& color) {
 		comboBox->addItem(QIcon(pm), list[i]);
 	}
 	comboBox->setCurrentIndex(index);
+}
+
+// helper to create a QPen for a given Line::Style (for drawing in UI)
+static QPen penForLineStyle(Line::Style style, const QColor& color, qreal width) {
+	QPen pen;
+	pen.setColor(color);
+	pen.setWidthF(width);
+	pen.setJoinStyle(Qt::MiterJoin);
+
+	if (style == Line::Style::RoundDotLine) {
+		pen.setCapStyle(Qt::RoundCap);
+		pen.setStyle(Qt::CustomDashLine);
+		pen.setDashPattern({0.001, 2.0});
+	} else {
+		pen.setCapStyle(Qt::FlatCap);
+		pen.setStyle(static_cast<Qt::PenStyle>(style));
+	}
+	return pen;
+}
+
+/*!
+	fills the ComboBox \c combobox with Line::Style values including RoundDotLine.
+*/
+void GuiTools::updateLineStyles(QComboBox* comboBox, const QColor& color) {
+	int index = comboBox->currentIndex();
+	comboBox->clear();
+
+	QPainter pa;
+	int offset = 2;
+	int w = 50;
+	int h = 10;
+	QPixmap pm(w, h);
+	comboBox->setIconSize(QSize(w, h));
+
+	static std::array<QString, 7> list = {i18n("No Line"),
+										  i18n("Solid Line"),
+										  i18n("Dash Line"),
+										  i18n("Dot Line"),
+										  i18n("Dash-dot Line"),
+										  i18n("Dash-dot-dot Line"),
+										  i18n("Round Dot Line")};
+	for (int i = 0; i < 7; i++) {
+		pm.fill(Qt::transparent);
+		pa.begin(&pm);
+		pa.setRenderHint(QPainter::Antialiasing, true);
+		pa.setPen(penForLineStyle(static_cast<Line::Style>(i), color, 1));
+		pa.drawLine(offset, h / 2, w - offset, h / 2);
+		pa.end();
+		comboBox->addItem(QIcon(pm), list[i]);
+	}
+	comboBox->setCurrentIndex(index);
+}
+
+/*!
+	fills the QMenu \c menu with Line::Style values including RoundDotLine.
+*/
+void GuiTools::updateLineStyles(QMenu* menu, QActionGroup* actionGroup, const QColor& color) {
+	QPainter pa;
+	int offset = 2;
+	int w = 50;
+	int h = 10;
+	QPixmap pm(w, h);
+
+	static std::array<QString, 7> list = {i18n("No Line"),
+										  i18n("Solid Line"),
+										  i18n("Dash Line"),
+										  i18n("Dot Line"),
+										  i18n("Dash-dot Line"),
+										  i18n("Dash-dot-dot Line"),
+										  i18n("Round Dot Line")};
+
+	QAction* action;
+	if (actionGroup->actions().isEmpty()) {
+		menu->setStyleSheet(QLatin1String("QMenu::icon { width:50px; height:10px; }"));
+
+		for (int i = 0; i < 7; i++) {
+			pm.fill(Qt::transparent);
+			pa.begin(&pm);
+			pa.setRenderHint(QPainter::Antialiasing, true);
+			pa.setPen(penForLineStyle(static_cast<Line::Style>(i), color, 1));
+			pa.drawLine(offset, h / 2, w - offset, h / 2);
+			pa.end();
+			action = new QAction(QIcon(pm), list[i], actionGroup);
+			action->setCheckable(true);
+			menu->addAction(action);
+		}
+	} else {
+		for (int i = 0; i < 7; i++) {
+			pm.fill(Qt::transparent);
+			pa.begin(&pm);
+			pa.setRenderHint(QPainter::Antialiasing, true);
+			pa.setPen(penForLineStyle(static_cast<Line::Style>(i), color, 1));
+			pa.drawLine(offset, h / 2, w - offset, h / 2);
+			pa.end();
+			action = actionGroup->actions().at(i);
+			action->setIcon(QIcon(pm));
+		}
+	}
+}
+
+void GuiTools::selectLineStyleAction(QActionGroup* actionGroup, Line::Style style) {
+	int index = static_cast<int>(style);
+	Q_ASSERT(index < actionGroup->actions().size());
+	actionGroup->actions().at(index)->setChecked(true);
+}
+
+Line::Style GuiTools::lineStyleFromAction(QActionGroup* actionGroup, QAction* action) {
+	int index = actionGroup->actions().indexOf(action);
+	return static_cast<Line::Style>(index);
 }
 
 /*!
@@ -330,7 +442,7 @@ QString GuiTools::openImageFile(const QString& className) {
 }
 
 // convert PDF to QImage using Poppler
-QImage GuiTools::importPDFFile(const QString& fileName) {
+QImage GuiTools::importPDFFile(const QString& fileName, double scale, double renderDpi) {
 	// DEBUG(Q_FUNC_INFO << ", PDF file name = " << STDSTRING(fileName));
 #ifdef HAVE_POPPLER
 	auto document = Poppler::Document::load(fileName);
@@ -351,12 +463,32 @@ QImage GuiTools::importPDFFile(const QString& fileName) {
 	document->setRenderHint(Poppler::Document::TextSlightHinting);
 	document->setRenderHint(Poppler::Document::ThinLineSolid);
 
-	const static int dpi = QGuiApplication::primaryScreen()->physicalDotsPerInchX();
-	auto image = page->renderToImage(dpi, dpi);
+	QScreen* screen = QGuiApplication::primaryScreen();
+	if (!screen) {
+		WARN("Primary screen is null");
+		return {};
+	}
 
+	const qreal logicalDpi = screen->logicalDotsPerInchX();
+	const qreal pixelRatio = screen->devicePixelRatio();
+	const qreal effectiveScale = (scale > 0.0) ? scale : 1.0;
+
+	const qreal effectiveRenderDpi = (renderDpi > 0.0) ? renderDpi : logicalDpi * pixelRatio * effectiveScale;
+
+	auto image = page->renderToImage(effectiveRenderDpi, effectiveRenderDpi);
+
+	if (!image.isNull()) {
+		if (image.format() != QImage::Format_ARGB32_Premultiplied)
+			image = image.convertToFormat(QImage::Format_ARGB32_Premultiplied);
+
+		const qreal imageDpr = effectiveRenderDpi / (logicalDpi * effectiveScale);
+		image.setDevicePixelRatio(imageDpr);
+	}
 	return image;
 #else
 	Q_UNUSED(fileName)
+	Q_UNUSED(scale)
+	Q_UNUSED(renderDpi)
 	DEBUG(Q_FUNC_INFO << ", POPPLER not available!")
 	return {};
 #endif
@@ -382,8 +514,25 @@ QImage GuiTools::imageFromPDFData(const QByteArray& data, double zoomFactor) {
 	document->setRenderHint(Poppler::Document::TextSlightHinting);
 	document->setRenderHint(Poppler::Document::ThinLineSolid);
 
-	const static int dpi = QGuiApplication::primaryScreen()->physicalDotsPerInchX();
-	auto image = page->renderToImage(zoomFactor * dpi, zoomFactor * dpi);
+	QScreen* screen = QGuiApplication::primaryScreen();
+	if (!screen) {
+		WARN("Primary screen is null");
+		return {};
+	}
+
+	const qreal logicalDpi = screen->logicalDotsPerInchX();
+	const qreal pixelRatio = screen->devicePixelRatio();
+	const qreal effectiveZoom = (zoomFactor > 0.0) ? zoomFactor : 1.0;
+
+	const qreal renderDpi = logicalDpi * pixelRatio * effectiveZoom;
+	auto image = page->renderToImage(renderDpi, renderDpi);
+
+	if (!image.isNull()) {
+		if (image.format() != QImage::Format_ARGB32_Premultiplied)
+			image = image.convertToFormat(QImage::Format_ARGB32_Premultiplied);
+
+		image.setDevicePixelRatio(pixelRatio);
+	}
 
 	return image;
 #else
@@ -391,6 +540,61 @@ QImage GuiTools::imageFromPDFData(const QByteArray& data, double zoomFactor) {
 	Q_UNUSED(zoomFactor)
 	return {};
 #endif
+}
+
+void GuiTools::setPixmapFromImage(QLabel* label, const QImage& image) {
+	if (!label)
+		return;
+
+	if (image.isNull()) {
+		label->clear();
+		label->hide();
+		return;
+	}
+
+	const qreal imageDpr = (image.devicePixelRatio() > 0.0) ? image.devicePixelRatio() : 1.0;
+	const QSize logicalSize(qCeil(image.width() / imageDpr), qCeil(image.height() / imageDpr));
+
+	QPixmap pixmap = QPixmap::fromImage(image);
+	pixmap.setDevicePixelRatio(imageDpr);
+
+	label->setScaledContents(false);
+	label->setPixmap(pixmap);
+	label->setFixedSize(logicalSize);
+	label->show();
+}
+
+QImage GuiTools::recolorMonochromeImage(const QImage& image, const QColor& foregroundColor, const QColor& backgroundColor) {
+	if (image.isNull())
+		return {};
+
+	QImage source = image.convertToFormat(QImage::Format_ARGB32_Premultiplied);
+	source.setDevicePixelRatio(image.devicePixelRatio());
+
+	QImage result(source.size(), QImage::Format_ARGB32_Premultiplied);
+	result.setDevicePixelRatio(source.devicePixelRatio());
+
+	const QColor fg = foregroundColor.isValid() ? foregroundColor : QColor(Qt::black);
+	const QColor bg = backgroundColor.isValid() ? backgroundColor : QColor(Qt::white);
+
+	for (int y = 0; y < source.height(); ++y) {
+		for (int x = 0; x < source.width(); ++x) {
+			const QRgb pixel = source.pixel(x, y);
+
+			const int sourceAlpha = qAlpha(pixel);
+			const int gray = qGray(pixel);
+			const int coverage = qBound(0, (255 - gray) * sourceAlpha / 255, 255);
+			const int inverseCoverage = 255 - coverage;
+
+			const int r = (fg.red() * coverage + bg.red() * inverseCoverage + 127) / 255;
+			const int g = (fg.green() * coverage + bg.green() * inverseCoverage + 127) / 255;
+			const int b = (fg.blue() * coverage + bg.blue() * inverseCoverage + 127) / 255;
+
+			result.setPixelColor(x, y, QColor(r, g, b, 255));
+		}
+	}
+
+	return result;
 }
 
 /*
@@ -425,7 +629,7 @@ QString GuiTools::loadFunction(ExpressionTextEdit* te, KComboBox* cbCategory, KC
 	const QString& dir = mainGroup.readEntry("LastOpenDir", "");
 
 	//using KFileWidget to add custom widgets
-	auto* fileWidget = new KFileWidget(QUrl(dir), &dialog);
+	auto* fileWidget = new KFileWidget(dir.isEmpty() ? QUrl() : QUrl::fromLocalFile(dir), &dialog);
 	fileWidget->setOperationMode(KFileWidget::Opening);
 	fileWidget->setMode(KFile::File);
 
@@ -442,29 +646,40 @@ QString GuiTools::loadFunction(ExpressionTextEdit* te, KComboBox* cbCategory, KC
 	fileWidget->cancelButton()->show();
 	QObject::connect(fileWidget->okButton(), &QPushButton::clicked, &dialog, &QDialog::accept);
 	QObject::connect(fileWidget, &KFileWidget::selectionChanged, &dialog, [=]() {
-		QString fileName = fileWidget->locationEdit()->currentText();
-		auto currentDir = fileWidget->baseUrl().toLocalFile();
-		fileName.prepend(currentDir);
+		const QString fileName = QDir(fileWidget->baseUrl().toLocalFile()).absoluteFilePath(fileWidget->locationEdit()->currentText());
 		if (QFile::exists(fileName))
 			fileWidget->okButton()->setEnabled(true);
 	});
 	QObject::connect(fileWidget->cancelButton(), &QPushButton::clicked, &dialog, &QDialog::reject);
 	layout->addWidget(fileWidget);
 
-	if (dialog.exec() == QDialog::Accepted) {
-		QString fileName = fileWidget->locationEdit()->currentText();
-		auto currentDir = fileWidget->baseUrl().toLocalFile();
-		fileName.prepend(currentDir);
+	dialog.winId();
+	auto dialogGroup = Settings::group(QStringLiteral("LoadFunctionDialog"));
+	if (dialogGroup.exists()) {
+		KWindowConfig::restoreWindowSize(dialog.windowHandle(), dialogGroup);
+		dialog.resize(dialog.windowHandle()->size());
+	}
+
+	const int result = dialog.exec();
+	KWindowConfig::saveWindowSize(dialog.windowHandle(), dialogGroup);
+	if (result == QDialog::Accepted) {
+		fileWidget->slotOk();
+		QString fileName = fileWidget->selectedFile();
+		if (fileName.isEmpty())
+			fileName = QDir(fileWidget->baseUrl().toLocalFile()).absoluteFilePath(fileWidget->locationEdit()->currentText());
+		const QString currentDir = QFileInfo(fileName).absolutePath();
+		if (currentDir != dir)
+			mainGroup.writeEntry("LastOpenDir", currentDir);
 
 		//load config from file if accepted
 		QDEBUG(Q_FUNC_INFO << ", load function from file" << fileName)
 
 		KConfig config(fileName);
 		auto general = config.group(QLatin1String("General"));
-		te->setPlainText(general.readEntry("Function", ""));
-		// switch to custom model
+		// switch to custom model before setting the function text so that parameter names are parsed from the loaded text
 		if (cbCategory)
 			cbCategory->setCurrentIndex(cbCategory->count() - 1);
+		te->setPlainText(general.readEntry("Function", ""));
 
 		auto description = general.readEntry("Description", "");
 		auto comment = general.readEntry("Comment", "");

@@ -34,6 +34,7 @@ SymbolWidget::SymbolWidget(QWidget* parent)
 	connect(ui.sbSize, QOverload<double>::of(&NumberSpinBox::valueChanged), this, &SymbolWidget::sizeChanged);
 	connect(ui.sbRotation, QOverload<int>::of(&QSpinBox::valueChanged), this, &SymbolWidget::rotationChanged);
 	connect(ui.sbOpacity, QOverload<int>::of(&QSpinBox::valueChanged), this, &SymbolWidget::opacityChanged);
+	connect(ui.chkClip, &QCheckBox::toggled, this, &SymbolWidget::clipChanged);
 
 	connect(ui.cbFillingStyle, QOverload<int>::of(&QComboBox::currentIndexChanged), this, &SymbolWidget::fillingStyleChanged);
 	connect(ui.kcbFillingColor, &KColorButton::changed, this, &SymbolWidget::fillingColorChanged);
@@ -41,6 +42,11 @@ SymbolWidget::SymbolWidget(QWidget* parent)
 	connect(ui.cbBorderStyle, QOverload<int>::of(&QComboBox::currentIndexChanged), this, &SymbolWidget::borderStyleChanged);
 	connect(ui.kcbBorderColor, &KColorButton::changed, this, &SymbolWidget::borderColorChanged);
 	connect(ui.sbBorderWidth, QOverload<double>::of(&NumberSpinBox::valueChanged), this, &SymbolWidget::borderWidthChanged);
+
+	// tooltips texts (TODO: move all translatable strings in this class to retranslateUi)
+	QString info = i18n("Clip symbols at the boundaries of the plot area,");
+	ui.lClip->setToolTip(info);
+	ui.chkClip->setToolTip(info);
 }
 
 void SymbolWidget::setSymbols(const QList<Symbol*>& symbols) {
@@ -55,6 +61,7 @@ void SymbolWidget::setSymbols(const QList<Symbol*>& symbols) {
 	connect(m_symbol, &Symbol::sizeChanged, this, &SymbolWidget::symbolSizeChanged);
 	connect(m_symbol, &Symbol::rotationAngleChanged, this, &SymbolWidget::symbolRotationAngleChanged);
 	connect(m_symbol, &Symbol::opacityChanged, this, &SymbolWidget::symbolOpacityChanged);
+	connect(m_symbol, &Symbol::clipChanged, this, &SymbolWidget::symbolClipChanged);
 	connect(m_symbol, &Symbol::brushChanged, this, &SymbolWidget::symbolBrushChanged);
 	connect(m_symbol, &Symbol::penChanged, this, &SymbolWidget::symbolPenChanged);
 }
@@ -65,7 +72,7 @@ void SymbolWidget::showEvent(QShowEvent* event) {
 }
 
 /*!
- * this functions adjusts the width of the first column in the layout of BackgroundWidget
+ * this function adjusts the width of the first column in the layout of BackgroundWidget
  * to the width of the first column in the layout of the parent widget
  * which BackgroundWidget is being embedded into.
  */
@@ -106,6 +113,7 @@ void SymbolWidget::styleChanged(int index) {
 		ui.sbSize->setEnabled(false);
 		ui.sbRotation->setEnabled(false);
 		ui.sbOpacity->setEnabled(false);
+		ui.chkClip->setEnabled(false);
 
 		ui.kcbFillingColor->setEnabled(false);
 		ui.cbFillingStyle->setEnabled(false);
@@ -117,6 +125,7 @@ void SymbolWidget::styleChanged(int index) {
 		ui.sbSize->setEnabled(true);
 		ui.sbRotation->setEnabled(true);
 		ui.sbOpacity->setEnabled(true);
+		ui.chkClip->setEnabled(true);
 
 		// enable/disable the symbol filling options in the GUI depending on the currently selected symbol.
 		bool hasFilling = (style != Symbol::Style::Line && style != Symbol::Style::Cross && style != Symbol::Style::X && style != Symbol::Style::Asterisk
@@ -168,6 +177,13 @@ void SymbolWidget::opacityChanged(int value) {
 	qreal opacity = (float)value / 100.;
 	for (auto* symbol : m_symbols)
 		symbol->setOpacity(opacity);
+}
+
+void SymbolWidget::clipChanged(bool state) {
+	CONDITIONAL_LOCK_RETURN;
+
+	for (auto* symbol : m_symbols)
+		symbol->setClip(state);
 }
 
 void SymbolWidget::fillingStyleChanged(int index) {
@@ -270,6 +286,11 @@ void SymbolWidget::symbolOpacityChanged(qreal opacity) {
 	ui.sbOpacity->setValue(std::round(opacity * 100.0));
 }
 
+void SymbolWidget::symbolClipChanged(bool clip) {
+	CONDITIONAL_LOCK_RETURN;
+	ui.chkClip->setChecked(clip);
+}
+
 void SymbolWidget::symbolBrushChanged(const QBrush& brush) {
 	CONDITIONAL_LOCK_RETURN;
 	ui.cbFillingStyle->setCurrentIndex((int)brush.style());
@@ -294,6 +315,7 @@ void SymbolWidget::load() {
 	ui.sbSize->setValue(std::round(Worksheet::convertFromSceneUnits(m_symbol->size(), Worksheet::Unit::Point)));
 	ui.sbRotation->setValue(std::round(m_symbol->rotationAngle()));
 	ui.sbOpacity->setValue(std::round(m_symbol->opacity() * 100.0));
+	ui.chkClip->setChecked(m_symbol->clip());
 	ui.cbFillingStyle->setCurrentIndex((int)m_symbol->brush().style());
 	ui.kcbFillingColor->setColor(m_symbol->brush().color());
 	ui.cbBorderStyle->setCurrentIndex((int)m_symbol->pen().style());
@@ -311,6 +333,7 @@ void SymbolWidget::loadConfig(const KConfigGroup& group) {
 	ui.sbSize->setValue(std::round(Worksheet::convertFromSceneUnits(group.readEntry("SymbolSize", m_symbol->size()), Worksheet::Unit::Point)));
 	ui.sbRotation->setValue(std::round(group.readEntry("SymbolRotation", m_symbol->rotationAngle())));
 	ui.sbOpacity->setValue(std::round(group.readEntry("SymbolOpacity", m_symbol->opacity()) * 100.0));
+	ui.chkClip->setChecked(group.readEntry("SymbolClip", m_symbol->clip()));
 	ui.cbFillingStyle->setCurrentIndex(group.readEntry("SymbolFillingStyle", (int)m_symbol->brush().style()));
 	ui.kcbFillingColor->setColor(group.readEntry("SymbolFillingColor", m_symbol->brush().color()));
 	ui.cbBorderStyle->setCurrentIndex(group.readEntry("SymbolBorderStyle", (int)m_symbol->pen().style()));
@@ -327,6 +350,7 @@ void SymbolWidget::saveConfig(KConfigGroup& group) const {
 	group.writeEntry("SymbolSize", Worksheet::convertToSceneUnits(ui.sbSize->value(), Worksheet::Unit::Point));
 	group.writeEntry("SymbolRotation", ui.sbRotation->value());
 	group.writeEntry("SymbolOpacity", ui.sbOpacity->value() / 100.0);
+	group.writeEntry("SymbolClip", ui.chkClip->isChecked());
 	group.writeEntry("SymbolFillingStyle", ui.cbFillingStyle->currentIndex());
 	group.writeEntry("SymbolFillingColor", ui.kcbFillingColor->color());
 	group.writeEntry("SymbolBorderStyle", ui.cbBorderStyle->currentIndex());

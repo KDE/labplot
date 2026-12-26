@@ -44,6 +44,7 @@ public:
 	QColor textColor;
 	QFont textFont;
 	QString text;
+	Note::Mode mode{Note::Mode::PlainText};
 	Note* const q{nullptr};
 };
 
@@ -70,11 +71,11 @@ QIcon Note::icon() const {
 bool Note::printView() {
 #ifndef SDK
 	QPrinter printer;
-	auto* dlg = new QPrintDialog(&printer, m_view);
+	auto* dlg = new QPrintDialog(&printer, view());
 	dlg->setWindowTitle(i18nc("@title:window", "Print Note"));
 	bool ret;
 	if ((ret = (dlg->exec() == QDialog::Accepted)))
-		m_view->print(&printer);
+		view()->print(&printer);
 
 	delete dlg;
 	return ret;
@@ -85,8 +86,8 @@ bool Note::printView() {
 
 bool Note::printPreview() const {
 #ifndef SDK
-	auto* dlg = new QPrintPreviewDialog(m_view);
-	connect(dlg, &QPrintPreviewDialog::paintRequested, m_view, &NoteView::print);
+	auto* dlg = new QPrintPreviewDialog(view());
+	connect(dlg, &QPrintPreviewDialog::paintRequested, view(), &NoteView::print);
 	return dlg->exec();
 #else
 	return false;
@@ -129,6 +130,7 @@ BASIC_SHARED_D_READER_IMPL(Note, QString, text, text)
 BASIC_SHARED_D_READER_IMPL(Note, QColor, backgroundColor, backgroundColor)
 BASIC_SHARED_D_READER_IMPL(Note, QColor, textColor, textColor)
 BASIC_SHARED_D_READER_IMPL(Note, QFont, textFont, textFont)
+BASIC_SHARED_D_READER_IMPL(Note, Note::Mode, mode, mode)
 
 /* ============================ setter methods and undo commands ================= */
 STD_SETTER_CMD_IMPL_S(Note, SetText, QString, text)
@@ -159,17 +161,26 @@ void Note::setTextFont(const QFont& font) {
 		exec(new NoteSetTextFontCmd(d, font, ki18n("%1: set text font")));
 }
 
-QWidget* Note::view() const {
+STD_SETTER_CMD_IMPL_S(Note, SetMode, Note::Mode, mode)
+void Note::setMode(const Note::Mode& mode) {
+	Q_D(Note);
+	if (mode != d->mode)
+		exec(new NoteSetModeCmd(d, mode, ki18n("%1: set mode")));
+}
+
+QWidget* Note::createView() const {
 #ifndef SDK
-	if (!m_partView) {
-		m_view = new NoteView(const_cast<Note*>(this));
-		m_partView = m_view;
-	}
-	return m_partView;
+	return new NoteView(const_cast<Note*>(this));
 #else
 	return nullptr;
 #endif
 }
+
+#ifndef SDK
+NoteView* Note::view() const {
+	return static_cast<NoteView*>(AbstractPart::view());
+}
+#endif
 
 // ##############################################################################
 // ##################  Serialization/Deserialization  ###########################
@@ -189,6 +200,7 @@ void Note::save(QXmlStreamWriter* writer) const {
 	WRITE_QCOLOR(d->textColor);
 	WRITE_QFONT(d->textFont);
 	writer->writeAttribute(QStringLiteral("text"), d->text);
+	writer->writeAttribute(QStringLiteral("mode"), QString::number(static_cast<int>(d->mode)));
 	writer->writeEndElement();
 
 	writer->writeEndElement(); // close "note" section
@@ -227,6 +239,10 @@ bool Note::load(XmlStreamReader* reader, bool preview) {
 			READ_QCOLOR(d->textColor);
 			READ_QFONT(d->textFont);
 			d->text = attribs.value(QStringLiteral("text")).toString();
+
+			str = attribs.value(QStringLiteral("mode")).toString();
+			if (!str.isEmpty())
+				d->mode = static_cast<Note::Mode>(str.toInt());
 		} else { // unknown element
 			reader->raiseUnknownElementWarning();
 			if (!reader->skipToEndElement())

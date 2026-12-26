@@ -26,10 +26,14 @@ class Note : public AbstractPart {
 	Q_OBJECT
 
 public:
+	enum class Mode { PlainText, Markdown };
+
 	explicit Note(const QString& name);
 	~Note() override;
 
-	QWidget* view() const override;
+#ifndef SDK
+	NoteView* view() const;
+#endif
 	QIcon icon() const override;
 
 	bool exportView() const override;
@@ -40,6 +44,7 @@ public:
 	CLASS_D_ACCESSOR_DECL(QColor, backgroundColor, BackgroundColor)
 	CLASS_D_ACCESSOR_DECL(QColor, textColor, TextColor)
 	CLASS_D_ACCESSOR_DECL(QFont, textFont, TextFont)
+	CLASS_D_ACCESSOR_DECL(Mode, mode, Mode)
 
 	void save(QXmlStreamWriter*) const override;
 	bool load(XmlStreamReader*, bool preview) override;
@@ -51,13 +56,12 @@ Q_SIGNALS:
 	void backgroundColorChanged(const QColor&);
 	void textColorChanged(const QColor&);
 	void textFontChanged(const QFont&);
+	void modeChanged(Mode);
 
 private:
 	Q_DECLARE_PRIVATE(Note)
 	NotePrivate* const d_ptr;
-#ifndef SDK
-	mutable NoteView* m_view{nullptr};
-#endif
+	QWidget* createView() const override;
 };
 
 #endif // NOTE_H

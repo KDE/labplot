@@ -100,6 +100,8 @@
 #include "backend/notebook/Notebook.h"
 #include "frontend/notebook/NotebookView.h"
 #include <cantor/backend.h>
+#include <cantor/cantorlibs_version.h>
+#include <KParts/ReadWritePart>
 #endif
 
 
@@ -170,14 +172,14 @@ MainWin::~MainWin() {
 void MainWin::showPresenter() {
 	const auto* w = dynamic_cast<Worksheet*>(m_currentAspect);
 	if (w) {
-		auto* view = static_cast<WorksheetView*>(w->view());
+		auto* view = w->view();
 		view->presenterMode();
 	} else {
 		// currently active object is not a worksheet but we're asked to start in the presenter mode
 		// determine the first available worksheet and show it in the presenter mode
 		auto worksheets = m_project->children<Worksheet>();
 		if (worksheets.size() > 0) {
-			auto* view = static_cast<WorksheetView*>(worksheets.constFirst()->view());
+			auto* view = worksheets.constFirst()->view();
 			view->presenterMode();
 		} else
 			QMessageBox::information(this, i18n("Presenter Mode"), i18n("No worksheets are available in the project. The presenter mode will not be started."));
@@ -200,7 +202,7 @@ void MainWin::initGUI(const QString& fileName) {
 	setupGUI();
 	m_actionsManager->init();
 
-#ifdef Q_OS_MAC
+#ifdef Q_OS_MACOS
 #ifdef HAVE_TOUCHBAR
 	// setup touchbar before GUI (otherwise actions in the toolbar are not selectable)
 	m_touchBar = new KDMacTouchBar(this);
@@ -234,12 +236,12 @@ void MainWin::initGUI(const QString& fileName) {
 	if (!fileName.isEmpty()) {
 		initDocks();
 		if (Project::isSupportedProject(fileName)) {
-			QTimer::singleShot(0, this, [=]() {
+			QTimer::singleShot(0, this, [=, this]() {
 				openProject(fileName);
 			});
 		} else {
 			newProject();
-			QTimer::singleShot(0, this, [=]() {
+			QTimer::singleShot(0, this, [=, this]() {
 				importFileDialog(fileName);
 			});
 		}
@@ -528,7 +530,7 @@ bool MainWin::newProject(bool createInitialContent) {
 		m_actionsManager->m_visibilityAllAction->setChecked(true);
 
 	m_aspectTreeModel = new AspectTreeModel(m_project, this);
-	connect(m_aspectTreeModel, &AspectTreeModel::statusInfo, [=](const QString& text) {
+	connect(m_aspectTreeModel, &AspectTreeModel::statusInfo, [=, this](const QString& text) {
 		statusBar()->showMessage(text);
 	});
 
@@ -573,6 +575,12 @@ bool MainWin::newProject(bool createInitialContent) {
 			const auto& backend = group.readEntry(QLatin1String("LoadOnStartNotebook"), QString());
 			if (Cantor::Backend::listAvailableBackends().indexOf(backend) != -1)
 				addAspectToProject(new Notebook(backend));
+#endif
+			break;
+		}
+		case NewProject::WithScript: {
+#ifdef HAVE_SCRIPTING
+			addAspectToProject(new Script(i18n("Script"), QStringLiteral("Python")));
 #endif
 			break;
 		}
@@ -731,6 +739,12 @@ void MainWin::openProject() {
 	supportOthers = true;
 #endif
 
+#ifdef HAVE_SCRIPTING
+	extensions += QLatin1String(";;") + i18n("Python Scripts (*.py)");
+	allExtensions += QLatin1String(" *.py");
+	supportOthers = true;
+#endif
+
 	// add an entry for "All supported files" if we support more than labplot
 	if (supportOthers)
 		extensions = i18n("All supported files (%1)", allExtensions) + QLatin1String(";;") + extensions;
@@ -821,6 +835,20 @@ bool MainWin::openProject(const QString& fileName) {
 	}
 #endif
 
+#ifdef HAVE_SCRIPTING
+	else if (fileName.endsWith(QLatin1String(".py"), Qt::CaseInsensitive)) {
+		WAIT_CURSOR_AUTO_RESET;
+		auto* script = new Script(QFileInfo(fileName).fileName(), QStringLiteral("Python"));
+		if (script->isInitialized() && script->kTextEditorDocument()->openUrl(QUrl::fromLocalFile(fileName))) {
+			addAspectToProject(script);
+			rc = true;
+		} else {
+			delete script;
+			rc = false;
+		}
+	}
+#endif
+
 	m_project->setChanged(false);
 
 	if (!rc) {
@@ -889,6 +917,14 @@ void MainWin::openRecentProject(const QUrl& url) {
 bool MainWin::closeProject() {
 	if (m_project == nullptr)
 		return true; // nothing to close
+
+#ifdef HAVE_SCRIPTING
+	// a paused script is still executing (in a nested event loop) and accesses the project, it must be stopped first
+	if (Script::isAnyScriptDebugging()) {
+		KMessageBox::error(this, i18n("A script is being debugged. Stop the debugger before closing the project."));
+		return false;
+	}
+#endif
 
 	if (warnModified())
 		return false;
@@ -1155,7 +1191,7 @@ void MainWin::print() {
 	if (!m_currentAspectDock)
 		return;
 
-	AbstractPart* part = static_cast<ContentDockWidget*>(m_currentAspectDock)->part();
+	AbstractPart* part = static_cast<ContentDockWidget*>(m_currentAspectDock.data())->part();
 	statusBar()->showMessage(i18n("Preparing printing of %1", part->name()));
 	if (part->printView())
 		statusBar()->showMessage(i18n("%1 printed", part->name()));
@@ -1167,7 +1203,7 @@ void MainWin::printPreview() {
 	if (!m_currentAspectDock)
 		return;
 
-	AbstractPart* part = static_cast<ContentDockWidget*>(m_currentAspectDock)->part();
+	AbstractPart* part = static_cast<ContentDockWidget*>(m_currentAspectDock.data())->part();
 	statusBar()->showMessage(i18n("Preparing printing of %1", part->name()));
 	if (part->printPreview())
 		statusBar()->showMessage(i18n("%1 printed", part->name()));
@@ -1321,7 +1357,7 @@ void MainWin::handleAspectAdded(const AbstractAspect* aspect) {
 	const auto* part = dynamic_cast<const AbstractPart*>(aspect);
 	if (part) {
 		// 		connect(part, &AbstractPart::importFromFileRequested, this, &MainWin::importFileDialog);
-		connect(part, &AbstractPart::importFromFileRequested, this, [=]() {
+		connect(part, &AbstractPart::importFromFileRequested, this, [=, this]() {
 			importFileDialog();
 		});
 		connect(part, &AbstractPart::importFromSQLDatabaseRequested, this, &MainWin::importSqlDialog);
@@ -1417,7 +1453,7 @@ void MainWin::activateSubWindowForAspect(const AbstractAspect* aspect) {
 			ads::CDockAreaWidget* areaWidget{nullptr};
 			// when a dock area is empty, it is deleted and becomes invalid (for example after all its dock widgets are hidden/unpinned)
 			// so we also need to check that the dock area of the current aspect is valid
-			if (m_dockManagerContent->dockWidgetsMap().isEmpty() || !m_currentAspectDock || !m_currentAspectDockArea) {
+			if (m_dockManagerContent->dockWidgetsMap().isEmpty() || !m_currentAspectDock || !m_currentAspectDockArea || m_currentAspectDock->isAutoHide()) {
 				// If only project explorer and properties dock exist place it right to the project explorer
 				areaWidget = m_dockManagerContent->addDockWidget(ads::CenterDockWidgetArea, win);
 			} else {
@@ -1509,6 +1545,19 @@ void MainWin::createFolderContextMenu(const Folder*, QMenu* menu) const {
 }
 
 void MainWin::undo() {
+	#ifdef HAVE_CANTOR_LIBS
+	if (m_currentAspect && m_currentAspect->type() == AspectType::Notebook) {
+		auto* notebook = static_cast<Notebook*>(m_currentAspect);
+		QWidget* focusWidget = QApplication::focusWidget();
+		if (notebook->part() && focusWidget && notebook->part()->widget()->isAncestorOf(focusWidget)) {
+			if (auto* a = notebook->part()->action(QStringLiteral("edit_undo"))) {
+				a->trigger();
+				return;
+			}
+		}
+	}
+	#endif
+
 	WAIT_CURSOR_AUTO_RESET;
 	m_project->undoStack()->undo();
 	m_actionsManager->m_redoAction->setEnabled(true);
@@ -1524,6 +1573,19 @@ void MainWin::undo() {
 }
 
 void MainWin::redo() {
+	#ifdef HAVE_CANTOR_LIBS
+	if (m_currentAspect && m_currentAspect->type() == AspectType::Notebook) {
+		auto* notebook = static_cast<Notebook*>(m_currentAspect);
+		QWidget* focusWidget = QApplication::focusWidget();
+		if (notebook->part() && focusWidget && notebook->part()->widget()->isAncestorOf(focusWidget)) {
+			if (auto* a = notebook->part()->action(QStringLiteral("edit_redo"))) {
+				a->trigger();
+				return;
+			}
+		}
+	}
+	#endif
+
 	WAIT_CURSOR_AUTO_RESET;
 	m_project->undoStack()->redo();
 	m_actionsManager->m_undoAction->setEnabled(true);
@@ -1773,7 +1835,7 @@ void MainWin::handleSettingsChanges(QList<Settings::Type> changes) {
 			// worksheet elements
 			const auto& worksheets = m_project->children<Worksheet>(AbstractAspect::ChildIndexFlag::Recursive);
 			for (const auto* worksheet : worksheets) {
-				if (worksheet->viewCreated()) {
+				if (worksheet->hasView()) {
 					const auto& elements = worksheet->children<WorksheetElement>(AbstractAspect::ChildIndexFlag::Recursive);
 					for (auto* element : elements)
 						element->updateLocale();
@@ -1783,14 +1845,14 @@ void MainWin::handleSettingsChanges(QList<Settings::Type> changes) {
 			// spreadsheets
 			const auto& spreadsheets = m_project->children<Spreadsheet>(AbstractAspect::ChildIndexFlag::Recursive);
 			for (auto* spreadsheet : spreadsheets) {
-				if (spreadsheet->viewCreated())
+				if (spreadsheet->hasView())
 					spreadsheet->updateLocale();
 			}
 
 			// matrices
 			const auto& matrices = m_project->children<Matrix>(AbstractAspect::ChildIndexFlag::Recursive);
 			for (auto* matrix : matrices) {
-				if (matrix->viewCreated())
+				if (matrix->hasView())
 					matrix->updateLocale();
 			}
 		}
@@ -1832,7 +1894,16 @@ void MainWin::handleSettingsChanges(QList<Settings::Type> changes) {
 
 #ifdef HAVE_CANTOR_LIBS
 	if (changes.contains(Settings::Type::Notebook))
+	{
 		m_actionsManager->updateNotebookActions();
+		#if CANTOR_VERSION >= QT_VERSION_CHECK(26, 7, 70)
+		if (m_project) {
+			const auto& notebooks = m_project->children<Notebook>(AbstractAspect::ChildIndexFlag::Recursive);
+			for (auto* notebook : notebooks)
+				notebook->updateSettings();
+		}
+		#endif
+	}
 #else
 	Q_UNUSED(changes)
 #endif
@@ -1995,7 +2066,7 @@ void MainWin::exportDialog() {
 	if (!m_currentAspectDock)
 		return;
 
-	AbstractPart* part = static_cast<ContentDockWidget*>(m_currentAspectDock)->part();
+	AbstractPart* part = static_cast<ContentDockWidget*>(m_currentAspectDock.data())->part();
 	if (part->exportView())
 		statusBar()->showMessage(i18n("%1 exported", part->name()));
 }

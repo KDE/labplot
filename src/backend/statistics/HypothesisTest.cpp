@@ -24,6 +24,7 @@
 #include <QPrintDialog>
 #include <QPrintPreviewDialog>
 #include <QPrinter>
+#include <QRegularExpression>
 #include <QtConcurrent/QtConcurrent>
 
 #include <KConfig>
@@ -45,6 +46,51 @@ HypothesisTest::~HypothesisTest() {
 QString HypothesisTest::resultHtml() const {
 	Q_D(const HypothesisTest);
 	return d->resultText;
+}
+
+QString HypothesisTest::resultText() const {
+	Q_D(const HypothesisTest);
+	QString text = d->resultText;
+
+	// Convert HTML to plain text
+	// Replace headers
+	text.replace(QRegularExpression(QStringLiteral("<h1>(.*?)</h1>")),
+				 QStringLiteral("\\1\n") + QString(QStringLiteral("=")).repeated(40) + QStringLiteral("\n"));
+	text.replace(QRegularExpression(QStringLiteral("<h2>(.*?)</h2>")),
+				 QStringLiteral("\n\\1\n") + QString(QStringLiteral("-")).repeated(40) + QStringLiteral("\n"));
+
+	// Replace bold tags
+	text.replace(QStringLiteral("<b>"), QString());
+	text.replace(QStringLiteral("</b>"), QString());
+
+	// Replace line breaks
+	text.replace(QStringLiteral("<br>"), QStringLiteral("\n"));
+
+	// Remove table tags and format as plain text
+	text.remove(QRegularExpression(QStringLiteral("</?table[^>]*>")));
+	text.remove(QRegularExpression(QStringLiteral("</?thead[^>]*>")));
+	text.remove(QRegularExpression(QStringLiteral("</?tbody[^>]*>")));
+	text.replace(QRegularExpression(QStringLiteral("<tr[^>]*>")), QString());
+	text.replace(QStringLiteral("</tr>"), QStringLiteral("\n"));
+	text.replace(QRegularExpression(QStringLiteral("<th[^>]*>")), QString());
+	text.replace(QStringLiteral("</th>"), QStringLiteral("\t"));
+	text.replace(QRegularExpression(QStringLiteral("<td[^>]*>")), QString());
+	text.replace(QStringLiteral("</td>"), QStringLiteral("\t"));
+
+	// Clean up any remaining HTML tags
+	text.remove(QRegularExpression(QStringLiteral("<[^>]*>")));
+
+	// Convert HTML entities
+	text.replace(QStringLiteral("&nbsp;"), QStringLiteral(" "));
+	text.replace(QStringLiteral("&lt;"), QStringLiteral("<"));
+	text.replace(QStringLiteral("&gt;"), QStringLiteral(">"));
+	text.replace(QStringLiteral("&amp;"), QStringLiteral("&"));
+
+	// Clean up excessive whitespace
+	text.replace(QRegularExpression(QStringLiteral("[ \\t]+\n")), QStringLiteral("\n")); // trailing spaces
+	text.replace(QRegularExpression(QStringLiteral("\n{3,}")), QStringLiteral("\n\n")); // multiple blank lines
+
+	return text.trimmed();
 }
 
 void HypothesisTest::setDataColumns(const QVector<const AbstractColumn*>& cols) {
@@ -127,6 +173,19 @@ HypothesisTest::Test HypothesisTest::test() const {
 	return d->test;
 }
 
+void HypothesisTest::setAutoRecalculate(bool value) {
+	Q_D(HypothesisTest);
+	if (value != d->autoRecalculate) {
+		d->autoRecalculate = value;
+		Q_EMIT autoRecalculateChanged(value);
+	}
+}
+
+bool HypothesisTest::autoRecalculate() const {
+	Q_D(const HypothesisTest);
+	return d->autoRecalculate;
+}
+
 void HypothesisTest::recalculate() {
 	PERFTRACE(name() + QLatin1String(Q_FUNC_INFO));
 	Q_D(HypothesisTest);
@@ -141,7 +200,7 @@ bool HypothesisTest::exportView() const {
 	auto conf = Settings::group(QStringLiteral("HypothesisTest"));
 	const QString dir = conf.readEntry("LastDir", "");
 
-	QString path = QFileDialog::getSaveFileName(m_view, i18nc("@title:window", "Export to File"), dir, i18n("Portable Data Format (*.pdf *.PDF)"));
+	QString path = QFileDialog::getSaveFileName(view(), i18nc("@title:window", "Export to File"), dir, i18n("Portable Data Format (*.pdf *.PDF)"));
 	if (path.isEmpty())
 		return false;
 
@@ -156,7 +215,7 @@ bool HypothesisTest::exportView() const {
 	printer.setOutputFormat(QPrinter::PdfFormat);
 	printer.setOutputFileName(path);
 	printer.setCreator(QStringLiteral("LabPlot ") + QLatin1String(LVERSION));
-	m_view->print(&printer);
+	view()->print(&printer);
 	return true;
 #else
 	return false;
@@ -166,11 +225,11 @@ bool HypothesisTest::exportView() const {
 bool HypothesisTest::printView() {
 #ifndef SDK
 	QPrinter printer;
-	auto* dlg = new QPrintDialog(&printer, m_view);
+	auto* dlg = new QPrintDialog(&printer, view());
 	dlg->setWindowTitle(i18nc("@title:window", "Hypothesis Test"));
 	bool ret;
 	if ((ret = (dlg->exec() == QDialog::Accepted)))
-		m_view->print(&printer);
+		view()->print(&printer);
 
 	delete dlg;
 	return ret;
@@ -181,20 +240,20 @@ bool HypothesisTest::printView() {
 
 bool HypothesisTest::printPreview() const {
 #ifndef SDK
-	auto* dlg = new QPrintPreviewDialog(m_view);
-	connect(dlg, &QPrintPreviewDialog::paintRequested, m_view, &HypothesisTestView::print);
+	auto* dlg = new QPrintPreviewDialog(view());
+	connect(dlg, &QPrintPreviewDialog::paintRequested, view(), &HypothesisTestView::print);
 	return dlg->exec();
 #else
 	return false;
 #endif
 }
 
-QWidget* HypothesisTest::view() const {
-	if (!m_partView) {
-		m_view = new HypothesisTestView(const_cast<HypothesisTest*>(this));
-		m_partView = m_view;
-	}
-	return m_partView;
+QWidget* HypothesisTest::createView() const {
+	return new HypothesisTestView(const_cast<HypothesisTest*>(this));
+}
+
+HypothesisTestView* HypothesisTest::view() const {
+	return static_cast<HypothesisTestView*>(AbstractPart::view());
 }
 
 QPair<int, int> HypothesisTest::variableCount(Test test) {
@@ -580,8 +639,7 @@ QString HypothesisTestPrivate::emptyResultColumnStatistics() {
 QString HypothesisTestPrivate::resultTemplate(HypothesisTest::Test test) {
 	bool hasDescriptiveStatistics = (test != HypothesisTest::Test::chisq_independence) && (test != HypothesisTest::Test::log_rank_test);
 	bool hasDegreesOfFreedom = (test != HypothesisTest::Test::mann_whitney_u_test) && (test != HypothesisTest::Test::wilcoxon_test)
-		&& (test != HypothesisTest::Test::mann_kendall_test) && (test != HypothesisTest::Test::wald_wolfowitz_runs_test)
-		&& (test != HypothesisTest::Test::ramirez_runger_test);
+		&& (test != HypothesisTest::Test::mann_kendall_test) && (test != HypothesisTest::Test::wald_wolfowitz_runs_test);
 
 	QString result = (addResultTitle(HypothesisTest::testName(test)) + addResultLine(i18n("Null Hypothesis"), QStringLiteral("%1"))
 					  + addResultLine(i18n("Alternate Hypothesis"), QStringLiteral("%2")));
@@ -596,6 +654,9 @@ QString HypothesisTestPrivate::resultTemplate(HypothesisTest::Test test) {
 		} else if (test == HypothesisTest::Test::one_way_anova_repeated) {
 			result += (addResultLine(i18n("Degrees of Freedom Treatment"), QStringLiteral("%L6"))
 					   + addResultLine(i18n("Degrees of Freedom Residuals"), QStringLiteral("%L7")));
+		} else if (test == HypothesisTest::Test::ramirez_runger_test) {
+			result +=
+				(addResultLine(i18n("Degrees of Freedom"), QStringLiteral("%L6")) + addResultLine(i18n("Effective Degrees of Freedom"), QStringLiteral("%L7")));
 		} else {
 			result += addResultLine(i18n("Degrees of Freedom"), QStringLiteral("%L6"));
 		}
@@ -655,9 +716,8 @@ QString HypothesisTestPrivate::resultTemplate(HypothesisTest::Test test) {
 		result += (addResultLine(i18n("Number of Runs"), QStringLiteral("%L20")) + addResultLine(i18n("z-Value"), QStringLiteral("%L21"))
 				   + addResultLine(i18n("Sample Size"), QStringLiteral("%L22")));
 	} else if (test == HypothesisTest::Test::ramirez_runger_test) {
-		result += (addResultLine(i18n("Stability Ratio"), QStringLiteral("%L20")) + addResultLine(i18n("Degrees of Freedom"), QStringLiteral("%L21"))
-				   + addResultLine(i18n("Effective Degrees of Freedom"), QStringLiteral("%L22"))
-				   + addResultLine(i18n("Average Successive Difference"), QStringLiteral("%L23")));
+		result +=
+			(addResultLine(i18n("Stability Ratio"), QStringLiteral("%L20")) + addResultLine(i18n("Average Successive Difference"), QStringLiteral("%L23")));
 	}
 
 	result += addResultSection(i18n("Statistical Conclusion")) + QStringLiteral("%99");
@@ -938,12 +998,25 @@ void HypothesisTestPrivate::resetResult() {
 						 .arg(notAvailable())
 						 .arg(notAvailable())
 						 .arg(notAvailable())
+						 .arg(notAvailable())
 						 .arg(testResultNotAvailable());
 	} else if (test == HypothesisTest::Test::wald_wolfowitz_runs_test) {
 		resultText = resultTemplate(test)
 						 .arg(notAvailable())
 						 .arg(notAvailable())
 						 .arg(emptyResultColumnStatistics())
+						 .arg(notAvailable())
+						 .arg(notAvailable())
+						 .arg(notAvailable())
+						 .arg(notAvailable())
+						 .arg(notAvailable())
+						 .arg(testResultNotAvailable());
+	} else if (test == HypothesisTest::Test::ramirez_runger_test) {
+		resultText = resultTemplate(test)
+						 .arg(notAvailable())
+						 .arg(notAvailable())
+						 .arg(emptyResultColumnStatistics())
+						 .arg(notAvailable())
 						 .arg(notAvailable())
 						 .arg(notAvailable())
 						 .arg(notAvailable())
@@ -1026,7 +1099,7 @@ void HypothesisTestPrivate::performTwoSampleTTest(bool paired) {
 	}
 
 	double p = NAN;
-	int df = 0;
+	size_t df = 0;
 	double t = 0;
 	double pooledVariance = NAN;
 	double meanDifference = 0;
@@ -1863,9 +1936,9 @@ void HypothesisTestPrivate::performRamirezRungerTest() {
 					 .arg(addResultColumnStatistics(QVector<const AbstractColumn*>({col})))
 					 .arg(significanceLevel)
 					 .arg(result.p)
-					 .arg(result.stability_ratio)
 					 .arg(result.dof)
 					 .arg(result.eff_dof)
+					 .arg(result.stability_ratio)
 					 .arg(result.mean_diff)
 					 .arg(conclusion);
 }
@@ -1893,6 +1966,7 @@ void HypothesisTest::save(QXmlStreamWriter* writer) const {
 	writer->writeAttribute(QLatin1String("testMean"), QString::number(d->testMean));
 	writer->writeAttribute(QLatin1String("significanceLevel"), QString::number(d->significanceLevel));
 	writer->writeAttribute(QLatin1String("tail"), QString::number(static_cast<int>(d->tail)));
+	writer->writeAttribute(QLatin1String("autoRecalculate"), QString::number(d->autoRecalculate));
 	writer->writeAttribute(QLatin1String("result"), d->resultText);
 	WRITE_COLUMNS(d->dataColumns, d->dataColumnPaths);
 	writer->writeEndElement(); // general
@@ -1928,6 +2002,7 @@ bool HypothesisTest::load(XmlStreamReader* reader, bool preview) {
 			READ_DOUBLE_VALUE("testMean", testMean);
 			READ_DOUBLE_VALUE("significanceLevel", significanceLevel);
 			READ_INT_VALUE("tail", tail, nsl_stats_tail_type);
+			READ_INT_VALUE("autoRecalculate", autoRecalculate, bool);
 		} else if (reader->name() == QLatin1String("column")) {
 			attribs = reader->attributes();
 

@@ -12,9 +12,9 @@
 #ifndef SPREADSHEETFORMULATEST_H
 #define SPREADSHEETFORMULATEST_H
 
-#include "../CommonTest.h"
+#include "../CommonMetaTest.h"
 
-class SpreadsheetFormulaTest : public CommonTest {
+class SpreadsheetFormulaTest : public CommonMetaTest {
 	Q_OBJECT
 
 private Q_SLOTS:

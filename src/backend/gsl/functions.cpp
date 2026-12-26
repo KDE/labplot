@@ -3,8 +3,8 @@
 	Project              : LabPlot
 	Description          : definition of functions
 	--------------------------------------------------------------------
-	SPDX-FileCopyrightText: 2014 Alexander Semke <alexander.semke@web.de>
-	SPDX-FileCopyrightText: 2014-2024 Stefan Gerlach <stefan.gerlach@uni.kn>
+	SPDX-FileCopyrightText: 2014-2026 Alexander Semke <alexander.semke@web.de>
+	SPDX-FileCopyrightText: 2014-2026 Stefan Gerlach <stefan.gerlach@uni.kn>
 	SPDX-License-Identifier: GPL-2.0-or-later
 */
 
@@ -16,6 +16,9 @@
 
 #include <KLocalizedString>
 
+#include <QDateTime>
+
+#include <cmath>
 #include <gsl/gsl_cdf.h>
 #include <gsl/gsl_math.h>
 #include <gsl/gsl_randist.h>
@@ -34,6 +37,7 @@ double greaterEqualThan(const double v1, const double v2);
 double lessThan(const double v1, const double v2);
 double lessEqualThan(const double v1, const double v2);
 double equal(const double v1, const double v2);
+double isnan(const double v);
 double ifCondition(const double condition, const double valueIfTrue, const double valueIfFalse);
 double andFunction(const double v1, const double v2);
 double orFunction(const double v1, const double v2);
@@ -61,6 +65,8 @@ QString FunctionGroupsToString(FunctionGroups group) {
 		return i18n("Comparison Functions");
 	case FunctionGroups::LogicalFunctions:
 		return i18n("Logical Functions");
+	case FunctionGroups::DatetimeFunctions:
+		return i18n("Datetime Functions");
 	case FunctionGroups::ColumnStatistics:
 		return i18n("Column Statistics");
 	case FunctionGroups::MovingStatistics:
@@ -199,6 +205,13 @@ const char* specialfun_sma = "sma";
 const char* specialfun_smr = "smr";
 const char* specialfun_psample = "psample";
 const char* specialfun_rsample = "rsample";
+const char* specialfun_unwrap = "unwrap";
+const char* specialfun_unwrap_period = "unwrapp";
+const char* specialfun_diff = "diff";
+const char* specialfun_cumsum = "cumsum";
+const char* specialfun_cumprod = "cumprod";
+const char* specialfun_lag = "lag";
+const char* specialfun_lead = "lead";
 
 const char* colfun_size = "size";
 const char* colfun_sum = "sum";
@@ -249,6 +262,13 @@ const char* cell_curr_column_default = "cell_curr_column_with_default";
 		{[]() { return i18n("Simple Moving Range"); }, specialfun_smr, func_tValueVariablePayload(), 2, nullptr, FunctionGroups::MovingStatistics},
 		{[]() { return i18n("Period sample"); }, specialfun_psample, func_tValueVariablePayload(), 2, nullptr, FunctionGroups::MovingStatistics},
 		{[]() { return i18n("Random sample"); }, specialfun_rsample, func_tVariablePayload(), 1, nullptr, FunctionGroups::MovingStatistics},
+		{[]() { return i18n("Unwrap phase angles"); }, specialfun_unwrap, func_tVariablePayload(), 1, nullptr, FunctionGroups::MovingStatistics},
+		{[]() { return i18n("Unwrap with custom period"); }, specialfun_unwrap_period, func_tValueVariablePayload(), 2, nullptr, FunctionGroups::MovingStatistics},
+		{[]() { return i18n("Difference from previous row"); }, specialfun_diff, func_tVariablePayload(), 1, nullptr, FunctionGroups::MovingStatistics},
+		{[]() { return i18n("Cumulative sum"); }, specialfun_cumsum, func_tVariablePayload(), 1, nullptr, FunctionGroups::MovingStatistics},
+		{[]() { return i18n("Cumulative product"); }, specialfun_cumprod, func_tVariablePayload(), 1, nullptr, FunctionGroups::MovingStatistics},
+		{[]() { return i18n("Value from n rows before"); }, specialfun_lag, func_tValueVariablePayload(), 2, nullptr, FunctionGroups::MovingStatistics},
+		{[]() { return i18n("Value from n rows after"); }, specialfun_lead, func_tValueVariablePayload(), 2, nullptr, FunctionGroups::MovingStatistics},
 
 		{[]() { return i18n("Current column cell (index)"); }, cell_curr_column, func_tValuePayload(), 1, nullptr, FunctionGroups::MovingStatistics},
 		{[]() { return i18n("Current column cell (index; default_value)"); }, cell_curr_column_default, func_t2ValuePayload(), 2, nullptr, FunctionGroups::MovingStatistics},
@@ -328,6 +348,7 @@ const char* cell_curr_column_default = "cell_curr_column_with_default";
 		{[]() { return i18n("greaterEqualThan"); }, "greaterEqualThan", greaterEqualThan, 2, nullptr, FunctionGroups::ComparisonFunctions},
 		{[]() { return i18n("lessEqualThan"); }, "lessEqualThan", lessEqualThan, 2, nullptr, FunctionGroups::ComparisonFunctions},
 		{[]() { return i18n("equal"); }, "equal", equal, 2, nullptr, FunctionGroups::ComparisonFunctions},
+		{[]() { return i18n("Not a Number"); }, "isnan", isnan, 1, nullptr, FunctionGroups::ComparisonFunctions},
 		{[]() { return i18n("equal with epsilon"); }, "equalE", equalEpsilon, 3, &equalEpsilonParameterNames, FunctionGroups::ComparisonFunctions},
 		{[]() { return i18n("between with boundaries included"); }, "between_inc", betweenIncluded, 3, &betweenOutsideParameterNames, FunctionGroups::ComparisonFunctions},
 		{[]() { return i18n("outside with boundaries included"); }, "outside_inc", outsideIncluded, 3, &betweenOutsideParameterNames, FunctionGroups::ComparisonFunctions},
@@ -340,6 +361,23 @@ const char* cell_curr_column_default = "cell_curr_column_with_default";
 		{[]() { return i18n("or"); }, "or", orFunction, 2, nullptr, FunctionGroups::LogicalFunctions},
 		{[]() { return i18n("xor"); }, "xor", xorFunction, 2, nullptr, FunctionGroups::LogicalFunctions},
 		{[]() { return i18n("not"); }, "not", notFunction, 1, nullptr, FunctionGroups::LogicalFunctions},
+
+		// Datetime
+		{[]() { return i18n("today"); }, "today", todayFunction, 0, nullptr, FunctionGroups::DatetimeFunctions},
+		{[]() { return i18n("now"); }, "now", nowFunction, 0, nullptr, FunctionGroups::DatetimeFunctions},
+		{[]() { return i18n("date(year; month; day)"); }, "date", dateFunction, 3, nullptr, FunctionGroups::DatetimeFunctions},
+		{[]() { return i18n("datedif(start_date; end_date; unit)"); }, "datedif", datedifFunction, 3, nullptr, FunctionGroups::DatetimeFunctions},
+		{[]() { return i18n("eomonth(start_date; months)"); }, "eomonth", eomonthFunction, 2, nullptr, FunctionGroups::DatetimeFunctions},
+		{[]() { return i18n("weekday(date)"); }, "weekday", weekdayFunction, 1, nullptr, FunctionGroups::DatetimeFunctions},
+		{[]() { return i18n("networkdays(start_date; end_date)"); }, "networkdays", networkdaysFunction, 2, nullptr, FunctionGroups::DatetimeFunctions},
+		{[]() { return i18n("year(date)"); }, "year", yearFunction, 1, nullptr, FunctionGroups::DatetimeFunctions},
+		{[]() { return i18n("month(date)"); }, "month", monthFunction, 1, nullptr, FunctionGroups::DatetimeFunctions},
+		{[]() { return i18n("day(date)"); }, "day", dayFunction, 1, nullptr, FunctionGroups::DatetimeFunctions},
+		{[]() { return i18n("weeknum(date)"); }, "weeknum", weeknumFunction, 1, nullptr, FunctionGroups::DatetimeFunctions},
+		{[]() { return i18n("hour(dateTime)"); }, "hour", hourFunction, 1, nullptr, FunctionGroups::DatetimeFunctions},
+		{[]() { return i18n("minute(dateTime)"); }, "minute", minuteFunction, 1, nullptr, FunctionGroups::DatetimeFunctions},
+		{[]() { return i18n("second(dateTime)"); }, "second", secondFunction, 1, nullptr, FunctionGroups::DatetimeFunctions},
+		{[]() { return i18n("time(hour; minute; second)"); }, "time", timeFunction, 3, nullptr, FunctionGroups::DatetimeFunctions},
 
 		// https://www.gnu.org/software/gsl/doc/html/specfunc.html
 		// Airy Functions and Derivatives
@@ -646,6 +684,20 @@ const char* cell_curr_column_default = "cell_curr_column_with_default";
 		{[]() { return i18n("Three component hypotenuse function"); }, "hypot3", gsl_hypot3, 3, nullptr, FunctionGroups::TrigonometricFunctions},
 		{[]() { return i18n("restrict to [-pi, pi]"); }, "anglesymm", gsl_sf_angle_restrict_symm, 1, nullptr, FunctionGroups::TrigonometricFunctions},
 		{[]() { return i18n("restrict to [0, 2 pi]"); }, "anglepos", gsl_sf_angle_restrict_pos, 1, nullptr, FunctionGroups::TrigonometricFunctions},
+		{[]() { return i18n("Degrees to radians"); }, "deg2rad", deg2rad, 1, nullptr, FunctionGroups::TrigonometricFunctions},
+		{[]() { return i18n("Radians to degrees"); }, "rad2deg", rad2deg, 1, nullptr, FunctionGroups::TrigonometricFunctions},
+
+		// Standard Mathematical Functions - additional NumPy-like utilities
+		{[]() { return i18n("Clip value to range [min, max]"); }, "clip", clipFunction, 3, nullptr, FunctionGroups::StandardMathematicalFunctions},
+		{[]() { return i18n("Floor (largest integer <= x)"); }, "floor", floorFunction, 1, nullptr, FunctionGroups::StandardMathematicalFunctions},
+		{[]() { return i18n("2^x"); }, "exp2", exp2Function, 1, nullptr, FunctionGroups::StandardMathematicalFunctions},
+		{[]() { return i18n("Floating-point remainder of x/y"); }, "fmod", fmodFunction, 2, nullptr, FunctionGroups::StandardMathematicalFunctions},
+		{[]() { return i18n("IEEE remainder of x/y"); }, "remainder", remainderFunction, 2, nullptr, FunctionGroups::StandardMathematicalFunctions},
+		{[]() { return i18n("Square (x^2)"); }, "square", squareFunction, 1, nullptr, FunctionGroups::StandardMathematicalFunctions},
+		{[]() { return i18n("Reciprocal (1/x)"); }, "reciprocal", reciprocalFunction, 1, nullptr, FunctionGroups::StandardMathematicalFunctions},
+		{[]() { return i18n("Heaviside step function"); }, "heaviside", heavisideFunction, 2, nullptr, FunctionGroups::StandardMathematicalFunctions},
+		{[]() { return i18n("Greatest common divisor"); }, "gcd", gcdFunction, 2, nullptr, FunctionGroups::StandardMathematicalFunctions},
+		{[]() { return i18n("Least common multiple"); }, "lcm", lcmFunction, 2, nullptr, FunctionGroups::StandardMathematicalFunctions},
 
 		// Zeta Functions
 		{[]() { return i18n("Riemann zeta function for integer n"); }, "zetaint", nsl_sf_zetaint, 1, nullptr, FunctionGroups::ZetaFunctions},
@@ -885,6 +937,10 @@ double equal(const double v1, const double v2) {
 	return v1 == v2;
 }
 
+double isnan(const double v1) {
+	return std::isnan(v1);
+}
+
 bool convertDoubleToBool(const double value) {
 	return value != 0;
 }
@@ -914,6 +970,209 @@ double notFunction(const double v) {
 		return 0;
 	return 1;
 }
+
+double todayFunction() {
+	QDateTime today(QDate::currentDate(), QTime(0, 0, 0, 0));
+	QDateTime start(QDate(1900, 1, 1), QTime(0, 0, 0, 0));
+	return start.daysTo(today);
+}
+
+double nowFunction() {
+	const auto now = QDateTime::currentDateTime();
+	const QDateTime start(QDate(1900, 1, 1), QTime(0, 0, 0, 0));
+	return double(start.msecsTo(now)) / 86400000.0;
+}
+
+double dateFunction(const double year, const double month, const double day) {
+	const int y = qRound(year);
+	const int m = qRound(month);
+	const int d = qRound(day);
+	const QDate date(y, m, d);
+	if (!date.isValid())
+		return NAN;
+	const QDate start(1900, 1, 1);
+	return double(start.daysTo(date));
+}
+
+enum class DateDifUnit { Days = 0, Months = 1, Years = 2, MonthsIgnoringYears = 3, DaysIgnoringYears = 4, DaysIgnoringMonthsAndYears = 5 };
+
+double datedifFunction(const double start_date, const double end_date, const double unit) {
+	if (std::isnan(start_date) || std::isnan(end_date) || std::isnan(unit))
+		return NAN;
+	const QDate start = QDate(1900, 1, 1).addDays(qint64(std::round(start_date)));
+	const QDate end = QDate(1900, 1, 1).addDays(qint64(std::round(end_date)));
+	const DateDifUnit unit_code = static_cast<DateDifUnit>(qRound(unit));
+
+	if (!start.isValid() || !end.isValid() || start > end)
+		return NAN;
+
+	switch (unit_code) {
+	case DateDifUnit::Days:
+		return double(start.daysTo(end));
+	case DateDifUnit::Months: {
+		int years = end.year() - start.year();
+		int months = end.month() - start.month();
+		if (end.day() < start.day())
+			months--;
+		return double(years * 12 + months);
+	}
+	case DateDifUnit::Years:
+		return double(end.year() - start.year());
+	case DateDifUnit::MonthsIgnoringYears: {
+		int months = end.month() - start.month();
+		if (end.day() < start.day())
+			months--;
+		if (months < 0)
+			months += 12;
+		return double(months);
+	}
+	case DateDifUnit::DaysIgnoringYears: {
+		QDate start_same_year(end.year(), start.month(), start.day());
+		if (start_same_year > end) {
+			start_same_year = start_same_year.addYears(-1);
+		}
+		return double(start_same_year.daysTo(end));
+	}
+	case DateDifUnit::DaysIgnoringMonthsAndYears: {
+		QDate start_same_year_month(end.year(), end.month(), start.day());
+		if (start_same_year_month > end) {
+			start_same_year_month = start_same_year_month.addMonths(-1);
+		}
+		return double(start_same_year_month.daysTo(end));
+	}
+	default:
+		return NAN;
+	}
+}
+
+double eomonthFunction(const double start_date, const double months) {
+	if (std::isnan(start_date) || std::isnan(months))
+		return NAN;
+	const QDate start = QDate(1900, 1, 1).addDays(qint64(std::round(start_date)));
+	if (!start.isValid())
+		return NAN;
+
+	// Add the specified number of months to the start date
+	QDate target_date = start.addMonths(qRound(months));
+
+	// Get the last day of the target month
+	QDate last_day_of_month(target_date.year(), target_date.month(), 1);
+	last_day_of_month = last_day_of_month.addMonths(1).addDays(-1);
+
+	const QDate reference(1900, 1, 1);
+	return double(reference.daysTo(last_day_of_month));
+}
+
+double weekdayFunction(const double date) {
+	if (std::isnan(date))
+		return NAN;
+	const QDate d = QDate(1900, 1, 1).addDays(qint64(date)); // Truncate fractional part (time)
+	if (!d.isValid())
+		return NAN;
+
+	// QDate::dayOfWeek() returns 1=Monday to 7=Sunday
+	// Convert to 0=Monday to 6=Sunday
+	return double(d.dayOfWeek() - 1);
+}
+
+double networkdaysFunction(const double start_date, const double end_date) {
+	if (std::isnan(start_date) || std::isnan(end_date))
+		return NAN;
+	const QDate start = QDate(1900, 1, 1).addDays(qint64(std::round(start_date)));
+	const QDate end = QDate(1900, 1, 1).addDays(qint64(std::round(end_date)));
+
+	if (!start.isValid() || !end.isValid() || start > end)
+		return NAN;
+
+	int working_days = 0;
+	QDate current = start;
+
+	while (current <= end) {
+		// Monday=1, Tuesday=2, Wednesday=3, Thursday=4, Friday=5
+		// Skip Saturday=6, Sunday=7
+		int day_of_week = current.dayOfWeek();
+		if (day_of_week >= 1 && day_of_week <= 5) {
+			working_days++;
+		}
+		current = current.addDays(1);
+	}
+
+	return double(working_days);
+}
+
+double yearFunction(const double date) {
+	if (std::isnan(date))
+		return NAN;
+	const QDate d = QDate(1900, 1, 1).addDays(qint64(date)); // Truncate fractional part (time)
+	if (!d.isValid())
+		return NAN;
+	return double(d.year());
+}
+
+double monthFunction(const double date) {
+	if (std::isnan(date))
+		return NAN;
+	const QDate d = QDate(1900, 1, 1).addDays(qint64(date)); // Truncate fractional part (time)
+	if (!d.isValid())
+		return NAN;
+	return double(d.month());
+}
+
+double dayFunction(const double date) {
+	if (std::isnan(date))
+		return NAN;
+	const QDate d = QDate(1900, 1, 1).addDays(qint64(date)); // Truncate fractional part (time)
+	if (!d.isValid())
+		return NAN;
+	return double(d.day());
+}
+
+double weeknumFunction(const double date) {
+	if (std::isnan(date))
+		return NAN;
+	const QDate d = QDate(1900, 1, 1).addDays(qint64(date)); // Truncate fractional part (time)
+	if (!d.isValid())
+		return NAN;
+	return double(d.weekNumber());
+}
+
+double hourFunction(const double dateTime) {
+	// Extract the fractional part (time portion of the day)
+	const double fractionalDay = dateTime - std::floor(dateTime);
+	// Convert to milliseconds within the day
+	const qint64 msecsInDay = qRound(fractionalDay * 86400000.0);
+	// Extract hours (3600000 ms per hour)
+	return double((msecsInDay / 3600000) % 24);
+}
+
+double minuteFunction(const double dateTime) {
+	// Extract the fractional part (time portion of the day)
+	const double fractionalDay = dateTime - std::floor(dateTime);
+	// Convert to milliseconds within the day
+	const qint64 msecsInDay = qRound(fractionalDay * 86400000.0);
+	// Extract minutes (60000 ms per minute)
+	return double((msecsInDay / 60000) % 60);
+}
+
+double secondFunction(const double dateTime) {
+	// Extract the fractional part (time portion of the day)
+	const double fractionalDay = dateTime - std::floor(dateTime);
+	// Convert to milliseconds within the day
+	const qint64 msecsInDay = qRound(fractionalDay * 86400000.0);
+	// Extract seconds (1000 ms per second)
+	return double((msecsInDay / 1000) % 60);
+}
+
+double timeFunction(const double hour, const double minute, const double second) {
+	const int h = qRound(hour) % 24;
+	const int m = qRound(minute) % 60;
+	const int s = qRound(second) % 60;
+	// Convert to fraction of a day
+	const qint64 msecsInDay = (qint64(h) * 3600000) + (qint64(m) * 60000) + (qint64(s) * 1000);
+	return double(msecsInDay) / 86400000.0;
+}
+
+////////////////////////////////////////////////////////////////////////
 
 double betweenIncluded(const double x, const double min, const double max) {
 	if (x >= min && x <= max)
@@ -1012,4 +1271,68 @@ QString equalEpsilonParameterNames(int parameterIndex) {
 	}
 	return i18n("Invalid");
 }
+
+// NumPy-like utility functions
+double deg2rad(double degrees) {
+	return degrees * M_PI_180;
+}
+
+double rad2deg(double radians) {
+	return radians * M_180_PI;
+}
+
+double clipFunction(double value, double min, double max) {
+	if (value < min)
+		return min;
+	if (value > max)
+		return max;
+	return value;
+}
+
+double floorFunction(double x) {
+	return std::floor(x);
+}
+
+double exp2Function(double x) {
+	return std::exp2(x);
+}
+
+double fmodFunction(double x, double y) {
+	return std::fmod(x, y);
+}
+
+double remainderFunction(double x, double y) {
+	return std::remainder(x, y);
+}
+
+double squareFunction(double x) {
+	return x * x;
+}
+
+double reciprocalFunction(double x) {
+	return 1.0 / x;
+}
+
+double heavisideFunction(double x, double h0) {
+	if (x < 0)
+		return 0.0;
+	if (x == 0)
+		return h0;
+	return 1.0;
+}
+
+double gcdFunction(double a, double b) {
+	auto ia = static_cast<long long>(std::abs(a));
+	auto ib = static_cast<long long>(std::abs(b));
+	return static_cast<double>(std::gcd(ia, ib));
+}
+
+double lcmFunction(double a, double b) {
+	auto ia = static_cast<long long>(std::abs(a));
+	auto ib = static_cast<long long>(std::abs(b));
+	if (ia == 0 || ib == 0)
+		return 0.0;
+	return static_cast<double>(std::lcm(ia, ib));
+}
+
 } // namespace Parsing

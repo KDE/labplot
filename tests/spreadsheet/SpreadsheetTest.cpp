@@ -1327,10 +1327,14 @@ void SpreadsheetTest::testMaskingRowRemovalUndoRedo() {
 	}
 
 	// set masking intervals on both columns: [2,4] and [7,8]
-	col0->setMasked(Interval<int>(2, 4), true);
-	col0->setMasked(Interval<int>(7, 8), true);
-	col1->setMasked(Interval<int>(2, 4), true);
-	col1->setMasked(Interval<int>(7, 8), true);
+	for (int row = 2; row <= 4; ++row) {
+		col0->setMasked(row, true);
+		col1->setMasked(row, true);
+	}
+	for (int row = 7; row <= 8; ++row) {
+		col0->setMasked(row, true);
+		col1->setMasked(row, true);
+	}
 
 	// pre-check masks and values
 	QCOMPARE(sheet->rowCount(), 10);
@@ -1844,6 +1848,167 @@ void SpreadsheetTest::testFlatten03() {
 }
 
 // **********************************************************
+// ******************** dummy variables *********************
+// **********************************************************
+/*!
+ * create dummy variables for two text columns with categorical data
+ * and check the undo/redo of this operation.
+ */
+void SpreadsheetTest::testDummyVariables00() {
+	Project project;
+	auto* sheet = new Spreadsheet(QStringLiteral("test"), false);
+	project.addChild(sheet);
+	sheet->setColumnCount(2);
+	sheet->setRowCount(5);
+
+	auto* col1 = sheet->column(0);
+	col1->setName(QStringLiteral("Sex"));
+	col1->setColumnMode(AbstractColumn::ColumnMode::Text);
+	col1->setTextAt(0, QStringLiteral("man"));
+	col1->setTextAt(1, QStringLiteral("man"));
+	col1->setTextAt(2, QStringLiteral("woman"));
+	col1->setTextAt(3, QStringLiteral("woman"));
+	col1->setTextAt(4, QStringLiteral("woman"));
+
+	auto* col2 = sheet->column(1);
+	col2->setName(QStringLiteral("Marital Status"));
+	col2->setColumnMode(AbstractColumn::ColumnMode::Text);
+	col2->setTextAt(0, QStringLiteral("married"));
+	col2->setTextAt(1, QStringLiteral("divorced"));
+	col2->setTextAt(2, QStringLiteral("single"));
+	col2->setTextAt(3, QStringLiteral("single"));
+	col2->setTextAt(4, QStringLiteral("divorced"));
+
+	auto* view = sheet->view();
+	view->selectColumn(0);
+	view->selectColumn(1);
+	view->createDummyVariables();
+
+	// checks
+	// make sure a new target spreadsheet with the dummy variables was created
+	auto sheets = project.children<Spreadsheet>();
+	QCOMPARE(sheets.count(), 2);
+	auto* targetSheet = sheets.at(1);
+	QCOMPARE(targetSheet->name(), QStringLiteral("Dummy Variables of test"));
+	QCOMPARE(targetSheet->columnCount(), 5);
+	QCOMPARE(targetSheet->rowCount(), 5);
+
+	// the categories are sorted in the order of their first appearance
+	const QStringList names{QStringLiteral("Sex_man"),
+							QStringLiteral("Sex_woman"),
+							QStringLiteral("Marital Status_married"),
+							QStringLiteral("Marital Status_divorced"),
+							QStringLiteral("Marital Status_single")};
+	const QVector<QVector<int>> values{{1, 1, 0, 0, 0}, {0, 0, 1, 1, 1}, {1, 0, 0, 0, 0}, {0, 1, 0, 0, 1}, {0, 0, 1, 1, 0}};
+	for (int i = 0; i < 5; ++i) {
+		const auto* column = targetSheet->column(i);
+		QCOMPARE(column->name(), names.at(i));
+		QCOMPARE(column->columnMode(), AbstractColumn::ColumnMode::Integer);
+		for (int row = 0; row < 5; ++row) {
+			QVERIFY(column->isValid(row));
+			QCOMPARE(column->integerAt(row), values.at(i).at(row));
+		}
+	}
+
+	// undo and redo
+	project.undoStack()->undo();
+	QCOMPARE(project.children<Spreadsheet>().count(), 1);
+
+	project.undoStack()->redo();
+	sheets = project.children<Spreadsheet>();
+	QCOMPARE(sheets.count(), 2);
+	QCOMPARE(sheets.at(1)->columnCount(), 5);
+	QCOMPARE(sheets.at(1)->column(4)->integerAt(3), 1);
+}
+
+/*!
+ * create dummy variables for numeric columns with missing values,
+ * the dummy variables need to be empty in the rows with missing values.
+ */
+void SpreadsheetTest::testDummyVariables01() {
+	Project project;
+	auto* sheet = new Spreadsheet(QStringLiteral("test"), false);
+	project.addChild(sheet);
+	sheet->setColumnCount(3);
+	sheet->setRowCount(4);
+
+	// integer column with an empty value in the second row
+	auto* col1 = sheet->column(0);
+	col1->setName(QStringLiteral("Group"));
+	col1->setColumnMode(AbstractColumn::ColumnMode::Integer);
+	col1->setIntegerAt(0, 2);
+	col1->setIntegerAt(1, 0);
+	col1->setValid(1, false);
+	col1->setIntegerAt(2, 1);
+	col1->setIntegerAt(3, 2);
+
+	// double column with NaN in the last row
+	auto* col2 = sheet->column(1);
+	col2->setName(QStringLiteral("Dose"));
+	col2->setColumnMode(AbstractColumn::ColumnMode::Double);
+	col2->setValueAt(0, 5.);
+	col2->setValueAt(1, 10.);
+	col2->setValueAt(2, 5.);
+	col2->setValueAt(3, NAN);
+
+	// text column with an empty value in the first row
+	auto* col3 = sheet->column(2);
+	col3->setName(QStringLiteral("Answer"));
+	col3->setColumnMode(AbstractColumn::ColumnMode::Text);
+	col3->setTextAt(1, QStringLiteral("yes"));
+	col3->setTextAt(2, QStringLiteral("no"));
+	col3->setTextAt(3, QStringLiteral("yes"));
+
+	sheet->view()->generateDummyVariables(QVector<Column*>{col1, col2, col3});
+
+	// checks
+	const auto& sheets = project.children<Spreadsheet>();
+	QCOMPARE(sheets.count(), 2);
+	auto* targetSheet = sheets.at(1);
+	QCOMPARE(targetSheet->columnCount(), 6);
+	QCOMPARE(targetSheet->rowCount(), 4);
+
+	const QStringList names{QStringLiteral("Group_2"),
+							QStringLiteral("Group_1"),
+							QStringLiteral("Dose_5"),
+							QStringLiteral("Dose_10"),
+							QStringLiteral("Answer_yes"),
+							QStringLiteral("Answer_no")};
+	const QVector<QVector<int>> values{{1, -1, 0, 1}, {0, -1, 1, 0}, {1, 0, 1, -1}, {0, 1, 0, -1}, {-1, 1, 0, 1}, {-1, 0, 1, 0}}; // -1 for empty values
+	for (int i = 0; i < 6; ++i) {
+		const auto* column = targetSheet->column(i);
+		QCOMPARE(column->name(), names.at(i));
+		QCOMPARE(column->columnMode(), AbstractColumn::ColumnMode::Integer);
+		for (int row = 0; row < 4; ++row) {
+			const int value = values.at(i).at(row);
+			if (value == -1) {
+				QVERIFY(!column->isValid(row));
+			} else {
+				QVERIFY(column->isValid(row));
+				QCOMPARE(column->integerAt(row), value);
+			}
+		}
+	}
+}
+
+/*!
+ * no new spreadsheet is created if the source column has no values.
+ */
+void SpreadsheetTest::testDummyVariables02() {
+	Project project;
+	auto* sheet = new Spreadsheet(QStringLiteral("test"), false);
+	project.addChild(sheet);
+	sheet->setColumnCount(1);
+	sheet->setRowCount(3);
+
+	auto* col = sheet->column(0);
+	col->setColumnMode(AbstractColumn::ColumnMode::Text);
+	sheet->view()->generateDummyVariables(QVector<Column*>{col});
+
+	QCOMPARE(project.children<Spreadsheet>().count(), 1);
+}
+
+// **********************************************************
 // ********************* transposing  ***********************
 // **********************************************************
 /*!
@@ -2071,7 +2236,7 @@ void SpreadsheetTest::testSearchSimple00() {
 	project.addChild(sheet);
 
 	// navigate to the (0,0) cell having the text value "A"
-	auto* view = static_cast<SpreadsheetView*>(sheet->view());
+	auto* view = sheet->view();
 	view->goToCell(0, 0);
 
 	// check the initial selection
@@ -2170,7 +2335,7 @@ void SpreadsheetTest::testSearchExtended00() {
 	project.addChild(sheet);
 
 	// navigate to the (0,0) cell having the text value "A"
-	auto* view = static_cast<SpreadsheetView*>(sheet->view());
+	auto* view = sheet->view();
 	view->goToCell(0, 0);
 
 	// check the initial selection
@@ -2255,7 +2420,7 @@ void SpreadsheetTest::testSearchExtended01() {
 	project.addChild(sheet);
 
 	// navigate to the (0,0) cell having the text value "A"
-	auto* view = static_cast<SpreadsheetView*>(sheet->view());
+	auto* view = sheet->view();
 	view->goToCell(0, 0);
 
 	// check the initial selection
@@ -2340,7 +2505,7 @@ void SpreadsheetTest::testSearchExtended02() {
 	project.addChild(sheet);
 
 	// navigate to the (1,1) cell having the numeric value "2"
-	auto* view = static_cast<SpreadsheetView*>(sheet->view());
+	auto* view = sheet->view();
 	view->goToCell(1, 1);
 
 	// check the initial selection
@@ -2425,7 +2590,7 @@ void SpreadsheetTest::testSearchExtended03() {
 	project.addChild(sheet);
 
 	// navigate to the (1,1) cell having the numeric value "2"
-	auto* view = static_cast<SpreadsheetView*>(sheet->view());
+	auto* view = sheet->view();
 	view->goToCell(1, 1);
 
 	// check the initial selection
@@ -2518,7 +2683,7 @@ void SpreadsheetTest::testSearchFindAll() {
 	searchReplaceWidget->findAll();
 
 	// checks
-	auto* view = static_cast<SpreadsheetView*>(sheet->view());
+	auto* view = sheet->view();
 	auto indexes = view->selectionModel()->selectedIndexes();
 	QCOMPARE(indexes.size(), 2);
 	QCOMPARE(indexes.at(0).row(), 1);
@@ -2540,7 +2705,7 @@ void SpreadsheetTest::testSearchReplaceNumeric() {
 	project.addChild(sheet);
 
 	// navigate to the (1,1) cell having the numeric value 2
-	auto* view = static_cast<SpreadsheetView*>(sheet->view());
+	auto* view = sheet->view();
 	view->goToCell(1, 1);
 
 	// check the initial selection
@@ -2606,7 +2771,7 @@ void SpreadsheetTest::testSearchReplaceText() {
 	project.addChild(sheet);
 
 	// navigate to the (0,0) cell having the text value "A"
-	auto* view = static_cast<SpreadsheetView*>(sheet->view());
+	auto* view = sheet->view();
 	view->goToCell(0, 0);
 
 	// check the initial selection
@@ -2903,18 +3068,10 @@ void SpreadsheetTest::testInsertColumns() {
 	QCOMPARE(model->columnCount(), 5);
 
 	// check the number of signals emitted
-	QCOMPARE(columnsAboutToBeInsertedCounter, 4); // 1 call after setColumnCount, 3 calls after undo since the signal is emitted for every columns
-	QCOMPARE(columnsInsertedCounter, 4); // same as for columnsAboutToBeInsertedCounter
-	QCOMPARE(columnsAboutToBeRemovedCounter, 3); // 3 columns removed in undo()
-	QCOMPARE(columnsRemovedCounter, 3); // same as for columnsAboutToBeRemovedCounter
-
-	// TODO: improve Spreadsheet::insertColumns() to reduce the number of emits and activate the checks below
-	/*
 	QCOMPARE(columnsAboutToBeInsertedCounter, 2); // set and redo()
 	QCOMPARE(columnsInsertedCounter, 2); // set and redo()
-	QCOMPARE(columnsRemovedCounter, 1); // undo()
 	QCOMPARE(columnsAboutToBeRemovedCounter, 1); // undo()
-	*/
+	QCOMPARE(columnsRemovedCounter, 1); // undo()
 }
 
 void SpreadsheetTest::testRemoveColumns() {
@@ -3000,6 +3157,35 @@ void SpreadsheetTest::testRemoveColumns2() {
 
 	QCOMPARE(columnsRemovedCounter, 1);
 	QCOMPARE(columnsAboutToBeRemovedCounter, 1);
+}
+
+/*!
+ * Test that removing all columns resets the row count to 0 in both the spreadsheet
+ * and the model, and that adding new columns afterwards works correctly.
+ */
+void SpreadsheetTest::testRemoveAllColumnsRowCount() {
+	Project project;
+	auto* sheet = new Spreadsheet(QStringLiteral("test"), false);
+	project.addChild(sheet);
+
+	auto* model = new SpreadsheetModel(sheet);
+
+	// initial state: 2 columns, 100 rows
+	QCOMPARE(sheet->columnCount(), 2);
+	QCOMPARE(sheet->rowCount(), 100);
+	QCOMPARE(model->rowCount(), 100);
+
+	// remove all columns
+	sheet->setColumnCount(0);
+	QCOMPARE(sheet->columnCount(), 0);
+	QCOMPARE(sheet->rowCount(), 0);
+	QCOMPARE(model->rowCount(), 0);
+
+	// add new columns — they start with 100 rows by default
+	sheet->setColumnCount(2);
+	QCOMPARE(sheet->columnCount(), 2);
+	QCOMPARE(sheet->rowCount(), 100);
+	QCOMPARE(model->rowCount(), 100);
 }
 
 /*!
@@ -3617,7 +3803,7 @@ void SpreadsheetTest::testStatisticsSpreadsheetChildIndex() {
 	// check also the position when adding new columns via the actions in the view that also
 	// take the current selected column into account and have more logic for "append left to"
 	// and "append right to" - ensure no columns are added after the statistics spreadsheet
-	auto* view = static_cast<SpreadsheetView*>(sheet->view());
+	auto* view = sheet->view();
 
 	// insert a new column right to the last selected column, it should be placed in front of the statistics spreadsheet
 	view->selectColumn(3); // select the last 4th column
@@ -3684,7 +3870,7 @@ Vector::BLF::CanMessage2* createCANMessage(uint32_t id, uint64_t timestamp, cons
 	auto* canMessage = new Vector::BLF::CanMessage2();
 	canMessage->channel = 1;
 	canMessage->flags = 1; // TX
-	canMessage->dlc = std::min<uint8_t>(data.size(), 8);
+	canMessage->dlc = static_cast<uint8_t>(std::min(data.size(), size_t(8)));
 	canMessage->id = id;
 	canMessage->objectTimeStamp = timestamp;
 	canMessage->objectFlags = Vector::BLF::ObjectHeader::ObjectFlags::TimeOneNans;
@@ -3935,7 +4121,7 @@ void SpreadsheetTest::testInvalidNumericInput() {
 	project.addChild(sheet);
 	new SpreadsheetModel(sheet);
 	sheet->setColumnCount(2);
-	sheet->setRowCount(1);
+	sheet->setRowCount(2);
 
 	auto* c0 = sheet->column(0);
 	auto* c1 = sheet->column(1);
@@ -3943,11 +4129,21 @@ void SpreadsheetTest::testInvalidNumericInput() {
 	c1->setColumnMode(AbstractColumn::ColumnMode::BigInt);
 
 	auto* model = sheet->model();
-	model->setData(model->index(0, 0), QStringLiteral("abc"), Qt::EditRole);
-	model->setData(model->index(0, 1), QStringLiteral("xyz"), Qt::EditRole);
 
-	QVERIFY(!c0->isValid(0));
-	QVERIFY(!c1->isValid(0));
+	// first put valid values so the columns are non-empty
+	model->setData(model->index(0, 0), QStringLiteral("10"), Qt::EditRole);
+	model->setData(model->index(0, 1), QStringLiteral("20"), Qt::EditRole);
+	QVERIFY(c0->isValid(0));
+	QVERIFY(c1->isValid(0));
+
+	// now entering invalid text in a non-empty column should not auto-convert
+	model->setData(model->index(1, 0), QStringLiteral("abc"), Qt::EditRole);
+	model->setData(model->index(1, 1), QStringLiteral("xyz"), Qt::EditRole);
+
+	QCOMPARE(c0->columnMode(), AbstractColumn::ColumnMode::Integer);
+	QCOMPARE(c1->columnMode(), AbstractColumn::ColumnMode::BigInt);
+	QVERIFY(!c0->isValid(1));
+	QVERIFY(!c1->isValid(1));
 }
 
 void SpreadsheetTest::testRealZeroInput() {
@@ -4072,6 +4268,398 @@ void SpreadsheetTest::testUndoRedoCellClear() {
 	project.undoStack()->undo();
 	QVERIFY(c0->isValid(0));
 	QCOMPARE(c0->integerAt(0), 42);
+}
+
+// **********************************************************
+// *** auto-conversion of empty columns on data input *******
+// **********************************************************
+
+/*!
+ * entering text into an empty Double column should auto-convert to Text mode.
+ */
+void SpreadsheetTest::testAutoConvertDoubleToText() {
+	Project project;
+	auto* sheet = new Spreadsheet(QStringLiteral("test"), false);
+	project.addChild(sheet);
+	new SpreadsheetModel(sheet);
+	sheet->setColumnCount(1);
+	sheet->setRowCount(1);
+
+	auto* col = sheet->column(0);
+	QCOMPARE(col->columnMode(), AbstractColumn::ColumnMode::Double);
+	QVERIFY(!col->hasValues()); // column is empty (all NaN)
+
+	auto* model = sheet->model();
+	model->setData(model->index(0, 0), QStringLiteral("abc"), Qt::EditRole);
+
+	QCOMPARE(col->columnMode(), AbstractColumn::ColumnMode::Text);
+	QCOMPARE(col->textAt(0), QStringLiteral("abc"));
+}
+
+/*!
+ * entering a double value (e.g. "2.5") into an empty Integer column
+ * should auto-convert to Double mode.
+ */
+void SpreadsheetTest::testAutoConvertIntegerToDouble() {
+	Project project;
+	auto* sheet = new Spreadsheet(QStringLiteral("test"), false);
+	project.addChild(sheet);
+	new SpreadsheetModel(sheet);
+	sheet->setColumnCount(1);
+	sheet->setRowCount(1);
+
+	auto* col = sheet->column(0);
+	col->setColumnMode(AbstractColumn::ColumnMode::Integer);
+	QVERIFY(!col->hasValues());
+
+	auto* model = sheet->model();
+	model->setData(model->index(0, 0), QLocale().toString(2.5), Qt::EditRole);
+
+	QCOMPARE(col->columnMode(), AbstractColumn::ColumnMode::Double);
+	QCOMPARE(col->valueAt(0), 2.5);
+}
+
+/*!
+ * entering text into an empty Integer column should auto-convert to Text mode.
+ */
+void SpreadsheetTest::testAutoConvertIntegerToText() {
+	Project project;
+	auto* sheet = new Spreadsheet(QStringLiteral("test"), false);
+	project.addChild(sheet);
+	new SpreadsheetModel(sheet);
+	sheet->setColumnCount(1);
+	sheet->setRowCount(1);
+
+	auto* col = sheet->column(0);
+	col->setColumnMode(AbstractColumn::ColumnMode::Integer);
+	QVERIFY(!col->hasValues());
+
+	auto* model = sheet->model();
+	model->setData(model->index(0, 0), QStringLiteral("hello"), Qt::EditRole);
+
+	QCOMPARE(col->columnMode(), AbstractColumn::ColumnMode::Text);
+	QCOMPARE(col->textAt(0), QStringLiteral("hello"));
+}
+
+/*!
+ * entering a double value into an empty BigInt column
+ * should auto-convert to Double mode.
+ */
+void SpreadsheetTest::testAutoConvertBigIntToDouble() {
+	Project project;
+	auto* sheet = new Spreadsheet(QStringLiteral("test"), false);
+	project.addChild(sheet);
+	new SpreadsheetModel(sheet);
+	sheet->setColumnCount(1);
+	sheet->setRowCount(1);
+
+	auto* col = sheet->column(0);
+	col->setColumnMode(AbstractColumn::ColumnMode::BigInt);
+	QVERIFY(!col->hasValues());
+
+	auto* model = sheet->model();
+	model->setData(model->index(0, 0), QLocale().toString(3.14), Qt::EditRole);
+
+	QCOMPARE(col->columnMode(), AbstractColumn::ColumnMode::Double);
+	QCOMPARE(col->valueAt(0), 3.14);
+}
+
+/*!
+ * entering text into an empty BigInt column should auto-convert to Text mode.
+ */
+void SpreadsheetTest::testAutoConvertBigIntToText() {
+	Project project;
+	auto* sheet = new Spreadsheet(QStringLiteral("test"), false);
+	project.addChild(sheet);
+	new SpreadsheetModel(sheet);
+	sheet->setColumnCount(1);
+	sheet->setRowCount(1);
+
+	auto* col = sheet->column(0);
+	col->setColumnMode(AbstractColumn::ColumnMode::BigInt);
+	QVERIFY(!col->hasValues());
+
+	auto* model = sheet->model();
+	model->setData(model->index(0, 0), QStringLiteral("world"), Qt::EditRole);
+
+	QCOMPARE(col->columnMode(), AbstractColumn::ColumnMode::Text);
+	QCOMPARE(col->textAt(0), QStringLiteral("world"));
+}
+
+/*!
+ * entering text into a non-empty Double column should NOT auto-convert -
+ * the column mode should stay Double.
+ */
+void SpreadsheetTest::testNoAutoConvertNonEmptyColumn() {
+	Project project;
+	auto* sheet = new Spreadsheet(QStringLiteral("test"), false);
+	project.addChild(sheet);
+	new SpreadsheetModel(sheet);
+	sheet->setColumnCount(1);
+	sheet->setRowCount(2);
+
+	auto* col = sheet->column(0);
+	QCOMPARE(col->columnMode(), AbstractColumn::ColumnMode::Double);
+
+	auto* model = sheet->model();
+	// put a valid value first
+	model->setData(model->index(0, 0), QStringLiteral("1"), Qt::EditRole);
+	QVERIFY(col->hasValues());
+
+	// now entering text into the second row should not convert the column
+	model->setData(model->index(1, 0), QStringLiteral("abc"), Qt::EditRole);
+	QCOMPARE(col->columnMode(), AbstractColumn::ColumnMode::Double);
+}
+
+/*!
+ * entering a valid number into an empty Double column should just work
+ * without any mode conversion.
+ */
+void SpreadsheetTest::testAutoConvertEmptyDoubleAcceptsNumber() {
+	Project project;
+	auto* sheet = new Spreadsheet(QStringLiteral("test"), false);
+	project.addChild(sheet);
+	new SpreadsheetModel(sheet);
+	sheet->setColumnCount(1);
+	sheet->setRowCount(1);
+
+	auto* col = sheet->column(0);
+	QCOMPARE(col->columnMode(), AbstractColumn::ColumnMode::Double);
+	QVERIFY(!col->hasValues());
+
+	auto* model = sheet->model();
+	model->setData(model->index(0, 0), QStringLiteral("42"), Qt::EditRole);
+
+	// mode should stay Double
+	QCOMPARE(col->columnMode(), AbstractColumn::ColumnMode::Double);
+	QCOMPARE(col->valueAt(0), 42.0);
+}
+
+/*!
+ * undoing an auto-conversion should revert both the value and the column mode in a single step.
+ */
+void SpreadsheetTest::testAutoConvertUndoRedo() {
+	Project project;
+	auto* sheet = new Spreadsheet(QStringLiteral("test"), false);
+	project.addChild(sheet);
+	new SpreadsheetModel(sheet);
+	sheet->setColumnCount(1);
+	sheet->setRowCount(1);
+
+	auto* col = sheet->column(0);
+	col->setColumnMode(AbstractColumn::ColumnMode::Integer);
+	QVERIFY(!col->hasValues());
+
+	auto* model = sheet->model();
+	model->setData(model->index(0, 0), QStringLiteral("hello"), Qt::EditRole);
+
+	// after entering text, the column should be Text with the value set
+	QCOMPARE(col->columnMode(), AbstractColumn::ColumnMode::Text);
+	QCOMPARE(col->textAt(0), QStringLiteral("hello"));
+
+	// a single undo should revert both the mode change and the value
+	project.undoStack()->undo();
+	QCOMPARE(col->columnMode(), AbstractColumn::ColumnMode::Integer);
+	QVERIFY(!col->hasValues());
+
+	// redo should restore both
+	project.undoStack()->redo();
+	QCOMPARE(col->columnMode(), AbstractColumn::ColumnMode::Text);
+	QCOMPARE(col->textAt(0), QStringLiteral("hello"));
+}
+
+/*!
+ * verify statistics update when data changes
+ */
+void SpreadsheetTest::testStatisticsSpreadsheetUpdateOnDataChange() {
+	Project project;
+	auto* sheet = new Spreadsheet(QStringLiteral("test"), false);
+	project.addChild(sheet);
+	sheet->setColumnCount(1);
+	sheet->setRowCount(3);
+
+	auto* col = sheet->column(0);
+	col->setColumnMode(AbstractColumn::ColumnMode::Double);
+	col->setValueAt(0, 1.0);
+	col->setValueAt(1, 2.0);
+	col->setValueAt(2, 3.0);
+
+	sheet->toggleStatisticsSpreadsheet(true);
+	auto* stats = sheet->children<StatisticsSpreadsheet>().constFirst();
+	auto* meanCol = stats->column(4); // ArithmeticMean is 5th default metric
+	QCOMPARE(meanCol->valueAt(0), 2.0);
+
+	// Change data
+	col->setValueAt(0, 10.0);
+	QCOMPARE(meanCol->valueAt(0), 5.0); // (10+2+3)/3
+}
+
+/*!
+ * verify statistics update when masking changes
+ */
+void SpreadsheetTest::testStatisticsSpreadsheetUpdateOnMaskChange() {
+	Project project;
+	auto* sheet = new Spreadsheet(QStringLiteral("test"), false);
+	project.addChild(sheet);
+	sheet->setColumnCount(1);
+	sheet->setRowCount(3);
+
+	auto* col = sheet->column(0);
+	col->setColumnMode(AbstractColumn::ColumnMode::Double);
+	col->setValueAt(0, 1.0);
+	col->setValueAt(1, 2.0);
+	col->setValueAt(2, 3.0);
+
+	sheet->toggleStatisticsSpreadsheet(true);
+	auto* stats = sheet->children<StatisticsSpreadsheet>().constFirst();
+	auto* countCol = stats->column(1); // Count is 1st default metric
+	QCOMPARE(countCol->integerAt(0), 3);
+
+	// Mask first row
+	col->setMasked(0, true);
+	QCOMPARE(countCol->integerAt(0), 2);
+}
+
+/*!
+ * verify statistics update when columns are added/removed
+ */
+void SpreadsheetTest::testStatisticsSpreadsheetUpdateOnColumnAddRemove() {
+	Project project;
+	auto* sheet = new Spreadsheet(QStringLiteral("test"), false);
+	project.addChild(sheet);
+	sheet->setColumnCount(2);
+	sheet->setRowCount(3);
+
+	sheet->toggleStatisticsSpreadsheet(true);
+	auto* stats = sheet->children<StatisticsSpreadsheet>().constFirst();
+	QCOMPARE(stats->rowCount(), 2);
+
+	// Add column
+	sheet->insertColumns(2, 1);
+	QCOMPARE(stats->rowCount(), 3);
+
+	// Remove column
+	sheet->removeColumns(1, 1);
+	QCOMPARE(stats->rowCount(), 2);
+}
+
+/*!
+ * verify statistics update after save/load (bug #525066)
+ */
+void SpreadsheetTest::testStatisticsSpreadsheetSaveLoad() {
+	QString savePath;
+
+	// save
+	{
+		Project project;
+		auto* sheet = new Spreadsheet(QStringLiteral("test"), false);
+		project.addChild(sheet);
+		sheet->setColumnCount(1);
+		sheet->setRowCount(3);
+
+		auto* col = sheet->column(0);
+		col->setColumnMode(AbstractColumn::ColumnMode::Double);
+		col->setValueAt(0, 1.0);
+		col->setValueAt(1, 2.0);
+		col->setValueAt(2, 3.0);
+
+		sheet->toggleStatisticsSpreadsheet(true);
+		auto* stats = sheet->children<StatisticsSpreadsheet>().constFirst();
+		auto* meanCol = stats->column(4); // ArithmeticMean
+		QCOMPARE(meanCol->valueAt(0), 2.0);
+
+		SAVE_PROJECT("testStatisticsSpreadsheetSaveLoad");
+	}
+
+	// load and verify updates still work
+	{
+		Project project;
+		QCOMPARE(project.load(savePath), true);
+
+		auto* sheet = project.child<Spreadsheet>(0);
+		QVERIFY(sheet);
+		auto* stats = sheet->children<StatisticsSpreadsheet>().constFirst();
+		QVERIFY(stats);
+		auto* meanCol = stats->column(4); // ArithmeticMean
+		QCOMPARE(meanCol->valueAt(0), 2.0);
+
+		// Change data — this is the bug: statistics didn't update on load
+		auto* col = sheet->column(0);
+		col->setValueAt(0, 10.0);
+		QCOMPARE(meanCol->valueAt(0), 5.0); // (10+2+3)/3
+
+		// Mask a row
+		col->setMasked(1, true);
+		QCOMPARE(meanCol->valueAt(0), 6.5); // (10+3)/2
+	}
+}
+
+// **********************************************************
+// ***************** Heatmap formatting *********************
+// **********************************************************
+/*!
+ * check that the color index for the heatmap formatting is properly determined for values
+ * inside, on the boundaries and outside of the intervals.
+ */
+void SpreadsheetTest::testHeatmapFormatColorIndex() {
+	Project project;
+	auto* sheet = new Spreadsheet(QStringLiteral("test"), false);
+	project.addChild(sheet);
+	auto* model = new SpreadsheetModel(sheet);
+
+	const QVector<double> values{-1., 0., 0.5, 1., 1.5, 2., 2.5, 3., 3.5, 4., 5.};
+	sheet->setColumnCount(1);
+	sheet->setRowCount(values.size());
+	auto* col = sheet->column(0);
+	col->setColumnMode(AbstractColumn::ColumnMode::Double);
+	col->replaceValues(0, values);
+
+	// 4 colors for the range [0, 4] -> intervals (-inf, 1], (1, 2], (2, 3], (3, inf)
+	AbstractColumn::HeatmapFormat format;
+	format.min = 0.;
+	format.max = 4.;
+	format.type = AbstractColumn::Formatting::Background;
+	format.colors = {Qt::red, Qt::green, Qt::blue, Qt::yellow};
+	col->setHeatmapFormat(format);
+
+	const QVector<int> expectedIndices{0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 3};
+	for (int row = 0; row < values.size(); ++row) {
+		const auto color = model->data(model->index(row, 0), Qt::BackgroundRole).value<QColor>();
+		QCOMPARE(color, format.colors.at(expectedIndices.at(row)));
+	}
+
+	// no color for the other formatting types
+	QVERIFY(!model->data(model->index(0, 0), Qt::ForegroundRole).isValid());
+}
+
+/*!
+ * check the color index for the heatmap formatting if min and max are equal (zero range).
+ */
+void SpreadsheetTest::testHeatmapFormatColorIndexEqualMinMax() {
+	Project project;
+	auto* sheet = new Spreadsheet(QStringLiteral("test"), false);
+	project.addChild(sheet);
+	auto* model = new SpreadsheetModel(sheet);
+
+	const QVector<double> values{0., 1., 2.};
+	sheet->setColumnCount(1);
+	sheet->setRowCount(values.size());
+	auto* col = sheet->column(0);
+	col->setColumnMode(AbstractColumn::ColumnMode::Double);
+	col->replaceValues(0, values);
+
+	AbstractColumn::HeatmapFormat format;
+	format.min = 1.;
+	format.max = 1.;
+	format.type = AbstractColumn::Formatting::Background;
+	format.colors = {Qt::red, Qt::green, Qt::blue};
+	col->setHeatmapFormat(format);
+
+	const QVector<int> expectedIndices{0, 0, 2};
+	for (int row = 0; row < values.size(); ++row) {
+		const auto color = model->data(model->index(row, 0), Qt::BackgroundRole).value<QColor>();
+		QCOMPARE(color, format.colors.at(expectedIndices.at(row)));
+	}
 }
 
 QTEST_MAIN(SpreadsheetTest)

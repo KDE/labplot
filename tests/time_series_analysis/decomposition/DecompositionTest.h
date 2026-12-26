@@ -10,9 +10,9 @@
 #ifndef DECOMPOSITIONTEST_H
 #define DECOMPOSITIONTEST_H
 
-#include "CommonTest.h"
+#include "CommonMetaTest.h"
 
-class DecompositionTest : public CommonTest {
+class DecompositionTest : public CommonMetaTest {
 	Q_OBJECT
 
 private Q_SLOTS:

@@ -28,7 +28,7 @@ void XYHilbertTransformCurveDock::setupGeneral() {
 	auto* generalTab = new QWidget(ui.tabGeneral);
 	uiGeneralTab.setupUi(generalTab);
 	setPlotRangeCombobox(uiGeneralTab.cbPlotRanges);
-	setBaseWidgets(uiGeneralTab.leName, uiGeneralTab.teComment, uiGeneralTab.pbRecalculate);
+	setBaseWidgets(uiGeneralTab.leName, uiGeneralTab.teComment, uiGeneralTab.pbRecalculate, uiGeneralTab.cbAutoRecalculate);
 	setVisibilityWidgets(uiGeneralTab.chkVisible, uiGeneralTab.chkLegendVisible);
 
 	auto* gridLayout = static_cast<QGridLayout*>(generalTab->layout());
@@ -41,15 +41,14 @@ void XYHilbertTransformCurveDock::setupGeneral() {
 	cbYDataColumn = new TreeViewComboBox(generalTab);
 	gridLayout->addWidget(cbYDataColumn, 6, 2, 1, 2);
 
-	for (int i = 0; i < NSL_HILBERT_RESULT_TYPE_COUNT; i++)
-		uiGeneralTab.cbType->addItem(i18n(nsl_hilbert_result_type_name[i]));
-
 	uiGeneralTab.leMin->setValidator(new QDoubleValidator(uiGeneralTab.leMin));
 	uiGeneralTab.leMax->setValidator(new QDoubleValidator(uiGeneralTab.leMax));
 
 	auto* layout = new QHBoxLayout(ui.tabGeneral);
 	layout->setContentsMargins(0, 0, 0, 0);
 	layout->addWidget(generalTab);
+
+	retranslateUi();
 
 	// Slots
 	connect(uiGeneralTab.cbAutoRange, &QCheckBox::clicked, this, &XYHilbertTransformCurveDock::autoRangeChanged);
@@ -95,6 +94,11 @@ void XYHilbertTransformCurveDock::initGeneralTab() {
 */
 void XYHilbertTransformCurveDock::setCurves(QList<XYCurve*> list) {
 	CONDITIONAL_LOCK_RETURN;
+
+	// disconnect from the old curve
+	if (m_transformCurve)
+		disconnect(m_transformCurve, nullptr, this, nullptr);
+
 	m_curvesList = list;
 	m_curve = list.first();
 	setAspects(list);
@@ -167,6 +171,7 @@ void XYHilbertTransformCurveDock::typeChanged() {
 }
 
 void XYHilbertTransformCurveDock::recalculateClicked() {
+	CONDITIONAL_LOCK_RETURN;
 	for (auto* curve : m_curvesList)
 		static_cast<XYHilbertTransformCurve*>(curve)->setTransformData(m_transformData);
 
@@ -192,4 +197,12 @@ void XYHilbertTransformCurveDock::curveTransformDataChanged(const XYHilbertTrans
 	this->typeChanged();
 
 	this->showTransformResult();
+}
+
+void XYHilbertTransformCurveDock::retranslateUi() {
+	XYAnalysisCurveDock::retranslateUi();
+
+	uiGeneralTab.cbType->clear();
+	for (int i = 0; i < NSL_HILBERT_RESULT_TYPE_COUNT; i++)
+		uiGeneralTab.cbType->addItem(i18n(nsl_hilbert_result_type_name[i]));
 }

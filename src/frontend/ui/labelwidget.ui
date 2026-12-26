@@ -187,22 +187,6 @@
      </item>
     </layout>
    </item>
-   <item row="0" column="2">
-    <spacer name="horizontalSpacer_8">
-     <property name="orientation">
-      <enum>Qt::Orientation::Horizontal</enum>
-     </property>
-     <property name="sizeType">
-      <enum>QSizePolicy::Policy::Fixed</enum>
-     </property>
-     <property name="sizeHint" stdset="0">
-      <size>
-       <width>10</width>
-       <height>23</height>
-      </size>
-     </property>
-    </spacer>
-   </item>
    <item row="22" column="3">
     <widget class="NumberSpinBox" name="sbPositionYLogical">
      <property name="toolTip">
@@ -326,7 +310,7 @@ li.checked::marker { content: &quot;\2612&quot;; }
       <string>Comment:</string>
      </property>
      <property name="alignment">
-      <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+      <set>Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
      </property>
     </widget>
    </item>
@@ -593,7 +577,7 @@ li.checked::marker { content: &quot;\2612&quot;; }
       <string>Text:</string>
      </property>
      <property name="alignment">
-      <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignTop</set>
+      <set>Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignTop</set>
      </property>
     </widget>
    </item>
@@ -750,6 +734,11 @@ li.checked::marker { content: &quot;\2612&quot;; }
    <header>frontend/widgets/ResizableTextEdit.h</header>
   </customwidget>
   <customwidget>
+   <class>NumberSpinBox</class>
+   <extends>QDoubleSpinBox</extends>
+   <header>NumberSpinBox.h</header>
+  </customwidget>
+  <customwidget>
    <class>TimedLineEdit</class>
    <extends>QLineEdit</extends>
    <header>frontend/widgets/TimedLineEdit.h</header>
@@ -758,11 +747,6 @@ li.checked::marker { content: &quot;\2612&quot;; }
    <class>UTCDateTimeEdit</class>
    <extends>QDateTimeEdit</extends>
    <header>UTCDateTimeEdit.h</header>
-  </customwidget>
-  <customwidget>
-   <class>NumberSpinBox</class>
-   <extends>QDoubleSpinBox</extends>
-   <header>NumberSpinBox.h</header>
   </customwidget>
  </customwidgets>
  <tabstops>

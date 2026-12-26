@@ -30,11 +30,14 @@ class QActionGroup;
 class QFrame;
 class QItemSelection;
 class QItemSelectionModel;
+class QLabel;
 class QLineEdit;
 class QMenu;
 class QPrinter;
 class QModelIndex;
 class QResizeEvent;
+class QSlider;
+class QSpinBox;
 class QTableView;
 class QToolBar;
 
@@ -57,6 +60,8 @@ public:
 	void resizeHeader();
 	void setFocus();
 	void setSuppressResizeHeader(bool);
+
+	int zoomLevel() const;
 
 	void createContextMenu(QMenu*);
 	void fillColumnContextMenu(QMenu*, Column*);
@@ -88,6 +93,7 @@ public:
 
 protected:
 	void resizeEvent(QResizeEvent*) override;
+	void showEvent(QShowEvent*) override;
 
 private:
 	void init();
@@ -102,6 +108,7 @@ private:
 	void exportToSQLite(const QString& path) const;
 	void exportToMCAP(const QString& path, int compression_mode, int compression_level) const;
 	int maxRowToExport() const;
+	void generateDummyVariables(const QVector<Column*>&) const;
 	bool hasValues(const QVector<Column*>);
 
 	void insertColumnsLeft(int);
@@ -127,6 +134,7 @@ private:
 	bool m_suppressSelectionChangedEvent{false};
 	bool m_readOnly;
 	bool m_suppressResizeHeader{false};
+	bool m_initialNavigationDone{false};
 
 	bool eventFilter(QObject*, QEvent*) override;
 	void checkSpreadsheetMenu();
@@ -190,8 +198,11 @@ private:
 	QAction* action_divide_value{nullptr};
 	QAction* action_drop_values{nullptr};
 	QAction* action_mask_values{nullptr};
+	QAction* action_rank_values{nullptr};
 	QAction* action_sample_values{nullptr};
+	QAction* action_replicate_values{nullptr};
 	QAction* action_flatten_columns{nullptr};
+	QAction* action_dummy_variables{nullptr};
 	QAction* action_join_columns{nullptr};
 	QActionGroup* normalizeColumnActionGroup{nullptr};
 	QActionGroup* ladderOfPowersActionGroup{nullptr};
@@ -242,6 +253,13 @@ private:
 	QMenu* m_hypothesisTestMenu{nullptr};
 
 	bool m_suppressResize{false};
+
+	// zoom
+	int m_zoomLevel{100}; // percentage, 100 = default
+	void setZoomLevel(int);
+	void applyZoom();
+	QSlider* m_zoomSlider{nullptr};
+	QSpinBox* m_zoomSpinBox{nullptr};
 
 public Q_SLOTS:
 	void handleAspectsAdded(int first, int last);
@@ -313,8 +331,11 @@ private Q_SLOTS:
 	void reverseColumns();
 	void dropColumnValues();
 	void maskColumnValues();
+	void rankColumnValues();
 	void sampleColumnValues();
+	void replicateColumnValues();
 	void flattenColumns();
+	void createDummyVariables();
 	void transpose();
 	void normalizeSelectedColumns(QAction*);
 	void powerTransformSelectedColumns(QAction*);

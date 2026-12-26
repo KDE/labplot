@@ -45,6 +45,8 @@ private Q_SLOTS:
 	void testSparseFile03();
 
 	void testFileEndingWithoutLinebreak();
+	void testCarriageReturnLineEndings();
+	void testCarriageReturnBufferReader();
 
 	// header handling
 	void testHeaderDisabled();
@@ -113,6 +115,8 @@ private Q_SLOTS:
 
 	// matrix import
 	void testMatrixHeader();
+	void testMatrixIntegerColumnModeRejected();
+	void testMatrixIntegerAsDouble();
 
 	void testAppendRows();
 	void keepLast();

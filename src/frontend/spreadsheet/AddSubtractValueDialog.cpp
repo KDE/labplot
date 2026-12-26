@@ -25,6 +25,7 @@
 #include "backend/worksheet/plots/cartesian/CartesianPlot.h"
 #include "backend/worksheet/plots/cartesian/XYCurve.h"
 #include "frontend/GuiTools.h"
+#include "frontend/worksheet/WorksheetView.h"
 
 #include <KLocalizedString>
 #include <KMessageBox>
@@ -254,20 +255,20 @@ void AddSubtractValueDialog::init() {
 	connect(btnBox, &QDialogButtonBox::rejected, this, &AddSubtractValueDialog::reject);
 	connect(ui.cbType, QOverload<int>::of(&QComboBox::currentIndexChanged), this, &AddSubtractValueDialog::typeChanged);
 	connect(ui.chbPreview, &QCheckBox::clicked, this, &AddSubtractValueDialog::previewChanged);
-	connect(ui.leValue, &QLineEdit::textChanged, this, [=]() {
+	connect(ui.leValue, &QLineEdit::textChanged, this, [=, this]() {
 		m_okButton->setEnabled(!ui.leValue->text().isEmpty());
 		invalidatePreview();
 	});
-	connect(ui.leValueStart, &QLineEdit::textChanged, this, [=]() {
+	connect(ui.leValueStart, &QLineEdit::textChanged, this, [=, this]() {
 		m_okButton->setEnabled(!ui.leValueStart->text().isEmpty());
 		invalidatePreview();
 	});
-	connect(ui.leValueEnd, &QLineEdit::textChanged, this, [=]() {
+	connect(ui.leValueEnd, &QLineEdit::textChanged, this, [=, this]() {
 		m_okButton->setEnabled(!ui.leValueEnd->text().isEmpty());
 		invalidatePreview();
 	});
 	connect(ui.sbBaselineParameter1, QOverload<int>::of(&QSpinBox::valueChanged), this, &AddSubtractValueDialog::invalidatePreview);
-	connect(ui.leBaselineParameter2, &QLineEdit::textChanged, this, [=]() {
+	connect(ui.leBaselineParameter2, &QLineEdit::textChanged, this, [=, this]() {
 		bool valid = false;
 		QLocale().toDouble(ui.leBaselineParameter2->text(), &valid);
 		valid = valid && !ui.leBaselineParameter2->text().isEmpty();
@@ -280,7 +281,7 @@ void AddSubtractValueDialog::init() {
 
 	// call typeChanged() to update the status of the widgets and of the preview
 	// after the dialog was completely shown
-	QTimer::singleShot(0, this, [=]() {
+	QTimer::singleShot(0, this, [=, this]() {
 		typeChanged(ui.cbType->currentIndex());
 	});
 }
@@ -514,7 +515,7 @@ void AddSubtractValueDialog::initPreview() {
 	const double padding = Worksheet::convertToSceneUnits(0.5, Worksheet::Unit::Centimeter);
 	plot->setRightPadding(padding);
 	plot->setVerticalPadding(padding);
-	plot->borderLine()->setStyle(Qt::NoPen);
+	plot->borderLine()->setStyle(Line::Style::NoPen);
 	m_previewPlotTitle = plot->title();
 
 	// x-axis
@@ -524,7 +525,7 @@ void AddSubtractValueDialog::initPreview() {
 	plot->addChild(axis);
 	axis->setPosition(Axis::Position::Bottom);
 	axis->setMajorTicksDirection(Axis::ticksIn);
-	axis->majorGridLine()->setStyle(Qt::NoPen);
+	axis->majorGridLine()->setStyle(Line::Style::NoPen);
 	axis->setMinorTicksDirection(Axis::noTicks);
 	axis->title()->setText(QString());
 	auto font = axis->labelsFont();
@@ -540,7 +541,7 @@ void AddSubtractValueDialog::initPreview() {
 	plot->addChild(axis);
 	axis->setPosition(Axis::Position::Left);
 	axis->setMajorTicksDirection(Axis::ticksIn);
-	axis->majorGridLine()->setStyle(Qt::NoPen);
+	axis->majorGridLine()->setStyle(Line::Style::NoPen);
 	axis->setMinorTicksDirection(Axis::noTicks);
 	axis->title()->setText(QString());
 	font = axis->labelsFont();

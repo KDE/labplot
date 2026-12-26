@@ -12,6 +12,7 @@
 #include "backend/lib/commandtemplates.h"
 #include "backend/lib/trace.h"
 #include "backend/worksheet/Background.h"
+#include "backend/worksheet/TextLabel.h"
 
 #include <QGraphicsSceneContextMenuEvent>
 #include <QMenu>
@@ -86,9 +87,33 @@
 Plot::Plot(const QString& name, PlotPrivate* dd, AspectType type)
 	: WorksheetElement(name, dd, type)
 	, d_ptr(dd) {
+	Q_D(Plot);
+	d->legendText = new TextLabel(name + QLatin1String(" - ") + i18n("Legend"), TextLabel::Type::PlotLegendTitle);
+	d->legendText->setBorderShape(TextLabel::BorderShape::NoBorder);
+	addChild(d->legendText);
+	d->legendText->setHidden(true);
+	d->legendText->graphicsItem()->setFlag(QGraphicsItem::ItemIsMovable, false);
+	d->legendText->graphicsItem()->setFlag(QGraphicsItem::ItemIsFocusable, false);
+	d->legendText->graphicsItem()->setAcceptHoverEvents(false);
+	connect(d->legendText, &TextLabel::changed, this, &Plot::appearanceChanged);
 }
 
 Plot::~Plot() = default;
+
+TextLabel* Plot::legendText() const {
+	Q_D(const Plot);
+	return d->legendText;
+}
+
+void Plot::save(QXmlStreamWriter* writer) const {
+	Q_D(const Plot);
+	d->legendText->save(writer);
+}
+
+bool Plot::load(XmlStreamReader* reader, bool preview) {
+	Q_D(Plot);
+	return d->legendText->load(reader, preview);
+}
 
 /*!
  * \brief Plot::activatePlot
@@ -112,12 +137,22 @@ void Plot::setLegendVisible(bool visible) {
 		exec(new PlotSetLegendVisibleCmd(d, visible, ki18n("%1: legend visibility changed")));
 }
 
+bool Plot::indicesMinMax(const Dimension dim, double v1, double v2, int& start, int& end) const {
+	Q_UNUSED(dim);
+	Q_UNUSED(v1);
+	Q_UNUSED(v2);
+	Q_UNUSED(start);
+	Q_UNUSED(end);
+	return false;
+}
+
 // ##############################################################################
 // ####################### Private implementation ###############################
 // ##############################################################################
 PlotPrivate::PlotPrivate(Plot* owner)
 	: WorksheetElementPrivate(owner)
 	, q(owner) {
+	setFlag(QGraphicsItem::ItemIsSelectable, true);
 }
 
 bool PlotPrivate::activatePlot(QPointF mouseScenePos, double /*maxDist*/) {

@@ -20,6 +20,7 @@
 class TreeViewComboBox;
 class KMessageWidget;
 class QPushButton;
+class QCheckBox;
 
 class HypothesisTestDock : public BaseDock {
 	Q_OBJECT
@@ -53,9 +54,10 @@ private Q_SLOTS:
 	// General-Tab
 	void testChanged();
 	void recalculate();
+	void autoRecalculateChanged(bool);
 
 	// SLOTs for changes triggered in HypothesisTest
-	// TODO
+	void testAutoRecalculateChanged(bool);
 
 	void showStatusError(const QString&);
 };

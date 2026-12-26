@@ -116,6 +116,7 @@ public:
 	BASIC_D_ACCESSOR_DECL(qreal, opacity, Opacity)
 	BASIC_D_ACCESSOR_DECL(qreal, rotationAngle, RotationAngle)
 	BASIC_D_ACCESSOR_DECL(qreal, size, Size)
+	BASIC_D_ACCESSOR_DECL(bool, clip, Clip)
 	CLASS_D_ACCESSOR_DECL(QBrush, brush, Brush)
 	CLASS_D_ACCESSOR_DECL(QPen, pen, Pen)
 
@@ -132,6 +133,7 @@ Q_SIGNALS:
 	void sizeChanged(qreal);
 	void rotationAngleChanged(qreal);
 	void opacityChanged(qreal);
+	void clipChanged(bool);
 	void brushChanged(QBrush);
 	void penChanged(const QPen&);
 	void colorChanged(const QColor&);

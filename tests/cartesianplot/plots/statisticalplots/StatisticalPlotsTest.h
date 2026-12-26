@@ -11,9 +11,9 @@
 #ifndef STATISTICALPLOTSTEST_H
 #define STATISTICALPLOTSTEST_H
 
-#include "CommonTest.h"
+#include "CommonMetaTest.h"
 
-class StatisticalPlotsTest : public CommonTest {
+class StatisticalPlotsTest : public CommonMetaTest {
 	Q_OBJECT
 
 private Q_SLOTS:

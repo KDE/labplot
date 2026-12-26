@@ -19,6 +19,7 @@
 #include "frontend/TemplateHandler.h"
 #include "frontend/widgets/BackgroundWidget.h"
 #include "frontend/widgets/ErrorBarWidget.h"
+#include "frontend/widgets/LabelWidget.h"
 #include "frontend/widgets/LineWidget.h"
 #include "frontend/widgets/SymbolWidget.h"
 #include "frontend/widgets/TreeViewComboBox.h"
@@ -39,6 +40,14 @@
 XYCurveDock::XYCurveDock(QWidget* parent)
 	: BaseDock(parent) {
 	ui.setupUi(this);
+
+	// Tab "Legend"
+	auto* vLayoutLegend = qobject_cast<QVBoxLayout*>(ui.tabLegend->layout());
+	labelWidget = new LabelWidget(ui.tabLegend);
+	labelWidget->setGeometryAvailable(false);
+	labelWidget->setBorderAvailable(false);
+	labelWidget->setVisibleAvailable(false);
+	vLayoutLegend->addWidget(labelWidget);
 
 	// Tab "Line"
 	auto* gridLayout = qobject_cast<QGridLayout*>(ui.tabLine->layout());
@@ -325,6 +334,8 @@ void XYCurveDock::setModel() {
 	bool visible = (m_curve->type() == AspectType::XYCurve);
 	ui.lLineType->setVisible(visible);
 	ui.cbLineType->setVisible(visible);
+	ui.lLineInterpolationPointsCount->setVisible(visible);
+	ui.sbLineInterpolationPointsCount->setVisible(visible);
 	ui.lLineSkipGaps->setVisible(visible);
 	ui.chkLineSkipGaps->setVisible(visible);
 	ui.lLineIncreasingXOnly->setVisible(visible);
@@ -361,6 +372,7 @@ void XYCurveDock::setSymbols(const QList<XYCurve*>& curves) {
 	QList<Line*> dropLines;
 	QList<ErrorBar*> errorBars;
 	QList<Value*> values;
+	QList<TextLabel*> labels;
 	for (auto* curve : curves) {
 		symbols << curve->symbol();
 		backgrounds << curve->background();
@@ -368,6 +380,7 @@ void XYCurveDock::setSymbols(const QList<XYCurve*>& curves) {
 		dropLines << curve->dropLine();
 		errorBars << curve->errorBar();
 		values << curve->value();
+		labels << curve->legendText();
 	}
 
 	symbolWidget->setSymbols(symbols);
@@ -376,6 +389,9 @@ void XYCurveDock::setSymbols(const QList<XYCurve*>& curves) {
 	dropLineWidget->setLines(dropLines);
 	errorBarWidget->setErrorBars(errorBars);
 	valueWidget->setValues(values);
+	valueWidget->setXColumn(m_curve->xColumn());
+	valueWidget->setYColumn(m_curve->yColumn());
+	labelWidget->setLabels(labels);
 }
 
 void XYCurveDock::initGeneralTab() {
@@ -420,6 +436,12 @@ void XYCurveDock::updateLocale() {
 	symbolWidget->updateLocale();
 	errorBarWidget->updateLocale();
 	valueWidget->updateLocale();
+	labelWidget->updateLocale();
+}
+
+void XYCurveDock::updateUnits() {
+	BaseDock::updateUnits();
+	labelWidget->updateUnits();
 }
 
 //*************************************************************
@@ -427,6 +449,9 @@ void XYCurveDock::updateLocale() {
 //*************************************************************
 void XYCurveDock::retranslateUi() {
 	CONDITIONAL_LOCK_RETURN;
+
+	labelWidget->retranslateUi();
+	ui.tabWidget->setTabText(ui.tabWidget->indexOf(ui.tabLegend), i18n("Legend"));
 
 	// Line
 	ui.cbLineType->clear();
@@ -448,6 +473,11 @@ void XYCurveDock::retranslateUi() {
 	ui.cbRugOrientation->addItem(i18n("Vertical"));
 	ui.cbRugOrientation->addItem(i18n("Horizontal"));
 	ui.cbRugOrientation->addItem(i18n("Both"));
+
+	lineWidget->retranslateUi();
+	dropLineWidget->retranslateUi();
+	errorBarWidget->retranslateUi();
+	valueWidget->retranslateUi();
 
 	// tooltip texts
 	ui.lLineSkipGaps->setToolTip(i18n("If checked, connect neighbour points with lines even if there are gaps (invalid or masked values) between them"));
@@ -493,28 +523,19 @@ void XYCurveDock::yColumnChanged(const QModelIndex& index) {
 void XYCurveDock::lineTypeChanged(int index) {
 	const auto lineType = XYCurve::LineType(index);
 
-	if (lineType == XYCurve::LineType::NoLine) {
-		ui.chkLineSkipGaps->setEnabled(false);
-		lineWidget->setEnabled(false);
-		ui.lLineInterpolationPointsCount->hide();
-		ui.sbLineInterpolationPointsCount->hide();
-	} else {
-		ui.chkLineSkipGaps->setEnabled(true);
-		lineWidget->setEnabled(true);
+	const bool spline = (lineType == XYCurve::LineType::SplineCubicNatural || lineType == XYCurve::LineType::SplineCubicPeriodic
+		|| lineType == XYCurve::LineType::SplineAkimaNatural || lineType == XYCurve::LineType::SplineAkimaPeriodic);
+	ui.lLineInterpolationPointsCount->setVisible(spline);
+	ui.sbLineInterpolationPointsCount->setVisible(spline);
+	ui.lLineSkipGaps->setVisible(!spline);
+	ui.chkLineSkipGaps->setVisible(!spline);
+	ui.lLineIncreasingXOnly->setVisible(!spline);
+	ui.chkLineIncreasingXOnly->setVisible(!spline);
 
-		if (lineType == XYCurve::LineType::SplineCubicNatural || lineType == XYCurve::LineType::SplineCubicPeriodic
-			|| lineType == XYCurve::LineType::SplineAkimaNatural || lineType == XYCurve::LineType::SplineAkimaPeriodic) {
-			ui.lLineInterpolationPointsCount->show();
-			ui.sbLineInterpolationPointsCount->show();
-			ui.lLineSkipGaps->hide();
-			ui.chkLineSkipGaps->hide();
-		} else {
-			ui.lLineInterpolationPointsCount->hide();
-			ui.sbLineInterpolationPointsCount->hide();
-			ui.lLineSkipGaps->show();
-			ui.chkLineSkipGaps->show();
-		}
-	}
+	const bool enabled = (lineType != XYCurve::LineType::NoLine);
+	ui.chkLineSkipGaps->setEnabled(enabled);
+	ui.chkLineIncreasingXOnly->setEnabled(enabled);
+	lineWidget->setEnabled(enabled);
 
 	CONDITIONAL_LOCK_RETURN;
 
@@ -662,6 +683,7 @@ void XYCurveDock::load() {
 	bool xyCurve = (m_curve->type() == AspectType::XYCurve);
 	if (xyCurve) { // options available for XYCurve only and not for analysis curves
 		ui.cbLineType->setCurrentIndex((int)m_curve->lineType());
+		lineTypeChanged(ui.cbLineType->currentIndex());
 		ui.chkLineSkipGaps->setChecked(m_curve->lineSkipGaps());
 		ui.sbLineInterpolationPointsCount->setValue(m_curve->lineInterpolationPointsCount());
 	}

@@ -104,6 +104,11 @@ void WorksheetPreviewWidget::initPreview() {
 }
 
 void WorksheetPreviewWidget::addPreview(const Worksheet* w, int row) const {
+	// guard against duplicates - can happen when script adds worksheet to folder:
+	// the timer from folder's aspectAdded fires after the worksheet's own signal
+	const auto& worksheets = m_project->children<Worksheet>(AbstractAspect::ChildIndexFlag::Recursive);
+	if (ui.lwPreview->count() >= worksheets.size())
+		return;
 	QPixmap pix(10, 10);
 	const bool rc = w->exportView(pix);
 	if (!rc) {
@@ -130,10 +135,13 @@ void WorksheetPreviewWidget::addPreview(const Worksheet* w, int row) const {
  * triggers the navigation to the corresponding worksheet.
  */
 void WorksheetPreviewWidget::currentChanged(int index) {
-	if (m_suppressNavigate)
+	if (m_suppressNavigate || index < 0)
 		return;
 
 	const auto& worksheets = m_project->children<Worksheet>(AbstractAspect::ChildIndexFlag::Recursive);
+	if (index >= worksheets.size())
+		return;
+
 	const auto* worksheet = worksheets.at(index);
 	m_project->requestNavigateTo(worksheet->path());
 }
@@ -148,7 +156,7 @@ void WorksheetPreviewWidget::aspectAdded(const AbstractAspect* aspect) {
 	else {
 		// in case a folder was added (copy&paste, duplicate, project import), or another aspect that can have worksheet as a children (e.g. SeasonalDecomposition),
 		// check whether the added aspect has worksheet children add previews for them
-		QTimer::singleShot(0, this, [=]() {
+		QTimer::singleShot(0, this, [=, this]() {
 			const auto& worksheets = aspect->children<Worksheet>(AbstractAspect::ChildIndexFlag::Recursive);
 			for (const auto* w : worksheets)
 				addPreview(w, indexOfWorksheet(w));
@@ -235,6 +243,10 @@ void WorksheetPreviewWidget::updatePreview(const Worksheet* w) {
 	if (!w)
 		return;
 
+	auto* item = ui.lwPreview->item(indexOfWorksheet(w));
+	if (!item)
+		return;
+
 	PERFTRACE(QStringLiteral("WorksheetPreviewWidget::updatePreview ") + w->name());
 	QPixmap pix(10, 10);
 	const bool rc = w->exportView(pix);
@@ -244,7 +256,7 @@ void WorksheetPreviewWidget::updatePreview(const Worksheet* w) {
 		pix = icon.pixmap(m_iconSize, m_iconSize);
 	}
 
-	ui.lwPreview->item(indexOfWorksheet(w))->setIcon(QIcon(pix));
+	item->setIcon(QIcon(pix));
 }
 
 int WorksheetPreviewWidget::indexOfWorksheet(const Worksheet* w) const {

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 LabPlot Team
+# SPDX-License-Identifier: BSD-2-Clause
+
 cmake_policy(SET CMP0079 NEW)
 
 set(FRONTEND_DIR ../src/frontend)
@@ -71,6 +74,7 @@ set(PLOT_AREA_ELEMENT_SOURCES
 set(PLOT_SOURCES
     ${BACKEND_DIR}/worksheet/plots/cartesian/BarPlot.cpp
     ${BACKEND_DIR}/worksheet/plots/cartesian/BoxPlot.cpp
+	${BACKEND_DIR}/worksheet/plots/cartesian/Heatmap.cpp
     ${BACKEND_DIR}/worksheet/plots/cartesian/Histogram.cpp
     ${BACKEND_DIR}/worksheet/plots/cartesian/KDEPlot.cpp
     ${BACKEND_DIR}/worksheet/plots/cartesian/LollipopPlot.cpp
@@ -92,7 +96,12 @@ set(PLOT_SOURCES
     ${BACKEND_DIR}/worksheet/plots/cartesian/XYHilbertTransformCurve.cpp
     ${BACKEND_DIR}/worksheet/plots/cartesian/XYIntegrationCurve.cpp
     ${BACKEND_DIR}/worksheet/plots/cartesian/XYInterpolationCurve.cpp
+    ${BACKEND_DIR}/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp
     ${BACKEND_DIR}/worksheet/plots/cartesian/XYSmoothCurve.cpp
+)
+
+set(STATISTICS_SOURCES
+    ${BACKEND_DIR}/statistics/HypothesisTest.cpp
 )
 
 set(TIME_SERIES_ANALYSIS_SOURCES
@@ -109,11 +118,13 @@ set(SDK_SOURCES
     ${WORKSHEET_ELEMENT_CONTAINER_SOURCES}
     ${PLOT_AREA_ELEMENT_SOURCES}
     ${PLOT_SOURCES}
+    ${STATISTICS_SOURCES}
     ${TIME_SERIES_ANALYSIS_SOURCES}
 )
 
 set(NSL_SOURCES
     ${BACKEND_DIR}/nsl/nsl_baseline.cpp
+    ${BACKEND_DIR}/nsl/nsl_changepoint.c
     ${BACKEND_DIR}/nsl/nsl_conv.c
     ${BACKEND_DIR}/nsl/nsl_corr.c
     ${BACKEND_DIR}/nsl/nsl_dft.c
@@ -137,6 +148,7 @@ set(NSL_SOURCES
     ${BACKEND_DIR}/nsl/nsl_sf_window.c
     ${BACKEND_DIR}/nsl/nsl_smooth.c
     ${BACKEND_DIR}/nsl/nsl_sort.c
+    ${BACKEND_DIR}/nsl/nsl_statistical_test.c
     ${BACKEND_DIR}/nsl/nsl_stats.c
 )
 
@@ -175,6 +187,7 @@ set(SDK_DEPENDENCY_SOURCES
 
 set(SDK_INTERNAL_SOURCES
     ${FRONTEND_DIR}/worksheet/WorksheetView.cpp
+    ${FRONTEND_DIR}/statistics/HypothesisTestView.cpp
     ${BACKEND_DIR}/core/datatypes/Double2DateTimeFilter.h
     ${BACKEND_DIR}/core/datatypes/Double2DayOfWeekFilter.h
     ${BACKEND_DIR}/core/datatypes/Double2IntegerFilter.h
@@ -212,6 +225,7 @@ set(SDK_INTERNAL_SOURCES
     ${BACKEND_DIR}/core/datatypes/SimpleCopyThroughFilter.h
     ${BACKEND_DIR}/core/AbstractFilter.cpp
     ${BACKEND_DIR}/core/AbstractSimpleFilter.cpp
+    ${BACKEND_DIR}/core/CopyThroughFilter.cpp
     ${BACKEND_DIR}/core/column/ColumnPrivate.cpp
     ${BACKEND_DIR}/core/AbstractColumnPrivate.cpp
     ${BACKEND_DIR}/lib/SignallingUndoCommand.cpp
@@ -246,8 +260,10 @@ set(SDK_INTERNAL_SOURCES
 )
 
 if(ENABLE_LIBORIGIN)
-    list(APPEND SDK_INTERNAL_SOURCES ${BACKEND_DIR}/datasources/projects/OriginProjectParser.cpp)
-    list(APPEND SDK_INTERNAL_SOURCES ${BACKEND_DIR}/core/Workbook.cpp)
+    list(APPEND SDK_INTERNAL_SOURCES
+        ${BACKEND_DIR}/datasources/projects/OriginProjectParser.cpp
+        ${BACKEND_DIR}/core/Workbook.cpp
+    )
 endif()
 
 if(NOT MSVC_FOUND)
@@ -266,7 +282,7 @@ set_target_properties(liblabplot PROPERTIES
     EXPORT_NAME SDK
     CXX_VISIBILITY_PRESET hidden
     VISIBILITY_INLINES_HIDDEN 1
-    OUTPUT_NAME labplot
+    OUTPUT_NAME liblabplot
 )
 
 target_compile_definitions(liblabplot PRIVATE -DSDK ${LABPLOT_COMPILE_DEFINITIONS})
@@ -286,15 +302,11 @@ target_include_directories(liblabplot
     INTERFACE $<INSTALL_INTERFACE:${KDE_INSTALL_INCLUDEDIR}/labplot>
 )
 
-get_target_property(labplotlib_LINK_LIBRARIES labplotlib LINK_LIBRARIES)
-get_target_property(labplotbackendlib_LINK_LIBRARIES labplotbackendlib LINK_LIBRARIES)
-get_target_property(labplotnsllib_LINK_LIBRARIES labplotnsllib LINK_LIBRARIES)
-
 target_link_libraries(liblabplot
     PRIVATE
-    ${labplotlib_LINK_LIBRARIES}
-    ${labplotbackendlib_LINK_LIBRARIES}
-    ${labplotnsllib_LINK_LIBRARIES}
+    labplotlib
+    labplotbackendlib
+    labplotnsllib
     PUBLIC
     Qt${QT_MAJOR_VERSION}::Core
     Qt${QT_MAJOR_VERSION}::Gui
@@ -305,6 +317,19 @@ if(WIN32)
 if(PSAPI)
     target_link_libraries(liblabplot PRIVATE ${PSAPI})
 endif()
+endif()
+
+# macOS: Make Python library path version-independent for stable ABI compatibility.
+# Same adjustment as for the labplot executable in src/CMakeLists.txt.
+if(APPLE AND ENABLE_PYTHON_SCRIPTING)
+    add_custom_command(TARGET liblabplot POST_BUILD
+        COMMAND install_name_tool -change
+            "@rpath/Python.framework/Versions/${Python3_VERSION_MAJOR}.${Python3_VERSION_MINOR}/Python"
+            "@rpath/Python.framework/Versions/Current/Python"
+            "$<TARGET_FILE:liblabplot>"
+        COMMENT "liblabplot: rewriting Python framework path ${Python3_VERSION_MAJOR}.${Python3_VERSION_MINOR} -> Current for stable ABI"
+        VERBATIM
+    )
 endif()
 
 ############## installation ################################

@@ -43,6 +43,13 @@ FITSFilter::~FITSFilter() = default;
 
 void FITSFilter::readDataFromFile(const QString& fileName, AbstractDataSource* dataSource, ImportMode importMode) {
 	DEBUG(Q_FUNC_INFO)
+	// FITS supports selectors such as "file.fits[table]", which are not part of the physical filename.
+	QString physicalFileName = fileName;
+	const auto extensionSelector = physicalFileName.indexOf(QLatin1Char('['));
+	if (extensionSelector >= 0)
+		physicalFileName.truncate(extensionSelector);
+	if (!validateFileName(physicalFileName))
+		return;
 	d->readCHDU(fileName, dataSource, importMode);
 }
 
@@ -713,7 +720,7 @@ void FITSFilterPrivate::writeCHDU(const QString& fileName, AbstractDataSource* d
 			// TODO: mode
 			const QVector<QVector<double>>* const matrixData = static_cast<QVector<QVector<double>>*>(matrix->data());
 #ifndef SDK
-			const MatrixModel* matrixModel = static_cast<MatrixView*>(matrix->view())->model();
+			const MatrixModel* matrixModel = matrix->view()->model();
 #endif
 			const int precision = matrix->precision();
 			for (int i = 0; i < tfields; ++i) {

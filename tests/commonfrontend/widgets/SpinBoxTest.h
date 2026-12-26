@@ -11,9 +11,9 @@
 #ifndef SPINBOXTEST_H
 #define SPINBOXTEST_H
 
-#include "tests/CommonTest.h"
+#include "tests/CommonMetaTest.h"
 
-class SpinBoxTest : public CommonTest {
+class SpinBoxTest : public CommonMetaTest {
 	Q_OBJECT
 
 private Q_SLOTS:

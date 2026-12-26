@@ -72,6 +72,7 @@ private:
 	bool eventFilter(QObject*, QEvent*) override;
 	void keyPressEvent(QKeyEvent*) override;
 	void wheelEvent(QWheelEvent*) override;
+	void showEvent(QShowEvent*) override;
 
 	QStackedWidget* m_stackedWidget;
 	QTableView* m_tableView;
@@ -80,6 +81,7 @@ private:
 	MatrixModel* m_model;
 	QImage m_image;
 	bool m_imageIsDirty{true};
+	bool m_initialNavigationDone{false};
 	double m_zoomFactor{1.};
 
 	// Actions
@@ -123,6 +125,7 @@ private:
 	QAction* action_image_view;
 	QAction* action_fill_function;
 	QAction* action_fill_const;
+	QAction* plot_heatmap{nullptr};
 
 	QAction* zoomInAction{nullptr};
 	QAction* zoomOutAction{nullptr};
@@ -134,6 +137,7 @@ private:
 	QMenu* m_rowMenu{nullptr};
 	QMenu* m_headerFormatMenu{nullptr};
 	QMenu* m_generateDataMenu{nullptr};
+	QMenu* m_plotDataMenu{nullptr};
 	QMenu* m_manipulateDataMenu{nullptr};
 	QMenu* m_viewMenu{nullptr};
 	QMenu* m_zoomMenu{nullptr};
@@ -157,6 +161,7 @@ private Q_SLOTS:
 	void clearSelectedCells();
 
 	void headerFormatChanged(QAction*);
+	void plotMatrix();
 
 	void modifyValues();
 

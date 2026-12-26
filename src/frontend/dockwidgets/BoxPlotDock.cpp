@@ -188,6 +188,7 @@ void BoxPlotDock::setModel() {
  */
 void BoxPlotDock::updateLocale() {
 	ui.leWhiskersRangeParameter->setLocale(QLocale());
+	symbolWidget->updateLocale();
 	borderLineWidget->updateLocale();
 	medianLineWidget->updateLocale();
 	whiskersLineWidget->updateLocale();
@@ -217,6 +218,12 @@ void BoxPlotDock::retranslateUi() {
 	ui.cbOrdering->addItem(i18n("By Mean, Ascending"));
 	ui.cbOrdering->addItem(i18n("By Mean, Descending"));
 
+	backgroundWidget->retranslateUi();
+	borderLineWidget->retranslateUi();
+	medianLineWidget->retranslateUi();
+	whiskersLineWidget->retranslateUi();
+	whiskersCapLineWidget->retranslateUi();
+
 	// tooltip texts
 	QString msg = i18n("If multiple data sets are provided, define how they should be ordered or use 'None' to keep the original order.");
 	ui.lOrdering->setToolTip(msg);
@@ -225,6 +232,10 @@ void BoxPlotDock::retranslateUi() {
 	msg = i18n("If checked, the box width is made proportional to the square root of the number of data points.");
 	ui.lVariableWidth->setToolTip(msg);
 	ui.chkVariableWidth->setToolTip(msg);
+
+	msg = i18n("If checked, narrowing of the box around the median (\"notch\") is drawn.");
+	ui.lNotches->setToolTip(msg);
+	ui.chkNotches->setToolTip(msg);
 
 	msg = i18n("Parameter controlling the range of the inner fences of the box plot.");
 	ui.lWhiskersRangeParameter->setToolTip(msg);
