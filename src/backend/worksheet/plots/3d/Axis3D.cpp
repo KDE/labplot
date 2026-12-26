@@ -61,6 +61,12 @@ void Axis3D::save(QXmlStreamWriter* writer) const {
 	writer->writeStartElement(QStringLiteral("general"));
 	writer->writeAttribute(QStringLiteral("type"), QString::number(d->type));
 	writer->writeAttribute(QStringLiteral("title"), d->title);
+	writer->writeAttribute(QStringLiteral("titleVisible"), QString::number(d->titleVisible));
+	writer->writeAttribute(QStringLiteral("titleFixed"), QString::number(d->titleFixed));
+	writer->writeAttribute(QStringLiteral("titleOffset"), QString::number(d->titleOffset));
+	writer->writeAttribute(QStringLiteral("labelsVisible"), QString::number(d->labelsVisible));
+	writer->writeAttribute(QStringLiteral("labelAutoAngle"), QString::number(d->labelAutoAngle));
+	writer->writeAttribute(QStringLiteral("reversed"), QString::number(d->reversed));
 	writer->writeAttribute(QStringLiteral("minRange"), QString::number(d->minRange));
 	writer->writeAttribute(QStringLiteral("maxRange"), QString::number(d->maxRange));
 	writer->writeAttribute(QStringLiteral("autoRange"), QString::number(d->autoRange));
@@ -97,6 +103,13 @@ bool Axis3D::load(XmlStreamReader* reader, bool /* preview */) {
 
 			READ_STRING_VALUE("title", title);
 
+			READ_INT_VALUE("titleVisible", titleVisible, bool);
+			READ_INT_VALUE("titleFixed", titleFixed, bool);
+			READ_DOUBLE_VALUE("titleOffset", titleOffset);
+			READ_INT_VALUE("labelsVisible", labelsVisible, bool);
+			READ_DOUBLE_VALUE("labelAutoAngle", labelAutoAngle);
+			READ_INT_VALUE("reversed", reversed, bool);
+
 			str = attribs.value(QStringLiteral("minRange")).toString();
 			if (!str.isEmpty())
 				d->minRange = str.toFloat();
@@ -125,6 +138,12 @@ bool Axis3D::load(XmlStreamReader* reader, bool /* preview */) {
 void Axis3D::applyProperties() {
 	Q_D(Axis3D);
 	d->updateTitle();
+	d->updateTitleVisible();
+	d->updateTitleFixed();
+	d->updateTitleOffset();
+	d->updateLabelsVisible();
+	d->updateLabelAutoAngle();
+	d->updateReversed();
 	d->updateSegmentCount();
 	d->updateSubSegmentCount();
 	d->updateFormat();
@@ -142,6 +161,12 @@ void Axis3D::applyProperties() {
 
 BASIC_SHARED_D_READER_IMPL(Axis3D, Axis3D::Format, axisFormat, axisFormat);
 BASIC_SHARED_D_READER_IMPL(Axis3D, QString, title, title);
+BASIC_SHARED_D_READER_IMPL(Axis3D, bool, titleVisible, titleVisible);
+BASIC_SHARED_D_READER_IMPL(Axis3D, bool, titleFixed, titleFixed);
+BASIC_SHARED_D_READER_IMPL(Axis3D, float, titleOffset, titleOffset);
+BASIC_SHARED_D_READER_IMPL(Axis3D, bool, labelsVisible, labelsVisible);
+BASIC_SHARED_D_READER_IMPL(Axis3D, float, labelAutoAngle, labelAutoAngle);
+BASIC_SHARED_D_READER_IMPL(Axis3D, bool, reversed, reversed);
 BASIC_SHARED_D_READER_IMPL(Axis3D, float, minRange, minRange);
 BASIC_SHARED_D_READER_IMPL(Axis3D, float, maxRange, maxRange);
 BASIC_SHARED_D_READER_IMPL(Axis3D, bool, autoRange, autoRange);
@@ -162,6 +187,42 @@ void Axis3D::setTitle(QString title) {
 	Q_D(Axis3D);
 	if (title != d->title)
 		exec(new Axis3DSetTitleCmd(d, title, ki18n("%1: Axis3D title changed")));
+}
+STD_SETTER_CMD_IMPL_F_S(Axis3D, SetTitleVisible, bool, titleVisible, updateTitleVisible)
+void Axis3D::setTitleVisible(bool visible) {
+	Q_D(Axis3D);
+	if (visible != d->titleVisible)
+		exec(new Axis3DSetTitleVisibleCmd(d, visible, ki18n("%1: Axis3D title visibility changed")));
+}
+STD_SETTER_CMD_IMPL_F_S(Axis3D, SetTitleFixed, bool, titleFixed, updateTitleFixed)
+void Axis3D::setTitleFixed(bool fixed) {
+	Q_D(Axis3D);
+	if (fixed != d->titleFixed)
+		exec(new Axis3DSetTitleFixedCmd(d, fixed, ki18n("%1: Axis3D title fixed changed")));
+}
+STD_SETTER_CMD_IMPL_F_S(Axis3D, SetTitleOffset, float, titleOffset, updateTitleOffset)
+void Axis3D::setTitleOffset(float offset) {
+	Q_D(Axis3D);
+	if (offset != d->titleOffset)
+		exec(new Axis3DSetTitleOffsetCmd(d, offset, ki18n("%1: Axis3D title offset changed")));
+}
+STD_SETTER_CMD_IMPL_F_S(Axis3D, SetLabelsVisible, bool, labelsVisible, updateLabelsVisible)
+void Axis3D::setLabelsVisible(bool visible) {
+	Q_D(Axis3D);
+	if (visible != d->labelsVisible)
+		exec(new Axis3DSetLabelsVisibleCmd(d, visible, ki18n("%1: Axis3D labels visibility changed")));
+}
+STD_SETTER_CMD_IMPL_F_S(Axis3D, SetLabelAutoAngle, float, labelAutoAngle, updateLabelAutoAngle)
+void Axis3D::setLabelAutoAngle(float angle) {
+	Q_D(Axis3D);
+	if (angle != d->labelAutoAngle)
+		exec(new Axis3DSetLabelAutoAngleCmd(d, angle, ki18n("%1: Axis3D label auto angle changed")));
+}
+STD_SETTER_CMD_IMPL_F_S(Axis3D, SetReversed, bool, reversed, updateReversed)
+void Axis3D::setReversed(bool reversed) {
+	Q_D(Axis3D);
+	if (reversed != d->reversed)
+		exec(new Axis3DSetReversedCmd(d, reversed, ki18n("%1: Axis3D reversed changed")));
 }
 STD_SETTER_CMD_IMPL_F_S(Axis3D, SetMaxRange, float, maxRange, updateMaxRange)
 void Axis3D::setMaxRange(float max) {
@@ -209,7 +270,13 @@ Axis3DPrivate::Axis3DPrivate(Axis3D* owner)
 	, minRange(0)
 	, maxRange(5)
 	, segmentCount(10)
-	, subSegmentCount(10) {
+	, subSegmentCount(10)
+	, titleVisible(true)
+	, titleFixed(true)
+	, titleOffset(0.0f)
+	, labelsVisible(true)
+	, labelAutoAngle(0.0f)
+	, reversed(false) {
 }
 QString Axis3DPrivate::formatToString(Axis3D::Format format) {
 	switch (format) {
@@ -235,6 +302,48 @@ QString Axis3DPrivate::name() const {
 
 void Axis3DPrivate::updateTitle() {
 	q->m_axis->setTitle(title);
+	WorksheetElement* element = static_cast<WorksheetElement*>(q->parentAspect());
+	if (element)
+		element->changed();
+}
+
+void Axis3DPrivate::updateTitleVisible() {
+	q->m_axis->setTitleVisible(titleVisible);
+	WorksheetElement* element = static_cast<WorksheetElement*>(q->parentAspect());
+	if (element)
+		element->changed();
+}
+
+void Axis3DPrivate::updateTitleFixed() {
+	q->m_axis->setTitleFixed(titleFixed);
+	WorksheetElement* element = static_cast<WorksheetElement*>(q->parentAspect());
+	if (element)
+		element->changed();
+}
+
+void Axis3DPrivate::updateTitleOffset() {
+	q->m_axis->setTitleOffset(titleOffset);
+	WorksheetElement* element = static_cast<WorksheetElement*>(q->parentAspect());
+	if (element)
+		element->changed();
+}
+
+void Axis3DPrivate::updateLabelsVisible() {
+	q->m_axis->setLabelsVisible(labelsVisible);
+	WorksheetElement* element = static_cast<WorksheetElement*>(q->parentAspect());
+	if (element)
+		element->changed();
+}
+
+void Axis3DPrivate::updateLabelAutoAngle() {
+	q->m_axis->setLabelAutoAngle(labelAutoAngle);
+	WorksheetElement* element = static_cast<WorksheetElement*>(q->parentAspect());
+	if (element)
+		element->changed();
+}
+
+void Axis3DPrivate::updateReversed() {
+	q->m_axis->setReversed(reversed);
 	WorksheetElement* element = static_cast<WorksheetElement*>(q->parentAspect());
 	if (element)
 		element->changed();
