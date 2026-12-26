@@ -10,6 +10,7 @@
 
 #include "HypothesisTest.h"
 #include "HypothesisTestPrivate.h"
+#include "backend/core/Project.h"
 #include "backend/core/Settings.h"
 #include "backend/core/column/Column.h"
 #include "backend/lib/XmlStreamReader.h"
@@ -126,6 +127,26 @@ const QVector<const AbstractColumn*>& HypothesisTest::dataColumns() const {
 const QVector<QString>& HypothesisTest::dataColumnPaths() const {
 	Q_D(const HypothesisTest);
 	return d->dataColumnPaths;
+}
+
+void HypothesisTest::handleAspectUpdated(const QString& aspectPath, const AbstractAspect* aspect) {
+	Q_D(HypothesisTest);
+	if (!dynamic_cast<const AbstractColumn*>(aspect) || !d->dataColumnPaths.contains(aspectPath))
+		return;
+
+	// all columns are required for the test, set them only once all of them are available
+	const auto& columns = project()->children<Column>(ChildIndexFlag::Recursive);
+	QVector<const AbstractColumn*> dataColumns;
+	for (const auto& path : std::as_const(d->dataColumnPaths)) {
+		const auto it = std::find_if(columns.cbegin(), columns.cend(), [&path](const auto* column) {
+			return column->path() == path;
+		});
+		if (it == columns.cend())
+			return;
+		dataColumns << *it;
+	}
+
+	setDataColumns(dataColumns);
 }
 
 void HypothesisTest::setTestMean(double mean) {
@@ -722,33 +743,6 @@ QString HypothesisTestPrivate::resultTemplate(HypothesisTest::Test test) {
 
 	result += addResultSection(i18n("Statistical Conclusion")) + QStringLiteral("%99");
 	return result;
-}
-
-void HypothesisTestPrivate::handleAspectUpdated(const QString& aspectPath, const AbstractAspect* element) override {
-	Q_D(const HypothesisTestPrivate);
-	const auto column = dynamic_cast<const AbstractColumn*>(aspect);
-	if (!column)
-		return;
-
-	auto dataColumns = d->dataColumns;
-	if (dataColumns.count() != d->dataColumnPaths.count()) {
-		dataColumns.resize(d->dataColumnPaths.count()); // TODO: does it init with nullptrs?
-	}
-	bool changed = false;
-
-	for (int i = 0; i < d->dataColumnPaths.count(); ++i) {
-		const auto& path = d->dataColumnPaths.at(i);
-		if (path == aspectPath) {
-			dataColumns[i] = column;
-			changed = true;
-		}
-	}
-
-	if (changed) {
-		setUndoAware(false);
-		setDataColumns(std::move(dataColumns));
-		setUndoAware(true);
-	}
 }
 
 // ##############################################################################

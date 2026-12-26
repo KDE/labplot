@@ -2509,6 +2509,12 @@ AbstractColumn::ColumnMode Column::labelsMode() const {
 	return d->m_labels.mode();
 }
 
-void Column::handleAspectUpdated(const QString&, const AbstractAspect* aspect) {
-	d->formulaVariableColumnAdded(aspect);
+void Column::handleAspectUpdated(const QString& aspectPath, const AbstractAspect* aspect) {
+	if (d->formulaData().isEmpty())
+		return;
+
+	if (project() && project()->isRestoringPointers())
+		d->restoreFormulaVariableColumn(aspectPath, aspect);
+	else
+		d->formulaVariableColumnAdded(aspect);
 }

@@ -2471,6 +2471,21 @@ void ColumnPrivate::setFormulVariableColumn(Column* c) {
 	}
 }
 
+/*!
+ * restores the pointer to the variable column \c aspect with the path \c path after the project was loaded, without
+ * recalculating the values. The connections are established later in \sa finalizeLoad().
+ */
+void ColumnPrivate::restoreFormulaVariableColumn(const QString& path, const AbstractAspect* aspect) {
+	auto* column = dynamic_cast<Column*>(const_cast<AbstractAspect*>(aspect));
+	if (!column)
+		return;
+
+	for (auto& data : m_formulaData) {
+		if (data.columnName() == path)
+			data.setColumn(column); // no break, the same column can be used for multiple variables
+	}
+}
+
 struct PayloadColumn : public Parsing::Payload {
 	PayloadColumn(const QVector<Column::FormulaData>& data, const QVector<double>& yValues)
 		: Parsing::Payload(true)

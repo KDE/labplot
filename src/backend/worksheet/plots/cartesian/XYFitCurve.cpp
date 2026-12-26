@@ -861,20 +861,19 @@ QIcon XYFitCurve::icon() const {
 }
 
 void XYFitCurve::handleAspectUpdated(const QString& aspectPath, const AbstractAspect* aspect) {
-	const auto* column = dynamic_cast<const Column*>(aspect);
-	if (!column)
-		return;
-
 	XYAnalysisCurve::handleAspectUpdated(aspectPath, aspect);
 
-	RESTORE_POINTER(fitCurve, dataSourceHistogram, DataSourceHistogram, Histogram, histogramsAll);
-
-	setUndoAware(true);
-	if (xErrorColumnPath() == aspectPath)
-		setXErrorColumn(column);
-	if (yErrorColumnPath() == aspectPath)
-		setYErrorColumn(column);
 	setUndoAware(false);
+	if (const auto* column = dynamic_cast<const AbstractColumn*>(aspect)) {
+		if (xErrorColumnPath() == aspectPath)
+			setXErrorColumn(column);
+		if (yErrorColumnPath() == aspectPath)
+			setYErrorColumn(column);
+	} else if (const auto* histogram = dynamic_cast<const Histogram*>(aspect)) {
+		if (dataSourceHistogramPath() == aspectPath)
+			setDataSourceHistogram(histogram);
+	}
+	setUndoAware(true);
 }
 
 // ##############################################################################

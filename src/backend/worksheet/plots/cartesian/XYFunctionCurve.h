@@ -98,7 +98,6 @@ protected:
 private:
 	Q_DECLARE_PRIVATE(XYFunctionCurve)
 	void init();
-	void setFunctionVariableCurve(const XYCurve*);
 	bool XmlReadFunction(XmlStreamReader*, bool preview);
 	bool usingColumn(const AbstractColumn*, bool indirect) const override;
 	QVector<const Plot*> dependingPlots() const override;

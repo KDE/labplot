@@ -85,6 +85,7 @@ private:
 	friend class SeasonalDecompositionPrivate;
 
 	QWidget* createView() const override;
+	void handleAspectUpdated(const QString& aspectPath, const AbstractAspect*) override;
 	void init();
 	void connectXColumn(const AbstractColumn*);
 	void connectYColumn(const AbstractColumn*);

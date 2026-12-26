@@ -298,6 +298,20 @@ void SeasonalDecomposition::setYColumnPath(const QString& path) {
 	d->yColumnPath = path;
 }
 
+void SeasonalDecomposition::handleAspectUpdated(const QString& aspectPath, const AbstractAspect* aspect) {
+	Q_D(SeasonalDecomposition);
+	const auto* column = dynamic_cast<const AbstractColumn*>(aspect);
+	if (!column)
+		return;
+
+	setUndoAware(false);
+	if (d->xColumnPath == aspectPath)
+		setXColumn(column);
+	if (d->yColumnPath == aspectPath)
+		setYColumn(column);
+	setUndoAware(true);
+}
+
 STD_SETTER_CMD_IMPL_F_S(SeasonalDecomposition, SetMethod, SeasonalDecomposition::Method, method, recalcDecomposition)
 void SeasonalDecomposition::setMethod(Method method) {
 	Q_D(SeasonalDecomposition);

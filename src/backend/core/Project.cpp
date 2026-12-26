@@ -154,6 +154,7 @@ public:
 
 	Project::DockVisibility dockVisibility{Project::DockVisibility::folderOnly};
 	bool aspectAddedSignalSuppressed{false};
+	bool restoringPointers{false}; // true while the pointers are being restored in restorePointers()
 
 	static int m_versionNumber;
 	static int mXmlVersion;
@@ -348,6 +349,16 @@ void Project::setSuppressAspectAddedSignal(bool value) {
 bool Project::aspectAddedSignalSuppressed() const {
 	Q_D(const Project);
 	return d->aspectAddedSignalSuppressed;
+}
+
+/*!
+ * returns \c true while the pointers to the used columns, curves, etc. are being restored after the project was loaded
+ * or an aspect was pasted. Not all pointers are available at this point yet and the results of the calculations were already
+ * read from the project file. So, no recalculations must be triggered in \c handleAspectUpdated() during this time.
+ */
+bool Project::isRestoringPointers() const {
+	Q_D(const Project);
+	return d->restoringPointers;
 }
 
 /*!
@@ -962,68 +973,77 @@ void Project::restorePointers(AbstractAspect* aspect) {
 	}
 #endif
 
-	// aspects in the project that can be used as sources/references:
+	// aspects in the project that can be used as sources/references.
+	// the path is determined only once here since its calculation is expensive.
 	auto* project = aspect->project();
 	const auto& columns = project->children<Column>(ChildIndexFlag::Recursive);
-	const auto& histogramsAll = project->children<Histogram>(ChildIndexFlag::Recursive); // needed for fit curves only.
-	const auto& curvesAll = project->children<XYCurve>(ChildIndexFlag::Recursive);
-	const auto& matrices = aspect->project()->children<Matrix>(ChildIndexFlag::Recursive);
+	QVector<std::pair<QString, const AbstractAspect*>> sources;
+	const auto addSources = [&sources](const auto& aspects) {
+		for (const auto* source : aspects)
+			sources.append({source->path(), source});
+	};
+	addSources(columns);
+	addSources(project->children<Matrix>(ChildIndexFlag::Recursive));
+	addSources(project->children<Histogram>(ChildIndexFlag::Recursive)); // needed for fit curves only
+	addSources(project->children<Heatmap>(ChildIndexFlag::Recursive)); // needed for color bars only
+	addSources(project->children<XYCurve>(ChildIndexFlag::Recursive));
+	addSources(project->children<Spreadsheet>(ChildIndexFlag::Recursive)); // needed for linked spreadsheets only
+
+	// aspects for which the pointers have to be restored:
+	QVector<AbstractAspect*> targets{aspect};
+	if (hasChildren)
+		targets << aspect->children<AbstractAspect>(ChildIndexFlag::Recursive);
+
+	const bool restoringPointersOld = project->d_func()->restoringPointers;
+	project->d_func()->restoringPointers = true;
+
+	// restoring the pointers is not undoable, also not for the children like error bars, values, etc.
+	const bool projectUndoAware = project->isUndoAware();
+	project->setUndoAware(false);
+
+	QVector<XYCurve*> curves;
+	QVector<InfoElement*> infoElements;
+	for (auto* target : std::as_const(targets)) {
+		auto* curve = target->castTo<XYCurve>();
+		if (curve)
+			curves << curve;
+
+		// all columns in the project are handled below
+		if (target->castTo<Column>())
+			continue;
+
+		// handled below, custom points without a valid curve also need to be removed in assignCurve()
+		if (auto* infoElement = target->castTo<InfoElement>()) {
+			infoElements << infoElement;
+			continue;
+		}
+
+		if (curve)
+			curve->setSuppressRetransform(true);
+
+		const bool undoAware = target->isUndoAware();
+		for (const auto& [path, source] : std::as_const(sources))
+			target->handleAspectUpdated(path, source);
+		target->setUndoAware(undoAware);
+
+		if (curve)
+			curve->setSuppressRetransform(false);
+	}
+
+	project->setUndoAware(projectUndoAware);
 
 	// assign to all markers the curves they need
-	QVector<InfoElement*> elements;
-	if (auto* infoElement = aspect->castTo<InfoElement>()) // check for the type first. InfoElement has children, but they are not relevant here
-		elements << infoElement;
-	else if (hasChildren)
-		elements = aspect->children<InfoElement>(ChildIndexFlag::Recursive);
-
-	for (auto* element : elements)
+	for (auto* element : std::as_const(infoElements))
 		element->assignCurve(curves);
-
-	QVector<AbstractAspect*> aaaa;
-	aaaa << aspect;
-	if (hasChildren)
-		aaaa << aspect->children<AbstractAspect>(ChildIndexFlag::Recursive);
-	for (auto* column : columns) {
-		const auto& path = column->path();
-		for (auto* aspect : aaaa) {
-			aspect->handleAspectUpdated(path, column);
-		}
-	}
-
-	for (auto* matrix : matrices) {
-		const auto& path = matrix->path();
-		for (auto* aspect : aaaa) {
-			aspect->handleAspectUpdated(path, matrix);
-		}
-	}
-
-	// needed for the color bars of the axes
-	const auto& heatmaps = project->children<Heatmap>(ChildIndexFlag::Recursive);
-	for (auto* heatmap : heatmaps) {
-		const auto& path = heatmap->path();
-		for (auto* aspect : aaaa) {
-			aspect->handleAspectUpdated(path, heatmap);
-		}
-	}
-
-	for (auto* curve : curves) {
-		const auto& path = curve->path();
-		for (auto* aspect : aaaa) {
-			aspect->handleAspectUpdated(path, curve);
-
-	for (auto* spreadsheet : spreadsheets) {
-		const auto& path = spreadsheet->path();
-		for (auto* aspect : aaaa) {
-			aspect->handleAspectUpdated(path, spreadsheet);
-		}
-	}
 
 	// if a column was calculated via a formula, restore the pointers to the variable columns defining the formula
 	for (auto* col : columns) {
-		for (Column* c : columns)
-			col->setFormulaVariableColumn(c);
+		for (const auto& [path, source] : std::as_const(sources))
+			col->handleAspectUpdated(path, source);
 		col->finalizeLoad();
 	}
+
+	project->d_func()->restoringPointers = restoringPointersOld;
 
 	if (hasChildren && Project::xmlVersion() < 9) {
 		const auto& plots = aspect->children<CartesianPlot>(ChildIndexFlag::Recursive);

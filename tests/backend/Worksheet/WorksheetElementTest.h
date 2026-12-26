@@ -54,6 +54,11 @@ private Q_SLOTS:
 	void referenceRangeYKeyPressUp();
 	void referenceRangeSaveLoad();
 
+	// restoring of the pointers to other aspects via handleAspectUpdated()
+	void restorePointersSaveLoad();
+	void restorePointersMissingColumn();
+	void restorePointersFunctionCurveAndFormula();
+
 	// tests for ReferenceLine
 	void testReferenceLineInit();
 	void testReferenceLineDuplicate();

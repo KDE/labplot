@@ -27,7 +27,6 @@ public:
 	const QVector<XYFunctionCurve::FunctionData>& functionData() const;
 	void setFunctionVariableCurvesPath(int index, const QString& path);
 	void setFunctionVariableCurve(int index, const XYCurve*);
-	void setFunctionVariableCurve(const XYCurve*);
 	void setFunction(const QString& function, const QVector<XYFunctionCurve::FunctionData>& functionData);
 	void setFunction(const QString& function, const QStringList& variableNames, const QStringList& variableCurvePaths);
 	void connectCurve(const XYCurve*) override;

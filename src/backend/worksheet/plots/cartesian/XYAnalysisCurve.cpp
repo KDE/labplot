@@ -41,6 +41,10 @@ void XYAnalysisCurve::init() {
 }
 
 void XYAnalysisCurve::recalculate() {
+	// the source data is not completely available yet and the results were already read from the project file
+	if (project() && project()->isRestoringPointers())
+		return;
+
 	Q_D(XYAnalysisCurve);
 	d->recalculate();
 }
@@ -565,6 +569,11 @@ void XYAnalysisCurvePrivate::recalculate() {
 		q->setYColumn(yColumn); // pass the column to the xycurve
 		q->setUndoAware(true);
 	} else {
+		// the data containers are replaced when the columns are decoded asynchronously during the load,
+		// the pointers determined in load() can be outdated.
+		xVector = static_cast<QVector<double>*>(xColumn->data());
+		yVector = static_cast<QVector<double>*>(yColumn->data());
+
 		xColumn->invalidateProperties();
 		yColumn->invalidateProperties();
 		if (xVector)

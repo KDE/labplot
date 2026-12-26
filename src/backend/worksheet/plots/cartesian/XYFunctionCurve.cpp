@@ -56,6 +56,7 @@ const XYAnalysisCurve::Result& XYFunctionCurve::result() const {
 
 void XYFunctionCurve::handleAspectUpdated(const QString& aspectPath, const AbstractAspect* element) {
 	Q_D(XYFunctionCurve);
+	XYAnalysisCurve::handleAspectUpdated(aspectPath, element);
 	d->handleAspectUpdated(aspectPath, element);
 }
 
@@ -157,11 +158,6 @@ const QVector<XYFunctionCurve::FunctionData>& XYFunctionCurve::functionData() co
 	return d->functionData();
 }
 
-void XYFunctionCurve::setFunctionVariableCurve(const XYCurve* c) {
-	Q_D(XYFunctionCurve);
-	d->setFunctionVariableCurve(c);
-}
-
 // ##############################################################################
 // #################################  SLOTS  ####################################
 // ##############################################################################
@@ -210,15 +206,6 @@ void XYFunctionCurvePrivate::setFunctionVariableCurve(int index, const XYCurve* 
 		q->disconnect(m_functionData.at(index).m_curve, nullptr, q, nullptr);
 	m_functionData[index].setCurve(curve);
 	connectCurve(curve);
-}
-
-void XYFunctionCurvePrivate::setFunctionVariableCurve(const XYCurve* c) {
-	for (auto& d : m_functionData) {
-		if (d.curvePath() == c->path()) {
-			d.setCurve(c);
-			break;
-		}
-	}
 }
 
 void XYFunctionCurvePrivate::connectCurve(const XYCurve* curve) {
@@ -403,13 +390,18 @@ void XYFunctionCurvePrivate::handleAspectUpdated(const QString& aspectPath, cons
 	const auto curve = dynamic_cast<const XYCurve*>(element);
 	if (!curve)
 		return;
-	for (auto& data : m_functionData) {
-		if (data.curvePath() == aspectPath) {
-			data.m_curve = curve;
+
+	bool changed = false;
+	for (int i = 0; i < m_functionData.count(); ++i) {
+		if (m_functionData.at(i).curvePath() == aspectPath) {
+			setFunctionVariableCurve(i, curve);
+			changed = true;
 			// No break, because it could be used multiple times
 		}
 	}
-	q->recalculate();
+
+	if (changed)
+		q->recalculate(); // does nothing if the pointers are being restored
 }
 
 // ##############################################################################
@@ -542,8 +534,8 @@ bool XYFunctionCurve::XmlReadFunction(XmlStreamReader* reader, bool preview) {
 		d->yColumn->setHidden(true);
 		addChild(d->yColumn);
 
-		d->xVector = static_cast<QVector<double>*>(d->xColumn->data());
-		d->yVector = static_cast<QVector<double>*>(d->yColumn->data());
+		// don't access the data of the columns here, they are still being decoded in a different thread.
+		// xVector and yVector are determined in recalculate().
 
 		static_cast<XYCurvePrivate*>(d_ptr)->xColumn = d->xColumn;
 		static_cast<XYCurvePrivate*>(d_ptr)->yColumn = d->yColumn;

@@ -88,6 +88,7 @@ public:
 	void setFormulVariableColumnsPath(int index, const QString& path);
 	void setFormulVariableColumn(int index, Column* column);
 	void setFormulVariableColumn(Column*);
+	void restoreFormulaVariableColumn(const QString& path, const AbstractAspect*);
 	bool formulaAutoUpdate() const;
 	bool formulaAutoResize() const;
 	void setFormula(const QString& formula, const QVector<Column::FormulaData>& formulaData, bool autoUpdate, bool autoResize);

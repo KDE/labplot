@@ -243,20 +243,18 @@ bool LollipopPlot::usingColumn(const AbstractColumn* column, bool) const {
 }
 
 void LollipopPlot::handleAspectUpdated(const QString& aspectPath, const AbstractAspect* aspect) {
-	Q_D(const LollipopPlot);
+	Q_D(LollipopPlot);
 	const auto column = dynamic_cast<const AbstractColumn*>(aspect);
 	if (!column)
 		return;
 
+	const auto dataColumnPaths = d->dataColumnPaths;
 	auto dataColumns = d->dataColumns;
-	if (dataColumns.count() != d->dataColumnPaths.count()) {
-		dataColumns.resize(d->dataColumnPaths.count()); // TODO: does it init with nullptrs?
-	}
+	dataColumns.resize(dataColumnPaths.count()); // new elements are initialized with nullptr
 	bool changed = false;
 
-	for (int i = 0; i < d->dataColumnPaths.count(); ++i) {
-		const auto& path = d->dataColumnPaths.at(i);
-		if (path == aspectPath) {
+	for (int i = 0; i < dataColumnPaths.count(); ++i) {
+		if (dataColumnPaths.at(i) == aspectPath) {
 			dataColumns[i] = column;
 			changed = true;
 		}
@@ -266,10 +264,17 @@ void LollipopPlot::handleAspectUpdated(const QString& aspectPath, const Abstract
 		setUndoAware(false);
 		setDataColumns(std::move(dataColumns));
 		setUndoAware(true);
+
+		// the paths of the columns that are not available yet are cleared in setDataColumns(),
+		// keep them to be able to restore these columns later
+		d->dataColumnPaths = dataColumnPaths;
 	}
 
-	if (xColumnPath() == aspectPath)
+	if (d->xColumnPath == aspectPath) {
+		setUndoAware(false);
 		setXColumn(column);
+		setUndoAware(true);
+	}
 }
 
 QColor LollipopPlot::color() const {

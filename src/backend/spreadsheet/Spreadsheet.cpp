@@ -2039,13 +2039,11 @@ void Spreadsheet::finalizeImport(size_t columnOffset,
 }
 
 void Spreadsheet::handleAspectUpdated(const QString& aspectPath, const AbstractAspect* aspect) {
-	if (!linking())
-		return;
-
 	const auto* sh = dynamic_cast<const Spreadsheet*>(aspect);
-	if (sh && linkedSpreadsheetPath() == aspectPath) {
+	if (sh && sh != this && linkedSpreadsheetPath() == aspectPath) {
 		setUndoAware(false);
-		setLinkedSpreadsheet(sh);
+		// when restoring the pointers after the load don't touch the row count
+		setLinkedSpreadsheet(sh, project() && project()->isRestoringPointers());
 		setUndoAware(true);
 	}
 }

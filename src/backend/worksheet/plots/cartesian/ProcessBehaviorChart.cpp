@@ -472,18 +472,26 @@ bool ProcessBehaviorChart::usingColumn(const AbstractColumn* column, bool) const
 	return (d->dataColumn == column || d->data2Column == column);
 }
 
-void ProcessBehaviorChart::handleAspectUpdated(const QString& path, const AbstractAspect* aspect) {
-	auto* column = aspect->castTo<Column>();
+void ProcessBehaviorChart::handleAspectUpdated(const QString& aspectPath, const AbstractAspect* aspect) {
+	Q_D(ProcessBehaviorChart);
+
+	const auto column = dynamic_cast<const AbstractColumn*>(aspect);
 	if (!column)
 		return;
 
-	if (!dataColumnPath().isEmpty() && path == dataColumnPath()) {
-		setdataColumn(column)
-	}
+	setUndoAware(false);
 
-	if (!dataColumn2Path().isEmpty() && path == dataColumn2Path()) {
-		setdataColumn2(column)
-	}
+	if (d->dataColumn == column) // the column is the same and was just renamed -> update the column path
+		d->dataColumnPath = aspectPath;
+	else if (d->dataColumnPath == aspectPath) // another column was renamed to the current path -> set and connect to the new column
+		setDataColumn(column);
+
+	if (d->data2Column == column)
+		d->data2ColumnPath = aspectPath;
+	else if (d->data2ColumnPath == aspectPath)
+		setData2Column(column);
+
+	setUndoAware(true);
 }
 
 QColor ProcessBehaviorChart::color() const {

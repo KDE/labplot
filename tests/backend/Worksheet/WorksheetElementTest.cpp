@@ -12,15 +12,30 @@
 #include "helperMacros.h"
 
 #include "backend/core/Project.h"
+#include "backend/core/column/Column.h"
 #include "backend/lib/trace.h"
+#include "backend/matrix/Matrix.h"
+#include "backend/spreadsheet/Spreadsheet.h"
+#include "backend/statistics/HypothesisTest.h"
+#include "backend/timeseriesanalysis/SeasonalDecomposition.h"
 #include "backend/worksheet/Image.h"
 #include "backend/worksheet/TextLabel.h"
 #include "backend/worksheet/TextLabelPrivate.h"
+#include "backend/worksheet/plots/cartesian/BarPlot.h"
+#include "backend/worksheet/plots/cartesian/BoxPlot.h"
 #include "backend/worksheet/plots/cartesian/CustomPoint.h"
+#include "backend/worksheet/plots/cartesian/ErrorBar.h"
+#include "backend/worksheet/plots/cartesian/Heatmap.h"
+#include "backend/worksheet/plots/cartesian/Histogram.h"
+#include "backend/worksheet/plots/cartesian/LollipopPlot.h"
+#include "backend/worksheet/plots/cartesian/ProcessBehaviorChart.h"
 #include "backend/worksheet/plots/cartesian/ReferenceLine.h"
 #include "backend/worksheet/plots/cartesian/ReferenceLinePrivate.h"
 #include "backend/worksheet/plots/cartesian/ReferenceRange.h"
 #include "backend/worksheet/plots/cartesian/ReferenceRangePrivate.h"
+#include "backend/worksheet/plots/cartesian/RunChart.h"
+#include "backend/worksheet/plots/cartesian/XYFitCurve.h"
+#include "backend/worksheet/plots/cartesian/XYFunctionCurve.h"
 #include "frontend/ProjectExplorer.h"
 #include "frontend/dockwidgets/CustomPointDock.h"
 #include "frontend/dockwidgets/ImageDock.h"
@@ -1265,6 +1280,259 @@ void WorksheetElementTest::positionRelativeDockWithBinding() {
 	// QCOMPARE(dock->ui.sbPositionY->value(), 0.8 * 100.0);
 	QCOMPARE(dock->ui.sbPositionX->value(), 0.0);
 	QCOMPARE(dock->ui.sbPositionY->value(), 0.0);
+}
+
+/*!
+ * save and load a project and check that all pointers to the used columns, curves, etc. are restored,
+ * especially for the aspects using multiple columns.
+ */
+void WorksheetElementTest::restorePointersSaveLoad() {
+	QString savePath;
+	{
+		Project project;
+		auto* sheet = new Spreadsheet(QStringLiteral("sheet"));
+		project.addChild(sheet);
+		sheet->setColumnCount(3);
+		sheet->setRowCount(20);
+		QVector<const AbstractColumn*> columns;
+		for (int i = 0; i < 3; ++i) {
+			auto* column = sheet->column(i);
+			column->setColumnMode(AbstractColumn::ColumnMode::Double);
+			for (int row = 0; row < 20; ++row)
+				column->setValueAt(row, row * (i + 1) + 1.);
+			columns << column;
+		}
+
+		auto* linkedSheet = new Spreadsheet(QStringLiteral("linkedSheet"));
+		project.addChild(linkedSheet);
+		linkedSheet->setLinkedSpreadsheet(sheet);
+
+		auto* ws = new Worksheet(QStringLiteral("worksheet"));
+		project.addChild(ws);
+		auto* p = new CartesianPlot(QStringLiteral("plot"));
+		ws->addChild(p);
+
+		auto* barPlot = new BarPlot(QStringLiteral("bar"));
+		p->addChild(barPlot);
+		barPlot->setDataColumns(columns);
+		barPlot->setXColumn(columns.at(0));
+		barPlot->errorBarAt(1)->setYPlusColumn(columns.at(2));
+
+		auto* boxPlot = new BoxPlot(QStringLiteral("box"));
+		p->addChild(boxPlot);
+		boxPlot->setDataColumns(columns);
+
+		auto* lollipopPlot = new LollipopPlot(QStringLiteral("lollipop"));
+		p->addChild(lollipopPlot);
+		lollipopPlot->setDataColumns(columns);
+		lollipopPlot->setXColumn(columns.at(1));
+
+		auto* pbc = new ProcessBehaviorChart(QStringLiteral("pbc"));
+		p->addChild(pbc);
+		pbc->setDataColumn(columns.at(0));
+		pbc->setData2Column(columns.at(1));
+
+		auto* runChart = new RunChart(QStringLiteral("run"));
+		p->addChild(runChart);
+		runChart->setDataColumn(columns.at(1));
+
+		auto* axis = new Axis(QStringLiteral("axis"), Axis::Orientation::Horizontal);
+		p->addChild(axis);
+		axis->setMajorTicksColumn(columns.at(2));
+		axis->setMinorTicksColumn(columns.at(1));
+		axis->setLabelsTextColumn(columns.at(0));
+
+		auto* matrix = new Matrix(QStringLiteral("matrix"));
+		project.addChild(matrix);
+		// added after the axis, i.e. the axis is also restored before the heatmap
+		auto* heatmap = new Heatmap(QStringLiteral("heatmap"));
+		p->addChild(heatmap);
+		heatmap->setDataSource(Heatmap::DataSource::Matrix);
+		heatmap->setMatrix(matrix);
+		axis->setHeatmap(heatmap);
+
+		auto* histogram = new Histogram(QStringLiteral("histogram"));
+		p->addChild(histogram);
+		histogram->setDataColumn(columns.at(0));
+
+		auto* curve = new XYCurve(QStringLiteral("curve"));
+		p->addChild(curve);
+		curve->setXColumn(columns.at(0));
+		curve->setYColumn(columns.at(1));
+
+		auto* fitCurve = new XYFitCurve(QStringLiteral("fitCurve"));
+		p->addChild(fitCurve);
+		fitCurve->setDataSourceType(XYAnalysisCurve::DataSourceType::Curve);
+		fitCurve->setDataSourceCurve(curve);
+
+		auto* fitHistogram = new XYFitCurve(QStringLiteral("fitHistogram"));
+		p->addChild(fitHistogram);
+		fitHistogram->setDataSourceType(XYAnalysisCurve::DataSourceType::Histogram);
+		fitHistogram->setDataSourceHistogram(histogram);
+
+		auto* test = new HypothesisTest(QStringLiteral("test"));
+		project.addChild(test);
+		test->setTest(HypothesisTest::Test::one_way_anova);
+		test->setDataColumns(columns);
+		QCOMPARE(test->dataColumns().count(), 3);
+
+		auto* decomposition = new SeasonalDecomposition(QStringLiteral("decomposition"));
+		project.addChild(decomposition);
+		decomposition->setXColumn(columns.at(0));
+		decomposition->setYColumn(columns.at(1));
+
+		SAVE_PROJECT("restorePointersSaveLoad");
+	}
+
+	Project project;
+	QCOMPARE(project.load(savePath), true);
+
+	const auto* sheet = project.child<Spreadsheet>(QStringLiteral("sheet"));
+	QVERIFY(sheet);
+	const QVector<const AbstractColumn*> columns{sheet->column(0), sheet->column(1), sheet->column(2)};
+	QCOMPARE(project.child<Spreadsheet>(QStringLiteral("linkedSheet"))->linkedSpreadsheet(), sheet);
+
+	const auto* p = project.child<Worksheet>(0)->child<CartesianPlot>(0);
+	QVERIFY(p);
+
+	const auto* barPlot = p->child<BarPlot>(0);
+	QCOMPARE(barPlot->dataColumns(), columns);
+	QCOMPARE(barPlot->xColumn(), columns.at(0));
+	QCOMPARE(barPlot->errorBarAt(1)->yPlusColumn(), columns.at(2));
+
+	QCOMPARE(p->child<BoxPlot>(0)->dataColumns(), columns);
+
+	const auto* lollipopPlot = p->child<LollipopPlot>(0);
+	QCOMPARE(lollipopPlot->dataColumns(), columns);
+	QCOMPARE(lollipopPlot->xColumn(), columns.at(1));
+
+	const auto* pbc = p->child<ProcessBehaviorChart>(0);
+	QCOMPARE(pbc->dataColumn(), columns.at(0));
+	QCOMPARE(pbc->data2Column(), columns.at(1));
+	QCOMPARE(p->child<RunChart>(0)->dataColumn(), columns.at(1));
+
+	const auto* axis = p->child<Axis>(QStringLiteral("axis"));
+	QCOMPARE(axis->majorTicksColumn(), columns.at(2));
+	QCOMPARE(axis->minorTicksColumn(), columns.at(1));
+	QCOMPARE(axis->labelsTextColumn(), columns.at(0));
+	const auto* heatmap = p->child<Heatmap>(0);
+	QVERIFY(heatmap);
+	QCOMPARE(axis->heatmap(), heatmap);
+	QCOMPARE(heatmap->matrix(), project.child<Matrix>(0));
+
+	const auto* histogram = p->child<Histogram>(0);
+	QCOMPARE(histogram->dataColumn(), columns.at(0));
+	const auto* curve = p->child<XYCurve>(QStringLiteral("curve"));
+	QCOMPARE(curve->xColumn(), columns.at(0));
+	QCOMPARE(curve->yColumn(), columns.at(1));
+	QCOMPARE(p->child<XYFitCurve>(QStringLiteral("fitCurve"))->dataSourceCurve(), curve);
+	QCOMPARE(p->child<XYFitCurve>(QStringLiteral("fitHistogram"))->dataSourceHistogram(), histogram);
+
+	QCOMPARE(project.child<HypothesisTest>(0)->dataColumns(), columns);
+	const auto* decomposition = project.child<SeasonalDecomposition>(0);
+	QCOMPARE(decomposition->xColumn(), columns.at(0));
+	QCOMPARE(decomposition->yColumn(), columns.at(1));
+
+	// loading must neither create undo steps nor change the undo awareness
+	QCOMPARE(project.undoStack()->count(), 0);
+	QVERIFY(barPlot->isUndoAware());
+}
+
+/*!
+ * if one of the columns is not available when loading the project, its path must be kept
+ * so the column is used again once it was added.
+ */
+void WorksheetElementTest::restorePointersMissingColumn() {
+	QString savePath;
+	{
+		Project project;
+		auto* c1 = new Column(QStringLiteral("c1"), QVector<double>{1., 2., 3.});
+		auto* c2 = new Column(QStringLiteral("c2"), QVector<double>{4., 5., 6.});
+		project.addChild(c1);
+		project.addChild(c2);
+		auto* ws = new Worksheet(QStringLiteral("worksheet"));
+		project.addChild(ws);
+		auto* p = new CartesianPlot(QStringLiteral("plot"));
+		ws->addChild(p);
+		auto* barPlot = new BarPlot(QStringLiteral("bar"));
+		p->addChild(barPlot);
+		barPlot->setDataColumns({c1, c2});
+		c2->remove();
+		SAVE_PROJECT("restorePointersMissingColumn");
+	}
+
+	Project project;
+	QCOMPARE(project.load(savePath), true);
+	const auto* barPlot = project.child<Worksheet>(0)->child<CartesianPlot>(0)->child<BarPlot>(0);
+	QCOMPARE(barPlot->dataColumns().count(), 2);
+	QCOMPARE(barPlot->dataColumns().at(0), project.child<Column>(QStringLiteral("c1")));
+	QCOMPARE(barPlot->dataColumns().at(1), nullptr);
+
+	auto* c2 = new Column(QStringLiteral("c2"), QVector<double>{4., 5., 6.});
+	project.addChild(c2);
+	QCOMPARE(barPlot->dataColumns().at(0), project.child<Column>(QStringLiteral("c1")));
+	QCOMPARE(barPlot->dataColumns().at(1), c2);
+}
+
+/*!
+ * the source curves of a function curve and the variable columns of a column formula must be restored without
+ * modifying the saved results, and the results must be updated if the source data is changed after the load.
+ * The function curve is added before its source curve, i.e. it's also restored before it.
+ */
+void WorksheetElementTest::restorePointersFunctionCurveAndFormula() {
+	QString savePath;
+	{
+		Project project;
+		auto* sheet = new Spreadsheet(QStringLiteral("sheet"));
+		project.addChild(sheet);
+		sheet->setColumnCount(3);
+		sheet->setRowCount(3);
+		for (int i = 0; i < 3; ++i)
+			sheet->column(i)->setColumnMode(AbstractColumn::ColumnMode::Double);
+		sheet->column(0)->replaceValues(0, {1., 2., 3.});
+		sheet->column(1)->replaceValues(0, {4., 5., 6.});
+		// the same column is used for two variables
+		sheet->column(2)->setFormula(QStringLiteral("a+b"), {QStringLiteral("a"), QStringLiteral("b")}, {sheet->column(1), sheet->column(1)}, true);
+		sheet->column(2)->updateFormula();
+		QCOMPARE(sheet->column(2)->valueAt(0), 8.);
+
+		auto* ws = new Worksheet(QStringLiteral("worksheet"));
+		project.addChild(ws);
+		auto* p = new CartesianPlot(QStringLiteral("plot"));
+		ws->addChild(p);
+		auto* functionCurve = new XYFunctionCurve(QStringLiteral("function"));
+		p->addChild(functionCurve);
+		auto* curve = new XYCurve(QStringLiteral("curve"));
+		p->addChild(curve);
+		curve->setXColumn(sheet->column(0));
+		curve->setYColumn(sheet->column(1));
+		functionCurve->setFunction(QStringLiteral("2*x"), {QStringLiteral("x")}, {curve});
+		QVERIFY(functionCurve->yColumn());
+		QCOMPARE(functionCurve->yColumn()->valueAt(0), 8.);
+		SAVE_PROJECT("restorePointersFunctionCurveAndFormula");
+	}
+
+	Project project;
+	QCOMPARE(project.load(savePath), true);
+	auto* sheet = project.child<Spreadsheet>(0);
+	const auto* p = project.child<Worksheet>(0)->child<CartesianPlot>(0);
+	const auto* functionCurve = p->child<XYFunctionCurve>(0);
+	const auto* curve = p->child<XYCurve>(QStringLiteral("curve"));
+
+	const auto& formulaData = sheet->column(2)->formulaData();
+	QCOMPARE(formulaData.count(), 2);
+	QCOMPARE(formulaData.at(0).column(), sheet->column(1));
+	QCOMPARE(formulaData.at(1).column(), sheet->column(1));
+	QCOMPARE(sheet->column(2)->valueAt(0), 8.);
+
+	QCOMPARE(functionCurve->functionData().count(), 1);
+	QCOMPARE(functionCurve->functionData().at(0).curve(), curve);
+	QVERIFY(functionCurve->yColumn());
+	QCOMPARE(functionCurve->yColumn()->valueAt(0), 8.);
+
+	sheet->column(1)->setValueAt(0, 10.);
+	QCOMPARE(sheet->column(2)->valueAt(0), 20.);
+	QCOMPARE(functionCurve->yColumn()->valueAt(0), 20.);
 }
 
 // TODO: create test with reference range with nonlinear ranges!
