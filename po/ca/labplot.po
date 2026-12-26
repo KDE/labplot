@@ -11,7 +11,7 @@ msgstr ""
 "Project-Id-Version: labplot\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-13 03:40+0000\n"
-"PO-Revision-Date: 2026-12-22 11:43+0100\n"
+"PO-Revision-Date: 2026-12-25 20:43+0100\n"
 "Last-Translator: Josep M. Ferrer <txemaq@gmail.com>\n"
 "Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
 "Language: ca\n"
@@ -27,7 +27,7 @@ msgstr ""
 msgid ""
 "Intended name \"%1\" was changed to \"%2\" in order to avoid name collision."
 msgstr ""
-"El nom previst «%1» s'ha canviat a «%2» per a evitar un conflicte de noms."
+"El nom previst «%1» ha canviat a «%2» per a evitar un conflicte de noms."
 
 #: src/backend/core/AbstractAspect.cpp:254
 #, kde-format
@@ -6589,32 +6589,32 @@ msgstr "Imprimeix la matriu"
 #: src/backend/matrix/Matrix.cpp:269
 #, kde-format
 msgid "%1: x-start changed"
-msgstr "%1: s'ha canviat el començament de X"
+msgstr "%1: ha canviat el començament de X"
 
 #: src/backend/matrix/Matrix.cpp:276
 #, kde-format
 msgid "%1: x-end changed"
-msgstr "%1: s'ha canviat el final de X"
+msgstr "%1: ha canviat el final de X"
 
 #: src/backend/matrix/Matrix.cpp:283
 #, kde-format
 msgid "%1: y-start changed"
-msgstr "%1: s'ha canviat el començament de Y"
+msgstr "%1: ha canviat el començament de Y"
 
 #: src/backend/matrix/Matrix.cpp:290
 #, kde-format
 msgid "%1: y-end changed"
-msgstr "%1: s'ha canviat el final de Y"
+msgstr "%1: ha canviat el final de Y"
 
 #: src/backend/matrix/Matrix.cpp:297
 #, kde-format
 msgid "%1: numeric format changed"
-msgstr "%1: s'ha canviat el format numèric"
+msgstr "%1: ha canviat el format numèric"
 
 #: src/backend/matrix/Matrix.cpp:304
 #, kde-format
 msgid "%1: precision changed"
-msgstr "%1: s'ha canviat la precisió"
+msgstr "%1: ha canviat la precisió"
 
 #: src/backend/matrix/Matrix.cpp:525
 #, kde-format
@@ -9173,13 +9173,13 @@ msgstr "Component residual"
 #: src/backend/worksheet/plots/cartesian/XYCurve.cpp:543
 #, kde-format
 msgid "%1: x-data source changed"
-msgstr "%1: s'ha canviat l'origen de les dades de X"
+msgstr "%1: ha canviat l'origen de les dades de X"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:288
 #: src/backend/worksheet/plots/cartesian/XYCurve.cpp:550
 #, kde-format
 msgid "%1: y-data source changed"
-msgstr "%1: s'ha canviat l'origen de les dades de Y"
+msgstr "%1: ha canviat l'origen de les dades de Y"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:305
 #, kde-format
@@ -9355,32 +9355,32 @@ msgstr "Estacional, període: %1"
 #: src/backend/worksheet/Background.cpp:218
 #, kde-format
 msgid "%1: filling changed"
-msgstr "%1: s'ha canviat l'ompliment"
+msgstr "%1: ha canviat l'ompliment"
 
 #: src/backend/worksheet/Background.cpp:225
 #, kde-format
 msgid "%1: filling position changed"
-msgstr "%1: s'ha canviat la posició de l'ompliment"
+msgstr "%1: ha canviat la posició de l'ompliment"
 
 #: src/backend/worksheet/Background.cpp:232
 #, kde-format
 msgid "%1: background type changed"
-msgstr "%1: s'ha canviat el tipus de fons"
+msgstr "%1: ha canviat el tipus de fons"
 
 #: src/backend/worksheet/Background.cpp:239
 #, kde-format
 msgid "%1: background color style changed"
-msgstr "%1: s'ha canviat l'estil del color de fons"
+msgstr "%1: ha canviat l'estil del color de fons"
 
 #: src/backend/worksheet/Background.cpp:246
 #, kde-format
 msgid "%1: background image style changed"
-msgstr "%1: s'ha canviat l'estil de la imatge de fons"
+msgstr "%1: ha canviat l'estil de la imatge de fons"
 
 #: src/backend/worksheet/Background.cpp:253
 #, kde-format
 msgid "%1: background brush style changed"
-msgstr "%1: s'ha canviat l'estil del pinzell de fons"
+msgstr "%1: ha canviat l'estil del pinzell de fons"
 
 #: src/backend/worksheet/Background.cpp:260
 #, kde-format
@@ -9466,12 +9466,12 @@ msgstr "%1: estableix el nom de la corba de la línia de connexió"
 #: src/backend/worksheet/plots/cartesian/XYCurve.cpp:568
 #, kde-format
 msgid "%1: line type changed"
-msgstr "%1: s'ha canviat el tipus de línia"
+msgstr "%1: ha canviat el tipus de línia"
 
 #: src/backend/worksheet/Line.cpp:122
 #, kde-format
 msgid "%1: drop line type changed"
-msgstr "%1: s'ha canviat el tipus de derivació de la línia"
+msgstr "%1: ha canviat el tipus de derivació de la línia"
 
 #: src/backend/worksheet/Line.cpp:129
 #, kde-format
@@ -9894,7 +9894,7 @@ msgstr "%1: estableix l'orientació"
 #: src/backend/worksheet/plots/cartesian/BoxPlot.cpp:553
 #, kde-format
 msgid "%1: width factor changed"
-msgstr "%1: s'ha canviat el factor d'amplada"
+msgstr "%1: ha canviat el factor d'amplada"
 
 #: src/backend/worksheet/plots/cartesian/BoxPlot.cpp:300
 #: src/backend/worksheet/plots/cartesian/Histogram.cpp:162
@@ -9954,7 +9954,7 @@ msgstr "%1: estableix l'ordenació"
 #: src/backend/worksheet/plots/cartesian/BoxPlot.cpp:546
 #, kde-format
 msgid "%1: variable width changed"
-msgstr "%1: s'ha canviat l'amplada variable"
+msgstr "%1: ha canviat l'amplada variable"
 
 #: src/backend/worksheet/plots/cartesian/BoxPlot.cpp:560
 #, kde-format
@@ -9982,7 +9982,7 @@ msgstr "%1: estableix la mida de l'extrem dels bigotis"
 #: src/backend/worksheet/plots/cartesian/BoxPlot.cpp:590
 #, kde-format
 msgid "%1: jittering changed"
-msgstr "%1: s'ha canviat el «jitter»"
+msgstr "%1: ha canviat el «jitter»"
 
 #: src/backend/worksheet/plots/cartesian/BoxPlot.cpp:598
 #: src/backend/worksheet/plots/cartesian/Histogram.cpp:539
@@ -10535,7 +10535,7 @@ msgstr "%1: estableix el desplaçament de Y"
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1925
 #, kde-format
 msgid "%1: border type changed"
-msgstr "%1: s'ha canviat el tipus de vora"
+msgstr "%1: ha canviat el tipus de vora"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1932
 #: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:236
@@ -10805,7 +10805,7 @@ msgstr "%1: estableix el comptador de columnes de la disposició"
 #: src/backend/worksheet/plots/cartesian/ErrorBar.cpp:188
 #, kde-format
 msgid "%1: error type changed"
-msgstr "%1: s'ha canviat el tipus d'error"
+msgstr "%1: ha canviat el tipus d'error"
 
 #: src/backend/worksheet/plots/cartesian/ErrorBar.cpp:147
 #: src/backend/worksheet/plots/cartesian/ErrorBar.cpp:159
@@ -10818,7 +10818,7 @@ msgstr "%1: estableix la columna d'error"
 #: src/backend/worksheet/plots/cartesian/ErrorBar.cpp:235
 #, kde-format
 msgid "%1: error bar type changed"
-msgstr "%1: s'ha canviat el tipus de la barra d'errors"
+msgstr "%1: ha canviat el tipus de la barra d'errors"
 
 #: src/backend/worksheet/plots/cartesian/ErrorBar.cpp:242
 #, kde-format
@@ -10953,7 +10953,7 @@ msgstr "%1: estableix l'amplada de banda"
 #: src/backend/worksheet/plots/cartesian/Plot.cpp:112
 #, kde-format
 msgid "%1: legend visibility changed"
-msgstr "%1: s'ha canviat la visibilitat de la llegenda"
+msgstr "%1: ha canviat la visibilitat de la llegenda"
 
 #: src/backend/worksheet/plots/cartesian/ProcessBehaviorChart.cpp:561
 #, kde-format
@@ -11507,12 +11507,12 @@ msgstr "%1: ha canviat el recàlcul automàtic"
 #: src/backend/worksheet/plots/cartesian/XYAnalysisCurve.cpp:219
 #, kde-format
 msgid "%1: data source type changed"
-msgstr "%1: s'ha canviat el tipus de l'origen de les dades"
+msgstr "%1: ha canviat el tipus de l'origen de les dades"
 
 #: src/backend/worksheet/plots/cartesian/XYAnalysisCurve.cpp:226
 #, kde-format
 msgid "%1: data source curve changed"
-msgstr "%1: s'ha canviat la corba de l'origen de les dades"
+msgstr "%1: ha canviat la corba de l'origen de les dades"
 
 #: src/backend/worksheet/plots/cartesian/XYAnalysisCurve.cpp:234
 #, kde-format
@@ -11635,7 +11635,7 @@ msgstr "%1: estableix una equació"
 #: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:917
 #, kde-format
 msgid "%1: data source histogram changed"
-msgstr "%1: s'ha canviat l'origen de dades de l'histograma"
+msgstr "%1: ha canviat l'origen de dades de l'histograma"
 
 #: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:929
 #, kde-format
@@ -27856,7 +27856,7 @@ msgstr "Mosaic centrat"
 #: src/frontend/widgets/BackgroundWidget.cpp:286
 #, kde-format
 msgid "%1 elements: background color style changed"
-msgstr "%1 elements: s'ha canviat l'estil del color de fons"
+msgstr "%1 elements: ha canviat l'estil del color de fons"
 
 #: src/frontend/widgets/DatapickerCurveWidget.cpp:94
 #: src/frontend/widgets/DatapickerCurveWidget.cpp:99

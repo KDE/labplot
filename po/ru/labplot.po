@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: labplot\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-13 03:40+0000\n"
-"PO-Revision-Date: 2026-12-19 09:16+0200\n"
+"PO-Revision-Date: 2026-12-25 07:49+0200\n"
 "Last-Translator: Alexander Yavorsky <kekcuha@gmail.com>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
 "Language: ru\n"
@@ -15492,7 +15492,7 @@ msgstr ""
 #: src/frontend/dockwidgets/BarPlotDock.cpp:408
 #, kde-format
 msgid "%1 bar plots: template \"%2\" loaded"
-msgstr "Графики в декартовых координатах (%1): загружен шаблон «%2»"
+msgstr "Столбиковые диаграммы (%1): загружен шаблон «%2»"
 
 #: src/frontend/dockwidgets/BaseDock.cpp:206
 #, kde-format

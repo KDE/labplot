@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: labplot2\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-13 03:40+0000\n"
-"PO-Revision-Date: 2026-12-13 14:31+0300\n"
+"PO-Revision-Date: 2026-12-25 23:39+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"X-Generator: Lokalize 26.08.2\n"
+"X-Generator: Lokalize 26.12.0\n"
 "X-POOTLE-MTIME: 1502201241.000000\n"
 
 #: src/backend/core/AbstractAspect.cpp:240
@@ -6822,7 +6822,7 @@ msgstr "Dairesel"
 #: src/frontend/ui/spreadsheet/formattingheatmapwidget.ui:75
 #, kde-format
 msgid "Auto"
-msgstr "Kendiliğinden"
+msgstr "Otomatik"
 
 #: src/backend/nsl/nsl_conv.c:21
 #, kde-format
@@ -9478,7 +9478,7 @@ msgstr "Renk"
 #: src/backend/worksheet/plots/cartesian/Axis.cpp:556
 #, kde-format
 msgid "%1: set axis range type"
-msgstr "%1: Eksen erim türünü ayarla"
+msgstr "%1: Eksen erimi türünü ayarla"
 
 #: src/backend/worksheet/plots/cartesian/Axis.cpp:581
 #: src/frontend/dockwidgets/AxisDock.cpp:680
@@ -10240,7 +10240,7 @@ msgstr "Hilbert Dönüşümü"
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2100
 #, kde-format
 msgid "Auto-/Cross-Correlation"
-msgstr "Kendiliğinden/Çapraz Bağlılık"
+msgstr "Otomatik/Çapraz Bağlılık"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:790
 #, kde-format
@@ -10304,7 +10304,7 @@ msgstr "%1: %2 erimi %3 biçimi değiştir"
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1415
 #, kde-format
 msgid "%1: change %2-range %3 auto scaling"
-msgstr "%1: %2 erimi %3 kendiliğinden ölçeklemeyi değiştir"
+msgstr "%1: %2 erimi %3 otomatik ölçeklemeyi değiştir"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1495
 #, fuzzy, kde-format
@@ -10692,12 +10692,12 @@ msgstr "%1: Hata çubuğu kap boyutunu ayarla"
 #: src/backend/worksheet/plots/cartesian/Histogram.cpp:168
 #, kde-format
 msgid "bin positions"
-msgstr "kova konumları"
+msgstr "kutu konumları"
 
 #: src/backend/worksheet/plots/cartesian/Histogram.cpp:174
 #, kde-format
 msgid "bin values"
-msgstr "kova değerleri"
+msgstr "kutu değerleri"
 
 #: src/backend/worksheet/plots/cartesian/Histogram.cpp:191
 #, kde-format
@@ -10763,32 +10763,32 @@ msgstr "%1: Histogram normalleştirmesini ayarla"
 #: src/backend/worksheet/plots/cartesian/Histogram.cpp:454
 #, kde-format
 msgid "%1: set binning method"
-msgstr "%1: Kovalama yöntemini ayarla"
+msgstr "%1: Gruplama yöntemini ayarla"
 
 #: src/backend/worksheet/plots/cartesian/Histogram.cpp:461
 #, kde-format
 msgid "%1: set bin count"
-msgstr "%1: Kova sayısını ayarla"
+msgstr "%1: Kutu sayısını ayarla"
 
 #: src/backend/worksheet/plots/cartesian/Histogram.cpp:468
 #, kde-format
 msgid "%1: set bin width"
-msgstr "%1: Kova genişliğini ayarla"
+msgstr "%1: Kutu genişliğini ayarla"
 
 #: src/backend/worksheet/plots/cartesian/Histogram.cpp:476
 #, kde-format
 msgid "%1: change auto bin ranges"
-msgstr "%1: Kendiliğinden kova erimlerini değiştir"
+msgstr "%1: Otomatik kutu erimlerini değiştir"
 
 #: src/backend/worksheet/plots/cartesian/Histogram.cpp:524
 #, kde-format
 msgid "%1: set bin ranges start"
-msgstr "%1: Kova erimleri başlangıcını ayarla"
+msgstr "%1: Kutu erimleri başlangıcını ayarla"
 
 #: src/backend/worksheet/plots/cartesian/Histogram.cpp:531
 #, kde-format
 msgid "%1: set bin ranges end"
-msgstr "%1: Kova erimleri bitişini ayarla"
+msgstr "%1: Kutu erimleri bitişini ayarla"
 
 #: src/backend/worksheet/plots/cartesian/Histogram.cpp:864
 #, kde-format
@@ -12743,19 +12743,19 @@ msgstr "İmleç"
 #: src/frontend/worksheet/WorksheetView.cpp:382
 #, kde-format
 msgid "Auto Scale"
-msgstr "Kendiliğinden Ölçekleme"
+msgstr "Otomatik Ölçek"
 
 #: src/frontend/ActionsManager.cpp:665
 #: src/frontend/worksheet/WorksheetView.cpp:386
 #, kde-format
 msgid "Auto Scale X"
-msgstr "Kendiliğinden Ölçekleme X"
+msgstr "X Otomatik Ölçek"
 
 #: src/frontend/ActionsManager.cpp:669
 #: src/frontend/worksheet/WorksheetView.cpp:390
 #, kde-format
 msgid "Auto Scale Y"
-msgstr "Kendiliğinden Ölçekleme Y"
+msgstr "Y Otomatik Ölçek"
 
 #: src/frontend/ActionsManager.cpp:674 src/frontend/ActionsManager.cpp:777
 #: src/frontend/datapicker/DatapickerImageView.cpp:119
@@ -14258,7 +14258,7 @@ msgstr "Veri biçimi ve önizleme"
 #: src/frontend/datasources/ImportFileWidget.cpp:1446
 #, kde-format
 msgid "Automatic"
-msgstr "Kendiliğinden"
+msgstr "Otomatik"
 
 #: src/frontend/datasources/ImportFileWidget.cpp:1708
 #, kde-format
@@ -14433,7 +14433,7 @@ msgstr "2 saniye sonrasında okunmaya hazır değil:"
 #: src/frontend/datasources/ImportFileWidget.cpp:2028
 #, kde-format
 msgid "Unable to bind: "
-msgstr "Bağlantılanamadı: "
+msgstr "Bağlanamadı: "
 
 #: src/frontend/datasources/ImportFileWidget.cpp:2045
 #, kde-format
@@ -14967,7 +14967,7 @@ msgstr "Histogram Verisi"
 #: src/frontend/datasources/ROOTOptionsWidget.cpp:91
 #, kde-format
 msgid "Bin Center"
-msgstr "İkili Merkezi"
+msgstr "Kutu Merkezi"
 
 #: src/frontend/datasources/ROOTOptionsWidget.cpp:95
 #, kde-format
@@ -15041,7 +15041,7 @@ msgstr "Mantıksal"
 #: src/frontend/dockwidgets/AxisDock.cpp:233
 #, kde-format
 msgid "Auto Data"
-msgstr "Kendiliğinden Veri"
+msgstr "Otomatik Veri"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:237
 #, kde-format
@@ -15052,8 +15052,8 @@ msgid ""
 "points, respectively</li><li>Custom - manually specify the start and end "
 "points of the axis</li></ul>"
 msgstr ""
-"Eksen erimi:<ul><li>Kendiliğinden — Eksenin başlangıç ve bitiş noktalarını "
-"kendiliğinden geçerli çizim erimlerine ayarla</li><li>Kendiliğinden Veri — "
+"Eksen erimi:<ul><li>Otomatik — Eksenin başlangıç ve bitiş noktalarını "
+"kendiliğinden geçerli çizim erimlerine ayarla</li><li>Otomatik Veri — "
 "Eksenin başlangıç ve bitiş noktalarını kendiliğinden en küçük ve en büyük "
 "çizilmiş veri noktalarına sırasıyla ayarla</li><li>Özel — Eksenin başlangıç "
 "ve bitiş noktalarını elle ayarla</li></ul>"
@@ -15914,13 +15914,13 @@ msgstr "Bilimsel (E)"
 #: src/frontend/widgets/ValueWidget.cpp:146
 #, kde-format
 msgid "Automatic (e)"
-msgstr "Kendiliğinden (e)"
+msgstr "Otomatik (e)"
 
 #: src/frontend/dockwidgets/ColumnDock.cpp:366
 #: src/frontend/widgets/ValueWidget.cpp:147
 #, kde-format
 msgid "Automatic (E)"
-msgstr "Kendiliğinden (E)"
+msgstr "Otomatik (E)"
 
 #. i18n: ectx: property (text), widget (QLabel, lVariable)
 #: src/frontend/dockwidgets/ColumnDock.cpp:368
@@ -15945,10 +15945,10 @@ msgstr ""
 "Çalışma sayfasında sayısal değerlerin nasıl biçimlendirildiğini belirtir:"
 "<ul><li>Ondalık — [-]9,9 olarak biçimlendir</li><li>Bilimsel (e) — "
 "[-]9,9e[+|-]999 olarak biçimlendir</li><li>Bilimsel (E) — "
-"[-]9.9E[+|-]999olarak biçimlendir</li><li>Kendiliğinden (e) — en doğru "
-"biçimi almak için “Ondalık” ve “Bilimsel (e)” arasında seçim yapar</"
-"li><li>Kendiliğinden (E) — en doğru seçimi yapmak için “Ondalık” ve "
-"“Bilimsel (E)” arasında seçim yapar</li></ul>"
+"[-]9.9E[+|-]999olarak biçimlendir</li><li>Otomatik (e) — en doğru biçimi "
+"almak için “Ondalık” ve “Bilimsel (e)” arasında seçim yapar</li><li>Otomatik "
+"(E) — en doğru seçimi yapmak için “Ondalık” ve “Bilimsel (E)” arasında seçim "
+"yapar</li></ul>"
 
 #: src/frontend/dockwidgets/ColumnDock.cpp:384
 #, kde-format
@@ -15961,8 +15961,8 @@ msgid ""
 msgstr ""
 "“Ondalık”, “Bilimsel (e)” ve “Bilimsel (E)” biçimleri için kesinlik, ondalık "
 "karakterinden sonraki basamak sayısını belirtir.\n"
-"“Kendiliğinden (e)” ve “Kendiliğinden (E)” biçimleri için kesinlik, en büyük "
-"anlamlı basamak sayısını belirtir (sondaki sıfırlar yok sayılır)."
+"“Otomatik (e)” ve “Otomatik (E)” biçimleri için kesinlik, en büyük anlamlı "
+"basamak sayısını belirtir (sondaki sıfırlar yok sayılır)."
 
 #: src/frontend/dockwidgets/ColumnDock.cpp:389
 #, kde-format
@@ -16200,9 +16200,9 @@ msgid ""
 "li><li>Scott - <i>h = 3.49 * sigma / pow(n, 3/2)</i>, optimal method for "
 "normally distributed data</li></ul>"
 msgstr ""
-"<i>n</i> değer için <i>k</i> kovalarının sayısını ve onların <i>h</i> "
+"<i>n</i> değer için <i>k</i> kutuların sayısını ve onların <i>h</i> "
 "genişliklerini belirlemek için kullanılan yöntem:<ul><li>Sayıya Göre — "
-"kovaların sayısı elle belirtilir</li><li>Genişliğe Göre — Kovaların sayısı "
+"kutuların sayısı elle belirtilir</li><li>Genişliğe Göre — Kutuların sayısı "
 "<i>k = (max(x) − min(x) / h</i>) ile belirtilen genişliğe göre hesaplanır</"
 "li><li>Kare Kök — <i>k = sqrt(n)</i></li><li>Rice — <i>k = 2 * pow(n, 3/2)</"
 "i>, Sturges’in yöntemine göre daha basit bir yöntemdir</li><li>Sturges — "
@@ -16223,8 +16223,8 @@ msgstr ""
 "Histogramı hesaplamak için kullanılacak verilerin en küçük ve en büyük "
 "değerlerini kendiliğinden belirlemek için “Kendiliğinden” özelliğini "
 "kullanın. Aksi takdirde değerleri elle belirtin. Not: Histogramın üst ucuna "
-"düşen örnekler dışarıda tutulmuştur. Bu değerleri son bölme için içermek "
-"istiyorsanız histogramınıza fazladan bir bölme eklemeniz gerekir."
+"düşen örnekler dışarıda tutulmuştur. Bu değerleri son kutu için içermek "
+"istiyorsanız histogramınıza fazladan bir kutu eklemeniz gerekir."
 
 #: src/frontend/dockwidgets/HistogramDock.cpp:574
 #, kde-format
@@ -16360,12 +16360,12 @@ msgstr "%1 lolipop çizimleri: “%2” şablonu yüklendi"
 #: src/frontend/dockwidgets/MatrixDock.cpp:84
 #, kde-format
 msgid "Automatic (g)"
-msgstr "Kendiliğinden (g)"
+msgstr "Otomatik (g)"
 
 #: src/frontend/dockwidgets/MatrixDock.cpp:85
 #, kde-format
 msgid "Automatic (G)"
-msgstr "Kendiliğinden (G)"
+msgstr "Otomatik (G)"
 
 #: src/frontend/dockwidgets/MatrixDock.cpp:88
 #: src/frontend/matrix/MatrixView.cpp:162
@@ -17239,7 +17239,7 @@ msgstr "değer: %1"
 #: src/frontend/dockwidgets/XYInterpolationCurveDock.cpp:569
 #, kde-format
 msgid "Auto (5x data points)"
-msgstr "Kendiliğinden (5× veri noktası)"
+msgstr "Otomatik (5× veri noktası)"
 
 #: src/frontend/dockwidgets/XYInterpolationCurveDock.cpp:570
 #, kde-format
@@ -17720,7 +17720,7 @@ msgstr "Özellikler: Taban Çizgisi Düzeltme"
 #, kde-format
 msgctxt "@title:window"
 msgid "Properties: Auto-/Cross-Correlation"
-msgstr "Özellikler: Kendiliğinden/Çapraz Bağlılık"
+msgstr "Özellikler: Otomatik/Çapraz Bağlılık"
 
 #: src/frontend/GuiObserver.cpp:365
 #, kde-format
@@ -24513,7 +24513,7 @@ msgstr "Köşe yarıçapı:"
 #: src/frontend/ui/dockwidgets/xylinesimplificationcurvedockgeneraltab.ui:407
 #, kde-format
 msgid "Auto-Update"
-msgstr "Kendiliğinden güncelle"
+msgstr "Otomatik güncelle"
 
 #. i18n: ectx: property (toolTip), widget (QToolButton, tbConstants)
 #. i18n: ectx: property (toolTip), widget (QToolButton, tbConstants1)
@@ -24567,7 +24567,7 @@ msgstr "Özel bir işlevi kaydet"
 #: src/frontend/ui/dockwidgets/columndock.ui:261
 #, kde-format
 msgid "Auto-Resize"
-msgstr "Kendiliğinden yeniden boyutlandır"
+msgstr "Otomatik yeniden boyutlandır"
 
 #. i18n: ectx: property (text), widget (QLabel, lFunction)
 #: src/frontend/ui/dockwidgets/columndock.ui:273
@@ -24692,7 +24692,7 @@ msgstr "En düşük:"
 #: src/frontend/ui/dockwidgets/histogramdock.ui:114
 #, kde-format
 msgid "Binning"
-msgstr "Kutulama"
+msgstr "Gruplama"
 
 #. i18n: ectx: property (text), widget (QLabel, lMethod)
 #. i18n: ectx: property (text), widget (QLabel, lBinningMethod)
@@ -26269,7 +26269,7 @@ msgstr "Sonuçtaki uyum işlevini değerlendirmek için erimi seç"
 #: src/frontend/ui/fitoptionswidget.ui:70
 #, kde-format
 msgid "Auto evaluation range"
-msgstr "Kendiliğinden değerlendirme erimi"
+msgstr "Otomatik değerlendirme erimi"
 
 #. i18n: ectx: property (text), widget (QLabel, lRobust)
 #: src/frontend/ui/fitoptionswidget.ui:96
@@ -26327,7 +26327,7 @@ msgstr "Uydurma için kullanılacak veri erimini seç"
 #: src/frontend/ui/fitoptionswidget.ui:189
 #, kde-format
 msgid "Auto fit range"
-msgstr "Kendiliğinden uyum erimi"
+msgstr "Otomatik uyum erimi"
 
 #. i18n: ectx: property (toolTip), widget (QLabel, lEps)
 #: src/frontend/ui/fitoptionswidget.ui:216
@@ -26848,7 +26848,7 @@ msgstr "“–” (eksi) yerine “-” (tire) kullan"
 #: src/frontend/ui/settingsgeneralpage.ui:243
 #, kde-format
 msgid "Auto-save:"
-msgstr "Kendiliğinden kaydet:"
+msgstr "Otomatik kaydet:"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, chkCompressed)
 #: src/frontend/ui/settingsgeneralpage.ui:273
@@ -26996,7 +26996,7 @@ msgstr "Yeniden başlatırken onay iste"
 #: src/frontend/ui/settingsprintingpage.ui:16
 #, kde-format
 msgid "Auto-Save"
-msgstr "Kendiliğinden Kaydet"
+msgstr "Otomatik Kaydet"
 
 #. i18n: ectx: property (text), widget (QLabel, label)
 #: src/frontend/ui/settingsprintingpage.ui:22
