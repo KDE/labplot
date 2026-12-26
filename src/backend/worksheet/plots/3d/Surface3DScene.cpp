@@ -56,9 +56,12 @@ Surface3DScene::Surface3DScene(const QString& name, bool loading)
 		addChild(yAxis);
 		addChild(zAxis);
 		// Swap Y and Z for scientific convention (Z vertical)
-		m_surface->setAxisX(xAxis->m_axis);
-		m_surface->setAxisZ(yAxis->m_axis); // Y → depth
-		m_surface->setAxisY(zAxis->m_axis); // Z → vertical
+		if (auto* valueAxis = xAxis->valueAxis())
+			m_surface->setAxisX(valueAxis);
+		if (auto* valueAxis = yAxis->valueAxis())
+			m_surface->setAxisZ(valueAxis); // Y → depth
+		if (auto* valueAxis = zAxis->valueAxis())
+			m_surface->setAxisY(valueAxis); // Z → vertical
 	}
 }
 
@@ -108,12 +111,16 @@ void Surface3DScene::finalizeLoad() {
 	// Qt Graphs uses Y as vertical axis, but we want Z vertical (scientific convention)
 	// So we swap Y and Z assignments
 	for (auto* child : children<Axis3D>()) {
-		if (child->type() == Axis3D::X)
-			m_surface->setAxisX(child->m_axis);
-		else if (child->type() == Axis3D::Y)
-			m_surface->setAxisZ(child->m_axis); // Y data → Z axis (depth)
-		else if (child->type() == Axis3D::Z)
-			m_surface->setAxisY(child->m_axis); // Z data → Y axis (vertical)
+		if (child->type() == Axis3D::X) {
+			if (auto* valueAxis = child->valueAxis())
+				m_surface->setAxisX(valueAxis);
+		} else if (child->type() == Axis3D::Y) {
+			if (auto* valueAxis = child->valueAxis())
+				m_surface->setAxisZ(valueAxis); // Y data → Z axis (depth)
+		} else if (child->type() == Axis3D::Z) {
+			if (auto* valueAxis = child->valueAxis())
+				m_surface->setAxisY(valueAxis); // Z data → Y axis (vertical)
+		}
 
 		// Apply loaded axis properties
 		child->applyProperties();

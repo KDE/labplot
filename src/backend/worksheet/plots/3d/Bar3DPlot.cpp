@@ -7,13 +7,11 @@
 
 Bar3DPlot::Bar3DPlot(const QString& name)
 	: WorksheetElement(name, new Bar3DPlotPrivate(this), AspectType::Bar3DPlot) {
-	Q_D(Bar3DPlot);
-	d->series = new QBar3DSeries();
+	// Series are created on-demand per column in recalc
 }
 
 Bar3DPlot::~Bar3DPlot() {
-	Q_D(Bar3DPlot);
-	delete d->series;
+	// Don't delete series - Qt parent (m_bar) owns them after addSeries()
 }
 
 Bar3DPlotPrivate::Bar3DPlotPrivate(Bar3DPlot* plot)
@@ -21,19 +19,33 @@ Bar3DPlotPrivate::Bar3DPlotPrivate(Bar3DPlot* plot)
 	, q(plot) {
 }
 
-QBar3DSeries* Bar3DPlot::series() const {
+QVector<QBar3DSeries*> Bar3DPlot::seriesList() const {
 	Q_D(const Bar3DPlot);
-	return d->series;
+	return d->seriesList;
 }
 
-// Accessor implementations
-BASIC_D_READER_IMPL(Bar3DPlot, QColor, color, color)
-
-void Bar3DPlot::setColor(QColor color) {
+void Bar3DPlot::clearSeriesList() {
 	Q_D(Bar3DPlot);
-	if (d->color != color) {
-		d->color = color;
-		Q_EMIT colorChanged(color);
+	d->seriesList.clear();
+}
+
+void Bar3DPlot::addSeries(QBar3DSeries* series) {
+	Q_D(Bar3DPlot);
+	d->seriesList.append(series);
+}
+
+QVector<QColor> Bar3DPlot::colors() const {
+	Q_D(const Bar3DPlot);
+	return d->colors;
+}
+
+void Bar3DPlot::setColors(const QVector<QColor>& colors) {
+	Q_D(Bar3DPlot);
+	d->colors = colors;
+	// Apply to existing series
+	for (int i = 0; i < qMin(d->seriesList.size(), colors.size()); ++i) {
+		if (d->seriesList[i])
+			d->seriesList[i]->setBaseColor(colors[i]);
 	}
 }
 
@@ -44,20 +56,29 @@ QVector<const AbstractColumn*> Bar3DPlot::dataColumns() const {
 
 QVector<QString> Bar3DPlot::dataColumnPaths() const {
 	Q_D(const Bar3DPlot);
-	QVector<QString> paths;
-	for (const auto* column : d->dataColumns) {
-		if (column)
-			paths << column->path();
-		else
-			paths << QString();
-	}
-	return paths;
+	return d->columnPaths;
 }
 
 void Bar3DPlot::setDataColumns(const QVector<const AbstractColumn*>& columns) {
 	Q_D(Bar3DPlot);
 	if (d->dataColumns != columns) {
 		d->dataColumns = columns;
+		// Update stored paths for saving
+		d->columnPaths.clear();
+		for (const auto* col : columns) {
+			if (col)
+				d->columnPaths << col->path();
+			else
+				d->columnPaths << QString();
+		}
+		// Initialize colors if needed
+		while (d->colors.size() < columns.size()) {
+			// Cycle through some default colors
+			static const QVector<QColor> defaultColors = {
+				Qt::blue, Qt::red, Qt::green, Qt::yellow, Qt::cyan, Qt::magenta
+			};
+			d->colors << defaultColors[d->colors.size() % defaultColors.size()];
+		}
 		Q_EMIT dataColumnsChanged(columns);
 	}
 }
@@ -86,14 +107,16 @@ void Bar3DPlot::save(QXmlStreamWriter* writer) const {
 	writeBasicAttributes(writer);
 
 	writer->writeStartElement("general");
-	writer->writeAttribute("color", d->color.name());
 	writer->writeEndElement();
 
-	// Save data columns
-	for (const auto& column : d->dataColumns) {
+	// Save data columns with their colors
+	for (int i = 0; i < d->dataColumns.size(); ++i) {
+		const auto* column = d->dataColumns[i];
 		if (column) {
 			writer->writeStartElement("datacolumn");
 			writer->writeAttribute("path", column->path());
+			if (i < d->colors.size())
+				writer->writeAttribute("color", d->colors[i].name());
 			writer->writeEndElement();
 		}
 	}
@@ -109,7 +132,6 @@ bool Bar3DPlot::load(XmlStreamReader* reader, bool preview) {
 
 	QXmlStreamAttributes attribs;
 	QString str;
-	QVector<QString> columnPaths;
 
 	while (!reader->atEnd()) {
 		reader->readNext();
@@ -121,20 +143,31 @@ bool Bar3DPlot::load(XmlStreamReader* reader, bool preview) {
 
 		if (reader->name() == QLatin1String("general")) {
 			attribs = reader->attributes();
-
-			str = attribs.value(QStringLiteral("color")).toString();
-			if (!str.isEmpty())
-				d->color.setNamedColor(str);
+			// Old format compatibility - ignore single color
 		} else if (reader->name() == QLatin1String("datacolumn")) {
 			attribs = reader->attributes();
 			str = attribs.value(QStringLiteral("path")).toString();
 			if (!str.isEmpty())
-				columnPaths << str;
+				d->columnPaths << str;
+
+			// Load color for this column
+			str = attribs.value(QStringLiteral("color")).toString();
+			if (!str.isEmpty()) {
+				QColor color;
+				color.setNamedColor(str);
+				d->colors << color;
+			} else {
+				// Default color if not saved
+				d->colors << Qt::blue;
+			}
 		}
 	}
 
-	d->dataColumns.resize(columnPaths.size());
-	// Column paths will be resolved later
+	d->dataColumns.resize(d->columnPaths.size());
+	// Ensure colors vector matches columns size
+	while (d->colors.size() < d->columnPaths.size())
+		d->colors << Qt::blue;
+	// Column pointers will be restored by Project::restorePointers
 
 	return true;
 }

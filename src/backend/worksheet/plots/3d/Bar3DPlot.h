@@ -14,13 +14,16 @@ public:
 	explicit Bar3DPlot(const QString& name);
 	~Bar3DPlot() override;
 
-	BASIC_D_ACCESSOR_DECL(QColor, color, Color)
-
 	QVector<const AbstractColumn*> dataColumns() const;
 	QVector<QString> dataColumnPaths() const;
 	void setDataColumns(const QVector<const AbstractColumn*>&);
 
-	QBar3DSeries* series() const;
+	QVector<QColor> colors() const;
+	void setColors(const QVector<QColor>&);
+
+	QVector<QBar3DSeries*> seriesList() const;
+	void clearSeriesList();
+	void addSeries(QBar3DSeries*);
 
 	void save(QXmlStreamWriter*) const override;
 	bool load(XmlStreamReader*, bool preview) override;
@@ -34,7 +37,7 @@ public:
 	typedef Bar3DPlotPrivate Private;
 
 Q_SIGNALS:
-	void colorChanged(QColor);
+	void colorsChanged(const QVector<QColor>&);
 	void dataColumnsChanged(const QVector<const AbstractColumn*>&);
 
 private:

@@ -29,8 +29,6 @@ public:
 	void finalizeLoad();
 	void retransform() override;
 	void recalc();
-	BASIC_D_ACCESSOR_DECL(QVector<AbstractColumn*>, dataColumns, DataColumns)
-	CLASS_D_ACCESSOR_DECL(QVector<QString>, columnPaths, ColumnPaths)
 	BASIC_D_ACCESSOR_DECL(QColor, color, Color)
 	void setRect(const QRectF&) override;
 	void setPrevRect(const QRectF&) override;
@@ -51,10 +49,7 @@ private:
 
 protected:
 	void handleResize(double horizontalRatio, double verticalRatio, bool pageResize = false) override;
-private Q_SLOTS:
-	void columnAboutToBeRemoved(const AbstractAspect*);
 Q_SIGNALS:
-	void dataColumnsChanged(QVector<AbstractColumn*>);
 	void colorChanged(QColor);
 	void rectChanged(QRectF&);
 };

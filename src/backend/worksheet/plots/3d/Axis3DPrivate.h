@@ -13,6 +13,7 @@ public:
 	Axis3D* const q{nullptr};
 	Axis3D::Format axisFormat;
 	Axis3D::Type type;
+	Axis3D::AxisType axisType{Axis3D::Value};
 	QString name() const;
 	float minRange;
 	float maxRange;

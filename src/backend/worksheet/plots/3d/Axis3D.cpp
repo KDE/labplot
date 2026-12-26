@@ -16,12 +16,15 @@
 
 #include <QXmlStreamWriter>
 #include <QtGraphs/QValue3DAxis>
+#include <QtGraphs/QCategory3DAxis>
 
 class Axis3DPrivate;
-Axis3D::Axis3D(QString name, Type type)
+Axis3D::Axis3D(QString name, Type type, AxisType axisType)
 	: AbstractAspect(name, AspectType::Axis3D)
-	, m_axis(new QValue3DAxis())
+	, m_axis(axisType == Category ? static_cast<QAbstract3DAxis*>(new QCategory3DAxis()) : static_cast<QAbstract3DAxis*>(new QValue3DAxis()))
 	, d_ptr(new Axis3DPrivate(this)) {
+	Q_D(Axis3D);
+	d->axisType = axisType;
 	setType(type);
 	m_axis->setTitleVisible(true);
 	if (type == Axis3D::Type::X)
@@ -32,20 +35,31 @@ Axis3D::Axis3D(QString name, Type type)
 		m_axis->setTitle(QLatin1String("Z"));
 
 	// Connect to Qt Graphs axis signals to sync auto-calculated ranges back to our object
-	connect(m_axis, &QValue3DAxis::minChanged, this, [this](float min) {
-		Q_D(Axis3D);
-		if (d->autoRange && d->minRange != min) {
-			d->minRange = min;
-			Q_EMIT minRangeChanged(min);
-		}
-	});
-	connect(m_axis, &QValue3DAxis::maxChanged, this, [this](float max) {
-		Q_D(Axis3D);
-		if (d->autoRange && d->maxRange != max) {
-			d->maxRange = max;
-			Q_EMIT maxRangeChanged(max);
-		}
-	});
+	// Only for value axes - category axes don't have numeric ranges
+	if (auto* valueAxis = this->valueAxis()) {
+		connect(valueAxis, &QValue3DAxis::minChanged, this, [this](float min) {
+			Q_D(Axis3D);
+			if (d->autoRange && d->minRange != min) {
+				d->minRange = min;
+				Q_EMIT minRangeChanged(min);
+			}
+		});
+		connect(valueAxis, &QValue3DAxis::maxChanged, this, [this](float max) {
+			Q_D(Axis3D);
+			if (d->autoRange && d->maxRange != max) {
+				d->maxRange = max;
+				Q_EMIT maxRangeChanged(max);
+			}
+		});
+	}
+}
+
+QValue3DAxis* Axis3D::valueAxis() const {
+	return qobject_cast<QValue3DAxis*>(m_axis);
+}
+
+QCategory3DAxis* Axis3D::categoryAxis() const {
+	return qobject_cast<QCategory3DAxis*>(m_axis);
 }
 
 void Axis3D::setRange(float min, float max) {
@@ -59,6 +73,7 @@ void Axis3D::save(QXmlStreamWriter* writer) const {
 	writeBasicAttributes(writer);
 
 	writer->writeStartElement(QStringLiteral("general"));
+	writer->writeAttribute(QStringLiteral("axisType"), QString::number(d->axisType));
 	writer->writeAttribute(QStringLiteral("type"), QString::number(d->type));
 	writer->writeAttribute(QStringLiteral("title"), d->title);
 	writer->writeAttribute(QStringLiteral("titleVisible"), QString::number(d->titleVisible));
@@ -96,6 +111,10 @@ bool Axis3D::load(XmlStreamReader* reader, bool /* preview */) {
 
 		if (reader->name() == QLatin1String("general")) {
 			attribs = reader->attributes();
+
+			str = attribs.value(QStringLiteral("axisType")).toString();
+			if (!str.isEmpty())
+				d->axisType = static_cast<Axis3D::AxisType>(str.toInt());
 
 			str = attribs.value(QStringLiteral("type")).toString();
 			if (!str.isEmpty())
@@ -173,6 +192,7 @@ BASIC_SHARED_D_READER_IMPL(Axis3D, bool, autoRange, autoRange);
 BASIC_SHARED_D_READER_IMPL(Axis3D, qsizetype, subSegmentCount, subSegmentCount);
 BASIC_SHARED_D_READER_IMPL(Axis3D, qsizetype, segmentCount, segmentCount);
 BASIC_SHARED_D_READER_IMPL(Axis3D, Axis3D::Type, type, type);
+BASIC_SHARED_D_READER_IMPL(Axis3D, Axis3D::AxisType, axisType, axisType);
 
 // ##############################################################################
 // #################  setter methods and undo commands ##########################
@@ -343,24 +363,30 @@ void Axis3DPrivate::updateLabelAutoAngle() {
 }
 
 void Axis3DPrivate::updateReversed() {
-	q->m_axis->setReversed(reversed);
-	WorksheetElement* element = static_cast<WorksheetElement*>(q->parentAspect());
-	if (element)
-		element->changed();
+	if (auto* valueAxis = q->valueAxis()) {
+		valueAxis->setReversed(reversed);
+		WorksheetElement* element = static_cast<WorksheetElement*>(q->parentAspect());
+		if (element)
+			element->changed();
+	}
 }
 
 void Axis3DPrivate::updateMaxRange() {
-	q->m_axis->setMax(maxRange);
-	WorksheetElement* element = static_cast<WorksheetElement*>(q->parentAspect());
-	if (element)
-		element->changed();
+	if (auto* valueAxis = q->valueAxis()) {
+		valueAxis->setMax(maxRange);
+		WorksheetElement* element = static_cast<WorksheetElement*>(q->parentAspect());
+		if (element)
+			element->changed();
+	}
 }
 
 void Axis3DPrivate::updateMinRange() {
-	q->m_axis->setMin(minRange);
-	WorksheetElement* element = static_cast<WorksheetElement*>(q->parentAspect());
-	if (element)
-		element->changed();
+	if (auto* valueAxis = q->valueAxis()) {
+		valueAxis->setMin(minRange);
+		WorksheetElement* element = static_cast<WorksheetElement*>(q->parentAspect());
+		if (element)
+			element->changed();
+	}
 }
 
 void Axis3DPrivate::updateAutoRange() {
@@ -372,21 +398,28 @@ void Axis3DPrivate::updateAutoRange() {
 }
 
 void Axis3DPrivate::updateSegmentCount() {
-	q->m_axis->setSegmentCount(static_cast<int>(segmentCount));
-	WorksheetElement* element = static_cast<WorksheetElement*>(q->parentAspect());
-	if (element)
-		element->changed();
+	if (auto* valueAxis = q->valueAxis()) {
+		valueAxis->setSegmentCount(static_cast<int>(segmentCount));
+		WorksheetElement* element = static_cast<WorksheetElement*>(q->parentAspect());
+		if (element)
+			element->changed();
+	}
 }
 
 void Axis3DPrivate::updateSubSegmentCount() {
-	q->m_axis->setSubSegmentCount(static_cast<int>(subSegmentCount));
-	WorksheetElement* element = static_cast<WorksheetElement*>(q->parentAspect());
-	if (element)
-		element->changed();
+	if (auto* valueAxis = q->valueAxis()) {
+		valueAxis->setSubSegmentCount(static_cast<int>(subSegmentCount));
+		WorksheetElement* element = static_cast<WorksheetElement*>(q->parentAspect());
+		if (element)
+			element->changed();
+	}
 }
+
 void Axis3DPrivate::updateFormat() {
-	q->m_axis->setLabelFormat(formatToString(axisFormat));
-	WorksheetElement* element = static_cast<WorksheetElement*>(q->parentAspect());
-	if (element)
-		element->changed();
+	if (auto* valueAxis = q->valueAxis()) {
+		valueAxis->setLabelFormat(formatToString(axisFormat));
+		WorksheetElement* element = static_cast<WorksheetElement*>(q->parentAspect());
+		if (element)
+			element->changed();
+	}
 }

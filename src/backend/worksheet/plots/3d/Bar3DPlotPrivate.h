@@ -9,10 +9,10 @@ class Bar3DPlotPrivate : public WorksheetElementPrivate {
 public:
 	explicit Bar3DPlotPrivate(Bar3DPlot*);
 
-	QColor color{Qt::blue};
 	QVector<const AbstractColumn*> dataColumns;
-
-	QBar3DSeries* series{nullptr};
+	QVector<QString> columnPaths; // Stored during load, used by Project::restorePointers
+	QVector<QColor> colors; // One color per column
+	QVector<QBar3DSeries*> seriesList; // One series per column
 
 	Bar3DPlot* const q;
 

@@ -50,17 +50,52 @@ Bar3DScene::Bar3DScene(const QString& name, bool loading)
 	connect(this, &AbstractAspect::childAspectAdded, this, &Bar3DScene::handleChildAdded);
 	connect(this, &AbstractAspect::childAspectAboutToBeRemoved, this, &Bar3DScene::handleChildRemoved);
 
-	// Bar3D uses built-in category axes, not custom Axis3D children
+	// Create three axes: row (category), column (category), value
+	if (!loading) {
+		auto* rowAxis = new Axis3D(QStringLiteral("row-axis"), Axis3D::X, Axis3D::Category);
+		auto* columnAxis = new Axis3D(QStringLiteral("column-axis"), Axis3D::Y, Axis3D::Category);
+		auto* valueAxis = new Axis3D(QStringLiteral("value-axis"), Axis3D::Z, Axis3D::Value);
+		addChild(rowAxis);
+		addChild(columnAxis);
+		addChild(valueAxis);
+	}
 }
 
 void Bar3DScene::finalizeAdd() {
 	WorksheetElement::finalizeAdd();
+	// Connect axes for newly created scenes (not loaded from file)
+	finalizeLoad();
 }
 
 void Bar3DScene::finalizeLoad() {
 	Q_D(Bar3DScene);
 
-	// Bar charts use built-in axes, not custom Axis3D children
+	// Connect axes to the 3D bar widget after load
+	for (auto* child : children<Axis3D>()) {
+		if (child->type() == Axis3D::X && child->axisType() == Axis3D::Category) {
+			// Row axis
+			if (auto* catAxis = child->categoryAxis())
+				m_bar->setRowAxis(catAxis);
+		} else if (child->type() == Axis3D::Y && child->axisType() == Axis3D::Category) {
+			// Column axis
+			if (auto* catAxis = child->categoryAxis())
+				m_bar->setColumnAxis(catAxis);
+		} else if (child->type() == Axis3D::Z && child->axisType() == Axis3D::Value) {
+			// Value axis
+			if (auto* valAxis = child->valueAxis())
+				m_bar->setValueAxis(valAxis);
+		}
+
+		// Apply loaded axis properties
+		child->applyProperties();
+	}
+
+	// Add all plot series to the scene now that they have loaded their properties
+	for (auto* plot : children<Bar3DPlot>()) {
+		// Trigger recalc to visualize the bars
+		plot->retransform();
+	}
+
 	// Just initialize the widget after load
 	init();
 
@@ -152,28 +187,11 @@ void Bar3DScene::handleChildRemoved(const AbstractAspect* child) {
 // ##########################  getter methods  ##################################
 // ##############################################################################
 
-BASIC_SHARED_D_READER_IMPL(Bar3DScene, QVector<AbstractColumn*>, dataColumns, dataColumns)
-BASIC_SHARED_D_READER_IMPL(Bar3DScene, QVector<QString>, columnPaths, columnPaths)
 BASIC_SHARED_D_READER_IMPL(Bar3DScene, QColor, color, color)
 
 // ##############################################################################
 // #################  setter methods and undo commands ##########################
 // ##############################################################################
-
-STD_SETTER_CMD_IMPL_F_S(Bar3DScene, SetColumns, QVector<AbstractColumn*>, dataColumns, recalc)
-void Bar3DScene::setDataColumns(QVector<AbstractColumn*> dataColumns) {
-	Q_D(Bar3DScene);
-	if (dataColumns != d->dataColumns) {
-		exec(new Bar3DSceneSetColumnsCmd(d, dataColumns, ki18n("%1: columns changed")));
-		for (auto* column : dataColumns) {
-			if (!column)
-				continue;
-			connect(column, &AbstractColumn::dataChanged, this, &Bar3DScene::recalc);
-			if (column->parentAspect())
-				connect(column->parentAspect(), &AbstractAspect::childAspectAboutToBeRemoved, this, &Bar3DScene::columnAboutToBeRemoved);
-		}
-	}
-}
 
 STD_SETTER_CMD_IMPL_F_S(Bar3DScene, SetColor, QColor, color, updateColor)
 void Bar3DScene::setColor(QColor color) {
@@ -182,10 +200,6 @@ void Bar3DScene::setColor(QColor color) {
 		exec(new Bar3DSceneSetColorCmd(d, color, ki18n("%1: color changed")));
 }
 
-void Bar3DScene::setColumnPaths(const QVector<QString>& paths) {
-	Q_D(Bar3DScene);
-	d->columnPaths = paths;
-}
 class Bar3DSceneSetRectCmd : public QUndoCommand {
 public:
 	Bar3DSceneSetRectCmd(Bar3DScenePrivate* private_obj, const QRectF& rect)
@@ -257,17 +271,6 @@ void Bar3DScene::setPrevRect(const QRectF& prevRect) {
 void Bar3DScene::handleResize(double horizontalRatio, double verticalRatio, bool pageResize) {
 }
 
-void Bar3DScene::columnAboutToBeRemoved(const AbstractAspect* aspect) {
-	Q_D(Bar3DScene);
-	for (int i = 0; i < d->dataColumns.size(); ++i) {
-		if (aspect == d->dataColumns.at(i)) {
-			d->dataColumns[i] = nullptr;
-			d->recalc();
-			Q_EMIT changed();
-			break;
-		}
-	}
-}
 // #####################################################################
 // ################### Private implementation ##########################
 // #####################################################################
@@ -295,36 +298,64 @@ void Bar3DScenePrivate::recalcShapeAndBoundingRect() {
 }
 
 void Bar3DScenePrivate::recalc() {
-	if (dataColumns.isEmpty())
+	// Clear existing series
+	auto seriesList = q->m_bar->seriesList();
+	for (auto* series : seriesList)
+		q->m_bar->removeSeries(series);
+
+	// Create one series per column across all Bar3DPlot children
+	auto plots = q->children<Bar3DPlot>(AbstractAspect::ChildIndexFlag::IncludeHidden);
+	if (plots.isEmpty()) {
+		qDebug() << Q_FUNC_INFO << "No plots";
 		return;
-	qDebug() << Q_FUNC_INFO << "Columns have been set";
-	PERFTRACE(QLatin1String(Q_FUNC_INFO));
-	// Determine the number of columns and rows
-	const int numColumns = dataColumns.size();
-	int numRows = INT_MAX;
-	for (const auto& column : dataColumns) {
-		if (column != nullptr)
-			numRows = std::min(numRows, column->availableRowCount());
-	}
-	if (numRows == 0 || numColumns == 0)
-		return;
-	auto* dataArray = new QBarDataArray;
-	dataArray->reserve(numColumns);
-	for (int col = 0; col < numColumns; ++col) {
-		QBarDataRow dataRow;
-		dataRow.resize(numRows);
-		for (int row = 0; row < numRows; ++row) {
-			if (dataColumns[col] != nullptr) {
-				const float value = static_cast<float>(dataColumns[col]->valueAt(row));
-				dataRow[row].setValue(value);
-			}
-		}
-		dataArray->append(dataRow);
 	}
 
-	auto* series = new QBar3DSeries;
-	series->dataProxy()->resetArray(*dataArray);
-	q->m_bar->addSeries(series);
+	for (auto* plot : plots) {
+		const auto& columns = plot->dataColumns();
+		const auto& colors = plot->colors();
+		if (columns.isEmpty())
+			continue;
+
+		// Determine number of rows from shortest column
+		int numRows = INT_MAX;
+		for (const auto* column : columns) {
+			if (column != nullptr)
+				numRows = std::min(numRows, column->availableRowCount());
+		}
+		if (numRows == 0 || numRows == INT_MAX)
+			continue;
+
+		// Clear old series list for this plot
+		plot->clearSeriesList();
+
+		// Create one series per column
+		for (int colIdx = 0; colIdx < columns.size(); ++colIdx) {
+			const auto* column = columns[colIdx];
+			if (!column)
+				continue;
+
+			// Build data array for this one column
+			auto* dataArray = new QBarDataArray;
+			QBarDataRow dataRow;
+			dataRow.resize(numRows);
+			for (int row = 0; row < numRows; ++row) {
+				const float value = static_cast<float>(column->valueAt(row));
+				dataRow[row].setValue(value);
+			}
+			dataArray->append(dataRow);
+
+			auto* series = new QBar3DSeries;
+			series->dataProxy()->resetArray(*dataArray);
+
+			// Use plot color for this column
+			QColor seriesColor = colIdx < colors.size() ? colors[colIdx] : Qt::blue;
+			series->setBaseColor(seriesColor);
+
+			q->m_bar->addSeries(series);
+			plot->addSeries(series);
+		}
+	}
+
 	Q_EMIT q->changed();
 }
 
@@ -368,15 +399,6 @@ void Bar3DScene::save(QXmlStreamWriter* writer) const {
 	writer->writeAttribute("shadowQuality", QString::number(static_cast<int>(d->shadowQuality)));
 	writer->writeAttribute("color", d->color.name());
 	writer->writeEndElement();
-
-	// Save data columns
-	for (const auto& column : d->dataColumns) {
-		if (column) {
-			writer->writeStartElement("datacolumn");
-			writer->writeAttribute("path", d->columnPaths.value(d->dataColumns.indexOf(column)));
-			writer->writeEndElement();
-		}
-	}
 
 	// Save all children (axes and plots)
 	for (auto* child : children<AbstractAspect>(ChildIndexFlag::IncludeHidden))
@@ -441,13 +463,14 @@ bool Bar3DScene::load(XmlStreamReader* reader, bool preview) {
 			str = attribs.value(QStringLiteral("color")).toString();
 			if (!str.isEmpty())
 				d->color.setNamedColor(str);
-		} else if (reader->name() == QLatin1String("column")) {
-			attribs = reader->attributes();
-
-			str = attribs.value(QStringLiteral("path")).toString();
-			if (!str.isEmpty())
-				d->columnPaths << str;
-			// READ_COLUMN logic can be placed here if needed.
+		} else if (!preview && reader->name() == QLatin1String("axis3d")) {
+			auto* axis = new Axis3D(QString(), Axis3D::X);
+			if (axis->load(reader, preview))
+				addChildFast(axis);
+			else {
+				delete axis;
+				return false;
+			}
 		} else if (reader->name() == QLatin1String("bar3DPlot")) {
 			auto* plot = new Bar3DPlot(QString());
 			if (plot->load(reader, preview))
@@ -462,8 +485,6 @@ bool Bar3DScene::load(XmlStreamReader* reader, bool preview) {
 				return false;
 		}
 	}
-
-	d->dataColumns.resize(d->columnPaths.size());
 
 	// Connect axes after all children are loaded
 	finalizeLoad();

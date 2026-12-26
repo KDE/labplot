@@ -14,7 +14,9 @@
 #include "backend/lib/macros.h"
 #include <backend/core/AbstractAspect.h>
 
+class QAbstract3DAxis;
 class QValue3DAxis;
+class QCategory3DAxis;
 class Axis3DPrivate;
 class AbstractAspect;
 
@@ -23,7 +25,8 @@ class Axis3D : public AbstractAspect {
 public:
 	enum Format { Format_Decimal, Format_Scientific, Format_PowerOf10, Format_PowerOf2, Format_PowerOfE, Format_MultiplierOfPi };
 	enum Type { X, Y, Z };
-	explicit Axis3D(QString name, Axis3D::Type type);
+	enum AxisType { Value, Category };
+	explicit Axis3D(QString name, Axis3D::Type type, Axis3D::AxisType axisType = Value);
 
 	void setRange(float min, float max);
 	BASIC_D_ACCESSOR_DECL(float, minRange, MinRange)
@@ -40,13 +43,16 @@ public:
 	BASIC_D_ACCESSOR_DECL(qsizetype, subSegmentCount, SubSegmentCount)
 	BASIC_D_ACCESSOR_DECL(Axis3D::Format, axisFormat, AxisFormat)
 	BASIC_D_ACCESSOR_DECL(Axis3D::Type, type, Type)
+	BASIC_D_ACCESSOR_DECL(Axis3D::AxisType, axisType, AxisType)
 
 	void save(QXmlStreamWriter*) const override;
 	bool load(XmlStreamReader*, bool preview) override;
 
 	void applyProperties();
 
-	QValue3DAxis* m_axis;
+	QAbstract3DAxis* m_axis; // Can be QValue3DAxis or QCategory3DAxis
+	QValue3DAxis* valueAxis() const;
+	QCategory3DAxis* categoryAxis() const;
 	typedef Axis3DPrivate Private;
 
 protected:

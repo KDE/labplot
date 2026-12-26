@@ -16,7 +16,7 @@
 #include "ui_bar3dplotdock.h"
 
 class AbstractColumn;
-class TreeViewComboBox;
+class DataColumnsWidget;
 
 class Bar3DPlotDock : public BaseDock {
 	Q_OBJECT
@@ -25,34 +25,26 @@ public:
 	void setPlots(const QList<Bar3DPlot*>& plots);
 
 private:
-	// for data columns
-	QGridLayout* m_gridLayout;
-	QPushButton* m_buttonNew;
-	QVector<TreeViewComboBox*> m_dataComboBoxes;
-	QVector<QPushButton*> m_removeButtons;
+	Ui::Bar3DPlotDock ui;
+	QList<Bar3DPlot*> m_plots;
+	Bar3DPlot* m_plot{nullptr};
+	DataColumnsWidget* m_dataColumnsWidget{nullptr};
 
-	void setDataColumns();
-	void loadDataColumns();
 	void load();
 	void loadConfig(KConfig&);
+	void updateColumnSelector();
 
 private Q_SLOTS:
 	void retranslateUi() override;
-	void addDataColumn();
-	void removeDataColumn();
 
 	// SLOTs for changes triggered in Bar3DPlotDock
-	void columnChanged(const QModelIndex&);
+	void dataColumnsChanged(QVector<const AbstractColumn*>);
+	void currentColumnChanged(int);
 	void colorChanged(QColor);
 
 	// SLOTs for changes triggered in Bar3DPlot
 	void plotColumnsChanged(const QVector<const AbstractColumn*>&);
-	void plotColorChanged(QColor);
-
-private:
-	Ui::Bar3DPlotDock ui;
-	QList<Bar3DPlot*> m_plots;
-	Bar3DPlot* m_plot{nullptr};
+	void plotColorsChanged(const QVector<QColor>&);
 
 Q_SIGNALS:
 	void info(const QString&);

@@ -10,10 +10,9 @@ class WorksheetElementContainerPrivate;
 class Bar3DScenePrivate : public Base3DScenePrivate {
 public:
 	explicit Bar3DScenePrivate(Bar3DScene* owner);
-	QVector<AbstractColumn*> dataColumns{nullptr};
-	QVector<QString> columnPaths;
 	Bar3DScene* const q{nullptr};
 	QColor color;
+
 	void retransform() override;
 	void recalcShapeAndBoundingRect() override;
 	void recalc();
