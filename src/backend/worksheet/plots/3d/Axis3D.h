@@ -30,6 +30,12 @@ public:
 	BASIC_D_ACCESSOR_DECL(float, maxRange, MaxRange)
 	BASIC_D_ACCESSOR_DECL(bool, autoRange, AutoRange)
 	BASIC_D_ACCESSOR_DECL(QString, title, Title)
+	BASIC_D_ACCESSOR_DECL(bool, titleVisible, TitleVisible)
+	BASIC_D_ACCESSOR_DECL(bool, titleFixed, TitleFixed)
+	BASIC_D_ACCESSOR_DECL(float, titleOffset, TitleOffset)
+	BASIC_D_ACCESSOR_DECL(bool, labelsVisible, LabelsVisible)
+	BASIC_D_ACCESSOR_DECL(float, labelAutoAngle, LabelAutoAngle)
+	BASIC_D_ACCESSOR_DECL(bool, reversed, Reversed)
 	BASIC_D_ACCESSOR_DECL(qsizetype, segmentCount, SegmentCount)
 	BASIC_D_ACCESSOR_DECL(qsizetype, subSegmentCount, SubSegmentCount)
 	BASIC_D_ACCESSOR_DECL(Axis3D::Format, axisFormat, AxisFormat)
@@ -52,6 +58,12 @@ private:
 Q_SIGNALS:
 	void typeChanged(Axis3D::Type);
 	void titleChanged(QString);
+	void titleVisibleChanged(bool);
+	void titleFixedChanged(bool);
+	void titleOffsetChanged(float);
+	void labelsVisibleChanged(bool);
+	void labelAutoAngleChanged(float);
+	void reversedChanged(bool);
 	void maxRangeChanged(double);
 	void minRangeChanged(double);
 	void autoRangeChanged(bool);

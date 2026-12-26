@@ -42,6 +42,12 @@ private Q_SLOTS:
 	void segmentCountChanged(int);
 	void subSegmentCountChanged(int);
 	void titleChanged(const QString&);
+	void titleVisibleChanged(bool);
+	void titleFixedChanged(bool);
+	void titleOffsetChanged(double);
+	void labelsVisibleChanged(bool);
+	void labelAutoAngleChanged(double);
+	void reversedChanged(bool);
 	void formatChanged(int);
 
 	// SLOTs for changes triggered in Axis3D
@@ -51,6 +57,12 @@ private Q_SLOTS:
 	void axisSegmentCountChanged(qsizetype);
 	void axisSubSegmentCountChanged(qsizetype);
 	void axisTitleChanged(const QString&);
+	void axisTitleVisibleChanged(bool);
+	void axisTitleFixedChanged(bool);
+	void axisTitleOffsetChanged(float);
+	void axisLabelsVisibleChanged(bool);
+	void axisLabelAutoAngleChanged(float);
+	void axisReversedChanged(bool);
 	void axisFormatChanged(Axis3D::Format);
 
 private:
