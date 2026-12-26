@@ -1,8 +1,8 @@
 #include "Surface3DPlot.h"
 #include "Surface3DPlotPrivate.h"
 #include "backend/core/AbstractColumn.h"
-#include "backend/matrix/Matrix.h"
 #include "backend/lib/commandtemplates.h"
+#include "backend/matrix/Matrix.h"
 #include "tools/ColorMapsManager.h"
 
 #include <KConfig>
@@ -139,7 +139,9 @@ void Surface3DPlot::setXColumn(const AbstractColumn* column) {
 		d->xColumn = column;
 
 		if (column)
-			connect(column, &AbstractColumn::dataChanged, this, [this]() { retransform(); });
+			connect(column, &AbstractColumn::dataChanged, this, [this]() {
+				retransform();
+			});
 
 		retransform();
 		Q_EMIT xColumnChanged(column);
@@ -155,7 +157,9 @@ void Surface3DPlot::setYColumn(const AbstractColumn* column) {
 		d->yColumn = column;
 
 		if (column)
-			connect(column, &AbstractColumn::dataChanged, this, [this]() { retransform(); });
+			connect(column, &AbstractColumn::dataChanged, this, [this]() {
+				retransform();
+			});
 
 		retransform();
 		Q_EMIT yColumnChanged(column);
@@ -171,7 +175,9 @@ void Surface3DPlot::setZColumn(const AbstractColumn* column) {
 		d->zColumn = column;
 
 		if (column)
-			connect(column, &AbstractColumn::dataChanged, this, [this]() { retransform(); });
+			connect(column, &AbstractColumn::dataChanged, this, [this]() {
+				retransform();
+			});
 
 		retransform();
 		Q_EMIT zColumnChanged(column);
@@ -187,7 +193,9 @@ void Surface3DPlot::setMatrix(const Matrix* matrix) {
 		d->matrix = matrix;
 
 		if (matrix)
-			connect(matrix, &Matrix::dataChanged, this, [this]() { retransform(); });
+			connect(matrix, &Matrix::dataChanged, this, [this]() {
+				retransform();
+			});
 
 		retransform();
 		Q_EMIT matrixChanged(matrix);

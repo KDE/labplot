@@ -9,9 +9,9 @@
 ***************************************************************************/
 
 #include "Axis3D.h"
+#include "backend/lib/XmlStreamReader.h"
 #include "backend/lib/commandtemplates.h"
 #include "backend/lib/macros.h"
-#include "backend/lib/XmlStreamReader.h"
 #include "backend/worksheet/plots/3d/Axis3DPrivate.h"
 
 #include <QXmlStreamWriter>
