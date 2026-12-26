@@ -2890,7 +2890,7 @@ void CartesianPlot::adjustPadding() {
 		if (a->orientation() == WorksheetElement::Orientation::Vertical) {
 			if (a->position() == Axis::Position::Left) {
 				// left-side vertical axis - check if it extends beyond the left edge of the data rect
-				double delta = d->dataRect.x() - a->graphicsItem()->boundingRect().x();
+				double delta = d->dataRect.x() - a->requiredLeft();
 				if (delta > horizontalPadding()) {
 					setUndoAware(false);
 					setSymmetricPadding(false);

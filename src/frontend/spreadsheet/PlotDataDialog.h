@@ -96,6 +96,8 @@ private:
 	void setAxesTitles(CartesianPlot*, const QString& yColumnName = QString()) const;
 	void adjustPadding(CartesianPlot*, const QString& yColumnName, bool firstColumn = false, bool lastColumn = false) const;
 
+	void adjustNewPlotsPadding(const Worksheet*, const QVector<CartesianPlot*>& existingPlots = {}) const;
+
 	void setAxesColumnLabels(CartesianPlot*, const Column*);
 
 	bool plotMatrixSource() { return m_matrix != nullptr; };

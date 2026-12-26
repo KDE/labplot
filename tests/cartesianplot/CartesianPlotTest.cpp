@@ -31,6 +31,8 @@
 #include "frontend/worksheet/WorksheetView.h"
 
 #include <QAction>
+#include <QRadioButton>
+#include <QTextDocument>
 
 // ##############################################################################
 // #####################  import of LabPlot projects ############################
@@ -2038,6 +2040,86 @@ void CartesianPlotTest::testPlotDataWithErrorColumns() {
 	QCOMPARE(errorBar->xPlusColumn(), colXErr);
 	QCOMPARE(errorBar->yErrorType(), ErrorBar::ErrorType::Symmetric);
 	QCOMPARE(errorBar->yPlusColumn(), colYErr);
+}
+
+/*!
+ * the left padding of new plots created in the dialog must provide enough space for the labels and for the title of the vertical axis.
+ * It's determined once when creating the plot and not changed anymore when navigating in the plot.
+ */
+void CartesianPlotTest::testPlotDataPadding_data() {
+	QTest::addColumn<Plot::PlotType>("type");
+	QTest::addColumn<QString>("placement");
+
+	for (const auto& placement : {QStringLiteral("rbPlotPlacementNewWorksheet"), QStringLiteral("rbPlotPlacementNewWorksheets")}) {
+		QTest::addRow("line, %s", qPrintable(placement)) << Plot::PlotType::Line << placement;
+		QTest::addRow("histogram, %s", qPrintable(placement)) << Plot::PlotType::Histogram << placement;
+	}
+}
+
+void CartesianPlotTest::testPlotDataPadding() {
+	QFETCH(Plot::PlotType, type);
+	QFETCH(QString, placement);
+
+	Project project;
+	auto* spreadsheet = new Spreadsheet(QStringLiteral("Spreadsheet"));
+	project.addChild(spreadsheet);
+
+	// many rows to also get large values for the frequency in the histogram
+	const int rows = 60000;
+	spreadsheet->setColumnCount(2);
+	spreadsheet->setRowCount(rows);
+	QVector<double> x(rows), y(rows);
+	for (int i = 0; i < rows; ++i) {
+		x[i] = i;
+		y[i] = i < 100 ? i * 3500. : 0.;
+	}
+	auto* colX = spreadsheet->column(0);
+	colX->setPlotDesignation(AbstractColumn::PlotDesignation::X);
+	colX->replaceValues(0, x);
+	auto* colY = spreadsheet->column(1);
+	colY->setName(QStringLiteral("revenue"));
+	colY->setPlotDesignation(AbstractColumn::PlotDesignation::Y);
+	colY->replaceValues(0, y);
+
+	PlotDataDialog dlg(spreadsheet, type);
+	dlg.setSelectedColumns(type == Plot::PlotType::Histogram ? QVector<Column*>{colY} : QVector<Column*>{colX, colY});
+	auto* button = dlg.findChild<QRadioButton*>(placement);
+	QVERIFY(button);
+	button->setChecked(true);
+	dlg.plot();
+
+	const auto& worksheets = project.children<Worksheet>(AbstractAspect::ChildIndexFlag::Recursive);
+	QCOMPARE(worksheets.size(), 1);
+	auto* plot = worksheets.first()->child<CartesianPlot>(0);
+	QVERIFY(plot);
+	auto* axis = plot->verticalAxis();
+	QVERIFY(axis);
+	QVERIFY(!axis->title()->text().text.isEmpty());
+
+	// labels and title are inside of the plot
+	const double padding = plot->horizontalPadding();
+	const double plotLeft = plot->dataRect().left() - padding;
+	QVERIFY(axis->graphicsItem()->boundingRect().left() >= plotLeft - 1.e-6);
+
+	// the title doesn't overlap with the labels
+	const auto* title = axis->title()->graphicsItem();
+	const double titleRight = title->mapRectToParent(title->boundingRect()).right();
+	QTextDocument doc;
+	doc.setDefaultFont(axis->labelsFont());
+	doc.setDocumentMargin(0);
+	double labelsWidth = 0.;
+	for (const auto& label : axis->tickLabelStrings()) {
+		doc.setHtml(label);
+		labelsWidth = std::max(labelsWidth, doc.idealWidth());
+	}
+	QVERIFY(labelsWidth > 0.);
+	const double labelsLeft = plot->dataRect().left() - axis->labelsOffset() - labelsWidth;
+	QVERIFY2(titleRight <= labelsLeft, qPrintable(QStringLiteral("title: %1, labels: %2").arg(titleRight).arg(labelsLeft)));
+
+	// not changed when zooming
+	for (int i = 0; i < 20; ++i)
+		plot->zoomOut();
+	QCOMPARE(plot->horizontalPadding(), padding);
 }
 
 void CartesianPlotTest::testPlotDataWithAsymmetricErrors() {

@@ -3353,6 +3353,34 @@ void AxisTest::autoTicksLabelsOverlap() {
 }
 
 /*!
+ * the spacing of the ticks must not jump when the range is moved without changing its length
+ */
+void AxisTest::autoTicksMoveRange() {
+	CREATE_PLOT_WITH_AXES
+	Q_UNUSED(yAxis)
+	const auto* d = xAxis->d_func();
+
+	int reduced = 0;
+	for (double length = 1.; length < 1.e10; length *= 1.31) {
+		double spacing = 0.;
+		for (int i = 0; i <= 40; ++i) {
+			const double start = -length * (0.4 + 0.3 * i / 40.); // 0 is always visible
+			p->setXRange(0, Range<double>(start, start + length));
+			const auto& values = d->tickLabelValues;
+			QVERIFY(values.size() > 1);
+			const double newSpacing = values.at(1) - values.at(0);
+			if (i == 0)
+				spacing = newSpacing;
+			const auto message = QStringLiteral("length: %1, start: %2, spacing: %3 -> %4").arg(length).arg(start).arg(spacing).arg(newSpacing);
+			QVERIFY2(std::abs(newSpacing - spacing) < 1.e-6 * spacing, qPrintable(message));
+		}
+		if (length / spacing < 4.)
+			reduced++;
+	}
+	QVERIFY(reduced > 0);
+}
+
+/*!
  * wide labels overlap on a horizontal axis but not on a vertical one, and vice versa if they are rotated by 90 degrees
  */
 void AxisTest::autoTicksLabelsOverlapOrientation() {

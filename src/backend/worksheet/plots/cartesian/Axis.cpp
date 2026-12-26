@@ -641,6 +641,20 @@ void AxisPrivate::connectHeatmap() {
 	retransformRange();
 }
 
+/*!
+	returns the left edge of the axis if there was enough space for the labels and for the title next to them.
+	This is the left edge of the bounding rect unless the title was moved because of the missing space in the plot.
+ */
+double Axis::requiredLeft() const {
+	Q_D(const Axis);
+	const double left = d->boundingRect().left();
+	if (d->titleShift <= 0.)
+		return left;
+
+	const auto* item = d->title->graphicsItem();
+	return std::min(left, item->mapRectToParent(item->boundingRect()).left() - d->titleShift);
+}
+
 int Axis::maxNumberMajorTicksCustomColumn() {
 	return _maxNumberMajorTicksCustomColumn;
 }
@@ -1949,8 +1963,10 @@ void AxisPrivate::retransformTicks() {
 
 	// The texts for custom labels are assigned to the ticks by index, the number of ticks must not be changed for them.
 	if (majorTicksAutoNumber && majorTicksType == Axis::TicksType::TotalNumber && labelsTextType == Axis::LabelsTextType::PositionValues) {
-		while (tickLabelsOverlap() && spacing != 0. && std::isfinite(spacing)) {
-			double newSpacing = nextTicksSpacing(spacing);
+		// largest spacing with at least two ticks in the range, independent of where the range starts
+		const double maxSpacing = q->scale() == RangeT::Scale::Linear ? range.length() / 2. : INFINITY;
+		while (tickLabelsOverlap(spacing) && spacing != 0. && std::isfinite(spacing)) {
+			double newSpacing = nextTicksSpacing(spacing, maxSpacing);
 			calculateTicks(newSpacing);
 			if (majorTickPoints.size() < 2) { // at least two ticks are required to be able to read the scale
 				calculateTicks(spacing);
@@ -1966,11 +1982,15 @@ void AxisPrivate::retransformTicks() {
 
 /*!
 	returns the next larger spacing in the sequence 1, 2, 5, 10, ... used in \c calculateAutoParameters().
+	If the steps from 2 to 5 and from 5 to 10 exceed \c maxSpacing, the smaller steps to 4 and 8 are used if they don't.
  */
-double AxisPrivate::nextTicksSpacing(double spacing) {
+double AxisPrivate::nextTicksSpacing(double spacing, double maxSpacing) {
 	const double base = std::pow(10., std::floor(std::log10(std::abs(spacing)) + 1.e-9));
-	const double factor = std::round(std::abs(spacing) / base);
-	return std::copysign((factor < 2. ? 2. : (factor < 5. ? 5. : 10.)) * base, spacing);
+	const int factor = qRound(std::abs(spacing) / base);
+	double newSpacing = (factor < 2 ? 2. : (factor < 5 ? 5. : 10.)) * base;
+	if ((factor == 2 || factor == 5) && newSpacing > maxSpacing && 0.8 * newSpacing <= maxSpacing)
+		newSpacing *= 0.8;
+	return std::copysign(newSpacing, spacing);
 }
 
 /*!
@@ -2478,18 +2498,7 @@ void AxisPrivate::retransformTickLabelStrings() {
 	// and back to decimal when the numbers get smaller after the auto-switch
 	DEBUG(Q_FUNC_INFO << ", format = " << ENUM_TO_STRING(Axis, LabelsFormat, labelsFormat))
 	if (labelsFormatAuto && labelsFormat != Axis::LabelsFormat::AngleDMS && labelsFormat != Axis::LabelsFormat::MultipliesPi) {
-		bool largeValue = false;
-		for (auto value : tickLabelValues) {
-			// switch to Scientific for large and small values if at least one is
-			if (std::abs(value) > 1.e4 || (std::abs(value) > 1.e-16 && std::abs(value) < 1e-4)) {
-				largeValue = true;
-				break;
-			}
-		}
-		if (largeValue)
-			labelsFormat = Axis::LabelsFormat::Scientific;
-		else
-			labelsFormat = Axis::LabelsFormat::Decimal;
+		labelsFormat = autoLabelsFormat();
 		Q_EMIT q->labelsFormatChanged(labelsFormat);
 	}
 
@@ -2511,6 +2520,28 @@ void AxisPrivate::retransformTickLabelStrings() {
 		DEBUG(Q_FUNC_INFO << ", auto labels precision = " << labelsPrecision)
 	}
 
+	createTickLabelStrings();
+
+	// recalculate the position of the tick labels
+	retransformTickLabelPositions();
+}
+
+/*!
+	returns the format for the current tick label values if it is determined automatically:
+	Scientific if there is at least one large or small value, Decimal otherwise.
+ */
+Axis::LabelsFormat AxisPrivate::autoLabelsFormat() const {
+	for (const auto value : tickLabelValues) {
+		if (std::abs(value) > 1.e4 || (std::abs(value) > 1.e-16 && std::abs(value) < 1e-4))
+			return Axis::LabelsFormat::Scientific;
+	}
+	return Axis::LabelsFormat::Decimal;
+}
+
+/*!
+	creates the strings for the current tick label values using the current format and precision
+ */
+void AxisPrivate::createTickLabelStrings() {
 	// category of format
 	bool numeric = false, datetime = false, text = false;
 	if (majorTicksType == Axis::TicksType::CustomColumnLabels)
@@ -2724,9 +2755,6 @@ void AxisPrivate::retransformTickLabelStrings() {
 	}
 
 	QDEBUG(Q_FUNC_INFO << ", strings = " << tickLabelStrings)
-
-	// recalculate the position of the tick labels
-	retransformTickLabelPositions();
 }
 
 /*!
@@ -2950,9 +2978,59 @@ int AxisPrivate::lowerLabelsPrecision(const int precision, const Axis::LabelsFor
 }
 
 /*!
-	returns \c true if neighboring tick labels overlap or are too close to each other.
+	returns the labels for all ticks with the distance \c spacing which can become visible when the range is moved a bit.
+	The range is extended to multiples of 10 * \c spacing, so the labels cover all digits and with this the largest precision required for this spacing.
+	Values with more digits than required for the length of the range (or for the range itself, if it is far away from zero) are not considered.
  */
-bool AxisPrivate::tickLabelsOverlap() const {
+QVector<QString> AxisPrivate::possibleTickLabelStrings(double spacing) {
+	spacing = std::abs(spacing);
+	const double block = 10. * spacing;
+	const double first = std::floor(std::min(range.start(), range.end()) / block) * 10.;
+	const double last = std::ceil(std::max(range.start(), range.end()) / block) * 10.;
+	if (!(last - first <= maxNumberMajorTicks)) // also for nan
+		return {};
+
+	const auto upperPowerOf10 = [](double value) {
+		return std::pow(10., std::ceil(std::log10(value) - 1.e-9));
+	};
+	double limit = upperPowerOf10(std::abs(scalingFactor * range.length()));
+	const double maxValue = std::max(std::abs(scalingFactor * range.start() + zeroOffset), std::abs(scalingFactor * range.end() + zeroOffset));
+	if (maxValue > limit)
+		limit = upperPowerOf10(maxValue);
+
+	QVector<double> values;
+	for (int i = 0; i <= static_cast<int>(last - first); ++i) {
+		const double value = scalingFactor * ((first + i) * spacing) + zeroOffset;
+		if (std::abs(value) < limit * (1. - 1.e-9))
+			values << value;
+	}
+	if (values.size() < 2)
+		return {};
+
+	// create the strings for these values, the current labels must not be changed
+	const auto currentStrings = tickLabelStrings;
+	const auto currentPrecision = labelsPrecision;
+	const auto currentFormat = labelsFormat;
+	tickLabelValues.swap(values);
+	if (labelsFormatAuto && labelsFormat != Axis::LabelsFormat::AngleDMS && labelsFormat != Axis::LabelsFormat::MultipliesPi)
+		labelsFormat = autoLabelsFormat();
+	if (labelsAutoPrecision && labelsFormat != Axis::LabelsFormat::AngleDMS)
+		labelsPrecision = upperLabelsPrecision(0, labelsFormat);
+	createTickLabelStrings();
+	const auto strings = tickLabelStrings;
+	tickLabelValues.swap(values);
+	labelsPrecision = currentPrecision;
+	labelsFormat = currentFormat;
+	tickLabelStrings = currentStrings;
+	return strings;
+}
+
+/*!
+	returns \c true if neighboring tick labels overlap or are too close to each other for the automatically determined \c spacing.
+	For linear scales not only the visible labels are checked. Otherwise the number of ticks would jump when the range
+	is moved, depending on whether a wide label is currently visible or not.
+ */
+bool AxisPrivate::tickLabelsOverlap(double spacing) {
 	if (majorTicksDirection == Axis::noTicks || labelsPosition == Axis::LabelsPosition::NoLabels)
 		return false;
 
@@ -2960,6 +3038,24 @@ bool AxisPrivate::tickLabelsOverlap() const {
 	if (count < 2 || majorTickPoints.first() == majorTickPoints.last()) // nothing to compare or no space for the axis at all
 		return false;
 
+	// use the actual distances of the ticks, they don't need to start and to end at the ends of the axis
+	QVector<double> distances;
+	for (qsizetype i = 1; i < count; ++i)
+		distances << QLineF(majorTickPoints.at(i - 1), majorTickPoints.at(i)).length();
+	if (tickLabelsOverlap(tickLabelStrings, distances))
+		return true;
+
+	if (q->scale() != RangeT::Scale::Linear || !q->isNumeric())
+		return false;
+
+	const auto strings = possibleTickLabelStrings(spacing);
+	return tickLabelsOverlap(strings, QVector<double>(strings.size(), distances.first()));
+}
+
+/*!
+	returns \c true if neighboring labels in \c strings overlap, \c distances contains the distances between them.
+ */
+bool AxisPrivate::tickLabelsOverlap(const QVector<QString>& strings, const QVector<double>& distances) const {
 	// Neighboring labels are parallel to each other. They don't overlap if they are separated either in the direction of the text (label width)
 	// or perpendicular to it (label height). Project the direction of the axis onto these two directions.
 	const double angle = qDegreesToRadians(labelsRotationAngle);
@@ -2977,23 +3073,22 @@ bool AxisPrivate::tickLabelsOverlap() const {
 	const double gap = QFontMetricsF(labelsFont).horizontalAdvance(QLatin1Char(' '));
 	const bool centered = std::abs(heightDirection) < 1.e-6; // text parallel to the axis, only the half of each label is between the ticks
 	QSizeF previousSize;
-	QPointF previousPoint;
-	for (qsizetype i = 0; i < count; ++i) {
-		if (tickLabelStrings.at(i).isEmpty())
+	double distance = 0.; // to the previous non-empty label
+	for (qsizetype i = 0; i <= distances.size() && i < strings.size(); ++i) {
+		if (i > 0)
+			distance += distances.at(i - 1);
+		if (strings.at(i).isEmpty())
 			continue;
 
-		td.setHtml(tickLabelStrings.at(i));
+		td.setHtml(strings.at(i));
 		const QSizeF size(td.idealWidth(), td.size().height());
-		const auto& point = majorTickPoints.at(i);
 		if (!previousSize.isEmpty()) {
-			// use the actual distance of the ticks, they don't need to start and to end at the ends of the axis
-			const double distance = QLineF(previousPoint, point).length();
 			const double width = centered ? (previousSize.width() + size.width()) / 2. : std::max(previousSize.width(), size.width());
 			if (distance * textDirection < width + gap && distance * heightDirection < std::max(previousSize.height(), size.height()))
 				return true;
 		}
 		previousSize = size;
-		previousPoint = point;
+		distance = 0.;
 	}
 	return false;
 }
@@ -3401,6 +3496,7 @@ void AxisPrivate::recalcShapeAndBoundingRect() {
 	if (hasMajorTicks || hasMinorTicks || !tickLabelsPath.isEmpty())
 		tmpPath.addRect(axisRect);
 	// add title label, if available
+	titleShift = 0.;
 	QTextDocument doc; // text may be Html, so check if plain text is empty
 	// DEBUG(Q_FUNC_INFO << ", AXIS TITLE = " << title->text().text.toStdString())
 	doc.setHtml(title->text().text);
@@ -3447,7 +3543,9 @@ void AxisPrivate::recalcShapeAndBoundingRect() {
 						// the offset set by the user or because of the missing padding, keep it there.
 						const double plotLeft = plot()->dataRect().left() - plot()->horizontalPadding();
 						const double minOffsetX = plotLeft + titleRect.height() * title->scale() / 2. - rect.topLeft().x();
-						offsetX = std::max(offsetX - tickLabelsPath.boundingRect().width(), std::min(offsetX, minOffsetX));
+						const double requiredOffsetX = offsetX - tickLabelsPath.boundingRect().width();
+						offsetX = std::max(requiredOffsetX, std::min(offsetX, minOffsetX));
+						titleShift = offsetX - requiredOffsetX;
 					}
 					title->setPositionScene(QPointF(rect.topLeft().x() + offsetX, (rect.topLeft().y() + rect.bottomLeft().y()) / 2. - titleOffsetY));
 				}

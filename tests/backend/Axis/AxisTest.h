@@ -85,6 +85,7 @@ private Q_SLOTS:
 	void scaleOffsetText();
 
 	void autoTicksLabelsOverlap();
+	void autoTicksMoveRange();
 	void autoTicksLabelsOverlapOrientation();
 	void titlePlotEdge();
 };

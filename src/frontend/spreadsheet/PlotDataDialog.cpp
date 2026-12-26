@@ -475,6 +475,7 @@ void PlotDataDialog::plotMatrix() {
 	} else if (ui->rbPlotPlacementExistingWorksheet->isChecked()) {
 		// add curves to a new plot in an existing worksheet
 		auto* worksheet = static_cast<Worksheet*>(cbExistingWorksheets->currentAspect());
+		const auto& existingPlots = worksheet->children<CartesianPlot>();
 		worksheet->beginMacro(i18n("Worksheet - %1", m_parentAspect->name()));
 
 		auto* plot = new CartesianPlot(i18n("Plot Area - %1", m_parentAspect->name()));
@@ -483,6 +484,7 @@ void PlotDataDialog::plotMatrix() {
 		add_plot(plot);
 		setAxesTitles(plot);
 
+		adjustNewPlotsPadding(worksheet, existingPlots);
 		worksheet->endMacro();
 	} else if (ui->rbPlotPlacementNewWorksheet->isChecked()) { // add curves to a new plot in a new worksheet
 		// determine the parent folder first where the worksheet will be added as a child
@@ -496,6 +498,7 @@ void PlotDataDialog::plotMatrix() {
 		worksheet->addChild(plot);
 		add_plot(plot);
 		setAxesTitles(plot);
+		adjustNewPlotsPadding(worksheet);
 
 		parent->endMacro();
 	} else if (ui->rbPlotPlacementNewWorksheets->isChecked()) { // add curves to a new plot in a new worksheet for each of them
@@ -527,6 +530,7 @@ void PlotDataDialog::plotSpreadsheet() {
 	} else if (ui->rbPlotPlacementExistingWorksheet->isChecked()) {
 		// add curves to a new plot in an existing worksheet
 		auto* worksheet = static_cast<Worksheet*>(cbExistingWorksheets->currentAspect());
+		const auto& existingPlots = worksheet->children<CartesianPlot>();
 		worksheet->beginMacro(i18n("Worksheet - %1", m_parentAspect->name()));
 
 		if (ui->rbCurvePlacementAllInOnePlotArea->isChecked()) {
@@ -543,6 +547,7 @@ void PlotDataDialog::plotSpreadsheet() {
 			// one plot per curve
 			addCurvesToPlots(worksheet);
 		}
+		adjustNewPlotsPadding(worksheet, existingPlots);
 		worksheet->endMacro();
 	} else if (ui->rbPlotPlacementNewWorksheet->isChecked()) { // add curves to a new plot in a new worksheet
 		// determine the parent folder first where the worksheet will be added as a child
@@ -573,6 +578,7 @@ void PlotDataDialog::plotSpreadsheet() {
 		// paddings, the font size of axis ticks and title labels, etc. Also, this logic should be applied maybe if
 		// we add plots to an already created worksheet.
 		adjustWorksheetSize(worksheet);
+		adjustNewPlotsPadding(worksheet);
 
 		parent->endMacro();
 	} else if (ui->rbPlotPlacementNewWorksheets->isChecked()) { // add curves to a new plot in a new worksheet for each of them
@@ -861,6 +867,7 @@ void PlotDataDialog::addCurvesToWorksheets(AbstractAspect* parent) {
 			plot->scaleAuto(-1, -1);
 			plot->retransform();
 			setAxesTitles(plot, name);
+			adjustNewPlotsPadding(worksheet);
 		}
 		break;
 	}
@@ -884,6 +891,7 @@ void PlotDataDialog::addCurvesToWorksheets(AbstractAspect* parent) {
 			addSingleSourceColumnPlot(column, plot);
 			plot->scaleAuto(-1, -1);
 			plot->retransform();
+			adjustNewPlotsPadding(worksheet);
 		}
 		break;
 	}
@@ -904,6 +912,7 @@ void PlotDataDialog::addCurvesToWorksheets(AbstractAspect* parent) {
 			plot->scaleAuto(-1, -1);
 			plot->retransform();
 			setAxesTitles(plot, name);
+			adjustNewPlotsPadding(worksheet);
 		}
 		break;
 	}
@@ -1432,6 +1441,18 @@ void PlotDataDialog::setAxesTitles(CartesianPlot* plot, const QString& name) con
 		// and are set when adding a new pareto chat in CartesianPlot::addPlot().
 		break;
 	}
+	}
+}
+
+/*!
+ * makes sure there is enough space for the labels and titles of the axes in the plots newly created in \c worksheet.
+ * This is done once after the plots were created with their final size, data and axis titles. \c existingPlots are not changed.
+ */
+void PlotDataDialog::adjustNewPlotsPadding(const Worksheet* worksheet, const QVector<CartesianPlot*>& existingPlots) const {
+	const auto& plots = worksheet->children<CartesianPlot>();
+	for (auto* plot : plots) {
+		if (!existingPlots.contains(plot))
+			plot->adjustPadding();
 	}
 }
 

@@ -231,6 +231,7 @@ protected:
 
 private:
 	Q_DECLARE_PRIVATE(Axis)
+	double requiredLeft() const;
 	void init(Orientation, bool loading = false);
 	void initActions();
 	void initMenus();
@@ -329,6 +330,7 @@ Q_SIGNALS:
 	void labelsSuffixChanged(QString);
 	void labelsOpacityChanged(qreal);
 
+	friend class CartesianPlot; // To be able to access requiredLeft()
 	friend class RetransformTest;
 	friend class AxisTest;
 	friend class AxisDock; // To be able to access range scale

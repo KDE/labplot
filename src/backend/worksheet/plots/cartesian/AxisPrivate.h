@@ -83,6 +83,8 @@ public:
 	qreal titleOffsetX{Worksheet::convertToSceneUnits(2, Worksheet::Unit::Point)}; // distance to the axis line
 	qreal titleOffsetY{Worksheet::convertToSceneUnits(2, Worksheet::Unit::Point)}; // distance to the axis line
 
+	qreal titleShift{0.}; //!< distance the title of a vertical axis was moved to the right to not be outside of the plot, s.a. Axis::requiredLeft()
+
 	// Ticks
 	Axis::TicksDirection majorTicksDirection{Axis::ticksOut}; //!< major ticks direction: inwards, outwards, both, or none
 	Axis::TicksType majorTicksType{
@@ -155,9 +157,13 @@ public:
 	QVector<QString> tickLabelStrings; //!< the actual text of the major tick labels
 
 private:
-	bool tickLabelsOverlap() const;
+	bool tickLabelsOverlap(double spacing);
+	bool tickLabelsOverlap(const QVector<QString>& strings, const QVector<double>& distances) const;
+	void createTickLabelStrings();
+	Axis::LabelsFormat autoLabelsFormat() const;
+	QVector<QString> possibleTickLabelStrings(double spacing);
 	bool calculateTicks(double& autoSpacing);
-	static double nextTicksSpacing(double spacing);
+	static double nextTicksSpacing(double spacing, double maxSpacing);
 	CartesianPlot* plot() const {
 		return m_plot; // convenience method
 	}

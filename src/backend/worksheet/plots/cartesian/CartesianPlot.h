@@ -278,6 +278,7 @@ private:
 	Q_DECLARE_PRIVATE(CartesianPlot)
 
 	friend CartesianPlotDock;
+	friend class PlotDataDialog; // To be able to adjust the padding of new plots
 	friend class AxisTest;
 	friend class CartesianPlotTest;
 	friend class MultiRangeTest;

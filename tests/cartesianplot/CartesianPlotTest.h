@@ -80,6 +80,8 @@ private Q_SLOTS:
 
 	// PlotDataDialog with error columns
 	void testPlotDataWithErrorColumns();
+	void testPlotDataPadding_data();
+	void testPlotDataPadding();
 	void testPlotDataWithAsymmetricErrors();
 	void testPlotDataWithMinusOnlyError();
 	void testPlotDataWithPrecedingMinusPlusErrors();
