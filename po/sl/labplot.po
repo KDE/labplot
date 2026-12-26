@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: labplot 2\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-25 00:57+0000\n"
-"PO-Revision-Date: 2026-12-21 11:50+0100\n"
+"PO-Revision-Date: 2026-12-25 09:16+0100\n"
 "Last-Translator: Matjaž Jeran <matjaz.jeran@amis.net>\n"
 "Language-Team: Slovenian <lugos-slo@lugos.si>\n"
 "Language: sl\n"
@@ -9567,34 +9567,29 @@ msgstr "Barva"
 
 #: src/backend/worksheet/plots/cartesian/Axis.cpp:573
 #: src/backend/worksheet/plots/cartesian/Axis.cpp:574
-#, fuzzy, kde-format
-#| msgid "%1: set axis range type"
+#, kde-format
 msgid "%1: set axis type"
-msgstr "%1: določite vrsto obsega osi"
+msgstr "%1: nastavi vrsto osi"
 
 #: src/backend/worksheet/plots/cartesian/Axis.cpp:585
-#, fuzzy, kde-format
-#| msgid "%1: set bin width"
+#, kde-format
 msgid "%1: set color bar width"
-msgstr "%1: nastavite širino spajanja"
+msgstr "%1: nastavi širino barvnega traku"
 
 #: src/backend/worksheet/plots/cartesian/Axis.cpp:592
-#, fuzzy, kde-format
-#| msgid "%1: set error bar filling"
+#, kde-format
 msgid "%1: set color bar length"
-msgstr "%1: nastavite polnilo vrstice napak"
+msgstr "%1: nastavi dolžino barvnega traku"
 
 #: src/backend/worksheet/plots/cartesian/Axis.cpp:599
-#, fuzzy, kde-format
-#| msgid "%1: set logical position"
+#, kde-format
 msgid "%1: set color bar position"
-msgstr "%1: določi logični položaj"
+msgstr "%1: nastavi pozicijo barvnega traku"
 
 #: src/backend/worksheet/plots/cartesian/Axis.cpp:606
-#, fuzzy, kde-format
-#| msgid "%1: set heatmap format"
+#, kde-format
 msgid "%1: set heatmap"
-msgstr "%1: določite obliko toplotnega grafa"
+msgstr "%1: nastavi toplotni graf"
 
 #: src/backend/worksheet/plots/cartesian/Axis.cpp:664
 #, kde-format
@@ -10057,16 +10052,14 @@ msgid "Vertical Axis"
 msgstr "Navpična os"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:456
-#, fuzzy, kde-format
-#| msgid "Horizontal Gradient"
+#, kde-format
 msgid "Horizontal Color Bar"
-msgstr "Vodoravni preliv"
+msgstr "Vodoravni barvni trak"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:457
-#, fuzzy, kde-format
-#| msgid "Vertical Gradient"
+#, kde-format
 msgid "Vertical Color Bar"
-msgstr "Navpični preliv"
+msgstr "Navpični barvni trak"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:459
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2450
@@ -10536,10 +10529,9 @@ msgid "%1: set border corner radius"
 msgstr "%1: nastavi polmer kota obrobe"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2028
-#, fuzzy, kde-format
-#| msgid "%1: add inset plot with data"
+#, kde-format
 msgid "%1: add heatmap with color bar"
-msgstr "%1: dodaj vstavljeni graf s podatki"
+msgstr "%1: dodaj toplotni graf z barvnim trakom"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2081
 #: src/frontend/dockwidgets/XYConvolutionCurveDock.cpp:327
@@ -10550,10 +10542,9 @@ msgstr "Konvolucija"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2171
 #: src/frontend/dockwidgets/AxisDock.cpp:255
-#, fuzzy, kde-format
-#| msgid "Color Map"
+#, kde-format
 msgid "Color Bar"
-msgstr "Barvna karta"
+msgstr "Barvni trak"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2197
 #, kde-format
@@ -10831,103 +10822,89 @@ msgid "%1: set error bar cap size"
 msgstr "%1: nastavi velikost konca vrstice z napakami"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:194
-#, fuzzy, kde-format
-#| msgid "%1: x-data source changed"
+#, kde-format
 msgid "%1: Datasource changed"
-msgstr "%1: vir x-podatkov je bil spremenjen"
+msgstr "%1: Vir podatkov je bil spremenjen"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:201
-#, fuzzy, kde-format
-#| msgid "%1: numeric format changed"
+#, kde-format
 msgid "%1: format changed"
-msgstr "%1: spremenjena številčna oblika"
+msgstr "%1: format se je spremenil"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:208
-#, fuzzy, kde-format
-#| msgid "%1: auto recalculate changed"
+#, kde-format
 msgid "%1: automatic limits changed"
-msgstr "%1: samodejni preračun spremenjen"
+msgstr "%1: samodejne omejitve so se spremenile"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:219
-#, fuzzy, kde-format
-#| msgid "%1: orientation changed"
+#, kde-format
 msgid "%1: format min changed"
-msgstr "%1: spremenjena orientacija"
+msgstr "%1: format minimuma se je spremenil"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:230
-#, fuzzy, kde-format
-#| msgid "%1: numeric format changed"
+#, kde-format
 msgid "%1: format max changed"
-msgstr "%1: spremenjena številčna oblika"
+msgstr "%1: format maksimuma se je spremenil"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:237
-#, fuzzy, kde-format
-#| msgid "%1: orientation changed"
+#, kde-format
 msgid "%1: format name changed"
-msgstr "%1: spremenjena orientacija"
+msgstr "%1: ime formata se je spremenilo"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:254
-#, fuzzy, kde-format
-#| msgid "%1: orientation changed"
+#, kde-format
 msgid "%1: format colors changed"
-msgstr "%1: spremenjena orientacija"
+msgstr "%1: format barv se je spremenil"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:261
-#, fuzzy, kde-format
-#| msgid "%1: border type changed"
+#, kde-format
 msgid "%1: drawEmpty changed"
-msgstr "%1: spremenjena vrsta obrobe"
+msgstr "%1: drawEmpty se je spremenil"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:340
-#, fuzzy, kde-format
-#| msgid "matrix"
+#, kde-format
 msgid "set matrix"
-msgstr "matrika"
+msgstr "nastavi matriko"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:353
-#, fuzzy, kde-format
-#| msgid "%1: jittering changed"
+#, kde-format
 msgid "%1: matrix changed"
-msgstr "%1: stresanje spremenjeno"
+msgstr "%1: matrika se je spremenila"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:361
-#, fuzzy, kde-format
-#| msgid "%1: set matrix coordinates"
+#, kde-format
 msgid "%1: Set matrix number bins"
-msgstr "%1: določite koordinate matrike"
+msgstr "%1: Nastavi število razredov matrike"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:368
 #, kde-format
 msgid "%1: Set number bins equal"
-msgstr ""
+msgstr "%1: Nastavi število razredov na enako vrednost"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:375
-#, fuzzy, kde-format
-#| msgid "%1: numeric format changed"
+#, kde-format
 msgid "%1: number bins for x changed"
-msgstr "%1: spremenjena številčna oblika"
+msgstr "%1: število razredov za x je spremenjeno"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:382
-#, fuzzy, kde-format
-#| msgid "%1: numeric format changed"
+#, kde-format
 msgid "%1: number bins for y changed"
-msgstr "%1: spremenjena številčna oblika"
+msgstr "%1: število razredov za y je spremenjeno"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:389
-#, fuzzy, kde-format
-#| msgid "%1: jittering changed"
+#, kde-format
 msgid "%1: center bins changed"
-msgstr "%1: stresanje spremenjeno"
+msgstr "%1: sredine razredov so spremenjene"
 
 #: src/backend/worksheet/plots/cartesian/Histogram.cpp:168
 #, kde-format
 msgid "bin positions"
-msgstr "pozicije intervalov"
+msgstr "pozicije razredov"
 
 #: src/backend/worksheet/plots/cartesian/Histogram.cpp:174
 #, kde-format
 msgid "bin values"
-msgstr "vrednosti intervala"
+msgstr "vrednosti razredov"
 
 #: src/backend/worksheet/plots/cartesian/Histogram.cpp:191
 #, kde-format
@@ -15208,10 +15185,9 @@ msgid "Data regions"
 msgstr "Območja podatkov"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:254
-#, fuzzy, kde-format
-#| msgid "Normalize"
+#, kde-format
 msgid "Normal"
-msgstr "Normaliziraj"
+msgstr "Normalno"
 
 #. i18n("Center") ); // must not updated
 #: src/frontend/dockwidgets/AxisDock.cpp:258
@@ -15315,10 +15291,9 @@ msgstr " cm"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:263
 #: src/frontend/dockwidgets/AxisDock.cpp:624
-#, fuzzy, kde-format
-#| msgid "in"
+#, kde-format
 msgid " in"
-msgstr "v"
+msgstr " v"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:266
 #, kde-format
@@ -15326,6 +15301,8 @@ msgid ""
 "Horizontal distance from the left edge of the plot area to the left edge of "
 "the color bar."
 msgstr ""
+"Vodoravna razdalja od levega roba območja izrisa do levega roba barvnega "
+"traku."
 
 #: src/frontend/dockwidgets/AxisDock.cpp:267
 #, kde-format
@@ -15333,6 +15310,8 @@ msgid ""
 "Vertical distance upwards from the bottom edge of the plot area to the "
 "bottom edge of the color bar."
 msgstr ""
+"Navpična razdalja navzgor od spodnjega roba območja izrisa do spodnjega roba "
+"barvnega traku."
 
 #: src/frontend/dockwidgets/AxisDock.cpp:272
 #, kde-format
@@ -15636,18 +15615,20 @@ msgstr "Stolpec z vrednostmi, ki naj se uporabijo kot položaji manjših črtic.
 #: src/frontend/dockwidgets/AxisDock.cpp:670
 #, kde-format
 msgid "Inside"
-msgstr ""
+msgstr "Znotraj"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:671
 #, kde-format
 msgid "Outside"
-msgstr ""
+msgstr "Zunaj"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:707
 #, kde-format
 msgid ""
 "The length follows the plot area. Select Custom position to set it manually."
 msgstr ""
+"Dolžina sledi območju izrisa. Izberite Položaj po meri, če jo želite "
+"določiti ročno."
 
 #: src/frontend/dockwidgets/AxisDock.cpp:776
 #, kde-format
@@ -15655,6 +15636,8 @@ msgid ""
 "Auto and Auto Data use the heatmap color limits. Custom allows entering a "
 "range manually."
 msgstr ""
+"Možnosti »Auto« in »Auto Data« uporabljata barvne meje toplotnega "
+"zemljevida. Možnost »Po meri« omogoča ročni vnos razpona."
 
 #: src/frontend/dockwidgets/AxisDock.cpp:777
 #, kde-format
@@ -15662,45 +15645,43 @@ msgid ""
 "Auto uses the plot range. Auto Data uses the plotted data range. Custom "
 "allows entering a range manually."
 msgstr ""
+"\"Auto\" uporabi obseg grafa. \"Auto Data\" uporabijo obseg narisanih "
+"podatkov. Po meri omogoča ročni vnos obsega."
 
 #: src/frontend/dockwidgets/AxisDock.cpp:787
-#, fuzzy, kde-format
-#| msgid "%1: set axis range type"
+#, kde-format
 msgid "Set axis type"
-msgstr "%1: določite vrsto obsega osi"
+msgstr "Nastavi vrsto osi"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:805
 #, kde-format
 msgid "Set color bar heatmap"
-msgstr ""
+msgstr "Nastavi toplotni zemljevid z barvnim trakom"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:863
 #, kde-format
 msgid "%1: set axis color"
-msgstr "%1: nastavite barvo osi"
+msgstr "%1: nastavi barvo osi"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:865
 #, kde-format
 msgid "%1 axes: set color"
-msgstr "%1: osi: nastavite barvo"
+msgstr "%1: osi: nastavi barvo"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:919
-#, fuzzy, kde-format
-#| msgid "%1: set axis position"
+#, kde-format
 msgid "Set axis position"
-msgstr "%1: določi položaj osi"
+msgstr "Nastavi položaj osi"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:928
-#, fuzzy, kde-format
-#| msgid "%1: set logical position"
+#, kde-format
 msgid "Set color bar position"
-msgstr "%1: določi logični položaj"
+msgstr "Nastavi položaj barvnega traku"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:946
-#, fuzzy, kde-format
-#| msgid "%1: set error bar size"
+#, kde-format
 msgid "Set color bar size"
-msgstr "%1: nastavite velikost vrstice napak"
+msgstr "Nastavi velikost barvnega traku"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:1864
 #, kde-format
@@ -16485,18 +16466,17 @@ msgstr "%1 točk po meri: predloga »%2« naložena"
 #: src/frontend/dockwidgets/HeatmapDock.cpp:90
 #, kde-format
 msgid "Use the row/column count as number bins"
-msgstr ""
+msgstr "Uporabite število vrstic/stolpcev kot število razredov"
 
 #: src/frontend/dockwidgets/HeatmapDock.cpp:93
 #, kde-format
 msgid "Use equal number bins for x and y"
-msgstr ""
+msgstr "Uporabi enako število razredov za x in y"
 
 #: src/frontend/dockwidgets/HeatmapDock.cpp:474
-#, fuzzy, kde-format
-#| msgid "%1 bar plots: template \"%2\" loaded"
+#, kde-format
 msgid "%1 heatmap plots: template \"%2\" loaded"
-msgstr "%1 stolpični grafi: naložena predloga \"%2\""
+msgstr "%1 izrisov toplotnih zemljevidov : predloga \"%2\" je naložena"
 
 #: src/frontend/dockwidgets/HistogramDock.cpp:245
 #, kde-format
@@ -18116,12 +18096,10 @@ msgid "Properties: Auto-/Cross-Correlation"
 msgstr "Lastnosti: Samodejna/navzkrižna korelacija"
 
 #: src/frontend/GuiObserver.cpp:367
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Properties: Image"
+#, kde-format
 msgctxt "@title:window"
 msgid "Properties: Heatmap"
-msgstr "Lastnosti: Slika"
+msgstr "Lastnosti: Toplotni grafikon"
 
 #: src/frontend/GuiObserver.cpp:372
 #, kde-format
@@ -19194,10 +19172,9 @@ msgid "&Go to Cell..."
 msgstr "Pojdi v celico ..."
 
 #: src/frontend/matrix/MatrixView.cpp:143
-#, fuzzy, kde-format
-#| msgid "Plot data"
+#, kde-format
 msgid "Plot Heatmap"
-msgstr "Izriši podatke"
+msgstr "Izriši toplotni grafikon"
 
 #: src/frontend/matrix/MatrixView.cpp:145
 #, kde-format
@@ -20799,10 +20776,9 @@ msgstr "Izriši"
 #. i18n: ectx: property (text), widget (QLabel, lMatrix)
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:233
 #: src/frontend/ui/dockwidgets/heatmapdock.ui:234
-#, fuzzy, kde-format
-#| msgid "Matrix"
+#, kde-format
 msgid "Matrix:"
-msgstr "Matrika"
+msgstr "Matrika:"
 
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:332
 #, kde-format
@@ -24106,10 +24082,9 @@ msgstr "Višina:"
 
 #. i18n: ectx: property (text), widget (QLabel, lHeatmap)
 #: src/frontend/ui/dockwidgets/axisdock.ui:104
-#, fuzzy, kde-format
-#| msgid "Heatmap"
+#, kde-format
 msgid "Heatmap:"
-msgstr "Toplotni graf"
+msgstr "Toplotni grafikon:"
 
 #. i18n: ectx: property (text), widget (QLabel, lStartDateTime)
 #. i18n: ectx: property (text), widget (QLabel, lStart)
@@ -25311,73 +25286,63 @@ msgstr "Velikost konic:"
 
 #. i18n: ectx: property (text), widget (QLabel, lEqualNumberBins)
 #: src/frontend/ui/dockwidgets/heatmapdock.ui:27
-#, fuzzy, kde-format
-#| msgid "Number Options:"
+#, kde-format
 msgid "Equal Number Bins"
-msgstr "Možnosti števil:"
+msgstr "Enako število razredov"
 
 #. i18n: ectx: property (text), widget (QLabel, lSourceNumberBins)
 #: src/frontend/ui/dockwidgets/heatmapdock.ui:48
-#, fuzzy, kde-format
-#| msgid "Row Numbers"
+#, kde-format
 msgid "Source Number Bins"
-msgstr "Številke vrstic"
+msgstr "Število razredov vira"
 
 #. i18n: ectx: property (text), widget (QLabel, lxNumberBins)
 #: src/frontend/ui/dockwidgets/heatmapdock.ui:55
-#, fuzzy, kde-format
-#| msgid "Number Options:"
+#, kde-format
 msgid "Number Bins X"
-msgstr "Možnosti števil:"
+msgstr "Število razredov X"
 
 #. i18n: ectx: property (text), widget (QLabel, label)
 #: src/frontend/ui/dockwidgets/heatmapdock.ui:69
-#, fuzzy, kde-format
-#| msgid "in"
+#, kde-format
 msgid "Min"
-msgstr "v"
+msgstr "Min"
 
 #. i18n: ectx: property (text), widget (QLabel, lYColumn)
 #: src/frontend/ui/dockwidgets/heatmapdock.ui:118
-#, fuzzy, kde-format
-#| msgid "Column:"
+#, kde-format
 msgid "Y Column:"
-msgstr "Stolpec:"
+msgstr "Stolpec Y:"
 
 #. i18n: ectx: property (text), widget (QLabel, lyNumberBins)
 #: src/frontend/ui/dockwidgets/heatmapdock.ui:139
-#, fuzzy, kde-format
-#| msgid "Number Options:"
+#, kde-format
 msgid "Number Bins Y"
-msgstr "Možnosti števil:"
+msgstr "Število razredov Y"
 
 #. i18n: ectx: property (text), widget (QLabel, label_2)
 #: src/frontend/ui/dockwidgets/heatmapdock.ui:175
-#, fuzzy, kde-format
-#| msgid "max"
+#, kde-format
 msgid "Max"
-msgstr "max"
+msgstr "Max"
 
 #. i18n: ectx: property (text), widget (QLabel, lDataSource)
 #: src/frontend/ui/dockwidgets/heatmapdock.ui:283
-#, fuzzy, kde-format
-#| msgid "Data Source"
+#, kde-format
 msgid "Data Source:"
-msgstr "Vir podatkov"
+msgstr "Vir podatkov:"
 
 #. i18n: ectx: property (text), widget (QLabel, lXColumn)
 #: src/frontend/ui/dockwidgets/heatmapdock.ui:290
-#, fuzzy, kde-format
-#| msgid "Column:"
+#, kde-format
 msgid "X Column:"
-msgstr "Stolpec:"
+msgstr "Stolpec X:"
 
 #. i18n: ectx: property (text), widget (QLabel, label_4)
 #: src/frontend/ui/dockwidgets/heatmapdock.ui:313
-#, fuzzy, kde-format
-#| msgid "Center Line"
+#, kde-format
 msgid "Center Bins"
-msgstr "Osrednja črta"
+msgstr "Sredina razredov"
 
 #. i18n: ectx: property (text), widget (QLabel, lMinimum)
 #. i18n: ectx: property (text), widget (QLabel, lMinDateTime)

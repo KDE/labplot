@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-25 00:57+0000\n"
-"PO-Revision-Date: 2026-12-21 11:33+0100\n"
+"PO-Revision-Date: 2026-12-25 23:21+0100\n"
 "Last-Translator: Freek de Kruijf <freekdekruijf@kde.nl>\n"
 "Language-Team: \n"
 "Language: nl\n"
@@ -22,7 +22,7 @@ msgstr ""
 #, kde-format
 msgid ""
 "Intended name \"%1\" was changed to \"%2\" in order to avoid name collision."
-msgstr "Bedoelde naam \"%1\" veranderd in \"%2\" omdat de naam al bestaat."
+msgstr "Bedoelde naam \"%1\" is veranderd in \"%2\" omdat de naam al bestaat."
 
 #: src/backend/core/AbstractAspect.cpp:254
 #, kde-format
@@ -340,13 +340,13 @@ msgstr "%1: cellen demaskeren"
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:2739
 #, kde-format
 msgid "%1: set heatmap format"
-msgstr "%1: stel formaat heatmap in"
+msgstr "%1: stel formaat hittekaart in"
 
 #: src/backend/core/abstractcolumncommands.cpp:327
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:2757
 #, kde-format
 msgid "%1: remove heatmap format"
-msgstr "%1: formaat heatmap verwijderen"
+msgstr "%1: formaat hittekaart verwijderen"
 
 #: src/backend/core/AbstractFilter.cpp:203
 #, kde-format
@@ -9557,34 +9557,29 @@ msgstr "Kleur"
 
 #: src/backend/worksheet/plots/cartesian/Axis.cpp:573
 #: src/backend/worksheet/plots/cartesian/Axis.cpp:574
-#, fuzzy, kde-format
-#| msgid "%1: set axis range type"
+#, kde-format
 msgid "%1: set axis type"
-msgstr "%1: bereiktype assen instellen"
+msgstr "%1: stel type as in"
 
 #: src/backend/worksheet/plots/cartesian/Axis.cpp:585
-#, fuzzy, kde-format
-#| msgid "%1: set bin width"
+#, kde-format
 msgid "%1: set color bar width"
-msgstr "%1: klassenbreedte instellen"
+msgstr "%1: kleurenbalkbreedte instellen"
 
 #: src/backend/worksheet/plots/cartesian/Axis.cpp:592
-#, fuzzy, kde-format
-#| msgid "%1: set error bar filling"
+#, kde-format
 msgid "%1: set color bar length"
-msgstr "%1: opvullen foutenbalk instellen"
+msgstr "%1: kleurenbalklengte instellen"
 
 #: src/backend/worksheet/plots/cartesian/Axis.cpp:599
-#, fuzzy, kde-format
-#| msgid "%1: set logical position"
+#, kde-format
 msgid "%1: set color bar position"
-msgstr "%1: logische positie instellen"
+msgstr "%1: kleurenbalkpositie instellen"
 
 #: src/backend/worksheet/plots/cartesian/Axis.cpp:606
-#, fuzzy, kde-format
-#| msgid "%1: set heatmap format"
+#, kde-format
 msgid "%1: set heatmap"
-msgstr "%1: stel formaat heatmap in"
+msgstr "%1: hittekaart instellen"
 
 #: src/backend/worksheet/plots/cartesian/Axis.cpp:664
 #, kde-format
@@ -10047,16 +10042,14 @@ msgid "Vertical Axis"
 msgstr "Verticale as"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:456
-#, fuzzy, kde-format
-#| msgid "Horizontal Gradient"
+#, kde-format
 msgid "Horizontal Color Bar"
-msgstr "Horizontale gradiënt"
+msgstr "Horizontale kleurbalk"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:457
-#, fuzzy, kde-format
-#| msgid "Vertical Gradient"
+#, kde-format
 msgid "Vertical Color Bar"
-msgstr "Verticale gradiënt"
+msgstr "Verticale kleurbalk"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:459
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2450
@@ -10303,7 +10296,7 @@ msgstr "Pareto-diagram"
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:544
 #, kde-format
 msgid "Heatmap"
-msgstr "Heatmap"
+msgstr "Hittekaart"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:710
 #, kde-format
@@ -10528,10 +10521,9 @@ msgid "%1: set border corner radius"
 msgstr "%1: hoekradius rand instellen"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2028
-#, fuzzy, kde-format
-#| msgid "%1: add inset plot with data"
+#, kde-format
 msgid "%1: add heatmap with color bar"
-msgstr "%1: voeg toe inzet plot met gegevens"
+msgstr "%1: voeg hittekaart toe met kleurenbalk"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2081
 #: src/frontend/dockwidgets/XYConvolutionCurveDock.cpp:327
@@ -10542,10 +10534,9 @@ msgstr "Convolutie"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2171
 #: src/frontend/dockwidgets/AxisDock.cpp:255
-#, fuzzy, kde-format
-#| msgid "Color Map"
+#, kde-format
 msgid "Color Bar"
-msgstr "Kleurkaart"
+msgstr "Kleurbalk"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2197
 #, kde-format
@@ -10823,64 +10814,54 @@ msgid "%1: set error bar cap size"
 msgstr "%1: grootte foutenbalk instellen"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:194
-#, fuzzy, kde-format
-#| msgid "%1: x-data source changed"
+#, kde-format
 msgid "%1: Datasource changed"
-msgstr "%1: x-gegevensbron gewijzigd"
+msgstr "%1: gegevensbron gewijzigd"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:201
-#, fuzzy, kde-format
-#| msgid "%1: numeric format changed"
+#, kde-format
 msgid "%1: format changed"
-msgstr "%1: numeriek formaat gewijzigd"
+msgstr "%1: formaat gewijzigd"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:208
-#, fuzzy, kde-format
-#| msgid "%1: auto recalculate changed"
+#, kde-format
 msgid "%1: automatic limits changed"
-msgstr "%1: automatisch herberekenen gewijzigd"
+msgstr "%1: automatische grenzen gewijzigd"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:219
-#, fuzzy, kde-format
-#| msgid "%1: orientation changed"
+#, kde-format
 msgid "%1: format min changed"
-msgstr "%1: oriëntatie gewijzigd"
+msgstr "%1: formaat-min gewijzigd"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:230
-#, fuzzy, kde-format
-#| msgid "%1: numeric format changed"
+#, kde-format
 msgid "%1: format max changed"
-msgstr "%1: numeriek formaat gewijzigd"
+msgstr "%1: formaat-max gewijzigd"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:237
-#, fuzzy, kde-format
-#| msgid "%1: orientation changed"
+#, kde-format
 msgid "%1: format name changed"
-msgstr "%1: oriëntatie gewijzigd"
+msgstr "%1: formaatnaam gewijzigd"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:254
-#, fuzzy, kde-format
-#| msgid "%1: filling color style changed"
+#, kde-format
 msgid "%1: format colors changed"
-msgstr "%1: kleurstijl opvullen gewijzigd"
+msgstr "%1: formaatkleuren gewijzigd"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:261
-#, fuzzy, kde-format
-#| msgid "%1: border type changed"
+#, kde-format
 msgid "%1: drawEmpty changed"
-msgstr "%1: randtype gewijzigd"
+msgstr "%1: drawEmpty gewijzigd"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:340
-#, fuzzy, kde-format
-#| msgid "matrix"
+#, kde-format
 msgid "set matrix"
-msgstr "matrix"
+msgstr "matrix instellen"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:353
-#, fuzzy, kde-format
-#| msgid "%1: jittering changed"
+#, kde-format
 msgid "%1: matrix changed"
-msgstr "%1: jitter gewijzigd"
+msgstr "%1: matrix gewijzigd"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:361
 #, fuzzy, kde-format
@@ -10891,7 +10872,7 @@ msgstr "%1: matrixcoördinaten opgeven"
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:368
 #, kde-format
 msgid "%1: Set number bins equal"
-msgstr ""
+msgstr "%1: gelijk aantal bins instellen"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:375
 #, fuzzy, kde-format
@@ -10906,10 +10887,9 @@ msgid "%1: number bins for y changed"
 msgstr "%1: numeriek formaat gewijzigd"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:389
-#, fuzzy, kde-format
-#| msgid "%1: jittering changed"
+#, kde-format
 msgid "%1: center bins changed"
-msgstr "%1: jitter gewijzigd"
+msgstr "%1: centrale bins gewijzigd"
 
 #: src/backend/worksheet/plots/cartesian/Histogram.cpp:168
 #, kde-format
@@ -15207,10 +15187,9 @@ msgid "Data regions"
 msgstr "Data regio's"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:254
-#, fuzzy, kde-format
-#| msgid "Normalize"
+#, kde-format
 msgid "Normal"
-msgstr "Normaliseren"
+msgstr "Normaal"
 
 #. i18n("Center") ); // must not updated
 #: src/frontend/dockwidgets/AxisDock.cpp:258
@@ -15314,10 +15293,9 @@ msgstr " cm"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:263
 #: src/frontend/dockwidgets/AxisDock.cpp:624
-#, fuzzy, kde-format
-#| msgid "in"
+#, kde-format
 msgid " in"
-msgstr "in"
+msgstr " in"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:266
 #, kde-format
@@ -15325,6 +15303,8 @@ msgid ""
 "Horizontal distance from the left edge of the plot area to the left edge of "
 "the color bar."
 msgstr ""
+"Horizontale afstand van de linkerrand van het tekengebied tot de linkerrand "
+"van de kleurenbalk."
 
 #: src/frontend/dockwidgets/AxisDock.cpp:267
 #, kde-format
@@ -15332,6 +15312,8 @@ msgid ""
 "Vertical distance upwards from the bottom edge of the plot area to the "
 "bottom edge of the color bar."
 msgstr ""
+"Verticale afstand omhoog vanaf de onderrand van het plotgebied tot aan de "
+"onderrand van de kleurenbalk."
 
 #: src/frontend/dockwidgets/AxisDock.cpp:272
 #, kde-format
@@ -15646,18 +15628,20 @@ msgstr ""
 #: src/frontend/dockwidgets/AxisDock.cpp:670
 #, kde-format
 msgid "Inside"
-msgstr ""
+msgstr "Binnenin"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:671
 #, kde-format
 msgid "Outside"
-msgstr ""
+msgstr "Er buiten"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:707
 #, kde-format
 msgid ""
 "The length follows the plot area. Select Custom position to set it manually."
 msgstr ""
+"De lengte volgt het plotgebied. Selecteer Aangepaste positie om deze "
+"handmatig in te stellen."
 
 #: src/frontend/dockwidgets/AxisDock.cpp:776
 #, kde-format
@@ -15665,6 +15649,8 @@ msgid ""
 "Auto and Auto Data use the heatmap color limits. Custom allows entering a "
 "range manually."
 msgstr ""
+"Auto en Auto gegevens gebruiken de kleurgrenzen van de hittekaart. Bij "
+"Aangepast kunt u handmatig een bereik invoeren."
 
 #: src/frontend/dockwidgets/AxisDock.cpp:777
 #, kde-format
@@ -15672,6 +15658,9 @@ msgid ""
 "Auto uses the plot range. Auto Data uses the plotted data range. Custom "
 "allows entering a range manually."
 msgstr ""
+"Auto gebruikt het bereik van de grafiek. Auto gegevens gebruikt het bereik "
+"van de uitgezette gegevens. Met Aangepast kan handmatig een bereik worden "
+"ingevoerd."
 
 #: src/frontend/dockwidgets/AxisDock.cpp:787
 #, fuzzy, kde-format
@@ -15682,7 +15671,7 @@ msgstr "%1: bereiktype assen instellen"
 #: src/frontend/dockwidgets/AxisDock.cpp:805
 #, kde-format
 msgid "Set color bar heatmap"
-msgstr ""
+msgstr "Kleurenbalkhittekaart instellen"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:863
 #, kde-format
@@ -16512,12 +16501,12 @@ msgstr "%1 cartesische plots: sjabloon \"%2\" ingelezen"
 #: src/frontend/dockwidgets/HeatmapDock.cpp:90
 #, kde-format
 msgid "Use the row/column count as number bins"
-msgstr ""
+msgstr "Gebruik het aantal rijen/kolommen als aantal bins"
 
 #: src/frontend/dockwidgets/HeatmapDock.cpp:93
 #, kde-format
 msgid "Use equal number bins for x and y"
-msgstr ""
+msgstr "Gebruik een gelijk aantal bins voor x en y"
 
 #: src/frontend/dockwidgets/HeatmapDock.cpp:474
 #, fuzzy, kde-format

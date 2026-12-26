@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-25 00:57+0000\n"
-"PO-Revision-Date: 2026-12-21 07:47+0200\n"
+"PO-Revision-Date: 2026-12-25 07:48+0200\n"
 "Last-Translator: Alexander Yavorsky <kekcuha@gmail.com>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
 "Language: ru\n"
@@ -9688,34 +9688,29 @@ msgstr "Цвет"
 
 #: src/backend/worksheet/plots/cartesian/Axis.cpp:573
 #: src/backend/worksheet/plots/cartesian/Axis.cpp:574
-#, fuzzy, kde-format
-#| msgid "%1: set axis range type"
+#, kde-format
 msgid "%1: set axis type"
-msgstr "%1: задание типа интервала оси"
+msgstr "%1: задание типа оси"
 
 #: src/backend/worksheet/plots/cartesian/Axis.cpp:585
-#, fuzzy, kde-format
-#| msgid "%1: set bin width"
+#, kde-format
 msgid "%1: set color bar width"
-msgstr "%1: задание ширины интервала"
+msgstr "%1: задание ширины цветовой шкалы"
 
 #: src/backend/worksheet/plots/cartesian/Axis.cpp:592
-#, fuzzy, kde-format
-#| msgid "%1: set error bar filling"
+#, kde-format
 msgid "%1: set color bar length"
-msgstr "%1: задание заливки планки погрешности"
+msgstr "%1: задание длины цветовой шкалы"
 
 #: src/backend/worksheet/plots/cartesian/Axis.cpp:599
-#, fuzzy, kde-format
-#| msgid "%1: set logical position"
+#, kde-format
 msgid "%1: set color bar position"
-msgstr "%1: задание логической позиции"
+msgstr "%1: задание положения цветовой шкалы"
 
 #: src/backend/worksheet/plots/cartesian/Axis.cpp:606
-#, fuzzy, kde-format
-#| msgid "%1: set heatmap format"
+#, kde-format
 msgid "%1: set heatmap"
-msgstr "%1: задание формата тепловой карты"
+msgstr "%1: задание тепловой карты"
 
 #: src/backend/worksheet/plots/cartesian/Axis.cpp:664
 #, kde-format
@@ -10186,16 +10181,14 @@ msgid "Vertical Axis"
 msgstr "Вертикальная ось"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:456
-#, fuzzy, kde-format
-#| msgid "Horizontal Gradient"
+#, kde-format
 msgid "Horizontal Color Bar"
-msgstr "Горизонтальный градиент"
+msgstr "Горизонтальная цветовая шкала"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:457
-#, fuzzy, kde-format
-#| msgid "Vertical Gradient"
+#, kde-format
 msgid "Vertical Color Bar"
-msgstr "Вертикальный градиент"
+msgstr "Вертикальная цветовая шкала"
 
 # BUGME: please add ctxt --aspotashev
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:459
@@ -10672,10 +10665,9 @@ msgid "%1: set border corner radius"
 msgstr "%1: задание радиуса скругления угла границы"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2028
-#, fuzzy, kde-format
-#| msgid "%1: add inset plot with data"
+#, kde-format
 msgid "%1: add heatmap with color bar"
-msgstr "%1: добавление врезного графика с данными"
+msgstr "%1: добавление тепловой карты с цветовой шкалой"
 
 # BUGME: please add context --aspotashev
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2081
@@ -10687,10 +10679,9 @@ msgstr "Свёртка"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2171
 #: src/frontend/dockwidgets/AxisDock.cpp:255
-#, fuzzy, kde-format
-#| msgid "Color Map"
+#, kde-format
 msgid "Color Bar"
-msgstr "Карта цветов"
+msgstr "Цветовая шкала"
 
 # BUGME: please split --aspotashev
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2197
@@ -10976,93 +10967,79 @@ msgid "%1: set error bar cap size"
 msgstr "%1: задание размера конечного маркера планки погрешностей"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:194
-#, fuzzy, kde-format
-#| msgid "%1: x-data source changed"
+#, kde-format
 msgid "%1: Datasource changed"
-msgstr "%1: изменение источника данных по X"
+msgstr "%1: изменение источника данных"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:201
-#, fuzzy, kde-format
-#| msgid "%1: numeric format changed"
+#, kde-format
 msgid "%1: format changed"
-msgstr "%1: изменение числового формата"
+msgstr "%1: изменение формата"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:208
-#, fuzzy, kde-format
-#| msgid "%1: auto recalculate changed"
+#, kde-format
 msgid "%1: automatic limits changed"
-msgstr "%1: изменение автоматического пересчёта"
+msgstr "%1: изменение автоматических пределов"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:219
-#, fuzzy, kde-format
-#| msgid "%1: orientation changed"
+#, kde-format
 msgid "%1: format min changed"
-msgstr "%1: изменена ориентация"
+msgstr "%1: изменение минимума формата"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:230
-#, fuzzy, kde-format
-#| msgid "%1: numeric format changed"
+#, kde-format
 msgid "%1: format max changed"
-msgstr "%1: изменение числового формата"
+msgstr "%1: изменение максимума формата"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:237
-#, fuzzy, kde-format
-#| msgid "%1: orientation changed"
+#, kde-format
 msgid "%1: format name changed"
-msgstr "%1: изменена ориентация"
+msgstr "%1: изменение названия формата"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:254
-#, fuzzy, kde-format
-#| msgid "%1: filling color style changed"
+#, kde-format
 msgid "%1: format colors changed"
-msgstr "%1: изменение стиля заливки цветом"
+msgstr "%1: изменение цветов формата"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:261
-#, fuzzy, kde-format
-#| msgid "%1: border type changed"
+#, kde-format
 msgid "%1: drawEmpty changed"
-msgstr "%1: изменение типа границы"
+msgstr "%1: изменение показа пустых интервалов"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:340
-#, fuzzy, kde-format
-#| msgid "matrix"
+#, kde-format
 msgid "set matrix"
-msgstr "матрица"
+msgstr "задание матрицы"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:353
-#, fuzzy, kde-format
-#| msgid "%1: jittering changed"
+#, kde-format
 msgid "%1: matrix changed"
-msgstr "%1: изменение случайного смещения"
+msgstr "%1: изменение матрицы"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:361
-#, fuzzy, kde-format
-#| msgid "%1: set matrix coordinates"
+#, kde-format
 msgid "%1: Set matrix number bins"
-msgstr "%1: задание координат матрицы"
+msgstr "%1: задание числа интервалов по матрице"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:368
 #, kde-format
 msgid "%1: Set number bins equal"
-msgstr ""
+msgstr "%1: задание равного числа интервалов"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:375
-#, fuzzy, kde-format
-#| msgid "%1: numeric format changed"
+#, kde-format
 msgid "%1: number bins for x changed"
-msgstr "%1: изменение числового формата"
+msgstr "%1: изменение числа интервалов по X"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:382
-#, fuzzy, kde-format
-#| msgid "%1: numeric format changed"
+#, kde-format
 msgid "%1: number bins for y changed"
-msgstr "%1: изменение числового формата"
+msgstr "%1: изменение числа интервалов по Y"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:389
-#, fuzzy, kde-format
-#| msgid "%1: jittering changed"
+#, kde-format
 msgid "%1: center bins changed"
-msgstr "%1: изменение случайного смещения"
+msgstr "%1: изменение центрирования интервалов"
 
 # BUGME: please add context --aspotashev
 #: src/backend/worksheet/plots/cartesian/Histogram.cpp:168
@@ -15426,10 +15403,9 @@ msgid "Data regions"
 msgstr "Области данных"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:254
-#, fuzzy, kde-format
-#| msgid "Normalize"
+#, kde-format
 msgid "Normal"
-msgstr "Нормализация"
+msgstr "Обычная"
 
 #. i18n("Center") ); // must not updated
 #: src/frontend/dockwidgets/AxisDock.cpp:258
@@ -15534,10 +15510,9 @@ msgstr " см"
 # BUGME: plurals please --aspotashev
 #: src/frontend/dockwidgets/AxisDock.cpp:263
 #: src/frontend/dockwidgets/AxisDock.cpp:624
-#, fuzzy, kde-format
-#| msgid "in"
+#, kde-format
 msgid " in"
-msgstr "увеличение"
+msgstr " дюйм."
 
 #: src/frontend/dockwidgets/AxisDock.cpp:266
 #, kde-format
@@ -15545,6 +15520,8 @@ msgid ""
 "Horizontal distance from the left edge of the plot area to the left edge of "
 "the color bar."
 msgstr ""
+"Расстояние по горизонтали от левого края области графика до левого края "
+"цветовой шкалы."
 
 #: src/frontend/dockwidgets/AxisDock.cpp:267
 #, kde-format
@@ -15552,6 +15529,8 @@ msgid ""
 "Vertical distance upwards from the bottom edge of the plot area to the "
 "bottom edge of the color bar."
 msgstr ""
+"Расстояние по вертикали вверх от нижнего края области графика до нижнего "
+"края цветовой шкалы."
 
 # BUGME: please add ctxt --aspotashev
 #: src/frontend/dockwidgets/AxisDock.cpp:272
@@ -15870,18 +15849,20 @@ msgstr ""
 #: src/frontend/dockwidgets/AxisDock.cpp:670
 #, kde-format
 msgid "Inside"
-msgstr ""
+msgstr "Внутри"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:671
 #, kde-format
 msgid "Outside"
-msgstr ""
+msgstr "Снаружи"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:707
 #, kde-format
 msgid ""
 "The length follows the plot area. Select Custom position to set it manually."
 msgstr ""
+"Длина соответствует области графика. Чтобы задать её вручную, выберите "
+"положение «Другое»."
 
 #: src/frontend/dockwidgets/AxisDock.cpp:776
 #, kde-format
@@ -15889,6 +15870,8 @@ msgid ""
 "Auto and Auto Data use the heatmap color limits. Custom allows entering a "
 "range manually."
 msgstr ""
+"В режимах «Автоматически» и «Автоматически по данным» используются пределы "
+"цветов тепловой карты. В режиме «Другое» диапазон можно ввести вручную."
 
 #: src/frontend/dockwidgets/AxisDock.cpp:777
 #, kde-format
@@ -15896,17 +15879,19 @@ msgid ""
 "Auto uses the plot range. Auto Data uses the plotted data range. Custom "
 "allows entering a range manually."
 msgstr ""
+"В режиме «Автоматически» используется диапазон графика, в режиме "
+"«Автоматически по данным» — диапазон показанных данных. В режиме «Другое» "
+"диапазон можно ввести вручную."
 
 #: src/frontend/dockwidgets/AxisDock.cpp:787
-#, fuzzy, kde-format
-#| msgid "%1: set axis range type"
+#, kde-format
 msgid "Set axis type"
-msgstr "%1: задание типа интервала оси"
+msgstr "Задание типа оси"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:805
 #, kde-format
 msgid "Set color bar heatmap"
-msgstr ""
+msgstr "Задание тепловой карты для цветовой шкалы"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:863
 #, kde-format
@@ -15919,22 +15904,19 @@ msgid "%1 axes: set color"
 msgstr "Оси (%1): задание цвета"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:919
-#, fuzzy, kde-format
-#| msgid "%1: set axis position"
+#, kde-format
 msgid "Set axis position"
-msgstr "%1: задание положения оси"
+msgstr "Задание положения оси"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:928
-#, fuzzy, kde-format
-#| msgid "%1: set logical position"
+#, kde-format
 msgid "Set color bar position"
-msgstr "%1: задание логической позиции"
+msgstr "Задание положения цветовой шкалы"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:946
-#, fuzzy, kde-format
-#| msgid "%1: set error bar size"
+#, kde-format
 msgid "Set color bar size"
-msgstr "%1: задание размера планки погрешности"
+msgstr "Задание размера цветовой шкалы"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:1864
 #, kde-format
@@ -16019,7 +16001,7 @@ msgstr ""
 #: src/frontend/dockwidgets/BarPlotDock.cpp:408
 #, kde-format
 msgid "%1 bar plots: template \"%2\" loaded"
-msgstr "Графики в декартовых координатах (%1): загружен шаблон «%2»"
+msgstr "Столбиковые диаграммы (%1): загружен шаблон «%2»"
 
 #: src/frontend/dockwidgets/BaseDock.cpp:206
 #, kde-format
@@ -16727,18 +16709,17 @@ msgstr "Настраиваемые точки (%1): загрузка шабло�
 #: src/frontend/dockwidgets/HeatmapDock.cpp:90
 #, kde-format
 msgid "Use the row/column count as number bins"
-msgstr ""
+msgstr "Использовать в качестве числа интервалов количество строк и столбцов"
 
 #: src/frontend/dockwidgets/HeatmapDock.cpp:93
 #, kde-format
 msgid "Use equal number bins for x and y"
-msgstr ""
+msgstr "Использовать одинаковое число интервалов по X и Y"
 
 #: src/frontend/dockwidgets/HeatmapDock.cpp:474
-#, fuzzy, kde-format
-#| msgid "%1 bar plots: template \"%2\" loaded"
+#, kde-format
 msgid "%1 heatmap plots: template \"%2\" loaded"
-msgstr "Графики в декартовых координатах (%1): загружен шаблон «%2»"
+msgstr "Тепловые карты (%1): загружен шаблон «%2»"
 
 # BUGME: please add context --aspotashev
 #: src/frontend/dockwidgets/HistogramDock.cpp:245
@@ -18396,12 +18377,10 @@ msgid "Properties: Auto-/Cross-Correlation"
 msgstr "Свойства: Авто-/перекрёстная корреляция"
 
 #: src/frontend/GuiObserver.cpp:367
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Properties: Image"
+#, kde-format
 msgctxt "@title:window"
 msgid "Properties: Heatmap"
-msgstr "Свойства изображения"
+msgstr "Свойства: тепловая карта"
 
 #: src/frontend/GuiObserver.cpp:372
 #, kde-format
@@ -19489,10 +19468,9 @@ msgid "&Go to Cell..."
 msgstr "&Перейти к ячейке..."
 
 #: src/frontend/matrix/MatrixView.cpp:143
-#, fuzzy, kde-format
-#| msgid "Plot data"
+#, kde-format
 msgid "Plot Heatmap"
-msgstr "Данные графика"
+msgstr "Построить тепловую карту"
 
 #: src/frontend/matrix/MatrixView.cpp:145
 #, kde-format
@@ -21122,10 +21100,9 @@ msgstr "П&остроить график"
 #. i18n: ectx: property (text), widget (QLabel, lMatrix)
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:233
 #: src/frontend/ui/dockwidgets/heatmapdock.ui:234
-#, fuzzy, kde-format
-#| msgid "Matrix"
+#, kde-format
 msgid "Matrix:"
-msgstr "Матрица"
+msgstr "Матрица:"
 
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:332
 #, kde-format
@@ -24489,10 +24466,9 @@ msgstr "Высота:"
 
 #. i18n: ectx: property (text), widget (QLabel, lHeatmap)
 #: src/frontend/ui/dockwidgets/axisdock.ui:104
-#, fuzzy, kde-format
-#| msgid "Heatmap"
+#, kde-format
 msgid "Heatmap:"
-msgstr "Тепловая карта"
+msgstr "Тепловая карта:"
 
 #. i18n: ectx: property (text), widget (QLabel, lStartDateTime)
 #. i18n: ectx: property (text), widget (QLabel, lStart)
@@ -25719,75 +25695,65 @@ msgstr "Размер конечного маркера:"
 
 #. i18n: ectx: property (text), widget (QLabel, lEqualNumberBins)
 #: src/frontend/ui/dockwidgets/heatmapdock.ui:27
-#, fuzzy, kde-format
-#| msgid "Number Options:"
+#, kde-format
 msgid "Equal Number Bins"
-msgstr "Параметры чисел:"
+msgstr "Равное число интервалов"
 
 # BUGME: please add context --aspotashev
 #. i18n: ectx: property (text), widget (QLabel, lSourceNumberBins)
 #: src/frontend/ui/dockwidgets/heatmapdock.ui:48
-#, fuzzy, kde-format
-#| msgid "Row Numbers"
+#, kde-format
 msgid "Source Number Bins"
-msgstr "Номера строк"
+msgstr "Число интервалов из источника"
 
 #. i18n: ectx: property (text), widget (QLabel, lxNumberBins)
 #: src/frontend/ui/dockwidgets/heatmapdock.ui:55
-#, fuzzy, kde-format
-#| msgid "Number Options:"
+#, kde-format
 msgid "Number Bins X"
-msgstr "Параметры чисел:"
+msgstr "Число интервалов по X"
 
 # BUGME: please be more specific --aspotashev
 #. i18n: ectx: property (text), widget (QLabel, label)
 #: src/frontend/ui/dockwidgets/heatmapdock.ui:69
-#, fuzzy, kde-format
-#| msgid "Main"
+#, kde-format
 msgid "Min"
-msgstr "Основная панель инструментов"
+msgstr "Минимум"
 
 #. i18n: ectx: property (text), widget (QLabel, lYColumn)
 #: src/frontend/ui/dockwidgets/heatmapdock.ui:118
-#, fuzzy, kde-format
-#| msgid "Column:"
+#, kde-format
 msgid "Y Column:"
-msgstr "Столбец:"
+msgstr "Столбец Y:"
 
 #. i18n: ectx: property (text), widget (QLabel, lyNumberBins)
 #: src/frontend/ui/dockwidgets/heatmapdock.ui:139
-#, fuzzy, kde-format
-#| msgid "Number Options:"
+#, kde-format
 msgid "Number Bins Y"
-msgstr "Параметры чисел:"
+msgstr "Число интервалов по Y"
 
 #. i18n: ectx: property (text), widget (QLabel, label_2)
 #: src/frontend/ui/dockwidgets/heatmapdock.ui:175
-#, fuzzy, kde-format
-#| msgid "max"
+#, kde-format
 msgid "Max"
-msgstr "макс."
+msgstr "Максимум"
 
 #. i18n: ectx: property (text), widget (QLabel, lDataSource)
 #: src/frontend/ui/dockwidgets/heatmapdock.ui:283
-#, fuzzy, kde-format
-#| msgid "Data Source"
+#, kde-format
 msgid "Data Source:"
-msgstr "Источник данных"
+msgstr "Источник данных:"
 
 #. i18n: ectx: property (text), widget (QLabel, lXColumn)
 #: src/frontend/ui/dockwidgets/heatmapdock.ui:290
-#, fuzzy, kde-format
-#| msgid "Column:"
+#, kde-format
 msgid "X Column:"
-msgstr "Столбец:"
+msgstr "Столбец X:"
 
 #. i18n: ectx: property (text), widget (QLabel, label_4)
 #: src/frontend/ui/dockwidgets/heatmapdock.ui:313
-#, fuzzy, kde-format
-#| msgid "Center Line"
+#, kde-format
 msgid "Center Bins"
-msgstr "Центральная линия"
+msgstr "Центрировать интервалы"
 
 #. i18n: ectx: property (text), widget (QLabel, lMinimum)
 #. i18n: ectx: property (text), widget (QLabel, lMinDateTime)

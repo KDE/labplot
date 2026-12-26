@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: labplot2\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-25 00:57+0000\n"
-"PO-Revision-Date: 2026-12-21 17:12+0300\n"
+"PO-Revision-Date: 2026-12-25 23:39+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -6812,7 +6812,7 @@ msgstr "Dairesel"
 #: src/frontend/ui/spreadsheet/formattingheatmapwidget.ui:75
 #, kde-format
 msgid "Auto"
-msgstr "Kendiliğinden"
+msgstr "Otomatik"
 
 #: src/backend/nsl/nsl_conv.c:21
 #, kde-format
@@ -9505,39 +9505,34 @@ msgstr "Renk"
 
 #: src/backend/worksheet/plots/cartesian/Axis.cpp:573
 #: src/backend/worksheet/plots/cartesian/Axis.cpp:574
-#, fuzzy, kde-format
-#| msgid "%1: set axis range type"
+#, kde-format
 msgid "%1: set axis type"
-msgstr "%1: Eksen erim türünü ayarla"
+msgstr "%1: Eksen türünü ayarla"
 
 #: src/backend/worksheet/plots/cartesian/Axis.cpp:585
-#, fuzzy, kde-format
-#| msgid "%1: set bin width"
+#, kde-format
 msgid "%1: set color bar width"
-msgstr "%1: Kova genişliğini ayarla"
+msgstr "%1: Renk çubuğu genişliğini ayarla"
 
 #: src/backend/worksheet/plots/cartesian/Axis.cpp:592
-#, fuzzy, kde-format
-#| msgid "%1: set error bar filling"
+#, kde-format
 msgid "%1: set color bar length"
-msgstr "%1: Hata çubuğu dolgusunu ayarla"
+msgstr "%1: Renk çubuğu uzunluğunu ayarla"
 
 #: src/backend/worksheet/plots/cartesian/Axis.cpp:599
-#, fuzzy, kde-format
-#| msgid "%1: set logical position"
+#, kde-format
 msgid "%1: set color bar position"
-msgstr "%1: Mantıksal konum ayarla"
+msgstr "%1: Renk çubuğu konumunu ayarla"
 
 #: src/backend/worksheet/plots/cartesian/Axis.cpp:606
-#, fuzzy, kde-format
-#| msgid "%1: set heatmap format"
+#, kde-format
 msgid "%1: set heatmap"
-msgstr "%1: Isı haritası biçimini ayarla"
+msgstr "%1: Isı haritasını ayarla"
 
 #: src/backend/worksheet/plots/cartesian/Axis.cpp:664
 #, kde-format
 msgid "%1: set axis range type"
-msgstr "%1: Eksen erim türünü ayarla"
+msgstr "%1: Eksen erimi türünü ayarla"
 
 #: src/backend/worksheet/plots/cartesian/Axis.cpp:693
 #: src/frontend/dockwidgets/AxisDock.cpp:900
@@ -9995,16 +9990,14 @@ msgid "Vertical Axis"
 msgstr "Dikey Eksen"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:456
-#, fuzzy, kde-format
-#| msgid "Horizontal Gradient"
+#, kde-format
 msgid "Horizontal Color Bar"
-msgstr "Yatay Gradyan"
+msgstr "Yatay Renk Çubuğu"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:457
-#, fuzzy, kde-format
-#| msgid "Vertical Gradient"
+#, kde-format
 msgid "Vertical Color Bar"
-msgstr "Dikey Gradyan"
+msgstr "Dikey Renk Çubuğu"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:459
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2450
@@ -10321,7 +10314,7 @@ msgstr "Hilbert Dönüşümü"
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2085
 #, kde-format
 msgid "Auto-/Cross-Correlation"
-msgstr "Kendiliğinden/Çapraz Bağlılık"
+msgstr "Otomatik/Çapraz Bağlılık"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:801
 #, kde-format
@@ -10352,7 +10345,7 @@ msgstr "Çizim alanı içinde eğri yok."
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:990
 #, kde-format
 msgid "%1: auto scale"
-msgstr "%1: Kendiliğinden ölçek"
+msgstr "%1: Otomatik ölçek"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1235
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1269
@@ -10384,7 +10377,7 @@ msgstr "%1: %2 erimi %3 biçimi değiştir"
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1426
 #, kde-format
 msgid "%1: change %2-range %3 auto scaling"
-msgstr "%1: %2 erimi %3 kendiliğinden ölçeklemeyi değiştir"
+msgstr "%1: %2 erimi %3 otomatik ölçeklemeyi değiştir"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1506
 #, kde-format
@@ -10474,10 +10467,9 @@ msgid "%1: set border corner radius"
 msgstr "%1: Kenarlık köşeleri yarıçapını ayarla"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2028
-#, fuzzy, kde-format
-#| msgid "%1: add inset plot with data"
+#, kde-format
 msgid "%1: add heatmap with color bar"
-msgstr "%1: Veri içeren ek çizim ekle"
+msgstr "%1: Renk çubuğu ile ısı haritası ekle"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2081
 #: src/frontend/dockwidgets/XYConvolutionCurveDock.cpp:327
@@ -10488,10 +10480,9 @@ msgstr "Evrişim"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2171
 #: src/frontend/dockwidgets/AxisDock.cpp:255
-#, fuzzy, kde-format
-#| msgid "Color Map"
+#, kde-format
 msgid "Color Bar"
-msgstr "Renk Haritası"
+msgstr "Renk Çubuğu"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2197
 #, kde-format
@@ -10769,103 +10760,89 @@ msgid "%1: set error bar cap size"
 msgstr "%1: Hata çubuğu kap boyutunu ayarla"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:194
-#, fuzzy, kde-format
-#| msgid "%1: x-data source changed"
+#, kde-format
 msgid "%1: Datasource changed"
-msgstr "%1: x verisi kaynağı değişti"
+msgstr "%1: Veri kaynağı değişti"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:201
-#, fuzzy, kde-format
-#| msgid "%1: numeric format changed"
+#, kde-format
 msgid "%1: format changed"
-msgstr "%1: Sayısal biçim değişti"
+msgstr "%1: Biçim değişti"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:208
-#, fuzzy, kde-format
-#| msgid "%1: auto recalculate changed"
+#, kde-format
 msgid "%1: automatic limits changed"
-msgstr "%1: Otomatik yeniden hesaplama değişti"
+msgstr "%1: Otomatik sınırlar değişti"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:219
-#, fuzzy, kde-format
-#| msgid "%1: orientation changed"
+#, kde-format
 msgid "%1: format min changed"
-msgstr "%1: Yönelim değiştirildi"
+msgstr "%1: En küçük biçim değişti"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:230
-#, fuzzy, kde-format
-#| msgid "%1: numeric format changed"
+#, kde-format
 msgid "%1: format max changed"
-msgstr "%1: Sayısal biçim değişti"
+msgstr "%1: En büyük biçim değişti"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:237
-#, fuzzy, kde-format
-#| msgid "%1: orientation changed"
+#, kde-format
 msgid "%1: format name changed"
-msgstr "%1: Yönelim değiştirildi"
+msgstr "%1: Biçim adı değişti"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:254
-#, fuzzy, kde-format
-#| msgid "%1: orientation changed"
+#, kde-format
 msgid "%1: format colors changed"
-msgstr "%1: Yönelim değiştirildi"
+msgstr "%1: Biçim renkleri değişti"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:261
-#, fuzzy, kde-format
-#| msgid "%1: border type changed"
+#, kde-format
 msgid "%1: drawEmpty changed"
-msgstr "%1: Kenarlık türü değişti"
+msgstr "%1: drawEmpty değişti"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:340
-#, fuzzy, kde-format
-#| msgid "matrix"
+#, kde-format
 msgid "set matrix"
-msgstr "matris"
+msgstr "matris ayarla"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:353
-#, fuzzy, kde-format
-#| msgid "%1: jittering changed"
+#, kde-format
 msgid "%1: matrix changed"
-msgstr "%1: Titremeler değişti"
+msgstr "%1: Matris değişti"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:361
-#, fuzzy, kde-format
-#| msgid "%1: set matrix coordinates"
+#, kde-format
 msgid "%1: Set matrix number bins"
-msgstr "%1: Matris koordinatlarını ayarla"
+msgstr "%1: Matris numarası kutularını ayarla"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:368
 #, kde-format
 msgid "%1: Set number bins equal"
-msgstr ""
+msgstr "%1: Kutu sayılarını eşit olacak şekilde ayarla"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:375
-#, fuzzy, kde-format
-#| msgid "%1: numeric format changed"
+#, kde-format
 msgid "%1: number bins for x changed"
-msgstr "%1: Sayısal biçim değişti"
+msgstr "%1: X için olan kutu sayıları değişti"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:382
-#, fuzzy, kde-format
-#| msgid "%1: numeric format changed"
+#, kde-format
 msgid "%1: number bins for y changed"
-msgstr "%1: Sayısal biçim değişti"
+msgstr "%1: Y için olan kutu sayıları değişti"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:389
-#, fuzzy, kde-format
-#| msgid "%1: jittering changed"
+#, kde-format
 msgid "%1: center bins changed"
-msgstr "%1: Titremeler değişti"
+msgstr "%1: Merkez kutular değişti"
 
 #: src/backend/worksheet/plots/cartesian/Histogram.cpp:168
 #, kde-format
 msgid "bin positions"
-msgstr "kova konumları"
+msgstr "kutu konumları"
 
 #: src/backend/worksheet/plots/cartesian/Histogram.cpp:174
 #, kde-format
 msgid "bin values"
-msgstr "kova değerleri"
+msgstr "kutu değerleri"
 
 #: src/backend/worksheet/plots/cartesian/Histogram.cpp:191
 #, kde-format
@@ -10931,32 +10908,32 @@ msgstr "%1: Histogram normalleştirmesini ayarla"
 #: src/backend/worksheet/plots/cartesian/Histogram.cpp:454
 #, kde-format
 msgid "%1: set binning method"
-msgstr "%1: Kovalama yöntemini ayarla"
+msgstr "%1: Gruplama yöntemini ayarla"
 
 #: src/backend/worksheet/plots/cartesian/Histogram.cpp:461
 #, kde-format
 msgid "%1: set bin count"
-msgstr "%1: Kova sayısını ayarla"
+msgstr "%1: Kutu sayısını ayarla"
 
 #: src/backend/worksheet/plots/cartesian/Histogram.cpp:468
 #, kde-format
 msgid "%1: set bin width"
-msgstr "%1: Kova genişliğini ayarla"
+msgstr "%1: Kutu genişliğini ayarla"
 
 #: src/backend/worksheet/plots/cartesian/Histogram.cpp:476
 #, kde-format
 msgid "%1: change auto bin ranges"
-msgstr "%1: Kendiliğinden kova erimlerini değiştir"
+msgstr "%1: Otomatik kutu erimlerini değiştir"
 
 #: src/backend/worksheet/plots/cartesian/Histogram.cpp:524
 #, kde-format
 msgid "%1: set bin ranges start"
-msgstr "%1: Kova erimleri başlangıcını ayarla"
+msgstr "%1: Kutu erimleri başlangıcını ayarla"
 
 #: src/backend/worksheet/plots/cartesian/Histogram.cpp:531
 #, kde-format
 msgid "%1: set bin ranges end"
-msgstr "%1: Kova erimleri bitişini ayarla"
+msgstr "%1: Kutu erimleri bitişini ayarla"
 
 #: src/backend/worksheet/plots/cartesian/Histogram.cpp:864
 #, kde-format
@@ -12904,19 +12881,19 @@ msgstr "İmleç"
 #: src/frontend/worksheet/WorksheetView.cpp:382
 #, kde-format
 msgid "Auto Scale"
-msgstr "Kendiliğinden Ölçekleme"
+msgstr "Otomatik Ölçek"
 
 #: src/frontend/ActionsManager.cpp:665
 #: src/frontend/worksheet/WorksheetView.cpp:386
 #, kde-format
 msgid "Auto Scale X"
-msgstr "Kendiliğinden Ölçekleme X"
+msgstr "X Otomatik Ölçek"
 
 #: src/frontend/ActionsManager.cpp:669
 #: src/frontend/worksheet/WorksheetView.cpp:390
 #, kde-format
 msgid "Auto Scale Y"
-msgstr "Kendiliğinden Ölçekleme Y"
+msgstr "Y Otomatik Ölçek"
 
 #: src/frontend/ActionsManager.cpp:674 src/frontend/ActionsManager.cpp:777
 #: src/frontend/datapicker/DatapickerImageView.cpp:119
@@ -14397,7 +14374,7 @@ msgstr "Veri biçimi ve ön izleme"
 #: src/frontend/ui/dockwidgets/heatmapdock.ui:41
 #, kde-format
 msgid "Automatic"
-msgstr "Kendiliğinden"
+msgstr "Otomatik"
 
 #: src/frontend/datasources/ImportFileWidget.cpp:1708
 #, kde-format
@@ -14572,7 +14549,7 @@ msgstr "2 saniye sonrasında okunmaya hazır değil:"
 #: src/frontend/datasources/ImportFileWidget.cpp:2028
 #, kde-format
 msgid "Unable to bind: "
-msgstr "Bağlantılanamadı: "
+msgstr "Bağlanamadı: "
 
 #: src/frontend/datasources/ImportFileWidget.cpp:2045
 #, kde-format
@@ -15106,7 +15083,7 @@ msgstr "Histogram Verisi"
 #: src/frontend/datasources/ROOTOptionsWidget.cpp:91
 #, kde-format
 msgid "Bin Center"
-msgstr "İkili Merkezi"
+msgstr "Kutu Merkezi"
 
 #: src/frontend/datasources/ROOTOptionsWidget.cpp:95
 #, kde-format
@@ -15129,10 +15106,9 @@ msgid "Data regions"
 msgstr "Veri bölgeleri"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:254
-#, fuzzy, kde-format
-#| msgid "Normalize"
+#, kde-format
 msgid "Normal"
-msgstr "Normalleştir"
+msgstr "Normal"
 
 #. i18n("Center") ); // must not updated
 #: src/frontend/dockwidgets/AxisDock.cpp:258
@@ -15236,10 +15212,9 @@ msgstr " cm"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:263
 #: src/frontend/dockwidgets/AxisDock.cpp:624
-#, fuzzy, kde-format
-#| msgid "in"
+#, kde-format
 msgid " in"
-msgstr "gir"
+msgstr " in"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:266
 #, kde-format
@@ -15247,6 +15222,8 @@ msgid ""
 "Horizontal distance from the left edge of the plot area to the left edge of "
 "the color bar."
 msgstr ""
+"Çizim alanının sol kenarından renk çubuğunun sol kenarına kadar olan yatay "
+"uzaklık."
 
 #: src/frontend/dockwidgets/AxisDock.cpp:267
 #, kde-format
@@ -15254,11 +15231,13 @@ msgid ""
 "Vertical distance upwards from the bottom edge of the plot area to the "
 "bottom edge of the color bar."
 msgstr ""
+"Çizim alanının alt kenarından renk çubuğunun alt kenarına kadar yukarıya "
+"doğru dikey uzaklık."
 
 #: src/frontend/dockwidgets/AxisDock.cpp:272
 #, kde-format
 msgid "Auto Data"
-msgstr "Kendiliğinden Veri"
+msgstr "Otomatik Veri"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:276
 #, kde-format
@@ -15269,8 +15248,8 @@ msgid ""
 "points, respectively</li><li>Custom - manually specify the start and end "
 "points of the axis</li></ul>"
 msgstr ""
-"Eksen erimi:<ul><li>Kendiliğinden — Eksenin başlangıç ve bitiş noktalarını "
-"kendiliğinden geçerli çizim erimlerine ayarla</li><li>Kendiliğinden Veri — "
+"Eksen erimi:<ul><li>Otomatik — Eksenin başlangıç ve bitiş noktalarını "
+"kendiliğinden geçerli çizim erimlerine ayarla</li><li>Otomatik Veri — "
 "Eksenin başlangıç ve bitiş noktalarını kendiliğinden en küçük ve en büyük "
 "çizilmiş veri noktalarına sırasıyla ayarla</li><li>Özel — Eksenin başlangıç "
 "ve bitiş noktalarını elle ayarla</li></ul>"
@@ -15559,18 +15538,20 @@ msgstr ""
 #: src/frontend/dockwidgets/AxisDock.cpp:670
 #, kde-format
 msgid "Inside"
-msgstr ""
+msgstr "İçeride"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:671
 #, kde-format
 msgid "Outside"
-msgstr ""
+msgstr "Dışarıda"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:707
 #, kde-format
 msgid ""
 "The length follows the plot area. Select Custom position to set it manually."
 msgstr ""
+"Uzunluk, çizim alanını takip eder. Onu elle ayarlamak için “Özel” konumunu "
+"seçin."
 
 #: src/frontend/dockwidgets/AxisDock.cpp:776
 #, kde-format
@@ -15578,6 +15559,8 @@ msgid ""
 "Auto and Auto Data use the heatmap color limits. Custom allows entering a "
 "range manually."
 msgstr ""
+"Otomatik ve Otomatik Veri, ısı haritası renk sınırlarını kullanır. Özel, bir "
+"erimin elle girilmesine olanak tanır."
 
 #: src/frontend/dockwidgets/AxisDock.cpp:777
 #, kde-format
@@ -15585,17 +15568,18 @@ msgid ""
 "Auto uses the plot range. Auto Data uses the plotted data range. Custom "
 "allows entering a range manually."
 msgstr ""
+"Otomatik, çizim erimini kullanır. Otomatik Veri, çizilen veri erimini "
+"kullanır. Özel, bir erimin elle girilmesine olanak tanır."
 
 #: src/frontend/dockwidgets/AxisDock.cpp:787
-#, fuzzy, kde-format
-#| msgid "%1: set axis range type"
+#, kde-format
 msgid "Set axis type"
-msgstr "%1: Eksen erim türünü ayarla"
+msgstr "Eksen türünü ayarla"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:805
 #, kde-format
 msgid "Set color bar heatmap"
-msgstr ""
+msgstr "Renk çubuğu ısı haritasını ayarla"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:863
 #, kde-format
@@ -15608,22 +15592,19 @@ msgid "%1 axes: set color"
 msgstr "%1 eksen: Rengi ayarla"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:919
-#, fuzzy, kde-format
-#| msgid "%1: set axis position"
+#, kde-format
 msgid "Set axis position"
-msgstr "%1: Eksen konumunu ayarla"
+msgstr "Eksen konumunu ayarla"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:928
-#, fuzzy, kde-format
-#| msgid "%1: set logical position"
+#, kde-format
 msgid "Set color bar position"
-msgstr "%1: Mantıksal konum ayarla"
+msgstr "Renk çubuğu konumunu ayarla"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:946
-#, fuzzy, kde-format
-#| msgid "%1: set error bar size"
+#, kde-format
 msgid "Set color bar size"
-msgstr "%1: Hata çubuğu boyutunu ayarla"
+msgstr "Renk çubuğu boyutunu ayarla"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:1864
 #, kde-format
@@ -16198,13 +16179,13 @@ msgstr "Bilimsel (E)"
 #: src/frontend/widgets/ValueWidget.cpp:146
 #, kde-format
 msgid "Automatic (e)"
-msgstr "Kendiliğinden (e)"
+msgstr "Otomatik (e)"
 
 #: src/frontend/dockwidgets/ColumnDock.cpp:366
 #: src/frontend/widgets/ValueWidget.cpp:147
 #, kde-format
 msgid "Automatic (E)"
-msgstr "Kendiliğinden (E)"
+msgstr "Otomatik (E)"
 
 #. i18n: ectx: property (text), widget (QLabel, lVariable)
 #: src/frontend/dockwidgets/ColumnDock.cpp:368
@@ -16229,10 +16210,10 @@ msgstr ""
 "Çalışma sayfasında sayısal değerlerin nasıl biçimlendirildiğini belirtir:"
 "<ul><li>Ondalık — [-]9,9 olarak biçimlendir</li><li>Bilimsel (e) — "
 "[-]9,9e[+|-]999 olarak biçimlendir</li><li>Bilimsel (E) — "
-"[-]9.9E[+|-]999olarak biçimlendir</li><li>Kendiliğinden (e) — en doğru "
-"biçimi almak için “Ondalık” ve “Bilimsel (e)” arasında seçim yapar</"
-"li><li>Kendiliğinden (E) — en doğru seçimi yapmak için “Ondalık” ve "
-"“Bilimsel (E)” arasında seçim yapar</li></ul>"
+"[-]9.9E[+|-]999olarak biçimlendir</li><li>Otomatik (e) — en doğru biçimi "
+"almak için “Ondalık” ve “Bilimsel (e)” arasında seçim yapar</li><li>Otomatik "
+"(E) — en doğru seçimi yapmak için “Ondalık” ve “Bilimsel (E)” arasında seçim "
+"yapar</li></ul>"
 
 #: src/frontend/dockwidgets/ColumnDock.cpp:384
 #, kde-format
@@ -16245,8 +16226,8 @@ msgid ""
 msgstr ""
 "“Ondalık”, “Bilimsel (e)” ve “Bilimsel (E)” biçimleri için kesinlik, ondalık "
 "karakterinden sonraki basamak sayısını belirtir.\n"
-"“Kendiliğinden (e)” ve “Kendiliğinden (E)” biçimleri için kesinlik, en büyük "
-"anlamlı basamak sayısını belirtir (sondaki sıfırlar yok sayılır)."
+"“Otomatik (e)” ve “Otomatik (E)” biçimleri için kesinlik, en büyük anlamlı "
+"basamak sayısını belirtir (sondaki sıfırlar yok sayılır)."
 
 #: src/frontend/dockwidgets/ColumnDock.cpp:389
 #, kde-format
@@ -16406,18 +16387,17 @@ msgstr "%1 özel noktalar: “%2” şablonu yüklendi"
 #: src/frontend/dockwidgets/HeatmapDock.cpp:90
 #, kde-format
 msgid "Use the row/column count as number bins"
-msgstr ""
+msgstr "Sayı kutuları için satır/sütun sayılarını kullan"
 
 #: src/frontend/dockwidgets/HeatmapDock.cpp:93
 #, kde-format
 msgid "Use equal number bins for x and y"
-msgstr ""
+msgstr "X ve Y için eşit sayı kutuları kullan"
 
 #: src/frontend/dockwidgets/HeatmapDock.cpp:474
-#, fuzzy, kde-format
-#| msgid "%1 bar plots: template \"%2\" loaded"
+#, kde-format
 msgid "%1 heatmap plots: template \"%2\" loaded"
-msgstr "%1 Çubuk çizimler: “%2” şablonu yüklendi"
+msgstr "%1 ısı haritası çizimi: “%2” şablonu yüklendi"
 
 #: src/frontend/dockwidgets/HistogramDock.cpp:245
 #, kde-format
@@ -16494,9 +16474,9 @@ msgid ""
 "li><li>Scott - <i>h = 3.49 * sigma / pow(n, 3/2)</i>, optimal method for "
 "normally distributed data</li></ul>"
 msgstr ""
-"<i>n</i> değer için <i>k</i> kovalarının sayısını ve onların <i>h</i> "
+"<i>n</i> değer için <i>k</i> kutuların sayısını ve onların <i>h</i> "
 "genişliklerini belirlemek için kullanılan yöntem:<ul><li>Sayıya Göre — "
-"kovaların sayısı elle belirtilir</li><li>Genişliğe Göre — Kovaların sayısı "
+"kutuların sayısı elle belirtilir</li><li>Genişliğe Göre — Kutuların sayısı "
 "<i>k = (max(x) − min(x) / h</i>) ile belirtilen genişliğe göre hesaplanır</"
 "li><li>Kare Kök — <i>k = sqrt(n)</i></li><li>Rice — <i>k = 2 * pow(n, 3/2)</"
 "i>, Sturges’in yöntemine göre daha basit bir yöntemdir</li><li>Sturges — "
@@ -16517,8 +16497,8 @@ msgstr ""
 "Histogramı hesaplamak için kullanılacak verilerin en küçük ve en büyük "
 "değerlerini kendiliğinden belirlemek için “Kendiliğinden” özelliğini "
 "kullanın. Aksi takdirde değerleri elle belirtin. Not: Histogramın üst ucuna "
-"düşen örnekler dışarıda tutulmuştur. Bu değerleri son bölme için içermek "
-"istiyorsanız histogramınıza fazladan bir bölme eklemeniz gerekir."
+"düşen örnekler dışarıda tutulmuştur. Bu değerleri son kutu için içermek "
+"istiyorsanız histogramınıza fazladan bir kutu eklemeniz gerekir."
 
 #: src/frontend/dockwidgets/HistogramDock.cpp:574
 #, kde-format
@@ -16654,12 +16634,12 @@ msgstr "%1 lolipop çizimleri: “%2” şablonu yüklendi"
 #: src/frontend/dockwidgets/MatrixDock.cpp:84
 #, kde-format
 msgid "Automatic (g)"
-msgstr "Kendiliğinden (g)"
+msgstr "Otomatik (g)"
 
 #: src/frontend/dockwidgets/MatrixDock.cpp:85
 #, kde-format
 msgid "Automatic (G)"
-msgstr "Kendiliğinden (G)"
+msgstr "Otomatik (G)"
 
 #: src/frontend/dockwidgets/MatrixDock.cpp:88
 #: src/frontend/matrix/MatrixView.cpp:165
@@ -17534,7 +17514,7 @@ msgstr "değer: %1"
 #: src/frontend/dockwidgets/XYInterpolationCurveDock.cpp:569
 #, kde-format
 msgid "Auto (5x data points)"
-msgstr "Kendiliğinden (5× veri noktası)"
+msgstr "Otomatik (5× veri noktası)"
 
 #: src/frontend/dockwidgets/XYInterpolationCurveDock.cpp:570
 #, kde-format
@@ -18042,15 +18022,13 @@ msgstr "Özellikler: Taban Çizgisi Düzeltme"
 #, kde-format
 msgctxt "@title:window"
 msgid "Properties: Auto-/Cross-Correlation"
-msgstr "Özellikler: Kendiliğinden/Çapraz Bağlılık"
+msgstr "Özellikler: Otomatik/Çapraz Bağlılık"
 
 #: src/frontend/GuiObserver.cpp:367
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Properties: Image"
+#, kde-format
 msgctxt "@title:window"
 msgid "Properties: Heatmap"
-msgstr "Özellikler: Görsel"
+msgstr "Özellikler: Isı Haritası"
 
 #: src/frontend/GuiObserver.cpp:372
 #, kde-format
@@ -19119,10 +19097,9 @@ msgid "&Go to Cell..."
 msgstr "Hücreye G&it…"
 
 #: src/frontend/matrix/MatrixView.cpp:143
-#, fuzzy, kde-format
-#| msgid "Plot data"
+#, kde-format
 msgid "Plot Heatmap"
-msgstr "Veriyi çiz"
+msgstr "Isı Haritası Çiz"
 
 #: src/frontend/matrix/MatrixView.cpp:145
 #, kde-format
@@ -20720,10 +20697,9 @@ msgstr "&Çiz"
 #. i18n: ectx: property (text), widget (QLabel, lMatrix)
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:233
 #: src/frontend/ui/dockwidgets/heatmapdock.ui:234
-#, fuzzy, kde-format
-#| msgid "Matrix"
+#, kde-format
 msgid "Matrix:"
-msgstr "Matris"
+msgstr "Matris:"
 
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:332
 #, kde-format
@@ -24005,10 +23981,9 @@ msgstr "Yükseklik:"
 
 #. i18n: ectx: property (text), widget (QLabel, lHeatmap)
 #: src/frontend/ui/dockwidgets/axisdock.ui:104
-#, fuzzy, kde-format
-#| msgid "Heatmap"
+#, kde-format
 msgid "Heatmap:"
-msgstr "Isı Haritası"
+msgstr "Isı haritası:"
 
 #. i18n: ectx: property (text), widget (QLabel, lStartDateTime)
 #. i18n: ectx: property (text), widget (QLabel, lStart)
@@ -25063,7 +25038,7 @@ msgstr "Köşe yarıçapı:"
 #: src/frontend/ui/dockwidgets/xylinesimplificationcurvedockgeneraltab.ui:407
 #, kde-format
 msgid "Auto-Update"
-msgstr "Kendiliğinden güncelle"
+msgstr "Otomatik güncelle"
 
 #. i18n: ectx: property (toolTip), widget (QToolButton, tbConstants)
 #. i18n: ectx: property (toolTip), widget (QToolButton, tbConstants1)
@@ -25117,7 +25092,7 @@ msgstr "Özel bir işlevi kaydet"
 #: src/frontend/ui/dockwidgets/columndock.ui:261
 #, kde-format
 msgid "Auto-Resize"
-msgstr "Kendiliğinden yeniden boyutlandır"
+msgstr "Otomatik yeniden boyutlandır"
 
 #. i18n: ectx: property (text), widget (QLabel, lFunction)
 #: src/frontend/ui/dockwidgets/columndock.ui:273
@@ -25210,73 +25185,63 @@ msgstr "Kap boyutu:"
 
 #. i18n: ectx: property (text), widget (QLabel, lEqualNumberBins)
 #: src/frontend/ui/dockwidgets/heatmapdock.ui:27
-#, fuzzy, kde-format
-#| msgid "Number Options:"
+#, kde-format
 msgid "Equal Number Bins"
-msgstr "Sayı seçenekleri:"
+msgstr "Eşit Sayı Kutuları"
 
 #. i18n: ectx: property (text), widget (QLabel, lSourceNumberBins)
 #: src/frontend/ui/dockwidgets/heatmapdock.ui:48
-#, fuzzy, kde-format
-#| msgid "Row Numbers"
+#, kde-format
 msgid "Source Number Bins"
-msgstr "Satır Numaraları"
+msgstr "Kaynak Sayı Kutuları"
 
 #. i18n: ectx: property (text), widget (QLabel, lxNumberBins)
 #: src/frontend/ui/dockwidgets/heatmapdock.ui:55
-#, fuzzy, kde-format
-#| msgid "Number Options:"
+#, kde-format
 msgid "Number Bins X"
-msgstr "Sayı seçenekleri:"
+msgstr "X Kutusu Sayısı"
 
 #. i18n: ectx: property (text), widget (QLabel, label)
 #: src/frontend/ui/dockwidgets/heatmapdock.ui:69
-#, fuzzy, kde-format
-#| msgid "in"
+#, kde-format
 msgid "Min"
-msgstr "gir"
+msgstr "En az"
 
 #. i18n: ectx: property (text), widget (QLabel, lYColumn)
 #: src/frontend/ui/dockwidgets/heatmapdock.ui:118
-#, fuzzy, kde-format
-#| msgid "Column:"
+#, kde-format
 msgid "Y Column:"
-msgstr "Sütun:"
+msgstr "Y sütunu:"
 
 #. i18n: ectx: property (text), widget (QLabel, lyNumberBins)
 #: src/frontend/ui/dockwidgets/heatmapdock.ui:139
-#, fuzzy, kde-format
-#| msgid "Number Options:"
+#, kde-format
 msgid "Number Bins Y"
-msgstr "Sayı seçenekleri:"
+msgstr "Y Kutusu Sayısı"
 
 #. i18n: ectx: property (text), widget (QLabel, label_2)
 #: src/frontend/ui/dockwidgets/heatmapdock.ui:175
-#, fuzzy, kde-format
-#| msgid "max"
+#, kde-format
 msgid "Max"
-msgstr "en büyük"
+msgstr "En çok"
 
 #. i18n: ectx: property (text), widget (QLabel, lDataSource)
 #: src/frontend/ui/dockwidgets/heatmapdock.ui:283
-#, fuzzy, kde-format
-#| msgid "Data Source"
+#, kde-format
 msgid "Data Source:"
-msgstr "Veri Kaynağı"
+msgstr "Veri kaynağı:"
 
 #. i18n: ectx: property (text), widget (QLabel, lXColumn)
 #: src/frontend/ui/dockwidgets/heatmapdock.ui:290
-#, fuzzy, kde-format
-#| msgid "Column:"
+#, kde-format
 msgid "X Column:"
-msgstr "Sütun:"
+msgstr "X sütunu:"
 
 #. i18n: ectx: property (text), widget (QLabel, label_4)
 #: src/frontend/ui/dockwidgets/heatmapdock.ui:313
-#, fuzzy, kde-format
-#| msgid "Center Line"
+#, kde-format
 msgid "Center Bins"
-msgstr "Merkeze Çizgi"
+msgstr "Merkez Kutular"
 
 #. i18n: ectx: property (text), widget (QLabel, lMinimum)
 #. i18n: ectx: property (text), widget (QLabel, lMinDateTime)
@@ -25312,7 +25277,7 @@ msgstr "En düşük:"
 #: src/frontend/ui/dockwidgets/histogramdock.ui:114
 #, kde-format
 msgid "Binning"
-msgstr "Kutulama"
+msgstr "Gruplama"
 
 #. i18n: ectx: property (text), widget (QLabel, lMethod)
 #. i18n: ectx: property (text), widget (QLabel, lBinningMethod)
@@ -26865,7 +26830,7 @@ msgstr "Sonuçtaki uyum işlevini değerlendirmek için erimi seç"
 #: src/frontend/ui/fitoptionswidget.ui:70
 #, kde-format
 msgid "Auto evaluation range"
-msgstr "Kendiliğinden değerlendirme erimi"
+msgstr "Otomatik değerlendirme erimi"
 
 #. i18n: ectx: property (text), widget (QLabel, lRobust)
 #: src/frontend/ui/fitoptionswidget.ui:96
@@ -26923,7 +26888,7 @@ msgstr "Uydurma için kullanılacak veri erimini seç"
 #: src/frontend/ui/fitoptionswidget.ui:189
 #, kde-format
 msgid "Auto fit range"
-msgstr "Kendiliğinden uyum erimi"
+msgstr "Otomatik uyum erimi"
 
 #. i18n: ectx: property (toolTip), widget (QLabel, lEps)
 #: src/frontend/ui/fitoptionswidget.ui:216
@@ -27444,7 +27409,7 @@ msgstr "“–” (eksi) yerine “-” (tire) kullan"
 #: src/frontend/ui/settingsgeneralpage.ui:243
 #, kde-format
 msgid "Auto-save:"
-msgstr "Kendiliğinden kaydet:"
+msgstr "Otomatik kaydet:"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, chkCompressed)
 #: src/frontend/ui/settingsgeneralpage.ui:273
@@ -27581,7 +27546,7 @@ msgstr "Yeniden başlatırken onay iste"
 #: src/frontend/ui/settingsprintingpage.ui:16
 #, kde-format
 msgid "Auto-Save"
-msgstr "Kendiliğinden Kaydet"
+msgstr "Otomatik Kaydet"
 
 #. i18n: ectx: property (text), widget (QLabel, label)
 #: src/frontend/ui/settingsprintingpage.ui:22

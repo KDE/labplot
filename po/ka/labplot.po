@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: labplot\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-25 00:57+0000\n"
-"PO-Revision-Date: 2026-12-21 07:23+0100\n"
+"PO-Revision-Date: 2026-12-25 08:47+0100\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <kde-i18n-doc@kde.org>\n"
 "Language: ka\n"
@@ -1965,7 +1965,7 @@ msgstr "უცნობია"
 #: src/frontend/workbook/WorkbookView.cpp:160
 #, kde-format
 msgid "Matrix"
-msgstr "Matrix"
+msgstr "მატრიცა"
 
 #: src/backend/datasources/filters/MatioFilter.cpp:439
 #, kde-format
@@ -6538,7 +6538,7 @@ msgstr "%1: y-end შეიცვალა"
 #: src/backend/matrix/Matrix.cpp:297
 #, kde-format
 msgid "%1: numeric format changed"
-msgstr "%1: რიცხვითი ფორმატი სეიცვალა"
+msgstr "%1: რიცხვითი ფორმატი შეიცვალა"
 
 #: src/backend/matrix/Matrix.cpp:304
 #, kde-format
@@ -9540,34 +9540,29 @@ msgstr "ფერი"
 
 #: src/backend/worksheet/plots/cartesian/Axis.cpp:573
 #: src/backend/worksheet/plots/cartesian/Axis.cpp:574
-#, fuzzy, kde-format
-#| msgid "%1: set axis range type"
+#, kde-format
 msgid "%1: set axis type"
-msgstr "%1: ღერძის დიაპაზონის ტიპის დაყენება"
+msgstr "%1: ღერძის ტიპის დაყენება"
 
 #: src/backend/worksheet/plots/cartesian/Axis.cpp:585
-#, fuzzy, kde-format
-#| msgid "%1: set bin width"
+#, kde-format
 msgid "%1: set color bar width"
-msgstr "%1: ინტერვალის სიგანის დაყენება"
+msgstr "%1: ფერის ზოლის სიგანის დაყენება"
 
 #: src/backend/worksheet/plots/cartesian/Axis.cpp:592
-#, fuzzy, kde-format
-#| msgid "%1: set error bar filling"
+#, kde-format
 msgid "%1: set color bar length"
-msgstr "%1: შეცდომის ზოლის შევსების დაყენება"
+msgstr "%1: ფერთა ზოლის სიგრძის დაყენება"
 
 #: src/backend/worksheet/plots/cartesian/Axis.cpp:599
-#, fuzzy, kde-format
-#| msgid "%1: set logical position"
+#, kde-format
 msgid "%1: set color bar position"
-msgstr "%1: ლოგიკური პოზიციის დაყენება"
+msgstr "%1: ფერის ზოლის პოზიციის დაყენება"
 
 #: src/backend/worksheet/plots/cartesian/Axis.cpp:606
-#, fuzzy, kde-format
-#| msgid "%1: set heatmap format"
+#, kde-format
 msgid "%1: set heatmap"
-msgstr "%1: heatmap-ის ფორმატის დაყენება"
+msgstr "%1: heatmap-ის დაყენება"
 
 #: src/backend/worksheet/plots/cartesian/Axis.cpp:664
 #, kde-format
@@ -9583,7 +9578,7 @@ msgstr "%1: ღერძის ორიენტაციის დაყენ
 #: src/backend/worksheet/plots/cartesian/Axis.cpp:702
 #, kde-format
 msgid "%1: set axis position"
-msgstr "%1: ღერძის მდებარეობის დაყენება"
+msgstr "%1: ღერძის პოზიციის დაყენება"
 
 #: src/backend/worksheet/plots/cartesian/Axis.cpp:710
 #, kde-format
@@ -10030,16 +10025,14 @@ msgid "Vertical Axis"
 msgstr "ვერტიკალური ღერძი"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:456
-#, fuzzy, kde-format
-#| msgid "Horizontal Gradient"
+#, kde-format
 msgid "Horizontal Color Bar"
-msgstr "ჰორიზონტალური გრადაცია"
+msgstr "ჰორიზონტალური ფერთა ზოლი"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:457
-#, fuzzy, kde-format
-#| msgid "Vertical Gradient"
+#, kde-format
 msgid "Vertical Color Bar"
-msgstr "ვერტიკალური გრადაცია"
+msgstr "ვერტიკალური ფერთა ზოლი"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:459
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2450
@@ -10510,10 +10503,9 @@ msgid "%1: set border corner radius"
 msgstr "%1: საზღვრის კუთხის რადიუსის დაყენება"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2028
-#, fuzzy, kde-format
-#| msgid "%1: add inset plot with data"
+#, kde-format
 msgid "%1: add heatmap with color bar"
-msgstr "%1: მონაცემების მქონე ჩართული გრაფიკის დამატება"
+msgstr "%1: სითბოს რუკის დამატება ფერების ზოლით"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2081
 #: src/frontend/dockwidgets/XYConvolutionCurveDock.cpp:327
@@ -10524,10 +10516,9 @@ msgstr "კონვოლუცია"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2171
 #: src/frontend/dockwidgets/AxisDock.cpp:255
-#, fuzzy, kde-format
-#| msgid "Color Map"
+#, kde-format
 msgid "Color Bar"
-msgstr "ფერების რუკა"
+msgstr "ფერთა ზოლი"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2197
 #, kde-format
@@ -10805,93 +10796,79 @@ msgid "%1: set error bar cap size"
 msgstr "%1: შეცდომის ზოლის თავის ზომის შეცვლა"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:194
-#, fuzzy, kde-format
-#| msgid "%1: x-data source changed"
+#, kde-format
 msgid "%1: Datasource changed"
-msgstr "%1: X-მონაცემების წყარო შეიცვალა"
+msgstr "%1: მონაცემთა წყარო შეიცვალა"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:201
-#, fuzzy, kde-format
-#| msgid "%1: numeric format changed"
+#, kde-format
 msgid "%1: format changed"
-msgstr "%1: რიცხვითი ფორმატი სეიცვალა"
+msgstr "%1: ფორმატი შეიცვალა"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:208
-#, fuzzy, kde-format
-#| msgid "%1: auto recalculate changed"
+#, kde-format
 msgid "%1: automatic limits changed"
-msgstr "%1: შეცვლილის ავტოგამოთვლა"
+msgstr "%1: ავტომატური ლიმიტები შეიცვალა"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:219
-#, fuzzy, kde-format
-#| msgid "%1: orientation changed"
+#, kde-format
 msgid "%1: format min changed"
-msgstr "%1: ორიენტაცია შეიცვალა"
+msgstr "%1: ფორმატის მინიმუმი შეიცვალა"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:230
-#, fuzzy, kde-format
-#| msgid "%1: numeric format changed"
+#, kde-format
 msgid "%1: format max changed"
-msgstr "%1: რიცხვითი ფორმატი სეიცვალა"
+msgstr "%1: ფორმატის მაქსიმუმი შეიცვალა"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:237
-#, fuzzy, kde-format
-#| msgid "%1: orientation changed"
+#, kde-format
 msgid "%1: format name changed"
-msgstr "%1: ორიენტაცია შეიცვალა"
+msgstr "%1: ფორმატის სახელი შეიცვალა"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:254
-#, fuzzy, kde-format
-#| msgid "%1: orientation changed"
+#, kde-format
 msgid "%1: format colors changed"
-msgstr "%1: ორიენტაცია შეიცვალა"
+msgstr "%1: ფორმატის ფერები შეიცვალა"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:261
-#, fuzzy, kde-format
-#| msgid "%1: border type changed"
+#, kde-format
 msgid "%1: drawEmpty changed"
-msgstr "%1: საზღვრის ტიპი შეიცვალა"
+msgstr "%1: drawEmpty შეიცვალა"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:340
-#, fuzzy, kde-format
-#| msgid "matrix"
+#, kde-format
 msgid "set matrix"
-msgstr "მატრიცა"
+msgstr "მატრიცის დაყენება"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:353
-#, fuzzy, kde-format
-#| msgid "%1: jittering changed"
+#, kde-format
 msgid "%1: matrix changed"
-msgstr "%1: რყევა შეიცვალა"
+msgstr "%1: მატრიცა შეიცვალა"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:361
-#, fuzzy, kde-format
-#| msgid "%1: set matrix coordinates"
+#, kde-format
 msgid "%1: Set matrix number bins"
-msgstr "%1: მატრიცის კოორდინატების დაყენება"
+msgstr "%1: მატრიცის რიცხვთა ინტერვალების დაყენება"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:368
 #, kde-format
 msgid "%1: Set number bins equal"
-msgstr ""
+msgstr "%1: რიცხვთა ინტერვალების ტოლად დაყენება"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:375
-#, fuzzy, kde-format
-#| msgid "%1: numeric format changed"
+#, kde-format
 msgid "%1: number bins for x changed"
-msgstr "%1: რიცხვითი ფორმატი სეიცვალა"
+msgstr "%1: x-სთვის რიცხვის ინტერვალები შეიცვალა"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:382
-#, fuzzy, kde-format
-#| msgid "%1: numeric format changed"
+#, kde-format
 msgid "%1: number bins for y changed"
-msgstr "%1: რიცხვითი ფორმატი სეიცვალა"
+msgstr "%1: y-სთვის რიცხვის ინტერვალები შეიცვალა"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:389
-#, fuzzy, kde-format
-#| msgid "%1: jittering changed"
+#, kde-format
 msgid "%1: center bins changed"
-msgstr "%1: რყევა შეიცვალა"
+msgstr "%1: ცენტრალური ინტერვალები შეიცვალა"
 
 #: src/backend/worksheet/plots/cartesian/Histogram.cpp:168
 #, kde-format
@@ -15184,10 +15161,9 @@ msgid "Data regions"
 msgstr "მონაცემების რეგიონები"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:254
-#, fuzzy, kde-format
-#| msgid "Normalize"
+#, kde-format
 msgid "Normal"
-msgstr "ნორმალიზაცია"
+msgstr "ნორმალური"
 
 #. i18n("Center") ); // must not updated
 #: src/frontend/dockwidgets/AxisDock.cpp:258
@@ -15291,10 +15267,9 @@ msgstr " სმ"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:263
 #: src/frontend/dockwidgets/AxisDock.cpp:624
-#, fuzzy, kde-format
-#| msgid "in"
+#, kde-format
 msgid " in"
-msgstr "გადიდება"
+msgstr " რაში"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:266
 #, kde-format
@@ -15302,6 +15277,8 @@ msgid ""
 "Horizontal distance from the left edge of the plot area to the left edge of "
 "the color bar."
 msgstr ""
+"ჰორიზონტალური მანძილი დიაგრამის არეს მარცხენა წიბოდა ფერთა ზოლის მარცხენა "
+"წიბომდე."
 
 #: src/frontend/dockwidgets/AxisDock.cpp:267
 #, kde-format
@@ -15309,6 +15286,8 @@ msgid ""
 "Vertical distance upwards from the bottom edge of the plot area to the "
 "bottom edge of the color bar."
 msgstr ""
+"ვერტიკალური მანძილი ზემოთ დიაგრამის არეს ქვედა წიბოდა ფერთა ზოლის ქვედა "
+"წიბომდე."
 
 #: src/frontend/dockwidgets/AxisDock.cpp:272
 #, kde-format
@@ -15622,18 +15601,20 @@ msgstr ""
 #: src/frontend/dockwidgets/AxisDock.cpp:670
 #, kde-format
 msgid "Inside"
-msgstr ""
+msgstr "შიგნიდან"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:671
 #, kde-format
 msgid "Outside"
-msgstr ""
+msgstr "გარედან"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:707
 #, kde-format
 msgid ""
 "The length follows the plot area. Select Custom position to set it manually."
 msgstr ""
+"სირძე დიაგრამის არეს მისდევს. ხელით დასაყენებლად აირჩიეთ 'მორგებული "
+"მდებარეობა'."
 
 #: src/frontend/dockwidgets/AxisDock.cpp:776
 #, kde-format
@@ -15641,6 +15622,8 @@ msgid ""
 "Auto and Auto Data use the heatmap color limits. Custom allows entering a "
 "range manually."
 msgstr ""
+"'ავტო' და 'ავტომატური მონაცემები' სითბოს რუკის ფერთა ლიმიტებს იყენებენ. "
+"'ხელით' შუალედის ხელით შეყვანის საშუალებას მოგცემთ."
 
 #: src/frontend/dockwidgets/AxisDock.cpp:777
 #, kde-format
@@ -15648,17 +15631,19 @@ msgid ""
 "Auto uses the plot range. Auto Data uses the plotted data range. Custom "
 "allows entering a range manually."
 msgstr ""
+"'ავტო' დიაგრამის შუალედს იყენებს. 'ავტომატური მონაცემები' დახაზული "
+"მონაცემების შუალედს იყენებს. 'მორგებული' შუალედის ხელით შეყვანის საშუალებას "
+"გაძლევთ."
 
 #: src/frontend/dockwidgets/AxisDock.cpp:787
-#, fuzzy, kde-format
-#| msgid "%1: set axis range type"
+#, kde-format
 msgid "Set axis type"
-msgstr "%1: ღერძის დიაპაზონის ტიპის დაყენება"
+msgstr "ღერძის ტიპის დაყენება"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:805
 #, kde-format
 msgid "Set color bar heatmap"
-msgstr ""
+msgstr "სითბოს რუკის დაყენება ფერების ზოლით"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:863
 #, kde-format
@@ -15671,22 +15656,19 @@ msgid "%1 axes: set color"
 msgstr "%1 ღერძი: ფერის დაყენება"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:919
-#, fuzzy, kde-format
-#| msgid "%1: set axis position"
+#, kde-format
 msgid "Set axis position"
-msgstr "%1: ღერძის მდებარეობის დაყენება"
+msgstr "ღერძის პოზიციის დაყენება"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:928
-#, fuzzy, kde-format
-#| msgid "%1: set logical position"
+#, kde-format
 msgid "Set color bar position"
-msgstr "%1: ლოგიკური პოზიციის დაყენება"
+msgstr "ფერის ზოლის პოზიციის დაყენება"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:946
-#, fuzzy, kde-format
-#| msgid "%1: set error bar size"
+#, kde-format
 msgid "Set color bar size"
-msgstr "%1: შეცდომის ზოლის ზომის დაყენება"
+msgstr "ფერთა ზოლის ზომის დაყენება"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:1864
 #, kde-format
@@ -16470,18 +16452,17 @@ msgstr "%1 მორგებული წერტილი: ნიმუში
 #: src/frontend/dockwidgets/HeatmapDock.cpp:90
 #, kde-format
 msgid "Use the row/column count as number bins"
-msgstr ""
+msgstr "მწკრივის/სვეტების რაოდენობის გამოყენება რიცხვთა ინტერვალებად"
 
 #: src/frontend/dockwidgets/HeatmapDock.cpp:93
 #, kde-format
 msgid "Use equal number bins for x and y"
-msgstr ""
+msgstr "ტოლი რიცხვთა ინტერვალების გამოყენება x-ისთვის და y-ისთვის"
 
 #: src/frontend/dockwidgets/HeatmapDock.cpp:474
-#, fuzzy, kde-format
-#| msgid "%1 bar plots: template \"%2\" loaded"
+#, kde-format
 msgid "%1 heatmap plots: template \"%2\" loaded"
-msgstr "გრაფიკები დეკარტის კოორდინატებში (%1): ნიმუში '%2' ჩაიტვირთა"
+msgstr "%1-ის სითბოს რუკის დიაგრამები: ჩაიტვირთა შაბლონი \"%2\""
 
 #: src/frontend/dockwidgets/HistogramDock.cpp:245
 #, kde-format
@@ -16584,7 +16565,7 @@ msgstr ""
 "გამოსათვლელად. მიუთითეთ მნიშვნელობები ხელით, წინააღმდეგ შემთხვევაში."
 "<br><br><b>შენიშვნა:</b> ნებისმიერი ნიმუში, რომელიც ჰისტოგრამის ზედა ბოლოში "
 "მოდის, გამორიცხულია. თუ გსურთ ამ მნიშვნელობების შეტანა ბოლო ურნისთვის, თქვენ "
-"უნდა დაამატოთ დამატებითი ურნი თქვენს ჰისტოგრამაში."
+"უნდა დაამატოთ დამატებითი ურნა თქვენს ჰისტოგრამაში."
 
 #: src/frontend/dockwidgets/HistogramDock.cpp:574
 #, kde-format
@@ -18115,12 +18096,10 @@ msgid "Properties: Auto-/Cross-Correlation"
 msgstr "თვისებები: ავტომატური/ჯვარედინი კორელაცია"
 
 #: src/frontend/GuiObserver.cpp:367
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Properties: Image"
+#, kde-format
 msgctxt "@title:window"
 msgid "Properties: Heatmap"
-msgstr "თვისებები: გამოსახულება"
+msgstr "თვისებები: სითბოს რუკა"
 
 #: src/frontend/GuiObserver.cpp:372
 #, kde-format
@@ -19191,10 +19170,9 @@ msgid "&Go to Cell..."
 msgstr "&უჯრედზე გადასვლა..."
 
 #: src/frontend/matrix/MatrixView.cpp:143
-#, fuzzy, kde-format
-#| msgid "Plot data"
+#, kde-format
 msgid "Plot Heatmap"
-msgstr "გრაფიკის მონაცემები"
+msgstr "სითბოს რუკის დახატვა"
 
 #: src/frontend/matrix/MatrixView.cpp:145
 #, kde-format
@@ -20788,10 +20766,9 @@ msgstr "&გრაფიკი"
 #. i18n: ectx: property (text), widget (QLabel, lMatrix)
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:233
 #: src/frontend/ui/dockwidgets/heatmapdock.ui:234
-#, fuzzy, kde-format
-#| msgid "Matrix"
+#, kde-format
 msgid "Matrix:"
-msgstr "Matrix"
+msgstr "მატრიცა:"
 
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:332
 #, kde-format
@@ -23511,7 +23488,7 @@ msgstr "კატეგორიები"
 #: src/frontend/ui/datasources/importfilewidget.ui:44
 #, kde-format
 msgid "Data Source"
-msgstr "მონაცემების წყარო"
+msgstr "მონაცემთა წყარო"
 
 #. i18n: ectx: property (text), widget (QLabel, lBaudRate)
 #: src/frontend/ui/datasources/importfilewidget.ui:50
@@ -24076,10 +24053,9 @@ msgstr "სიმაღლე:"
 
 #. i18n: ectx: property (text), widget (QLabel, lHeatmap)
 #: src/frontend/ui/dockwidgets/axisdock.ui:104
-#, fuzzy, kde-format
-#| msgid "Heatmap"
+#, kde-format
 msgid "Heatmap:"
-msgstr "სითბოს რუკა"
+msgstr "სითბოს რუკა:"
 
 #. i18n: ectx: property (text), widget (QLabel, lStartDateTime)
 #. i18n: ectx: property (text), widget (QLabel, lStart)
@@ -25283,73 +25259,63 @@ msgstr "თავის ზომა:"
 
 #. i18n: ectx: property (text), widget (QLabel, lEqualNumberBins)
 #: src/frontend/ui/dockwidgets/heatmapdock.ui:27
-#, fuzzy, kde-format
-#| msgid "Number Options:"
+#, kde-format
 msgid "Equal Number Bins"
-msgstr "რაოდენობის მორგება:"
+msgstr "ტოლი რიცხვთა ინტერვალები"
 
 #. i18n: ectx: property (text), widget (QLabel, lSourceNumberBins)
 #: src/frontend/ui/dockwidgets/heatmapdock.ui:48
-#, fuzzy, kde-format
-#| msgid "Row Numbers"
+#, kde-format
 msgid "Source Number Bins"
-msgstr "მწკრივის ნომრები"
+msgstr "წყარო რიცხვთა ინტერვალები"
 
 #. i18n: ectx: property (text), widget (QLabel, lxNumberBins)
 #: src/frontend/ui/dockwidgets/heatmapdock.ui:55
-#, fuzzy, kde-format
-#| msgid "Number Options:"
+#, kde-format
 msgid "Number Bins X"
-msgstr "რაოდენობის მორგება:"
+msgstr "რიცხვთა ინტერვალების X"
 
 #. i18n: ectx: property (text), widget (QLabel, label)
 #: src/frontend/ui/dockwidgets/heatmapdock.ui:69
-#, fuzzy, kde-format
-#| msgid "in"
+#, kde-format
 msgid "Min"
-msgstr "გადიდება"
+msgstr "მინ"
 
 #. i18n: ectx: property (text), widget (QLabel, lYColumn)
 #: src/frontend/ui/dockwidgets/heatmapdock.ui:118
-#, fuzzy, kde-format
-#| msgid "Column:"
+#, kde-format
 msgid "Y Column:"
-msgstr "სვეტი:"
+msgstr "Y სვეტი:"
 
 #. i18n: ectx: property (text), widget (QLabel, lyNumberBins)
 #: src/frontend/ui/dockwidgets/heatmapdock.ui:139
-#, fuzzy, kde-format
-#| msgid "Number Options:"
+#, kde-format
 msgid "Number Bins Y"
-msgstr "რაოდენობის მორგება:"
+msgstr "რიცხვთა ინტერვალების Y"
 
 #. i18n: ectx: property (text), widget (QLabel, label_2)
 #: src/frontend/ui/dockwidgets/heatmapdock.ui:175
-#, fuzzy, kde-format
-#| msgid "max"
+#, kde-format
 msgid "Max"
 msgstr "მაქს"
 
 #. i18n: ectx: property (text), widget (QLabel, lDataSource)
 #: src/frontend/ui/dockwidgets/heatmapdock.ui:283
-#, fuzzy, kde-format
-#| msgid "Data Source"
+#, kde-format
 msgid "Data Source:"
-msgstr "მონაცემების წყარო"
+msgstr "მონაცემთა წყარო:"
 
 #. i18n: ectx: property (text), widget (QLabel, lXColumn)
 #: src/frontend/ui/dockwidgets/heatmapdock.ui:290
-#, fuzzy, kde-format
-#| msgid "Column:"
+#, kde-format
 msgid "X Column:"
-msgstr "სვეტი:"
+msgstr "X სვეტი:"
 
 #. i18n: ectx: property (text), widget (QLabel, label_4)
 #: src/frontend/ui/dockwidgets/heatmapdock.ui:313
-#, fuzzy, kde-format
-#| msgid "Center Line"
+#, kde-format
 msgid "Center Bins"
-msgstr "ცენტრის ხაზი"
+msgstr "ინტერვალების დაცენტრება"
 
 #. i18n: ectx: property (text), widget (QLabel, lMinimum)
 #. i18n: ectx: property (text), widget (QLabel, lMinDateTime)

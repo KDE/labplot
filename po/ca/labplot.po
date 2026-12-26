@@ -11,7 +11,7 @@ msgstr ""
 "Project-Id-Version: labplot\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-25 00:57+0000\n"
-"PO-Revision-Date: 2026-12-22 11:43+0100\n"
+"PO-Revision-Date: 2026-12-25 21:48+0100\n"
 "Last-Translator: Josep M. Ferrer <txemaq@gmail.com>\n"
 "Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
 "Language: ca\n"
@@ -27,7 +27,7 @@ msgstr ""
 msgid ""
 "Intended name \"%1\" was changed to \"%2\" in order to avoid name collision."
 msgstr ""
-"El nom previst «%1» s'ha canviat a «%2» per a evitar un conflicte de noms."
+"El nom previst «%1» ha canviat a «%2» per a evitar un conflicte de noms."
 
 #: src/backend/core/AbstractAspect.cpp:254
 #, kde-format
@@ -6594,32 +6594,32 @@ msgstr "Imprimeix la matriu"
 #: src/backend/matrix/Matrix.cpp:269
 #, kde-format
 msgid "%1: x-start changed"
-msgstr "%1: s'ha canviat el començament de X"
+msgstr "%1: ha canviat el començament de X"
 
 #: src/backend/matrix/Matrix.cpp:276
 #, kde-format
 msgid "%1: x-end changed"
-msgstr "%1: s'ha canviat el final de X"
+msgstr "%1: ha canviat el final de X"
 
 #: src/backend/matrix/Matrix.cpp:283
 #, kde-format
 msgid "%1: y-start changed"
-msgstr "%1: s'ha canviat el començament de Y"
+msgstr "%1: ha canviat el començament de Y"
 
 #: src/backend/matrix/Matrix.cpp:290
 #, kde-format
 msgid "%1: y-end changed"
-msgstr "%1: s'ha canviat el final de Y"
+msgstr "%1: ha canviat el final de Y"
 
 #: src/backend/matrix/Matrix.cpp:297
 #, kde-format
 msgid "%1: numeric format changed"
-msgstr "%1: s'ha canviat el format numèric"
+msgstr "%1: ha canviat el format numèric"
 
 #: src/backend/matrix/Matrix.cpp:304
 #, kde-format
 msgid "%1: precision changed"
-msgstr "%1: s'ha canviat la precisió"
+msgstr "%1: ha canviat la precisió"
 
 #: src/backend/matrix/Matrix.cpp:525
 #, kde-format
@@ -9214,14 +9214,14 @@ msgstr "Component residual"
 #: src/backend/worksheet/plots/cartesian/XYCurve.cpp:543
 #, kde-format
 msgid "%1: x-data source changed"
-msgstr "%1: s'ha canviat l'origen de les dades de X"
+msgstr "%1: ha canviat l'origen de les dades de X"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:288
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:275
 #: src/backend/worksheet/plots/cartesian/XYCurve.cpp:550
 #, kde-format
 msgid "%1: y-data source changed"
-msgstr "%1: s'ha canviat l'origen de les dades de Y"
+msgstr "%1: ha canviat l'origen de les dades de Y"
 
 #: src/backend/timeseriesanalysis/SeasonalDecomposition.cpp:305
 #, kde-format
@@ -9397,32 +9397,32 @@ msgstr "Estacional, període: %1"
 #: src/backend/worksheet/Background.cpp:218
 #, kde-format
 msgid "%1: filling changed"
-msgstr "%1: s'ha canviat l'ompliment"
+msgstr "%1: ha canviat l'ompliment"
 
 #: src/backend/worksheet/Background.cpp:225
 #, kde-format
 msgid "%1: filling position changed"
-msgstr "%1: s'ha canviat la posició de l'ompliment"
+msgstr "%1: ha canviat la posició de l'ompliment"
 
 #: src/backend/worksheet/Background.cpp:232
 #, kde-format
 msgid "%1: background type changed"
-msgstr "%1: s'ha canviat el tipus de fons"
+msgstr "%1: ha canviat el tipus de fons"
 
 #: src/backend/worksheet/Background.cpp:239
 #, kde-format
 msgid "%1: background color style changed"
-msgstr "%1: s'ha canviat l'estil del color de fons"
+msgstr "%1: ha canviat l'estil del color de fons"
 
 #: src/backend/worksheet/Background.cpp:246
 #, kde-format
 msgid "%1: background image style changed"
-msgstr "%1: s'ha canviat l'estil de la imatge de fons"
+msgstr "%1: ha canviat l'estil de la imatge de fons"
 
 #: src/backend/worksheet/Background.cpp:253
 #, kde-format
 msgid "%1: background brush style changed"
-msgstr "%1: s'ha canviat l'estil del pinzell de fons"
+msgstr "%1: ha canviat l'estil del pinzell de fons"
 
 #: src/backend/worksheet/Background.cpp:260
 #, kde-format
@@ -9508,12 +9508,12 @@ msgstr "%1: estableix el nom de la corba de la línia de connexió"
 #: src/backend/worksheet/plots/cartesian/XYCurve.cpp:568
 #, kde-format
 msgid "%1: line type changed"
-msgstr "%1: s'ha canviat el tipus de línia"
+msgstr "%1: ha canviat el tipus de línia"
 
 #: src/backend/worksheet/Line.cpp:122
 #, kde-format
 msgid "%1: drop line type changed"
-msgstr "%1: s'ha canviat el tipus de derivació de la línia"
+msgstr "%1: ha canviat el tipus de derivació de la línia"
 
 #: src/backend/worksheet/Line.cpp:129
 #, kde-format
@@ -9653,34 +9653,29 @@ msgstr "Color"
 
 #: src/backend/worksheet/plots/cartesian/Axis.cpp:573
 #: src/backend/worksheet/plots/cartesian/Axis.cpp:574
-#, fuzzy, kde-format
-#| msgid "%1: set axis range type"
+#, kde-format
 msgid "%1: set axis type"
-msgstr "%1: estableix el tipus d'interval de l'eix"
+msgstr "%1: estableix el tipus d'eix"
 
 #: src/backend/worksheet/plots/cartesian/Axis.cpp:585
-#, fuzzy, kde-format
-#| msgid "%1: set bin width"
+#, kde-format
 msgid "%1: set color bar width"
-msgstr "%1: estableix l'amplada del compartiment"
+msgstr "%1: estableix l'amplada de la barra de colors"
 
 #: src/backend/worksheet/plots/cartesian/Axis.cpp:592
-#, fuzzy, kde-format
-#| msgid "%1: set error bar filling"
+#, kde-format
 msgid "%1: set color bar length"
-msgstr "%1: estableix l'ompliment de la barra d'errors"
+msgstr "%1: estableix la longitud de la barra de colors"
 
 #: src/backend/worksheet/plots/cartesian/Axis.cpp:599
-#, fuzzy, kde-format
-#| msgid "%1: set logical position"
+#, kde-format
 msgid "%1: set color bar position"
-msgstr "%1: estableix la posició lògica"
+msgstr "%1: estableix la posició de la barra de colors"
 
 #: src/backend/worksheet/plots/cartesian/Axis.cpp:606
-#, fuzzy, kde-format
-#| msgid "%1: set heatmap format"
+#, kde-format
 msgid "%1: set heatmap"
-msgstr "%1: estableix el format del gràfic d'intensitat de colors"
+msgstr "%1: estableix un gràfic d'intensitat de colors"
 
 #: src/backend/worksheet/plots/cartesian/Axis.cpp:664
 #, kde-format
@@ -9967,7 +9962,7 @@ msgstr "%1: estableix l'orientació"
 #: src/backend/worksheet/plots/cartesian/BoxPlot.cpp:553
 #, kde-format
 msgid "%1: width factor changed"
-msgstr "%1: s'ha canviat el factor d'amplada"
+msgstr "%1: ha canviat el factor d'amplada"
 
 #: src/backend/worksheet/plots/cartesian/BoxPlot.cpp:300
 #: src/backend/worksheet/plots/cartesian/Histogram.cpp:162
@@ -10027,7 +10022,7 @@ msgstr "%1: estableix l'ordenació"
 #: src/backend/worksheet/plots/cartesian/BoxPlot.cpp:546
 #, kde-format
 msgid "%1: variable width changed"
-msgstr "%1: s'ha canviat l'amplada variable"
+msgstr "%1: ha canviat l'amplada variable"
 
 #: src/backend/worksheet/plots/cartesian/BoxPlot.cpp:560
 #, kde-format
@@ -10055,7 +10050,7 @@ msgstr "%1: estableix la mida de l'extrem dels bigotis"
 #: src/backend/worksheet/plots/cartesian/BoxPlot.cpp:590
 #, kde-format
 msgid "%1: jittering changed"
-msgstr "%1: s'ha canviat el «jitter»"
+msgstr "%1: ha canviat el «jitter»"
 
 #: src/backend/worksheet/plots/cartesian/BoxPlot.cpp:598
 #: src/backend/worksheet/plots/cartesian/Histogram.cpp:539
@@ -10149,16 +10144,14 @@ msgid "Vertical Axis"
 msgstr "Eix vertical"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:456
-#, fuzzy, kde-format
-#| msgid "Horizontal Gradient"
+#, kde-format
 msgid "Horizontal Color Bar"
-msgstr "Degradat en horitzontal"
+msgstr "Barra de colors horitzontal"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:457
-#, fuzzy, kde-format
-#| msgid "Vertical Gradient"
+#, kde-format
 msgid "Vertical Color Bar"
-msgstr "Degradat en vertical"
+msgstr "Barra de colors vertical"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:459
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2450
@@ -10624,7 +10617,7 @@ msgstr "%1: estableix el desplaçament de Y"
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1898
 #, kde-format
 msgid "%1: border type changed"
-msgstr "%1: s'ha canviat el tipus de vora"
+msgstr "%1: ha canviat el tipus de vora"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1905
 #: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:237
@@ -10633,10 +10626,9 @@ msgid "%1: set border corner radius"
 msgstr "%1: estableix el radi de les cantonades de la vora"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2028
-#, fuzzy, kde-format
-#| msgid "%1: add inset plot with data"
+#, kde-format
 msgid "%1: add heatmap with color bar"
-msgstr "%1: afegeix un diagrama intercalat amb dades"
+msgstr "%1: afegeix un gràfic d'intensitat de colors amb una barra de colors"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2081
 #: src/frontend/dockwidgets/XYConvolutionCurveDock.cpp:327
@@ -10647,10 +10639,9 @@ msgstr "Convolució"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2171
 #: src/frontend/dockwidgets/AxisDock.cpp:255
-#, fuzzy, kde-format
-#| msgid "Color Map"
+#, kde-format
 msgid "Color Bar"
-msgstr "Mapa de colors"
+msgstr "Barra de colors"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2197
 #, kde-format
@@ -10907,7 +10898,7 @@ msgstr "%1: estableix el comptador de columnes de la disposició"
 #: src/backend/worksheet/plots/cartesian/ErrorBar.cpp:188
 #, kde-format
 msgid "%1: error type changed"
-msgstr "%1: s'ha canviat el tipus d'error"
+msgstr "%1: ha canviat el tipus d'error"
 
 #: src/backend/worksheet/plots/cartesian/ErrorBar.cpp:147
 #: src/backend/worksheet/plots/cartesian/ErrorBar.cpp:159
@@ -10920,7 +10911,7 @@ msgstr "%1: estableix la columna d'error"
 #: src/backend/worksheet/plots/cartesian/ErrorBar.cpp:235
 #, kde-format
 msgid "%1: error bar type changed"
-msgstr "%1: s'ha canviat el tipus de la barra d'errors"
+msgstr "%1: ha canviat el tipus de la barra d'errors"
 
 #: src/backend/worksheet/plots/cartesian/ErrorBar.cpp:242
 #, kde-format
@@ -10928,93 +10919,80 @@ msgid "%1: set error bar cap size"
 msgstr "%1: estableix la mida de l'extrem de la barra d'errors"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:194
-#, fuzzy, kde-format
-#| msgid "%1: x-data source changed"
+#, kde-format
 msgid "%1: Datasource changed"
-msgstr "%1: s'ha canviat l'origen de les dades de X"
+msgstr "%1: ha canviat la font de dades"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:201
-#, fuzzy, kde-format
-#| msgid "%1: numeric format changed"
+#, kde-format
 msgid "%1: format changed"
-msgstr "%1: s'ha canviat el format numèric"
+msgstr "%1: ha canviat el format"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:208
-#, fuzzy, kde-format
-#| msgid "%1: auto recalculate changed"
+#, kde-format
 msgid "%1: automatic limits changed"
-msgstr "%1: ha canviat el recàlcul automàtic"
+msgstr "%1: han canviat els límits automàtics"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:219
-#, fuzzy, kde-format
-#| msgid "%1: orientation changed"
+#, kde-format
 msgid "%1: format min changed"
-msgstr "%1: ha canviat l'orientació"
+msgstr "%1: ha canviat el format del mín"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:230
-#, fuzzy, kde-format
-#| msgid "%1: numeric format changed"
+#, kde-format
 msgid "%1: format max changed"
-msgstr "%1: s'ha canviat el format numèric"
+msgstr "%1: ha canviat el format del màx"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:237
-#, fuzzy, kde-format
-#| msgid "%1: orientation changed"
+#, kde-format
 msgid "%1: format name changed"
-msgstr "%1: ha canviat l'orientació"
+msgstr "%1: ha canviat el format del nom"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:254
-#, fuzzy, kde-format
-#| msgid "%1: orientation changed"
+#, kde-format
 msgid "%1: format colors changed"
-msgstr "%1: ha canviat l'orientació"
+msgstr "%1: ha canviat el format dels colors"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:261
-#, fuzzy, kde-format
-#| msgid "%1: border type changed"
+#, kde-format
 msgid "%1: drawEmpty changed"
-msgstr "%1: s'ha canviat el tipus de vora"
+msgstr "%1: ha canviat «drawEmpty»"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:340
-#, fuzzy, kde-format
-#| msgid "matrix"
+#, kde-format
 msgid "set matrix"
-msgstr "matriu"
+msgstr "defineix una matriu"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:353
-#, fuzzy, kde-format
-#| msgid "%1: jittering changed"
+#, kde-format
 msgid "%1: matrix changed"
-msgstr "%1: s'ha canviat el «jitter»"
+msgstr "%1: ha canviat la matriu"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:361
-#, fuzzy, kde-format
-#| msgid "%1: set matrix coordinates"
+#, kde-format
 msgid "%1: Set matrix number bins"
-msgstr "%1: estableix les coordenades de la matriu"
+msgstr "%1: estableix el nombre de compartiments de la matriu"
 
+# skip-rule: barb-igual
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:368
 #, kde-format
 msgid "%1: Set number bins equal"
-msgstr ""
+msgstr "%1: estableix el nombre de compartiments igual"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:375
-#, fuzzy, kde-format
-#| msgid "%1: numeric format changed"
+#, kde-format
 msgid "%1: number bins for x changed"
-msgstr "%1: s'ha canviat el format numèric"
+msgstr "%1: ha canviat el nombre de compartiments per x"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:382
-#, fuzzy, kde-format
-#| msgid "%1: numeric format changed"
+#, kde-format
 msgid "%1: number bins for y changed"
-msgstr "%1: s'ha canviat el format numèric"
+msgstr "%1: ha canviat el nombre de compartiments per y"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:389
-#, fuzzy, kde-format
-#| msgid "%1: jittering changed"
+#, kde-format
 msgid "%1: center bins changed"
-msgstr "%1: s'ha canviat el «jitter»"
+msgstr "%1: han canviat el centre dels compartiments"
 
 #: src/backend/worksheet/plots/cartesian/Histogram.cpp:168
 #, kde-format
@@ -11144,7 +11122,7 @@ msgstr "%1: estableix l'amplada de banda"
 #: src/backend/worksheet/plots/cartesian/Plot.cpp:137
 #, kde-format
 msgid "%1: legend visibility changed"
-msgstr "%1: s'ha canviat la visibilitat de la llegenda"
+msgstr "%1: ha canviat la visibilitat de la llegenda"
 
 #: src/backend/worksheet/plots/cartesian/ProcessBehaviorChart.cpp:561
 #, kde-format
@@ -11703,12 +11681,12 @@ msgstr "%1: ha canviat el recàlcul automàtic"
 #: src/backend/worksheet/plots/cartesian/XYAnalysisCurve.cpp:219
 #, kde-format
 msgid "%1: data source type changed"
-msgstr "%1: s'ha canviat el tipus de l'origen de les dades"
+msgstr "%1: ha canviat el tipus de l'origen de les dades"
 
 #: src/backend/worksheet/plots/cartesian/XYAnalysisCurve.cpp:226
 #, kde-format
 msgid "%1: data source curve changed"
-msgstr "%1: s'ha canviat la corba de l'origen de les dades"
+msgstr "%1: ha canviat la corba de l'origen de les dades"
 
 #: src/backend/worksheet/plots/cartesian/XYAnalysisCurve.cpp:234
 #, kde-format
@@ -11831,7 +11809,7 @@ msgstr "%1: estableix una equació"
 #: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:917
 #, kde-format
 msgid "%1: data source histogram changed"
-msgstr "%1: s'ha canviat l'origen de dades de l'histograma"
+msgstr "%1: ha canviat l'origen de dades de l'histograma"
 
 #: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:929
 #, kde-format
@@ -15331,10 +15309,9 @@ msgid "Data regions"
 msgstr "Regions de les dades"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:254
-#, fuzzy, kde-format
-#| msgid "Normalize"
+#, kde-format
 msgid "Normal"
-msgstr "Normalitza"
+msgstr "Normal"
 
 #. i18n("Center") ); // must not updated
 #: src/frontend/dockwidgets/AxisDock.cpp:258
@@ -15438,10 +15415,9 @@ msgstr " cm"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:263
 #: src/frontend/dockwidgets/AxisDock.cpp:624
-#, fuzzy, kde-format
-#| msgid "in"
+#, kde-format
 msgid " in"
-msgstr "d'apropament"
+msgstr " in"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:266
 #, kde-format
@@ -15449,6 +15425,8 @@ msgid ""
 "Horizontal distance from the left edge of the plot area to the left edge of "
 "the color bar."
 msgstr ""
+"Distància horitzontal des de la vora esquerra de l'àrea del diagrama fins a "
+"la vora esquerra de la barra de color."
 
 #: src/frontend/dockwidgets/AxisDock.cpp:267
 #, kde-format
@@ -15456,6 +15434,8 @@ msgid ""
 "Vertical distance upwards from the bottom edge of the plot area to the "
 "bottom edge of the color bar."
 msgstr ""
+"Distància vertical cap a dalt des de la vora inferior de l'àrea del diagrama "
+"fins a la vora inferior de la barra de color."
 
 #: src/frontend/dockwidgets/AxisDock.cpp:272
 #, kde-format
@@ -15772,18 +15752,20 @@ msgstr ""
 #: src/frontend/dockwidgets/AxisDock.cpp:670
 #, kde-format
 msgid "Inside"
-msgstr ""
+msgstr "Interior"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:671
 #, kde-format
 msgid "Outside"
-msgstr ""
+msgstr "Exterior"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:707
 #, kde-format
 msgid ""
 "The length follows the plot area. Select Custom position to set it manually."
 msgstr ""
+"La longitud segueix l'àrea del diagrama. Seleccioneu una posició "
+"personalitzada per a establir-la manualment."
 
 #: src/frontend/dockwidgets/AxisDock.cpp:776
 #, kde-format
@@ -15791,6 +15773,9 @@ msgid ""
 "Auto and Auto Data use the heatmap color limits. Custom allows entering a "
 "range manually."
 msgstr ""
+"Automàtic i Dades automàtiques utilitzen els límits de color del gràfic "
+"d'intensitat de colors. Personalitzat permet introduir un interval "
+"manualment."
 
 #: src/frontend/dockwidgets/AxisDock.cpp:777
 #, kde-format
@@ -15798,17 +15783,19 @@ msgid ""
 "Auto uses the plot range. Auto Data uses the plotted data range. Custom "
 "allows entering a range manually."
 msgstr ""
+"Automàtic utilitza l'interval del diagrama. Les dades automàtiques utilitzen "
+"l'interval de dades traçades. Personalitzat permet introduir un interval "
+"manualment."
 
 #: src/frontend/dockwidgets/AxisDock.cpp:787
-#, fuzzy, kde-format
-#| msgid "%1: set axis range type"
+#, kde-format
 msgid "Set axis type"
-msgstr "%1: estableix el tipus d'interval de l'eix"
+msgstr "Estableix el tipus d'eix"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:805
 #, kde-format
 msgid "Set color bar heatmap"
-msgstr ""
+msgstr "Estableix una barra de colors del gràfic d'intensitat de colors"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:863
 #, kde-format
@@ -15821,22 +15808,19 @@ msgid "%1 axes: set color"
 msgstr "%1 eixos: estableix el color"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:919
-#, fuzzy, kde-format
-#| msgid "%1: set axis position"
+#, kde-format
 msgid "Set axis position"
-msgstr "%1: estableix la posició de l'eix"
+msgstr "Estableix la posició de l'eix"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:928
-#, fuzzy, kde-format
-#| msgid "%1: set logical position"
+#, kde-format
 msgid "Set color bar position"
-msgstr "%1: estableix la posició lògica"
+msgstr "Estableix la posició de la barra de colors"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:946
-#, fuzzy, kde-format
-#| msgid "%1: set error bar size"
+#, kde-format
 msgid "Set color bar size"
-msgstr "%1: estableix la mida de la barra d'errors"
+msgstr "Estableix la mida de la barra de colors"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:1864
 #, kde-format
@@ -16645,18 +16629,20 @@ msgstr "%1 punts personalitzats: s'ha carregat la plantilla «%2»"
 #: src/frontend/dockwidgets/HeatmapDock.cpp:90
 #, kde-format
 msgid "Use the row/column count as number bins"
-msgstr ""
+msgstr "Usa el comptador de files/columnes com a nombre de compartiments"
 
+# skip-rule: barb-igual
 #: src/frontend/dockwidgets/HeatmapDock.cpp:93
 #, kde-format
 msgid "Use equal number bins for x and y"
-msgstr ""
+msgstr "Usa un nombre de compartiments igual per X i Y"
 
 #: src/frontend/dockwidgets/HeatmapDock.cpp:474
-#, fuzzy, kde-format
-#| msgid "%1 bar plots: template \"%2\" loaded"
+#, kde-format
 msgid "%1 heatmap plots: template \"%2\" loaded"
-msgstr "Diagrames de barres %1: s'ha carregat la plantilla «%2»"
+msgstr ""
+"Diagrames de gràfic d'intensitat de colors %1: s'ha carregat la plantilla "
+"«%2»"
 
 #: src/frontend/dockwidgets/HistogramDock.cpp:245
 #, kde-format
@@ -18298,12 +18284,10 @@ msgid "Properties: Auto-/Cross-Correlation"
 msgstr "Propietats: Correlació creuada/automàtica"
 
 #: src/frontend/GuiObserver.cpp:367
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Properties: Image"
+#, kde-format
 msgctxt "@title:window"
 msgid "Properties: Heatmap"
-msgstr "Propietats: Imatge"
+msgstr "Propietats: Gràfic d'intensitat de colors"
 
 #: src/frontend/GuiObserver.cpp:372
 #, kde-format
@@ -19378,10 +19362,9 @@ msgstr "&Ves a la cel·la..."
 
 # skip-rule: t-sc-plot
 #: src/frontend/matrix/MatrixView.cpp:143
-#, fuzzy, kde-format
-#| msgid "Plot data"
+#, kde-format
 msgid "Plot Heatmap"
-msgstr "Dibuixa el diagrama de les dades"
+msgstr "Traça un gràfic d'intensitat de colors"
 
 #: src/frontend/matrix/MatrixView.cpp:145
 #, kde-format
@@ -20998,10 +20981,9 @@ msgstr "&Dibuixa"
 #. i18n: ectx: property (text), widget (QLabel, lMatrix)
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:233
 #: src/frontend/ui/dockwidgets/heatmapdock.ui:234
-#, fuzzy, kde-format
-#| msgid "Matrix"
+#, kde-format
 msgid "Matrix:"
-msgstr "Matriu"
+msgstr "Matriu:"
 
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:332
 #, kde-format
@@ -24301,10 +24283,9 @@ msgstr "Altura:"
 
 #. i18n: ectx: property (text), widget (QLabel, lHeatmap)
 #: src/frontend/ui/dockwidgets/axisdock.ui:104
-#, fuzzy, kde-format
-#| msgid "Heatmap"
+#, kde-format
 msgid "Heatmap:"
-msgstr "Gràfic d'intensitat de colors"
+msgstr "Gràfic d'intensitat de colors:"
 
 #. i18n: ectx: property (text), widget (QLabel, lStartDateTime)
 #. i18n: ectx: property (text), widget (QLabel, lStart)
@@ -25512,75 +25493,66 @@ msgstr "Dades, -:"
 msgid "Cap size:"
 msgstr "Mida de l'extrem:"
 
+# skip-rule: barb-igual
 #. i18n: ectx: property (text), widget (QLabel, lEqualNumberBins)
 #: src/frontend/ui/dockwidgets/heatmapdock.ui:27
-#, fuzzy, kde-format
-#| msgid "Number Options:"
+#, kde-format
 msgid "Equal Number Bins"
-msgstr "Opcions dels nombres:"
+msgstr "Nombre de compartiments igual"
 
 #. i18n: ectx: property (text), widget (QLabel, lSourceNumberBins)
 #: src/frontend/ui/dockwidgets/heatmapdock.ui:48
-#, fuzzy, kde-format
-#| msgid "Row Numbers"
+#, kde-format
 msgid "Source Number Bins"
-msgstr "Números de les files"
+msgstr "Nombre de compartiments de la font"
 
 #. i18n: ectx: property (text), widget (QLabel, lxNumberBins)
 #: src/frontend/ui/dockwidgets/heatmapdock.ui:55
-#, fuzzy, kde-format
-#| msgid "Number Options:"
+#, kde-format
 msgid "Number Bins X"
-msgstr "Opcions dels nombres:"
+msgstr "Nombre de compartiments X"
 
 #. i18n: ectx: property (text), widget (QLabel, label)
 #: src/frontend/ui/dockwidgets/heatmapdock.ui:69
-#, fuzzy, kde-format
-#| msgid "in"
+#, kde-format
 msgid "Min"
-msgstr "d'apropament"
+msgstr "Mín"
 
 #. i18n: ectx: property (text), widget (QLabel, lYColumn)
 #: src/frontend/ui/dockwidgets/heatmapdock.ui:118
-#, fuzzy, kde-format
-#| msgid "Column:"
+#, kde-format
 msgid "Y Column:"
-msgstr "Columna:"
+msgstr "Columna Y:"
 
 #. i18n: ectx: property (text), widget (QLabel, lyNumberBins)
 #: src/frontend/ui/dockwidgets/heatmapdock.ui:139
-#, fuzzy, kde-format
-#| msgid "Number Options:"
+#, kde-format
 msgid "Number Bins Y"
-msgstr "Opcions dels nombres:"
+msgstr "Nombre de compartiments Y"
 
 #. i18n: ectx: property (text), widget (QLabel, label_2)
 #: src/frontend/ui/dockwidgets/heatmapdock.ui:175
-#, fuzzy, kde-format
-#| msgid "max"
+#, kde-format
 msgid "Max"
-msgstr "max"
+msgstr "Màx"
 
 #. i18n: ectx: property (text), widget (QLabel, lDataSource)
 #: src/frontend/ui/dockwidgets/heatmapdock.ui:283
-#, fuzzy, kde-format
-#| msgid "Data Source"
+#, kde-format
 msgid "Data Source:"
-msgstr "Origen de les dades"
+msgstr "Font de les dades:"
 
 #. i18n: ectx: property (text), widget (QLabel, lXColumn)
 #: src/frontend/ui/dockwidgets/heatmapdock.ui:290
-#, fuzzy, kde-format
-#| msgid "Column:"
+#, kde-format
 msgid "X Column:"
-msgstr "Columna:"
+msgstr "Columna X:"
 
 #. i18n: ectx: property (text), widget (QLabel, label_4)
 #: src/frontend/ui/dockwidgets/heatmapdock.ui:313
-#, fuzzy, kde-format
-#| msgid "Center Line"
+#, kde-format
 msgid "Center Bins"
-msgstr "Línia del centre"
+msgstr "Centra els compartiments"
 
 #. i18n: ectx: property (text), widget (QLabel, lMinimum)
 #. i18n: ectx: property (text), widget (QLabel, lMinDateTime)
@@ -28533,7 +28505,7 @@ msgstr "Mosaic centrat"
 #: src/frontend/widgets/BackgroundWidget.cpp:286
 #, kde-format
 msgid "%1 elements: background color style changed"
-msgstr "%1 elements: s'ha canviat l'estil del color de fons"
+msgstr "%1 elements: ha canviat l'estil del color de fons"
 
 #: src/frontend/widgets/DatapickerCurveWidget.cpp:94
 #: src/frontend/widgets/DatapickerCurveWidget.cpp:99
