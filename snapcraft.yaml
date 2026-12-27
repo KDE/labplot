@@ -44,7 +44,7 @@ parts:
   qxlsx:
     plugin: cmake
     source: https://github.com/QtExcel/QXlsx.git
-    source-branch: master
+    source-tag: v1.5.1.1
     source-subdir: QXlsx
     build-snaps:
       - kde-qt6-core24-sdk/latest/beta
