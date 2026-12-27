@@ -3,13 +3,13 @@
 	Project              : LabPlot
 	Description          : widget for Scatter3DPlot properties
 	--------------------------------------------------------------------
-	SPDX-FileCopyrightText: 2024-2026 Alexander Semke <alexander.semke@web.de>
-	SPDX-FileCopyrightText: 2024 Kuntal Bar <barkuntal6@gmail.com>
+	SPDX-FileCopyrightText: 2026 Alexander Semke <alexander.semke@web.de>
 	SPDX-License-Identifier: GPL-2.0-or-later
 ***************************************************************************/
 
 #ifndef SCATTER3DPLOTDOCK_H
 #define SCATTER3DPLOTDOCK_H
+
 
 #include "BaseDock.h"
 #include "backend/worksheet/plots/3d/Scatter3DPlot.h"

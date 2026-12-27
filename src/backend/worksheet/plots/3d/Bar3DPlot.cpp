@@ -1,3 +1,12 @@
+/***************************************************************************
+	File                 : Bar3DPlot.cpp
+	Project              : LabPlot
+	Description          : 3D Bar Plot
+	--------------------------------------------------------------------
+	SPDX-FileCopyrightText: 2026 Alexander Semke <alexander.semke@web.de>
+	SPDX-License-Identifier: GPL-2.0-or-later
+***************************************************************************/
+
 #include "Bar3DPlot.h"
 #include "Bar3DPlotPrivate.h"
 #include "backend/core/AbstractColumn.h"

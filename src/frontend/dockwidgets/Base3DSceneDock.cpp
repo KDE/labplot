@@ -1,7 +1,7 @@
 /***************************************************************************
 	File                 : Base3DSceneDock.cpp
 	Project              : LabPlot
-	Description          : widget for Base3DScene properties (container)
+	Description          : widget for Base3DScene properties
 	--------------------------------------------------------------------
 	SPDX-FileCopyrightText: 2026 Alexander Semke <alexander.semke@web.de>
 	SPDX-License-Identifier: GPL-2.0-or-later

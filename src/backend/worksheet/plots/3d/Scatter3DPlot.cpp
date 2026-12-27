@@ -1,3 +1,12 @@
+/***************************************************************************
+	File                 : Scatter3DPlot.cpp
+	Project              : LabPlot
+	Description          : 3D Scatter Plot
+	--------------------------------------------------------------------
+	SPDX-FileCopyrightText: 2026 Alexander Semke <alexander.semke@web.de>
+	SPDX-License-Identifier: GPL-2.0-or-later
+***************************************************************************/
+
 #include "Scatter3DPlot.h"
 #include "Scatter3DPlotPrivate.h"
 #include "backend/core/AbstractColumn.h"

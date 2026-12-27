@@ -1,3 +1,12 @@
+/***************************************************************************
+	File                 : Scatter3DScene.h
+	Project              : LabPlot
+	Description          : 3D Scatter Scene
+	--------------------------------------------------------------------
+	SPDX-FileCopyrightText: 2026 Alexander Semke <alexander.semke@web.de>
+	SPDX-License-Identifier: GPL-2.0-or-later
+***************************************************************************/
+
 #ifndef SCATTER3DSCENE_H
 #define SCATTER3DSCENE_H
 

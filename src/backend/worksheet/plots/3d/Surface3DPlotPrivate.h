@@ -1,3 +1,12 @@
+/***************************************************************************
+	File                 : Surface3DPlotPrivate.h
+	Project              : LabPlot
+	Description          : 3D Surface Plot
+	--------------------------------------------------------------------
+	SPDX-FileCopyrightText: 2026 Alexander Semke <alexander.semke@web.de>
+	SPDX-License-Identifier: GPL-2.0-or-later
+***************************************************************************/
+
 #ifndef SURFACE3DPLOTPRIVATE_H
 #define SURFACE3DPLOTPRIVATE_H
 

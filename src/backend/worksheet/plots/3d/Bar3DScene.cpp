@@ -1,10 +1,9 @@
 /***************************************************************************
 	File                 : Bar3DScene.cpp
 	Project              : LabPlot
-	Description          : 3D Bar Plot
+	Description          : 3D Bar Scene
 	--------------------------------------------------------------------
-	SPDX-FileCopyrightText: 2025-2026 Alexander Semke <alexander.semke@web.de>
-	SPDX-FileCopyrightText: 2025 Kuntal Bar <barkuntal6@gmail.com>
+	SPDX-FileCopyrightText: 2026 Alexander Semke <alexander.semke@web.de>
 	SPDX-License-Identifier: GPL-2.0-or-later
 ***************************************************************************/
 

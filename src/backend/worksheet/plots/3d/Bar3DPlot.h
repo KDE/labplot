@@ -1,3 +1,12 @@
+/***************************************************************************
+	File                 : Bar3DPlot.h
+	Project              : LabPlot
+	Description          : 3D Bar Plot
+	--------------------------------------------------------------------
+	SPDX-FileCopyrightText: 2026 Alexander Semke <alexander.semke@web.de>
+	SPDX-License-Identifier: GPL-2.0-or-later
+***************************************************************************/
+
 #ifndef BAR3DPLOT_H
 #define BAR3DPLOT_H
 
