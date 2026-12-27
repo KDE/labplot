@@ -382,6 +382,8 @@ parts:
       - -DCMAKE_BUILD_TYPE=Release
       - -DCMAKE_INSTALL_PREFIX=/usr
       - -DQT_MAJOR_VERSION=6
+      - -DShiboken6_LIBRARY=/snap/kde-pyside6-core24-sdk/current/usr/lib/libshiboken6.cpython-312-$CRAFT_ARCH_TRIPLET_BUILD_FOR.so
+      - -DPySide6_ABI3_LIBRARY=/snap/kde-pyside6-core24-sdk/current/usr/lib/libpyside6.cpython-312-$CRAFT_ARCH_TRIPLET_BUILD_FOR.so
     build-environment:
       - CC: /usr/bin/gcc
       - CXX: /usr/bin/g++
