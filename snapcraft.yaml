@@ -257,6 +257,7 @@ parts:
       - python3-dev
       - r-base-core
       - libxslt-dev
+      - libduktape207
     stage-packages:
       - libmarkdown2
       - libglib2.0-0
@@ -315,6 +316,7 @@ parts:
       - libnsl2
       - patchelf
       - python3-build
+      - libduktape207
     stage-packages:
       - bison
       - discount
