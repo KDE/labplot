@@ -25706,8 +25706,7 @@ msgstr "Options des nombres :"
 
 #. i18n: ectx: property (text), widget (QLabel, label)
 #: src/frontend/ui/dockwidgets/heatmapdock.ui:69
-#, fuzzy, kde-format
-#| msgid "Min"
+#, kde-format
 msgid "Min"
 msgstr "Min"
 
@@ -25727,8 +25726,7 @@ msgstr "Options des nombres :"
 
 #. i18n: ectx: property (text), widget (QLabel, label_2)
 #: src/frontend/ui/dockwidgets/heatmapdock.ui:175
-#, fuzzy, kde-format
-#| msgid "Max"
+#, kde-format
 msgid "Max"
 msgstr "Max"
 
