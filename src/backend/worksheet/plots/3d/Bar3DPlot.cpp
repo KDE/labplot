@@ -74,9 +74,7 @@ void Bar3DPlot::setDataColumns(const QVector<const AbstractColumn*>& columns) {
 		// Initialize colors if needed
 		while (d->colors.size() < columns.size()) {
 			// Cycle through some default colors
-			static const QVector<QColor> defaultColors = {
-				Qt::blue, Qt::red, Qt::green, Qt::yellow, Qt::cyan, Qt::magenta
-			};
+			static const QVector<QColor> defaultColors = {Qt::blue, Qt::red, Qt::green, Qt::yellow, Qt::cyan, Qt::magenta};
 			d->colors << defaultColors[d->colors.size() % defaultColors.size()];
 		}
 		Q_EMIT dataColumnsChanged(columns);

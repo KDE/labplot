@@ -15,8 +15,8 @@
 #include "backend/worksheet/plots/3d/Axis3DPrivate.h"
 
 #include <QXmlStreamWriter>
-#include <QtGraphs/QValue3DAxis>
 #include <QtGraphs/QCategory3DAxis>
+#include <QtGraphs/QValue3DAxis>
 
 class Axis3DPrivate;
 Axis3D::Axis3D(QString name, Type type, AxisType axisType)
