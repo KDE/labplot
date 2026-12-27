@@ -4,14 +4,10 @@
 #include "backend/lib/XmlStreamReader.h"
 #include "backend/lib/commandtemplates.h"
 #include "backend/lib/trace.h"
-#include "backend/worksheet/WorksheetElementPrivate.h"
 #include "backend/worksheet/plots/3d/Scatter3DScenePrivate.h"
 
 #include <QGraphicsProxyWidget>
-#include <QGraphicsScene>
-#include <QIcon>
 #include <QMenu>
-#include <QXmlStreamAttributes>
 #include <QtGraphsWidgets/Q3DScatterWidgetItem>
 
 #include <KLocalizedString>
@@ -157,14 +153,13 @@ void Scatter3DScene::finalizeLoad() {
 // ##############################################################################
 // ##########################  getter methods  ##################################
 // ##############################################################################
-
-// Spreadsheet parameters
 BASIC_SHARED_D_READER_IMPL(Scatter3DScene, const AbstractColumn*, xColumn, xColumn)
 BASIC_SHARED_D_READER_IMPL(Scatter3DScene, const AbstractColumn*, yColumn, yColumn)
 BASIC_SHARED_D_READER_IMPL(Scatter3DScene, const AbstractColumn*, zColumn, zColumn)
 BASIC_SHARED_D_READER_IMPL(Scatter3DScene, QString, xColumnPath, xColumnPath)
 BASIC_SHARED_D_READER_IMPL(Scatter3DScene, QString, yColumnPath, yColumnPath)
 BASIC_SHARED_D_READER_IMPL(Scatter3DScene, QString, zColumnPath, zColumnPath)
+
 // ##############################################################################
 // #################  setter methods and undo commands ##########################
 // ##############################################################################
@@ -281,6 +276,24 @@ void Scatter3DScene::handleChildRemoved(const AbstractAspect* child) {
 		if (auto* widget = m_scatter->widget())
 			widget->update();
 	}
+}
+
+
+QMenu* Scatter3DScene::createContextMenu() {
+	auto* action = new QAction(QIcon::fromTheme(QStringLiteral("labplot-3d-plot")), i18n("Add New 3D Scatter Plot"), this);
+	connect(action, &QAction::triggered, this, &Scatter3DScene::addPlot);
+
+	auto* menu = WorksheetElement::createContextMenu();
+	auto* visibilityAction = this->visibilityAction();
+	menu->insertAction(visibilityAction, action);
+	menu->insertSeparator(visibilityAction);
+
+	return menu;
+}
+
+void Scatter3DScene::addPlot() {
+	auto* plot = new Scatter3DPlot(i18n("3D Scatter Plot"));
+	addChild(plot);
 }
 
 // #####################################################################
@@ -483,37 +496,4 @@ bool Scatter3DScene::load(XmlStreamReader* reader, bool preview) {
 	finalizeLoad();
 
 	return true;
-}
-
-// ##############################################################################
-// ######################### Context Menu  ######################################
-// ##############################################################################
-
-void Scatter3DScene::initMenus() {
-	m_addNewMenu = new QMenu(i18n("Add New"));
-	m_addNewMenu->setIcon(QIcon::fromTheme(QStringLiteral("list-add")));
-
-	auto* action = new QAction(QIcon::fromTheme(QStringLiteral("labplot-3d-plot")), i18n("3D Scatter"), this);
-	connect(action, &QAction::triggered, this, &Scatter3DScene::addPlot);
-	m_addNewMenu->addAction(action);
-
-	m_menusInitialized = true;
-}
-
-QMenu* Scatter3DScene::createContextMenu() {
-	if (!m_menusInitialized)
-		initMenus();
-
-	QMenu* menu = WorksheetElement::createContextMenu();
-	QAction* visibilityAction = this->visibilityAction();
-
-	menu->insertMenu(visibilityAction, m_addNewMenu);
-	menu->insertSeparator(visibilityAction);
-
-	return menu;
-}
-
-void Scatter3DScene::addPlot() {
-	auto* plot = new Scatter3DPlot(i18n("Scatter Plot"));
-	addChild(plot);
 }

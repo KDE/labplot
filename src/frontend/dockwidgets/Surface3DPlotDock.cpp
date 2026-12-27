@@ -29,10 +29,6 @@ Surface3DPlotDock::Surface3DPlotDock(QWidget* parent)
 	ui.bColorMap->setIcon(QIcon::fromTheme(QLatin1String("color-management")));
 	ui.lColorMapPreview->setMaximumHeight(ui.bColorMap->height());
 
-	// Populate color type combo box
-	ui.cbColorType->addItem(i18n("Single Color"));
-	ui.cbColorType->addItem(i18n("Color Map"));
-
 	const QVector<TreeViewComboBox*> treeViews(QVector<TreeViewComboBox*>() << ui.cbXColumn << ui.cbYColumn << ui.cbZColumn);
 
 	for (auto* view : treeViews)
@@ -126,10 +122,15 @@ void Surface3DPlotDock::retranslateUi() {
 	ui.cbDataSourceType->addItem(i18n("Spreadsheet"));
 	ui.cbDataSourceType->addItem(i18n("Matrix"));
 
+	ui.cbColorType->clear();
+	ui.cbColorType->addItem(i18n("Single Color"));
+	ui.cbColorType->addItem(i18n("Color Map"));
+
 	ui.cbDrawType->clear();
 	ui.cbDrawType->addItem(i18n("Wireframe"));
 	ui.cbDrawType->addItem(i18n("Surface"));
-	ui.cbDrawType->addItem(i18n("Wireframe & Surface"));
+	ui.cbDrawType->addItem(i18n("Wireframe and Surface"));
+	ui.cbDrawType->addItem(i18n("Filled Surface"));
 }
 
 //*************************************************************
@@ -351,5 +352,5 @@ void Surface3DPlotDock::load() {
 
 void Surface3DPlotDock::loadConfig(KConfig& config) {
 	Q_UNUSED(config)
-	// Future: load default plot settings
+	// TODO: load default plot settings
 }

@@ -1391,17 +1391,17 @@ void WorksheetView::addNew(QAction* action) {
 		break;
 	}
 	case AddNewMode::Surface3D: {
-		auto* scene = new Surface3DScene(i18n("3D Surface"));
+		auto* scene = new Surface3DScene(i18n("3D Surface Scene"));
 		aspect = scene;
 		break;
 	}
 	case AddNewMode::Scatter3D: {
-		auto* scene = new Scatter3DScene(i18n("3D Scatter"));
+		auto* scene = new Scatter3DScene(i18n("3D Scatter Scene"));
 		aspect = scene;
 		break;
 	}
 	case AddNewMode::Bar3D: {
-		auto* scene = new Bar3DScene(i18n("3D Bars"));
+		auto* scene = new Bar3DScene(i18n("3D Bars Scene"));
 		aspect = scene;
 		break;
 	}

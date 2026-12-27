@@ -115,21 +115,11 @@
        </item>
       </layout>
      </widget>
-     <widget class="QWidget" name="tabMesh">
+     <widget class="QWidget" name="tabBars">
       <attribute name="title">
-       <string>Mesh</string>
+       <string>Bars</string>
       </attribute>
       <layout class="QGridLayout" name="gridLayout_2">
-       <item row="0" column="0">
-        <widget class="QLabel" name="lColumn">
-         <property name="text">
-          <string>Column:</string>
-         </property>
-        </widget>
-       </item>
-       <item row="0" column="1">
-        <widget class="QComboBox" name="cbColumn"/>
-       </item>
        <item row="1" column="0">
         <widget class="QLabel" name="lColor">
          <property name="text">
@@ -137,8 +127,22 @@
          </property>
         </widget>
        </item>
-       <item row="1" column="1">
-        <widget class="KColorButton" name="kcbColor"/>
+       <item row="0" column="2">
+        <widget class="QComboBox" name="cbColumn">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+        </widget>
+       </item>
+       <item row="0" column="0">
+        <widget class="QLabel" name="lColumn">
+         <property name="text">
+          <string>Column:</string>
+         </property>
+        </widget>
        </item>
        <item row="2" column="0">
         <spacer name="verticalSpacer_2">
@@ -153,6 +157,25 @@
          </property>
         </spacer>
        </item>
+       <item row="1" column="2">
+        <widget class="KColorButton" name="kcbColor"/>
+       </item>
+       <item row="0" column="1">
+        <spacer name="horizontalSpacer">
+         <property name="orientation">
+          <enum>Qt::Orientation::Horizontal</enum>
+         </property>
+         <property name="sizeType">
+          <enum>QSizePolicy::Policy::Fixed</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>10</width>
+           <height>20</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
       </layout>
      </widget>
     </widget>
@@ -161,11 +184,6 @@
  </widget>
  <customwidgets>
   <customwidget>
-   <class>KComboBox</class>
-   <extends>QComboBox</extends>
-   <header>kcombobox.h</header>
-  </customwidget>
-  <customwidget>
    <class>KColorButton</class>
    <extends>QPushButton</extends>
    <header>kcolorbutton.h</header>
@@ -173,12 +191,12 @@
   <customwidget>
    <class>TimedLineEdit</class>
    <extends>QLineEdit</extends>
-   <header>src/frontend/widgets/TimedLineEdit.h</header>
+   <header>TimedLineEdit.h</header>
   </customwidget>
   <customwidget>
    <class>ResizableTextEdit</class>
    <extends>QTextEdit</extends>
-   <header>src/frontend/widgets/ResizableTextEdit.h</header>
+   <header>ResizableTextEdit.h</header>
   </customwidget>
  </customwidgets>
  <tabstops>

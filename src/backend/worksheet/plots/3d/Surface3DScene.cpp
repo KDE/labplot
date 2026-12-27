@@ -14,13 +14,9 @@
 #include "Surface3DScenePrivate.h"
 #include "backend/lib/XmlStreamReader.h"
 #include "backend/lib/commandtemplates.h"
-#include "backend/lib/macros.h"
-#include "backend/worksheet/WorksheetElementPrivate.h"
 #include "tools/ColorMapsManager.h"
 
 #include <QGraphicsProxyWidget>
-#include <QGraphicsScene>
-#include <QIcon>
 #include <QMenu>
 #include <QtGraphsWidgets/Q3DSurfaceWidgetItem>
 
@@ -49,9 +45,9 @@ Surface3DScene::Surface3DScene(const QString& name, bool loading)
 
 	// Only create default axes when NOT loading from file
 	if (!loading) {
-		Axis3D* xAxis = new Axis3D(QStringLiteral("x-axis"), Axis3D::X);
-		Axis3D* yAxis = new Axis3D(QStringLiteral("y-axis"), Axis3D::Y);
-		Axis3D* zAxis = new Axis3D(QStringLiteral("z-axis"), Axis3D::Z);
+		Axis3D* xAxis = new Axis3D(QStringLiteral("x"), Axis3D::X);
+		Axis3D* yAxis = new Axis3D(QStringLiteral("y"), Axis3D::Y);
+		Axis3D* zAxis = new Axis3D(QStringLiteral("z"), Axis3D::Z);
 		addChild(xAxis);
 		addChild(yAxis);
 		addChild(zAxis);
@@ -367,6 +363,23 @@ void Surface3DScene::setZColumn(const AbstractColumn* zCol) {
 		if (zCol->parentAspect())
 			connect(zCol->parentAspect(), &AbstractAspect::childAspectAboutToBeRemoved, this, &Surface3DScene::zColumnAboutToBeRemoved);
 	}
+}
+
+QMenu* Surface3DScene::createContextMenu() {
+	auto* action = new QAction(QIcon::fromTheme(QStringLiteral("labplot-3d-plot")), i18n("Add New 3D Surface Plot"), this);
+	connect(action, &QAction::triggered, this, &Surface3DScene::addPlot);
+
+	auto* menu = WorksheetElement::createContextMenu();
+	auto* visibilityAction = this->visibilityAction();
+	menu->insertAction(visibilityAction, action);
+	menu->insertSeparator(visibilityAction);
+
+	return menu;
+}
+
+void Surface3DScene::addPlot() {
+	auto* plot = new Surface3DPlot(i18n("3D Surface Plot"));
+	addChild(plot);
 }
 
 // #####################################################################
@@ -854,44 +867,8 @@ bool Surface3DScene::load(XmlStreamReader* reader, bool preview) {
 		}
 	}
 
-	// Set up dataColumns if needed
-	// d->dataColumns.resize(d->columnPaths.size());  // Adjust based on your implementation
-
 	// Connect axes after all children are loaded
 	finalizeLoad();
 
 	return true;
-}
-
-// ##############################################################################
-// ######################### Context Menu  ######################################
-// ##############################################################################
-
-void Surface3DScene::initMenus() {
-	m_addNewMenu = new QMenu(i18n("Add New"));
-	m_addNewMenu->setIcon(QIcon::fromTheme(QStringLiteral("list-add")));
-
-	auto* action = new QAction(QIcon::fromTheme(QStringLiteral("labplot-3d-plot")), i18n("3D Surface"), this);
-	connect(action, &QAction::triggered, this, &Surface3DScene::addPlot);
-	m_addNewMenu->addAction(action);
-
-	m_menusInitialized = true;
-}
-
-QMenu* Surface3DScene::createContextMenu() {
-	if (!m_menusInitialized)
-		initMenus();
-
-	QMenu* menu = WorksheetElement::createContextMenu();
-	QAction* visibilityAction = this->visibilityAction();
-
-	menu->insertMenu(visibilityAction, m_addNewMenu);
-	menu->insertSeparator(visibilityAction);
-
-	return menu;
-}
-
-void Surface3DScene::addPlot() {
-	auto* plot = new Surface3DPlot(i18n("Surface Plot"));
-	addChild(plot);
 }

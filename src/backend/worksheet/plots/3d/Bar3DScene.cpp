@@ -10,21 +10,13 @@
 
 #include "Bar3DScene.h"
 #include "Axis3D.h"
-#include "Bar3DPlot.h"
 #include "Bar3DScenePrivate.h"
 #include "backend/lib/XmlStreamReader.h"
 #include "backend/lib/commandtemplates.h"
-#include "backend/lib/trace.h"
-#include "backend/worksheet/WorksheetElementPrivate.h"
 #include "backend/worksheet/plots/3d/Bar3DPlot.h"
 
 #include <QGraphicsProxyWidget>
-#include <QGraphicsScene>
-#include <QIcon>
 #include <QMenu>
-#include <QtGraphsWidgets/Q3DBarsWidgetItem>
-
-#include <KLocalizedString>
 #include <QtGraphsWidgets/Q3DBarsWidgetItem>
 
 #include <KLocalizedString>
@@ -268,7 +260,24 @@ void Bar3DScene::setPrevRect(const QRectF& prevRect) {
 	exec(new Bar3DSceneAreaSetPrevRectCmd(d, prevRect));
 }
 
-void Bar3DScene::handleResize(double horizontalRatio, double verticalRatio, bool pageResize) {
+void Bar3DScene::handleResize(double /* horizontalRatio */, double /* verticalRatio */, bool /* pageResize */) {
+}
+
+QMenu* Bar3DScene::createContextMenu() {
+	auto* action = new QAction(QIcon::fromTheme(QStringLiteral("labplot-3d-plot")), i18n("3D Bar Plot"), this);
+	connect(action, &QAction::triggered, this, &Bar3DScene::addPlot);
+
+	auto* menu = WorksheetElement::createContextMenu();
+	auto* visibilityAction = this->visibilityAction();
+	menu->insertAction(visibilityAction, action);
+	menu->insertSeparator(visibilityAction);
+
+	return menu;
+}
+
+void Bar3DScene::addPlot() {
+	auto* plot = new Bar3DPlot(i18n("Bar Plot"));
+	addChild(plot);
 }
 
 // #####################################################################
@@ -492,35 +501,3 @@ bool Bar3DScene::load(XmlStreamReader* reader, bool preview) {
 	return true;
 }
 
-// ##############################################################################
-// ######################### Context Menu  ######################################
-// ##############################################################################
-
-void Bar3DScene::initMenus() {
-	m_addNewMenu = new QMenu(i18n("Add New"));
-	m_addNewMenu->setIcon(QIcon::fromTheme(QStringLiteral("list-add")));
-
-	auto* action = new QAction(QIcon::fromTheme(QStringLiteral("labplot-3d-plot")), i18n("3D Bar"), this);
-	connect(action, &QAction::triggered, this, &Bar3DScene::addPlot);
-	m_addNewMenu->addAction(action);
-
-	m_menusInitialized = true;
-}
-
-QMenu* Bar3DScene::createContextMenu() {
-	if (!m_menusInitialized)
-		initMenus();
-
-	QMenu* menu = WorksheetElement::createContextMenu();
-	QAction* visibilityAction = this->visibilityAction();
-
-	menu->insertMenu(visibilityAction, m_addNewMenu);
-	menu->insertSeparator(visibilityAction);
-
-	return menu;
-}
-
-void Bar3DScene::addPlot() {
-	auto* plot = new Bar3DPlot(i18n("Bar Plot"));
-	addChild(plot);
-}

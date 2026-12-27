@@ -34,11 +34,8 @@ public Q_SLOTS:
 	void addPlot();
 
 private:
-	void initMenus();
 	void handleChildAdded(const AbstractAspect*);
 	void handleChildRemoved(const AbstractAspect*);
-	QMenu* m_addNewMenu{nullptr};
-	bool m_menusInitialized{false};
 
 private Q_SLOTS:
 	void xColumnAboutToBeRemoved(const AbstractAspect*);

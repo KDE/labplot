@@ -2,10 +2,9 @@
 #include "Scatter3DPlotPrivate.h"
 #include "backend/core/AbstractColumn.h"
 
-#include <KConfig>
-#include <QVector3D>
 #include <QtGraphs/QScatter3DSeries>
-#include <QtGraphs/QScatterDataProxy>
+
+#include <KConfig>
 
 Scatter3DPlot::Scatter3DPlot(const QString& name)
 	: WorksheetElement(name, new Scatter3DPlotPrivate(this), AspectType::Scatter3DPlot) {

@@ -41,11 +41,8 @@ public Q_SLOTS:
 
 private:
 	Q_DECLARE_PRIVATE(Bar3DScene)
-	void initMenus();
 	void handleChildAdded(const AbstractAspect*);
 	void handleChildRemoved(const AbstractAspect*);
-	QMenu* m_addNewMenu{nullptr};
-	bool m_menusInitialized{false};
 
 protected:
 	void handleResize(double horizontalRatio, double verticalRatio, bool pageResize = false) override;
