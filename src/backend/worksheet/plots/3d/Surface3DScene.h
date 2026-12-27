@@ -21,7 +21,7 @@ class Surface3DScene : public Base3DScene {
 public:
 	Surface3DScene(const QString& name, bool loading = false);
 	~Surface3DScene() override;
-	enum DataSource { DataSource_Spreadsheet = 0, DataSource_Matrix = 1, DataSource_Empty = 2 };
+	enum DataSource { DataSource_Spreadsheet = 0, DataSource_Matrix = 1 };
 	enum DrawMode { DrawWireframe = 1, DrawSurface = 2, DrawWireframeSurface = 3 };
 
 	BASIC_D_ACCESSOR_DECL(DataSource, dataSource, DataSource)

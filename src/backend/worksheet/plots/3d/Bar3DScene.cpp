@@ -499,4 +499,3 @@ bool Bar3DScene::load(XmlStreamReader* reader, bool preview) {
 
 	return true;
 }
-

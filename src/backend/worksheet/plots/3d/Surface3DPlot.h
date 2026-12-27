@@ -33,7 +33,6 @@ public:
 	enum DataSource {
 		DataSource_Spreadsheet = 0,
 		DataSource_Matrix = 1,
-		DataSource_Empty = 2,
 	};
 
 	enum ColorType {

@@ -19,7 +19,7 @@ public:
 	explicit Surface3DPlotPrivate(Surface3DPlot*);
 
 	Surface3DPlot::DrawMode drawMode{Surface3DPlot::DrawSurface};
-	Surface3DPlot::DataSource dataSource{Surface3DPlot::DataSource_Empty};
+	Surface3DPlot::DataSource dataSource{Surface3DPlot::DataSource_Matrix};
 	Surface3DPlot::ColorType colorType{Surface3DPlot::SingleColor};
 	bool flatShading{false};
 	bool smooth{false};

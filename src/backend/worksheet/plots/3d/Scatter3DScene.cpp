@@ -287,7 +287,6 @@ void Scatter3DScene::handleChildRemoved(const AbstractAspect* child) {
 	}
 }
 
-
 QMenu* Scatter3DScene::createContextMenu() {
 	auto* action = new QAction(QIcon::fromTheme(QStringLiteral("labplot-3d-plot")), i18n("Add New 3D Scatter Plot"), this);
 	connect(action, &QAction::triggered, this, &Scatter3DScene::addPlot);
