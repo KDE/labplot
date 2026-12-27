@@ -48,6 +48,7 @@
 #include <QClipboard>
 #include <QGraphicsOpacityEffect>
 #include <QGraphicsPixmapItem>
+#include <QGraphicsProxyWidget>
 #include <QImage>
 #include <QMenu>
 #include <QMimeData>
@@ -864,6 +865,16 @@ void WorksheetView::resizeEvent(QResizeEvent* event) {
 }
 
 void WorksheetView::wheelEvent(QWheelEvent* event) {
+	// Check if mouse is over a 3D scene - let it handle zoom
+	auto items = this->items(event->position().toPoint());
+	for (auto* item : items) {
+		if (auto* proxy = qgraphicsitem_cast<QGraphicsProxyWidget*>(item)) {
+			// Let the proxy widget (3D scene) handle zoom
+			QGraphicsView::wheelEvent(event);
+			return;
+		}
+	}
+
 	if (isInteractive() && (m_mouseMode == MouseMode::ZoomSelection || (QApplication::keyboardModifiers() & Qt::ControlModifier))) {
 		if (!zoomFitNoneAction)
 			initActions();
@@ -915,6 +926,16 @@ void WorksheetView::animFinished() {
 }
 
 void WorksheetView::mousePressEvent(QMouseEvent* event) {
+	// Check if mouse is over a 3D scene - let it handle its own events
+	auto items = this->items(event->pos());
+	for (auto* item : items) {
+		if (auto* proxy = qgraphicsitem_cast<QGraphicsProxyWidget*>(item)) {
+			// Let the proxy widget (3D scene) handle the event
+			QGraphicsView::mousePressEvent(event);
+			return;
+		}
+	}
+
 	// prevent the deselection of items when context menu event
 	// was triggered (right button click)
 	if (event->button() == Qt::RightButton) {
