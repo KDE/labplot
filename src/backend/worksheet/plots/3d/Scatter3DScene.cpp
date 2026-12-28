@@ -126,8 +126,10 @@ void Scatter3DScene::finalizeLoad() {
 	// Add all plot series to the scene now that they have loaded their properties
 	for (auto* plot : children<Scatter3DPlot>()) {
 		QScatter3DSeries* series = plot->series();
-		if (!m_scatter->seriesList().contains(series))
+		if (!m_scatter->seriesList().contains(series)) {
 			m_scatter->addSeries(series);
+			series->setVisible(plot->isVisible());
+		}
 	}
 
 	// Initialize the widget after load
@@ -257,14 +259,23 @@ void Scatter3DScene::handleChildAdded(const AbstractAspect* child) {
 	if (!plot)
 		return;
 
+	// Connect to visibility changes
+	connect(plot, &Scatter3DPlot::visibleChanged, this, [this, plot](bool visible) {
+		auto* series = plot->series();
+		if (series)
+			series->setVisible(visible);
+	});
+
 	// Don't add series during load - finalizeLoad will handle it
 	if (isLoading())
 		return;
 
 	// Add the plot's series to the scene
 	QScatter3DSeries* series = plot->series();
-	if (!m_scatter->seriesList().contains(series))
+	if (!m_scatter->seriesList().contains(series)) {
 		m_scatter->addSeries(series);
+		series->setVisible(plot->isVisible());
+	}
 
 	// Trigger retransform if columns are already set
 	if (plot->xColumn() && plot->yColumn() && plot->zColumn())
@@ -368,8 +379,10 @@ void Scatter3DScenePrivate::recalc() {
 		series->dataProxy()->resetArray(*data);
 
 		// Add to scene if not already added
-		if (!q->m_scatter->seriesList().contains(series))
+		if (!q->m_scatter->seriesList().contains(series)) {
 			q->m_scatter->addSeries(series);
+			series->setVisible(plot->isVisible());
+		}
 	}
 
 	Q_EMIT q->changed();

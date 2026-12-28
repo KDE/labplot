@@ -235,6 +235,7 @@ void Surface3DPlot::save(QXmlStreamWriter* writer) const {
 	writeBasicAttributes(writer);
 
 	writer->writeStartElement("general");
+	writer->writeAttribute("visible", QString::number(d->isVisible()));
 	writer->writeAttribute("dataSource", QString::number(static_cast<int>(d->dataSource)));
 	writer->writeAttribute("drawMode", QString::number(static_cast<int>(d->drawMode)));
 	writer->writeAttribute("colorType", QString::number(static_cast<int>(d->colorType)));
@@ -279,6 +280,10 @@ bool Surface3DPlot::load(XmlStreamReader* reader, bool preview) {
 
 		if (reader->name() == QLatin1String("general")) {
 			attribs = reader->attributes();
+
+			str = attribs.value(QStringLiteral("visible")).toString();
+			if (!str.isEmpty())
+				d->setVisible(str.toInt());
 
 			str = attribs.value(QStringLiteral("dataSource")).toString();
 			if (!str.isEmpty())

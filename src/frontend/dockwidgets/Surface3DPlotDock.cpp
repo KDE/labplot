@@ -74,6 +74,8 @@ void Surface3DPlotDock::setPlots(const QList<Surface3DPlot*>& plots) {
 	ui.cbMatrix->setModel(model);
 
 	// show the properties of the first plot
+	ui.chkVisible->setChecked(m_plot->isVisible());
+
 	// tab "General"
 	ui.cbDataSourceType->setCurrentIndex(static_cast<int>(m_plot->dataSource()));
 	ui.cbXColumn->setAspect(m_plot->xColumn());

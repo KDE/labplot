@@ -15,7 +15,6 @@
 #include <backend/core/AspectTreeModel.h>
 
 #include <QGridLayout>
-#include <QVBoxLayout>
 
 #include <KLocalizedString>
 
@@ -26,12 +25,10 @@ Bar3DPlotDock::Bar3DPlotDock(QWidget* parent)
 	setVisibilityWidgets(ui.chkVisible);
 	this->retranslateUi();
 
-	// data-columns widget - add to frameColumns with a layout
-	auto* frameLayout = new QVBoxLayout(ui.frameColumns);
-	frameLayout->setContentsMargins(0, 0, 0, 0);
-	frameLayout->setSpacing(2);
-	m_dataColumnsWidget = new DataColumnsWidget(ui.frameColumns);
-	frameLayout->addWidget(m_dataColumnsWidget);
+	// data-columns widget
+	auto* gridLayout = static_cast<QGridLayout*>(ui.tabGeneral->layout());
+	m_dataColumnsWidget = new DataColumnsWidget(this);
+	gridLayout->addWidget(m_dataColumnsWidget, 3, 2, 1, 1);
 
 	// SIGNALs/SLOTs
 	connect(m_dataColumnsWidget, &DataColumnsWidget::dataColumnsChanged, this, &Bar3DPlotDock::dataColumnsChanged);
@@ -50,6 +47,9 @@ void Bar3DPlotDock::setPlots(const QList<Bar3DPlot*>& plots) {
 	model->enablePlottableColumnsOnly(true);
 	model->enableShowPlotDesignation(true);
 	model->setSelectableAspects({AspectType::Column});
+
+	// show the properties of the first plot
+	ui.chkVisible->setChecked(m_plot->isVisible());
 
 	// Connect to plot signals
 	for (auto* plot : m_plots) {

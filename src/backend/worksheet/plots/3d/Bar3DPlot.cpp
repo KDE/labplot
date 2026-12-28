@@ -114,6 +114,7 @@ void Bar3DPlot::save(QXmlStreamWriter* writer) const {
 	writeBasicAttributes(writer);
 
 	writer->writeStartElement("general");
+	writer->writeAttribute("visible", QString::number(d->isVisible()));
 	writer->writeEndElement();
 
 	// Save data columns with their colors
@@ -150,7 +151,9 @@ bool Bar3DPlot::load(XmlStreamReader* reader, bool preview) {
 
 		if (reader->name() == QLatin1String("general")) {
 			attribs = reader->attributes();
-			// Old format compatibility - ignore single color
+			str = attribs.value(QStringLiteral("visible")).toString();
+			if (!str.isEmpty())
+				d->setVisible(str.toInt());
 		} else if (reader->name() == QLatin1String("datacolumn")) {
 			attribs = reader->attributes();
 			str = attribs.value(QStringLiteral("path")).toString();

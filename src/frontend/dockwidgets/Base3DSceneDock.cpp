@@ -45,6 +45,7 @@ void Base3DSceneDock::setScenes(const QList<Base3DScene*>& scenes) {
 	setAspects(scenes);
 
 	// Show properties of the first scene
+	ui.chkVisible->setChecked(m_scene->isVisible());
 	ui.slXRot->setValue(m_scene->xRotation());
 	ui.sbXRot->setValue(m_scene->xRotation());
 	ui.slYRot->setValue(m_scene->yRotation());

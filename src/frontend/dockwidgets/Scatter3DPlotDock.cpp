@@ -52,6 +52,7 @@ void Scatter3DPlotDock::setPlots(const QList<Scatter3DPlot*>& plots) {
 	ui.cbZCoordinate->setModel(model);
 
 	// show the properties of the first plot
+	ui.chkVisible->setChecked(m_plot->isVisible());
 	ui.cbXCoordinate->setAspect(m_plot->xColumn());
 	ui.cbYCoordinate->setAspect(m_plot->yColumn());
 	ui.cbZCoordinate->setAspect(m_plot->zColumn());

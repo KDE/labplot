@@ -209,6 +209,13 @@ void Surface3DScene::handleChildAdded(const AbstractAspect* child) {
 	if (!plot)
 		return;
 
+	// Connect to visibility changes
+	connect(plot, &Surface3DPlot::visibleChanged, this, [this, plot](bool visible) {
+		auto* series = plot->series();
+		if (series)
+			series->setVisible(visible);
+	});
+
 	// Connect to Plot changes to trigger recalc
 	connect(plot, &Surface3DPlot::sourceTypeChanged, this, &Surface3DScene::recalc);
 	connect(plot, &Surface3DPlot::xColumnChanged, this, &Surface3DScene::recalc);
@@ -507,8 +514,10 @@ void Surface3DScenePrivate::generateMatrixData(Surface3DPlot* plot) const {
 	}
 
 	// Add to scene if not already added
-	if (!q->m_surface->seriesList().contains(series))
+	if (!q->m_surface->seriesList().contains(series)) {
 		q->m_surface->addSeries(series);
+		series->setVisible(plot->isVisible());
+	}
 }
 
 void Surface3DScenePrivate::generateSpreadsheetData(Surface3DPlot* plot) const {
@@ -613,8 +622,10 @@ void Surface3DScenePrivate::generateSpreadsheetData(Surface3DPlot* plot) const {
 	}
 
 	// Add to scene if not already added
-	if (!q->m_surface->seriesList().contains(series))
+	if (!q->m_surface->seriesList().contains(series)) {
 		q->m_surface->addSeries(series);
+		series->setVisible(plot->isVisible());
+	}
 }
 
 // ##############################################################################

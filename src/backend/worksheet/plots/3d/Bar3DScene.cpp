@@ -146,6 +146,15 @@ void Bar3DScene::handleChildAdded(const AbstractAspect* child) {
 	if (!plot)
 		return;
 
+	// Connect to visibility changes
+	connect(plot, &Bar3DPlot::visibleChanged, this, [this, plot](bool visible) {
+		const auto& seriesList = plot->seriesList();
+		for (auto* series : seriesList) {
+			if (series)
+				series->setVisible(visible);
+		}
+	});
+
 	// Connect to Plot column changes to trigger recalc
 	connect(plot, &Bar3DPlot::dataColumnsChanged, this, &Bar3DScene::recalc);
 
@@ -358,6 +367,7 @@ void Bar3DScenePrivate::recalc() {
 			// Use plot color for this column
 			QColor seriesColor = colIdx < colors.size() ? colors[colIdx] : Qt::blue;
 			series->setBaseColor(seriesColor);
+			series->setVisible(plot->isVisible());
 
 			q->m_bar->addSeries(series);
 			plot->addSeries(series);
