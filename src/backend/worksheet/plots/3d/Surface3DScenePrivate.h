@@ -16,6 +16,7 @@
 #include <backend/matrix/Matrix.h>
 
 class Surface3DScene;
+class Surface3DPlot;
 class AbstractColumn;
 
 class Surface3DScenePrivate : public Base3DScenePrivate {
@@ -42,8 +43,8 @@ public:
 	QString zColumnPath;
 
 	// Data generation
-	void generateMatrixData() const;
-	void generateSpreadsheetData() const;
+	void generateMatrixData(Surface3DPlot*) const;
+	void generateSpreadsheetData(Surface3DPlot*) const;
 
 	// Export
 	void saveSpreadsheetConfig(QXmlStreamWriter*) const;

@@ -266,15 +266,11 @@ void Surface3DScene::handleChildRemoved(const AbstractAspect* child) {
 	if (!plot)
 		return;
 
-	// Clear all series and recalc from remaining children
+	// Remove only this plot's series
 	if (m_surface) {
-		// Remove all series
-		auto seriesList = m_surface->seriesList();
-		for (auto* series : seriesList)
+		auto* series = plot->series();
+		if (series && m_surface->seriesList().contains(series))
 			m_surface->removeSeries(series);
-
-		// Recalc will rebuild from remaining Plot children
-		recalc();
 
 		if (auto* widget = m_surface->widget())
 			widget->update();
@@ -394,59 +390,63 @@ Surface3DScenePrivate::Surface3DScenePrivate(Surface3DScene* owner)
 }
 
 void Surface3DScenePrivate::recalc() {
-	// Get the plot to check what data it has
-	auto plots = q->children<Surface3DPlot>();
+	// Process all child Surface3DPlots
+	auto plots = q->children<Surface3DPlot>(AbstractAspect::ChildIndexFlag::IncludeHidden);
 	if (plots.isEmpty())
 		return;
 
-	auto* plot = plots.first();
-
-	// Generate based on what data the plot has
-	// Check matrix first, then columns
-	if (plot->matrix())
-		generateMatrixData();
-	else if (plot->xColumn() && plot->yColumn() && plot->zColumn())
-		generateSpreadsheetData();
-	else
-		return;
+	for (auto* plot : plots) {
+		// Generate data based on what the plot has
+		if (plot->matrix())
+			generateMatrixData(plot);
+		else if (plot->xColumn() && plot->yColumn() && plot->zColumn())
+			generateSpreadsheetData(plot);
+	}
 
 	Q_EMIT q->changed();
 }
 
 void Surface3DScenePrivate::updateDrawMode() const {
-	QSurface3DSeries* series = q->m_surface->seriesList().first();
-	series->setDrawMode(static_cast<QSurface3DSeries::DrawFlags>(drawMode));
+	auto plots = q->children<Surface3DPlot>(AbstractAspect::ChildIndexFlag::IncludeHidden);
+	for (auto* plot : plots) {
+		auto* series = plot->series();
+		if (series)
+			series->setDrawMode(static_cast<QSurface3DSeries::DrawFlags>(plot->drawMode()));
+	}
 	Q_EMIT q->changed();
 }
 
 void Surface3DScenePrivate::updateColor() const {
-	auto* series = q->m_surface->seriesList().first();
-	if (!series)
-		return;
-	series->setBaseColor(color);
+	auto plots = q->children<Surface3DPlot>(AbstractAspect::ChildIndexFlag::IncludeHidden);
+	for (auto* plot : plots) {
+		auto* series = plot->series();
+		if (series)
+			series->setBaseColor(plot->color());
+	}
 	Q_EMIT q->changed();
 }
 
 void Surface3DScenePrivate::updateFlatShading() const {
-	QSurface3DSeries* series = q->m_surface->seriesList().first();
-	// QtGraphs API: use setShading() instead of setFlatShadingEnabled()
-	series->setShading(flatShading ? QSurface3DSeries::Shading::Flat : QSurface3DSeries::Shading::Smooth);
+	auto plots = q->children<Surface3DPlot>(AbstractAspect::ChildIndexFlag::IncludeHidden);
+	for (auto* plot : plots) {
+		auto* series = plot->series();
+		if (series)
+			series->setShading(plot->flatShading() ? QSurface3DSeries::Shading::Flat : QSurface3DSeries::Shading::Smooth);
+	}
 	Q_EMIT q->changed();
 }
 
 void Surface3DScenePrivate::updateSmoothMesh() const {
-	QSurface3DSeries* series = q->m_surface->seriesList().first();
-	// QtGraphs API: setShading() handles both flat and smooth
-	series->setShading(smooth ? QSurface3DSeries::Shading::Smooth : QSurface3DSeries::Shading::Flat);
+	auto plots = q->children<Surface3DPlot>(AbstractAspect::ChildIndexFlag::IncludeHidden);
+	for (auto* plot : plots) {
+		auto* series = plot->series();
+		if (series)
+			series->setShading(plot->smooth() ? QSurface3DSeries::Shading::Smooth : QSurface3DSeries::Shading::Flat);
+	}
 	Q_EMIT q->changed();
 }
 
-void Surface3DScenePrivate::generateMatrixData() const {
-	auto plots = q->children<Surface3DPlot>();
-	if (plots.isEmpty())
-		return;
-
-	auto* plot = plots.first();
+void Surface3DScenePrivate::generateMatrixData(Surface3DPlot* plot) const {
 	const Matrix* matrix = plot->matrix();
 
 	if (!matrix)
@@ -457,9 +457,6 @@ void Surface3DScenePrivate::generateMatrixData() const {
 
 	if (rows < 1 || cols < 1)
 		return;
-
-	if (!q->m_surface->seriesList().empty())
-		q->m_surface->removeSeries(q->m_surface->seriesList().first());
 
 	auto* dataArray = new QSurfaceDataArray;
 	dataArray->reserve(rows);
@@ -483,7 +480,8 @@ void Surface3DScenePrivate::generateMatrixData() const {
 		dataArray->append(dataRow);
 	}
 
-	auto* series = new QSurface3DSeries;
+	// Use the plot's series
+	auto* series = plot->series();
 	series->dataProxy()->resetArray(*dataArray);
 
 	// Apply plot properties to the series
@@ -508,13 +506,12 @@ void Surface3DScenePrivate::generateMatrixData() const {
 		}
 	}
 
-	// Add the series to the Q3DSurface
-	q->m_surface->addSeries(series);
-
-	Q_EMIT q->changed();
+	// Add to scene if not already added
+	if (!q->m_surface->seriesList().contains(series))
+		q->m_surface->addSeries(series);
 }
 
-void Surface3DScenePrivate::generateSpreadsheetData() const {
+void Surface3DScenePrivate::generateSpreadsheetData(Surface3DPlot* plot) const {
 	if (!q->m_surface)
 		return;
 
@@ -522,15 +519,6 @@ void Surface3DScenePrivate::generateSpreadsheetData() const {
 	if (!q->m_surface->widget())
 		return;
 
-	// Remove existing series if any
-	if (!q->m_surface->seriesList().empty())
-		q->m_surface->removeSeries(q->m_surface->seriesList().first());
-
-	auto plots = q->children<Surface3DPlot>();
-	if (plots.isEmpty())
-		return;
-
-	auto* plot = plots.first();
 	const AbstractColumn* xColumn = plot->xColumn();
 	const AbstractColumn* yColumn = plot->yColumn();
 	const AbstractColumn* zColumn = plot->zColumn();
@@ -576,14 +564,6 @@ void Surface3DScenePrivate::generateSpreadsheetData() const {
 		dataMap[qMakePair(x, y)] = z;
 	}
 
-	// Track min/max for axis ranges
-	float minX = std::numeric_limits<float>::max();
-	float maxX = std::numeric_limits<float>::lowest();
-	float minY = std::numeric_limits<float>::max();
-	float maxY = std::numeric_limits<float>::lowest();
-	float minZ = std::numeric_limits<float>::max();
-	float maxZ = std::numeric_limits<float>::lowest();
-
 	// Build the grid: iterate over sorted Y (rows), then sorted X (columns)
 	for (int row = 0; row < numRows; ++row) {
 		QSurfaceDataRow dataRow;
@@ -596,18 +576,12 @@ void Surface3DScenePrivate::generateSpreadsheetData() const {
 
 			// Swap y and z for scientific convention (Z vertical)
 			dataRow[col] = QSurfaceDataItem(QVector3D(xVal, zVal, yVal));
-
-			minX = std::min(minX, (float)xVal);
-			maxX = std::max(maxX, (float)xVal);
-			minY = std::min(minY, (float)yVal);
-			maxY = std::max(maxY, (float)yVal);
-			minZ = std::min(minZ, (float)zVal);
-			maxZ = std::max(maxZ, (float)zVal);
 		}
 		dataArray->append(dataRow);
 	}
 
-	auto* series = new QSurface3DSeries();
+	// Use the plot's series
+	auto* series = plot->series();
 	series->dataProxy()->resetArray(*dataArray);
 
 	// Apply plot properties to the series
@@ -638,29 +612,9 @@ void Surface3DScenePrivate::generateSpreadsheetData() const {
 		}
 	}
 
-	q->m_surface->addSeries(series);
-
-	// Set axis ranges based on data
-
-	// Only set manual ranges if the axes don't have auto-range enabled
-	// Otherwise Qt Graphs will auto-calculate them
-	auto axes = q->children<Axis3D>();
-	for (auto* axis : axes) {
-		if (!axis->autoRange()) {
-			if (axis->type() == Axis3D::X) {
-				q->m_surface->axisX()->setAutoAdjustRange(false);
-				q->m_surface->axisX()->setRange(axis->minRange(), axis->maxRange());
-			} else if (axis->type() == Axis3D::Y) {
-				q->m_surface->axisZ()->setAutoAdjustRange(false);
-				q->m_surface->axisZ()->setRange(axis->minRange(), axis->maxRange());
-			} else if (axis->type() == Axis3D::Z) {
-				q->m_surface->axisY()->setAutoAdjustRange(false);
-				q->m_surface->axisY()->setRange(axis->minRange(), axis->maxRange());
-			}
-		}
-	}
-
-	Q_EMIT q->changed();
+	// Add to scene if not already added
+	if (!q->m_surface->seriesList().contains(series))
+		q->m_surface->addSeries(series);
 }
 
 // ##############################################################################

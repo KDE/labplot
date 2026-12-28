@@ -368,11 +368,19 @@ void Bar3DScenePrivate::recalc() {
 }
 
 void Bar3DScenePrivate::updateColor() {
-	auto* series = q->m_bar->seriesList().first();
-	if (!series)
-		return;
-	series->setBaseColor(color);
-	// q->m_bar->update();
+	// Update colors for all plots and their series
+	auto plots = q->children<Bar3DPlot>(AbstractAspect::ChildIndexFlag::IncludeHidden);
+	for (auto* plot : plots) {
+		const auto& colors = plot->colors();
+		const auto& seriesList = plot->seriesList();
+		for (int i = 0; i < seriesList.size(); ++i) {
+			auto* series = seriesList[i];
+			if (series) {
+				QColor seriesColor = i < colors.size() ? colors[i] : Qt::blue;
+				series->setBaseColor(seriesColor);
+			}
+		}
+	}
 	Q_EMIT q->changed();
 }
 
