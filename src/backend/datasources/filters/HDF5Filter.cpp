@@ -1950,8 +1950,8 @@ HDF5FilterPrivate::readCurrentDataSet(const QString& fileName, AbstractDataSourc
 		handleError(m_status, QStringLiteral("H5Sget_simple_extent_dims"));
 
 		// check for dimension overflow before truncating to int
-		if (dims_out[0] > static_cast<hsize_t>(std::numeric_limits<int>::max())
-			|| dims_out[1] > static_cast<hsize_t>(std::numeric_limits<int>::max())) {
+		const auto max = static_cast<hsize_t>(std::numeric_limits<int>::max());
+		if (dims_out[0] > max || dims_out[1] > max) {
 			DEBUG("HDF5 dimensions exceed int range");
 			return dataStrings;
 		}
