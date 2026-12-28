@@ -372,7 +372,13 @@ bool Folder::readChildAspectElement(XmlStreamReader* reader, bool preview) {
 			return false;
 		}
 		addChildFast(script);
+#else
+		if (!reader->skipToEndElement())
+			return false;
 #endif
+#else
+		if (!reader->skipToEndElement())
+			return false;
 #endif
 	} else if (element_name == QLatin1String("hypothesisTest")) {
 #ifndef SDK
