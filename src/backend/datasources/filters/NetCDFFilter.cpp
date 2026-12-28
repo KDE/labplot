@@ -83,8 +83,22 @@
 	}
 
 #define NC_READ_VAR2(type, ftype, dtype)                                                                                                                       \
+	/* check for overflow in rows * cols * sizeof(type) */                                                                                                     \
+	if (rows > SIZE_MAX / sizeof(type*) || cols > SIZE_MAX / sizeof(type) || rows > SIZE_MAX / cols / sizeof(type)) {                                          \
+		q->setLastError(i18n("Data dimensions too large"));                                                                                                    \
+		return dataStrings;                                                                                                                                    \
+	}                                                                                                                                                          \
 	auto** data = (type**)malloc(rows * sizeof(type*));                                                                                                        \
+	if (!data) {                                                                                                                                               \
+		q->setLastError(i18n("Memory allocation failed"));                                                                                                     \
+		return dataStrings;                                                                                                                                    \
+	}                                                                                                                                                          \
 	data[0] = (type*)malloc(cols * rows * sizeof(type));                                                                                                       \
+	if (!data[0]) {                                                                                                                                            \
+		free(data);                                                                                                                                            \
+		q->setLastError(i18n("Memory allocation failed"));                                                                                                     \
+		return dataStrings;                                                                                                                                    \
+	}                                                                                                                                                          \
 	for (unsigned int i = 1; i < rows; i++)                                                                                                                    \
 		data[i] = data[0] + i * cols;                                                                                                                          \
                                                                                                                                                                \
@@ -1015,8 +1029,22 @@ NetCDFFilterPrivate::readCurrentVar(const QString& fileName, AbstractDataSource*
 			break;
 		}
 		case NC_CHAR: { // no number
+			// check for overflow in rows * cols
+			if (rows > SIZE_MAX / sizeof(char*) || cols > SIZE_MAX / sizeof(char) || rows > SIZE_MAX / cols) {
+				q->setLastError(i18n("Data dimensions too large"));
+				return dataStrings;
+			}
 			char** data = (char**)malloc(rows * sizeof(char*));
+			if (!data) {
+				q->setLastError(i18n("Memory allocation failed"));
+				return dataStrings;
+			}
 			data[0] = (char*)malloc(cols * rows * sizeof(char));
+			if (!data[0]) {
+				free(data);
+				q->setLastError(i18n("Memory allocation failed"));
+				return dataStrings;
+			}
 			for (unsigned int i = 1; i < rows; i++)
 				data[i] = data[0] + i * cols;
 

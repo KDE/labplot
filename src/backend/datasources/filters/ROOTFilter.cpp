@@ -568,10 +568,43 @@ T read(char*& s) {
 	return r.val;
 }
 
+/// Read value from buffer with bounds checking (big-endian to native byte order)
+/// Returns false if not enough data available
+template<class T>
+bool readSafe(char*& s, char* const bufEnd, T& out) {
+	if (s + sizeof(T) > bufEnd)
+		return false;
+	out = read<T>(s);
+	return true;
+}
+
 /// Read value from buffer and cast to U
 template<class T, class U>
 U readcast(char*& s) {
 	return static_cast<U>(read<T>(s));
+}
+
+/// Get version of ROOT object, obtain number of bytes in object
+/// Returns false if buffer overflow would occur
+bool VersionSafe(char*& buffer, char* const bufEnd, short& version, size_t& count) {
+	// root/io/io/src/TBufferFile.cxx -> ReadVersion
+	unsigned int c;
+	if (!readSafe(buffer, bufEnd, c))
+		return false;
+	count = c;
+	short v;
+	if (count & 0x40000000) {
+		if (!readSafe(buffer, bufEnd, v))
+			return false;
+		version = v;
+	} else {
+		buffer -= 4;
+		if (!readSafe(buffer, bufEnd, v))
+			return false;
+		version = v;
+	}
+	count = (count & 0x40000000) ? (count & ~0x40000000) - 2 : 2;
+	return true;
 }
 
 /// Get version of ROOT object, obtain number of bytes in object
@@ -598,6 +631,19 @@ void Skip(char*& buffer, size_t n) {
 	}
 }
 
+/// Skip TObject header with bounds checking
+/// Returns false if buffer overflow would occur
+bool SkipObjectSafe(char*& buffer, char* const bufEnd) {
+	short v;
+	size_t c;
+	if (!VersionSafe(buffer, bufEnd, v, c))
+		return false;
+	if (buffer + 8 > bufEnd)
+		return false;
+	buffer += 8;
+	return true;
+}
+
 /// Skip TObject header
 void SkipObject(char*& buffer) {
 	Version(buffer);
@@ -610,14 +656,18 @@ std::string String(char*& buffer, char* const bufEnd) {
 	// root/io/io/src/TBufferFile.cxx -> ReadTString
 	if (buffer >= bufEnd)
 		return {};
-	size_t s = *(buffer++);
+	// Read as unsigned char to avoid sign extension (0x80-0xFF would become huge values)
+	size_t s = static_cast<unsigned char>(*(buffer++));
 	if (s == 0)
 		return {};
 	else {
 		if (s == 0xFF) {
 			if (buffer + sizeof(int) > bufEnd)
 				return {};
-			s = read<int>(buffer);
+			int len = read<int>(buffer);
+			if (len < 0) // reject negative length
+				return {};
+			s = static_cast<size_t>(len);
 		}
 		if (buffer + s > bufEnd)
 			return {};
@@ -1056,57 +1106,106 @@ std::vector<ROOTData::LeafInfo> ROOTData::listLeaves(long int pos) const {
 		return leaves;
 	const auto& streamerTTree = search->second;
 
-	if (it->second.type == ContentType::NTuple)
-		Version(buf); // TNtuple(D)
-	Version(buf); // TTree
+	short version;
+	size_t count;
+
+	if (it->second.type == ContentType::NTuple) {
+		if (!VersionSafe(buf, bufEnd, version, count)) // TNtuple(D)
+			return leaves;
+	}
+	if (!VersionSafe(buf, bufEnd, version, count)) // TTree
+		return leaves;
 	advanceTo(buf, streamerTTree, std::string(), "fBranches", counts);
 
 	// read the list of branches
-	Version(buf); // TObjArray
-	SkipObject(buf);
+	if (!VersionSafe(buf, bufEnd, version, count)) // TObjArray
+		return leaves;
+	if (!SkipObjectSafe(buf, bufEnd))
+		return leaves;
 	String(buf, bufEnd);
-	const size_t nbranches = read<int>(buf);
-	const size_t lowb = read<int>(buf);
+
+	int nbranches_int, lowb_int;
+	if (!readSafe(buf, bufEnd, nbranches_int) || nbranches_int < 0)
+		return leaves;
+	if (!readSafe(buf, bufEnd, lowb_int))
+		return leaves;
+	const size_t nbranches = static_cast<size_t>(nbranches_int);
+	const size_t lowb = static_cast<size_t>(lowb_int);
+
 	std::map<size_t, std::string> tags;
 	for (size_t i = 0; i < nbranches; ++i) {
 		auto clname = readObject(buf, buf0, bufEnd, tags);
-		size_t count;
-		Version(buf, count); // TBranch or TBranchElement
+		if (!VersionSafe(buf, bufEnd, version, count)) // TBranch or TBranchElement
+			return leaves;
 		char* const nbuf = buf + count;
+		if (nbuf > bufEnd)
+			return leaves;
+
 		if (i >= lowb) {
 			if (clname == "TBranchElement") {
-				Version(buf); // TBranch
+				if (!VersionSafe(buf, bufEnd, version, count)) // TBranch
+					return leaves;
 			}
 			advanceTo(buf, streamerTBranch, std::string(), "TNamed", counts);
-			Version(buf); // TNamed
-			SkipObject(buf);
+			if (!VersionSafe(buf, bufEnd, version, count)) // TNamed
+				return leaves;
+			if (!SkipObjectSafe(buf, bufEnd))
+				return leaves;
 			const auto branch = String(buf, bufEnd);
 			String(buf, bufEnd);
 			// TODO add reading of nested branches (fBranches)
 			advanceTo(buf, streamerTBranch, "TNamed", "fLeaves", counts);
 
 			// fLeaves
-			Version(buf); // TObjArray
-			SkipObject(buf);
+			if (!VersionSafe(buf, bufEnd, version, count)) // TObjArray
+				return leaves;
+			if (!SkipObjectSafe(buf, bufEnd))
+				return leaves;
 			String(buf, bufEnd);
-			const size_t nleaves = read<int>(buf);
-			const size_t lowb2 = read<int>(buf);
+
+			int nleaves_int, lowb2_int;
+			if (!readSafe(buf, bufEnd, nleaves_int) || nleaves_int < 0)
+				return leaves;
+			if (!readSafe(buf, bufEnd, lowb2_int))
+				return leaves;
+			const size_t nleaves = static_cast<size_t>(nleaves_int);
+			const size_t lowb2 = static_cast<size_t>(lowb2_int);
+
 			for (size_t j = 0; j < nleaves; ++j) {
 				clname = readObject(buf, buf0, bufEnd, tags);
-				Version(buf, count); // TLeaf(D/F/B/S/I/L/C/O)
+				if (!VersionSafe(buf, bufEnd, version, count)) // TLeaf(D/F/B/S/I/L/C/O)
+					return leaves;
 				char* nbuf2 = buf + count;
+				if (nbuf2 > bufEnd)
+					return leaves;
+
 				if (j >= lowb2 && clname.size() == 6 && clname.compare(0, 5, "TLeaf") == 0) {
-					Version(buf); // TLeaf
-					Version(buf); // TNamed
-					SkipObject(buf);
+					if (!VersionSafe(buf, bufEnd, version, count)) // TLeaf
+						return leaves;
+					if (!VersionSafe(buf, bufEnd, version, count)) // TNamed
+						return leaves;
+					if (!SkipObjectSafe(buf, bufEnd))
+						return leaves;
 					const auto leafname = String(buf, bufEnd);
 					String(buf, bufEnd); // title
-					size_t elements = read<int>(buf);
-					int bytes = read<int>(buf);
+
+					int elements_int, bytes;
+					if (!readSafe(buf, bufEnd, elements_int))
+						return leaves;
+					if (!readSafe(buf, bufEnd, bytes))
+						return leaves;
+					size_t elements = static_cast<size_t>(elements_int);
+
 					if ((static_cast<int>(leafType(clname.back())) & 0xF) != bytes)
 						DEBUG("ROOTData: type " << clname.back() << " does not match its size!")
+					if (buf + 5 > bufEnd)
+						return leaves;
 					buf += 5;
-					leaves.emplace_back(LeafInfo{branch, leafname, leafType(clname.back()), !read<char>(buf), elements});
+
+					char isUnsigned;
+					if (!readSafe(buf, bufEnd, isUnsigned))
+						return leaves;
+					leaves.emplace_back(LeafInfo{branch, leafname, leafType(clname.back()), !isUnsigned, elements});
 				}
 
 				buf = nbuf2;
@@ -1147,61 +1246,109 @@ ROOTData::listEntries(long int pos, const std::string& branchname, const std::st
 	char* const bufEnd = &datastring[0] + datastring.size();
 	std::map<std::string, size_t> counts;
 
-	if (it->second.type == ContentType::NTuple)
-		Version(buf); // TNtuple(D)
-	Version(buf); // TTree
+	short version;
+	size_t count;
+
+	if (it->second.type == ContentType::NTuple) {
+		if (!VersionSafe(buf, bufEnd, version, count)) // TNtuple(D)
+			return entries;
+	}
+	if (!VersionSafe(buf, bufEnd, version, count)) // TTree
+		return entries;
 	advanceTo(buf, streamerTTree, std::string(), "fEntries", counts);
-	entries.reserve(std::min(static_cast<size_t>(read<long int>(buf)), nentries)); // reserve space (maximum for number of entries)
+
+	long int fEntries;
+	if (!readSafe(buf, bufEnd, fEntries))
+		return entries;
+	entries.reserve(std::min(static_cast<size_t>(fEntries), nentries)); // reserve space (maximum for number of entries)
 	advanceTo(buf, streamerTTree, "fEntries", "fBranches", counts);
 
 	// read the list of branches
-	Version(buf); // TObjArray
-	SkipObject(buf);
+	if (!VersionSafe(buf, bufEnd, version, count)) // TObjArray
+		return entries;
+	if (!SkipObjectSafe(buf, bufEnd))
+		return entries;
 	String(buf, bufEnd);
-	const size_t nbranches = read<int>(buf);
-	const size_t lowb = read<int>(buf);
+
+	int nbranches_int, lowb_int;
+	if (!readSafe(buf, bufEnd, nbranches_int) || nbranches_int < 0)
+		return entries;
+	if (!readSafe(buf, bufEnd, lowb_int))
+		return entries;
+	const size_t nbranches = static_cast<size_t>(nbranches_int);
+	const size_t lowb = static_cast<size_t>(lowb_int);
+
 	std::map<size_t, std::string> tags;
 	for (size_t i = 0; i < nbranches; ++i) {
 		auto clname = readObject(buf, buf0, bufEnd, tags);
-		size_t count;
-		Version(buf, count); // TBranch or TBranchElement
+		if (!VersionSafe(buf, bufEnd, version, count)) // TBranch or TBranchElement
+			return entries;
 		char* const nbuf = buf + count;
+		if (nbuf > bufEnd)
+			return entries;
+
 		if (i >= lowb) {
 			if (clname == "TBranchElement") {
-				Version(buf);
+				if (!VersionSafe(buf, bufEnd, version, count))
+					return entries;
 			}
-			Version(buf); // TNamed
-			SkipObject(buf);
+			if (!VersionSafe(buf, bufEnd, version, count)) // TNamed
+				return entries;
+			if (!SkipObjectSafe(buf, bufEnd))
+				return entries;
 			const auto currentbranch = String(buf, bufEnd);
 			String(buf, bufEnd);
 
 			advanceTo(buf, streamerTBranch, "TNamed", "fWriteBasket", counts);
-			int fWriteBasket = read<int>(buf);
+			int fWriteBasket;
+			if (!readSafe(buf, bufEnd, fWriteBasket))
+				return entries;
 			// TODO add reading of nested branches (fBranches)
 			advanceTo(buf, streamerTBranch, "fWriteBasket", "fLeaves", counts);
 
 			// fLeaves
-			Version(buf); // TObjArray
-			SkipObject(buf);
+			if (!VersionSafe(buf, bufEnd, version, count)) // TObjArray
+				return entries;
+			if (!SkipObjectSafe(buf, bufEnd))
+				return entries;
 			String(buf, bufEnd);
-			const size_t nleaves = read<int>(buf);
-			const size_t lowb2 = read<int>(buf);
+
+			int nleaves_int, lowb2_int;
+			if (!readSafe(buf, bufEnd, nleaves_int) || nleaves_int < 0)
+				return entries;
+			if (!readSafe(buf, bufEnd, lowb2_int))
+				return entries;
+			const size_t nleaves = static_cast<size_t>(nleaves_int);
+			const size_t lowb2 = static_cast<size_t>(lowb2_int);
+
 			int leafoffset = 0, leafcount = 0, leafcontent = 0, leafsize = 0;
 			bool leafsign = false;
 			auto leaftype = ContentType::Invalid;
 			for (size_t j = 0; j < nleaves; ++j) {
 				clname = readObject(buf, buf0, bufEnd, tags);
-				Version(buf, count); // TLeaf(D/F/L/I/S/B/O/C/Element)
+				if (!VersionSafe(buf, bufEnd, version, count)) // TLeaf(D/F/L/I/S/B/O/C/Element)
+					return entries;
 				char* nbuf2 = buf + count;
+				if (nbuf2 > bufEnd)
+					return entries;
+
 				if (currentbranch == branchname) {
 					if (j >= lowb2 && clname.size() >= 5 && clname.compare(0, 5, "TLeaf") == 0) {
-						Version(buf); // TLeaf
-						Version(buf); // TNamed
-						SkipObject(buf);
+						if (!VersionSafe(buf, bufEnd, version, count)) // TLeaf
+							return entries;
+						if (!VersionSafe(buf, bufEnd, version, count)) // TNamed
+							return entries;
+						if (!SkipObjectSafe(buf, bufEnd))
+							return entries;
 						const bool istheleaf = (clname.size() == 6 && leafname == String(buf, bufEnd));
 						String(buf, bufEnd);
-						const int len = read<int>(buf);
-						const int size = read<int>(buf);
+
+						int len, size;
+						if (!readSafe(buf, bufEnd, len))
+							return entries;
+						if (!readSafe(buf, bufEnd, size))
+							return entries;
+
 						if (istheleaf) {
 							leafoffset = leafcount;
 							leafsize = size;
@@ -1210,8 +1357,13 @@ ROOTData::listEntries(long int pos, const std::string& branchname, const std::st
 						leafcount += len * size;
 						if (istheleaf) {
 							leafcontent = leafcount - leafoffset;
+							if (buf + 1 > bufEnd)
+								return entries;
 							buf += 1;
-							leafsign = !read<bool>(buf);
+							bool isUnsigned;
+							if (!readSafe(buf, bufEnd, isUnsigned))
+								return entries;
+							leafsign = !isUnsigned;
 						}
 					}
 				}
@@ -1230,12 +1382,18 @@ ROOTData::listEntries(long int pos, const std::string& branchname, const std::st
 
 			advanceTo(buf, streamerTBranch, "fLeaves", "fBaskets", counts);
 			// fBaskets (probably empty)
-			Version(buf, count); // TObjArray
+			if (!VersionSafe(buf, bufEnd, version, count)) // TObjArray
+				return entries;
 			char* const basketsbuf = buf += count + 1; // TODO there is one byte to be skipped in fBaskets, why is that?
+			if (basketsbuf > bufEnd)
+				return entries;
 
 			advanceTo(buf, streamerTBranch, "fBaskets", "fBasketEntry", counts);
 			for (int j = 0; j <= fWriteBasket; ++j) {
-				if (static_cast<size_t>(read<long int>(buf)) > nentries) {
+				long int basketEntry;
+				if (!readSafe(buf, bufEnd, basketEntry))
+					return entries;
+				if (static_cast<size_t>(basketEntry) > nentries) {
 					fWriteBasket = j;
 					break;
 				}
@@ -1244,7 +1402,9 @@ ROOTData::listEntries(long int pos, const std::string& branchname, const std::st
 			advanceTo(buf = basketsbuf, streamerTBranch, "fBaskets", "fBasketSeek", counts);
 			auto readf = readType<T>(leaftype, leafsign);
 			for (int j = 0; j < fWriteBasket; ++j) {
-				long int position = read<long int>(buf);
+				long int position;
+				if (!readSafe(buf, bufEnd, position))
+					return entries;
 				auto it2 = basketkeys.find(position);
 				if (it2 != basketkeys.end()) {
 					auto basketbuffer = data(it2->second);
@@ -1374,51 +1534,87 @@ void ROOTData::readStreamerInfo(const ROOTData::KeyBuffer& buffer) {
 		char* buf = &datastring[0];
 		char* const buf0 = buf - buffer.keylength;
 		char* const bufEnd = &datastring[0] + datastring.size();
-		Version(buf);
-		SkipObject(buf); // TCollection
+
+		// Use safe versions with bounds checking for untrusted data
+		short version;
+		size_t count;
+		if (!VersionSafe(buf, bufEnd, version, count))
+			return;
+		if (!SkipObjectSafe(buf, bufEnd)) // TCollection
+			return;
 		String(buf, bufEnd);
-		const int nobj = read<int>(buf);
+
+		int nobj;
+		if (!readSafe(buf, bufEnd, nobj) || nobj < 0)
+			return;
+
 		std::map<size_t, std::string> tags;
 		for (int i = 0; i < nobj; ++i) {
 			auto clname = readObject(buf, buf0, bufEnd, tags);
-			size_t count;
-			Version(buf, count);
+			if (!VersionSafe(buf, bufEnd, version, count))
+				return;
 			char* const nbuf = buf + count;
+			if (nbuf > bufEnd)
+				return;
+
 			if (clname == "TStreamerInfo") {
-				Version(buf);
-				SkipObject(buf);
+				if (!VersionSafe(buf, bufEnd, version, count))
+					return;
+				if (!SkipObjectSafe(buf, bufEnd))
+					return;
 				std::vector<StreamerInfo>& sinfo = streamerInfo[String(buf, bufEnd)];
 				String(buf, bufEnd);
+				if (buf + 8 > bufEnd)
+					return;
 				buf += 8; // skip check sum and version
 
 				clname = readObject(buf, buf0, bufEnd, tags);
-				Version(buf, count);
+				if (!VersionSafe(buf, bufEnd, version, count))
+					return;
 				if (clname != "TObjArray") {
 					buf += count;
 					continue;
 				}
 
-				SkipObject(buf); // TObjArray
+				if (!SkipObjectSafe(buf, bufEnd)) // TObjArray
+					return;
 				String(buf, bufEnd);
-				const int nobj2 = read<int>(buf);
-				const int lowb = read<int>(buf);
+
+				int nobj2, lowb;
+				if (!readSafe(buf, bufEnd, nobj2) || nobj2 < 0)
+					return;
+				if (!readSafe(buf, bufEnd, lowb))
+					return;
+
 				for (int j = 0; j < nobj2; ++j) {
 					clname = readObject(buf, buf0, bufEnd, tags);
-					Version(buf, count);
+					if (!VersionSafe(buf, bufEnd, version, count))
+						return;
 					char* const nbuf2 = buf + count;
+					if (nbuf2 > bufEnd)
+						return;
 
 					const bool isbasicpointer = clname == "TStreamerBasicPointer";
 					const bool ispointer = isbasicpointer || clname == "TStreamerObjectPointer";
 					if (j >= lowb) {
 						if (ispointer || clname == "TStreamerBase" || clname == "TStreamerBasicType" || clname == "TStreamerObject"
 							|| clname == "TStreamerObjectAny" || clname == "TStreamerString" || clname == "TStreamerSTL") {
-							Version(buf); // TStreamerXXX
-							Version(buf); // TStreamerElement
-							SkipObject(buf);
+							if (!VersionSafe(buf, bufEnd, version, count)) // TStreamerXXX
+								return;
+							if (!VersionSafe(buf, bufEnd, version, count)) // TStreamerElement
+								return;
+							if (!SkipObjectSafe(buf, bufEnd))
+								return;
 							const std::string name = String(buf, bufEnd);
 							const std::string title = String(buf, bufEnd);
-							int type = read<int>(buf);
-							size_t size = read<int>(buf);
+
+							int type;
+							int sizeInt;
+							if (!readSafe(buf, bufEnd, type))
+								return;
+							if (!readSafe(buf, bufEnd, sizeInt))
+								return;
+							size_t size = static_cast<size_t>(sizeInt);
 
 							if (clname.compare(0, 15, "TStreamerObject") == 0)
 								size = 0;
@@ -1468,6 +1664,8 @@ void ROOTData::readStreamerInfo(const ROOTData::KeyBuffer& buffer) {
 				}
 			} else
 				buf = nbuf;
+			if (buf >= bufEnd)
+				return;
 			buf += 1; // trailing zero of TObjArray*
 		}
 	} else

@@ -27,6 +27,8 @@
 #include <QStandardPaths>
 #include <QTreeWidgetItem>
 
+#include <limits>
+
 ///////////// macros ///////////////////////////////////////////////
 // type - data type
 #define HDF5_READ_1D(type)                                                                                                                                     \
@@ -715,9 +717,22 @@ QVector<QStringList> HDF5FilterPrivate::readHDF5Data2D(hid_t dataset, hid_t dtyp
 	if (rows == 0 || cols == 0)
 		return dataStrings;
 
+	// check for overflow in rows * cols * sizeof(T)
+	if (rows < 0 || cols < 0 || static_cast<size_t>(rows) > SIZE_MAX / sizeof(T*) || static_cast<size_t>(cols) > SIZE_MAX / sizeof(T)
+		|| static_cast<size_t>(rows) > SIZE_MAX / static_cast<size_t>(cols) / sizeof(T)) {
+		DEBUG("Data dimensions too large, risk of overflow");
+		return dataStrings;
+	}
+
 	// read all data
-	T** data = (T**)malloc(rows * sizeof(T*));
-	data[0] = (T*)malloc(cols * rows * sizeof(T));
+	T** data = (T**)malloc(static_cast<size_t>(rows) * sizeof(T*));
+	if (!data)
+		return dataStrings;
+	data[0] = (T*)malloc(static_cast<size_t>(cols) * static_cast<size_t>(rows) * sizeof(T));
+	if (!data[0]) {
+		free(data);
+		return dataStrings;
+	}
 	for (int i = 1; i < rows; ++i)
 		data[i] = data[0] + i * cols;
 
@@ -1933,8 +1948,15 @@ HDF5FilterPrivate::readCurrentDataSet(const QString& fileName, AbstractDataSourc
 		hsize_t dims_out[2];
 		m_status = H5Sget_simple_extent_dims(dataspace, dims_out, nullptr);
 		handleError(m_status, QStringLiteral("H5Sget_simple_extent_dims"));
-		int rows = dims_out[0];
-		int cols = dims_out[1];
+
+		// check for dimension overflow before truncating to int
+		if (dims_out[0] > static_cast<hsize_t>(std::numeric_limits<int>::max())
+			|| dims_out[1] > static_cast<hsize_t>(std::numeric_limits<int>::max())) {
+			DEBUG("HDF5 dimensions exceed int range");
+			return dataStrings;
+		}
+		int rows = static_cast<int>(dims_out[0]);
+		int cols = static_cast<int>(dims_out[1]);
 
 		if (endRow == -1)
 			endRow = rows;
@@ -2074,7 +2096,17 @@ HDF5FilterPrivate::readCurrentDataSet(const QString& fileName, AbstractDataSourc
 			hid_t memtype = H5Tcopy(H5T_C_S1);
 			handleError((int)memtype, QStringLiteral("H5Tcopy"));
 
-			char** data = (char**)malloc(rows * cols * sizeof(char*));
+			// check for overflow in rows * cols
+			const size_t rowsz = static_cast<size_t>(rows);
+			const size_t colsz = static_cast<size_t>(cols);
+			if (rows < 0 || cols < 0 || rowsz > SIZE_MAX / colsz || rowsz * colsz > SIZE_MAX / sizeof(char*)) {
+				DEBUG("Data dimensions too large, risk of overflow");
+				break;
+			}
+
+			char** data = (char**)malloc(rowsz * colsz * sizeof(char*));
+			if (!data)
+				break;
 
 			if (H5Tis_variable_str(dtype)) {
 				m_status = H5Tset_size(memtype, H5T_VARIABLE);
@@ -2082,7 +2114,17 @@ HDF5FilterPrivate::readCurrentDataSet(const QString& fileName, AbstractDataSourc
 				m_status = H5Dread(dataset, memtype, H5S_ALL, H5S_ALL, H5P_DEFAULT, data);
 				handleError(m_status, QStringLiteral("H5Dread"));
 			} else {
-				data[0] = (char*)malloc(rows * cols * typeSize * sizeof(char));
+				// check for overflow in rows * cols * typeSize
+				if (rowsz * colsz > SIZE_MAX / typeSize) {
+					free(data);
+					DEBUG("Data dimensions too large, risk of overflow");
+					break;
+				}
+				data[0] = (char*)malloc(rowsz * colsz * typeSize * sizeof(char));
+				if (!data[0]) {
+					free(data);
+					break;
+				}
 				for (int i = 1; i < rows * cols; ++i)
 					data[i] = data[0] + i * typeSize;
 
