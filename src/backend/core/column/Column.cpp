@@ -1460,28 +1460,25 @@ public:
 		const auto bytes = QByteArray::fromBase64(m_content.toLatin1());
 		switch (m_private->columnMode()) {
 		case AbstractColumn::ColumnMode::Double: {
-			const int count = bytes.size() / (int)sizeof(double);
-			if (count * (int)sizeof(double) != bytes.size())
+			if (bytes.size() % (int)sizeof(double) != 0)
 				return; // malformed data
-			auto* data = new QVector<double>(count);
+			auto* data = new QVector<double>(bytes.size() / (int)sizeof(double));
 			memcpy(data->data(), bytes.data(), bytes.size());
 			m_private->replaceData(data);
 			break;
 		}
 		case AbstractColumn::ColumnMode::BigInt: {
-			const int count = bytes.size() / (int)sizeof(qint64);
-			if (count * (int)sizeof(qint64) != bytes.size())
+			if (bytes.size() % (int)sizeof(qint64) != 0)
 				return; // malformed data
-			auto* data = new QVector<qint64>(count);
+			auto* data = new QVector<qint64>(bytes.size() / (int)sizeof(qint64));
 			memcpy(data->data(), bytes.data(), bytes.size());
 			m_private->replaceData(data);
 			break;
 		}
 		case AbstractColumn::ColumnMode::Integer: {
-			const int count = bytes.size() / (int)sizeof(int);
-			if (count * (int)sizeof(int) != bytes.size())
+			if (bytes.size() % (int)sizeof(int) != 0)
 				return; // malformed data
-			auto* data = new QVector<int>(count);
+			auto* data = new QVector<int>(bytes.size() / (int)sizeof(int));
 			memcpy(data->data(), bytes.data(), bytes.size());
 			m_private->replaceData(data);
 			break;
