@@ -19,6 +19,10 @@ private Q_SLOTS:
 	void importFile1();
 	void importFile2();
 
+	// tests with malformed ROOT files
+	void testMalformedStringLength();
+	void testMalformedClassNameNoNul();
+
 	/*	TODO:
 	 *	void benchDoubleImport_data();
 		// this is called multiple times (warm-up of BENCHMARK)
