@@ -1460,19 +1460,28 @@ public:
 		const auto bytes = QByteArray::fromBase64(m_content.toLatin1());
 		switch (m_private->columnMode()) {
 		case AbstractColumn::ColumnMode::Double: {
-			auto* data = new QVector<double>(bytes.size() / (int)sizeof(double));
+			const int count = bytes.size() / (int)sizeof(double);
+			if (count * (int)sizeof(double) != bytes.size())
+				return; // malformed data
+			auto* data = new QVector<double>(count);
 			memcpy(data->data(), bytes.data(), bytes.size());
 			m_private->replaceData(data);
 			break;
 		}
 		case AbstractColumn::ColumnMode::BigInt: {
-			auto* data = new QVector<qint64>(bytes.size() / (int)sizeof(qint64));
+			const int count = bytes.size() / (int)sizeof(qint64);
+			if (count * (int)sizeof(qint64) != bytes.size())
+				return; // malformed data
+			auto* data = new QVector<qint64>(count);
 			memcpy(data->data(), bytes.data(), bytes.size());
 			m_private->replaceData(data);
 			break;
 		}
 		case AbstractColumn::ColumnMode::Integer: {
-			auto* data = new QVector<int>(bytes.size() / (int)sizeof(int));
+			const int count = bytes.size() / (int)sizeof(int);
+			if (count * (int)sizeof(int) != bytes.size())
+				return; // malformed data
+			auto* data = new QVector<int>(count);
 			memcpy(data->data(), bytes.data(), bytes.size());
 			m_private->replaceData(data);
 			break;
@@ -1487,9 +1496,12 @@ public:
 		case AbstractColumn::ColumnMode::Month:
 		case AbstractColumn::ColumnMode::Day:
 		case AbstractColumn::ColumnMode::DateTime: {
+			if (bytes.size() % (int)sizeof(qint64) != 0)
+				return; // malformed data
 			// deserialize QDateTime values from milliseconds since epoch
 			// std::numeric_limits<qint64>::min() is sentinel for invalid/empty DateTimes
 			QVector<QDateTime> dateTimeVector;
+			dateTimeVector.reserve(bytes.size() / sizeof(qint64));
 			for (int i = 0; i < bytes.size(); i += sizeof(qint64)) {
 				qint64 msecs;
 				memcpy(&msecs, bytes.data() + i, sizeof(qint64));

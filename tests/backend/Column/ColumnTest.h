@@ -195,6 +195,12 @@ private Q_SLOTS:
 	void valueLabelsMigrateDateTimeToDouble();
 	void valueLabelsRemoveAll();
 	void valueLabelsRemoveSingle();
+
+	// malformed base64 data tests (security)
+	void loadMalformedBase64Double();
+	void loadMalformedBase64Integer();
+	void loadMalformedBase64BigInt();
+	void loadMalformedBase64DateTime();
 };
 
 #endif // COLUMNTEST_H

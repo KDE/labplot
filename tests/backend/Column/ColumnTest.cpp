@@ -3062,4 +3062,147 @@ void ColumnTest::valueLabelsRemoveSingle() {
 	QCOMPARE(labels->at(1).value, 3);
 }
 
+// ======================================================================
+// Malformed base64 data tests (security)
+// These tests verify that malformed base64 data doesn't cause heap buffer overflows.
+// The fix rejects data where decoded size isn't a multiple of element size.
+// ======================================================================
+
+void ColumnTest::loadMalformedBase64Double() {
+	// 9 bytes decodes to 1 double + 1 extra byte - should be rejected
+	// "AAAAAAAAAAE=" decodes to 9 bytes (8 zeros + 1)
+	const QString xml = QStringLiteral(
+		"<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
+		"<project xmlVersion=\"20\">\n"
+		"<spreadsheet name=\"Test\" rows=\"1\" columns=\"1\">\n"
+		"<column name=\"col\" rows=\"1\" designation=\"0\" mode=\"0\" width=\"100\">"
+		"AAAAAAAAAAE="
+		"</column>\n"
+		"</spreadsheet>\n"
+		"</project>\n");
+
+	QString savePath;
+	{
+		auto* tempFile = new QTemporaryFile(QStringLiteral("XXXXXX_malformed_double.lml"), this);
+		QVERIFY(tempFile->open());
+		savePath = tempFile->fileName();
+		tempFile->write(xml.toUtf8());
+		tempFile->close();
+	}
+
+	Project project;
+	// Should not crash - malformed data is rejected
+	project.load(savePath);
+
+	const auto& spreadsheets = project.children<Spreadsheet>();
+	if (!spreadsheets.isEmpty()) {
+		const auto& columns = spreadsheets.at(0)->children<Column>();
+		if (!columns.isEmpty()) {
+			// Column should be empty since data was rejected
+			QCOMPARE(columns.at(0)->rowCount(), 0);
+		}
+	}
+}
+
+void ColumnTest::loadMalformedBase64Integer() {
+	// 5 bytes decodes to 1 int + 1 extra byte - should be rejected
+	// "AAAAAAE=" decodes to 5 bytes
+	const QString xml = QStringLiteral(
+		"<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
+		"<project xmlVersion=\"20\">\n"
+		"<spreadsheet name=\"Test\" rows=\"1\" columns=\"1\">\n"
+		"<column name=\"col\" rows=\"1\" designation=\"0\" mode=\"2\" width=\"100\">"
+		"AAAAAAE="
+		"</column>\n"
+		"</spreadsheet>\n"
+		"</project>\n");
+
+	QString savePath;
+	{
+		auto* tempFile = new QTemporaryFile(QStringLiteral("XXXXXX_malformed_int.lml"), this);
+		QVERIFY(tempFile->open());
+		savePath = tempFile->fileName();
+		tempFile->write(xml.toUtf8());
+		tempFile->close();
+	}
+
+	Project project;
+	project.load(savePath);
+
+	const auto& spreadsheets = project.children<Spreadsheet>();
+	if (!spreadsheets.isEmpty()) {
+		const auto& columns = spreadsheets.at(0)->children<Column>();
+		if (!columns.isEmpty()) {
+			QCOMPARE(columns.at(0)->rowCount(), 0);
+		}
+	}
+}
+
+void ColumnTest::loadMalformedBase64BigInt() {
+	// 9 bytes decodes to 1 qint64 + 1 extra byte - should be rejected
+	const QString xml = QStringLiteral(
+		"<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
+		"<project xmlVersion=\"20\">\n"
+		"<spreadsheet name=\"Test\" rows=\"1\" columns=\"1\">\n"
+		"<column name=\"col\" rows=\"1\" designation=\"0\" mode=\"3\" width=\"100\">"
+		"AAAAAAAAAAE="
+		"</column>\n"
+		"</spreadsheet>\n"
+		"</project>\n");
+
+	QString savePath;
+	{
+		auto* tempFile = new QTemporaryFile(QStringLiteral("XXXXXX_malformed_bigint.lml"), this);
+		QVERIFY(tempFile->open());
+		savePath = tempFile->fileName();
+		tempFile->write(xml.toUtf8());
+		tempFile->close();
+	}
+
+	Project project;
+	project.load(savePath);
+
+	const auto& spreadsheets = project.children<Spreadsheet>();
+	if (!spreadsheets.isEmpty()) {
+		const auto& columns = spreadsheets.at(0)->children<Column>();
+		if (!columns.isEmpty()) {
+			QCOMPARE(columns.at(0)->rowCount(), 0);
+		}
+	}
+}
+
+void ColumnTest::loadMalformedBase64DateTime() {
+	// 9 bytes decodes to 1 qint64 + 1 extra byte - should be rejected
+	// mode 4 = DateTime
+	const QString xml = QStringLiteral(
+		"<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
+		"<project xmlVersion=\"20\">\n"
+		"<spreadsheet name=\"Test\" rows=\"1\" columns=\"1\">\n"
+		"<column name=\"col\" rows=\"1\" designation=\"0\" mode=\"4\" width=\"100\">"
+		"AAAAAAAAAAE="
+		"</column>\n"
+		"</spreadsheet>\n"
+		"</project>\n");
+
+	QString savePath;
+	{
+		auto* tempFile = new QTemporaryFile(QStringLiteral("XXXXXX_malformed_datetime.lml"), this);
+		QVERIFY(tempFile->open());
+		savePath = tempFile->fileName();
+		tempFile->write(xml.toUtf8());
+		tempFile->close();
+	}
+
+	Project project;
+	project.load(savePath);
+
+	const auto& spreadsheets = project.children<Spreadsheet>();
+	if (!spreadsheets.isEmpty()) {
+		const auto& columns = spreadsheets.at(0)->children<Column>();
+		if (!columns.isEmpty()) {
+			QCOMPARE(columns.at(0)->rowCount(), 0);
+		}
+	}
+}
+
 QTEST_MAIN(ColumnTest)
