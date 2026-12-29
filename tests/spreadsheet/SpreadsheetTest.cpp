@@ -478,6 +478,38 @@ void SpreadsheetTest::testCopyPasteUtf8() {
 	QCOMPARE(sheet.column(0)->textAt(1), QString::fromUtf8("тест2"));
 	QCOMPARE(sheet.column(1)->integerAt(1), 2);
 }
+
+/*!
+   paste decimal numbers that could be misinterpreted as dates (e.g. 12.21 matching dd.MM format).
+   should be recognized as Double, not DateTime.
+*/
+void SpreadsheetTest::testCopyPasteDecimalNotDateTime() {
+	QLocale::setDefault(QLocale::C); // . as decimal separator
+	Spreadsheet sheet(QStringLiteral("test"), false);
+	sheet.setColumnCount(1);
+	sheet.setRowCount(100);
+
+	// these decimal numbers could match dd.MM date format but should be Double
+	const QString str = QStringLiteral(
+		"12.2162\n"
+		"-50.3696\n"
+		"60.0618\n"
+		"-25.5414");
+	QApplication::clipboard()->setText(str);
+
+	SpreadsheetView view(&sheet, false);
+	view.pasteIntoSelection();
+
+	// column mode must be Double, not DateTime
+	QCOMPARE(sheet.column(0)->columnMode(), AbstractColumn::ColumnMode::Double);
+
+	// values
+	QCOMPARE(sheet.column(0)->valueAt(0), 12.2162);
+	QCOMPARE(sheet.column(0)->valueAt(1), -50.3696);
+	QCOMPARE(sheet.column(0)->valueAt(2), 60.0618);
+	QCOMPARE(sheet.column(0)->valueAt(3), -25.5414);
+}
+
 /*!
    insert the data at the edge of the spreadsheet and paste the data.
    the spreadsheet has to be extended accordingly

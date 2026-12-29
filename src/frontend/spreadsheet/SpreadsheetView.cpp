@@ -1958,8 +1958,8 @@ void SpreadsheetView::pasteIntoSelection() {
 
 		if (check_row == 0 && cellTexts.size() > 1 && this->isVisible()) {
 			bool isTextRow = false;
-			QString tempFormat;
 			for (const QString& cell : cellTexts.constFirst()) {
+				QString tempFormat;
 				if (AbstractFileFilter::columnMode(cell.trimmed(), tempFormat, numberLocale) == AbstractColumn::ColumnMode::Text) {
 					isTextRow = true;
 					break;
@@ -2004,7 +2004,7 @@ void SpreadsheetView::pasteIntoSelection() {
 			props.removeQuotes = true;
 			props.intAsDouble = false;
 			props.dateTimeFormat.clear();
-			
+
 			QString globalDateTimeFormat;
 			QVector<AbstractColumn::ColumnMode> baselineModes = AsciiFilter::determineColumnModes(sampleRows, props, globalDateTimeFormat);
 

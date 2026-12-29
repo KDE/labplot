@@ -38,6 +38,8 @@ private Q_SLOTS:
 
 	void testCopyPasteUtf8();
 
+	void testCopyPasteDecimalNotDateTime();
+
 	// sorting
 	void testSortSingleNumeric1();
 	void testSortSingleNumeric2();
