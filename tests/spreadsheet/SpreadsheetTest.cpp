@@ -480,7 +480,7 @@ void SpreadsheetTest::testCopyPasteUtf8() {
 }
 
 /*!
-   paste decimal numbers that could be misinterpreted as dates (e.g. 12.21 matching dd.MM format).
+   paste decimal numbers that could be misinterpreted as dates (e.g. 12.2162 matching MM.yyy format).
    should be recognized as Double, not DateTime.
 */
 void SpreadsheetTest::testCopyPasteDecimalNotDateTime() {
