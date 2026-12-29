@@ -1,4 +1,5 @@
 -----3.0.1 (tba) -----
+New features:
 	* [spreadsheet]
 		* Create dummy variables (indicator columns with the values 0 and 1) for categorical data (!953)
 		* Replicate the values in columns ("Generate Data" -> "Replicate Values") by repeating every value and the whole sequence of values (!956)
@@ -8,6 +9,9 @@
 		* Support custom legend text (rich-text and LaTeX) for XY curves (!957)
 	* [scripting]
 		* Debugger for Python scripts with breakpoints, stepping (over, into, out) and inspection of the variables
+
+Bug fixes:
+	* Fix decimal numbers incorrectly detected as DateTime when pasting in the spreadsheet (BUG: 530753)
 
 -----3.0.0 (2026-12-10) -----
 New features:
