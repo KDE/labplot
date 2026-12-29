@@ -21,6 +21,8 @@
 #include "backend/worksheet/plots/cartesian/Symbol.h"
 #include "backend/worksheet/plots/cartesian/plots.h"
 
+#include <QGraphicsScene>
+#include <QGraphicsSceneMouseEvent>
 #include <QMenu>
 #include <QPainter>
 #include <QPainterPath>
@@ -87,6 +89,10 @@ void CartesianPlotLegend::init() {
 	d->title->graphicsItem()->setFlag(QGraphicsItem::ItemIsMovable, false);
 	d->title->graphicsItem()->setFlag(QGraphicsItem::ItemIsFocusable, false);
 	connect(d->title, &TextLabel::changed, this, &CartesianPlotLegend::retransform);
+	connect(d->title, &TextLabel::hoveredChanged, this, [=](bool on) {
+		if (on)
+			d->titleHovered();
+	});
 
 	// Background
 	d->background = new Background(QStringLiteral("background"));
@@ -355,6 +361,7 @@ void CartesianPlotLegendPrivate::retransform() {
 
 	m_plots.clear();
 	m_names.clear();
+	m_itemPlots.clear();
 
 	QFontMetrics fm(labelFont);
 	QVector<int> textWidths;
@@ -375,6 +382,7 @@ void CartesianPlotLegendPrivate::retransform() {
 			const auto& columns = boxPlot->dataColumns();
 			for (auto* column : columns) {
 				m_names << column->name();
+				m_itemPlots << boxPlot;
 				textWidths << fm.boundingRect(column->name()).width();
 				textHeights << fm.ascent();
 			}
@@ -389,6 +397,7 @@ void CartesianPlotLegendPrivate::retransform() {
 			for (auto* column : columns) {
 				if (column) {
 					m_names << column->name();
+					m_itemPlots << barPlot;
 					textWidths << fm.boundingRect(column->name()).width();
 					textHeights << fm.ascent();
 				}
@@ -403,6 +412,7 @@ void CartesianPlotLegendPrivate::retransform() {
 			const auto& columns = lollipopPlot->dataColumns();
 			for (auto* column : columns) {
 				m_names << column->name();
+				m_itemPlots << lollipopPlot;
 				textWidths << fm.boundingRect(column->name()).width();
 				textHeights << fm.ascent();
 			}
@@ -412,6 +422,9 @@ void CartesianPlotLegendPrivate::retransform() {
 
 		m_plots << childPlot;
 		m_names << childPlot->name();
+		// the other plot types are not drawn in paint()
+		if (dynamic_cast<XYCurve*>(childPlot) || dynamic_cast<Histogram*>(childPlot) || dynamic_cast<KDEPlot*>(childPlot) || dynamic_cast<QQPlot*>(childPlot))
+			m_itemPlots << childPlot;
 		if (hasLegendText) {
 			textWidths << legendText->size().width();
 			textHeights << legendText->size().height();
@@ -421,6 +434,9 @@ void CartesianPlotLegendPrivate::retransform() {
 		}
 		continue;
 	}
+
+	if (m_hoveredPlot && !m_itemPlots.contains(m_hoveredPlot.data()))
+		setHoveredPlot(nullptr);
 
 	int namesCount = m_names.count();
 	columnCount = (namesCount < layoutColumnCount) ? namesCount : layoutColumnCount;
@@ -779,6 +795,16 @@ void CartesianPlotLegendPrivate::paint(QPainter* painter, const QStyleOptionGrap
 	painter->restore();
 	painter->restore();
 
+	if (m_hoveredPlot && !q->isPrinting()) {
+		painter->setOpacity(1.0);
+		painter->setBrush(Qt::NoBrush);
+		painter->setPen(QPen(QApplication::palette().color(QPalette::Shadow), 2, Qt::SolidLine));
+		for (int i = 0; i < m_itemPlots.count(); ++i) {
+			if (m_itemPlots.at(i) == m_hoveredPlot)
+				painter->drawRect(itemRect(i));
+		}
+	}
+
 	if (m_hovered && !isSelected() && !q->isPrinting()) {
 		painter->setPen(QPen(QApplication::palette().color(QPalette::Shadow), 2, Qt::SolidLine));
 		painter->drawPath(shape());
@@ -788,6 +814,159 @@ void CartesianPlotLegendPrivate::paint(QPainter* painter, const QStyleOptionGrap
 		painter->setPen(QPen(QApplication::palette().color(QPalette::Highlight), 2, Qt::SolidLine));
 		painter->drawPath(shape());
 	}
+}
+
+/*!
+ * returns the rectangle of the legend item with the index \c index in local coordinates, corresponds to the positions used in paint().
+ */
+QRectF CartesianPlotLegendPrivate::itemRect(int index) const {
+	if (columnCount == 0 || rowCount == 0)
+		return {};
+
+	const int col = labelColumnMajor ? index / rowCount : index % columnCount;
+	const int row = labelColumnMajor ? index % rowCount : index / columnCount;
+	if (col >= maxColumnTextWidths.count())
+		return {};
+
+	const double height = QFontMetrics(labelFont).ascent();
+	double x = m_boundingRectangle.left() + layoutLeftMargin;
+	for (int i = 0; i < col; ++i)
+		x += lineSymbolWidth + layoutHorizontalSpacing + maxColumnTextWidths.at(i) + 2 * layoutHorizontalSpacing;
+	double y = m_boundingRectangle.top() + layoutTopMargin + row * (height + layoutVerticalSpacing);
+	if (title->isVisible() && !title->text().text.isEmpty())
+		y += title->graphicsItem()->boundingRect().height();
+
+	// add the half of the spacing on both sides so there are no gaps between the items
+	const QRectF rect(x, y, lineSymbolWidth + layoutHorizontalSpacing + maxColumnTextWidths.at(col), height);
+	return rect.adjusted(0., -layoutVerticalSpacing / 2., 0., layoutVerticalSpacing / 2.);
+}
+
+/*!
+ * returns the plot whose legend item is at the position \c pos (local coordinates), or \c nullptr if there is none.
+ * As in the plot area, locked plots cannot be hovered and selected and this is only possible in the selection mode.
+ */
+Plot* CartesianPlotLegendPrivate::plotAt(QPointF pos) const {
+	if (!plot || plot->mouseMode() != CartesianPlot::MouseMode::Selection)
+		return nullptr;
+
+	for (int i = 0; i < m_itemPlots.count(); ++i) {
+		if (itemRect(i).contains(pos))
+			return m_itemPlots.at(i)->isLocked() ? nullptr : m_itemPlots.at(i);
+	}
+	return nullptr;
+}
+
+// ##############################################################################
+// ##################################  Events  ##################################
+// ##############################################################################
+/*!
+ * hovers \c hoveredPlot in the plot area together with its items in the legend, \c nullptr if no item is hovered anymore.
+ */
+void CartesianPlotLegendPrivate::setHoveredPlot(Plot* hoveredPlot) {
+	if (hoveredPlot == m_hoveredPlot)
+		return;
+
+	if (m_hoveredPlot)
+		m_hoveredPlot->setHover(false);
+
+	m_hoveredPlot = hoveredPlot;
+	if (hoveredPlot) {
+		// another plot can still be hovered if the legend was entered directly from there
+		const auto& plots = plot->children<Plot>();
+		for (auto* p : plots)
+			p->setHover(p == hoveredPlot);
+	}
+	update();
+}
+
+/*!
+ * either the plot corresponding to the item at the position \c pos is hovered or the legend itself if there is no item.
+ */
+void CartesianPlotLegendPrivate::updateHover(QPointF pos) {
+	auto* hoveredPlot = plotAt(pos);
+	setHover(!hoveredPlot && !isSelected());
+	setHoveredPlot(hoveredPlot);
+}
+
+/*!
+ * the title is a child item, the legend doesn't get any further hover events when moving from a legend item to the title.
+ */
+void CartesianPlotLegendPrivate::titleHovered() {
+	setHoveredPlot(nullptr);
+}
+
+void CartesianPlotLegendPrivate::hoverEnterEvent(QGraphicsSceneHoverEvent* event) {
+	updateHover(event->pos());
+}
+
+void CartesianPlotLegendPrivate::hoverMoveEvent(QGraphicsSceneHoverEvent* event) {
+	updateHover(event->pos());
+}
+
+void CartesianPlotLegendPrivate::hoverLeaveEvent(QGraphicsSceneHoverEvent*) {
+	setHover(false);
+	setHoveredPlot(nullptr);
+}
+
+/*!
+ * selects \c item and deselects all other items in the scene.
+ */
+void CartesianPlotLegendPrivate::select(QGraphicsItem* item) {
+	if (!scene())
+		return;
+
+	{
+		// notify about the final selection only, otherwise the worksheet would be selected in between
+		const QSignalBlocker blocker(scene());
+		scene()->clearSelection();
+	}
+	item->setSelected(true);
+}
+
+/*!
+ * When a legend item is pressed, it's not known yet whether the corresponding plot should be selected or whether the legend should be moved.
+ * This is decided in mouseMoveEvent() and in mouseReleaseEvent().
+ */
+void CartesianPlotLegendPrivate::mousePressEvent(QGraphicsSceneMouseEvent* event) {
+	m_pressedPlot = (event->button() == Qt::LeftButton) ? plotAt(event->pos()) : nullptr;
+	if (m_pressedPlot) {
+		m_leftButtonPressed = true;
+		event->accept();
+		return;
+	}
+
+	WorksheetElementPrivate::mousePressEvent(event);
+}
+
+void CartesianPlotLegendPrivate::mouseMoveEvent(QGraphicsSceneMouseEvent* event) {
+	if (m_pressedPlot) {
+		// ignore small movements when clicking
+		const auto distance = (event->screenPos() - event->buttonDownScreenPos(Qt::LeftButton)).manhattanLength();
+		if (distance < QApplication::startDragDistance())
+			return;
+
+		// the legend is being moved
+		m_pressedPlot = nullptr;
+		if (!isSelected())
+			select(this);
+	}
+
+	WorksheetElementPrivate::mouseMoveEvent(event);
+}
+
+void CartesianPlotLegendPrivate::mouseReleaseEvent(QGraphicsSceneMouseEvent* event) {
+	if (m_pressedPlot && event->button() == Qt::LeftButton) {
+		m_leftButtonPressed = false;
+		auto* item = m_pressedPlot->graphicsItem();
+		m_pressedPlot = nullptr;
+		if (event->modifiers() & Qt::ControlModifier) // multi-selection
+			item->setSelected(!item->isSelected());
+		else
+			select(item);
+		return;
+	}
+
+	WorksheetElementPrivate::mouseReleaseEvent(event);
 }
 
 /*!

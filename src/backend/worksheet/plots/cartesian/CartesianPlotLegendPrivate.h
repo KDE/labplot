@@ -13,10 +13,12 @@
 
 #include "backend/worksheet/WorksheetElementPrivate.h"
 #include <QFont>
+#include <QPointer>
 
 class Background;
 class CartesianPlotLegend;
 class Line;
+class Plot;
 
 class CartesianPlotLegendPrivate : public WorksheetElementPrivate {
 public:
@@ -26,11 +28,15 @@ public:
 
 	void retransform() override;
 	void updatePosition();
+	void titleHovered();
 
 	// QGraphicsItem's virtual functions
 	void paint(QPainter* painter, const QStyleOptionGraphicsItem* option, QWidget* widget) override;
 	virtual QPainterPath shape() const override;
 	virtual void recalcShapeAndBoundingRect() override;
+	void mousePressEvent(QGraphicsSceneMouseEvent*) override;
+	void mouseMoveEvent(QGraphicsSceneMouseEvent*) override;
+	void mouseReleaseEvent(QGraphicsSceneMouseEvent*) override;
 
 	QFont labelFont;
 	bool usePlotColor{true};
@@ -62,8 +68,19 @@ public:
 private:
 	QList<Plot*> m_plots; // list containing all visible plots/curves
 	QStringList m_names;
+	QList<Plot*> m_itemPlots; // the corresponding plot for every legend item, plots with multiple datasets have multiple items
+	QPointer<Plot> m_hoveredPlot; // plot whose legend item is currently hovered
+	QPointer<Plot> m_pressedPlot; // plot whose legend item was pressed, reset when the legend is moved
 
 	bool translatePainter(QPainter*, int& row, int& col, int height);
+	QRectF itemRect(int index) const;
+	Plot* plotAt(QPointF) const;
+	void setHoveredPlot(Plot*);
+	void updateHover(QPointF);
+	void select(QGraphicsItem*);
+	void hoverEnterEvent(QGraphicsSceneHoverEvent*) override;
+	void hoverMoveEvent(QGraphicsSceneHoverEvent*) override;
+	void hoverLeaveEvent(QGraphicsSceneHoverEvent*) override;
 	void drawPlotName(QPainter*, const Plot*, const QString& fallbackName, int x, int h, const QColor& defaultColor);
 };
 
