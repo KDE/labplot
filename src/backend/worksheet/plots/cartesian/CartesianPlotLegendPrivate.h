@@ -13,6 +13,7 @@
 
 #include "backend/worksheet/WorksheetElementPrivate.h"
 #include <QFont>
+#include <QLineF>
 #include <QPointer>
 
 class Background;
@@ -70,11 +71,15 @@ private:
 	QStringList m_names;
 	QList<Plot*> m_itemPlots; // the corresponding plot for every legend item, plots with multiple datasets have multiple items
 	QPointer<Plot> m_hoveredPlot; // plot whose legend item is currently hovered
-	QPointer<Plot> m_pressedPlot; // plot whose legend item was pressed, reset when the legend is moved
+	QPointer<Plot> m_pressedPlot; // plot whose legend item was pressed, reset when the item or the legend is moved
+	QPointer<Plot> m_draggedPlot; // plot whose legend item is currently being dragged to another position in the legend
+	QLineF m_dropLine; // marks the position where the dragged item will be inserted, null if it cannot be dropped
 
 	bool translatePainter(QPainter*, int& row, int& col, int height);
 	QRectF itemRect(int index) const;
 	Plot* plotAt(QPointF) const;
+	int dropIndexAt(QPointF, QLineF* dropLine = nullptr) const;
+	void dropDraggedPlot(QPointF);
 	void setHoveredPlot(Plot*);
 	void updateHover(QPointF);
 	void select(QGraphicsItem*);

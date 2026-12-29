@@ -88,6 +88,8 @@ public:
 	virtual QGraphicsItem* graphicsItem() const;
 	virtual void setParentGraphicsItem(QGraphicsItem* item);
 	virtual void setZValue(qreal);
+	void moveBehind(const WorksheetElement*);
+	void moveInFrontOf(const WorksheetElement*);
 	virtual void setVisible(bool on);
 	virtual bool isVisible() const;
 	virtual bool isFullyVisible() const;

@@ -340,6 +340,30 @@ void WorksheetElement::prepareDrawingOrderMenu() {
 	m_moveBehindMenu->menuAction()->setVisible(!m_moveBehindMenu->isEmpty());
 }
 
+/*!
+ * changes the drawing order so that this element is drawn directly behind its sibling \c other.
+ * Does nothing if this is already drawn behind \c other.
+ */
+void WorksheetElement::moveBehind(const WorksheetElement* other) {
+	auto* parent = parentAspect();
+	const int newIndex = parent->indexOfChild<AbstractAspect>(other, ChildIndexFlag::IncludeHidden);
+	const int currIndex = parent->indexOfChild<AbstractAspect>(this, ChildIndexFlag::IncludeHidden);
+	if (newIndex != -1 && newIndex < currIndex)
+		parent->moveChild(this, newIndex - currIndex);
+}
+
+/*!
+ * changes the drawing order so that this element is drawn directly in front of its sibling \c other.
+ * Does nothing if this is already drawn in front of \c other.
+ */
+void WorksheetElement::moveInFrontOf(const WorksheetElement* other) {
+	auto* parent = parentAspect();
+	const int newIndex = parent->indexOfChild<AbstractAspect>(other, ChildIndexFlag::IncludeHidden);
+	const int currIndex = parent->indexOfChild<AbstractAspect>(this, ChildIndexFlag::IncludeHidden);
+	if (newIndex > currIndex)
+		parent->moveChild(this, newIndex - currIndex);
+}
+
 void WorksheetElement::execMoveInFrontOf(QAction* action) {
 	auto* parent = parentAspect();
 	const int newIndex = action->data().toInt();

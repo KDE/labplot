@@ -32,6 +32,8 @@
 #include <KConfigGroup>
 #include <KLocalizedString>
 
+#include <limits>
+
 /*!
  * \class CartesianPlotLegend
  * \brief Legend for the cartesian plot.
@@ -437,6 +439,7 @@ void CartesianPlotLegendPrivate::retransform() {
 
 	if (m_hoveredPlot && !m_itemPlots.contains(m_hoveredPlot.data()))
 		setHoveredPlot(nullptr);
+	m_dropLine = QLineF(); // the items could have been changed, determined again on the next mouse move
 
 	int namesCount = m_names.count();
 	columnCount = (namesCount < layoutColumnCount) ? namesCount : layoutColumnCount;
@@ -805,6 +808,12 @@ void CartesianPlotLegendPrivate::paint(QPainter* painter, const QStyleOptionGrap
 		}
 	}
 
+	if (m_draggedPlot && !m_dropLine.isNull() && !q->isPrinting()) {
+		painter->setOpacity(1.0);
+		painter->setPen(QPen(QApplication::palette().color(QPalette::Highlight), 5, Qt::SolidLine));
+		painter->drawLine(m_dropLine);
+	}
+
 	if (m_hovered && !isSelected() && !q->isPrinting()) {
 		painter->setPen(QPen(QApplication::palette().color(QPalette::Shadow), 2, Qt::SolidLine));
 		painter->drawPath(shape());
@@ -854,6 +863,77 @@ Plot* CartesianPlotLegendPrivate::plotAt(QPointF pos) const {
 			return m_itemPlots.at(i)->isLocked() ? nullptr : m_itemPlots.at(i);
 	}
 	return nullptr;
+}
+
+/*!
+ * returns the index of the legend item the dragged item will be inserted in front of when dropped at the position \c pos (local coordinates),
+ * equal to the number of items when inserted at the end. Returns -1 if the order would not be changed or if \c pos is outside of the legend.
+ * The items of plots with multiple datasets belong together, nothing can be inserted between them.
+ * \c dropLine is set to the line marking this position.
+ */
+int CartesianPlotLegendPrivate::dropIndexAt(QPointF pos, QLineF* dropLine) const {
+	if (!m_draggedPlot || !m_boundingRectangle.contains(pos))
+		return -1;
+
+	// closest item, the position can also be on the margins or on the title
+	int closest = -1;
+	double minDistance = std::numeric_limits<double>::max();
+	for (int i = 0; i < m_itemPlots.count(); ++i) {
+		const auto& rect = itemRect(i);
+		const QPointF nearest(qBound(rect.left(), pos.x(), rect.right()), qBound(rect.top(), pos.y(), rect.bottom()));
+		const double distance = QLineF(pos, nearest).length();
+		if (distance < minDistance) {
+			minDistance = distance;
+			closest = i;
+		}
+	}
+	if (closest == -1)
+		return -1;
+
+	auto* target = m_itemPlots.at(closest);
+	if (target == m_draggedPlot)
+		return -1;
+
+	// insert before or after all items of the target plot, depending on which half the position is in
+	const int first = m_itemPlots.indexOf(target);
+	const int last = m_itemPlots.lastIndexOf(target);
+	const bool horizontal = !labelColumnMajor && columnCount > 1; // the items are placed next to each other
+	bool after;
+	if (first != last)
+		after = (2 * closest > first + last) || (2 * closest == first + last && pos.y() > itemRect(closest).center().y());
+	else
+		after = horizontal ? pos.x() > itemRect(closest).center().x() : pos.y() > itemRect(closest).center().y();
+
+	const int index = after ? last + 1 : first;
+	if (index == m_itemPlots.indexOf(m_draggedPlot.data()) || index == m_itemPlots.lastIndexOf(m_draggedPlot.data()) + 1)
+		return -1;
+
+	if (dropLine) {
+		const auto& rect = itemRect(after ? last : first);
+		if (horizontal)
+			*dropLine = after ? QLineF(rect.topRight(), rect.bottomRight()) : QLineF(rect.topLeft(), rect.bottomLeft());
+		else
+			*dropLine = after ? QLineF(rect.bottomLeft(), rect.bottomRight()) : QLineF(rect.topLeft(), rect.topRight());
+	}
+	return index;
+}
+
+/*!
+ * moves the dragged plot to the position \c pos in the legend. The order of the items in the legend is the drawing order of the plots,
+ * the first item is drawn behind all others.
+ */
+void CartesianPlotLegendPrivate::dropDraggedPlot(QPointF pos) {
+	const int index = dropIndexAt(pos);
+	auto* draggedPlot = m_draggedPlot.data();
+	m_draggedPlot = nullptr;
+	m_dropLine = QLineF();
+	if (index != -1) {
+		if (index < m_itemPlots.indexOf(draggedPlot))
+			draggedPlot->moveBehind(m_itemPlots.at(index));
+		else
+			draggedPlot->moveInFrontOf(m_itemPlots.at(index - 1));
+	}
+	update();
 }
 
 // ##############################################################################
@@ -924,10 +1004,15 @@ void CartesianPlotLegendPrivate::select(QGraphicsItem* item) {
 }
 
 /*!
- * When a legend item is pressed, it's not known yet whether the corresponding plot should be selected or whether the legend should be moved.
+ * When a legend item is pressed, it's not known yet whether the corresponding plot should be selected or whether the item should be moved.
  * This is decided in mouseMoveEvent() and in mouseReleaseEvent().
  */
 void CartesianPlotLegendPrivate::mousePressEvent(QGraphicsSceneMouseEvent* event) {
+	if (m_draggedPlot && event->button() != Qt::LeftButton) // ignore other buttons while an item is being dragged
+		return;
+
+	m_draggedPlot = nullptr;
+	m_dropLine = QLineF();
 	m_pressedPlot = (event->button() == Qt::LeftButton) ? plotAt(event->pos()) : nullptr;
 	if (m_pressedPlot) {
 		m_leftButtonPressed = true;
@@ -945,10 +1030,26 @@ void CartesianPlotLegendPrivate::mouseMoveEvent(QGraphicsSceneMouseEvent* event)
 		if (distance < QApplication::startDragDistance())
 			return;
 
-		// the legend is being moved
-		m_pressedPlot = nullptr;
-		if (!isSelected())
-			select(this);
+		if (m_itemPlots.count(m_pressedPlot.data()) < m_itemPlots.count()) {
+			// the item is being moved
+			m_draggedPlot = m_pressedPlot;
+			m_pressedPlot = nullptr;
+		} else {
+			// no other plots available, the order cannot be changed -> the legend is being moved
+			m_pressedPlot = nullptr;
+			if (!isSelected())
+				select(this);
+		}
+	}
+
+	if (m_draggedPlot) {
+		QLineF dropLine;
+		dropIndexAt(event->pos(), &dropLine);
+		if (dropLine != m_dropLine) {
+			m_dropLine = dropLine;
+			update();
+		}
+		return;
 	}
 
 	WorksheetElementPrivate::mouseMoveEvent(event);
@@ -963,6 +1064,15 @@ void CartesianPlotLegendPrivate::mouseReleaseEvent(QGraphicsSceneMouseEvent* eve
 			item->setSelected(!item->isSelected());
 		else
 			select(item);
+		return;
+	}
+
+	if (m_draggedPlot) {
+		if (event->button() != Qt::LeftButton)
+			return;
+		m_leftButtonPressed = false;
+		dropDraggedPlot(event->pos());
+		updateHover(event->pos());
 		return;
 	}
 
