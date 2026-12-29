@@ -524,6 +524,10 @@ AsciiFilter::determineColumnModes(const QVector<QStringList>& rows, const AsciiF
 				if (mode == Mode::Double && modes[columnIndex] == Mode::Integer) {
 					// numeric: integer -> numeric
 					modes[columnIndex] = mode;
+				} else if (mode == Mode::Double && modes[columnIndex] == Mode::DateTime) {
+					// conflict: first row matched a datetime format, but this row is clearly numeric
+					// -> switch to Double (the datetime was likely a false positive like 12.21 matching dd.MM)
+					modes[columnIndex] = mode;
 				} else if (mode == Mode::Text && modes[columnIndex] != Mode::Text) {
 					// text: non text -> text
 					modes[columnIndex] = mode;
