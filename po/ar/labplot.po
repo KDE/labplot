@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: labplot\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-25 00:57+0000\n"
+"POT-Creation-Date: 2026-12-29 00:54+0000\n"
 "PO-Revision-Date: 2026-12-24 10:26+0400\n"
 "Last-Translator: Zayed Al-Saidi <zayed.alsaidi@gmail.com>\n"
 "Language-Team: ar\n"
@@ -610,14 +610,14 @@ msgstr "استخدم في المحاور:"
 msgid "Used in Spreadsheet Calculations:"
 msgstr "استخدم في حسابات جداول البيانات:"
 
-#: src/backend/core/column/Column.cpp:1848
+#: src/backend/core/column/Column.cpp:1857
 #, kde-format
 msgid "invalid or missing row index"
 msgstr "فهرس صف غير صالح أو مفقود"
 
-#: src/backend/core/column/Column.cpp:1857
 #: src/backend/core/column/Column.cpp:1866
 #: src/backend/core/column/Column.cpp:1875
+#: src/backend/core/column/Column.cpp:1884
 #, kde-format
 msgid "invalid row value"
 msgstr "قيمة صف غير صالحة"
@@ -699,7 +699,7 @@ msgstr "‏%1: اضبط الخانات العشرية على %2"
 msgid "set decimal digits to %1"
 msgstr "اضبط الخانات العشرية على %1"
 
-#: src/backend/core/Folder.cpp:394
+#: src/backend/core/Folder.cpp:400
 #, kde-format
 msgid "unknown element '%1' found"
 msgstr "عثر على عنصر غير معروف '%1'"

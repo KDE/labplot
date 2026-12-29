@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-25 00:57+0000\n"
+"POT-Creation-Date: 2026-12-29 00:54+0000\n"
 "PO-Revision-Date: 2026-12-25 07:48+0200\n"
 "Last-Translator: Alexander Yavorsky <kekcuha@gmail.com>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
@@ -616,14 +616,14 @@ msgstr "Используется в осях:"
 msgid "Used in Spreadsheet Calculations:"
 msgstr "Используется в вычислениях электронной таблицы:"
 
-#: src/backend/core/column/Column.cpp:1848
+#: src/backend/core/column/Column.cpp:1857
 #, kde-format
 msgid "invalid or missing row index"
 msgstr "недопустимый или отсутствующий индекс строки"
 
-#: src/backend/core/column/Column.cpp:1857
 #: src/backend/core/column/Column.cpp:1866
 #: src/backend/core/column/Column.cpp:1875
+#: src/backend/core/column/Column.cpp:1884
 #, kde-format
 msgid "invalid row value"
 msgstr "недопустимое значение строки"
@@ -705,7 +705,7 @@ msgstr "%1: задание десятичным числам значения %2
 msgid "set decimal digits to %1"
 msgstr "задание десятичным числам значения %1"
 
-#: src/backend/core/Folder.cpp:394
+#: src/backend/core/Folder.cpp:400
 #, kde-format
 msgid "unknown element '%1' found"
 msgstr "найден неизвестный элемент «%1»."

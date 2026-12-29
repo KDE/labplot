@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: labplot2\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-25 00:57+0000\n"
+"POT-Creation-Date: 2026-12-29 00:54+0000\n"
 "PO-Revision-Date: 2026-12-25 16:31+0200\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
@@ -610,14 +610,14 @@ msgstr "Використано в осях:"
 msgid "Used in Spreadsheet Calculations:"
 msgstr "Використано в обчисленнях в електронній таблиці:"
 
-#: src/backend/core/column/Column.cpp:1848
+#: src/backend/core/column/Column.cpp:1857
 #, kde-format
 msgid "invalid or missing row index"
 msgstr "номер рядка є некоректним або номер рядка пропущено"
 
-#: src/backend/core/column/Column.cpp:1857
 #: src/backend/core/column/Column.cpp:1866
 #: src/backend/core/column/Column.cpp:1875
+#: src/backend/core/column/Column.cpp:1884
 #, kde-format
 msgid "invalid row value"
 msgstr "некоректне значення рядка"
@@ -699,7 +699,7 @@ msgstr "%1: встановити кількість десяткових циф�
 msgid "set decimal digits to %1"
 msgstr "встановити кількість десяткових цифр %1"
 
-#: src/backend/core/Folder.cpp:394
+#: src/backend/core/Folder.cpp:400
 #, kde-format
 msgid "unknown element '%1' found"
 msgstr "виявлено невідомий елемент «%1»"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: labplot\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-25 00:57+0000\n"
+"POT-Creation-Date: 2026-12-29 00:54+0000\n"
 "PO-Revision-Date: 2026-12-18 18:11+0100\n"
 "Last-Translator: Paolo Zamponi <feus73@gmail.com>\n"
 "Language-Team: Italian <kde-i18n-it@kde.org>\n"
@@ -604,14 +604,14 @@ msgstr "Usato negli assi:"
 msgid "Used in Spreadsheet Calculations:"
 msgstr "Usato nei calcoli del Foglio elettronico:"
 
-#: src/backend/core/column/Column.cpp:1848
+#: src/backend/core/column/Column.cpp:1857
 #, kde-format
 msgid "invalid or missing row index"
 msgstr "indice di riga non valido o mancante"
 
-#: src/backend/core/column/Column.cpp:1857
 #: src/backend/core/column/Column.cpp:1866
 #: src/backend/core/column/Column.cpp:1875
+#: src/backend/core/column/Column.cpp:1884
 #, kde-format
 msgid "invalid row value"
 msgstr "valore di riga non valido"
@@ -693,7 +693,7 @@ msgstr "%1: imposta le cifre decimali a %2"
 msgid "set decimal digits to %1"
 msgstr "imposta le cifre decimali a %1"
 
-#: src/backend/core/Folder.cpp:394
+#: src/backend/core/Folder.cpp:400
 #, kde-format
 msgid "unknown element '%1' found"
 msgstr "trovato l'elemento sconosciuto «%1»"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-25 00:57+0000\n"
+"POT-Creation-Date: 2026-12-29 00:54+0000\n"
 "PO-Revision-Date: 2017-04-20 14:04+0200\n"
 "Last-Translator: Stelios <sstavra@gmail.com>\n"
 "Language-Team: Greek <kde-i18n-el@kde.org>\n"
@@ -640,14 +640,14 @@ msgstr ""
 msgid "Used in Spreadsheet Calculations:"
 msgstr "Θέση καρτέλας"
 
-#: src/backend/core/column/Column.cpp:1848
+#: src/backend/core/column/Column.cpp:1857
 #, kde-format
 msgid "invalid or missing row index"
 msgstr "ο δείκτης γραμμής είναι μη έγκυρος ή λείπει"
 
-#: src/backend/core/column/Column.cpp:1857
 #: src/backend/core/column/Column.cpp:1866
 #: src/backend/core/column/Column.cpp:1875
+#: src/backend/core/column/Column.cpp:1884
 #, kde-format
 msgid "invalid row value"
 msgstr "μη έγκυρη τιμή γραμμής"
@@ -729,7 +729,7 @@ msgstr "%1: αριθμός δεκαδικών ψηφίων %2"
 msgid "set decimal digits to %1"
 msgstr "αριθμός δεκαδικών ψηφίων %1"
 
-#: src/backend/core/Folder.cpp:394
+#: src/backend/core/Folder.cpp:400
 #, kde-format
 msgid "unknown element '%1' found"
 msgstr "βρέθηκε άγνωστο αντικείμενο '%1'"

@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-25 00:57+0000\n"
-"PO-Revision-Date: 2026-12-25 23:21+0100\n"
+"POT-Creation-Date: 2026-12-29 00:54+0000\n"
+"PO-Revision-Date: 2026-12-28 12:32+0100\n"
 "Last-Translator: Freek de Kruijf <freekdekruijf@kde.nl>\n"
 "Language-Team: \n"
 "Language: nl\n"
@@ -602,14 +602,14 @@ msgstr "Gebruikt in Assen:"
 msgid "Used in Spreadsheet Calculations:"
 msgstr "Gebruikt in rekenbladberekeningen:"
 
-#: src/backend/core/column/Column.cpp:1848
+#: src/backend/core/column/Column.cpp:1857
 #, kde-format
 msgid "invalid or missing row index"
 msgstr "ongeldige of ontbrekende rijindex"
 
-#: src/backend/core/column/Column.cpp:1857
 #: src/backend/core/column/Column.cpp:1866
 #: src/backend/core/column/Column.cpp:1875
+#: src/backend/core/column/Column.cpp:1884
 #, kde-format
 msgid "invalid row value"
 msgstr "ongeldige rijwaarde"
@@ -691,7 +691,7 @@ msgstr "%1: stel decimale cijfers in op %2"
 msgid "set decimal digits to %1"
 msgstr "decimale cijfers op %1 instellen"
 
-#: src/backend/core/Folder.cpp:394
+#: src/backend/core/Folder.cpp:400
 #, kde-format
 msgid "unknown element '%1' found"
 msgstr "onbekend element '%1' gevonden"
@@ -10864,10 +10864,9 @@ msgid "%1: matrix changed"
 msgstr "%1: matrix gewijzigd"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:361
-#, fuzzy, kde-format
-#| msgid "%1: set matrix coordinates"
+#, kde-format
 msgid "%1: Set matrix number bins"
-msgstr "%1: matrixcoördinaten opgeven"
+msgstr "%1: aantal bins van matrix instellen"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:368
 #, kde-format
@@ -10875,16 +10874,14 @@ msgid "%1: Set number bins equal"
 msgstr "%1: gelijk aantal bins instellen"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:375
-#, fuzzy, kde-format
-#| msgid "%1: numeric format changed"
+#, kde-format
 msgid "%1: number bins for x changed"
-msgstr "%1: numeriek formaat gewijzigd"
+msgstr "%1: aantal bins voor x gewijzigd"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:382
-#, fuzzy, kde-format
-#| msgid "%1: numeric format changed"
+#, kde-format
 msgid "%1: number bins for y changed"
-msgstr "%1: numeriek formaat gewijzigd"
+msgstr "%1: aantal bins voor y gewijzigd"
 
 #: src/backend/worksheet/plots/cartesian/Heatmap.cpp:389
 #, kde-format
@@ -15663,10 +15660,9 @@ msgstr ""
 "ingevoerd."
 
 #: src/frontend/dockwidgets/AxisDock.cpp:787
-#, fuzzy, kde-format
-#| msgid "%1: set axis range type"
+#, kde-format
 msgid "Set axis type"
-msgstr "%1: bereiktype assen instellen"
+msgstr "Stel type as in"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:805
 #, kde-format
@@ -15684,22 +15680,19 @@ msgid "%1 axes: set color"
 msgstr "%1 assen: kleur instellen"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:919
-#, fuzzy, kde-format
-#| msgid "%1: set axis position"
+#, kde-format
 msgid "Set axis position"
-msgstr "%1: as-positie instellen"
+msgstr "Stel as-positie in"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:928
-#, fuzzy, kde-format
-#| msgid "%1: set logical position"
+#, kde-format
 msgid "Set color bar position"
-msgstr "%1: logische positie instellen"
+msgstr "Stel positie van kleurenbalk in"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:946
-#, fuzzy, kde-format
-#| msgid "%1: set error bar size"
+#, kde-format
 msgid "Set color bar size"
-msgstr "%1: grootte foutenbalk instellen"
+msgstr "Stel grootte van kleurenbalk in"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:1864
 #, kde-format
@@ -16509,10 +16502,9 @@ msgid "Use equal number bins for x and y"
 msgstr "Gebruik een gelijk aantal bins voor x en y"
 
 #: src/frontend/dockwidgets/HeatmapDock.cpp:474
-#, fuzzy, kde-format
-#| msgid "%1 bar plots: template \"%2\" loaded"
+#, kde-format
 msgid "%1 heatmap plots: template \"%2\" loaded"
-msgstr "%1 staafdiagrammen: sjabloon \"%2\" geladen"
+msgstr "%1 hittekaart-plots: sjabloon \"%2\" geladen"
 
 #: src/frontend/dockwidgets/HistogramDock.cpp:245
 #, kde-format
@@ -18164,12 +18156,10 @@ msgid "Properties: Auto-/Cross-Correlation"
 msgstr "Eigenschappen: auto-/kruis-correlatie"
 
 #: src/frontend/GuiObserver.cpp:367
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Properties: Image"
+#, kde-format
 msgctxt "@title:window"
 msgid "Properties: Heatmap"
-msgstr "Eigenschappen: afbeelding"
+msgstr "Eigenschappen: hittekaart"
 
 #: src/frontend/GuiObserver.cpp:372
 #, kde-format
@@ -19239,10 +19229,9 @@ msgid "&Go to Cell..."
 msgstr "Naar cel &gaan..."
 
 #: src/frontend/matrix/MatrixView.cpp:143
-#, fuzzy, kde-format
-#| msgid "Plot data"
+#, kde-format
 msgid "Plot Heatmap"
-msgstr "Plotgegevens"
+msgstr "Hittekaart plotten"
 
 #: src/frontend/matrix/MatrixView.cpp:145
 #, kde-format
@@ -20847,10 +20836,9 @@ msgstr "&Plot"
 #. i18n: ectx: property (text), widget (QLabel, lMatrix)
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:233
 #: src/frontend/ui/dockwidgets/heatmapdock.ui:234
-#, fuzzy, kde-format
-#| msgid "Matrix"
+#, kde-format
 msgid "Matrix:"
-msgstr "Matrix"
+msgstr "Matrix:"
 
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:332
 #, kde-format
@@ -24137,10 +24125,9 @@ msgstr "Hoogte:"
 
 #. i18n: ectx: property (text), widget (QLabel, lHeatmap)
 #: src/frontend/ui/dockwidgets/axisdock.ui:104
-#, fuzzy, kde-format
-#| msgid "Heatmap"
+#, kde-format
 msgid "Heatmap:"
-msgstr "Heatmap"
+msgstr "Hittekaart:"
 
 #. i18n: ectx: property (text), widget (QLabel, lStartDateTime)
 #. i18n: ectx: property (text), widget (QLabel, lStart)
@@ -25343,24 +25330,21 @@ msgstr "Hoofdl. grootte:"
 
 #. i18n: ectx: property (text), widget (QLabel, lEqualNumberBins)
 #: src/frontend/ui/dockwidgets/heatmapdock.ui:27
-#, fuzzy, kde-format
-#| msgid "Number Options:"
+#, kde-format
 msgid "Equal Number Bins"
-msgstr "Opties voor getallen:"
+msgstr "Gelijk aantal bins"
 
 #. i18n: ectx: property (text), widget (QLabel, lSourceNumberBins)
 #: src/frontend/ui/dockwidgets/heatmapdock.ui:48
-#, fuzzy, kde-format
-#| msgid "Row Numbers"
+#, kde-format
 msgid "Source Number Bins"
-msgstr "Rijnummers"
+msgstr "Brongetal van bins"
 
 #. i18n: ectx: property (text), widget (QLabel, lxNumberBins)
 #: src/frontend/ui/dockwidgets/heatmapdock.ui:55
-#, fuzzy, kde-format
-#| msgid "Number Options:"
+#, kde-format
 msgid "Number Bins X"
-msgstr "Opties voor getallen:"
+msgstr "Aantal bins X"
 
 #. i18n: ectx: property (text), widget (QLabel, label)
 #: src/frontend/ui/dockwidgets/heatmapdock.ui:69
@@ -25370,17 +25354,15 @@ msgstr "Min"
 
 #. i18n: ectx: property (text), widget (QLabel, lYColumn)
 #: src/frontend/ui/dockwidgets/heatmapdock.ui:118
-#, fuzzy, kde-format
-#| msgid "Column:"
+#, kde-format
 msgid "Y Column:"
-msgstr "Kolom:"
+msgstr "Y-kolom:"
 
 #. i18n: ectx: property (text), widget (QLabel, lyNumberBins)
 #: src/frontend/ui/dockwidgets/heatmapdock.ui:139
-#, fuzzy, kde-format
-#| msgid "Number Options:"
+#, kde-format
 msgid "Number Bins Y"
-msgstr "Opties voor getallen:"
+msgstr "Aantal bins Y"
 
 #. i18n: ectx: property (text), widget (QLabel, label_2)
 #: src/frontend/ui/dockwidgets/heatmapdock.ui:175
@@ -25390,24 +25372,21 @@ msgstr "Max"
 
 #. i18n: ectx: property (text), widget (QLabel, lDataSource)
 #: src/frontend/ui/dockwidgets/heatmapdock.ui:283
-#, fuzzy, kde-format
-#| msgid "Data Source"
+#, kde-format
 msgid "Data Source:"
-msgstr "Gegevensbron"
+msgstr "Gegevensbron:"
 
 #. i18n: ectx: property (text), widget (QLabel, lXColumn)
 #: src/frontend/ui/dockwidgets/heatmapdock.ui:290
-#, fuzzy, kde-format
-#| msgid "Column:"
+#, kde-format
 msgid "X Column:"
-msgstr "Kolom:"
+msgstr "X-kolom:"
 
 #. i18n: ectx: property (text), widget (QLabel, label_4)
 #: src/frontend/ui/dockwidgets/heatmapdock.ui:313
-#, fuzzy, kde-format
-#| msgid "Center Line"
+#, kde-format
 msgid "Center Bins"
-msgstr "Middenlijn"
+msgstr "Bins centreren"
 
 #. i18n: ectx: property (text), widget (QLabel, lMinimum)
 #. i18n: ectx: property (text), widget (QLabel, lMinDateTime)

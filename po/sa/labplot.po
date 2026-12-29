@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: labplot\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-25 00:57+0000\n"
+"POT-Creation-Date: 2026-12-29 00:54+0000\n"
 "PO-Revision-Date: 2024-12-29 23:07+0530\n"
 "Last-Translator: kali <shreekantkalwar@gmail.com>\n"
 "Language-Team: Sanskrit <kde-i18n-doc@kde.org>\n"
@@ -608,14 +608,14 @@ msgstr "प्रयुक्तम्"
 msgid "Used in Spreadsheet Calculations:"
 msgstr "गणनाः रक्षन्तु :"
 
-#: src/backend/core/column/Column.cpp:1848
+#: src/backend/core/column/Column.cpp:1857
 #, kde-format
 msgid "invalid or missing row index"
 msgstr "अमान्यः अथवा अनुपलब्धः पङ्क्तिसूचकाङ्कः"
 
-#: src/backend/core/column/Column.cpp:1857
 #: src/backend/core/column/Column.cpp:1866
 #: src/backend/core/column/Column.cpp:1875
+#: src/backend/core/column/Column.cpp:1884
 #, kde-format
 msgid "invalid row value"
 msgstr "अमान्य पङ्क्तिमूल्यम्"
@@ -697,7 +697,7 @@ msgstr "%1: दशमलव-अङ्कान् %2 इति सेट् क�
 msgid "set decimal digits to %1"
 msgstr "दशमलव-अङ्कान् %1 इति सेट् कुर्वन्तु"
 
-#: src/backend/core/Folder.cpp:394
+#: src/backend/core/Folder.cpp:400
 #, kde-format
 msgid "unknown element '%1' found"
 msgstr "अज्ञाततत्त्वं '%1' प्राप्तम्"
