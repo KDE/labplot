@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-29 00:54+0000\n"
+"POT-Creation-Date: 2026-12-30 01:00+0000\n"
 "PO-Revision-Date: 2026-12-28 12:32+0100\n"
 "Last-Translator: Freek de Kruijf <freekdekruijf@kde.nl>\n"
 "Language-Team: \n"
@@ -243,7 +243,7 @@ msgid "Y-Error -"
 msgstr "Y-fout -"
 
 #: src/backend/core/AbstractColumn.cpp:224
-#: src/backend/datasources/filters/AsciiFilter.cpp:750
+#: src/backend/datasources/filters/AsciiFilter.cpp:754
 #: src/backend/datasources/filters/MatioFilter.cpp:385
 #: src/backend/datasources/filters/MatioFilter.cpp:431
 #, kde-format
@@ -263,7 +263,7 @@ msgstr "Groot geheel getal"
 #. i18n: ectx: property (text), widget (QLabel, lLabelsText)
 #. i18n: ectx: property (text), widget (QLabel, lText)
 #: src/backend/core/AbstractColumn.cpp:230
-#: src/backend/datasources/filters/AsciiFilter.cpp:751
+#: src/backend/datasources/filters/AsciiFilter.cpp:755
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:458
 #: src/frontend/ActionsManager.cpp:552
 #: src/frontend/notebook/NotebookView.cpp:104
@@ -1218,21 +1218,21 @@ msgstr "Aantal kolommen: %1"
 msgid "Number of lines: %1"
 msgstr "Aantal regels: %1"
 
-#: src/backend/datasources/filters/AsciiFilter.cpp:651
-#: src/backend/datasources/filters/AsciiFilter.cpp:1443
+#: src/backend/datasources/filters/AsciiFilter.cpp:655
+#: src/backend/datasources/filters/AsciiFilter.cpp:1447
 #: src/backend/datasources/filters/JsonFilter.cpp:248
 #, kde-format
 msgid "Column %1"
 msgstr "Kolom %1"
 
-#: src/backend/datasources/filters/AsciiFilter.cpp:734
-#: src/backend/datasources/filters/AsciiFilter.cpp:1469
+#: src/backend/datasources/filters/AsciiFilter.cpp:738
+#: src/backend/datasources/filters/AsciiFilter.cpp:1473
 #, kde-format
 msgid "Timestamp"
 msgstr "timestamp (tijdstempel)"
 
-#: src/backend/datasources/filters/AsciiFilter.cpp:739
-#: src/backend/datasources/filters/AsciiFilter.cpp:1474
+#: src/backend/datasources/filters/AsciiFilter.cpp:743
+#: src/backend/datasources/filters/AsciiFilter.cpp:1478
 #: src/backend/datasources/filters/BinaryFilter.cpp:295
 #: src/backend/datasources/filters/BinaryFilter.cpp:438
 #: src/backend/nsl/nsl_dft.c:30 src/backend/nsl/nsl_filter.c:24
@@ -1240,27 +1240,27 @@ msgstr "timestamp (tijdstempel)"
 msgid "Index"
 msgstr "Index"
 
-#: src/backend/datasources/filters/AsciiFilter.cpp:752
+#: src/backend/datasources/filters/AsciiFilter.cpp:756
 #, kde-format
 msgid "DateTime"
 msgstr "Datum-tijd"
 
-#: src/backend/datasources/filters/AsciiFilter.cpp:753
+#: src/backend/datasources/filters/AsciiFilter.cpp:757
 #, kde-format
 msgid "Timestamp (Unix)"
 msgstr "Tijdstempel (Unix)"
 
-#: src/backend/datasources/filters/AsciiFilter.cpp:754
+#: src/backend/datasources/filters/AsciiFilter.cpp:758
 #, kde-format
 msgid "Timestamp (Windows)"
 msgstr "Tijdstempel (Windows)"
 
-#: src/backend/datasources/filters/AsciiFilter.cpp:755
+#: src/backend/datasources/filters/AsciiFilter.cpp:759
 #, kde-format
 msgid "Int"
 msgstr "Int"
 
-#: src/backend/datasources/filters/AsciiFilter.cpp:756
+#: src/backend/datasources/filters/AsciiFilter.cpp:760
 #: src/backend/datasources/filters/MatioFilter.cpp:401
 #: src/backend/datasources/filters/MatioFilter.cpp:433
 #, kde-format
@@ -6961,7 +6961,7 @@ msgstr "Raw"
 
 #: src/backend/nsl/nsl_dft.c:30 src/backend/nsl/nsl_filter.c:24
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2867
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:1317
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:1326
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:235
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:334
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:493
@@ -9581,254 +9581,254 @@ msgstr "%1: kleurenbalkpositie instellen"
 msgid "%1: set heatmap"
 msgstr "%1: hittekaart instellen"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:664
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:673
 #, kde-format
 msgid "%1: set axis range type"
 msgstr "%1: bereiktype assen instellen"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:693
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:702
 #: src/frontend/dockwidgets/AxisDock.cpp:900
 #, kde-format
 msgid "%1: set axis orientation"
 msgstr "%1: as-oriëntatie instellen"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:702
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:711
 #, kde-format
 msgid "%1: set axis position"
 msgstr "%1: as-positie instellen"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:710
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:719
 #, kde-format
 msgid "%1: set axis offset"
 msgstr "%1:  offset as instellen"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:725
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:734
 #, kde-format
 msgid "%1: set axis range"
 msgstr "%1: bereik assen instellen"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:760
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:769
 #, kde-format
 msgid "%1: set range scale"
 msgstr "%1: schaalreeks instellen"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:767
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:776
 #, kde-format
 msgid "%1: set scale"
 msgstr "%1: schaal instellen"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:774
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:783
 #, kde-format
 msgid "%1: set major tick start type"
 msgstr "%1: type primaire startstreepje instellen"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:781
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:790
 #, kde-format
 msgid "%1: set major tick start offset"
 msgstr "%1: stel beginpunt in van primaire streepjes"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:789
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:798
 #, kde-format
 msgid "%1: set major tick start value"
 msgstr "%1: type primaire waarde van startstreepje instellen"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:801
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:810
 #, kde-format
 msgid "%1: set axis scaling factor"
 msgstr "%1: schaalfactor as instellen"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:810
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:819
 #, kde-format
 msgid "%1: set axis zero offset"
 msgstr "%1: offset as-nulpunt instellen"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:816
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:825
 #, kde-format
 msgid "%1: show scale and offset"
 msgstr "%1:  schaal en offset tonen"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:823
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:832
 #, kde-format
 msgid "%1: set axis logical position"
 msgstr "%1: logische positie as instellen"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:831
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:838
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:840
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:847
 #, kde-format
 msgid "%1: set title offset"
 msgstr "%1: offset titel instellen"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:846
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:855
 #, kde-format
 msgid "%1: set arrow type"
 msgstr "%1: pijltype instellen"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:853
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:862
 #, kde-format
 msgid "%1: set arrow position"
 msgstr "%1: pijlpositie instellen"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:860
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:869
 #, kde-format
 msgid "%1: set arrow size"
 msgstr "%1: pijlgrootte instellen"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:868
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:877
 #, kde-format
 msgid "%1: set major ticks direction"
 msgstr "%1: richting primaire streepjes instellen"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:875
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:884
 #, kde-format
 msgid "%1: set major ticks type"
 msgstr "%1: type primaire streepjes instellen"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:883
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:892
 #, kde-format
 msgid "%1: enable/disable major automatic tick numbers"
 msgstr "%1: automatisch getallen bij primaire streepjes aan/uit"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:886
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:901
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:895
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:910
 #, kde-format
 msgid "%1: set the total number of the major ticks"
 msgstr "%1: totale aantal primaire streepjes instellen"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:924
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:933
 #, kde-format
 msgid "%1: set the spacing of the major ticks"
 msgstr "%1: tussenruimte primaire streepjes instellen"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:931
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:940
 #, kde-format
 msgid "%1: assign major ticks' values"
 msgstr "%1: waarden primaire streepjes instellen"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:945
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:954
 #, kde-format
 msgid "%1: set major ticks length"
 msgstr "%1: lengte primaire streepjes instellen"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:953
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:962
 #, kde-format
 msgid "%1: set minor ticks direction"
 msgstr "%1: richting secundaire streepjes instellen"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:960
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:969
 #, kde-format
 msgid "%1: set minor ticks type"
 msgstr "%1: type secundaire streepjes instellen"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:968
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:977
 #, kde-format
 msgid "%1: enable/disable minor automatic tick numbers"
 msgstr "%1: automatisch getallen bij tussenstreepje aan/uit"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:971
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:982
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:980
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:991
 #, kde-format
 msgid "%1: set the total number of the minor ticks"
 msgstr "%1: totale aantal secundaire streepjes instellen"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:983
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:992
 #, kde-format
 msgid "%1: disable major automatic tick numbers"
 msgstr "%1: automatisch getallen bij primaire streepjes uitzetten"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:1015
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:1024
 #, kde-format
 msgid "%1: set the spacing of the minor ticks"
 msgstr "%1: totale aantal secundaire streepjes instellen"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:1022
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:1031
 #, kde-format
 msgid "%1: assign minor ticks' values"
 msgstr "%1: waarden secundaire streepjes instellen"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:1036
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:1045
 #, kde-format
 msgid "%1: set minor ticks length"
 msgstr "%1: lengte secundaire streepjes instellen"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:1045
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:1054
 #, kde-format
 msgid "%1: set labels format"
 msgstr "%1: formaat teksten instellen"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:1052
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:1061
 #, kde-format
 msgid "%1: set labels format automatic"
 msgstr "%1: formaat van labels automatisch instellen"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:1059
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:1066
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:1068
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:1075
 #: src/backend/worksheet/plots/cartesian/ProcessBehaviorChart.cpp:638
 #: src/backend/worksheet/plots/cartesian/ProcessBehaviorChart.cpp:645
 #, kde-format
 msgid "%1: set labels precision"
 msgstr "%1: precisie teksten instellen"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:1073
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:1082
 #, kde-format
 msgid "%1: set labels datetime format"
 msgstr "%1: formaat datetime instellen"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:1080
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:1089
 #, kde-format
 msgid "%1: set labels position"
 msgstr "%1: positie teksten instellen"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:1087
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:1096
 #, kde-format
 msgid "%1: set label offset"
 msgstr "%1: offset tekst instellen"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:1094
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:1103
 #, kde-format
 msgid "%1: set label rotation angle"
 msgstr "%1: rotatiehoek tekst instellen"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:1101
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:1110
 #, kde-format
 msgid "%1: set labels text type"
 msgstr "%1: teksttype instellen voor namen"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:1108
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:1117
 #, kde-format
 msgid "%1: set labels text column"
 msgstr "%1: tekstkolom instellen voor namen"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:1122
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:1131
 #, kde-format
 msgid "%1: set label color"
 msgstr "%1: kleur tekst instellen"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:1129
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:1138
 #, kde-format
 msgid "%1: set label font"
 msgstr "%1: lettertype tekst instellen"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:1136
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:1145
 #, kde-format
 msgid "%1: set labels background type"
 msgstr "%1: namen instellen achtergrondtype instellen"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:1143
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:1152
 #, kde-format
 msgid "%1: set label background color"
 msgstr "%1: Kleur achtergrondnaam instellen"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:1150
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:1159
 #, kde-format
 msgid "%1: set label prefix"
 msgstr "%1: voorvoegsel tekst instellen"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:1157
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:1166
 #, kde-format
 msgid "%1: set label suffix"
 msgstr "%1: achtervoegsel tekst instellen"
 
-#: src/backend/worksheet/plots/cartesian/Axis.cpp:1164
+#: src/backend/worksheet/plots/cartesian/Axis.cpp:1173
 #, kde-format
 msgid "%1: set labels opacity"
 msgstr "%1: doorzichtigheid teksten instellen"
@@ -9986,7 +9986,7 @@ msgstr "geen informatie beschikbaar."
 #. i18n: ectx: attribute (title), widget (QWidget, tabTitle)
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:143
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:144
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:5696
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:5725
 #: src/frontend/ui/dockwidgets/axisdock.ui:559
 #: src/frontend/ui/dockwidgets/cartesianplotdock.ui:623
 #: src/frontend/ui/dockwidgets/cartesianplotlegenddock.ui:481
@@ -10221,8 +10221,8 @@ msgstr "Staafdiagrammen"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:651
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2002
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:1153
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:1155
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:1162
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:1164
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:156
 #, kde-format
 msgid "Bar Plot"
@@ -10249,7 +10249,7 @@ msgstr "Histogram"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:669
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1988
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:1151
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:1160
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:153
 #, kde-format
 msgid "Box Plot"
@@ -10492,7 +10492,7 @@ msgid "%1: load default theme"
 msgstr "%1: standaard thema inlezen"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1869
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:6056
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:6085
 #: src/backend/worksheet/Worksheet.cpp:896
 #, kde-format
 msgid "%1: set theme"
@@ -10549,13 +10549,13 @@ msgid "Distribution Fit to '%1'"
 msgstr "Verdeling aanpassing aan '%1'"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2245
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:1065
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:1074
 #, kde-format
 msgid "Simplification of '%1'"
 msgstr "Vereenvoudiging van '%1'"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2258
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:1038
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:1047
 #, kde-format
 msgid "Derivative of '%1'"
 msgstr "Afgeleide van '%1'"
@@ -10569,7 +10569,7 @@ msgid "Differentiation"
 msgstr "Differentiatie"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2271
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:1041
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:1050
 #, kde-format
 msgid "Integral of '%1'"
 msgstr "Integraal van '%1'"
@@ -10583,13 +10583,13 @@ msgid "Integration"
 msgstr "Integratie"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2284
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:1044
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:1053
 #, kde-format
 msgid "Interpolation of '%1'"
 msgstr "Interpolatie van '%1' "
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2297
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:1047
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:1056
 #, kde-format
 msgid "Smoothing of '%1'"
 msgstr "Gladmaken van '%1'"
@@ -10606,7 +10606,7 @@ msgstr "Basislijncorrectie"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2331
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:2346
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:1027
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:1036
 #, kde-format
 msgctxt "Curve fitting"
 msgid "Fit to '%1'"
@@ -10652,64 +10652,64 @@ msgstr "%1: voeg toe inzet plot met gegevens"
 msgid "Cumulative Percentage"
 msgstr "Cumulatief percentage"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:3490
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:3519
 #, kde-format
 msgid "%1: zoom in"
 msgstr "%1: inzoomen"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:3505
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:3534
 #, kde-format
 msgid "%1: zoom out"
 msgstr "%1: uitzoomen"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:3536
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:3565
 #, kde-format
 msgid "in"
 msgstr "in"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:3536
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:3565
 #, kde-format
 msgid "out"
 msgstr "uit"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:3536
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:3565
 #, kde-format
 msgid "%1: zoom %2 %3"
 msgstr "%1: zoomen %2 %3"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4396
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4425
 #, kde-format
 msgid "Not inside of the bounding rect"
 msgstr "Niet binnen rechthoek"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4520
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4541
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4549
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4570
 #, kde-format
 msgid "from x=%1 to x=%2"
 msgstr "van x=%1 tot x=%2"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4528
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4554
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4557
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4583
 #, kde-format
 msgid "from y=%1 to y=%2"
 msgstr "van y=%1 tot y=%2"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4573
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4602
 #, kde-format
 msgid "x=%1"
 msgstr "x=%1"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4591
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4620
 #, kde-format
 msgid "%1: pan"
 msgstr "%1: rondkijken"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4669
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4698
 #, kde-format
 msgid "%1: zoom selection"
 msgstr "%1: selectie van zoomen"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4792
+#: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4821
 #, kde-format
 msgid "%1: wheel zoom"
 msgstr "%1: zoomen met wieltje"
@@ -20868,154 +20868,154 @@ msgid "Add Plots to"
 msgstr "Plots toevoegen aan"
 
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:472
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:480
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:494
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:524
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:534
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:556
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:481
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:496
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:527
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:538
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:561
 #, kde-format
 msgid "Plot Area - %1"
 msgstr "Plotgebied - %1"
 
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:478
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:491
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:530
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:551
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:853
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:877
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:897
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:479
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:493
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:534
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:556
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:859
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:884
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:905
 #, kde-format
 msgid "Worksheet - %1"
 msgstr "Werkblad - %1"
 
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:490
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:505
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:550
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:582
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:492
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:508
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:555
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:588
 #, kde-format
 msgid "Plot data from %1"
 msgstr "Plot gegevens uit %1"
 
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:762
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:787
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:808
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:856
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:880
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:900
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:768
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:793
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:814
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:862
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:887
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:908
 #, kde-format
 msgid "Plot Area %1"
 msgstr "Plotgebied %1"
 
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:1035
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:1044
 #, kde-format
 msgctxt "Curve fitting"
 msgid "Piecewise Linear Fit to '%1'"
 msgstr "Stuksgewijs lineaire passing naar '%1'"
 
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:1050
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:1059
 #, kde-format
 msgid "Fourier Filter of '%1'"
 msgstr "Fourier filteren van '%1'"
 
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:1053
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:1062
 #, kde-format
 msgid "Fourier Transform of '%1'"
 msgstr "Fouriertransformatie van '%1'"
 
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:1056
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:1065
 #, kde-format
 msgid "Hilbert Transform of '%1'"
 msgstr "Hilberttransformatie van '%1'"
 
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:1059
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:1068
 #, kde-format
 msgid "Convolution of '%1'"
 msgstr "Convolutie van '%1'"
 
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:1062
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:1071
 #, kde-format
 msgid "Correlation of '%1'"
 msgstr "Correlatie van '%1' "
 
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:1068
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:1077
 #, kde-format
 msgid "Baseline Correction of '%1'"
 msgstr "Basislijncorrectie van '%1'"
 
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:1099
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:1108
 #, kde-format
 msgid "Probability Density of '%1'"
 msgstr "Kansdichtheid van '%1'"
 
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:1105
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:1114
 #, kde-format
 msgctxt "Curve fitting"
 msgid "Distribution Fit to '%1'"
 msgstr "Verdeling aanpassing aan '%1'"
 
 #. i18n: ectx: property (text), widget (QLabel, lDensity)
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:1319
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:1328
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:357
 #: src/frontend/ui/plotsurfacestylewidget.ui:23
 #, kde-format
 msgid "Density"
 msgstr "Dichtheid"
 
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:1325
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:1334
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:387
 #, kde-format
 msgid "Theoretical Quantiles"
 msgstr "Theoretische kwantielen"
 
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:1328
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:1337
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:389
 #, kde-format
 msgid "Sample Quantiles"
 msgstr "Bemonsteringskwantielen"
 
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:1417
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:1426
 #, kde-format
 msgid "Sample"
 msgstr "Sample"
 
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:1460
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:1499
 #, kde-format
 msgid "New Plot Area in an Existing Worksheet"
 msgstr "Nieuw plotgebied in een bestaand werkblad"
 
 #. i18n: ectx: property (text), widget (QRadioButton, rbPlotPlacementNewWorksheet)
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:1461
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:1500
 #: src/frontend/ui/spreadsheet/plotdatawidget.ui:202
 #, kde-format
 msgid "New Plot Area in a New Worksheet"
 msgstr "Nieuw plotgebied in een nieuw werkblad"
 
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:1468
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:1507
 #, kde-format
 msgid "New Plot Areas in an Existing Worksheet"
 msgstr "Nieuwe plotgebieden in een bestaand werkblad"
 
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:1469
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:1508
 #, kde-format
 msgid "New Plot Areas in a New Worksheet"
 msgstr "Nieuwe plotgebieden in een nieuw werkblad"
 
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:1496
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:1535
 #, kde-format
 msgid "No data selected to plot."
 msgstr "Geen te plotten gegevens geselecteerd."
 
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:1500
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:1539
 #, kde-format
 msgid "An already existing plot area has to be selected."
 msgstr "Een reeds bestaand plotgebied moet worden geselecteerd."
 
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:1504
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:1543
 #, kde-format
 msgid "An already existing worksheet has to be selected."
 msgstr "Een reeds bestaand werkblad moet worden geselecteerd."
 
-#: src/frontend/spreadsheet/PlotDataDialog.cpp:1510
+#: src/frontend/spreadsheet/PlotDataDialog.cpp:1549
 #, kde-format
 msgid "Close the dialog and plot the data."
 msgstr "Sluit de dialoog af, en plot de gegevens."
