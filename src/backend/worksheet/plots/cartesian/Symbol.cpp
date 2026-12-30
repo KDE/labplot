@@ -24,7 +24,6 @@
 #include <KConfigGroup>
 #include <KLocalizedString>
 
-#include <QFont>
 #include <QPainter>
 
 #include <gsl/gsl_math.h>
@@ -554,11 +553,11 @@ QPainterPath Symbol::stylePath(Symbol::Style style) {
 		break;
 	case Style::Tri:
 		path = QPainterPath(QPointF(0., 0.));
-		path.lineTo(0., -1.);
+		path.lineTo(0., -.5);
 		path.moveTo(0., 0.);
-		path.lineTo(-M_SQRT3 / 2., 1. / 2.);
+		path.lineTo(-.25 * M_SQRT3, .25);
 		path.moveTo(0., 0.);
-		path.lineTo(M_SQRT3 / 2., 1. / 2.);
+		path.lineTo(.25 * M_SQRT3, .25);
 		break;
 	case Style::XPlus:
 		path = QPainterPath(QPointF(.5, 0.));
@@ -591,7 +590,7 @@ QPainterPath Symbol::stylePath(Symbol::Style style) {
 		path.lineTo(.25, 0.);
 		path.moveTo(-.5, 0.);
 		path.lineTo(-.25, 0.);
-		path.addEllipse(-.05, -.05, .1, .1);
+		path.addEllipse(-.1, -.1, .2, .2);
 		break;
 	case Style::Hash:
 		path = QPainterPath(QPointF(-.25, .5));
@@ -850,14 +849,14 @@ QPainterPath Symbol::stylePath(Symbol::Style style) {
 		path.addPolygon(polygon);
 		break;
 	case Style::David:
-		for (int i = 0; i < 4; i++) {
+		for (int i = 0; i < 3; i++) {
 			double angle = 2. * M_PI * i / 3. + M_PI / 6.;
 			polygon << QPointF(.5 * cos(angle), .5 * sin(angle));
 		}
 		path.setFillRule(Qt::FillRule::WindingFill);
 		path.addPolygon(polygon);
 		polygon.clear();
-		for (int i = 0; i < 4; i++) {
+		for (int i = 0; i < 3; i++) {
 			double angle = 2. * M_PI * i / 3. - M_PI / 6.;
 			polygon << QPointF(.5 * cos(angle), .5 * sin(angle));
 		}
@@ -865,26 +864,26 @@ QPainterPath Symbol::stylePath(Symbol::Style style) {
 		path.addPolygon(polygon);
 		break;
 	case Style::Home:
-		path = QPainterPath(QPointF(-.25, .25));
-		path.lineTo(.25, .25);
-		path.lineTo(.25, -.25);
+		path = QPainterPath(QPointF(-.5, .25));
+		path.lineTo(.5, .25);
+		path.lineTo(.5, -.25);
 		path.lineTo(0., -.5);
-		path.lineTo(-.25, -.25);
-		path.lineTo(-.25, .25);
+		path.lineTo(-.5, -.25);
+		path.lineTo(-.5, .25);
 		break;
 	case Style::Pin:
 		path = QPainterPath(QPointF(0., 0.));
-		path.lineTo(0., -.3);
+		path.lineTo(0., -.1);
 		path.closeSubpath();
-		path.addEllipse(QPointF(0., -.4), 0.2, 0.2);
+		path.addEllipse(QPointF(0., -.3), 0.2, 0.2);
 		break;
 	case Style::Female:
-		path.addEllipse(QPointF(0., 0.), .25, .25);
+		path.addEllipse(QPointF(0., 0.), .35, .35);
 		path.closeSubpath();
-		path.moveTo(0., .25);
+		path.moveTo(0., .35);
 		path.lineTo(0., .5);
-		path.moveTo(-.15, .375);
-		path.lineTo(.15, .375);
+		path.moveTo(-.25, .425);
+		path.lineTo(.25, .425);
 		break;
 	case Style::Male:
 		path.addEllipse(QPointF(0., 0.), .3, .3);
@@ -897,13 +896,28 @@ QPainterPath Symbol::stylePath(Symbol::Style style) {
 		path.lineTo(.5, -.35);
 		break;
 	case Style::Spade: {
-		QFont font(QStringLiteral("Times"), 1);
-		path.addText(-.3, .3, font, UTF8_QSTRING("♠"));
+		path.moveTo(0., -.5);
+		path.cubicTo(.18, -.34, .46, -.12, .46, .08);
+		path.cubicTo(.46, .24, .26, .31, .10, .20);
+		path.cubicTo(.14, .30, .11, .39, .04, .44);
+		path.lineTo(-.04, .44);
+		path.cubicTo(-.11, .39, -.14, .30, -.10, .20);
+		path.cubicTo(-.26, .31, -.46, .24, -.46, .08);
+		path.cubicTo(-.46, -.12, -.18, -.34, 0., -.5);
+		path.closeSubpath();
 		break;
 	}
 	case Style::Club:
-		QFont font(QStringLiteral("Times"), 1);
-		path.addText(-.3, .3, font, UTF8_QSTRING("♣"));
+		path.addEllipse(QRectF(-.18, -.5, .36, .36));
+		path.addEllipse(QRectF(-.48, -.22, .38, .38));
+		path.addEllipse(QRectF(.10, -.22, .38, .38));
+		path.moveTo(-.12, .10);
+		path.lineTo(.12, .10);
+		path.lineTo(.08, .36);
+		path.lineTo(.22, .44);
+		path.lineTo(-.22, .44);
+		path.lineTo(-.08, .36);
+		path.closeSubpath();
 		break;
 	}
 
