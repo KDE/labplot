@@ -3,7 +3,7 @@
 	Project              : LabPlot
 	Description          : Function and macros related to performance and debugging tracing
 	--------------------------------------------------------------------
-	SPDX-FileCopyrightText: 2017 Alexander Semke <alexander.semke@web.de>
+	SPDX-FileCopyrightText: 2017-2026 Alexander Semke <alexander.semke@web.de>
 	SPDX-License-Identifier: GPL-2.0-or-later
 */
 
@@ -42,9 +42,14 @@ private:
 #define PERFTRACE_AUTOSCALE 1
 #define PERFTRACE_EXPRESSION_PARSER 1
 
+// helper macros for PERFTRACE to generate unique variable names appending __LINE__.
+// This produces names such as tracer4762 and tracer4822, preventing variable shadowing.
+#define PERFTRACE_CONCAT_IMPL(x, y) x##y
+#define PERFTRACE_CONCAT(x, y) PERFTRACE_CONCAT_IMPL(x, y)
+
 #ifdef PERFTRACE_ENABLED
 #define PERFTRACE(msg)                                                                                                                                         \
-	{ PerfTracer tracer(msg); }
+	PerfTracer PERFTRACE_CONCAT(tracer, __LINE__)(msg);
 #else
 #define PERFTRACE(msg) DEBUG(msg)
 #endif
