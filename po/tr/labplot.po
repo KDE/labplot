@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: labplot2\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-13 03:40+0000\n"
-"PO-Revision-Date: 2026-12-25 23:39+0300\n"
+"PO-Revision-Date: 2026-12-29 23:01+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -551,9 +551,8 @@ msgstr "%1: Rastgele değerler ayarla"
 
 #: src/backend/core/column/Column.cpp:1108
 #, fuzzy, kde-format
-#| msgid "Path:"
 msgid "Path: %1"
-msgstr "Yol:"
+msgstr "Yol: %1"
 
 #: src/backend/core/column/Column.cpp:1109
 #: src/frontend/datasources/ImportFileWidget.cpp:1741
@@ -2393,7 +2392,6 @@ msgstr "Sıkıştırma: %1"
 
 #: src/backend/datasources/filters/ReadStatFilter.cpp:167
 #, fuzzy, kde-format
-#| msgid "Endianness: %1"
 msgid "Endianness: %1"
 msgstr "Son hanelilik: %1"
 
@@ -2619,7 +2617,6 @@ msgstr "Aygıt kullanılabilir değil."
 
 #: src/backend/datasources/LiveDataSource.cpp:758
 #, fuzzy, kde-format
-#| msgid "Timeout occurred."
 msgid "Timeout occurred."
 msgstr "Zaman aşımı oluştu."
 
@@ -3480,9 +3477,8 @@ msgstr "Mantıksal İşlevler"
 
 #: src/backend/gsl/functions.cpp:69
 #, fuzzy, kde-format
-#| msgid "Mathieu Functions"
 msgid "Datetime Functions"
-msgstr "Mathieu İşlevleri"
+msgstr "Tarih ve Zaman İşlevleri"
 
 #: src/backend/gsl/functions.cpp:71
 #: src/backend/spreadsheet/StatisticsSpreadsheet.cpp:28
@@ -3763,7 +3759,7 @@ msgstr "Hipergeometrik Dağılım"
 #: src/backend/gsl/functions.cpp:189
 #, kde-format
 msgid "Logarithmic Distribution"
-msgstr "Logaritmik Dağılımı"
+msgstr "Logaritmik Dağılım"
 
 #: src/backend/gsl/functions.cpp:191
 #, kde-format
@@ -3826,41 +3822,39 @@ msgid "Random sample"
 msgstr "Rastgele örneklem"
 
 #: src/backend/gsl/functions.cpp:265
-#, kde-format
+#, fuzzy, kde-format
 msgid "Unwrap phase angles"
-msgstr ""
+msgstr "Faz açılarını süreklileştir"
 
 #: src/backend/gsl/functions.cpp:266
-#, kde-format
+#, fuzzy, kde-format
 msgid "Unwrap with custom period"
-msgstr ""
+msgstr "Özel periyotla süreklileştir"
 
 #: src/backend/gsl/functions.cpp:267
-#, kde-format
+#, fuzzy, kde-format
 msgid "Difference from previous row"
-msgstr ""
+msgstr "Önceki satırla arasındaki fark"
 
 #: src/backend/gsl/functions.cpp:268
 #, fuzzy, kde-format
-#| msgid "Cumulative Histogram"
 msgid "Cumulative sum"
-msgstr "Kümülatif Histogram"
+msgstr "Kümülatif toplam"
 
 #: src/backend/gsl/functions.cpp:269
 #, fuzzy, kde-format
-#| msgid "Cumulative Percentage"
 msgid "Cumulative product"
-msgstr "Kümülatif Yüzde"
+msgstr "Kümülatif çarpım"
 
 #: src/backend/gsl/functions.cpp:270
-#, kde-format
+#, fuzzy, kde-format
 msgid "Value from n rows before"
-msgstr ""
+msgstr "n satır önceki değer"
 
 #: src/backend/gsl/functions.cpp:271
-#, kde-format
+#, fuzzy, kde-format
 msgid "Value from n rows after"
-msgstr ""
+msgstr "n satır sonraki değer"
 
 #: src/backend/gsl/functions.cpp:273
 #, kde-format
@@ -4232,7 +4226,6 @@ msgstr "eşittir"
 
 #: src/backend/gsl/functions.cpp:351
 #, fuzzy, kde-format
-#| msgid "Not a number"
 msgid "Not a Number"
 msgstr "Bir sayı değil"
 
@@ -4296,82 +4289,79 @@ msgid "not"
 msgstr "değil"
 
 #: src/backend/gsl/functions.cpp:366
-#, kde-format
+#, fuzzy, kde-format
 msgid "today"
-msgstr ""
+msgstr "today"
 
 #: src/backend/gsl/functions.cpp:367
 #, fuzzy, kde-format
-#| msgid "no"
 msgid "now"
-msgstr "hayır"
+msgstr "now"
 
 #: src/backend/gsl/functions.cpp:368
-#, kde-format
+#, fuzzy, kde-format
 msgid "date(year; month; day)"
-msgstr ""
+msgstr "date(yıl; ay; gün)"
 
 #: src/backend/gsl/functions.cpp:369
-#, kde-format
+#, fuzzy, kde-format
 msgid "datedif(start_date; end_date; unit)"
-msgstr ""
+msgstr "datedif(başlangıç_date; bitiş_tarihi; birim)"
 
 #: src/backend/gsl/functions.cpp:370
-#, kde-format
+#, fuzzy, kde-format
 msgid "eomonth(start_date; months)"
-msgstr ""
+msgstr "eomonth(başlangıç_tarihi; ay)"
 
 #: src/backend/gsl/functions.cpp:371
-#, kde-format
+#, fuzzy, kde-format
 msgid "weekday(date)"
-msgstr ""
+msgstr "weekday(tarih)"
 
 #: src/backend/gsl/functions.cpp:372
-#, kde-format
+#, fuzzy, kde-format
 msgid "networkdays(start_date; end_date)"
-msgstr ""
+msgstr "networkdays(başlangıç_tarihi; bitiş_tarihi)"
 
 #: src/backend/gsl/functions.cpp:373
-#, kde-format
+#, fuzzy, kde-format
 msgid "year(date)"
-msgstr ""
+msgstr "year(tarih)"
 
 #: src/backend/gsl/functions.cpp:374
 #, fuzzy, kde-format
-#| msgid "month"
 msgid "month(date)"
-msgstr "ay"
+msgstr "month(tarih)"
 
 #: src/backend/gsl/functions.cpp:375
-#, kde-format
+#, fuzzy, kde-format
 msgid "day(date)"
-msgstr ""
+msgstr "day(tarih)"
 
 #: src/backend/gsl/functions.cpp:376
-#, kde-format
+#, fuzzy, kde-format
 msgid "weeknum(date)"
-msgstr ""
+msgstr "weeknum(tarih)"
 
 #: src/backend/gsl/functions.cpp:377
 #, fuzzy, kde-format
-#| msgid "DateTime"
 msgid "hour(dateTime)"
-msgstr "Tarih–zaman:"
+msgstr "saat(tarih_zaman)"
 
 #: src/backend/gsl/functions.cpp:378
-#, kde-format
+#, fuzzy, kde-format
 msgid "minute(dateTime)"
-msgstr ""
+msgstr "minute(tarih_zaman)"
 
 #: src/backend/gsl/functions.cpp:379
-#, kde-format
+#, fuzzy, kde-format
 msgid "second(dateTime)"
-msgstr ""
+msgstr "second(tarih_zaman)"
 
 #: src/backend/gsl/functions.cpp:380
-#, kde-format
+#, fuzzy, kde-format
 msgid "time(hour; minute; second)"
-msgstr ""
+msgstr "zaman(saat; dakika; saniye)"
 
 #: src/backend/gsl/functions.cpp:384
 #, kde-format
@@ -4436,47 +4426,47 @@ msgstr "İkinci tür Airy işlevi türevinin n. sıfırı"
 #: src/backend/gsl/functions.cpp:398
 #, kde-format
 msgid "Regular cylindrical Bessel function of zeroth order"
-msgstr "Sıfır sırasının düzenli silindirik Bessel işlevi"
+msgstr "Sıfırıncı dereceden düzenli silindirik Bessel işlevi"
 
 #: src/backend/gsl/functions.cpp:399
 #, kde-format
 msgid "Regular cylindrical Bessel function of first order"
-msgstr "Birinci mertebe düzenli silindirik Bessel işlevi"
+msgstr "Birinci dereceden düzenli silindirik Bessel işlevi"
 
 #: src/backend/gsl/functions.cpp:400
 #, kde-format
 msgid "Regular cylindrical Bessel function of order n"
-msgstr "n sırasının düzenli silindirik Bessel işlevi"
+msgstr "n. dereceden düzenli silindirik Bessel işlevi"
 
 #: src/backend/gsl/functions.cpp:401
 #, kde-format
 msgid "Irregular cylindrical Bessel function of zeroth order"
-msgstr "Sıfır sırasının düzensiz silindirik Bessel işlevi"
+msgstr "Sıfırıncı dereceden düzensiz silindirik Bessel işlevi"
 
 #: src/backend/gsl/functions.cpp:402
 #, kde-format
 msgid "Irregular cylindrical Bessel function of first order"
-msgstr "İlk sıranın düzensiz silindirik Bessel işlevi"
+msgstr "Birinci dereceden düzensiz silindirik Bessel işlevi"
 
 #: src/backend/gsl/functions.cpp:403
 #, kde-format
 msgid "Irregular cylindrical Bessel function of order n"
-msgstr "n sırasının düzensiz silindirik Bessel işlevi"
+msgstr "n. dereceden düzensiz silindirik Bessel işlevi"
 
 #: src/backend/gsl/functions.cpp:404
 #, kde-format
 msgid "Regular modified cylindrical Bessel function of zeroth order"
-msgstr "Sıfırıncı sıranın düzenli değiştirilmiş silindirik Bessel işlevi"
+msgstr "Sıfırıncı dereceden düzenli modifiye silindirik Bessel işlevi"
 
 #: src/backend/gsl/functions.cpp:405
 #, kde-format
 msgid "Regular modified cylindrical Bessel function of first order"
-msgstr "İlk sıranın düzenli değiştirilmiş silindirik Bessel işlevi"
+msgstr "Birinci dereceden düzenli modifiye silindirik Bessel işlevi"
 
 #: src/backend/gsl/functions.cpp:406
 #, kde-format
 msgid "Regular modified cylindrical Bessel function of order n"
-msgstr "n sırasının düzenli değiştirilmiş silindirik Bessel işlevi"
+msgstr "n. dereceden düzenli modifiye silindirik Bessel işlevi"
 
 #: src/backend/gsl/functions.cpp:407
 #, kde-format
@@ -4484,8 +4474,8 @@ msgid ""
 "Scaled regular modified cylindrical Bessel function of zeroth order exp(-|"
 "x|) I0(x)"
 msgstr ""
-"exp(−|x|) I0(x) sıfırıncı sıranın ölçeklendirilmiş düzenli düzenlenmiş "
-"silindirik Bessel işlevi"
+"Sıfırıncı dereceden ölçeklenmiş düzenli modifiye silindirik Bessel işlevi, "
+"exp(−|x|) I0(x)"
 
 #: src/backend/gsl/functions.cpp:409
 #, kde-format
@@ -4493,8 +4483,8 @@ msgid ""
 "Scaled regular modified cylindrical Bessel function of first order exp(-|x|) "
 "I1(x)"
 msgstr ""
-"exp(−|x|) I1(x) birinci sıranın ölçeklendirilmiş düzenli düzenlenmiş "
-"silindirik Bessel işlevi"
+"Birinci dereceden ölçeklenmiş düzenli modifiye silindirik Bessel işlevi, "
+"exp(−|x|) I1(x)"
 
 #: src/backend/gsl/functions.cpp:410
 #, kde-format
@@ -4502,23 +4492,23 @@ msgid ""
 "Scaled regular modified cylindrical Bessel function of order n exp(-|x|) "
 "In(x)"
 msgstr ""
-"exp(−|x|) In(x) n. sıranın ölçeklendirilmiş düzenli düzenlenmiş silindirik "
-"Bessel işlevi"
+"n. dereceden ölçeklenmiş düzenli modifiye silindirik Bessel işlevi, exp(−|"
+"x|) In(x)"
 
 #: src/backend/gsl/functions.cpp:411
 #, kde-format
 msgid "Irregular modified cylindrical Bessel function of zeroth order"
-msgstr "Sıfır sıranın düzensiz modifiye silindirik Bessel işlevi"
+msgstr "Sıfırıncı dereceden düzensiz modifiye silindirik Bessel işlevi"
 
 #: src/backend/gsl/functions.cpp:412
 #, kde-format
 msgid "Irregular modified cylindrical Bessel function of first order"
-msgstr "Düzensiz modifiye silindirik Bessel birinci dereceden işlevi"
+msgstr "Birinci dereceden düzensiz modifiye silindirik Bessel işlevi"
 
 #: src/backend/gsl/functions.cpp:413
 #, kde-format
 msgid "Irregular modified cylindrical Bessel function of order n"
-msgstr "Düzensiz modifiye silindirik Bessel n. dereceden işlevi"
+msgstr "n. dereceden düzensiz modifiye silindirik Bessel işlevi"
 
 #: src/backend/gsl/functions.cpp:414
 #, kde-format
@@ -4526,8 +4516,8 @@ msgid ""
 "Scaled irregular modified cylindrical Bessel function of zeroth order exp(x) "
 "K0(x)"
 msgstr ""
-"exp(x) K0(x) sıfırıncı dereceden ölçeklendirilmiş düzensiz modifiye "
-"silindirik Bessel işlevi"
+"Sıfırıncı dereceden ölçeklenmiş düzensiz modifiye silindirik Bessel işlevi, "
+"exp(x) K0(x)"
 
 #: src/backend/gsl/functions.cpp:415
 #, kde-format
@@ -4535,41 +4525,41 @@ msgid ""
 "Scaled irregular modified cylindrical Bessel function of first order exp(x) "
 "K1(x)"
 msgstr ""
-"exp(x) K1(x) birinci dereceden ölçeklendirilmiş düzensiz modifiye silindirik "
-"Bessel işlevi"
+"Birinci dereceden ölçeklenmiş düzensiz modifiye silindirik Bessel işlevi, "
+"exp(x) K1(x)"
 
 #: src/backend/gsl/functions.cpp:416
 #, kde-format
 msgid ""
 "Scaled irregular modified cylindrical Bessel function of order n exp(x) Kn(x)"
 msgstr ""
-"exp(x) Kn(x) n. dereceden ölçeklendirilmiş düzensiz modifiye silindirik "
-"Bessel işlevi"
+"n. dereceden ölçeklenmiş düzensiz modifiye silindirik Bessel işlevi, exp(x) "
+"Kn(x)"
 
 #: src/backend/gsl/functions.cpp:417
 #, kde-format
 msgid "Regular spherical Bessel function of zeroth order"
-msgstr "Sıfırıncı sıranın düzenli küresel Bessel işlevi"
+msgstr "Sıfırıncı dereceden düzenli küresel Bessel işlevi"
 
 #: src/backend/gsl/functions.cpp:418
 #, kde-format
 msgid "Regular spherical Bessel function of first order"
-msgstr "İlk sıranın düzenli küresel Bessel işlevi"
+msgstr "Birinci dereceden düzenli küresel Bessel işlevi"
 
 #: src/backend/gsl/functions.cpp:420
 #, kde-format
 msgid "Regular spherical Bessel function of second order"
-msgstr "İkinci sıranın düzenli küresel Bessel işlevi"
+msgstr "İkinci dereceden düzenli küresel Bessel işlevi"
 
 #: src/backend/gsl/functions.cpp:421
 #, kde-format
 msgid "Regular spherical Bessel function of order l"
-msgstr "l sıranın düzenli küresel Bessel işlevi"
+msgstr "l. dereceden düzenli küresel Bessel işlevi"
 
 #: src/backend/gsl/functions.cpp:422
 #, kde-format
 msgid "Irregular spherical Bessel function of zeroth order"
-msgstr "Sıfırıncı sırada düzensiz küresel Bessel işlevi"
+msgstr "Sıfırıncı dereceden düzensiz küresel Bessel işlevi"
 
 #: src/backend/gsl/functions.cpp:423
 #, kde-format
@@ -4584,7 +4574,7 @@ msgstr "İkinci dereceden düzensiz küresel Bessel işlevi"
 #: src/backend/gsl/functions.cpp:425
 #, kde-format
 msgid "Irregular spherical Bessel function of order l"
-msgstr "I. dereceden düzensiz küresel Bessel işlevi"
+msgstr "l. dereceden düzensiz küresel Bessel işlevi"
 
 #: src/backend/gsl/functions.cpp:426
 #, kde-format
@@ -4592,7 +4582,7 @@ msgid ""
 "Scaled regular modified spherical Bessel function of zeroth order, exp(-|x|) "
 "i0(x)"
 msgstr ""
-"Sıfırıncı dereceden ölçeklendirilmiş düzenli modifiye küresel Bessel işlevi, "
+"Sıfırıncı dereceden ölçeklenmiş düzenli modifiye küresel Bessel işlevi, "
 "exp(−|x|) i0(x)"
 
 #: src/backend/gsl/functions.cpp:427
@@ -4601,8 +4591,8 @@ msgid ""
 "Scaled regular modified spherical Bessel function of first order, exp(-|x|) "
 "i1(x)"
 msgstr ""
-"Birinci dereceden ölçeklendirilmiş düzenli modifiye küresel Bessel işlevi, "
-"exp(−|x|) i1(x)"
+"Birinci dereceden ölçeklenmiş düzenli modifiye küresel Bessel işlevi, exp(−|"
+"x|) i1(x)"
 
 #: src/backend/gsl/functions.cpp:428
 #, kde-format
@@ -4610,16 +4600,16 @@ msgid ""
 "Scaled regular modified spherical Bessel function of second order, exp(-|x|) "
 "i2(x)"
 msgstr ""
-"İkinci dereceden ölçeklendirilmiş düzenli modifiye küresel Bessel işlevi, "
-"exp(−|x|) i2(x)"
+"İkinci dereceden ölçeklenmiş düzenli modifiye küresel Bessel işlevi, exp(−|"
+"x|) i2(x)"
 
 #: src/backend/gsl/functions.cpp:429
 #, kde-format
 msgid ""
 "Scaled regular modified spherical Bessel function of order l, exp(-|x|) il(x)"
 msgstr ""
-"I. dereceden ölçeklendirilmiş düzenli modifiye küresel Bessel işlevi, exp(−|"
-"x|) il(x)"
+"l. dereceden ölçeklenmiş düzenli modifiye küresel Bessel işlevi, exp(−|x|) "
+"il(x)"
 
 #: src/backend/gsl/functions.cpp:431
 #, kde-format
@@ -4627,8 +4617,8 @@ msgid ""
 "Scaled irregular modified spherical Bessel function of zeroth order, exp(x) "
 "k0(x)"
 msgstr ""
-"Sıfırıncı dereceden ölçeklendirilmiş düzensiz modifiye küresel Bessel "
-"işlevi, exp(x) k0(x)"
+"Sıfırıncı dereceden ölçeklenmiş düzensiz modifiye küresel Bessel işlevi, "
+"exp(x) k0(x)"
 
 #: src/backend/gsl/functions.cpp:432
 #, kde-format
@@ -4654,53 +4644,53 @@ msgid ""
 "Scaled irregular modified spherical Bessel function of order l, exp(-|x|) "
 "kl(x)"
 msgstr ""
-"I. dereceden ölçeklenmiş düzensiz modifiye küresel Bessel işlevi, exp(−|x|) "
+"l. dereceden ölçeklenmiş düzensiz modifiye küresel Bessel işlevi, exp(−|x|) "
 "kl(x)"
 
 #: src/backend/gsl/functions.cpp:435
 #, kde-format
 msgid "Regular cylindrical Bessel function of fractional order"
-msgstr "Kesirli sadeleştirilmiş düzenli Bessel işlevi"
+msgstr "Kesirli dereceden düzenli silindirik Bessel işlevi"
 
 #: src/backend/gsl/functions.cpp:436
 #, kde-format
 msgid "Irregular cylindrical Bessel function of fractional order"
-msgstr "Kesirli sadeleştirilmiş düzensiz Bessel işlevi"
+msgstr "Kesirli dereceden düzensiz silindirik Bessel işlevi"
 
 #: src/backend/gsl/functions.cpp:437
 #, kde-format
 msgid "Regular modified Bessel function of fractional order"
-msgstr "Kesirli düzenli modifiye Bessel işlevi"
+msgstr "Kesirli dereceden düzenli modifiye Bessel işlevi"
 
 #: src/backend/gsl/functions.cpp:438
 #, kde-format
 msgid "Scaled regular modified Bessel function of fractional order"
-msgstr "Kesirli ölçeklenmiş düzenli modifiye Bessel işlevi"
+msgstr "Kesirli dereceden ölçeklenmiş düzenli modifiye Bessel işlevi"
 
 #: src/backend/gsl/functions.cpp:439
 #, kde-format
 msgid "Irregular modified Bessel function of fractional order"
-msgstr "Kesirli düzensiz modifiye Bessel işlevi"
+msgstr "Kesirli dereceden düzensiz modifiye Bessel işlevi"
 
 #: src/backend/gsl/functions.cpp:440
 #, kde-format
 msgid "Logarithm of irregular modified Bessel function of fractional order"
-msgstr "Kesirli düzensiz modifiye Bessel işlevinin logaritması"
+msgstr "Kesirli dereceden düzensiz modifiye Bessel işlevinin logaritması"
 
 #: src/backend/gsl/functions.cpp:442
 #, kde-format
 msgid "Scaled irregular modified Bessel function of fractional order"
-msgstr "Kesirli ölçeklendirilmiş düzensiz modifiye Bessel işlevi"
+msgstr "Kesirli dereceden ölçeklenmiş düzensiz modifiye Bessel işlevi"
 
 #: src/backend/gsl/functions.cpp:443
 #, kde-format
 msgid "n-th positive zero of the Bessel function J0"
-msgstr "Bessel işlevi J0’ın n. pozitif sıfırı"
+msgstr "J0 Bessel işlevinin n. pozitif sıfırı"
 
 #: src/backend/gsl/functions.cpp:444
 #, kde-format
 msgid "n-th positive zero of the Bessel function J1"
-msgstr "J1 Bessel işlevinun n. pozitif sıfırı"
+msgstr "J1 Bessel işlevinin n. pozitif sıfırı"
 
 #: src/backend/gsl/functions.cpp:445
 #, kde-format
@@ -4779,24 +4769,24 @@ msgid "Legendre form of complete elliptic integral Pi"
 msgstr "Tam eliptik integral Pi’nin Legendre formu"
 
 #: src/backend/gsl/functions.cpp:472
-#, kde-format
+#, fuzzy, kde-format
 msgid "Legendre form of incomplete elliptic integral F"
-msgstr "Tamamlanmamış eliptik integral F’nin legendre biçemi"
+msgstr "Tamamlanmamış eliptik integral F’nin Legendre biçemi"
 
 #: src/backend/gsl/functions.cpp:473
 #, kde-format
 msgid "Legendre form of incomplete elliptic integral E"
-msgstr "Tamamlanmamış eliptik integral E’nin Legendre biçimi"
+msgstr "Tamamlanmamış eliptik integral E’nin Legendre formu"
 
 #: src/backend/gsl/functions.cpp:474
 #, kde-format
 msgid "Legendre form of incomplete elliptic integral P"
-msgstr "Tamamlanmamış eliptik integral P’nin legendre formu"
+msgstr "Tamamlanmamış eliptik integral P’nin Legendre formu"
 
 #: src/backend/gsl/functions.cpp:475
 #, kde-format
 msgid "Legendre form of incomplete elliptic integral D"
-msgstr "Tamamlanmamış eliptik integral D’nin legendre formu"
+msgstr "Tamamlanmamış eliptik integral D’nin Legendre formu"
 
 #: src/backend/gsl/functions.cpp:476
 #, kde-format
@@ -4836,12 +4826,12 @@ msgstr "Tamamlayıcı hata işlevinin logaritması"
 #: src/backend/gsl/functions.cpp:485
 #, kde-format
 msgid "Gaussian probability density function Z"
-msgstr "Gaus olasılık yoğunluk işlevi Z"
+msgstr "Gauss olasılık yoğunluk işlevi Z"
 
 #: src/backend/gsl/functions.cpp:486
 #, kde-format
 msgid "Upper tail of the Gaussian probability function Q"
-msgstr "Gaus olasılık işlevi Q’nün üst kuyruğu"
+msgstr "Gauss olasılık işlevi Q’nün üst kuyruğu"
 
 #: src/backend/gsl/functions.cpp:487
 #, kde-format
@@ -5175,12 +5165,12 @@ msgstr "Konfluent hipergeometrik işlev U"
 #: src/backend/gsl/functions.cpp:579
 #, kde-format
 msgid "Gauss hypergeometric function 2F1"
-msgstr "Gaus hipergeometrik işlev 2F1"
+msgstr "Gauss hipergeometrik işlev 2F1"
 
 #: src/backend/gsl/functions.cpp:580
 #, kde-format
 msgid "Gauss hypergeometric function 2F1 with complex parameters"
-msgstr "Karmaşık parametreler ile Gaus hipergeometrik işlevi 2F1"
+msgstr "Karmaşık parametreler ile Gauss hipergeometrik işlevi 2F1"
 
 #: src/backend/gsl/functions.cpp:581
 #, kde-format
@@ -5247,7 +5237,7 @@ msgstr "Legendre polinomu P_3"
 #: src/backend/gsl/functions.cpp:599
 #, kde-format
 msgid "Legendre polynomial P_l"
-msgstr "Legendre polinomu P_I"
+msgstr "Legendre polinomu P_l"
 
 #: src/backend/gsl/functions.cpp:600
 #, kde-format
@@ -5262,7 +5252,7 @@ msgstr "Legendre işlevi Q_1"
 #: src/backend/gsl/functions.cpp:602
 #, kde-format
 msgid "Legendre function Q_l"
-msgstr "Legendre işlevi Q_I"
+msgstr "Legendre işlevi Q_l"
 
 #: src/backend/gsl/functions.cpp:603
 #, kde-format
@@ -5589,66 +5579,63 @@ msgstr "[0, 2 pi] ile sınırlı"
 
 #: src/backend/gsl/functions.cpp:687
 #, fuzzy, kde-format
-#| msgid "Degrees of Freedom"
 msgid "Degrees to radians"
-msgstr "Özgürlük Dereceleri"
+msgstr "Dereceden yarıçapa"
 
 #: src/backend/gsl/functions.cpp:688
-#, kde-format
+#, fuzzy, kde-format
 msgid "Radians to degrees"
-msgstr ""
+msgstr "Yarıçaptan dereceye"
 
 #: src/backend/gsl/functions.cpp:691
-#, kde-format
+#, fuzzy, kde-format
 msgid "Clip value to range [min, max]"
-msgstr ""
+msgstr "Değeri erime kırp [min, maks]"
 
 #: src/backend/gsl/functions.cpp:692
-#, kde-format
+#, fuzzy, kde-format
 msgid "Floor (largest integer <= x)"
-msgstr ""
+msgstr "Aşağı yuvarla (en büyük tam sayı ≤ x)"
 
 #: src/backend/gsl/functions.cpp:693
-#, kde-format
+#, fuzzy, kde-format
 msgid "2^x"
-msgstr ""
+msgstr "2^x"
 
 #: src/backend/gsl/functions.cpp:694
-#, kde-format
+#, fuzzy, kde-format
 msgid "Floating-point remainder of x/y"
-msgstr ""
+msgstr "x/y bölümünün kayan noktalı kalanı"
 
 #: src/backend/gsl/functions.cpp:695
-#, kde-format
+#, fuzzy, kde-format
 msgid "IEEE remainder of x/y"
-msgstr ""
+msgstr "x/y bölümünün IEEE kalanı"
 
 #: src/backend/gsl/functions.cpp:696
 #, fuzzy, kde-format
-#| msgid "square x"
 msgid "Square (x^2)"
-msgstr "kare x"
+msgstr "Kare (x^2)"
 
 #: src/backend/gsl/functions.cpp:697
-#, kde-format
+#, fuzzy, kde-format
 msgid "Reciprocal (1/x)"
-msgstr ""
+msgstr "Çarpımsal ters (1/x)"
 
 #: src/backend/gsl/functions.cpp:698
 #, fuzzy, kde-format
-#| msgid "Heavyside theta function"
 msgid "Heaviside step function"
-msgstr "Heaviside teta işlevi"
+msgstr "Heaviside adım işlevi"
 
 #: src/backend/gsl/functions.cpp:699
-#, kde-format
+#, fuzzy, kde-format
 msgid "Greatest common divisor"
-msgstr ""
+msgstr "En büyük ortak bölen"
 
 #: src/backend/gsl/functions.cpp:700
-#, kde-format
+#, fuzzy, kde-format
 msgid "Least common multiple"
-msgstr ""
+msgstr "En küçük ortak kat"
 
 #: src/backend/gsl/functions.cpp:703
 #, kde-format
@@ -5698,7 +5685,7 @@ msgstr "Üstel rastgele sayılar"
 #: src/backend/gsl/functions.cpp:715
 #, kde-format
 msgid "Laplacian random numbers"
-msgstr "Laplas rastgele sayılar"
+msgstr "Laplace rastgele sayılar"
 
 #: src/backend/gsl/functions.cpp:716
 #, kde-format
@@ -5773,12 +5760,12 @@ msgstr "Üçgensel rastgele sayılar"
 #: src/backend/gsl/functions.cpp:736
 #, kde-format
 msgid "Probability density for a Gaussian distribution"
-msgstr "Gauss dağılımı için olasılık derinliği"
+msgstr "Gauss dağılımı için olasılık yoğunluğu"
 
 #: src/backend/gsl/functions.cpp:737
 #, kde-format
 msgid "Probability density for a unit Gaussian distribution"
-msgstr "Birim Gauss dağılımı için olasılık derinliği"
+msgstr "Birim Gauss dağılımı için olasılık yoğunluğu"
 
 #: src/backend/gsl/functions.cpp:738
 #, kde-format
@@ -5833,7 +5820,7 @@ msgstr "Birim Gauss kuyruk dağılımı için olasılık yoğunluğu"
 #: src/backend/gsl/functions.cpp:749
 #, kde-format
 msgid "Probability density for a bivariate Gaussian distribution"
-msgstr "İki değişkenli Gauss kuyruk dağılımı için olasılık yoğunluğu"
+msgstr "İki değişkenli Gauss dağılımı için olasılık yoğunluğu"
 
 #: src/backend/gsl/functions.cpp:752
 #, kde-format
@@ -5863,7 +5850,7 @@ msgstr "Ters kümülatif üstel dağılım işlevi Q"
 #: src/backend/gsl/functions.cpp:759
 #, kde-format
 msgid "Probability density for a Laplace distribution"
-msgstr "Laplas dağılımı için olasılık yoğunluğu"
+msgstr "Laplace dağılımı için olasılık yoğunluğu"
 
 #: src/backend/gsl/functions.cpp:760
 #, kde-format
@@ -5893,12 +5880,12 @@ msgstr "Üstel kuvvet dağılımı için olasılık yoğunluğu"
 #: src/backend/gsl/functions.cpp:767
 #, kde-format
 msgid "cumulative exponential power distribution function P"
-msgstr "Kümülatif üstel güç dağılımı işlevi P"
+msgstr "Kümülatif üstel kuvvet dağılımı işlevi P"
 
 #: src/backend/gsl/functions.cpp:768
 #, kde-format
 msgid "Cumulative exponential power distribution function Q"
-msgstr "Kümülatif üstel güç dağılımı işlevi Q"
+msgstr "Kümülatif üstel kuvvet dağılımı işlevi Q"
 
 #: src/backend/gsl/functions.cpp:771
 #, kde-format
@@ -5948,7 +5935,7 @@ msgstr "Ters kümülatif Rayleigh dağılımı işlevi P"
 #: src/backend/gsl/functions.cpp:782
 #, kde-format
 msgid "Inverse cumulative Rayleigh distribution function Q"
-msgstr "Ters kümülatif Rayleigh dağılım işlevi Q"
+msgstr "Ters kümülatif Rayleigh dağılımı işlevi Q"
 
 #: src/backend/gsl/functions.cpp:783
 #, kde-format
@@ -6013,7 +6000,7 @@ msgstr "Ters kümülatif tekdüze dağılım işlevi Q"
 #: src/backend/gsl/functions.cpp:803
 #, kde-format
 msgid "Probability density for a lognormal distribution"
-msgstr "Lognormal dağılımı için olasılık yoğunluğu"
+msgstr "Lognormal dağılım için olasılık yoğunluğu"
 
 #: src/backend/gsl/functions.cpp:804
 #, kde-format
@@ -6043,22 +6030,22 @@ msgstr "Ki kare dağılımı için olasılık yoğunluğu"
 #: src/backend/gsl/functions.cpp:811
 #, kde-format
 msgid "Cumulative chi squared distribution function P"
-msgstr "Kümülatif ki kareli dağılım işlevi P"
+msgstr "Kümülatif ki kare dağılımı işlevi P"
 
 #: src/backend/gsl/functions.cpp:812
 #, kde-format
 msgid "Cumulative chi squared distribution function Q"
-msgstr "Kümülatif ki kareli dağılım işlevi Q"
+msgstr "Kümülatif ki kare dağılımı işlevi Q"
 
 #: src/backend/gsl/functions.cpp:813
 #, kde-format
 msgid "Inverse cumulative chi squared distribution function P"
-msgstr "Ters kümülatif ki kareli dağılım işlevi P"
+msgstr "Ters kümülatif ki kare dağılımı işlevi P"
 
 #: src/backend/gsl/functions.cpp:814
 #, kde-format
 msgid "Inverse cumulative chi squared distribution function Q"
-msgstr "Ters kümülatif ki kareli dağılım işlevi Q"
+msgstr "Ters kümülatif ki kare dağılımı işlevi Q"
 
 #: src/backend/gsl/functions.cpp:817
 #, kde-format
@@ -6138,7 +6125,7 @@ msgstr "Ters kümülatif beta dağılımı işlevi Q"
 #: src/backend/gsl/functions.cpp:838
 #, kde-format
 msgid "Probability density for a logistic distribution"
-msgstr "Lojistik dağılımı için olasılık yoğunluğu"
+msgstr "Lojistik dağılım için olasılık yoğunluğu"
 
 #: src/backend/gsl/functions.cpp:839
 #, kde-format
@@ -6213,52 +6200,52 @@ msgstr "Ters kümülatif Weibull dağılımı işlevi Q"
 #: src/backend/gsl/functions.cpp:859
 #, kde-format
 msgid "Probability density for a Type-1 Gumbel distribution"
-msgstr "Tip 1 Gumbel dağılımı için olasılık yoğunluğu"
+msgstr "1. türden Gumbel dağılımı için olasılık yoğunluğu"
 
 #: src/backend/gsl/functions.cpp:860
 #, kde-format
 msgid "Cumulative Type-1 Gumbel distribution function P"
-msgstr "Kümülatif 1. Türden Gumbel dağılımı işlevi P"
+msgstr "Kümülatif 1. türden Gumbel dağılımı işlevi P"
 
 #: src/backend/gsl/functions.cpp:861
 #, kde-format
 msgid "Cumulative Type-1 Gumbel distribution function Q"
-msgstr "Kümülatif 1. Türden Gumbel dağılımı işlevi Q"
+msgstr "Kümülatif 1. türden Gumbel dağılımı işlevi Q"
 
 #: src/backend/gsl/functions.cpp:862
 #, kde-format
 msgid "Inverse cumulative Type-1 Gumbel distribution function P"
-msgstr "Ters kümülatif 1. Türden Gumbel dağılımı işlevi P"
+msgstr "Ters kümülatif 1. türden Gumbel dağılımı işlevi P"
 
 #: src/backend/gsl/functions.cpp:863
 #, kde-format
 msgid "Inverse cumulative Type-1 Gumbel distribution function Q"
-msgstr "Ters kümülatif 1. Türden Gumbel dağılımı işlevi Q"
+msgstr "Ters kümülatif 1. türden Gumbel dağılımı işlevi Q"
 
 #: src/backend/gsl/functions.cpp:864
 #, kde-format
 msgid "Probability density for a Type-2 Gumbel distribution"
-msgstr "Tip 2 Gumbel dağılımı için olasılık yoğunluğu"
+msgstr "2. türden Gumbel dağılımı için olasılık yoğunluğu"
 
 #: src/backend/gsl/functions.cpp:865
 #, kde-format
 msgid "Cumulative Type-2 Gumbel distribution function P"
-msgstr "Kümülatif 2. Türden Gumbel dağılımı işlevi P"
+msgstr "Kümülatif 2. türden Gumbel dağılımı işlevi P"
 
 #: src/backend/gsl/functions.cpp:866
 #, kde-format
 msgid "Cumulative Type-2 Gumbel distribution function Q"
-msgstr "Kümülatif 2. Türden Gumbel dağılımı işlevi Q"
+msgstr "Kümülatif 2. türden Gumbel dağılımı işlevi Q"
 
 #: src/backend/gsl/functions.cpp:867
 #, kde-format
 msgid "Inverse cumulative Type-2 Gumbel distribution function P"
-msgstr "Ters kümülatif 2. Türden Gumbel dağılımı işlevi P"
+msgstr "Ters kümülatif 2. türden Gumbel dağılımı işlevi P"
 
 #: src/backend/gsl/functions.cpp:868
 #, kde-format
 msgid "Inverse cumulative Type-2 Gumbel distribution function Q"
-msgstr "Ters kümülatif 2. Türden Gumbel dağılımı işlevi Q"
+msgstr "Ters kümülatif 2. türden Gumbel dağılımı işlevi Q"
 
 #: src/backend/gsl/functions.cpp:871
 #, kde-format
@@ -6283,32 +6270,32 @@ msgstr "Bernoulli dağılımı için olasılık yoğunluğu"
 #: src/backend/gsl/functions.cpp:879
 #, kde-format
 msgid "Probability density for a binomial distribution"
-msgstr "Binominal dağılımı için olasılık yoğunluğu"
+msgstr "İki terimli dağılım için olasılık yoğunluğu"
 
 #: src/backend/gsl/functions.cpp:880
 #, kde-format
 msgid "Cumulative binomial distribution function P"
-msgstr "Ters kümülatif Poisson dağılımı işlevi P"
+msgstr "Kümülatif iki terimli dağılım işlevi P"
 
 #: src/backend/gsl/functions.cpp:881
 #, kde-format
 msgid "Cumulative binomial distribution function Q"
-msgstr "Ters kümülatif Poisson dağılımı işlevi Q"
+msgstr "Kümülatif iki terimli dağılım işlevi Q"
 
 #: src/backend/gsl/functions.cpp:882
 #, kde-format
 msgid "Probability density for a negative binomial distribution"
-msgstr "Negatif binominal dağılımı için olasılık yoğunluğu"
+msgstr "Negatif iki terimli dağılım için olasılık yoğunluğu"
 
 #: src/backend/gsl/functions.cpp:883
 #, kde-format
 msgid "Cumulative negative binomial distribution function P"
-msgstr "Kümülatif negatif binom dağılımı fonksiyonu P"
+msgstr "Kümülatif negatif iki terimli dağılım işlevi P"
 
 #: src/backend/gsl/functions.cpp:884
 #, kde-format
 msgid "Cumulative negative binomial distribution function Q"
-msgstr "Kümülatif negatif binom dağılımı fonksiyonu Q"
+msgstr "Kümülatif negatif iki terimli dağılım işlevi Q"
 
 #: src/backend/gsl/functions.cpp:887
 #, kde-format
@@ -6318,27 +6305,27 @@ msgstr "Pascal dağılımı için olasılık yoğunluğu"
 #: src/backend/gsl/functions.cpp:888
 #, kde-format
 msgid "Cumulative Pascal distribution function P"
-msgstr "Kümülatif Pascal dağılımı fonksiyonu P"
+msgstr "Kümülatif Pascal dağılımı işlevi P"
 
 #: src/backend/gsl/functions.cpp:889
 #, kde-format
 msgid "Cumulative Pascal distribution function Q"
-msgstr "Kümülatif Pascal dağılımı fonksiyonu Q"
+msgstr "Kümülatif Pascal dağılımı işlevi Q"
 
 #: src/backend/gsl/functions.cpp:892
 #, kde-format
 msgid "Probability density for a geometric distribution"
-msgstr "Geometrik dağılımı için olasılık yoğunluğu"
+msgstr "Geometrik dağılım için olasılık yoğunluğu"
 
 #: src/backend/gsl/functions.cpp:893
 #, kde-format
 msgid "Cumulative geometric distribution function P"
-msgstr "Kümülatif geometrik dağılımı fonksiyonu P"
+msgstr "Kümülatif geometrik dağılım işlevi P"
 
 #: src/backend/gsl/functions.cpp:894
 #, kde-format
 msgid "Cumulative geometric distribution function Q"
-msgstr "Kümülatif geometrik dağılımı fonksiyonu Q"
+msgstr "Kümülatif geometrik dağılım işlevi Q"
 
 #: src/backend/gsl/functions.cpp:897
 #, kde-format
@@ -6348,12 +6335,12 @@ msgstr "Hipergeometrik dağılım için olasılık yoğunluğu"
 #: src/backend/gsl/functions.cpp:898
 #, kde-format
 msgid "Cumulative hypergeometric distribution function P"
-msgstr "Kümülatif hipergeometrik dağılımı fonksiyonu P"
+msgstr "Kümülatif hipergeometrik dağılım işlevi P"
 
 #: src/backend/gsl/functions.cpp:899
 #, kde-format
 msgid "Cumulative hypergeometric distribution function Q"
-msgstr "Kümülatif hipergeometrik dağılımı fonksiyonu Q"
+msgstr "Kümülatif hipergeometrik dağılım işlevi Q"
 
 #: src/backend/gsl/functions.cpp:902
 #, kde-format
@@ -6690,9 +6677,8 @@ msgstr "%1: Metin yazıtipini ayarla"
 
 #: src/backend/note/Note.cpp:168
 #, fuzzy, kde-format
-#| msgid "%1: set method"
 msgid "%1: set mode"
-msgstr "%1: Yöntemi ayarla"
+msgstr "%1: Kipi ayarla"
 
 #: src/backend/note/Note.cpp:213
 #, kde-format
@@ -7306,7 +7292,7 @@ msgstr "Parçalı Kübik Hermite (PCH)"
 #: src/backend/nsl/nsl_interp.c:24
 #, kde-format
 msgid "Rational Functions"
-msgstr "Oransal İşlevler"
+msgstr "Rasyonel İşlevler"
 
 #: src/backend/nsl/nsl_interp.c:25
 #, kde-format
@@ -7581,12 +7567,12 @@ msgstr "Lanczos"
 #: src/backend/nsl/nsl_smooth.c:22
 #, kde-format
 msgid "Moving Average (Central)"
-msgstr "Hareket Ortalaması (Merkezi)"
+msgstr "Hareketli Ortalama (Merkezi)"
 
 #: src/backend/nsl/nsl_smooth.c:23
 #, kde-format
 msgid "Moving Average (Lagged)"
-msgstr "Hareket Ortalaması (Gecikmeli)"
+msgstr "Hareketli Ortalama (Gecikmeli)"
 
 #: src/backend/nsl/nsl_smooth.c:25
 #, kde-format
@@ -7594,9 +7580,9 @@ msgid "Savitzky-Golay"
 msgstr "Savitzky–Golay"
 
 #: src/backend/nsl/nsl_smooth.c:26
-#, kde-format
+#, fuzzy, kde-format
 msgid "LOWESS"
-msgstr ""
+msgstr "LOWESS"
 
 #: src/backend/nsl/nsl_smooth.c:27
 #, kde-format
@@ -7650,197 +7636,201 @@ msgid "Tricube"
 msgstr "Üçlü Küp"
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:122
-#, kde-format
+#, fuzzy, kde-format
 msgid ""
 "Failed to initialize Python. Check the Python interpreter in the scripting "
 "settings."
 msgstr ""
+"Python ilklendirilemedi. Betik yazımı ayarlarından Python yorumcusuna bakın."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:130
-#, kde-format
+#, fuzzy, kde-format
 msgid ""
 "\n"
 "\n"
 "Restart LabPlot after correcting the Python configuration."
 msgstr ""
+"\n"
+"\n"
+"Python yapılandırmasını düzelttikten sonra LabPlot’u yeniden başlatın."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:164
-#, kde-format
+#, fuzzy, kde-format
 msgid ""
 "The configured Python interpreter '%1' links to '%2', which no longer "
 "exists. Recreate the virtual environment using Python %3, or select a valid "
 "Python %3 interpreter in the scripting settings."
 msgstr ""
+"Yapılandırılmış Python yorumlayıcısı “%1”, artık var olmayan “%2” konumuna "
+"bağlantı veriyor. Python %3 kullanarak sanal ortamı yeniden oluşturun veya "
+"betik yazımı ayarlarından geçerli bir Python %3 yorumlayıcısı seçin."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:170
-#, kde-format
+#, fuzzy, kde-format
 msgid ""
 "The configured Python interpreter '%1' does not exist or is not executable. "
 "Select a valid interpreter in the scripting settings."
 msgstr ""
+"Yapılandırılmış Python yorumlayıcısı “%1” yok veya yürütülebilir değil. "
+"Betik yazımı ayarlarından geçerli bir yorumcu seçin."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:181
 #: src/backend/script/python/PythonScriptRuntime.cpp:184
-#, kde-format
+#, fuzzy, kde-format
 msgid "Could not determine the Python version of '%1': %2"
-msgstr ""
+msgstr "“%1” Python sürümü algılanamadı: %2"
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:189
-#, kde-format
+#, fuzzy, kde-format
 msgid ""
 "The configured interpreter '%1' uses Python %2, but LabPlot requires Python "
 "%3. Select a compatible interpreter in the scripting settings."
 msgstr ""
+"Yapılandırılmış “%1” yorumlayıcısı Python %2 kullanıyor; ancak LabPlot "
+"Python %3 gerektiriyor. Betik yazımı ayarlarından uyumlu bir yorumcu seçin."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:219
 #, fuzzy, kde-format
-#| msgid "Failed to parse the file."
 msgid "Failed to register the pylabplot module."
-msgstr "Dosya ayrıştırılamadı."
+msgstr "pylabplot modülü kaydı yapılamadı."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:276
 #: src/backend/script/python/PythonScriptRuntime.cpp:284
 #, fuzzy, kde-format
-#| msgid "Failed to load the selected plot template"
 msgid "Failed to read the embedded Python interpreter path."
-msgstr "Seçili çizim şablonun yüklenemedi"
+msgstr "Gömülü Python yorumcusu yolu okunamadı."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:292
-#, kde-format
+#, fuzzy, kde-format
 msgid ""
 "The embedded Python interpreter does not match the configured interpreter "
 "'%1'."
 msgstr ""
+"Gömülü Python yorumlayıcısı, yapılandırılmış “%1” yorumlayıcısıyla "
+"eşleşmiyor."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:306
 #, fuzzy, kde-format
-#| msgid "Failed to initialize %1."
 msgid "Failed to initialize the Python interpreter."
-msgstr "%1 ilklendirilemedi."
+msgstr "Python yorumcusu ilklendirilemedi."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:395
-#, kde-format
+#, fuzzy, kde-format
 msgid ""
 "Failed to initialize the pylabplot module. Check the Python interpreter and "
 "PySide6 installation in the scripting settings."
 msgstr ""
+"pylabplot modülü ilklendirilemedi. Betik yazımı ayarlarından Python "
+"yorumlayıcısını ve PySide6 kurulumunu denetleyin."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:461
-#, kde-format
+#, fuzzy, kde-format
 msgid "Failed to create Python logger object for output redirection."
 msgstr ""
+"Çıktı yeniden yönlendirmesi için Python günlükçü nesnesi oluşturulamadı."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:470
 #, fuzzy, kde-format
-#| msgid "Failed to read Parquet table: %1"
 msgid "Failed to redirect Python stream %1."
-msgstr "Parquet tablosu okunamadı: %1"
+msgstr "Python akışı %1 yeniden yönlendirilemedi."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:503
-#, kde-format
+#, fuzzy, kde-format
 msgid "Cannot redirect output: Python interpreter is not initialized."
-msgstr ""
+msgstr "Çıktı yeniden yönlendirilemiyor: Python yorumcusu ilklendirilmemiş."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:505
-#, kde-format
+#, fuzzy, kde-format
 msgid ""
 "Cannot redirect output: Python scripting module (pylabplot) is not ready."
 msgstr ""
+"Çıktı yeniden yönlendirilemiyor: Python betik yazımı modülü (pylabplot) "
+"hazır değil."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:561
-#, kde-format
+#, fuzzy, kde-format
 msgid "Python interpreter is not initialized."
-msgstr ""
+msgstr "Python yorumcusu ilklendirilmemiş."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:563
-#, kde-format
+#, fuzzy, kde-format
 msgid "Python scripting module (pylabplot) failed to initialize."
-msgstr ""
+msgstr "Python betik yazımı modülü (pylabplot) ilklendirilemedi."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:571
 #, fuzzy, kde-format
-#| msgid "Failed to run the script."
 msgid "Failed to create execution context for Python script."
-msgstr "Betik çalıştırılamadı."
+msgstr "Python betiği için yürütme bağlamı oluşturulamadı."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:578
 #, fuzzy, kde-format
-#| msgid "Failed to create the directory %1 to save the dataset."
 msgid "Failed to create local dictionary for Python script."
-msgstr "Veri kümesini kaydetmek üzere %1 dizini oluşturulamadı."
+msgstr "Python betiği için yerel dizin oluşturulamadı."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:587
 #, fuzzy, kde-format
-#| msgid "Failed to execute the query"
 msgid "Failed to redirect Python output."
-msgstr "Sorgu yürütülemedi"
+msgstr "Python çıktısı yeniden yönlendirilemedi."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:604
 #, fuzzy, kde-format
-#| msgid "Failed to run the script."
 msgid "Failed to compile Python script."
-msgstr "Betik çalıştırılamadı."
+msgstr "Python betiği derlenemedi."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:623
 #, fuzzy, kde-format
-#| msgid "Failed to run the script."
 msgid "Failed to execute Python script."
-msgstr "Betik çalıştırılamadı."
+msgstr "Python betiği yürütülemedi."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:634
 #, fuzzy, kde-format
-#| msgid "Failed to run the script."
 msgid "Failed to restore Python output."
-msgstr "Betik çalıştırılamadı."
+msgstr "Python çıktısı geri yüklenemedi."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:642
 #, fuzzy, kde-format
-#| msgid "Failed to open the file."
 msgid "Failed to fetch Python variables."
-msgstr "Dosya açılamadı."
+msgstr "Python değişkenleri getirilemedi."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:667
 #, fuzzy, kde-format
-#| msgid "Failed to open Parquet file: %1"
 msgid "Failed to import pylabplot module: %1"
-msgstr "Parquet dosyası açılamadı: %1"
+msgstr "pylabplot modülü içe aktarılamadı: %1"
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:676
 #, fuzzy, kde-format
-#| msgid "Failed to insert values into the table."
 msgid "Failed to import pylabplot module (no Python error available)."
-msgstr "Tabloya veriler eklenemedi."
+msgstr "pylabplot modülü içe aktarılamadı (kullanılabilir Python hatası yok)."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:685
-#, kde-format
+#, fuzzy, kde-format
 msgid "Failed to get shiboken type for PythonLogger."
-msgstr ""
+msgstr "PythonLogger için shiboken türü alınamadı."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:697
-#, kde-format
+#, fuzzy, kde-format
 msgid "Cannot convert to Python object: interpreter not initialized."
-msgstr ""
+msgstr "Python nesnesine dönüştürülemiyor: Yorumcu ilklendirilmemiş."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:699
-#, kde-format
+#, fuzzy, kde-format
 msgid "Cannot convert to Python object: pylabplot module not ready."
-msgstr ""
+msgstr "Python nesnesine dönüştürülemiyor: pylabplot modülü hazır değil."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:707
 #, fuzzy, kde-format
-#| msgid "Failed to open project"
 msgid "Failed to get Python type for logger object."
-msgstr "Proje açılamadı"
+msgstr "Günlükçü nesnesi için Python türü alınamadı."
 
 #: src/backend/script/python/PythonScriptRuntime.cpp:715
-#, kde-format
+#, fuzzy, kde-format
 msgid "Failed to create Python wrapper for logger object."
-msgstr ""
+msgstr "Günlükçü nesnesi için Python sarmalayıcısı oluşturulamadı."
 
 #: src/backend/script/Script.cpp:81
-#, kde-format
+#, fuzzy, kde-format
 msgid "Unsupported scripting language: %1"
-msgstr ""
+msgstr "Desteklenmeyen betik yazımı dili: %1"
 
 #: src/backend/script/Script.cpp:123
 #, kde-format
@@ -7854,9 +7844,8 @@ msgstr "Bulunan betik ögesi yok"
 
 #: src/backend/script/Script.cpp:195
 #, fuzzy, kde-format
-#| msgid "Failed to initialize %1."
 msgid "Failed to initialize the script runtime '%1': %2"
-msgstr "%1 ilklendirilemedi."
+msgstr "Betik çalışma zamanı “%1” ilklendirilemedi: %2"
 
 #: src/backend/script/Script.cpp:259
 #, kde-format
@@ -7865,9 +7854,8 @@ msgstr "%1: %2 betiğini çalıştır"
 
 #: src/backend/script/Script.cpp:357
 #, fuzzy, kde-format
-#| msgid "Failed to initialize %1."
 msgid "Failed to initialize the %1 script runtime."
-msgstr "%1 ilklendirilemedi."
+msgstr "%1 betiği çalışma zamanı ilklendirilemedi."
 
 #: src/backend/script/Script.cpp:372
 #, kde-format
@@ -7887,14 +7875,13 @@ msgstr "Bir betik hâlihazırda çalışıyor."
 
 #: src/backend/script/Script.cpp:401
 #, fuzzy, kde-format
-#| msgid "Attribute 'name' is missing or empty."
 msgid "attribute 'runtime' is missing or empty"
-msgstr "“name” özniteliği eksik veya boş"
+msgstr "“runtime” özniteliği eksik veya boş"
 
 #: src/backend/script/Script.cpp:406
-#, kde-format
+#, fuzzy, kde-format
 msgid "unsupported script runtime '%1'"
-msgstr ""
+msgstr "Desteklenmeyen betik çalışma zamanı “%1”"
 
 #: src/backend/script/ScriptRuntime.cpp:99
 #, kde-format
@@ -9841,7 +9828,6 @@ msgstr "%1: Kılların kap boyutunu ayarla"
 
 #: src/backend/worksheet/plots/cartesian/BoxPlot.cpp:590
 #, fuzzy, kde-format
-#| msgid "%1: jittering changed"
 msgid "%1: jittering changed"
 msgstr "%1: Titremeler değişti"
 
@@ -10171,9 +10157,9 @@ msgid "Pareto Chart"
 msgstr "Pareto Grafiği"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:699
-#, kde-format
+#, fuzzy, kde-format
 msgid "Piecewise Linear"
-msgstr ""
+msgstr "Parçalı Doğrusal"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:707
 #, kde-format
@@ -10270,9 +10256,8 @@ msgstr "Çizim alanı içinde eğri yok."
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:979
 #, fuzzy, kde-format
-#| msgid "%1: set scale"
 msgid "%1: auto scale"
-msgstr "%1: Ölçeği ayarla"
+msgstr "%1: Otomatik ölçek"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1224
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1258
@@ -10308,9 +10293,8 @@ msgstr "%1: %2 erimi %3 otomatik ölçeklemeyi değiştir"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1495
 #, fuzzy, kde-format
-#| msgid "%1: change %2-range %3 format"
 msgid "%1: change %2-range %3"
-msgstr "%1: %2 erimi %3 biçimi değiştir"
+msgstr "%1: Değiştir: %2 erimli %3"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1672
 #, kde-format
@@ -10522,33 +10506,28 @@ msgstr "Kümülatif Yüzde"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:3472
 #, fuzzy, kde-format
-#| msgid "%1: set bottom padding"
 msgid "%1: zoom in"
-msgstr "%1: Alt boşluğu ayarla"
+msgstr "%1: Yakınlaştır"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:3487
 #, fuzzy, kde-format
-#| msgid "%1: set layout"
 msgid "%1: zoom out"
-msgstr "%1: Yerleşimi ayarla"
+msgstr "%1: Uzaklaştır"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:3518
 #, fuzzy, kde-format
-#| msgid "min"
 msgid "in"
-msgstr "en küçük"
+msgstr "gir"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:3518
 #, fuzzy, kde-format
-#| msgid "Count"
 msgid "out"
-msgstr "Sayım"
+msgstr "çık"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:3518
 #, fuzzy, kde-format
-#| msgid "%1: move %2 to %3."
 msgid "%1: zoom %2 %3"
-msgstr "%1: %2 ögesini %3 konumuna taşı."
+msgstr "%1: Yakınlaştır: %2 %3"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4381
 #, kde-format
@@ -10574,21 +10553,18 @@ msgstr "x=%1"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4576
 #, fuzzy, kde-format
-#| msgid "%1: pasted"
 msgid "%1: pan"
-msgstr "%1: Yapıştırıldı"
+msgstr "%1: Kaydır"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4654
 #, fuzzy, kde-format
-#| msgid "%1: set function"
 msgid "%1: zoom selection"
-msgstr "%1: İşlev ayarla"
+msgstr "%1: Seçime yakınlaştır"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4777
 #, fuzzy, kde-format
-#| msgid "%1: set label color"
 msgid "%1: wheel zoom"
-msgstr "%1: Etiket rengini ayarla"
+msgstr "%1: Tekerlekle yakınlaştır"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:200
 #, kde-format
@@ -11363,9 +11339,8 @@ msgstr "%1: Değerlerin rengini ayarla"
 
 #: src/backend/worksheet/plots/cartesian/XYAnalysisCurve.cpp:212
 #, fuzzy, kde-format
-#| msgid "%1: save calculation changed"
 msgid "%1: auto recalculate changed"
-msgstr "%1: Kaydetme hesaplaması değişti"
+msgstr "%1: Otomatik yeniden hesaplama değişti"
 
 #: src/backend/worksheet/plots/cartesian/XYAnalysisCurve.cpp:219
 #, kde-format
@@ -11398,9 +11373,9 @@ msgid "%1: set baseline options and perform correction"
 msgstr "%1: Taban çizgisi seçeneklerini ayarla ve düzeltmeyi gerçekleştir"
 
 #: src/backend/worksheet/plots/cartesian/XYBaselineCorrectionCurve.cpp:94
-#, kde-format
+#, fuzzy, kde-format
 msgid "Baseline correction requires at least 1 point, none provided."
-msgstr ""
+msgstr "Taban çizgisi düzeltme, en az 1 nokta gerektirir. Sağlanan nokta yok."
 
 #: src/backend/worksheet/plots/cartesian/XYConvolutionCurve.cpp:69
 #, kde-format
@@ -11408,11 +11383,13 @@ msgid "%1: set options and perform the convolution"
 msgstr "%1: Seçenekleri ayarla ve evrişimi gerçekleştir"
 
 #: src/backend/worksheet/plots/cartesian/XYConvolutionCurve.cpp:160
-#, kde-format
+#, fuzzy, kde-format
 msgid ""
 "Convolution requires at least 1 point per input. Signal has %1 points, "
 "response has %2 points."
 msgstr ""
+"Evrişim, girdi başına en az 1 nokta gerektirir. Sinyalde %1 nokta, yanıtta "
+"%2 nokta var."
 
 #: src/backend/worksheet/plots/cartesian/XYCorrelationCurve.cpp:69
 #, kde-format
@@ -11420,11 +11397,13 @@ msgid "%1: set options and perform the correlation"
 msgstr "%1: Seçenekleri ayarla ve bağıntıyı gerçekleştir"
 
 #: src/backend/worksheet/plots/cartesian/XYCorrelationCurve.cpp:153
-#, kde-format
+#, fuzzy, kde-format
 msgid ""
 "Correlation requires at least 1 point per signal. Signal 1 has %1 points, "
 "signal 2 has %2 points."
 msgstr ""
+"Bağıntı, sinyal başına en az 1 nokta gerektirir. 1. sinyalde %1 nokta, 2. "
+"sinyalde %2 nokta var."
 
 #: src/backend/worksheet/plots/cartesian/XYCurve.cpp:269
 #, kde-format
@@ -11477,9 +11456,9 @@ msgid "%1: set options and perform the differentiation"
 msgstr "%1: Seçenekleri ayarla ve farklılaştırmayı gerçekleştir"
 
 #: src/backend/worksheet/plots/cartesian/XYDifferentiationCurve.cpp:112
-#, kde-format
+#, fuzzy, kde-format
 msgid "Differentiation requires at least 3 points, only %1 provided."
-msgstr ""
+msgstr "Farklılaştırma en a 3 nokta gerektirir; yalnızca %1 tane sağlandı."
 
 #: src/backend/worksheet/plots/cartesian/XYEquationCurve.cpp:95
 #, kde-format
@@ -11639,10 +11618,11 @@ msgid "Model has no parameters!"
 msgstr "Modelde parametre yok!"
 
 #: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:2347
-#, kde-format
+#, fuzzy, kde-format
 msgid ""
 "Insufficient weight data points. X has %1 points, y-error has %2 points."
 msgstr ""
+"Yetersiz ağırlık veri noktaları. X’te %1 nokta, y-error’da %2 nokta var."
 
 #: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:2426
 #: src/frontend/dockwidgets/XYFitCurveDock.cpp:374
@@ -11652,15 +11632,12 @@ msgstr "Kullanılabilir X verisi yok."
 
 #: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:2435
 #, fuzzy, kde-format
-#| msgid ""
-#| "The number of data points (%1) must be greater than or equal to the "
-#| "number of parameters (%2)!"
 msgid ""
 "Number of data points (%1) must be greater than or equal to the number of "
 "parameters (%2)."
 msgstr ""
-"Veri noktalarının sayısı (%1) parametrelerin sayısına (%2) eşit veya büyük "
-"olmak zorunda!"
+"Veri noktalarının sayısı (%1) parametrelerin sayısına (%2) eşit veya "
+"onlardan büyük olmak zorundadır!"
 
 #: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:2444
 #, kde-format
@@ -11746,9 +11723,9 @@ msgid "%1: set options and perform the integration"
 msgstr "%1: Seçenekleri ayarla ve tümleştirmeyi gerçekleştir"
 
 #: src/backend/worksheet/plots/cartesian/XYIntegrationCurve.cpp:111
-#, kde-format
+#, fuzzy, kde-format
 msgid "Integration requires at least 2 points, only %1 provided."
-msgstr ""
+msgstr "Tümleştirme en az 2 nokta gerektirir; yalnızca %1 sağlandı."
 
 #: src/backend/worksheet/plots/cartesian/XYInterpolationCurve.cpp:69
 #, kde-format
@@ -11767,14 +11744,12 @@ msgstr "Yeterli veri noktası yok."
 
 #: src/backend/worksheet/plots/cartesian/XYInterpolationCurve.cpp:150
 #, fuzzy, kde-format
-#| msgid ""
-#| "interpolation failed since x data is not strictly monotonic increasing!"
 msgid ""
 "interpolation failed since x data is not strictly monotonic increasing at x_"
 "%1 = %2 (previous x_%3 = %4)."
 msgstr ""
-"Aradeğerleme başarısız; çünkü x verisi kesinlikle monoton bir biçimde "
-"artmıyor!"
+"Aradeğerleme başarısız; çünkü x verisi kesinlikle monoton bir biçimde x_%1 = "
+"%2 (önceki x_%3 = %4) olarak artmıyor!"
 
 #: src/backend/worksheet/plots/cartesian/XYLineSimplificationCurve.cpp:69
 #, kde-format
@@ -11782,34 +11757,30 @@ msgid "%1: set options and perform the line simplification"
 msgstr "%1: Seçenekleri ayarla ve çizgi basitleştirmesini gerçekleştir"
 
 #: src/backend/worksheet/plots/cartesian/XYLineSimplificationCurve.cpp:119
-#, kde-format
+#, fuzzy, kde-format
 msgid "Line simplification requires at least 2 points, only %1 provided."
-msgstr ""
+msgstr "Çizgi basitleştirmesi en az 2 nokta gerektirir; yalnızca %1 sağlandı."
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:120
 #, fuzzy, kde-format
-#| msgid "%1: set gluepoint index"
 msgid "%1: toggle changepoint lines"
-msgstr "%1: Yapışma noktası indeksini ayarla"
+msgstr "%1: Değişim noktası çizgilerini aç/kapat"
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:293
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:753
 #, fuzzy, kde-format
-#| msgctxt "Curve fitting"
-#| msgid "Fit Results"
 msgid "Fit Results"
 msgstr "Uyum Sonuçları"
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:504
-#, kde-format
+#, fuzzy, kde-format
 msgid "Piecewise Linear Fit Results"
-msgstr ""
+msgstr "Parçalı Doğrusal Uyum Sonuçları"
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:508
 #, fuzzy, kde-format
-#| msgid "Test result is not available."
 msgid "No results available yet"
-msgstr "Test sonucu kullanılabilir değil."
+msgstr "Henüz kullanılabilir sonuç yok"
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:514
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:520
@@ -11820,37 +11791,33 @@ msgstr "Durum: %1"
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:521
 #, fuzzy, kde-format
-#| msgid "Number of Objects: %1"
 msgid "Number of Segments: %1"
-msgstr "Nesnelerin sayısı: %1"
+msgstr "Bölütlerin sayısı: %1"
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:522
 #, fuzzy, kde-format
-#| msgid "number of points: %1"
 msgid "Number of Changepoints: %1"
-msgstr "Nokta sayısı: %1"
+msgstr "Değişim noktaları sayısı: %1"
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:523
-#, kde-format
+#, fuzzy, kde-format
 msgid "Overall R²: %1"
-msgstr ""
+msgstr "Genel R²: %1"
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:524
-#, kde-format
+#, fuzzy, kde-format
 msgid "Overall SSE: %1"
-msgstr ""
+msgstr "Genel SSE: %1"
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:528
 #, fuzzy, kde-format
-#| msgid "Position Values"
 msgid "Changepoint Positions (X-values)"
-msgstr "Konum Değerleri"
+msgstr "Değişim Noktası Konumları (X Değerleri)"
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:538
 #, fuzzy, kde-format
-#| msgid "Segments"
 msgid "Segment %1"
-msgstr "Bölütler"
+msgstr "Bölüt %1"
 
 #. i18n: ectx: property (text), widget (QToolButton, tbParameters)
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:542
@@ -11860,27 +11827,24 @@ msgid "Parameters:"
 msgstr "Parametreler:"
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:548
-#, kde-format
+#, fuzzy, kde-format
 msgid "Parameter Statistics (Slope):"
-msgstr ""
+msgstr "Parametre istatistikleri (eğim):"
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:554
 #, fuzzy, kde-format
-#| msgid "Goodness of fit"
 msgid "Goodness of Fit:"
-msgstr "Uyum derecesi"
+msgstr "Uyumun iyiliği:"
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:564
 #, fuzzy, kde-format
-#| msgid "Statistical Plots"
 msgid "Statistical Tests:"
-msgstr "İstatistiksel Çizimler"
+msgstr "İstatistiksel testler:"
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:571
 #, fuzzy, kde-format
-#| msgid "Akaike information criterion"
 msgid "Information Criteria:"
-msgstr "Akaike bilgi ölçütü"
+msgstr "Bilgi ölçütü:"
 
 #: src/backend/worksheet/plots/cartesian/XYSmoothCurve.cpp:74
 #, kde-format
@@ -11889,16 +11853,17 @@ msgstr "%1: Seçenekleri ayarla ve pürüzsüzleştirmeyi gerçekleştir"
 
 #: src/backend/worksheet/plots/cartesian/XYSmoothCurve.cpp:115
 #, fuzzy, kde-format
-#| msgid "Number of x and y data points must be equal."
 msgid ""
 "Number of x and y data points must be equal. x has %1 points, y has %2 "
 "points."
-msgstr "x ve y veri noktalarının sayısı eşit olmalıdır."
+msgstr ""
+"X ve Y veri noktalarının sayısı eşit olmalıdır. X’te %1 nokta, Y’de %2 nokta "
+"var."
 
 #: src/backend/worksheet/plots/cartesian/XYSmoothCurve.cpp:142
-#, kde-format
+#, fuzzy, kde-format
 msgid "Smoothing requires at least 2 points, only %1 provided."
-msgstr ""
+msgstr "Pürüzsüzleştirme en az 2 nokta gerektirir; yalnızca %1 sağlandı."
 
 #: src/backend/worksheet/TextLabel.cpp:318
 #: src/backend/worksheet/TextLabel.cpp:333
@@ -12204,7 +12169,7 @@ msgstr "Doğrusal cebir için C++ kitaplığı"
 #: src/frontend/AboutDialog.cpp:257
 #, kde-format
 msgid "Fastest Fourier Transform in the West"
-msgstr "Vahşi Batı’daki en hizlı Fourier dönüşümü"
+msgstr "Batı’daki en hızlı Fourier dönüşümü"
 
 #: src/frontend/AboutDialog.cpp:258
 #, kde-format
@@ -12348,9 +12313,9 @@ msgid "&Open Example"
 msgstr "Örnek &Aç"
 
 #: src/frontend/ActionsManager.cpp:202
-#, kde-format
+#, fuzzy, kde-format
 msgid "&Full Screen Mode"
-msgstr ""
+msgstr "&Tam Ekran Kipi"
 
 #: src/frontend/ActionsManager.cpp:224 src/frontend/MainWin.cpp:1220
 #, kde-format
@@ -12402,9 +12367,8 @@ msgstr "Veri çizimi için yeni bir çalışma sayfası oluşturur"
 
 #: src/frontend/ActionsManager.cpp:253
 #, fuzzy, kde-format
-#| msgid "Python scripting support"
 msgid "Python Script"
-msgstr "Python betik yazımı desteği"
+msgstr "Python Betiği"
 
 #: src/frontend/ActionsManager.cpp:254
 #, kde-format
@@ -12433,7 +12397,6 @@ msgstr "Sayfaları ve diğer ögeleri toplamak için yeni bir klasör oluşturur
 
 #: src/frontend/ActionsManager.cpp:283
 #, fuzzy, kde-format
-#| msgid "From Live Data Source..."
 msgid "From Live Data Source..."
 msgstr "Canlı Veri Kaynağından…"
 
@@ -13033,129 +12996,119 @@ msgstr "Okumayı Duraklat"
 
 #: src/frontend/CLIProcessor.cpp:106
 #, fuzzy, kde-format
-#| msgid "Import Data"
 msgid "Imported Data"
-msgstr "Veri İçe Aktar"
+msgstr "İçe aktarılmış veri"
 
 #: src/frontend/CLIProcessor.cpp:144
 #, fuzzy, kde-format
-#| msgid "Empty file"
 msgid "Template file"
-msgstr "Boş dosya"
+msgstr "Şablon dosyası"
 
 #: src/frontend/CLIProcessor.cpp:264
 #, fuzzy, kde-format
-#| msgid "Disable splash screen"
 msgid "Disable splash screen (GUI mode only)."
-msgstr "Açılış ekranını devre dışı bırak"
+msgstr "Açılış ekranını devre dışı bırak (yalnızca grafik arayüz kipinde)."
 
 #: src/frontend/CLIProcessor.cpp:265
 #, fuzzy, kde-format
-#| msgid "Start in the presenter mode"
 msgid "Start in presenter mode (GUI mode only)."
-msgstr "Sunum kipinde başlat"
+msgstr "Sunu kipinde başlat (yalnızca grafik arayüz kipinde)."
 
 #: src/frontend/CLIProcessor.cpp:266
-#, kde-format
+#, fuzzy, kde-format
 msgid "Input data file (CSV, HDF5, etc.) or project file (.lml)."
-msgstr ""
+msgstr "Girdi veri dosyası (CSV, HDF5 vb.) veya proje dosyası (.lml)."
 
 #: src/frontend/CLIProcessor.cpp:266 src/frontend/CLIProcessor.cpp:267
 #: src/frontend/CLIProcessor.cpp:274
-#, kde-format
+#, fuzzy, kde-format
 msgid "file"
-msgstr ""
+msgstr "dosya"
 
 #: src/frontend/CLIProcessor.cpp:267
-#, kde-format
+#, fuzzy, kde-format
 msgid "Output file for export (PDF, PNG, SVG, EPS)."
-msgstr ""
+msgstr "Dışa aktarılacak çıktı dosyası (PDF, PNG, SVG, EPS)."
 
 #: src/frontend/CLIProcessor.cpp:268
-#, kde-format
+#, fuzzy, kde-format
 msgid ""
 "Output format: pdf, png, svg, or eps (auto-detected from output extension if "
 "not specified)."
 msgstr ""
+"Çıktı: PDF, PNG, SVG veya EPS (yoksa uzantıdan kendiliğinden algılanır)."
 
 #: src/frontend/CLIProcessor.cpp:268
 #, fuzzy, kde-format
-#| msgid "data type"
 msgid "type"
-msgstr "veri türü"
-
-#: src/frontend/CLIProcessor.cpp:269
-#, kde-format
-msgid "Output resolution in DPI for raster formats (default: 300)."
-msgstr ""
+msgstr "tür"
 
 #: src/frontend/CLIProcessor.cpp:269
 #, fuzzy, kde-format
-#| msgid "Value"
+msgid "Output resolution in DPI for raster formats (default: 300)."
+msgstr "Raster biçimler için DPI türünde çıktı biçimi (varsayılan: 300)."
+
+#: src/frontend/CLIProcessor.cpp:269
+#, fuzzy, kde-format
 msgid "value"
-msgstr "Değer"
+msgstr "değer"
 
 #: src/frontend/CLIProcessor.cpp:270
-#, kde-format
+#, fuzzy, kde-format
 msgid "Run in headless mode without GUI, exit after operations complete."
 msgstr ""
+"Grafik arayüz olmadan kafasız kipte çalış, işlemler bittikten sonra çık."
 
 #: src/frontend/CLIProcessor.cpp:271
-#, kde-format
+#, fuzzy, kde-format
 msgid "Export a specific worksheet by name."
-msgstr ""
+msgstr "Belirli bir çalışma sayfasını adıyla dışa aktar."
 
 #: src/frontend/CLIProcessor.cpp:272
-#, kde-format
+#, fuzzy, kde-format
 msgid "Export all worksheets and spreadsheets in the project."
-msgstr ""
-
-#: src/frontend/CLIProcessor.cpp:273
-#, kde-format
-msgid "Output directory for multiple exported files (used with --export-all)."
-msgstr ""
+msgstr "Projedeki tüm çalışma sayfalarını ve tabloları dışa aktar."
 
 #: src/frontend/CLIProcessor.cpp:273
 #, fuzzy, kde-format
-#| msgid "Direct"
+msgid "Output directory for multiple exported files (used with --export-all)."
+msgstr ""
+"Çoklu dışa aktarılmış dosyaların çıkış dizini (--export-all ile kullanılır)."
+
+#: src/frontend/CLIProcessor.cpp:273
+#, fuzzy, kde-format
 msgid "directory"
-msgstr "Doğrudan"
+msgstr "dizin"
 
 #: src/frontend/CLIProcessor.cpp:274
-#, kde-format
+#, fuzzy, kde-format
 msgid "Apply a plot style template file (.labplot_template)."
-msgstr ""
+msgstr "Çizim tarzı şablon dosyası uygula (.labplot_template)."
 
 #: src/frontend/CLIProcessor.cpp:275
 #, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Select the DBC file"
 msgid "Set the plot title."
-msgstr "DBC dosyasını seç"
+msgstr "Çizim başlığını ayarla."
 
 #: src/frontend/CLIProcessor.cpp:276
 #, fuzzy, kde-format
-#| msgid "Distance to the axis tick labels"
 msgid "Set the X-axis label."
-msgstr "Eksen im etiketlerine uzaklık"
+msgstr "X ekseni etiketini ayarla."
 
 #: src/frontend/CLIProcessor.cpp:277
 #, fuzzy, kde-format
-#| msgid "Distance to the axis tick labels"
 msgid "Set the Y-axis label."
-msgstr "Eksen im etiketlerine uzaklık"
+msgstr "Y ekseni etiketini ayarla."
 
 #: src/frontend/CLIProcessor.cpp:278
 #, fuzzy, kde-format
-#| msgid "The project file %1 is already opened."
 msgid "Input project file or data file to open."
-msgstr "%1 proje dosyası hâlihazırda açık."
+msgstr "Girdi proje dosyası veya açılacak dosya."
 
 #: src/frontend/CLIProcessor.cpp:299
 #, fuzzy, kde-format
-#| msgid "Empty file"
 msgid "Input file"
-msgstr "Boş dosya"
+msgstr "Girdi dosyası"
 
 #: src/frontend/colormaps/ColorMapsDialog.cpp:39
 #, kde-format
@@ -13336,7 +13289,6 @@ msgstr ""
 
 #: src/frontend/datapicker/DatapickerImageView.cpp:693
 #, fuzzy, kde-format
-#| msgid "%1: change position of selected points"
 msgid "%1: change position of selected points"
 msgstr "%1: Seçili noktaların konumunu değiştir"
 
@@ -13408,20 +13360,6 @@ msgstr "Özel sütun veri türleri, virgülle ayrılmış"
 
 #: src/frontend/datasources/AsciiOptionsWidget.cpp:70
 #, fuzzy, kde-format
-#| msgid ""
-#| "If not empty, the number of columns must match the number of column names "
-#| "if provided and it must match the number of columns in the imported file."
-#| "<br>Data Types:<table><tr><td>%1</td><td>Integer number with 32bit size "
-#| "(−2.147.483.648 .. 2.147.483.647).</td></tr><tr><td>%2</td><td>Integer "
-#| "number with 64bit size (−9.223.372.036.854.775.808 .. "
-#| "9.223.372.036.854.775.807).</td></tr><tr><td>%3</td><td>Floating point "
-#| "number 64bit size. Resolution of around 16 digits.</td></tr><tr><td>%4</"
-#| "td><td>Datetime with the format from the datetime text box if not empty, "
-#| "otherwise automatically determined.</td></tr><tr><td>%5</td><td>Number of "
-#| "seconds since January 1, 1970 (UTC), converted to DateTime.</td></"
-#| "tr><tr><td>%6</td><td>Number of 100-nanosecond intervals since January 1, "
-#| "1601 (UTC), converted to DateTime.</td></tr><tr><td>%7</td><td>A text.</"
-#| "td></tr></table>"
 msgid ""
 "If not empty, the number of columns must match the number of column names if "
 "provided and it must match the number of columns in the imported file."
@@ -13438,8 +13376,8 @@ msgid ""
 msgstr ""
 "Boş değillerse sütunların sayıları, sağlanmışlarsa sütun adlarının sayısıyla "
 "ve içe aktarılan dosyadaki sütun sayılarıyla eşleşmelidir.<br>Veri türleri:"
-"<table><tr><td>%1</td><td>32 bit boyutlu tamsayı (−2.147.483.648 ‥ "
-"2.147.483.647).</td></tr><tr><td>%2</td><td>64 bit boyutlu tamsayı "
+"<table><tr><td>%1</td><td>32 bit boyutlu tam sayı (−2.147.483.648 ‥ "
+"2.147.483.647).</td></tr><tr><td>%2</td><td>64 bit boyutlu tam sayı "
 "(−9.223.372.036.854.775.808 ‥ 9.223.372.036.854.775.807).</td></tr><tr><td>"
 "%3</td><td>64 bit boyutlu kayan noktalı sayı. 16 basamak çözünürlüklü.</td></"
 "tr><tr><td>%4</td><td>Boş değilse tarih–zaman kutusundaki tarih biçimi; aksi "
@@ -13728,7 +13666,7 @@ msgstr "Yeni"
 #: src/frontend/datasources/ImportDialog.cpp:93
 #, kde-format
 msgid "Add new data container to the project"
-msgstr "Projeyi yeni veri kapsayıcısı ekle"
+msgstr "Projeye yeni veri kapsayıcısı ekle"
 
 #. i18n: ectx: property (text), widget (QLabel, lYBreakPosition)
 #. i18n: ectx: property (text), widget (QLabel, lXBreakPosition)
@@ -14248,7 +14186,7 @@ msgstr "Ön izleme"
 #: src/frontend/ui/datasources/importsqldatabasewidget.ui:239
 #, kde-format
 msgid "Data Portion to Read"
-msgstr "Okunacak Veri Porsiyonu"
+msgstr "Okunacak Veri Bölümü"
 
 #: src/frontend/datasources/ImportFileWidget.cpp:1399
 #, kde-format
@@ -14363,9 +14301,9 @@ msgstr[0] "%1 cByte"
 msgstr[1] "%1 cByte"
 
 #: src/frontend/datasources/ImportFileWidget.cpp:1747
-#, kde-format
+#, fuzzy, kde-format
 msgid "SHA-256: %1"
-msgstr ""
+msgstr "SHA-256: %1"
 
 #: src/frontend/datasources/ImportFileWidget.cpp:1750
 #: src/frontend/datasources/ImportFileWidget.cpp:1842
@@ -15206,7 +15144,6 @@ msgstr "Etiketsiz"
 
 #: src/frontend/dockwidgets/AxisDock.cpp:308
 #, fuzzy, kde-format
-#| msgid "Position Values"
 msgid "Position Values"
 msgstr "Konum Değerleri"
 
@@ -16023,35 +15960,30 @@ msgstr ""
 
 #: src/frontend/dockwidgets/ColumnDock.cpp:600
 #, fuzzy, kde-format
-#| msgid ""
-#| "Provided variable name is already reserved for a name of a constant. "
-#| "Please use another name."
 msgid ""
 "The variable name '%1' is already reserved for the constant '%1' (%2). "
 "Please use another name."
 msgstr ""
-"Sağlanan değişken adı, hâlihazırda bir sabit için ayrılıyor. Lütfen başka "
+"Değişken adı “%1”, hâlihazırda “%1” (%2) sabiti için ayrılmış. Lütfen başka "
 "bir ad kullanın."
 
 #: src/frontend/dockwidgets/ColumnDock.cpp:605
 #, fuzzy, kde-format
-#| msgid ""
-#| "Provided variable name is already reserved for a name of a function. "
-#| "Please use another name."
 msgid ""
 "The variable name '%1' is already reserved for the function '%1' (%2). "
 "Please use another name."
 msgstr ""
-"Sağlanan değişken adı, hâlihazırda bir işlev adı için ayrılıyor. Lütfen "
-"başka bir ad kullanın."
+"Değişken adı “%1”, hâlihazırda “%1” (%2) işlevi için ayrılmış. Lütfen başka "
+"bir ad kullanın."
 
 #: src/frontend/dockwidgets/ColumnDock.cpp:610
 #, fuzzy, kde-format
-#| msgid "The variable name 'i' is reserved for the index of the column row."
 msgid ""
 "The variable name 'i' is reserved for the index of the column row. Please "
 "use another name."
-msgstr "“i” değişkeni, sütun satırının indeksi için ayrılmıştır."
+msgstr ""
+"“i” değişkeni, sütun satırının indeksi için ayrılmış. Lütfen başka bir ad "
+"kullanın."
 
 #: src/frontend/dockwidgets/ColumnDock.cpp:613
 #, kde-format
@@ -16073,9 +16005,8 @@ msgstr ""
 
 #: src/frontend/dockwidgets/ColumnDock.cpp:636
 #, fuzzy, kde-format
-#| msgid "No variable columns provided."
 msgid "Invalid variable name provided"
-msgstr "Sağlanan değişken sütunlar yok."
+msgstr "Geçersiz değişken adı sağlandı."
 
 #: src/frontend/dockwidgets/ColumnDock.cpp:642
 #, kde-format
@@ -16396,9 +16327,9 @@ msgid "File Browser"
 msgstr "Dosya Tarayıcısı"
 
 #: src/frontend/dockwidgets/NoteDock.cpp:27
-#, kde-format
+#, fuzzy, kde-format
 msgid "Plain Text"
-msgstr ""
+msgstr "Düz Metin"
 
 #: src/frontend/dockwidgets/NoteDock.cpp:28
 #: src/frontend/notebook/NotebookView.cpp:110
@@ -17418,33 +17349,38 @@ msgstr "Alan hatası: %1"
 
 #: src/frontend/dockwidgets/XYPiecewiseLinearFitCurveDock.cpp:388
 #, fuzzy, kde-format
-#| msgid "Continue"
 msgid "Continuous"
-msgstr "Sürdür"
+msgstr "Sürekli"
 
 #: src/frontend/dockwidgets/XYPiecewiseLinearFitCurveDock.cpp:389
-#, kde-format
+#, fuzzy, kde-format
 msgid "Discontinuous"
-msgstr ""
+msgstr "Süreksiz"
 
 #: src/frontend/dockwidgets/XYPiecewiseLinearFitCurveDock.cpp:392
-#, kde-format
+#, fuzzy, kde-format
 msgid ""
 "Method for detecting changepoints:<ul><li>Binary Segmentation: recursively "
 "split the data into segments to detect changepoints.</li><li>PELT (Pruned "
 "Exact Linear Time): detection of changepoints with linear computational cost."
 "</li></ul>"
 msgstr ""
+"Değişim noktalarını algılama yöntemi:<ul><li>İkili Bölütleme: Değişim "
+"noktalarını tespit etmek amacıyla verinin özyineli olarak parçalara "
+"ayrılması</li><li>PELT (Pruned Exact Linear Time — Budanmış Kesin Doğrusal "
+"Zaman): Doğrusal hesaplama maliyetiyle değişim noktalarının tespiti</li></ul>"
 
 #: src/frontend/dockwidgets/XYPiecewiseLinearFitCurveDock.cpp:401
-#, kde-format
+#, fuzzy, kde-format
 msgid ""
 "Minimum number of data points in a segment. Segments with fewer data points "
 "are merged with neighboring segments."
 msgstr ""
+"Bir bölütteki en az veri noktası sayısını belirtir. Daha az veri noktasına "
+"iye bölütler, komşu bölütlerle birleştirilirler."
 
 #: src/frontend/dockwidgets/XYPiecewiseLinearFitCurveDock.cpp:405
-#, kde-format
+#, fuzzy, kde-format
 msgid ""
 "Cost for adding a changepoint. Must be exceeded by the fit improvement (SSE "
 "reduction) to justify splitting.\n"
@@ -17452,40 +17388,52 @@ msgid ""
 "Scale with your data: ~1 for Y-values near 1, ~10-100 for large values, "
 "~0.01-0.1 for small values."
 msgstr ""
+"Bir değişim noktası ekleme mâliyeti. Bölmeyi hak etmesi için uyum iyileşmesi "
+"tarafından geçilmelidir/aşılmalıdır (SSE azaltması).\n"
+"Daha düşük değerler daha çok değişim noktası algılar; daha yüksek değerler "
+"daha az algılar.\n"
+"Verinizle ölçekleyin: 1 yakınındaki Y değerleri için ~1, büyük değerler için "
+"~10–100, küçük değerler için ~0,01–0,1 olarak kullanabilirsiniz."
 
 #: src/frontend/dockwidgets/XYPiecewiseLinearFitCurveDock.cpp:409
-#, kde-format
+#, fuzzy, kde-format
 msgid ""
 "Determine if the fit should be continuous or discontinuous at the "
 "changepoints."
 msgstr ""
+"Uyumun, değişm noktalarında sürekli veya süreksiz olup olmaması gerektiğini "
+"belirleyin."
 
 #: src/frontend/dockwidgets/XYPiecewiseLinearFitCurveDock.cpp:414
-#, kde-format
+#, fuzzy, kde-format
 msgid ""
 "X-range of the data used for the fit. Only data points within this range are "
 "considered."
 msgstr ""
+"Uyum için kullanılan verinin X erimi. Yalnızca bu erim içindeki veri "
+"noktaları dikkate alınır."
 
 #: src/frontend/dockwidgets/XYPiecewiseLinearFitCurveDock.cpp:417
-#, kde-format
+#, fuzzy, kde-format
 msgid ""
 "If checked, the data range used for the fit is automatically determined from "
 "the data. A custom range can be specified otherwise."
 msgstr ""
+"İşaretlenmişse uyum için kullanılan veri erimi, veriden kendiliğinden "
+"çıkarılır. Aksi takdirde, başka bir özel erim de belirtilebilir."
 
 #: src/frontend/dockwidgets/XYPiecewiseLinearFitCurveDock.cpp:420
-#, kde-format
+#, fuzzy, kde-format
 msgid "Minimum X-value of the data used for the fit."
-msgstr ""
+msgstr "Uyum için kullanılan verinin en küçük X değeri"
 
 #: src/frontend/dockwidgets/XYPiecewiseLinearFitCurveDock.cpp:422
-#, kde-format
+#, fuzzy, kde-format
 msgid "Maximum X-value of the data used for the fit."
-msgstr ""
+msgstr "Uyum için kullanılan verinin en büyük X değeri"
 
 #: src/frontend/dockwidgets/XYSmoothCurveDock.cpp:199
-#, kde-format
+#, fuzzy, kde-format
 msgid ""
 "Method used to smooth the data:<ul><li>Moving Average (Central) - smoothing "
 "using the average of a fixed number of points, the average is centered on "
@@ -17496,62 +17444,74 @@ msgid ""
 "squares fitting of polynomials to segments of the data.</li><li>LOWESS - "
 "locally weighted scatterplot smoothing.</li></ul>"
 msgstr ""
+"Verileri düzeltmek için kullanılan yöntemler:<ul><li>Hareketli Ortalama "
+"(Merkezî) — Sabit sayıda noktanın ortalaması kullanılarak yapılan düzeltme, "
+"ortalama geçerli noktanın merkezindedir.</li><li>Hareketli Ortalama "
+"(Gecikmeli) — Sabit sayıda noktanın ortalaması kullanılarak yapılan "
+"düzeltme, ortalama geçerli noktanın gerisindedir.</li><li>Yüzdelik Dilim — "
+"Sabit sayıda noktanın yüzdelik dilimi kullanılarak yapılan düzeltme.</"
+"li><li>Savitzky-Golay — Veri bölütlerine polinomların en küçük kareler "
+"yöntemiyle uydurulması kullanılarak yapılan düzeltme.</li><li>LOWESS — Yerel "
+"ağırlıklı dağılım grafiği düzeltmesi.</li></ul>"
 
 #: src/frontend/dockwidgets/XYSmoothCurveDock.cpp:211
 #, fuzzy, kde-format
-#| msgid "Target number of points in the simplified line"
 msgid "Number of points in the moving window"
-msgstr "Basitleştirilmiş çizgideki hedef nokta sayısı"
+msgstr "Hareketli penceredeki sayıların sayısı"
 
 #: src/frontend/dockwidgets/XYSmoothCurveDock.cpp:215
-#, kde-format
+#, fuzzy, kde-format
 msgid ""
 "Weighting type to define different weights for the points in the moving "
 "window"
 msgstr ""
+"Hareketli penceredeki noktalar için farklı ağırlıklar tanımlamak için "
+"ağırlıklandırma türü"
 
 #: src/frontend/dockwidgets/XYSmoothCurveDock.cpp:219
-#, kde-format
+#, fuzzy, kde-format
 msgid "Percentile of the points in the moving window"
-msgstr ""
+msgstr "Hareketli penceredeki noktaların yüzdelik dilimi"
 
 #: src/frontend/dockwidgets/XYSmoothCurveDock.cpp:223
-#, kde-format
+#, fuzzy, kde-format
 msgid "The order of the polynomial used to fit the points in the moving window"
 msgstr ""
+"Hareketli penceredeki noktaları uydurmak için kullanılan polinomun derecesi"
 
 #: src/frontend/dockwidgets/XYSmoothCurveDock.cpp:227
-#, kde-format
+#, fuzzy, kde-format
 msgid "The fraction of the data used to perform the local fit."
-msgstr ""
+msgstr "Yerel uyum işlemini gerçekleştirmek için kullanılan verilerin oranı."
 
 #: src/frontend/dockwidgets/XYSmoothCurveDock.cpp:231
-#, kde-format
+#, fuzzy, kde-format
 msgid ""
 "If delta > 0, values of y-data within delta of each other will use "
 "interpolation instead of full regression."
 msgstr ""
+"Eğer delta > 0 ise birbirine delta kadar yakın olan y-verilerinin değerleri "
+"tam regresyon yerine aradeğerleme kullanılarak hesaplanacaktır."
 
 #: src/frontend/dockwidgets/XYSmoothCurveDock.cpp:235
 #, fuzzy, kde-format
-#| msgid "Exceeded max number of iterations"
 msgid "The number of robustifying iterations"
-msgstr "Yinelemenin en yüksek sayısına ulaşıldı"
+msgstr "Sağlamlaştırma yinelemelerinin sayısı"
 
 #: src/frontend/dockwidgets/XYSmoothCurveDock.cpp:239
-#, kde-format
+#, fuzzy, kde-format
 msgid "Padding mode to handle the edges of the data set"
-msgstr ""
+msgstr "Veri kümesinin kenarlarını işlemek için kipi kipi"
 
 #: src/frontend/dockwidgets/XYSmoothCurveDock.cpp:243
-#, kde-format
+#, fuzzy, kde-format
 msgid "The value for constant padding at the left edge"
-msgstr ""
+msgstr "Sol kenardaki sabit dolgu değeri"
 
 #: src/frontend/dockwidgets/XYSmoothCurveDock.cpp:247
-#, kde-format
+#, fuzzy, kde-format
 msgid "The value for constant padding at the right edge"
-msgstr ""
+msgstr "Sağ kenardaki sabit dolgu değeri"
 
 #: src/frontend/dockwidgets/XYSmoothCurveDock.cpp:523
 #, kde-format
@@ -17680,11 +17640,9 @@ msgstr "Özellikler: Sığdır"
 
 #: src/frontend/GuiObserver.cpp:330
 #, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Properties: Reference Line"
 msgctxt "@title:window"
 msgid "Properties: Piecewise Linear Fit"
-msgstr "Özellikler: Başvuru Çizgisi"
+msgstr "Özellikler: Doğrusal Parçalı Uyum"
 
 #: src/frontend/GuiObserver.cpp:335
 #, kde-format
@@ -17929,9 +17887,8 @@ msgstr "Tire–Nokta–Nokta çizgisi"
 
 #: src/frontend/GuiTools.cpp:132 src/frontend/GuiTools.cpp:161
 #, fuzzy, kde-format
-#| msgid "Dot Line"
 msgid "Round Dot Line"
-msgstr "Nokta çizgisi"
+msgstr "Yuvarlak Nokta çizgisi"
 
 #: src/frontend/GuiTools.cpp:272
 #, kde-format
@@ -18549,9 +18506,8 @@ msgstr "Jupyter Defterleri (*.ipynb)"
 
 #: src/frontend/MainWin.cpp:743
 #, fuzzy, kde-format
-#| msgid "Python file (*.py)"
 msgid "Python Scripts (*.py)"
-msgstr "Python dosyası (*.py)"
+msgstr "Python betikleri (*.py)"
 
 #: src/frontend/MainWin.cpp:750
 #, kde-format
@@ -18967,19 +18923,18 @@ msgstr "%1: Seçili satır(lar)ı temizle"
 
 #: src/frontend/note/NoteView.cpp:96
 #, fuzzy, kde-format
-#| msgid "&Edit"
 msgid "Edit"
-msgstr "Dü&zen"
+msgstr "Düzenle"
 
 #: src/frontend/note/NoteView.cpp:100
-#, kde-format
+#, fuzzy, kde-format
 msgid "Edit markdown source"
-msgstr ""
+msgstr "Markdown kaynağı düzenle"
 
 #: src/frontend/note/NoteView.cpp:106
-#, kde-format
+#, fuzzy, kde-format
 msgid "Preview rendered output"
-msgstr ""
+msgstr "Sunulan çıktıyı ön izle"
 
 #: src/frontend/notebook/NotebookView.cpp:48
 #, kde-format
@@ -19155,9 +19110,8 @@ msgstr "Şablon arama yolu seç"
 
 #: src/frontend/PlotTemplateDialog.cpp:164
 #, fuzzy, kde-format
-#| msgid "No valid data provided."
 msgid "No template path provided."
-msgstr "Sağlanan geçerli veri yok."
+msgstr "Sağlanan şablon yolu yok"
 
 #: src/frontend/PlotTemplateDialog.cpp:171
 #, kde-format
@@ -19176,9 +19130,8 @@ msgstr "Dosya okunamıyor"
 #: src/frontend/PlotTemplateDialog.cpp:232
 #: src/frontend/PlotTemplateDialog.cpp:241
 #, fuzzy, kde-format
-#| msgid "Failed to load the selected plot template"
 msgid "Failed to load the plot template"
-msgstr "Seçili çizim şablonun yüklenemedi"
+msgstr "Çizim şablonun yüklenemedi"
 
 #. i18n: ectx: property (placeholderText), widget (QLineEdit, leFilter)
 #: src/frontend/ProjectExplorer.cpp:71
@@ -19278,9 +19231,9 @@ msgstr[0] "Proje Gezgini: Seçili %1 nesneyi sil"
 msgstr[1] "Proje Gezgini: Seçili %1 nesneyi sil"
 
 #: src/frontend/script/FloatingToolBar.cpp:31
-#, kde-format
+#, fuzzy, kde-format
 msgid "Drag to move the toolbar"
-msgstr ""
+msgstr "Araç çubuğunu hareket ettirmek için sürükleyin"
 
 #: src/frontend/SettingsDatasetsPage.cpp:27
 #, kde-format
@@ -19403,15 +19356,14 @@ msgid "Preferences    [Changed]"
 msgstr "Tercihler [Değiştirildi]"
 
 #: src/frontend/SettingsEditorPage.cpp:24
-#, kde-format
+#, fuzzy, kde-format
 msgid "Automatically show output when a script produces output"
-msgstr ""
+msgstr "Bir betik çıktı ürettiğinde çıktıyı kendiliğinden göster"
 
 #: src/frontend/SettingsEditorPage.cpp:28
 #, fuzzy, kde-format
-#| msgid "Save Data in Project file:"
 msgid "Save script output in project files"
-msgstr "Veriyi proje dosyasına kaydet:"
+msgstr "Betik çıktısını proje dosyalarına kaydet"
 
 #: src/frontend/SettingsGeneralPage.cpp:27
 #, kde-format
@@ -19451,9 +19403,8 @@ msgstr "Defter ile"
 
 #: src/frontend/SettingsGeneralPage.cpp:228
 #, fuzzy, kde-format
-#| msgid "Creates a new Python script"
 msgid "With Python Script"
-msgstr "Yeni bir Python betiği oluşturur"
+msgstr "Python Betiği İle"
 
 #: src/frontend/SettingsGeneralPage.cpp:231
 #, kde-format
@@ -19647,47 +19598,45 @@ msgstr "Arka uç sistemini yeniden başlatırken onay isteyin."
 
 #: src/frontend/SettingsScriptingPage.cpp:39
 #, fuzzy, kde-format
-#| msgid "The selected virtual environment does not contain a pyvenv.cfg file."
 msgid "Select a virtual environment folder containing pyvenv.cfg."
-msgstr "Seçili sanal ortam, bir pyvenv.cfg dosyası içermiyor."
+msgstr "pyvenv.cfg dosyasını içeren bir sanal ortam klasörü seçin."
 
 #: src/frontend/SettingsScriptingPage.cpp:45
-#, kde-format
+#, fuzzy, kde-format
 msgid ""
 "Installation path of the Python interpreter currently running. Virtual "
 "environments using the same Python installation share this path."
 msgstr ""
+"Şu anda çalışan Python yorumlayıcısının kurulum yolu. Aynı Python kurulumunu "
+"kullanan sanal ortamlar, bu yolu paylaşırlar."
 
 #: src/frontend/SettingsScriptingPage.cpp:76
-#, kde-format
+#, fuzzy, kde-format
 msgid "%1 (Python: %2) -  Default"
-msgstr ""
+msgstr "%1 (Python: %2) — Varsayılan"
 
 #: src/frontend/SettingsScriptingPage.cpp:85
 #, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Select the Virtual Environment"
 msgctxt "@title:window"
 msgid "Select the Virtual Environment Folder"
-msgstr "Sanal Ortam Seç"
+msgstr "Sanal Ortam Klasörü Seç"
 
 #: src/frontend/SettingsScriptingPage.cpp:227
-#, kde-format
+#, fuzzy, kde-format
 msgid ""
 "The selected environment differs from the saved one. Save and restart "
 "LabPlot for the change to take effect."
 msgstr ""
+"Seçilen ortam, kayıtlı ortamdan farklı. Değişikliklerin etkili olması için "
+"kaydedin ve LabPlot’u yeniden başlatın."
 
 #: src/frontend/SettingsScriptingPage.cpp:303
 #, fuzzy, kde-format
-#| msgid "%1 (System, %2)"
 msgid "%1 (Python: %2)"
-msgstr "%1 (Sistem, %2)"
+msgstr "%1 (Python: %2)"
 
 #: src/frontend/SettingsScriptingPage.cpp:308
 #, fuzzy, kde-format
-#| msgid ""
-#| "The selected virtual environment does not contain a python executable."
 msgid "The selected virtual environment does not contain a Python executable."
 msgstr "Seçili sanal ortam, bir Python yürütülebiliri içermiyor."
 
@@ -19699,9 +19648,6 @@ msgstr "Seçili sanal ortam, bir pyvenv.cfg dosyası içermiyor."
 #: src/frontend/SettingsScriptingPage.cpp:342
 #: src/frontend/SettingsScriptingPage.cpp:373
 #, fuzzy, kde-format
-#| msgid ""
-#| "The selected virtual environment python version does not match the "
-#| "application python version."
 msgid ""
 "The selected virtual environment Python version does not match the "
 "application Python version."
@@ -20040,13 +19986,13 @@ msgstr "&Bırak"
 #: src/frontend/spreadsheet/DropValuesDialog.cpp:78
 #, kde-format
 msgid "Drop values in the specified region"
-msgstr "Belirtilmiş bölgede değerleri bırak"
+msgstr "Belirtilmiş bölgede değerleri çıkar"
 
 #: src/frontend/spreadsheet/DropValuesDialog.cpp:79
 #, kde-format
 msgctxt "@title:window"
 msgid "Drop Values"
-msgstr "Değerleri Bırak"
+msgstr "Değerleri Çıkar"
 
 #: src/frontend/spreadsheet/DropValuesDialog.cpp:80
 #, kde-format
@@ -20121,25 +20067,21 @@ msgstr "Geçersiz başlangıç değeri"
 
 #: src/frontend/spreadsheet/EquidistantValuesDialog.cpp:264
 #, fuzzy, kde-format
-#| msgid "Invalid end value, must be greater than the start value"
 msgid "Invalid end value, must be greater than the start value"
 msgstr "Geçersiz bitiş değeri; başlangıç değerinden büyük olmalıdır"
 
 #: src/frontend/spreadsheet/EquidistantValuesDialog.cpp:307
 #, fuzzy, kde-format
-#| msgid "The number of values to be generated must be greater than one"
 msgid "The number of values to be generated must be greater than one"
 msgstr "Üretilecek değerlerin sayısı 1’den büyük olmalıdır"
 
 #: src/frontend/spreadsheet/EquidistantValuesDialog.cpp:324
 #, fuzzy, kde-format
-#| msgid "Invalid numeric increment value, must be greater than zero"
 msgid "Invalid numeric increment value, must be greater than zero"
 msgstr "Geçersiz sayısal artış değeri; 0’dan büyük olmalıdır"
 
 #: src/frontend/spreadsheet/EquidistantValuesDialog.cpp:333
 #, fuzzy, kde-format
-#| msgid "Invalid Date&Time increment value, must be greater than zero"
 msgid "Invalid Date&Time increment value, must be greater than zero"
 msgstr "Geçersiz Tarih/Zaman artış değeri; 0’dan büyük olmalıdır"
 
@@ -20405,10 +20347,9 @@ msgstr "Çizim Alanı %1"
 
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:921
 #, fuzzy, kde-format
-#| msgid "Distribution Fit to '%1'"
 msgctxt "Curve fitting"
 msgid "Piecewise Linear Fit to '%1'"
-msgstr "“%1” Ögesine Dağılımı Sığdır"
+msgstr "“%1” Ögesine Parçalı Doğrusal Uyum"
 
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:936
 #, kde-format
@@ -20485,9 +20426,8 @@ msgstr "Var Olan Çalışma Sayfasında Yeni Çizim Alanı"
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:1341
 #: src/frontend/ui/spreadsheet/plotdatawidget.ui:202
 #, fuzzy, kde-format
-#| msgid "New Plot Areas in a New Worksheet"
 msgid "New Plot Area in a New Worksheet"
-msgstr "Yeni Çalışma Sayfasında Yeni Çizim Alanları"
+msgstr "Yeni Çalışma Sayfasında Yeni Çizim Alanı"
 
 #: src/frontend/spreadsheet/PlotDataDialog.cpp:1348
 #, kde-format
@@ -20947,7 +20887,6 @@ msgstr "Sütun İstatistikleri…"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:392
 #, fuzzy, kde-format
-#| msgid "Columns Statistics Spreadsheet"
 msgid "Columns Statistics Spreadsheet"
 msgstr "Sütunlar İstatistikleri Sayfası"
 
@@ -20990,7 +20929,7 @@ msgstr "Böl"
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:445
 #, kde-format
 msgid "Drop Values"
-msgstr "Değerleri Bırak"
+msgstr "Değerleri Çıkar"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:446
 #, kde-format
@@ -22296,7 +22235,6 @@ msgstr "Görsel:"
 #. i18n: ectx: property (text), widget (QCheckBox, cbFileEmbedd)
 #: src/frontend/ui/datapickerimagewidget.ui:701
 #, fuzzy, kde-format
-#| msgid "Embed"
 msgid "Embed"
 msgstr "Gömülü"
 
@@ -24963,7 +24901,6 @@ msgstr "Konular"
 #. i18n: ectx: property (text), widget (QPushButton, bWillUpdateNow)
 #: src/frontend/ui/dockwidgets/livedatadock.ui:344
 #, fuzzy, kde-format
-#| msgid "Update Message"
 msgid "Update Message"
 msgstr "İletiyi Güncelle"
 
@@ -25668,19 +25605,15 @@ msgstr "y=g(t)"
 #. i18n: ectx: property (toolTip), widget (QSpinBox, sbCount)
 #: src/frontend/ui/dockwidgets/xyequationcurvedockgeneraltab.ui:311
 #, fuzzy, kde-format
-#| msgid "Number of points:"
 msgid "Number of points to evaluate"
-msgstr "Nokta sayısı:"
+msgstr "Değerlendirilecek noktalar sayısı"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, cbAutoPoints)
 #: src/frontend/ui/dockwidgets/xyequationcurvedockgeneraltab.ui:327
 #, fuzzy, kde-format
-#| msgid ""
-#| "Automatically determine the optimal number of digits after the decimal "
-#| "point"
 msgid "Automatically calculate the number of points based on plot pixel width"
 msgstr ""
-"Ondalık işaretinden sonraki en uygun basamak sayısını kendiliğinden belirle"
+"Noktaların sayısını çizim pikseli genişliğine göre kendiliğinden hesapla"
 
 #. i18n: ectx: property (toolTip), widget (QLabel, lName)
 #: src/frontend/ui/dockwidgets/xyfitcurvedockgeneraltab.ui:36
@@ -26089,16 +26022,15 @@ msgstr "Basitleştirme"
 
 #. i18n: ectx: property (text), widget (QLabel, lPenalty)
 #: src/frontend/ui/dockwidgets/xypiecewiselinearfitcurvedockgeneraltab.ui:17
-#, kde-format
+#, fuzzy, kde-format
 msgid "Penalty:"
-msgstr ""
+msgstr "Penaltı:"
 
 #. i18n: ectx: property (text), widget (QLabel, lMaxChangepoints)
 #: src/frontend/ui/dockwidgets/xypiecewiselinearfitcurvedockgeneraltab.ui:24
 #, fuzzy, kde-format
-#| msgid "Make Changes"
 msgid "Max Changepoints:"
-msgstr "Değişiklikler Yap"
+msgstr "En çok değişim noktası:"
 
 #. i18n: ectx: property (text), widget (QLabel, lXRangeDateTime)
 #. i18n: ectx: property (text), widget (QLabel, lEvalRange)
@@ -26116,62 +26048,60 @@ msgstr ".."
 #. i18n: ectx: property (text), item, widget (QComboBox, cbMethod)
 #: src/frontend/ui/dockwidgets/xypiecewiselinearfitcurvedockgeneraltab.ui:191
 #, fuzzy, kde-format
-#| msgid "Quit Presentation"
 msgid "Binary Segmentation"
-msgstr "Sunumdan Çık"
+msgstr "İkili Bölütleme"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, cbMethod)
 #: src/frontend/ui/dockwidgets/xypiecewiselinearfitcurvedockgeneraltab.ui:196
-#, kde-format
+#, fuzzy, kde-format
 msgid "PELT"
-msgstr ""
+msgstr "PELT"
 
 #. i18n: ectx: property (text), widget (QLabel, lMinSegmentSize)
 #: src/frontend/ui/dockwidgets/xypiecewiselinearfitcurvedockgeneraltab.ui:234
 #, fuzzy, kde-format
-#| msgid "2 Point Segment"
 msgid "Min Segment Size:"
-msgstr "2 Noktalı Bölüt"
+msgstr "En küçük bölüt boyutu:"
 
 #. i18n: ectx: property (text), widget (QLabel, lFitRange)
 #: src/frontend/ui/dockwidgets/xypiecewiselinearfitcurvedockgeneraltab.ui:248
 #, fuzzy, kde-format
-#| msgid "Plot Range:"
 msgid "Fit Range:"
-msgstr "Çizim erimi:"
+msgstr "Uyum erimi:"
 
 #. i18n: ectx: property (text), widget (QCheckBox, chkChangepointLines)
 #: src/frontend/ui/dockwidgets/xypiecewiselinearfitcurvedockgeneraltab.ui:367
 #, fuzzy, kde-format
-#| msgid "Crossing Lines"
 msgid "Changepoint Lines"
-msgstr "Çapraz Çizgiler"
+msgstr "Değişim Noktası Çizgileri"
 
 #. i18n: ectx: property (toolTip), widget (NumberSpinBox, sbDelta)
 #: src/frontend/ui/dockwidgets/xysmoothcurvedockgeneraltab.ui:27
 #, fuzzy, kde-format
-#| msgid "Minimum distance threshold from retained point"
 msgid "Distance threshold for optimization (0 = compute all points)"
-msgstr "Korunan noktadan en küçük uzaklık eşiği"
+msgstr "Eniyileme için uzaklık eşiği (0 = tüm noktaları hesapla)"
 
 #. i18n: ectx: property (toolTip), widget (QLabel, lSpan)
 #: src/frontend/ui/dockwidgets/xysmoothcurvedockgeneraltab.ui:98
-#, kde-format
+#, fuzzy, kde-format
 msgid "Fraction of data points used for local regression (0.0 < span ≤ 1.0)"
 msgstr ""
+"Yerel regresyon için kullanılan veri noktalarının oranı (0,0 < açıklık ≤ 1,0)"
 
 #. i18n: ectx: property (text), widget (QLabel, lSpan)
 #: src/frontend/ui/dockwidgets/xysmoothcurvedockgeneraltab.ui:101
-#, kde-format
+#, fuzzy, kde-format
 msgid "Span:"
-msgstr ""
+msgstr "Aralık:"
 
 #. i18n: ectx: property (toolTip), widget (QLabel, lIterations)
 #: src/frontend/ui/dockwidgets/xysmoothcurvedockgeneraltab.ui:115
-#, kde-format
+#, fuzzy, kde-format
 msgid ""
 "Number of robustifying iterations (0-4, higher = more outlier resistant)"
 msgstr ""
+"Sağlamlaştırma yinelemelerinin sayısı (0–4, daha yüksek = aykırı değerlere "
+"daha dirençli)"
 
 #. i18n: ectx: property (text), widget (QLabel, lPercentile)
 #: src/frontend/ui/dockwidgets/xysmoothcurvedockgeneraltab.ui:135
@@ -26193,21 +26123,19 @@ msgstr "Sağ değer:"
 
 #. i18n: ectx: property (toolTip), widget (NumberSpinBox, sbSpan)
 #: src/frontend/ui/dockwidgets/xysmoothcurvedockgeneraltab.ui:270
-#, kde-format
+#, fuzzy, kde-format
 msgid "Fraction of data points used for local regression"
-msgstr ""
+msgstr "Yerel regresyon için kullanılan veri noktalarının oranı"
 
 #. i18n: ectx: property (text), widget (QLabel, lMode)
 #: src/frontend/ui/dockwidgets/xysmoothcurvedockgeneraltab.ui:493
 #, fuzzy, kde-format
-#| msgid "Padding"
 msgid "Padding:"
-msgstr "Doldurma"
+msgstr "Dolgu:"
 
 #. i18n: ectx: property (text), widget (QLabel, lOrder)
 #: src/frontend/ui/dockwidgets/xysmoothcurvedockgeneraltab.ui:507
 #, fuzzy, kde-format
-#| msgid "Order:"
 msgid " Order:"
 msgstr "Sıralama:"
 
@@ -26219,21 +26147,21 @@ msgstr "Ağırlık:"
 
 #. i18n: ectx: property (toolTip), widget (QLabel, lDelta)
 #: src/frontend/ui/dockwidgets/xysmoothcurvedockgeneraltab.ui:620
-#, kde-format
+#, fuzzy, kde-format
 msgid "Distance threshold for interpolation optimization (0 = disabled)"
-msgstr ""
+msgstr "Aradeğerleme eniyilemesi için uzaklık eşiği (0= devre dışı)"
 
 #. i18n: ectx: property (text), widget (QLabel, lDelta)
 #: src/frontend/ui/dockwidgets/xysmoothcurvedockgeneraltab.ui:623
-#, kde-format
+#, fuzzy, kde-format
 msgid "Delta:"
-msgstr ""
+msgstr "Delta:"
 
 #. i18n: ectx: property (toolTip), widget (QSpinBox, sbIterations)
 #: src/frontend/ui/dockwidgets/xysmoothcurvedockgeneraltab.ui:704
-#, kde-format
+#, fuzzy, kde-format
 msgid "Number of robustifying iterations for outlier resistance"
-msgstr ""
+msgstr "Aykırı değer direnci için sağlamlaştırma yinelemeleri"
 
 #. i18n: ectx: property (text), widget (QLabel, lColormap)
 #: src/frontend/ui/exampleswidget.ui:73
@@ -26853,10 +26781,6 @@ msgstr "Otomatik kaydet:"
 #. i18n: ectx: property (toolTip), widget (QCheckBox, chkCompressed)
 #: src/frontend/ui/settingsgeneralpage.ui:273
 #, fuzzy, kde-format
-#| msgid ""
-#| "<html><head/><body><p>Save projects in a uncompressed xml format that can "
-#| "be opened in LabPlot versions older than 2.9 and are useful for version "
-#| "controlled projects</p></body></html>"
 msgid ""
 "<html><head/><body><p>Save projects in a uncompressed xml format that can be "
 "opened in LabPlot versions older than 2.9 and are useful for version "
@@ -26869,7 +26793,6 @@ msgstr ""
 #. i18n: ectx: property (text), widget (QCheckBox, chkCompressed)
 #: src/frontend/ui/settingsgeneralpage.ui:276
 #, fuzzy, kde-format
-#| msgid "Save in compressed format"
 msgid "Save in compressed format"
 msgstr "Sıkıştırılmış biçimde kaydet"
 
@@ -27308,9 +27231,8 @@ msgstr "Özgün Veri için Çizim Oluştur"
 #. i18n: ectx: property (text), widget (QRadioButton, rbPlotPlacementExistingWorksheet)
 #: src/frontend/ui/spreadsheet/plotdatawidget.ui:229
 #, fuzzy, kde-format
-#| msgid "New Plot Area in an Existing Worksheet"
 msgid "&New Plot Area in an Existing Worksheet"
-msgstr "Var Olan Çalışma Sayfasında Yeni Çizim Alanı"
+msgstr "Var Olan Çalışma Sayfasında &Yeni Çizim Alanı"
 
 #. i18n: ectx: property (text), widget (QRadioButton, rbPlotPlacementNewWorksheets)
 #: src/frontend/ui/spreadsheet/plotdatawidget.ui:236
@@ -27847,17 +27769,17 @@ msgid "Data, +-:"
 msgstr "Veri, +−:"
 
 #: src/frontend/widgets/ExpressionTextEdit.cpp:151
-#, kde-format
+#, fuzzy, kde-format
 msgid "Undefined variable: %2. Define it in the list of variables."
 msgid_plural "Undefined variables: %2. Define them in the list of variables."
-msgstr[0] ""
+msgstr[0] "Tanımlanmamış değişken: %2. Onu değişkenler listesinde tanımlayın."
 msgstr[1] ""
+"Tanımlanmamış değişkenler: %2. Onları değişkenler listesinde tanımlayın."
 
 #: src/frontend/widgets/ExpressionTextEdit.cpp:159
 #, fuzzy, kde-format
-#| msgid "Invalid separator"
 msgid "Invalid expression"
-msgstr "Geçersiz ayırıcı"
+msgstr "Geçersiz ifade"
 
 #: src/frontend/widgets/FitParametersWidget.cpp:195
 #, kde-format
@@ -28211,9 +28133,8 @@ msgstr "Metin Ara/Süz"
 
 #: src/frontend/widgets/TreeViewComboBox.cpp:62
 #, fuzzy, kde-format
-#| msgid "Clea&r Selection"
 msgid "Clear selection"
-msgstr "Seçimi &Temizle"
+msgstr "Seçimi temizle"
 
 #: src/frontend/widgets/TreeViewComboBox.cpp:421
 #, kde-format
