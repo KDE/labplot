@@ -48,8 +48,7 @@ private:
 #define PERFTRACE_CONCAT(x, y) PERFTRACE_CONCAT_IMPL(x, y)
 
 #ifdef PERFTRACE_ENABLED
-#define PERFTRACE(msg)                                                                                                                                         \
-	PerfTracer PERFTRACE_CONCAT(tracer, __LINE__)(msg);
+#define PERFTRACE(msg) PerfTracer PERFTRACE_CONCAT(tracer, __LINE__)(msg);
 #else
 #define PERFTRACE(msg) DEBUG(msg)
 #endif
