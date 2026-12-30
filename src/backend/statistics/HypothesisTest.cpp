@@ -1993,7 +1993,7 @@ bool HypothesisTest::load(XmlStreamReader* reader, bool preview) {
 }
 
 void HypothesisTest::fillAddNewHypothesisTest(QMenu* menu, QActionGroup* actionGroup) {
-	auto* subMenu = new QMenu(i18n("Parametric"));
+	auto* subMenu = new QMenu(i18n("Parametric"), menu);
 
 	auto* action = new QAction(testName(Test::t_test_one_sample), actionGroup);
 	action->setData(static_cast<int>(Test::t_test_one_sample));
@@ -2023,7 +2023,7 @@ void HypothesisTest::fillAddNewHypothesisTest(QMenu* menu, QActionGroup* actionG
 
 	menu->addMenu(subMenu);
 
-	subMenu = new QMenu(i18n("Non-Parametric"));
+	subMenu = new QMenu(i18n("Non-Parametric"), menu);
 
 	// t-type related tests
 	action = new QAction(testName(Test::mann_whitney_u_test), actionGroup);
