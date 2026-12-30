@@ -7,6 +7,7 @@ New features:
 	* [worksheet]
 		* Add symbol clipping option at plot area boundaries (!963)
 		* Support custom legend text (rich-text and LaTeX) for XY curves (!957)
+		* Allow to select plots on the plot area and to change their position in the project explorer via their items in the legend (!980)
 	* [scripting]
 		* Debugger for Python scripts with breakpoints, stepping (over, into, out) and inspection of the variables
 
