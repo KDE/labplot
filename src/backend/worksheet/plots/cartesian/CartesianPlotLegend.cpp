@@ -149,7 +149,7 @@ void CartesianPlotLegend::retransform() {
 
 /*!
  * overrides the implementation in WorksheetElement and sets the z-value to the maximal possible,
- * legends are drawn on top of all other object in the plot.
+ * legends are drawn on top of all other objects in the plot, including the axes, independent of the order in which they were added.
  */
 void CartesianPlotLegend::setZValue(qreal) {
 	Q_D(CartesianPlotLegend);

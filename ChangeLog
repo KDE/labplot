@@ -13,6 +13,7 @@ New features:
 
 Bug fixes:
 	* Fix decimal numbers incorrectly detected as DateTime when pasting in the spreadsheet (BUG: 530753)
+	* Always draw the plot legend on top of all other elements in the plot, also on top of axes that were added after the legend
 
 -----3.0.0 (2026-12-10) -----
 New features:

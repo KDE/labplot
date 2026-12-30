@@ -404,12 +404,12 @@ Axis::~Axis() {
 }
 
 /*!
- * overrides the implementation in WorksheetElement and sets the z-value to the maximal possible,
- * axes are drawn on top of all other object in the plot.
+ * overrides the implementation in WorksheetElement and sets the z-value to a very big value,
+ * axes are drawn on top of all other objects in the plot except of the legend, \sa CartesianPlotLegend::setZValue().
  */
 void Axis::setZValue(qreal) {
 	Q_D(Axis);
-	d->setZValue(std::numeric_limits<double>::max());
+	d->setZValue(std::numeric_limits<double>::max() / 2.);
 	d->gridItem->setParentItem(d->parentItem());
 	d->gridItem->setZValue(0);
 }
