@@ -472,7 +472,7 @@ void BinaryFilterPrivate::readDataFromDevice(QIODevice& device, AbstractDataSour
 	// Check for overflow in m_actualCols * typeSize
 	if (m_actualCols > INT_MAX / typeSize) {
 		DEBUG("BinaryFilter: column count overflow");
-		return 0;
+		return;
 	}
 	const int lineBytes = m_actualCols * typeSize;
 
