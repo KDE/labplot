@@ -26,6 +26,9 @@ extern "C" {
 #include "backend/nsl/nsl_stats.h"
 #include <gsl/gsl_math.h> // gsl_pow_*
 
+// Maximum smooth window size to prevent issues from malformed files
+static constexpr size_t MaxSmoothPoints = 100000000; // 100M
+
 /*!
  * \class XYSmoothCurve
  * \brief A xy-curve defined by a smooth.
@@ -152,6 +155,17 @@ bool XYSmoothCurvePrivate::recalculateSpecific(const AbstractColumn* tmpXDataCol
 	// smooth settings
 	const nsl_smooth_type type = smoothData.type;
 	const size_t points = smoothData.points;
+
+	// Validate points to prevent issues from malformed data
+	if (points < 1 || points > MaxSmoothPoints) {
+		xVector->clear();
+		yVector->clear();
+		smoothResult.available = true;
+		smoothResult.valid = false;
+		smoothResult.status = i18n("Invalid smooth window size: %1", points);
+		return true;
+	}
+
 	const nsl_smooth_weight_type weight = smoothData.weight;
 	const double percentile = smoothData.percentile;
 	const int order = smoothData.order;
@@ -298,6 +312,11 @@ bool XYSmoothCurve::load(XmlStreamReader* reader, bool preview) {
 			READ_DOUBLE_VALUE("xRangeMax", smoothData.xRange.last());
 			READ_INT_VALUE("type", smoothData.type, nsl_smooth_type);
 			READ_INT_VALUE("points", smoothData.points, size_t);
+			// Validate points to prevent issues from malformed files
+			if (d->smoothData.points < 1 || d->smoothData.points > MaxSmoothPoints) {
+				reader->raiseError(i18n("Invalid points value: %1", d->smoothData.points));
+				return false;
+			}
 			READ_INT_VALUE("weight", smoothData.weight, nsl_smooth_weight_type);
 			READ_DOUBLE_VALUE("percentile", smoothData.percentile);
 			READ_INT_VALUE("order", smoothData.order, int);

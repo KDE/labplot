@@ -20,6 +20,9 @@
 
 #include <gsl/gsl_math.h>
 
+// Maximum kernel size to prevent memory exhaustion from malformed files
+static constexpr size_t MaxKernelSize = 100000000; // 100M
+
 /*!
  * \class XYConvolutionCurve
  * \brief A xy-curve defined by a convolution.
@@ -142,6 +145,15 @@ bool XYConvolutionCurvePrivate::recalculateSpecific(const AbstractColumn* tmpXDa
 				y2dataVector.append(tmpY2DataColumn->valueAt(row));
 		DEBUG("kernel = given response");
 	} else {
+		// Validate kernelSize to prevent buffer overflow from malformed data
+		if (kernelSize < 1 || kernelSize > MaxKernelSize) {
+			xVector->clear();
+			yVector->clear();
+			convolutionResult.available = true;
+			convolutionResult.valid = false;
+			convolutionResult.status = i18n("Invalid kernel size: %1", kernelSize);
+			return true;
+		}
 		DEBUG("kernel = " << nsl_conv_kernel_name[kernel] << ", size = " << kernelSize);
 		double* k = new double[kernelSize];
 		nsl_conv_standard_kernel(k, kernelSize, kernel);
@@ -292,6 +304,11 @@ bool XYConvolutionCurve::load(XmlStreamReader* reader, bool preview) {
 			READ_DOUBLE_VALUE("samplingInterval", convolutionData.samplingInterval);
 			READ_INT_VALUE("kernel", convolutionData.kernel, nsl_conv_kernel_type);
 			READ_INT_VALUE("kernelSize", convolutionData.kernelSize, size_t);
+			// Validate kernelSize to prevent buffer overflow from malformed files
+			if (d->convolutionData.kernelSize < 1 || d->convolutionData.kernelSize > MaxKernelSize) {
+				reader->raiseError(i18n("Invalid kernelSize value: %1", d->convolutionData.kernelSize));
+				return false;
+			}
 			READ_INT_VALUE("autoRange", convolutionData.autoRange, bool);
 			READ_DOUBLE_VALUE("xRangeMin", convolutionData.xRange.first());
 			READ_DOUBLE_VALUE("xRangeMax", convolutionData.xRange.last());

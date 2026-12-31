@@ -26,6 +26,9 @@ extern "C" {
 #include <QIcon>
 #include <QThreadPool>
 
+// Maximum number of interpolation points to prevent memory exhaustion from malformed files
+static constexpr size_t MaxInterpolationPoints = 100000000; // 100M
+
 /*!
  * \class XYInterpolationCurve
  * \brief A xy-curve defined by an interpolation.
@@ -170,6 +173,16 @@ bool XYInterpolationCurvePrivate::recalculateSpecific(const AbstractColumn* tmpX
 	DEBUG(Q_FUNC_INFO << ", evaluate: " << nsl_interp_evaluate_name[evaluate]);
 	DEBUG(Q_FUNC_INFO << ", npoints = " << npoints);
 	DEBUG(Q_FUNC_INFO << ", data points = " << n);
+
+	// Validate npoints to prevent buffer overflow from malformed data
+	if (npoints < 2 || npoints > MaxInterpolationPoints) {
+		xVector->clear();
+		yVector->clear();
+		interpolationResult.available = true;
+		interpolationResult.valid = false;
+		interpolationResult.status = i18n("Invalid number of interpolation points: %1", npoints);
+		return true;
+	}
 
 	///////////////////////////////////////////////////////////
 	int status = 0;
@@ -465,6 +478,11 @@ bool XYInterpolationCurve::load(XmlStreamReader* reader, bool preview) {
 			READ_DOUBLE_VALUE("continuity", interpolationData.continuity);
 			READ_DOUBLE_VALUE("bias", interpolationData.bias);
 			READ_INT_VALUE("npoints", interpolationData.npoints, size_t);
+			// Validate npoints to prevent buffer overflow from malformed files
+			if (d->interpolationData.npoints < 2 || d->interpolationData.npoints > MaxInterpolationPoints) {
+				reader->raiseError(i18n("Invalid npoints value: %1", d->interpolationData.npoints));
+				return false;
+			}
 			READ_INT_VALUE("pointsMode", interpolationData.pointsMode, XYInterpolationCurve::PointsMode);
 			READ_INT_VALUE("evaluate", interpolationData.evaluate, nsl_interp_evaluate);
 		} else if (!preview && reader->name() == QLatin1String("interpolationResult")) {

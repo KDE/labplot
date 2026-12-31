@@ -36,6 +36,9 @@
 #include <gsl/gsl_vector.h>
 #include <gsl/gsl_version.h>
 
+// Maximum number of evaluated points to prevent memory exhaustion from malformed files
+static constexpr size_t MaxEvaluatedPoints = 100000000; // 100M
+
 /*!
  * \class XYFitCurve
  * \brief A xy-curve defined by a fit model.
@@ -2827,6 +2830,16 @@ bool XYFitCurvePrivate::evaluate(bool preview) {
 	}
 	DEBUG(Q_FUNC_INFO << ", eval range = " << xRange.toStdString());
 
+	// Validate evaluatedPoints to prevent buffer overflow from malformed data
+	if (fitData.evaluatedPoints < 2 || fitData.evaluatedPoints > MaxEvaluatedPoints) {
+		xVector->clear();
+		yVector->clear();
+		fitResult.available = true;
+		fitResult.valid = false;
+		fitResult.status = i18n("Invalid number of evaluated points: %1", fitData.evaluatedPoints);
+		return true;
+	}
+
 	int nrPoints = (int)fitData.evaluatedPoints;
 	xVector->resize(nrPoints);
 	yVector->resize(nrPoints);
@@ -3082,6 +3095,11 @@ bool XYFitCurve::load(XmlStreamReader* reader, bool preview) {
 			READ_DOUBLE_VALUE("eps", fitData.eps);
 			READ_INT_VALUE("fittedPoints", fitData.evaluatedPoints, size_t); // old name
 			READ_INT_VALUE("evaluatedPoints", fitData.evaluatedPoints, size_t);
+			// Validate evaluatedPoints to prevent buffer overflow from malformed files
+			if (d->fitData.evaluatedPoints < 2 || d->fitData.evaluatedPoints > MaxEvaluatedPoints) {
+				reader->raiseError(i18n("Invalid evaluatedPoints value: %1", d->fitData.evaluatedPoints));
+				return false;
+			}
 			READ_INT_VALUE("evaluateFullRange", fitData.autoEvalRange, bool); // old name
 			READ_INT_VALUE("autoEvalRange", fitData.autoEvalRange, bool);
 			READ_DOUBLE_VALUE("evalRangeMin", fitData.evalRange.start());
