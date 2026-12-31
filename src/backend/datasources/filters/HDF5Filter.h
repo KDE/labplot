@@ -23,6 +23,9 @@ class HDF5Filter : public AbstractFileFilter {
 	Q_OBJECT
 
 public:
+	// How to interpret int64 data
+	enum class DateTimeMode { Auto, UnixTimestamp, WindowsTimestamp };
+
 	HDF5Filter();
 	~HDF5Filter() override;
 
@@ -45,6 +48,9 @@ public:
 	int startColumn() const;
 	void setEndColumn(const int);
 	int endColumn() const;
+
+	void setDateTimeMode(DateTimeMode);
+	DateTimeMode dateTimeMode() const;
 
 	void save(QXmlStreamWriter*) const override;
 	bool load(XmlStreamReader*) override;

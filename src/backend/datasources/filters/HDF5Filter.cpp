@@ -27,7 +27,25 @@
 #include <QStandardPaths>
 #include <QTreeWidgetItem>
 
+#include <QDateTime>
 #include <limits>
+
+namespace {
+// Convert int64 timestamp to QDateTime based on mode
+QDateTime convertTimestamp(qint64 value, HDF5Filter::DateTimeMode mode) {
+	if (mode == HDF5Filter::DateTimeMode::UnixTimestamp) {
+		// Unix epoch: seconds since January 1, 1970, 00:00:00 UTC
+		return QDateTime::fromSecsSinceEpoch(value, Qt::UTC);
+	} else if (mode == HDF5Filter::DateTimeMode::WindowsTimestamp) {
+		// Windows epoch: 100-nanosecond intervals since January 1, 1601, 00:00:00 UTC
+		// Windows epoch is 11644473600 seconds before Unix epoch
+		const qint64 windowsToUnixEpochOffset = 11644473600LL;
+		qint64 unixTimestamp = (value / 10000000LL) - windowsToUnixEpochOffset;
+		return QDateTime::fromSecsSinceEpoch(unixTimestamp, Qt::UTC);
+	}
+	return QDateTime(); // Invalid for Auto mode
+}
+} // namespace
 
 ///////////// macros ///////////////////////////////////////////////
 // type - data type
@@ -159,6 +177,14 @@ void HDF5Filter::setEndColumn(const int c) {
 
 int HDF5Filter::endColumn() const {
 	return d->endColumn;
+}
+
+void HDF5Filter::setDateTimeMode(DateTimeMode mode) {
+	d->dateTimeMode = mode;
+}
+
+HDF5Filter::DateTimeMode HDF5Filter::dateTimeMode() const {
+	return d->dateTimeMode;
 }
 
 QString HDF5Filter::fileInfoString(const QString& fileName) {
@@ -1649,12 +1675,18 @@ HDF5FilterPrivate::readCurrentDataSet(const QString& fileName, AbstractDataSourc
 		QVector<AbstractColumn::ColumnMode> columnModes;
 		columnModes.resize(actualCols);
 		// set other modes
+		// Include H5T_NATIVE_LONG/ULONG since on 64-bit systems these are 64-bit types
+		bool isInt64 = H5Tequal(dtype, H5T_STD_I64LE) || H5Tequal(dtype, H5T_STD_I64BE) || H5Tequal(dtype, H5T_NATIVE_LLONG)
+			|| H5Tequal(dtype, H5T_STD_U64LE) || H5Tequal(dtype, H5T_STD_U64BE) || H5Tequal(dtype, H5T_NATIVE_ULLONG)
+			|| H5Tequal(dtype, H5T_NATIVE_LONG) || H5Tequal(dtype, H5T_NATIVE_ULONG);
 		if (dclass == H5T_STRING)
 			for (auto& m : columnModes)
 				m = AbstractColumn::ColumnMode::Text;
 		else if (dclass == H5T_INTEGER) {
-			if (H5Tequal(dtype, H5T_STD_I64LE) || H5Tequal(dtype, H5T_STD_I64BE) || H5Tequal(dtype, H5T_NATIVE_LLONG) || H5Tequal(dtype, H5T_STD_U64LE)
-				|| H5Tequal(dtype, H5T_STD_U64BE) || H5Tequal(dtype, H5T_NATIVE_ULLONG))
+			if (isInt64 && dateTimeMode != HDF5Filter::DateTimeMode::Auto)
+				for (auto& m : columnModes)
+					m = AbstractColumn::ColumnMode::DateTime;
+			else if (isInt64)
 				for (auto& m : columnModes)
 					m = AbstractColumn::ColumnMode::BigInt;
 			else
@@ -1750,15 +1782,34 @@ HDF5FilterPrivate::readCurrentDataSet(const QString& fileName, AbstractDataSourc
 				dataString = readHDF5Data1D<int>(dataset, dtype, rows, lines, dataContainer[0]);
 			else if (H5Tequal(dtype, H5T_STD_U32LE) || H5Tequal(dtype, H5T_STD_U32BE) || H5Tequal(dtype, H5T_NATIVE_UINT))
 				dataString = readHDF5Data1D<unsigned int>(dataset, dtype, rows, lines, dataContainer[0]);
-			else if (H5Tequal(dtype, H5T_NATIVE_LONG))
-				dataString = readHDF5Data1D<long>(dataset, dtype, rows, lines, dataContainer[0]);
-			else if (H5Tequal(dtype, H5T_NATIVE_ULONG))
-				dataString = readHDF5Data1D<unsigned long>(dataset, dtype, rows, lines, dataContainer[0]);
-			else if (H5Tequal(dtype, H5T_STD_I64LE) || H5Tequal(dtype, H5T_STD_I64BE) || H5Tequal(dtype, H5T_NATIVE_LLONG))
-				dataString = readHDF5Data1D<long long>(dataset, dtype, rows, lines, dataContainer[0]);
-			else if (H5Tequal(dtype, H5T_STD_U64LE) || H5Tequal(dtype, H5T_STD_U64BE) || H5Tequal(dtype, H5T_NATIVE_ULLONG))
-				dataString = readHDF5Data1D<unsigned long long>(dataset, dtype, rows, lines, dataContainer[0]);
-			else {
+			else if (H5Tequal(dtype, H5T_NATIVE_LONG) || H5Tequal(dtype, H5T_NATIVE_ULONG) || H5Tequal(dtype, H5T_STD_I64LE)
+					 || H5Tequal(dtype, H5T_STD_I64BE) || H5Tequal(dtype, H5T_NATIVE_LLONG) || H5Tequal(dtype, H5T_STD_U64LE)
+					 || H5Tequal(dtype, H5T_STD_U64BE) || H5Tequal(dtype, H5T_NATIVE_ULLONG)) {
+				// All 64-bit integer types (including long on 64-bit systems)
+				if (dateTimeMode != HDF5Filter::DateTimeMode::Auto) {
+					// Read as int64, convert to DateTime
+					auto* data = new qint64[rows];
+					m_status = H5Dread(dataset, H5T_NATIVE_LLONG, H5S_ALL, H5S_ALL, H5P_DEFAULT, data);
+					handleError(m_status, QStringLiteral("H5Dread"));
+					if (!dataContainer.empty() && dataContainer[0]) {
+						auto* vec = static_cast<QVector<QDateTime>*>(dataContainer[0]);
+						if (vec->size() < actualRows)
+							vec->resize(actualRows);
+						for (int i = startRow - 1; i < std::min(endRow, lines + startRow - 1); ++i) {
+							QDateTime dt = convertTimestamp(data[i], dateTimeMode);
+							(*vec)[i - startRow + 1] = dt;
+						}
+					} else {
+						// preview
+						for (int i = startRow - 1; i < std::min(endRow, lines + startRow - 1); ++i) {
+							QDateTime dt = convertTimestamp(data[i], dateTimeMode);
+							dataString << dt.toString(Qt::ISODate);
+						}
+					}
+					delete[] data;
+				} else
+					dataString = readHDF5Data1D<long long>(dataset, dtype, rows, lines, dataContainer[0]);
+			} else {
 				ok = false;
 				q->setLastError(i18n("unsupported integer type for rank 1"));
 			}
@@ -1980,12 +2031,18 @@ HDF5FilterPrivate::readCurrentDataSet(const QString& fileName, AbstractDataSourc
 		QVector<AbstractColumn::ColumnMode> columnModes;
 		columnModes.resize(actualCols);
 		// set other modes
+		// Include H5T_NATIVE_LONG/ULONG since on 64-bit systems these are 64-bit types
+		bool isInt64_2D = H5Tequal(dtype, H5T_STD_I64LE) || H5Tequal(dtype, H5T_STD_I64BE) || H5Tequal(dtype, H5T_NATIVE_LLONG)
+			|| H5Tequal(dtype, H5T_STD_U64LE) || H5Tequal(dtype, H5T_STD_U64BE) || H5Tequal(dtype, H5T_NATIVE_ULLONG)
+			|| H5Tequal(dtype, H5T_NATIVE_LONG) || H5Tequal(dtype, H5T_NATIVE_ULONG);
 		if (dclass == H5T_STRING)
 			for (auto& m : columnModes)
 				m = AbstractColumn::ColumnMode::Text;
 		else if (dclass == H5T_INTEGER) {
-			if (H5Tequal(dtype, H5T_STD_I64LE) || H5Tequal(dtype, H5T_STD_I64BE) || H5Tequal(dtype, H5T_NATIVE_LLONG) || H5Tequal(dtype, H5T_STD_U64LE)
-				|| H5Tequal(dtype, H5T_STD_U64BE) || H5Tequal(dtype, H5T_NATIVE_ULLONG))
+			if (isInt64_2D && dateTimeMode != HDF5Filter::DateTimeMode::Auto)
+				for (auto& m : columnModes)
+					m = AbstractColumn::ColumnMode::DateTime;
+			else if (isInt64_2D)
 				for (auto& m : columnModes)
 					m = AbstractColumn::ColumnMode::BigInt;
 			else
@@ -2058,15 +2115,41 @@ HDF5FilterPrivate::readCurrentDataSet(const QString& fileName, AbstractDataSourc
 				dataStrings << readHDF5Data2D<int>(dataset, H5T_NATIVE_INT, rows, cols, lines, dataContainer);
 			else if (H5Tequal(dtype, H5T_STD_U32LE) || H5Tequal(dtype, H5T_STD_U32BE) || H5Tequal(dtype, H5T_NATIVE_UINT))
 				dataStrings << readHDF5Data2D<unsigned int>(dataset, H5T_NATIVE_UINT, rows, cols, lines, dataContainer);
-			else if (H5Tequal(dtype, H5T_NATIVE_LONG))
-				dataStrings << readHDF5Data2D<long>(dataset, H5T_NATIVE_LONG, rows, cols, lines, dataContainer);
-			else if (H5Tequal(dtype, H5T_NATIVE_ULONG))
-				dataStrings << readHDF5Data2D<unsigned long>(dataset, H5T_NATIVE_ULONG, rows, cols, lines, dataContainer);
-			else if (H5Tequal(dtype, H5T_STD_I64LE) || H5Tequal(dtype, H5T_STD_I64BE) || H5Tequal(dtype, H5T_NATIVE_LLONG))
-				dataStrings << readHDF5Data2D<long long>(dataset, H5T_NATIVE_LLONG, rows, cols, lines, dataContainer);
-			else if (H5Tequal(dtype, H5T_STD_U64LE) || H5Tequal(dtype, H5T_STD_U64BE) || H5Tequal(dtype, H5T_NATIVE_ULLONG))
-				dataStrings << readHDF5Data2D<unsigned long long>(dataset, H5T_NATIVE_ULLONG, rows, cols, lines, dataContainer);
-			else {
+			else if (H5Tequal(dtype, H5T_NATIVE_LONG) || H5Tequal(dtype, H5T_NATIVE_ULONG) || H5Tequal(dtype, H5T_STD_I64LE)
+					 || H5Tequal(dtype, H5T_STD_I64BE) || H5Tequal(dtype, H5T_NATIVE_LLONG) || H5Tequal(dtype, H5T_STD_U64LE)
+					 || H5Tequal(dtype, H5T_STD_U64BE) || H5Tequal(dtype, H5T_NATIVE_ULLONG)) {
+				// All 64-bit integer types (including long on 64-bit systems)
+				if (dateTimeMode != HDF5Filter::DateTimeMode::Auto) {
+					// Read as int64, convert to DateTime
+					auto* data = new qint64[rows * cols];
+					m_status = H5Dread(dataset, H5T_NATIVE_LLONG, H5S_ALL, H5S_ALL, H5P_DEFAULT, data);
+					handleError(m_status, QStringLiteral("H5Dread"));
+					// Ensure vectors have correct size
+					if (!dataContainer.empty()) {
+						for (int j = startColumn - 1; j < endColumn; ++j) {
+							if (dataContainer[j - startColumn + 1]) {
+								auto* vec = static_cast<QVector<QDateTime>*>(dataContainer[j - startColumn + 1]);
+								if (vec->size() < actualRows)
+									vec->resize(actualRows);
+							}
+						}
+					}
+					for (int i = startRow - 1; i < std::min(endRow, lines + startRow - 1); ++i) {
+						QStringList line;
+						for (int j = startColumn - 1; j < endColumn; ++j) {
+							QDateTime dt = convertTimestamp(data[i * cols + j], dateTimeMode);
+							if (!dataContainer.empty() && dataContainer[j - startColumn + 1])
+								(*static_cast<QVector<QDateTime>*>(dataContainer[j - startColumn + 1]))[i - startRow + 1] = dt;
+							else // preview
+								line << dt.toString(Qt::ISODate);
+						}
+						if (dataContainer.empty() || !dataContainer[0])
+							dataStrings << line;
+					}
+					delete[] data;
+				} else
+					dataStrings << readHDF5Data2D<long long>(dataset, H5T_NATIVE_LLONG, rows, cols, lines, dataContainer);
+			} else {
 				ok = false;
 				q->setLastError(i18n("unsupported integer type for rank 2"));
 			}
@@ -2194,7 +2277,9 @@ HDF5FilterPrivate::readCurrentDataSet(const QString& fileName, AbstractDataSourc
 		return dataStrings;
 
 	DEBUG(Q_FUNC_INFO << ", finalize : actual cols = " << actualCols)
-	dataSource->finalizeImport(columnOffset, 1, actualCols, QString(), mode);
+	// Use ISO format for DateTime columns imported from HDF5
+	QString dateTimeFormat = QStringLiteral("yyyy-MM-dd hh:mm:ss");
+	dataSource->finalizeImport(columnOffset, 1, actualCols, dateTimeFormat, mode);
 #else
 	Q_UNUSED(fileName)
 	Q_UNUSED(dataSource)

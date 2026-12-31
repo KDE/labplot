@@ -10,9 +10,9 @@
 #ifndef HDF5OPTIONSWIDGET_H
 #define HDF5OPTIONSWIDGET_H
 
+#include "backend/datasources/filters/HDF5Filter.h"
 #include "ui_hdf5optionswidget.h"
 
-class HDF5Filter;
 class ImportFileWidget;
 
 class HDF5OptionsWidget : public QWidget {
@@ -29,6 +29,7 @@ public:
 	QTableWidget* previewWidget() const {
 		return ui.twPreview;
 	}
+	HDF5Filter::DateTimeMode dateTimeMode() const;
 
 private:
 	Ui::HDF5OptionsWidget ui;

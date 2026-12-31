@@ -16,6 +16,8 @@
 
 #include <KLocalizedString>
 
+#include <QTemporaryFile>
+
 #include <gsl/gsl_randist.h>
 #include <gsl/gsl_rng.h>
 extern "C" {
@@ -263,6 +265,152 @@ void HDF5FilterTest::testImportVLENPortion() {
 	QCOMPARE(spreadsheet.column(0)->valueAt(1), 2);
 	QCOMPARE(spreadsheet.column(0)->valueAt(2), 3);
 	QCOMPARE(spreadsheet.column(0)->valueAt(3), 5);
+}
+
+void HDF5FilterTest::testImportUnixTimestamp() {
+	// Create a temporary HDF5 file with Unix timestamps
+	QTemporaryFile file;
+	QVERIFY(file.open());
+	file.close();
+	QString fileName = file.fileName() + QStringLiteral(".h5");
+
+	// Known Unix timestamps and their expected DateTimes (UTC)
+	// 0 = 1970-01-01 00:00:00
+	// 1609459200 = 2021-01-01 00:00:00
+	// 1735689600 = 2025-01-01 00:00:00
+	qint64 timestamps[] = {0, 1609459200, 1735689600};
+	const int count = 3;
+
+	// Create HDF5 file with int64 dataset
+	hid_t fileId = H5Fcreate(qPrintable(fileName), H5F_ACC_TRUNC, H5P_DEFAULT, H5P_DEFAULT);
+	QVERIFY(fileId >= 0);
+
+	hsize_t dims[1] = {count};
+	hid_t dataspaceId = H5Screate_simple(1, dims, nullptr);
+	hid_t datasetId = H5Dcreate(fileId, "/timestamps", H5T_STD_I64LE, dataspaceId, H5P_DEFAULT, H5P_DEFAULT, H5P_DEFAULT);
+	herr_t status = H5Dwrite(datasetId, H5T_NATIVE_LLONG, H5S_ALL, H5S_ALL, H5P_DEFAULT, timestamps);
+	QVERIFY(status >= 0);
+
+	H5Dclose(datasetId);
+	H5Sclose(dataspaceId);
+	H5Fclose(fileId);
+
+	// Import with Unix timestamp mode
+	Spreadsheet spreadsheet(QStringLiteral("test"), false);
+	HDF5Filter filter;
+	filter.setCurrentDataSetName(QStringLiteral("/timestamps"));
+	filter.setDateTimeMode(HDF5Filter::DateTimeMode::UnixTimestamp);
+	filter.readDataFromFile(fileName, &spreadsheet, AbstractFileFilter::ImportMode::Replace);
+
+	QCOMPARE(spreadsheet.columnCount(), 1);
+	QCOMPARE(spreadsheet.rowCount(), count);
+	QCOMPARE(spreadsheet.column(0)->columnMode(), AbstractColumn::ColumnMode::DateTime);
+
+	// Verify converted values
+	QCOMPARE(spreadsheet.column(0)->dateTimeAt(0), QDateTime::fromSecsSinceEpoch(0, Qt::UTC));
+	QCOMPARE(spreadsheet.column(0)->dateTimeAt(1), QDateTime::fromSecsSinceEpoch(1609459200, Qt::UTC));
+	QCOMPARE(spreadsheet.column(0)->dateTimeAt(2), QDateTime::fromSecsSinceEpoch(1735689600, Qt::UTC));
+
+	QFile::remove(fileName);
+}
+
+void HDF5FilterTest::testImportWindowsTimestamp() {
+	// Create a temporary HDF5 file with Windows timestamps
+	QTemporaryFile file;
+	QVERIFY(file.open());
+	file.close();
+	QString fileName = file.fileName() + QStringLiteral(".h5");
+
+	// Windows timestamps: 100-nanosecond intervals since January 1, 1601
+	// Conversion: unixTimestamp = (windowsTimestamp / 10000000) - 11644473600
+	// For Unix epoch (1970-01-01 00:00:00): windowsTimestamp = 116444736000000000
+	// For 2021-01-01 00:00:00: windowsTimestamp = 132537216000000000
+	qint64 timestamps[] = {116444736000000000LL, 132537216000000000LL};
+	const int count = 2;
+
+	// Create HDF5 file
+	hid_t fileId = H5Fcreate(qPrintable(fileName), H5F_ACC_TRUNC, H5P_DEFAULT, H5P_DEFAULT);
+	QVERIFY(fileId >= 0);
+
+	hsize_t dims[1] = {count};
+	hid_t dataspaceId = H5Screate_simple(1, dims, nullptr);
+	hid_t datasetId = H5Dcreate(fileId, "/timestamps", H5T_STD_I64LE, dataspaceId, H5P_DEFAULT, H5P_DEFAULT, H5P_DEFAULT);
+	herr_t status = H5Dwrite(datasetId, H5T_NATIVE_LLONG, H5S_ALL, H5S_ALL, H5P_DEFAULT, timestamps);
+	QVERIFY(status >= 0);
+
+	H5Dclose(datasetId);
+	H5Sclose(dataspaceId);
+	H5Fclose(fileId);
+
+	// Import with Windows timestamp mode
+	Spreadsheet spreadsheet(QStringLiteral("test"), false);
+	HDF5Filter filter;
+	filter.setCurrentDataSetName(QStringLiteral("/timestamps"));
+	filter.setDateTimeMode(HDF5Filter::DateTimeMode::WindowsTimestamp);
+	filter.readDataFromFile(fileName, &spreadsheet, AbstractFileFilter::ImportMode::Replace);
+
+	QCOMPARE(spreadsheet.columnCount(), 1);
+	QCOMPARE(spreadsheet.rowCount(), count);
+	QCOMPARE(spreadsheet.column(0)->columnMode(), AbstractColumn::ColumnMode::DateTime);
+
+	// Verify converted values
+	QCOMPARE(spreadsheet.column(0)->dateTimeAt(0), QDateTime::fromSecsSinceEpoch(0, Qt::UTC));
+	QCOMPARE(spreadsheet.column(0)->dateTimeAt(1), QDateTime::fromSecsSinceEpoch(1609459200, Qt::UTC));
+
+	QFile::remove(fileName);
+}
+
+void HDF5FilterTest::testImportUnixTimestamp2D() {
+	// Test 2D data with Unix timestamps
+	QTemporaryFile file;
+	QVERIFY(file.open());
+	file.close();
+	QString fileName = file.fileName() + QStringLiteral(".h5");
+
+	// 3 rows x 2 columns of timestamps
+	qint64 timestamps[] = {
+		0, 1609459200, // row 1
+		1735689600, 1767225600, // row 2
+		1798761600, 1830297600 // row 3
+	};
+	const int rows = 3;
+	const int cols = 2;
+
+	// Create HDF5 file
+	hid_t fileId = H5Fcreate(qPrintable(fileName), H5F_ACC_TRUNC, H5P_DEFAULT, H5P_DEFAULT);
+	QVERIFY(fileId >= 0);
+
+	hsize_t dims[2] = {rows, cols};
+	hid_t dataspaceId = H5Screate_simple(2, dims, nullptr);
+	hid_t datasetId = H5Dcreate(fileId, "/timestamps2d", H5T_STD_I64LE, dataspaceId, H5P_DEFAULT, H5P_DEFAULT, H5P_DEFAULT);
+	herr_t status = H5Dwrite(datasetId, H5T_NATIVE_LLONG, H5S_ALL, H5S_ALL, H5P_DEFAULT, timestamps);
+	QVERIFY(status >= 0);
+
+	H5Dclose(datasetId);
+	H5Sclose(dataspaceId);
+	H5Fclose(fileId);
+
+	// Import with Unix timestamp mode
+	Spreadsheet spreadsheet(QStringLiteral("test"), false);
+	HDF5Filter filter;
+	filter.setCurrentDataSetName(QStringLiteral("/timestamps2d"));
+	filter.setDateTimeMode(HDF5Filter::DateTimeMode::UnixTimestamp);
+	filter.readDataFromFile(fileName, &spreadsheet, AbstractFileFilter::ImportMode::Replace);
+
+	QCOMPARE(spreadsheet.columnCount(), cols);
+	QCOMPARE(spreadsheet.rowCount(), rows);
+	for (int i = 0; i < cols; i++)
+		QCOMPARE(spreadsheet.column(i)->columnMode(), AbstractColumn::ColumnMode::DateTime);
+
+	// Verify values (column-major: data[i*cols + j] -> column j, row i)
+	QCOMPARE(spreadsheet.column(0)->dateTimeAt(0), QDateTime::fromSecsSinceEpoch(0, Qt::UTC));
+	QCOMPARE(spreadsheet.column(1)->dateTimeAt(0), QDateTime::fromSecsSinceEpoch(1609459200, Qt::UTC));
+	QCOMPARE(spreadsheet.column(0)->dateTimeAt(1), QDateTime::fromSecsSinceEpoch(1735689600, Qt::UTC));
+	QCOMPARE(spreadsheet.column(1)->dateTimeAt(1), QDateTime::fromSecsSinceEpoch(1767225600, Qt::UTC));
+	QCOMPARE(spreadsheet.column(0)->dateTimeAt(2), QDateTime::fromSecsSinceEpoch(1798761600, Qt::UTC));
+	QCOMPARE(spreadsheet.column(1)->dateTimeAt(2), QDateTime::fromSecsSinceEpoch(1830297600, Qt::UTC));
+
+	QFile::remove(fileName);
 }
 
 // BENCHMARKS

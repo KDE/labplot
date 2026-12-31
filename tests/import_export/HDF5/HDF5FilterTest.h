@@ -23,6 +23,10 @@ private Q_SLOTS:
 	void testImportVLEN();
 	void testImportVLENPortion();
 
+	void testImportUnixTimestamp();
+	void testImportWindowsTimestamp();
+	void testImportUnixTimestamp2D();
+
 	void benchDoubleImport_data();
 	// this is called multiple times (warm-up of BENCHMARK)
 	// see https://stackoverflow.com/questions/36916962/qtest-executes-test-case-twic

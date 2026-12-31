@@ -41,6 +41,7 @@ public:
 	int endRow{-1};
 	int startColumn{1};
 	int endColumn{-1};
+	HDF5Filter::DateTimeMode dateTimeMode{HDF5Filter::DateTimeMode::Auto};
 
 private:
 #ifdef HAVE_HDF5

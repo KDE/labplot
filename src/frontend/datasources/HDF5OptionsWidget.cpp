@@ -36,8 +36,14 @@ HDF5OptionsWidget::HDF5OptionsWidget(QWidget* parent, ImportFileWidget* fileWidg
 
 	ui.bRefreshPreview->setIcon(QIcon::fromTheme(QStringLiteral("view-refresh")));
 
+	// Populate datetime mode combobox
+	ui.cbDateTimeMode->addItem(i18n("Integer"), static_cast<int>(HDF5Filter::DateTimeMode::Auto));
+	ui.cbDateTimeMode->addItem(i18n("Unix Timestamp"), static_cast<int>(HDF5Filter::DateTimeMode::UnixTimestamp));
+	ui.cbDateTimeMode->addItem(i18n("Windows Timestamp"), static_cast<int>(HDF5Filter::DateTimeMode::WindowsTimestamp));
+
 	connect(ui.twContent, &QTreeWidget::itemSelectionChanged, this, &HDF5OptionsWidget::hdf5TreeWidgetSelectionChanged);
 	connect(ui.bRefreshPreview, &QPushButton::clicked, fileWidget, &ImportFileWidget::refreshPreview);
+	connect(ui.cbDateTimeMode, QOverload<int>::of(&QComboBox::currentIndexChanged), fileWidget, &ImportFileWidget::refreshPreview);
 }
 
 void HDF5OptionsWidget::clear() {
@@ -100,4 +106,8 @@ const QStringList HDF5OptionsWidget::selectedNames() const {
 	QDEBUG(Q_FUNC_INFO << ", selected names =" << names);
 
 	return names;
+}
+
+HDF5Filter::DateTimeMode HDF5OptionsWidget::dateTimeMode() const {
+	return static_cast<HDF5Filter::DateTimeMode>(ui.cbDateTimeMode->currentData().toInt());
 }

@@ -913,6 +913,7 @@ AbstractFileFilter* ImportFileWidget::currentFileFilter() const {
 		filter->setEndRow(ui.sbEndRow->value());
 		filter->setStartColumn(ui.sbStartColumn->value());
 		filter->setEndColumn(ui.sbEndColumn->value());
+		filter->setDateTimeMode(m_hdf5OptionsWidget->dateTimeMode());
 		DEBUG(Q_FUNC_INFO << ", OK");
 
 		break;
