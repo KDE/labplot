@@ -680,9 +680,12 @@ std::string String(char*& buffer, char* const bufEnd) {
 std::string readObject(char*& buf, char* const buf0, char* const bufEnd, std::map<size_t, std::string>& tags) {
 	// root/io/io/src/TBufferFile.cxx -> ReadObjectAny
 	std::string clname;
-	unsigned int tag = read<unsigned int>(buf);
+	unsigned int tag;
+	if (!readSafe(buf, bufEnd, tag))
+		return {};
 	if (tag & 0x40000000) {
-		tag = read<unsigned int>(buf);
+		if (!readSafe(buf, bufEnd, tag))
+			return {};
 		if (tag == 0xFFFFFFFF) {
 			// NUL-terminated class name — find NUL within buffer bounds
 			char* end = buf;

@@ -22,6 +22,7 @@ private Q_SLOTS:
 	// tests with malformed ROOT files
 	void testMalformedStringLength();
 	void testMalformedClassNameNoNul();
+	void testMalformedReadObjectTag();
 
 	/*	TODO:
 	 *	void benchDoubleImport_data();

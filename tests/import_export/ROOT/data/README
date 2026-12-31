@@ -26,6 +26,10 @@ heap-buffer-overflow vulnerabilities in ROOTFilter's parser (fixed in 2.13):
   and no NUL terminator. Without bounds checking, strlen() reads past
   the heap buffer looking for the class name terminator.
 
-Both files should be handled gracefully (return empty data) without crashes
-in asan-enabled builds. The gen_root.py and gen_root2.py scripts document
-the exact byte layout.
+- poc_oob3.root (127 bytes)
+  Triggers readObject() with truncated tag data. The file ends mid-way
+  through a read<unsigned int>() call for the object tag. Without bounds
+  checking via readSafe(), this reads past the heap buffer.
+
+All files should be handled gracefully (return empty data) without crashes
+in asan-enabled builds. The gen_root*.py scripts document the byte layouts.

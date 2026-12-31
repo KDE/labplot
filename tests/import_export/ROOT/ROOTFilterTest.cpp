@@ -142,6 +142,27 @@ void ROOTFilterTest::testMalformedClassNameNoNul() {
 	QVERIFY(trees.content.isEmpty());
 }
 
+/*!
+ * Malformed ROOT file with truncated readObject tag.
+ * File: poc_oob3.root (127 bytes)
+ * Bug: readObject() calls read<unsigned int>(buf) but data ends there.
+ * Without bounds checking, reads past heap buffer.
+ * Expected: should return empty data without crashing with asan-enabled builds.
+ */
+void ROOTFilterTest::testMalformedReadObjectTag() {
+	const QString& fileName = QFINDTESTDATA(QLatin1String("data/poc_oob3.root"));
+	QVERIFY(!fileName.isEmpty());
+
+	// This should not crash
+	ROOTFilter filter;
+	auto histograms = filter.listHistograms(fileName);
+	auto trees = filter.listTrees(fileName);
+
+	// Malformed file returns empty results
+	QVERIFY(histograms.content.isEmpty());
+	QVERIFY(trees.content.isEmpty());
+}
+
 // BENCHMARKS
 
 /*
