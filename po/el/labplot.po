@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-30 01:00+0000\n"
+"POT-Creation-Date: 2026-12-31 00:55+0000\n"
 "PO-Revision-Date: 2017-04-20 14:04+0200\n"
 "Last-Translator: Stelios <sstavra@gmail.com>\n"
 "Language-Team: Greek <kde-i18n-el@kde.org>\n"
@@ -1005,7 +1005,7 @@ msgstr ""
 #: src/backend/worksheet/plots/cartesian/QQPlot.cpp:150
 #: src/backend/worksheet/plots/cartesian/RunChart.cpp:142
 #: src/backend/worksheet/WorksheetElement.cpp:158
-#: src/backend/worksheet/WorksheetElement.cpp:796
+#: src/backend/worksheet/WorksheetElement.cpp:820
 #: src/backend/worksheet/WorksheetElementContainer.cpp:68
 #: src/backend/worksheet/WorksheetElementContainer.cpp:86
 #, kde-format
@@ -1030,7 +1030,7 @@ msgid "%1: upload new image"
 msgstr ""
 
 #: src/backend/datapicker/DatapickerImage.cpp:379
-#: src/backend/worksheet/WorksheetElement.cpp:846
+#: src/backend/worksheet/WorksheetElement.cpp:870
 #, kde-format
 msgid "%1: set rotation angle"
 msgstr ""
@@ -1063,7 +1063,7 @@ msgstr ""
 
 #: src/backend/datapicker/DatapickerPoint.cpp:218
 #: src/backend/worksheet/InfoElement.cpp:838
-#: src/backend/worksheet/WorksheetElement.cpp:757
+#: src/backend/worksheet/WorksheetElement.cpp:781
 #, kde-format
 msgid "%1: set position"
 msgstr ""
@@ -10820,7 +10820,7 @@ msgid "%1: border type changed"
 msgstr "%1: αλλαγή τύπου στήλης"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1905
-#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:237
+#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:245
 #, kde-format
 msgid "%1: set border corner radius"
 msgstr ""
@@ -11042,76 +11042,76 @@ msgstr "%1: ορισμός τίτλου γραφικής παράστασης"
 msgid "%1: wheel zoom"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:201
+#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:209
 #, kde-format
 msgid "%1: set font"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:208
+#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:216
 #, fuzzy, kde-format
 #| msgid "%1: set formula"
 msgid "%1: use plot's color"
 msgstr "%1: ορισμός τύπου"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:215
+#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:223
 #: src/backend/worksheet/TextLabel.cpp:408
 #, kde-format
 msgid "%1: set font color"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:222
+#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:230
 #, kde-format
 msgid "%1: change column order"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:229
+#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:237
 #, kde-format
 msgid "%1: change line+symbol width"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:245
+#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:253
 #: src/backend/worksheet/Worksheet.cpp:764
 #: src/backend/worksheet/Worksheet.cpp:765
 #, kde-format
 msgid "%1: set layout top margin"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:252
+#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:260
 #: src/backend/worksheet/Worksheet.cpp:774
 #: src/backend/worksheet/Worksheet.cpp:775
 #, kde-format
 msgid "%1: set layout bottom margin"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:259
+#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:267
 #: src/backend/worksheet/Worksheet.cpp:784
 #: src/backend/worksheet/Worksheet.cpp:785
 #, kde-format
 msgid "%1: set layout left margin"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:266
+#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:274
 #: src/backend/worksheet/Worksheet.cpp:794
 #: src/backend/worksheet/Worksheet.cpp:795
 #, kde-format
 msgid "%1: set layout right margin"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:273
+#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:281
 #: src/backend/worksheet/Worksheet.cpp:804
 #: src/backend/worksheet/Worksheet.cpp:805
 #, kde-format
 msgid "%1: set layout vertical spacing"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:280
+#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:288
 #: src/backend/worksheet/Worksheet.cpp:814
 #: src/backend/worksheet/Worksheet.cpp:815
 #, kde-format
 msgid "%1: set layout horizontal spacing"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:287
+#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:295
 #: src/backend/worksheet/Worksheet.cpp:834
 #: src/backend/worksheet/Worksheet.cpp:835
 #, kde-format
@@ -11551,354 +11551,354 @@ msgstr "Προτιμήσεις"
 msgid "%1: set center metric"
 msgstr "%1: ορισμός τύπου"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:152
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:151
 #, kde-format
 msgid "%1: set symbol style"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:159
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:158
 #, kde-format
 msgid "%1: set symbol size"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:166
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:165
 #, fuzzy, kde-format
 #| msgid "%1: set formula"
 msgid "%1: set symbol color"
 msgstr "%1: ορισμός τύπου"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:173
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:172
 #, kde-format
 msgid "%1: rotate symbols"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:180
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:179
 #, kde-format
 msgid "%1: set symbol filling"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:187
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:186
 #, kde-format
 msgid "%1: set symbol outline style"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:194
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:193
 #, kde-format
 msgid "%1: set symbols opacity"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:201
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:200
 #, fuzzy, kde-format
 #| msgid "%1: set formula"
 msgid "%1: set symbol clipping"
 msgstr "%1: ορισμός τύπου"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:305
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:304
 #, kde-format
 msgid "none"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:307
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:306
 #, kde-format
 msgid "circle"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:309
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:308
 #, kde-format
 msgid "square"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:311
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:310
 #, kde-format
 msgid "equilateral triangle"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:313
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:312
 #, kde-format
 msgid "right triangle"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:315
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:314
 #, kde-format
 msgid "bar"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:317
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:316
 #, kde-format
 msgid "peaked bar"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:319
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:318
 #, kde-format
 msgid "skewed bar"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:321
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:320
 #, kde-format
 msgid "diamond"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:323
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:322
 #, kde-format
 msgid "lozenge"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:325
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:324
 #, kde-format
 msgid "tie"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:327
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:326
 #, kde-format
 msgid "tiny tie"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:329
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:328
 #, kde-format
 msgid "plus"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:331
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:330
 #, kde-format
 msgid "boomerang"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:333
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:332
 #, kde-format
 msgid "small boomerang"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:335
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:334
 #, kde-format
 msgid "star4"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:337
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:336
 #, kde-format
 msgid "star5"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:339
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:338
 #, kde-format
 msgid "line"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:341
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:340
 #, kde-format
 msgid "cross"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:343
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:342
 #, kde-format
 msgid "heart"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:345
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:344
 #, kde-format
 msgid "lightning"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:347
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:346
 #, kde-format
 msgid "character 'X'"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:349
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:348
 #, kde-format
 msgid "asterisk"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:351
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:350
 #, fuzzy, kde-format
 #| msgid "Parameter"
 msgid "tri"
 msgstr "Παράμετρος"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:353
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:352
 #, kde-format
 msgid "x plus"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:355
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:354
 #, kde-format
 msgid "tall plus"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:357
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:356
 #, kde-format
 msgid "latin cross"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:359
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:358
 #, fuzzy, kde-format
 #| msgid "x-error:"
 msgid "dot plus"
 msgstr "x-error"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:361
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:360
 #, kde-format
 msgid "hash"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:363
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:362
 #, kde-format
 msgid "square x"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:365
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:364
 #, kde-format
 msgid "square plus"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:367
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:366
 #, kde-format
 msgid "half square"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:369
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:368
 #, kde-format
 msgid "square dot"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:371
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:370
 #, kde-format
 msgid "diag square"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:373
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:372
 #, kde-format
 msgid "square triangle"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:375
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:374
 #, kde-format
 msgid "circle half"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:377
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:376
 #, kde-format
 msgid "circle dot"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:379
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:378
 #, kde-format
 msgid "circle x"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:381
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:380
 #, kde-format
 msgid "circle tri"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:383
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:382
 #, kde-format
 msgid "peace"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:385
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:384
 #, kde-format
 msgid "triangle dot"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:387
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:386
 #, kde-format
 msgid "triangle line"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:389
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:388
 #, kde-format
 msgid "half triangle"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:391
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:390
 #, kde-format
 msgid "flower"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:393
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:392
 #, kde-format
 msgid "flower2"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:395
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:394
 #, kde-format
 msgid "flower3"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:397
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:396
 #, kde-format
 msgid "flower5"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:399
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:398
 #, kde-format
 msgid "flower6"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:401
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:400
 #, kde-format
 msgid "star"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:403
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:402
 #, kde-format
 msgid "star3"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:405
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:404
 #, kde-format
 msgid "star6"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:407
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:406
 #, fuzzy, kde-format
 #| msgid "Differentiation:"
 msgid "pentagon"
 msgstr "Διαφορισμός:"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:409
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:408
 #, kde-format
 msgid "hexagon"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:411
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:410
 #, fuzzy, kde-format
 #| msgid "Connection:"
 msgid "latin"
 msgstr "Σύνδεση:"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:413
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:412
 #, kde-format
 msgid "david"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:415
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:414
 #, kde-format
 msgid "home"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:417
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:416
 #, fuzzy, kde-format
 #| msgid "Min"
 msgid "pin"
 msgstr "Ελάχιστο"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:419
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:418
 #, kde-format
 msgid "female"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:421
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:420
 #, kde-format
 msgid "male"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:423
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:422
 #, kde-format
 msgid "spade"
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:425
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:424
 #, kde-format
 msgid "club"
 msgstr ""
@@ -12671,23 +12671,23 @@ msgstr ""
 msgid "Move in &front of"
 msgstr ""
 
-#: src/backend/worksheet/WorksheetElement.cpp:769
+#: src/backend/worksheet/WorksheetElement.cpp:793
 #, kde-format
 msgid "%1: set horizontal alignment"
 msgstr ""
 
-#: src/backend/worksheet/WorksheetElement.cpp:781
+#: src/backend/worksheet/WorksheetElement.cpp:805
 #, kde-format
 msgid "%1: set vertical alignment"
 msgstr ""
 
-#: src/backend/worksheet/WorksheetElement.cpp:796
+#: src/backend/worksheet/WorksheetElement.cpp:820
 #, fuzzy, kde-format
 #| msgid "%1: set plot designation"
 msgid "%1: use logical coordinates"
 msgstr "%1: ορισμός τίτλου γραφικής παράστασης"
 
-#: src/backend/worksheet/WorksheetElement.cpp:806
+#: src/backend/worksheet/WorksheetElement.cpp:830
 #, fuzzy, kde-format
 #| msgid "%1: set plot designation"
 msgid "%1: set logical position"

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: labplot\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-30 01:00+0000\n"
+"POT-Creation-Date: 2026-12-31 00:55+0000\n"
 "PO-Revision-Date: 2024-12-29 23:07+0530\n"
 "Last-Translator: kali <shreekantkalwar@gmail.com>\n"
 "Language-Team: Sanskrit <kde-i18n-doc@kde.org>\n"
@@ -970,7 +970,7 @@ msgstr "%1: दृश्यमानं सेट् कुर्वन्तु
 #: src/backend/worksheet/plots/cartesian/QQPlot.cpp:150
 #: src/backend/worksheet/plots/cartesian/RunChart.cpp:142
 #: src/backend/worksheet/WorksheetElement.cpp:158
-#: src/backend/worksheet/WorksheetElement.cpp:796
+#: src/backend/worksheet/WorksheetElement.cpp:820
 #: src/backend/worksheet/WorksheetElementContainer.cpp:68
 #: src/backend/worksheet/WorksheetElementContainer.cpp:86
 #, kde-format
@@ -995,7 +995,7 @@ msgid "%1: upload new image"
 msgstr "%1: नूतनं चित्रं अपलोड् कुर्वन्तु"
 
 #: src/backend/datapicker/DatapickerImage.cpp:379
-#: src/backend/worksheet/WorksheetElement.cpp:846
+#: src/backend/worksheet/WorksheetElement.cpp:870
 #, kde-format
 msgid "%1: set rotation angle"
 msgstr "%1: परिभ्रमणकोणं सेट् कुर्वन्तु"
@@ -1028,7 +1028,7 @@ msgstr "चित्रदत्तांशं पठितुं असफल�
 
 #: src/backend/datapicker/DatapickerPoint.cpp:218
 #: src/backend/worksheet/InfoElement.cpp:838
-#: src/backend/worksheet/WorksheetElement.cpp:757
+#: src/backend/worksheet/WorksheetElement.cpp:781
 #, kde-format
 msgid "%1: set position"
 msgstr "%1: स्थितिं सेट् कुर्वन्तु"
@@ -10549,7 +10549,7 @@ msgid "%1: border type changed"
 msgstr "%1: सीमाप्रकारः परिवर्तितः"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:1905
-#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:237
+#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:245
 #, kde-format
 msgid "%1: set border corner radius"
 msgstr "%1: सीमाकोणत्रिज्या सेट् कुर्वन्तु"
@@ -10762,75 +10762,75 @@ msgstr "%1: सेट् फंक्शन्"
 msgid "%1: wheel zoom"
 msgstr "%1: लेबलवर्णं सेट् कुर्वन्तु"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:201
+#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:209
 #, kde-format
 msgid "%1: set font"
 msgstr "%1: फ़ॉन्ट् सेट् कुर्वन्तु"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:208
+#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:216
 #, kde-format
 msgid "%1: use plot's color"
 msgstr "%1: प्लॉट् इत्यस्य वर्णस्य उपयोगं कुर्वन्तु"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:215
+#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:223
 #: src/backend/worksheet/TextLabel.cpp:408
 #, kde-format
 msgid "%1: set font color"
 msgstr "%1: फ़ॉन्ट् वर्णं सेट् कुर्वन्तु"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:222
+#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:230
 #, kde-format
 msgid "%1: change column order"
 msgstr "%1: स्तम्भक्रमं परिवर्तयन्तु"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:229
+#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:237
 #, kde-format
 msgid "%1: change line+symbol width"
 msgstr "%1: रेखा+चिह्नविस्तारं परिवर्तयतु"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:245
+#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:253
 #: src/backend/worksheet/Worksheet.cpp:764
 #: src/backend/worksheet/Worksheet.cpp:765
 #, kde-format
 msgid "%1: set layout top margin"
 msgstr "%1: विन्यासस्य शीर्षमार्जिनं सेट् कुर्वन्तु"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:252
+#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:260
 #: src/backend/worksheet/Worksheet.cpp:774
 #: src/backend/worksheet/Worksheet.cpp:775
 #, kde-format
 msgid "%1: set layout bottom margin"
 msgstr "%1: विन्यासस्य अधः मार्जिनं सेट् कुर्वन्तु"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:259
+#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:267
 #: src/backend/worksheet/Worksheet.cpp:784
 #: src/backend/worksheet/Worksheet.cpp:785
 #, kde-format
 msgid "%1: set layout left margin"
 msgstr "%1: विन्यासं वाममार्जिनं सेट् कुर्वन्तु"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:266
+#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:274
 #: src/backend/worksheet/Worksheet.cpp:794
 #: src/backend/worksheet/Worksheet.cpp:795
 #, kde-format
 msgid "%1: set layout right margin"
 msgstr "%1: विन्यासः दक्षिणमार्जिनं सेट् कुर्वन्तु"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:273
+#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:281
 #: src/backend/worksheet/Worksheet.cpp:804
 #: src/backend/worksheet/Worksheet.cpp:805
 #, kde-format
 msgid "%1: set layout vertical spacing"
 msgstr "%1: विन्यासस्य ऊर्ध्वाधरान्तरं सेट् कुर्वन्तु"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:280
+#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:288
 #: src/backend/worksheet/Worksheet.cpp:814
 #: src/backend/worksheet/Worksheet.cpp:815
 #, kde-format
 msgid "%1: set layout horizontal spacing"
 msgstr "%1: विन्यासस्य क्षैतिजं अन्तरं सेट् कुर्वन्तु"
 
-#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:287
+#: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:295
 #: src/backend/worksheet/Worksheet.cpp:834
 #: src/backend/worksheet/Worksheet.cpp:835
 #, kde-format
@@ -11233,348 +11233,348 @@ msgstr "सन्दर्भ श्रेणी"
 msgid "%1: set center metric"
 msgstr "%1: केन्द्रमेट्रिकं सेट् कुर्वन्तु"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:152
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:151
 #, kde-format
 msgid "%1: set symbol style"
 msgstr "%1: चिह्नशैलीं सेट् कुर्वन्तु"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:159
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:158
 #, kde-format
 msgid "%1: set symbol size"
 msgstr "%1: चिह्नस्य आकारं सेट् कुर्वन्तु"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:166
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:165
 #, kde-format
 msgid "%1: set symbol color"
 msgstr "%1: चिह्नवर्णं सेट् कुर्वन्तु"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:173
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:172
 #, kde-format
 msgid "%1: rotate symbols"
 msgstr "%1: चिह्नानि परिभ्रमन्तु"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:180
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:179
 #, kde-format
 msgid "%1: set symbol filling"
 msgstr "%1: चिह्नपूरणं सेट् कुर्वन्तु"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:187
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:186
 #, kde-format
 msgid "%1: set symbol outline style"
 msgstr "%1: चिह्नरूपरेखाशैलीं सेट् कुर्वन्तु"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:194
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:193
 #, kde-format
 msgid "%1: set symbols opacity"
 msgstr "%1: चिह्नानि अस्पष्टतां सेट् कुर्वन्तु"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:201
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:200
 #, fuzzy, kde-format
 #| msgid "%1: set symbol filling"
 msgid "%1: set symbol clipping"
 msgstr "%1: चिह्नपूरणं सेट् कुर्वन्तु"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:305
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:304
 #, kde-format
 msgid "none"
 msgstr "न कश्चित्"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:307
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:306
 #, kde-format
 msgid "circle"
 msgstr "वृत्त"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:309
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:308
 #, kde-format
 msgid "square"
 msgstr "चतुरश्रः"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:311
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:310
 #, kde-format
 msgid "equilateral triangle"
 msgstr "समबाहु त्रिकोण"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:313
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:312
 #, kde-format
 msgid "right triangle"
 msgstr "समं त्रिकोणम्"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:315
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:314
 #, kde-format
 msgid "bar"
 msgstr "प्रच्छेद"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:317
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:316
 #, kde-format
 msgid "peaked bar"
 msgstr "शिखरयुक्तः बारः"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:319
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:318
 #, kde-format
 msgid "skewed bar"
 msgstr "तिर्यक् शला"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:321
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:320
 #, kde-format
 msgid "diamond"
 msgstr "हीरकम्"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:323
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:322
 #, kde-format
 msgid "lozenge"
 msgstr "लोजेन्गे"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:325
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:324
 #, kde-format
 msgid "tie"
 msgstr "बन्ध"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:327
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:326
 #, kde-format
 msgid "tiny tie"
 msgstr "लघु"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:329
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:328
 #, kde-format
 msgid "plus"
 msgstr "प्लस्"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:331
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:330
 #, kde-format
 msgid "boomerang"
 msgstr "बूमरेङ्ग"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:333
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:332
 #, kde-format
 msgid "small boomerang"
 msgstr "लघु बूमरेङ्ग"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:335
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:334
 #, kde-format
 msgid "star4"
 msgstr "तारा4"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:337
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:336
 #, kde-format
 msgid "star5"
 msgstr "तारा5"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:339
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:338
 #, kde-format
 msgid "line"
 msgstr "पंक्ति"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:341
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:340
 #, kde-format
 msgid "cross"
 msgstr "अनुप्रस्थ"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:343
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:342
 #, kde-format
 msgid "heart"
 msgstr "हृदयम्‌"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:345
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:344
 #, kde-format
 msgid "lightning"
 msgstr "गाज"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:347
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:346
 #, kde-format
 msgid "character 'X'"
 msgstr "वर्ण 'X'."
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:349
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:348
 #, kde-format
 msgid "asterisk"
 msgstr "ताराचिह्नम्"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:351
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:350
 #, kde-format
 msgid "tri"
 msgstr "त्रयः"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:353
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:352
 #, kde-format
 msgid "x plus"
 msgstr "x अधिकम्"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:355
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:354
 #, kde-format
 msgid "tall plus"
 msgstr "लम्बः प्लस्"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:357
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:356
 #, kde-format
 msgid "latin cross"
 msgstr "लैटिन क्रॉस"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:359
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:358
 #, kde-format
 msgid "dot plus"
 msgstr "दहेजम् अधिकम्"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:361
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:360
 #, kde-format
 msgid "hash"
 msgstr "हश"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:363
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:362
 #, kde-format
 msgid "square x"
 msgstr "वर्ग x"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:365
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:364
 #, kde-format
 msgid "square plus"
 msgstr "वर्ग प्लस्"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:367
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:366
 #, kde-format
 msgid "half square"
 msgstr "अर्धचतुष्कोणः"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:369
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:368
 #, kde-format
 msgid "square dot"
 msgstr "वर्गबिन्दुः"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:371
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:370
 #, kde-format
 msgid "diag square"
 msgstr "डायग् वर्गः"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:373
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:372
 #, kde-format
 msgid "square triangle"
 msgstr "वर्गत्रिकोणः"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:375
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:374
 #, kde-format
 msgid "circle half"
 msgstr "वृत्तार्ध"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:377
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:376
 #, kde-format
 msgid "circle dot"
 msgstr "वृत्तबिन्दुः"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:379
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:378
 #, kde-format
 msgid "circle x"
 msgstr "वृत्त x"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:381
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:380
 #, kde-format
 msgid "circle tri"
 msgstr "वृत्त त्रि"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:383
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:382
 #, kde-format
 msgid "peace"
 msgstr "शान्तिः"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:385
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:384
 #, kde-format
 msgid "triangle dot"
 msgstr "त्रिकोण बिन्दु"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:387
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:386
 #, kde-format
 msgid "triangle line"
 msgstr "त्रिकोणरेखा"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:389
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:388
 #, kde-format
 msgid "half triangle"
 msgstr "अर्धत्रिकोणम्"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:391
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:390
 #, kde-format
 msgid "flower"
 msgstr "पुष्पं"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:393
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:392
 #, kde-format
 msgid "flower2"
 msgstr "पुष्प2"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:395
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:394
 #, kde-format
 msgid "flower3"
 msgstr "पुष्पम्३"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:397
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:396
 #, kde-format
 msgid "flower5"
 msgstr "पुष्पम्५"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:399
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:398
 #, kde-format
 msgid "flower6"
 msgstr "पुष्पम्६"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:401
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:400
 #, kde-format
 msgid "star"
 msgstr "नक्षत्र"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:403
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:402
 #, kde-format
 msgid "star3"
 msgstr "तारा3"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:405
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:404
 #, kde-format
 msgid "star6"
 msgstr "तारा6"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:407
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:406
 #, kde-format
 msgid "pentagon"
 msgstr "पञ्चकोणः"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:409
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:408
 #, kde-format
 msgid "hexagon"
 msgstr "षट्कोणः"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:411
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:410
 #, kde-format
 msgid "latin"
 msgstr "लैटिनभाषा"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:413
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:412
 #, kde-format
 msgid "david"
 msgstr "डेविड्"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:415
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:414
 #, kde-format
 msgid "home"
 msgstr "गृहम्‌"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:417
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:416
 #, kde-format
 msgid "pin"
 msgstr "आतप"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:419
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:418
 #, kde-format
 msgid "female"
 msgstr "महिला"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:421
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:420
 #, kde-format
 msgid "male"
 msgstr "पुरुषः"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:423
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:422
 #, kde-format
 msgid "spade"
 msgstr "फालकम्"
 
-#: src/backend/worksheet/plots/cartesian/Symbol.cpp:425
+#: src/backend/worksheet/plots/cartesian/Symbol.cpp:424
 #, kde-format
 msgid "club"
 msgstr "गदा"
@@ -12334,22 +12334,22 @@ msgstr "&पृष्ठतः गच्छतु"
 msgid "Move in &front of"
 msgstr "&अग्रे गच्छन्तु"
 
-#: src/backend/worksheet/WorksheetElement.cpp:769
+#: src/backend/worksheet/WorksheetElement.cpp:793
 #, kde-format
 msgid "%1: set horizontal alignment"
 msgstr "%1: क्षैतिजसंरेखणं सेट् कुर्वन्तु"
 
-#: src/backend/worksheet/WorksheetElement.cpp:781
+#: src/backend/worksheet/WorksheetElement.cpp:805
 #, kde-format
 msgid "%1: set vertical alignment"
 msgstr "%1: ऊर्ध्वाधरसंरेखणं सेट् कुर्वन्तु"
 
-#: src/backend/worksheet/WorksheetElement.cpp:796
+#: src/backend/worksheet/WorksheetElement.cpp:820
 #, kde-format
 msgid "%1: use logical coordinates"
 msgstr "%1: तार्किकनिर्देशाङ्कानां उपयोगं कुर्वन्तु"
 
-#: src/backend/worksheet/WorksheetElement.cpp:806
+#: src/backend/worksheet/WorksheetElement.cpp:830
 #, kde-format
 msgid "%1: set logical position"
 msgstr "%1: तार्किकस्थानं सेट् कुर्वन्तु"
