@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: labplot2\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-13 03:40+0000\n"
-"PO-Revision-Date: 2026-12-29 23:01+0300\n"
+"PO-Revision-Date: 2026-12-30 17:05+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -9702,12 +9702,12 @@ msgstr "%1: Etiket arka plan rengini ayarla"
 #: src/backend/worksheet/plots/cartesian/Axis.cpp:1036
 #, kde-format
 msgid "%1: set label prefix"
-msgstr "%1: Etiket önekini ayarla"
+msgstr "%1: Etiket ön ekini ayarla"
 
 #: src/backend/worksheet/plots/cartesian/Axis.cpp:1043
 #, kde-format
 msgid "%1: set label suffix"
-msgstr "%1: Etiket sonekini ayarla"
+msgstr "%1: Etiket son ekini ayarla"
 
 #: src/backend/worksheet/plots/cartesian/Axis.cpp:1050
 #, kde-format
@@ -11320,12 +11320,12 @@ msgstr "%1: Değerlerin tarih–saat biçimini ayarla"
 #: src/backend/worksheet/plots/cartesian/Value.cpp:184
 #, kde-format
 msgid "%1: set values prefix"
-msgstr "%1: Değerlerin önekini ayarla"
+msgstr "%1: Değerlerin ön ekini ayarla"
 
 #: src/backend/worksheet/plots/cartesian/Value.cpp:191
 #, kde-format
 msgid "%1: set values suffix"
-msgstr "%1: Değerlerin sonekini ayarla"
+msgstr "%1: Değerlerin son ekini ayarla"
 
 #: src/backend/worksheet/plots/cartesian/Value.cpp:198
 #, kde-format
@@ -23653,7 +23653,7 @@ msgstr "Yazıtipi:"
 #: src/frontend/ui/dockwidgets/valuewidget.ui:293
 #, kde-format
 msgid "Suffix:"
-msgstr "Sonek:"
+msgstr "Son ek:"
 
 #. i18n: ectx: property (text), widget (QLabel, lStackYOffset)
 #. i18n: ectx: property (text), widget (QLabel, lRugOffset)
@@ -23718,7 +23718,7 @@ msgstr " %"
 #: src/frontend/ui/dockwidgets/valuewidget.ui:276
 #, kde-format
 msgid "Prefix:"
-msgstr "Önek:"
+msgstr "Ön ek:"
 
 #. i18n: ectx: property (text), widget (QLabel, lFontColor)
 #. i18n: ectx: property (text), widget (QLabel, lLabelsColor)
