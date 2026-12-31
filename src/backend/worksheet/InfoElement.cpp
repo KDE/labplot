@@ -86,7 +86,8 @@ InfoElement::InfoElement(const QString& name, CartesianPlot* p, const XYCurve* c
 			}
 		} else {
 			d->positionLogical = 0;
-			custompoint->setPositionLogical(cSystem->mapSceneToLogical(QPointF(0, 0)));
+			if (cSystem)
+				custompoint->setPositionLogical(cSystem->mapSceneToLogical(QPointF(0, 0)));
 			DEBUG("Value not found")
 		}
 
@@ -971,6 +972,8 @@ void InfoElementPrivate::retransform() {
 		if (curve && curve->isVisible() && curve->name() == connectionLineCurveName) {
 			const auto& point = q->markerpoints.at(i).customPoint;
 			const auto* cSystem = q->plot()->coordinateSystem(point->coordinateSystemIndex());
+			if (!cSystem)
+				continue;
 			pointPos = cSystem->mapLogicalToScene(point->positionLogical(), insidePlot, AbstractCoordinateSystem::MappingFlag::SuppressPageClippingVisible);
 			validPos = true;
 			break;
@@ -1123,7 +1126,7 @@ void InfoElementPrivate::mouseMoveEvent(QGraphicsSceneMouseEvent* event) {
 	if (delta == QPointF(0, 0))
 		return;
 
-	if (!q->cSystem->isValid())
+	if (!q->cSystem || !q->cSystem->isValid())
 		return;
 	const auto eventLogicPos = q->cSystem->mapSceneToLogical(eventPos, AbstractCoordinateSystem::MappingFlag::SuppressPageClipping);
 	const auto delta_logic = eventLogicPos - q->cSystem->mapSceneToLogical(oldMousePos);

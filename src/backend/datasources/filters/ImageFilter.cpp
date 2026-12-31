@@ -136,13 +136,29 @@ void ImageFilterPrivate::readDataFromFile(const QString& fileName, AbstractDataS
 		actualCols = endColumn - startColumn + 1;
 		actualRows = endRow - startRow + 1;
 		break;
-	case ImageFilter::ImportFormat::XYZ:
+	case ImageFilter::ImportFormat::XYZ: {
 		actualCols = 3;
-		actualRows = (endColumn - startColumn + 1) * (endRow - startRow + 1);
+		int width = endColumn - startColumn + 1;
+		int height = endRow - startRow + 1;
+		// Check for overflow
+		if (width > INT_MAX / height) {
+			q->setLastError(i18n("Image dimensions too large."));
+			return;
+		}
+		actualRows = width * height;
 		break;
-	case ImageFilter::ImportFormat::XYRGB:
+	}
+	case ImageFilter::ImportFormat::XYRGB: {
 		actualCols = 5;
-		actualRows = (endColumn - startColumn + 1) * (endRow - startRow + 1);
+		int width = endColumn - startColumn + 1;
+		int height = endRow - startRow + 1;
+		// Check for overflow
+		if (width > INT_MAX / height) {
+			q->setLastError(i18n("Image dimensions too large."));
+			return;
+		}
+		actualRows = width * height;
+	}
 	}
 
 	DEBUG("image format =" << image.format());

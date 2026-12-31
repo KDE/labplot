@@ -598,7 +598,7 @@ QStringList HDF5FilterPrivate::readHDF5Data1D(hid_t dataset, hid_t dtype, int ro
 QStringList HDF5FilterPrivate::readHDF5CompoundData1D(hid_t dataset, hid_t tid, int rows, int lines, std::vector<void*>& dataContainer) {
 	DEBUG(Q_FUNC_INFO << ", data container size = " << dataContainer.size());
 	int members = H5Tget_nmembers(tid);
-	bool preview = !dataContainer[0];
+	bool preview = dataContainer.empty() || !dataContainer[0];
 	handleError(members, QStringLiteral("H5Tget_nmembers"));
 	// DEBUG(" # members = " << members);
 

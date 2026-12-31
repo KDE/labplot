@@ -468,6 +468,12 @@ void BinaryFilterPrivate::readDataFromDevice(QIODevice& device, AbstractDataSour
 	// chunk to read at once
 	const size_t mNumberLines = 100000; // see SpiceReader::mNumberLines
 	const int typeSize = BinaryFilter::dataSize(dataType);
+
+	// Check for overflow in m_actualCols * typeSize
+	if (m_actualCols > INT_MAX / typeSize) {
+		DEBUG("BinaryFilter: column count overflow");
+		return 0;
+	}
 	const int lineBytes = m_actualCols * typeSize;
 
 	// DEBUG("lines/mNumberLines = " << lines << "/" << mNumberLines << " -> " << lines/mNumberLines + 1)

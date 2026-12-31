@@ -1283,6 +1283,8 @@ bool Matrix::load(XmlStreamReader* reader, bool preview) {
 			reader->readNext();
 			QString content = reader->text().toString().trimmed();
 			QByteArray bytes = QByteArray::fromBase64(content.toLatin1());
+			if (bytes.size() % (int)sizeof(int) != 0)
+				continue; // malformed data
 			auto count = bytes.size() / sizeof(int);
 			d->rowHeights.resize(count);
 			memcpy(d->rowHeights.data(), bytes.data(), count * sizeof(int));
@@ -1290,6 +1292,8 @@ bool Matrix::load(XmlStreamReader* reader, bool preview) {
 			reader->readNext();
 			QString content = reader->text().toString().trimmed();
 			QByteArray bytes = QByteArray::fromBase64(content.toLatin1());
+			if (bytes.size() % (int)sizeof(int) != 0)
+				continue; // malformed data
 			auto count = bytes.size() / sizeof(int);
 			d->columnWidths.resize(count);
 			memcpy(d->columnWidths.data(), bytes.data(), count * sizeof(int));
@@ -1302,6 +1306,8 @@ bool Matrix::load(XmlStreamReader* reader, bool preview) {
 
 				switch (d->mode) {
 				case AbstractColumn::ColumnMode::Double: {
+					if (bytes.size() % (int)sizeof(double) != 0)
+						break; // malformed data
 					auto count = bytes.size() / sizeof(double);
 					QVector<double> column;
 					column.resize(count);
@@ -1319,6 +1325,8 @@ bool Matrix::load(XmlStreamReader* reader, bool preview) {
 					break;
 				}
 				case AbstractColumn::ColumnMode::Integer: {
+					if (bytes.size() % (int)sizeof(int) != 0)
+						break; // malformed data
 					auto count = bytes.size() / sizeof(int);
 					QVector<int> column;
 					column.resize(count);
@@ -1327,6 +1335,8 @@ bool Matrix::load(XmlStreamReader* reader, bool preview) {
 					break;
 				}
 				case AbstractColumn::ColumnMode::BigInt: {
+					if (bytes.size() % (int)sizeof(qint64) != 0)
+						break; // malformed data
 					auto count = bytes.size() / sizeof(qint64);
 					QVector<qint64> column;
 					column.resize(count);
@@ -1337,6 +1347,8 @@ bool Matrix::load(XmlStreamReader* reader, bool preview) {
 				case AbstractColumn::ColumnMode::Day:
 				case AbstractColumn::ColumnMode::Month:
 				case AbstractColumn::ColumnMode::DateTime: {
+					if (bytes.size() % (int)sizeof(QDateTime) != 0)
+						break; // malformed data
 					auto count = bytes.size() / sizeof(QDateTime);
 					QVector<QDateTime> column;
 					column.resize(count);
