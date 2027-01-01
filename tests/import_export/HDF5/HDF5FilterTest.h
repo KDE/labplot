@@ -26,6 +26,8 @@ private Q_SLOTS:
 	void testImportUnixTimestamp();
 	void testImportWindowsTimestamp();
 	void testImportUnixTimestamp2D();
+	void testImportWindowsTimestamp2D();
+	void testImportIntegerWidths();
 
 	void benchDoubleImport_data();
 	// this is called multiple times (warm-up of BENCHMARK)

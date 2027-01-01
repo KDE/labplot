@@ -537,16 +537,13 @@ QString HDF5FilterPrivate::translateHDF5Class(H5T_class_t c) {
 
 AbstractColumn::ColumnMode HDF5FilterPrivate::translateHDF5TypeToMode(hid_t t) {
 	DEBUG(Q_FUNC_INFO << ", mode = " << STDSTRING(HDF5FilterPrivate::translateHDF5Type(t)))
-	if (H5Tequal(t, H5T_STD_I8LE) || H5Tequal(t, H5T_STD_I8BE) || H5Tequal(t, H5T_STD_U8LE) || H5Tequal(t, H5T_STD_U8BE) || H5Tequal(t, H5T_STD_I16LE)
-		|| H5Tequal(t, H5T_STD_I16BE) || H5Tequal(t, H5T_STD_U16LE) || H5Tequal(t, H5T_STD_U16BE) || H5Tequal(t, H5T_STD_I32LE) || H5Tequal(t, H5T_STD_I32BE)) {
+	if (H5Tget_class(t) == H5T_INTEGER) {
+		if (H5Tget_size(t) == sizeof(qint64)) {
+			DEBUG(Q_FUNC_INFO << ", BigInt")
+			return AbstractColumn::ColumnMode::BigInt;
+		}
 		DEBUG(Q_FUNC_INFO << ", Integer")
 		return AbstractColumn::ColumnMode::Integer;
-	}
-
-	if (H5Tequal(t, H5T_STD_U32LE) || H5Tequal(t, H5T_STD_U32BE) || H5Tequal(t, H5T_NATIVE_LONG) || H5Tequal(t, H5T_NATIVE_ULONG) || H5Tequal(t, H5T_STD_I64LE)
-		|| H5Tequal(t, H5T_STD_I64BE) || H5Tequal(t, H5T_STD_U64LE) || H5Tequal(t, H5T_STD_U64BE)) {
-		DEBUG(Q_FUNC_INFO << ", BigInt")
-		return AbstractColumn::ColumnMode::BigInt;
 	}
 
 	if (H5Tequal(t, H5T_IEEE_F32LE) || H5Tequal(t, H5T_IEEE_F32BE) || H5Tequal(t, H5T_IEEE_F64LE) || H5Tequal(t, H5T_IEEE_F64BE)
@@ -1675,9 +1672,7 @@ HDF5FilterPrivate::readCurrentDataSet(const QString& fileName, AbstractDataSourc
 		QVector<AbstractColumn::ColumnMode> columnModes;
 		columnModes.resize(actualCols);
 		// set other modes
-		// Include H5T_NATIVE_LONG/ULONG since on 64-bit systems these are 64-bit types
-		bool isInt64 = H5Tequal(dtype, H5T_STD_I64LE) || H5Tequal(dtype, H5T_STD_I64BE) || H5Tequal(dtype, H5T_NATIVE_LLONG) || H5Tequal(dtype, H5T_STD_U64LE)
-			|| H5Tequal(dtype, H5T_STD_U64BE) || H5Tequal(dtype, H5T_NATIVE_ULLONG) || H5Tequal(dtype, H5T_NATIVE_LONG) || H5Tequal(dtype, H5T_NATIVE_ULONG);
+		bool isInt64 = dclass == H5T_INTEGER && typeSize == sizeof(qint64);
 		if (dclass == H5T_STRING)
 			for (auto& m : columnModes)
 				m = AbstractColumn::ColumnMode::Text;
@@ -2030,10 +2025,7 @@ HDF5FilterPrivate::readCurrentDataSet(const QString& fileName, AbstractDataSourc
 		QVector<AbstractColumn::ColumnMode> columnModes;
 		columnModes.resize(actualCols);
 		// set other modes
-		// Include H5T_NATIVE_LONG/ULONG since on 64-bit systems these are 64-bit types
-		bool isInt64_2D = H5Tequal(dtype, H5T_STD_I64LE) || H5Tequal(dtype, H5T_STD_I64BE) || H5Tequal(dtype, H5T_NATIVE_LLONG)
-			|| H5Tequal(dtype, H5T_STD_U64LE) || H5Tequal(dtype, H5T_STD_U64BE) || H5Tequal(dtype, H5T_NATIVE_ULLONG) || H5Tequal(dtype, H5T_NATIVE_LONG)
-			|| H5Tequal(dtype, H5T_NATIVE_ULONG);
+		bool isInt64_2D = dclass == H5T_INTEGER && typeSize == sizeof(qint64);
 		if (dclass == H5T_STRING)
 			for (auto& m : columnModes)
 				m = AbstractColumn::ColumnMode::Text;

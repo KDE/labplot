@@ -360,6 +360,119 @@ void HDF5FilterTest::testImportWindowsTimestamp() {
 	QFile::remove(fileName);
 }
 
+void HDF5FilterTest::testImportWindowsTimestamp2D() {
+	QTemporaryFile file;
+	QVERIFY(file.open());
+	const QString fileName = file.fileName() + QStringLiteral(".h5");
+	file.close();
+
+	const auto windowsTicks = [](qint64 unixSeconds) {
+		return (unixSeconds + 11644473600LL) * 10000000LL;
+	};
+	const qint64 timestamps[] = {
+		windowsTicks(0), windowsTicks(1609459200),
+		windowsTicks(1640995200), windowsTicks(1672531200),
+	};
+	const int rows = 2;
+	const int cols = 2;
+
+	hid_t fileId = H5Fcreate(qPrintable(fileName), H5F_ACC_TRUNC, H5P_DEFAULT, H5P_DEFAULT);
+	QVERIFY(fileId >= 0);
+	hsize_t dims[2] = {rows, cols};
+	hid_t dataspaceId = H5Screate_simple(2, dims, nullptr);
+	QVERIFY(dataspaceId >= 0);
+	hid_t datasetId = H5Dcreate(fileId, "/timestamps2d", H5T_STD_I64LE, dataspaceId, H5P_DEFAULT, H5P_DEFAULT, H5P_DEFAULT);
+	QVERIFY(datasetId >= 0);
+	herr_t status = H5Dwrite(datasetId, H5T_NATIVE_LLONG, H5S_ALL, H5S_ALL, H5P_DEFAULT, timestamps);
+	QVERIFY(status >= 0);
+
+	QVERIFY(H5Dclose(datasetId) >= 0);
+	QVERIFY(H5Sclose(dataspaceId) >= 0);
+	QVERIFY(H5Fclose(fileId) >= 0);
+
+	Spreadsheet spreadsheet(QStringLiteral("test"), false);
+	HDF5Filter filter;
+	filter.setCurrentDataSetName(QStringLiteral("/timestamps2d"));
+	filter.setDateTimeMode(HDF5Filter::DateTimeMode::WindowsTimestamp);
+	filter.readDataFromFile(fileName, &spreadsheet, AbstractFileFilter::ImportMode::Replace);
+
+	QCOMPARE(spreadsheet.columnCount(), cols);
+	QCOMPARE(spreadsheet.rowCount(), rows);
+	for (int col = 0; col < cols; ++col)
+		QCOMPARE(spreadsheet.column(col)->columnMode(), AbstractColumn::ColumnMode::DateTime);
+
+	QCOMPARE(spreadsheet.column(0)->dateTimeAt(0), QDateTime::fromSecsSinceEpoch(0, Qt::UTC));
+	QCOMPARE(spreadsheet.column(1)->dateTimeAt(0), QDateTime::fromSecsSinceEpoch(1609459200, Qt::UTC));
+	QCOMPARE(spreadsheet.column(0)->dateTimeAt(1), QDateTime::fromSecsSinceEpoch(1640995200, Qt::UTC));
+	QCOMPARE(spreadsheet.column(1)->dateTimeAt(1), QDateTime::fromSecsSinceEpoch(1672531200, Qt::UTC));
+
+	Spreadsheet portion(QStringLiteral("portion"), false);
+	HDF5Filter portionFilter;
+	portionFilter.setCurrentDataSetName(QStringLiteral("/timestamps2d"));
+	portionFilter.setDateTimeMode(HDF5Filter::DateTimeMode::WindowsTimestamp);
+	portionFilter.setStartRow(2);
+	portionFilter.setEndRow(2);
+	portionFilter.readDataFromFile(fileName, &portion, AbstractFileFilter::ImportMode::Replace);
+
+	QCOMPARE(portion.columnCount(), cols);
+	QCOMPARE(portion.rowCount(), 1);
+	QCOMPARE(portion.column(0)->dateTimeAt(0), QDateTime::fromSecsSinceEpoch(1640995200, Qt::UTC));
+	QCOMPARE(portion.column(1)->dateTimeAt(0), QDateTime::fromSecsSinceEpoch(1672531200, Qt::UTC));
+
+	QFile::remove(fileName);
+}
+
+void HDF5FilterTest::testImportIntegerWidths() {
+	QTemporaryFile file;
+	QVERIFY(file.open());
+	const QString fileName = file.fileName() + QStringLiteral(".h5");
+	file.close();
+
+	const int int32Values[] = {42, -24};
+	const qint64 int64Values[] = {5000000000LL, -5000000000LL};
+
+	hid_t fileId = H5Fcreate(qPrintable(fileName), H5F_ACC_TRUNC, H5P_DEFAULT, H5P_DEFAULT);
+	QVERIFY(fileId >= 0);
+	hsize_t dims[1] = {2};
+	hid_t dataspaceId = H5Screate_simple(1, dims, nullptr);
+	QVERIFY(dataspaceId >= 0);
+
+	hid_t datasetId = H5Dcreate(fileId, "/int32", H5T_STD_I32LE, dataspaceId, H5P_DEFAULT, H5P_DEFAULT, H5P_DEFAULT);
+	QVERIFY(datasetId >= 0);
+	herr_t status = H5Dwrite(datasetId, H5T_NATIVE_INT, H5S_ALL, H5S_ALL, H5P_DEFAULT, int32Values);
+	QVERIFY(status >= 0);
+	QVERIFY(H5Dclose(datasetId) >= 0);
+
+	datasetId = H5Dcreate(fileId, "/int64", H5T_STD_I64LE, dataspaceId, H5P_DEFAULT, H5P_DEFAULT, H5P_DEFAULT);
+	QVERIFY(datasetId >= 0);
+	status = H5Dwrite(datasetId, H5T_NATIVE_LLONG, H5S_ALL, H5S_ALL, H5P_DEFAULT, int64Values);
+	QVERIFY(status >= 0);
+	QVERIFY(H5Dclose(datasetId) >= 0);
+
+	QVERIFY(H5Sclose(dataspaceId) >= 0);
+	QVERIFY(H5Fclose(fileId) >= 0);
+
+	Spreadsheet int32Spreadsheet(QStringLiteral("int32"), false);
+	HDF5Filter int32Filter;
+	int32Filter.setCurrentDataSetName(QStringLiteral("/int32"));
+	int32Filter.setDateTimeMode(HDF5Filter::DateTimeMode::Auto);
+	int32Filter.readDataFromFile(fileName, &int32Spreadsheet, AbstractFileFilter::ImportMode::Replace);
+	QCOMPARE(int32Spreadsheet.column(0)->columnMode(), AbstractColumn::ColumnMode::Integer);
+	QCOMPARE(int32Spreadsheet.column(0)->integerAt(0), 42);
+	QCOMPARE(int32Spreadsheet.column(0)->integerAt(1), -24);
+
+	Spreadsheet int64Spreadsheet(QStringLiteral("int64"), false);
+	HDF5Filter int64Filter;
+	int64Filter.setCurrentDataSetName(QStringLiteral("/int64"));
+	int64Filter.setDateTimeMode(HDF5Filter::DateTimeMode::Auto);
+	int64Filter.readDataFromFile(fileName, &int64Spreadsheet, AbstractFileFilter::ImportMode::Replace);
+	QCOMPARE(int64Spreadsheet.column(0)->columnMode(), AbstractColumn::ColumnMode::BigInt);
+	QCOMPARE(int64Spreadsheet.column(0)->bigIntAt(0), 5000000000LL);
+	QCOMPARE(int64Spreadsheet.column(0)->bigIntAt(1), -5000000000LL);
+
+	QFile::remove(fileName);
+}
+
 void HDF5FilterTest::testImportUnixTimestamp2D() {
 	// Test 2D data with Unix timestamps
 	QTemporaryFile file;
