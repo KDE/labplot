@@ -5538,7 +5538,7 @@ msgstr "向下取整（不大于 x 的最大整数）"
 #: src/backend/gsl/functions.cpp:693
 #, kde-format
 msgid "2^x"
-msgstr ""
+msgstr "2^x"
 
 #: src/backend/gsl/functions.cpp:694
 #, kde-format
@@ -5593,7 +5593,7 @@ msgstr "整数 n 的 zeta(n)-1"
 #: src/backend/gsl/functions.cpp:706
 #, kde-format
 msgid "zeta(x)-1"
-msgstr ""
+msgstr "zeta(x)-1"
 
 #: src/backend/gsl/functions.cpp:707
 #, kde-format
@@ -6330,22 +6330,22 @@ msgstr "假值"
 #: src/backend/gsl/functions.cpp:1240
 #, kde-format
 msgid "n"
-msgstr ""
+msgstr "n"
 
 #: src/backend/gsl/functions.cpp:1242
 #, kde-format
 msgid "j"
-msgstr ""
+msgstr "j"
 
 #: src/backend/gsl/functions.cpp:1244
 #, kde-format
 msgid "q"
-msgstr ""
+msgstr "q"
 
 #: src/backend/gsl/functions.cpp:1246 src/backend/gsl/functions.cpp:1254
 #, kde-format
 msgid "x"
-msgstr ""
+msgstr "x"
 
 #: src/backend/gsl/functions.cpp:1256
 #, kde-format
@@ -6360,17 +6360,17 @@ msgstr "最大值"
 #: src/backend/gsl/functions.cpp:1266
 #, kde-format
 msgid "v1"
-msgstr ""
+msgstr "v1"
 
 #: src/backend/gsl/functions.cpp:1268
 #, kde-format
 msgid "v2"
-msgstr ""
+msgstr "v2"
 
 #: src/backend/gsl/functions.cpp:1270
 #, kde-format
 msgid "ep"
-msgstr ""
+msgstr "ep"
 
 #: src/backend/lib/Range.h:57 src/backend/nsl/nsl_interp.c:14
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:695
@@ -6750,7 +6750,7 @@ msgstr "直接"
 #: src/backend/nsl/nsl_conv.c:21
 #, kde-format
 msgid "FFT"
-msgstr ""
+msgstr "FFT"
 
 #: src/backend/nsl/nsl_conv.c:22
 #, kde-format
@@ -7126,12 +7126,12 @@ msgstr "道格拉斯-普克（容差）"
 #: src/backend/nsl/nsl_geom_linesim.c:18
 #, kde-format
 msgid "Visvalingam-Whyatt"
-msgstr ""
+msgstr "Visvalingam-Whyatt"
 
 #: src/backend/nsl/nsl_geom_linesim.c:19
 #, kde-format
 msgid "Reumann-Witkam"
-msgstr ""
+msgstr "Reumann-Witkam"
 
 #: src/backend/nsl/nsl_geom_linesim.c:20
 #, kde-format
@@ -7234,12 +7234,12 @@ msgstr "有限差分"
 #: src/backend/nsl/nsl_interp.c:25
 #, kde-format
 msgid "Catmull-Rom"
-msgstr ""
+msgstr "Catmull-Rom"
 
 #: src/backend/nsl/nsl_interp.c:25
 #, kde-format
 msgid "Cardinal"
-msgstr ""
+msgstr "Cardinal"
 
 #: src/backend/nsl/nsl_interp.c:25
 #, kde-format
@@ -7469,17 +7469,17 @@ msgstr "布莱克曼"
 #: src/backend/nsl/nsl_sf_window.c:23
 #, kde-format
 msgid "Nuttall"
-msgstr ""
+msgstr "Nuttall"
 
 #: src/backend/nsl/nsl_sf_window.c:24
 #, kde-format
 msgid "Blackman-Nuttall"
-msgstr ""
+msgstr "Blackman-Nuttall"
 
 #: src/backend/nsl/nsl_sf_window.c:25
 #, kde-format
 msgid "Blackman-Harris"
-msgstr ""
+msgstr "Blackman-Harris"
 
 #: src/backend/nsl/nsl_sf_window.c:26
 #, kde-format
@@ -7489,12 +7489,12 @@ msgstr "平顶"
 #: src/backend/nsl/nsl_sf_window.c:28
 #, kde-format
 msgid "Bartlett-Hann"
-msgstr ""
+msgstr "Bartlett-Hann"
 
 #: src/backend/nsl/nsl_sf_window.c:29
 #, kde-format
 msgid "Lanczos"
-msgstr ""
+msgstr "Lanczos"
 
 #: src/backend/nsl/nsl_smooth.c:22
 #, kde-format
@@ -7509,12 +7509,12 @@ msgstr "移动平均（滞后）"
 #: src/backend/nsl/nsl_smooth.c:25
 #, kde-format
 msgid "Savitzky-Golay"
-msgstr ""
+msgstr "Savitzky-Golay"
 
 #: src/backend/nsl/nsl_smooth.c:26
 #, kde-format
 msgid "LOWESS"
-msgstr ""
+msgstr "LOWESS"
 
 #: src/backend/nsl/nsl_smooth.c:27
 #, kde-format
@@ -10448,7 +10448,7 @@ msgstr "从 y=%1 到 y=%2"
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4558
 #, kde-format
 msgid "x=%1"
-msgstr ""
+msgstr "x=%1"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:4576
 #, kde-format
@@ -11378,7 +11378,7 @@ msgstr "%1：分配 Y 误差"
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:113
 #, kde-format
 msgid "%1: set fit options and perform the fit"
-msgstr ""
+msgstr "%1：设置拟合选项并执行拟合"
 
 #: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1830
 #, kde-format
@@ -11399,12 +11399,12 @@ msgstr "【模型】"
 #: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1866
 #, kde-format
 msgid "Degree"
-msgstr ""
+msgstr "阶数"
 
 #: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1871
 #, kde-format
 msgid "Peaks"
-msgstr ""
+msgstr "峰数"
 
 #: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1890
 #, kde-format
@@ -11415,30 +11415,30 @@ msgstr "【参数】"
 #: src/frontend/dockwidgets/XYFitCurveDock.cpp:412
 #, kde-format
 msgid "Uncertainty"
-msgstr ""
+msgstr "不确定度"
 
 #: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1896
 #: src/frontend/dockwidgets/XYFitCurveDock.cpp:412
 #, kde-format
 msgid "Uncertainty, %"
-msgstr ""
+msgstr "不确定度（%）"
 
 #: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1897
 #, kde-format
 msgid "t Statistic"
-msgstr ""
+msgstr "t 统计量"
 
 #: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1899
 #: src/frontend/dockwidgets/XYFitCurveDock.cpp:412
 #, kde-format
 msgid "Lower"
-msgstr ""
+msgstr "下限"
 
 #: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1900
 #: src/frontend/dockwidgets/XYFitCurveDock.cpp:412
 #, kde-format
 msgid "Upper"
-msgstr ""
+msgstr "上限"
 
 #: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1962
 #, kde-format
@@ -11455,26 +11455,26 @@ msgstr "平方残差和"
 #: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1965
 #, kde-format
 msgid "Residuals mean square"
-msgstr ""
+msgstr "残差均方"
 
 #: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1966
 #, kde-format
 msgid "Root mean square deviation"
-msgstr ""
+msgstr "均方根偏差"
 
 #. i18n: ectx: property (text), item, widget (QTableWidget, twGoodness)
 #: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1967
 #: src/frontend/ui/dockwidgets/xyfitcurvedockgeneraltab.ui:937
 #, kde-format
 msgid "Coefficient of determination"
-msgstr ""
+msgstr "决定系数"
 
 #. i18n: ectx: property (text), item, widget (QTableWidget, twGoodness)
 #: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1968
 #: src/frontend/ui/dockwidgets/xyfitcurvedockgeneraltab.ui:947
 #, kde-format
 msgid "Adj. coefficient of determination"
-msgstr ""
+msgstr "校正决定系数"
 
 #. i18n: ectx: property (text), widget (QPushButton, bTest)
 #. i18n: ectx: property (text), widget (QPushButton, bTestConnection)
@@ -11489,7 +11489,7 @@ msgstr "测试"
 #: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1970
 #, kde-format
 msgid "F-Test"
-msgstr ""
+msgstr "F 检验"
 
 #: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1972
 #, kde-format
@@ -11654,60 +11654,60 @@ msgstr "线条简化至少需要 2 个点，但仅提供了 %1 个。"
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:120
 #, kde-format
 msgid "%1: toggle changepoint lines"
-msgstr ""
+msgstr "%1：切换变点线显示"
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:293
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:753
 #, kde-format
 msgid "Fit Results"
-msgstr ""
+msgstr "拟合结果"
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:504
 #, kde-format
 msgid "Piecewise Linear Fit Results"
-msgstr ""
+msgstr "分段线性拟合结果"
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:508
 #, kde-format
 msgid "No results available yet"
-msgstr ""
+msgstr "暂无结果"
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:514
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:520
 #: src/frontend/dockwidgets/XYLineSimplificationCurveDock.cpp:576
 #, kde-format
 msgid "Status: %1"
-msgstr ""
+msgstr "状态：%1"
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:521
 #, kde-format
 msgid "Number of Segments: %1"
-msgstr ""
+msgstr "线段数量：%1"
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:522
 #, kde-format
 msgid "Number of Changepoints: %1"
-msgstr ""
+msgstr "变点数量：%1"
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:523
 #, kde-format
 msgid "Overall R²: %1"
-msgstr ""
+msgstr "总体 R²：%1"
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:524
 #, kde-format
 msgid "Overall SSE: %1"
-msgstr ""
+msgstr "总体 SSE：%1"
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:528
 #, kde-format
 msgid "Changepoint Positions (X-values)"
-msgstr ""
+msgstr "变点位置（X 值）"
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:538
 #, kde-format
 msgid "Segment %1"
-msgstr ""
+msgstr "线段 %1"
 
 #. i18n: ectx: property (text), widget (QToolButton, tbParameters)
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:542
@@ -11719,17 +11719,17 @@ msgstr "参数："
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:548
 #, kde-format
 msgid "Parameter Statistics (Slope):"
-msgstr ""
+msgstr "参数统计（斜率）："
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:554
 #, kde-format
 msgid "Goodness of Fit:"
-msgstr ""
+msgstr "拟合优度："
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:564
 #, kde-format
 msgid "Statistical Tests:"
-msgstr ""
+msgstr "统计检验："
 
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:571
 #, kde-format
@@ -11797,12 +11797,12 @@ msgstr "打印工作表"
 #: src/backend/worksheet/Worksheet.cpp:734
 #, kde-format
 msgid "%1: change size type"
-msgstr ""
+msgstr "%1：更改尺寸类型"
 
 #: src/backend/worksheet/Worksheet.cpp:746
 #, kde-format
 msgid "%1: change \"rescale the content\" property"
-msgstr ""
+msgstr "%1：更改「缩放内容」属性"
 
 #: src/backend/worksheet/Worksheet.cpp:754
 #: src/backend/worksheet/Worksheet.cpp:755
@@ -11814,7 +11814,7 @@ msgstr "%1：设定布局"
 #: src/backend/worksheet/Worksheet.cpp:825
 #, kde-format
 msgid "%1: set layout row count"
-msgstr ""
+msgstr "%1：设定布局行数"
 
 #: src/backend/worksheet/Worksheet.cpp:865
 #: src/backend/worksheet/Worksheet.cpp:866
@@ -11826,17 +11826,17 @@ msgstr "%1：设置页面大小"
 #: src/backend/worksheet/Worksheet.cpp:1565
 #, kde-format
 msgid "Curves"
-msgstr ""
+msgstr "曲线"
 
 #: src/backend/worksheet/WorksheetElement.cpp:151
 #, kde-format
 msgid "%1: lock"
-msgstr ""
+msgstr "%1：锁定"
 
 #: src/backend/worksheet/WorksheetElement.cpp:151
 #, kde-format
 msgid "%1: unlock"
-msgstr ""
+msgstr "%1：解锁"
 
 #. i18n: ectx: property (text), widget (QCheckBox, chbVisible)
 #. i18n: ectx: property (text), widget (QCheckBox, chkVisible)
@@ -11887,270 +11887,270 @@ msgstr "锁定"
 #: src/backend/worksheet/WorksheetElement.cpp:233
 #, kde-format
 msgid "Drawing &order"
-msgstr ""
+msgstr "绘制顺&序"
 
 #: src/backend/worksheet/WorksheetElement.cpp:236
 #: src/backend/worksheet/WorksheetElement.cpp:282
 #: src/backend/worksheet/WorksheetElement.cpp:285
 #, kde-format
 msgid "Move &behind"
-msgstr ""
+msgstr "移至后&面"
 
 #: src/backend/worksheet/WorksheetElement.cpp:240
 #: src/backend/worksheet/WorksheetElement.cpp:280
 #: src/backend/worksheet/WorksheetElement.cpp:287
 #, kde-format
 msgid "Move in &front of"
-msgstr ""
+msgstr "移至前&面"
 
 #: src/backend/worksheet/WorksheetElement.cpp:769
 #, kde-format
 msgid "%1: set horizontal alignment"
-msgstr ""
+msgstr "%1：设定水平对齐"
 
 #: src/backend/worksheet/WorksheetElement.cpp:781
 #, kde-format
 msgid "%1: set vertical alignment"
-msgstr ""
+msgstr "%1：设定垂直对齐"
 
 #: src/backend/worksheet/WorksheetElement.cpp:796
 #, kde-format
 msgid "%1: use logical coordinates"
-msgstr ""
+msgstr "%1：使用逻辑坐标"
 
 #: src/backend/worksheet/WorksheetElement.cpp:806
 #, kde-format
 msgid "%1: set logical position"
-msgstr ""
+msgstr "%1：设定逻辑位置"
 
 #: src/frontend/AboutDialog.cpp:96
 #, kde-format
 msgid "What's new"
-msgstr ""
+msgstr "新特性"
 
 #: src/frontend/AboutDialog.cpp:102
 #, kde-format
 msgid "Copy Environment"
-msgstr ""
+msgstr "复制环境信息"
 
 #: src/frontend/AboutDialog.cpp:107
 #, kde-format
 msgid "Copy Citation"
-msgstr ""
+msgstr "复制引用信息"
 
 #: src/frontend/AboutDialog.cpp:111
 #, kde-format
 msgid "Donate"
-msgstr ""
+msgstr "捐赠"
 
 #: src/frontend/AboutDialog.cpp:127
 #, kde-format
 msgid "Copy to Clipboard"
-msgstr ""
+msgstr "复制到剪贴板"
 
 #: src/frontend/AboutDialog.cpp:153
 #, kde-format
 msgid "Release build"
-msgstr ""
+msgstr "发布版"
 
 #: src/frontend/AboutDialog.cpp:155
 #, kde-format
 msgid "Debug build"
-msgstr ""
+msgstr "调试版"
 
 #: src/frontend/AboutDialog.cpp:191
 #, kde-format
 msgid "System:"
-msgstr ""
+msgstr "系统："
 
 #: src/frontend/AboutDialog.cpp:192
 #, kde-format
 msgid "Locale:"
-msgstr ""
+msgstr "语言环境："
 
 #. i18n("Used Locale:") + QLatin1String(" </td><td>") + usedLanguage + QLatin1String("</td></tr>")
 #. i18n: ectx: property (text), widget (QLabel, lNumberFormat)
 #: src/frontend/AboutDialog.cpp:194 src/frontend/ui/settingsgeneralpage.ui:183
 #, kde-format
 msgid "Number Format:"
-msgstr ""
+msgstr "数字格式："
 
 #: src/frontend/AboutDialog.cpp:194
 #, kde-format
 msgid "Updated on restart"
-msgstr ""
+msgstr "重启后更新"
 
 #: src/frontend/AboutDialog.cpp:195
 #, kde-format
 msgid "Architecture:"
-msgstr ""
+msgstr "架构："
 
 #: src/frontend/AboutDialog.cpp:196
 #, kde-format
 msgid "Kernel: "
-msgstr ""
+msgstr "内核："
 
 #: src/frontend/AboutDialog.cpp:204
 #, kde-format
 msgid "Visit website:"
-msgstr ""
+msgstr "访问网站："
 
 #: src/frontend/AboutDialog.cpp:206
 #, kde-format
 msgid "Watch video tutorials:"
-msgstr ""
+msgstr "观看视频教程："
 
 #: src/frontend/AboutDialog.cpp:207
 #, kde-format
 msgid "Discuss on Mastodon:"
-msgstr ""
+msgstr "在 Mastodon 上讨论："
 
 #: src/frontend/AboutDialog.cpp:208
 #, kde-format
 msgid "Development:"
-msgstr ""
+msgstr "开发："
 
 #: src/frontend/AboutDialog.cpp:209
 #, kde-format
 msgid "Please report bugs to:"
-msgstr ""
+msgstr "请报告程序缺陷至："
 
 #: src/frontend/AboutDialog.cpp:210
 #, kde-format
 msgid "Partly funded by:"
-msgstr ""
+msgstr "部分资金来自："
 
 #: src/frontend/AboutDialog.cpp:221 src/frontend/AboutDialog.cpp:393
 #: src/frontend/AboutDialog.cpp:394 src/frontend/SettingsScriptingPage.cpp:94
 #, kde-format
 msgid "missing"
-msgstr ""
+msgstr "缺失"
 
 #: src/frontend/AboutDialog.cpp:227
 #, kde-format
 msgid "Python scripting support"
-msgstr ""
+msgstr "Python 脚本支持"
 
 #: src/frontend/AboutDialog.cpp:233
 #, kde-format
 msgid "Frontend to Mathematical Applications"
-msgstr ""
+msgstr "数学应用程序前端"
 
 #: src/frontend/AboutDialog.cpp:239
 #, kde-format
 msgid ""
 "Support data files in FITS (Flexible Image Transport System) data format"
-msgstr "支持FITS(灵活图像传输系统)数据格式中的数据文件"
+msgstr "支持 FITS（灵活图像传输系统）数据格式的数据文件"
 
 #: src/frontend/AboutDialog.cpp:245
 #, kde-format
 msgid "Markdown markup language support"
-msgstr ""
+msgstr "Markdown 标记语言支持"
 
 #: src/frontend/AboutDialog.cpp:251
 #, kde-format
 msgid "C++ library for linear algebra"
-msgstr ""
+msgstr "用于线性代数的 C++ 库"
 
 #: src/frontend/AboutDialog.cpp:257
 #, kde-format
 msgid "Fastest Fourier Transform in the West"
-msgstr ""
+msgstr "西方最快的傅里叶变换"
 
 #: src/frontend/AboutDialog.cpp:258
 #, kde-format
 msgid "GNU Scientific Library"
-msgstr ""
+msgstr "GNU 科学库"
 
 #: src/frontend/AboutDialog.cpp:264
 #, kde-format
 msgid "High-performance data management and storage suite"
-msgstr ""
+msgstr "高性能数据管理与存储套件"
 
 #: src/frontend/AboutDialog.cpp:270
 #, kde-format
 msgid "Syntax highlighting engine"
-msgstr ""
+msgstr "语法高亮引擎"
 
 #: src/frontend/AboutDialog.cpp:276
 #, kde-format
 msgid "Support collecting feedback from users"
-msgstr ""
+msgstr "支持收集用户反馈"
 
 #: src/frontend/AboutDialog.cpp:282
 #, kde-format
 msgid "Complex error and related functions"
-msgstr ""
+msgstr "复数误差及相关函数"
 
 #: src/frontend/AboutDialog.cpp:288
 #, kde-format
 msgid "importing Origin OPJ project files"
-msgstr ""
+msgstr "导入 Origin OPJ 项目文件"
 
 #: src/frontend/AboutDialog.cpp:294
 #, kde-format
 msgid "Import binary MATLAB MAT files"
-msgstr ""
+msgstr "导入二进制 MATLAB MAT 文件"
 
 #: src/frontend/AboutDialog.cpp:300
 #, kde-format
 msgid "MCAP file support"
-msgstr ""
+msgstr "MCAP 文件支持"
 
 #: src/frontend/AboutDialog.cpp:306
 #, kde-format
 msgid "Network Common Data Form"
-msgstr ""
+msgstr "网络通用数据格式"
 
 #: src/frontend/AboutDialog.cpp:312
 #, kde-format
 msgid "Import ODS (Open Document Spreadsheet) files"
-msgstr ""
+msgstr "导入 ODS（开放文档电子表格）文件"
 
 #: src/frontend/AboutDialog.cpp:318
 #, kde-format
 msgid "PDF rendering library"
-msgstr ""
+msgstr "PDF 渲染库"
 
 #: src/frontend/AboutDialog.cpp:324
 #, kde-format
 msgid "Offers available actions for a specific purpose"
-msgstr ""
+msgstr "为特定目的提供可用操作"
 
 #: src/frontend/AboutDialog.cpp:325
 #, kde-format
 msgid "Qt Advanced Docking System"
-msgstr ""
+msgstr "Qt 高级停靠系统"
 
 #: src/frontend/AboutDialog.cpp:331
 #, kde-format
 msgid "Support data from MQTT brokers"
-msgstr ""
+msgstr "支持来自 MQTT 代理的数据"
 
 #: src/frontend/AboutDialog.cpp:337
 #, kde-format
 msgid "Serial port functionality support"
-msgstr ""
+msgstr "串口功能支持"
 
 #: src/frontend/AboutDialog.cpp:343
 #, kde-format
 msgid "SVG export support"
-msgstr ""
+msgstr "SVG 导出支持"
 
 #: src/frontend/AboutDialog.cpp:349
 #, kde-format
 msgid "Import Excel xlsx files"
-msgstr ""
+msgstr "导入 Excel xlsx 文件"
 
 #: src/frontend/AboutDialog.cpp:355
 #, kde-format
 msgid "Read (and write) data sets from SAS, Stata, and SPSS"
-msgstr ""
+msgstr "读取（和写入）来自 SAS、Stata 和 SPSS 的数据集"
 
 #: src/frontend/AboutDialog.cpp:361
 #, kde-format
 msgid "Binary Log File (BLF) file support"
-msgstr ""
+msgstr "二进制日志文件（BLF）支持"
 
 #: src/frontend/AboutDialog.cpp:367
 #, kde-format
@@ -12175,12 +12175,12 @@ msgstr "组件："
 #: src/frontend/AboutDialog.cpp:390
 #, kde-format
 msgid "Qt"
-msgstr ""
+msgstr "Qt"
 
 #: src/frontend/AboutDialog.cpp:391
 #, kde-format
 msgid "KDE Frameworks"
-msgstr ""
+msgstr "KDE Frameworks"
 
 #: src/frontend/AboutDialog.cpp:406
 #, kde-format
@@ -12251,12 +12251,12 @@ msgstr "创建新的工作表，用于数据绘图"
 #: src/frontend/ActionsManager.cpp:253
 #, kde-format
 msgid "Python Script"
-msgstr ""
+msgstr "Python 脚本"
 
 #: src/frontend/ActionsManager.cpp:254
 #, kde-format
 msgid "Creates a new Python script"
-msgstr ""
+msgstr "创建一个新的 Python 脚本"
 
 #: src/frontend/ActionsManager.cpp:272 src/frontend/MainWin.cpp:1290
 #, kde-format
@@ -12281,7 +12281,7 @@ msgstr "创建新的文件夹，用于存放工作表等其他元素"
 #: src/frontend/ActionsManager.cpp:283
 #, kde-format
 msgid "From Live Data Source..."
-msgstr ""
+msgstr "从实时数据源导入..."
 
 #: src/frontend/ActionsManager.cpp:284
 #, kde-format
@@ -12296,12 +12296,12 @@ msgstr "从常规文件导入数据"
 #: src/frontend/ActionsManager.cpp:297
 #, kde-format
 msgid "From Directory..."
-msgstr ""
+msgstr "从目录..."
 
 #: src/frontend/ActionsManager.cpp:299
 #, kde-format
 msgid "Import multiple files from a directory"
-msgstr ""
+msgstr "从目录导入多个文件"
 
 #: src/frontend/ActionsManager.cpp:304
 #, kde-format
@@ -12474,13 +12474,13 @@ msgstr "打开计算机代数系统 (CAS) 的设置，对可用系统做出修�
 #: src/frontend/ActionsManager.cpp:518
 #, kde-format
 msgid "What's New"
-msgstr ""
+msgstr "新特性"
 
 #: src/frontend/ActionsManager.cpp:547
 #, kde-format
 msgctxt "@action"
 msgid "New Plot Area"
-msgstr ""
+msgstr "新建绘图区"
 
 #: src/frontend/ActionsManager.cpp:563
 #: src/frontend/dockwidgets/WorksheetDock.cpp:281
@@ -12745,7 +12745,7 @@ msgstr "将选中的每一列分别按降序排序"
 #: src/frontend/ui/dockwidgets/livedatadock.ui:165
 #, kde-format
 msgid "Pause"
-msgstr ""
+msgstr "暂停"
 
 #. i18n: ectx: property (text), widget (QPushButton, bUpdateNow)
 #. i18n: ectx: property (text), widget (QLabel, lUpdate)
@@ -12754,7 +12754,7 @@ msgstr ""
 #: src/frontend/ui/dockwidgets/livedatadock.ui:187
 #, kde-format
 msgid "Update"
-msgstr ""
+msgstr "更新"
 
 #: src/frontend/ActionsManager.cpp:783
 #: src/frontend/notebook/NotebookView.cpp:69
@@ -12768,7 +12768,7 @@ msgstr "查找"
 #: src/frontend/ui/dockwidgets/notebookdock.ui:113
 #, kde-format
 msgid "Restart"
-msgstr ""
+msgstr "重启"
 
 #: src/frontend/ActionsManager.cpp:789
 #: src/frontend/notebook/NotebookView.cpp:80
@@ -12859,132 +12859,133 @@ msgstr "您可以在此找到已分享的工程：<a href=\"%1\">%1</a>"
 #: src/frontend/dockwidgets/LiveDataDock.cpp:235
 #, kde-format
 msgid "Continue"
-msgstr ""
+msgstr "继续"
 
 #: src/frontend/ActionsManager.cpp:1577
 #: src/frontend/dockwidgets/LiveDataDock.cpp:236
 #, kde-format
 msgid "Continue Reading"
-msgstr ""
+msgstr "继续读取"
 
 #: src/frontend/ActionsManager.cpp:1581
 #: src/frontend/dockwidgets/LiveDataDock.cpp:240
 #, kde-format
 msgid "Pause Reading"
-msgstr ""
+msgstr "暂停读取"
 
 #: src/frontend/CLIProcessor.cpp:106
 #, kde-format
 msgid "Imported Data"
-msgstr ""
+msgstr "导入的数据"
 
 #: src/frontend/CLIProcessor.cpp:144
 #, kde-format
 msgid "Template file"
-msgstr ""
+msgstr "模板文件"
 
 #: src/frontend/CLIProcessor.cpp:264
 #, kde-format
 msgid "Disable splash screen (GUI mode only)."
-msgstr ""
+msgstr "禁用启动画面（仅限 GUI 模式）。"
 
 #: src/frontend/CLIProcessor.cpp:265
 #, kde-format
 msgid "Start in presenter mode (GUI mode only)."
-msgstr ""
+msgstr "以演示者模式启动（仅限 GUI 模式）。"
 
 #: src/frontend/CLIProcessor.cpp:266
 #, kde-format
 msgid "Input data file (CSV, HDF5, etc.) or project file (.lml)."
-msgstr ""
+msgstr "输入数据文件（CSV、HDF5 等）或项目文件（.lml）。"
 
 #: src/frontend/CLIProcessor.cpp:266 src/frontend/CLIProcessor.cpp:267
 #: src/frontend/CLIProcessor.cpp:274
 #, kde-format
 msgid "file"
-msgstr ""
+msgstr "文件"
 
 #: src/frontend/CLIProcessor.cpp:267
 #, kde-format
 msgid "Output file for export (PDF, PNG, SVG, EPS)."
-msgstr "输出文件 (PDF, PNG, SVG, EPS)。"
+msgstr "导出的输出文件（PDF、PNG、SVG、EPS）。"
 
 #: src/frontend/CLIProcessor.cpp:268
 #, kde-format
 msgid ""
 "Output format: pdf, png, svg, or eps (auto-detected from output extension if "
 "not specified)."
-msgstr "输出格式: pdf, png, svg, or eps (如果未指定则从输出扩展自动检测到)。"
+msgstr ""
+"输出格式：pdf、png、svg 或 eps（若未指定，则根据输出文件的扩展名自动检测）。"
 
 #: src/frontend/CLIProcessor.cpp:268
 #, kde-format
 msgid "type"
-msgstr ""
+msgstr "类型"
 
 #: src/frontend/CLIProcessor.cpp:269
 #, kde-format
 msgid "Output resolution in DPI for raster formats (default: 300)."
-msgstr ""
+msgstr "光栅格式的输出分辨率（DPI，默认值：300）。"
 
 #: src/frontend/CLIProcessor.cpp:269
 #, kde-format
 msgid "value"
-msgstr ""
+msgstr "值"
 
 #: src/frontend/CLIProcessor.cpp:270
 #, kde-format
 msgid "Run in headless mode without GUI, exit after operations complete."
-msgstr ""
+msgstr "在无 GUI 的无头模式下运行，操作完成后退出。"
 
 #: src/frontend/CLIProcessor.cpp:271
 #, kde-format
 msgid "Export a specific worksheet by name."
-msgstr ""
+msgstr "按名称导出指定的工作表。"
 
 #: src/frontend/CLIProcessor.cpp:272
 #, kde-format
 msgid "Export all worksheets and spreadsheets in the project."
-msgstr ""
+msgstr "导出项目中的所有工作表和电子表格。"
 
 #: src/frontend/CLIProcessor.cpp:273
 #, kde-format
 msgid "Output directory for multiple exported files (used with --export-all)."
-msgstr ""
+msgstr "多个导出文件的输出目录（与 --export-all 一起使用）。"
 
 #: src/frontend/CLIProcessor.cpp:273
 #, kde-format
 msgid "directory"
-msgstr ""
+msgstr "目录"
 
 #: src/frontend/CLIProcessor.cpp:274
 #, kde-format
 msgid "Apply a plot style template file (.labplot_template)."
-msgstr ""
+msgstr "应用绘图样式模板文件（.labplot_template）。"
 
 #: src/frontend/CLIProcessor.cpp:275
 #, kde-format
 msgid "Set the plot title."
-msgstr ""
+msgstr "设置绘图标题。"
 
 #: src/frontend/CLIProcessor.cpp:276
 #, kde-format
 msgid "Set the X-axis label."
-msgstr ""
+msgstr "设置 X 轴标签。"
 
 #: src/frontend/CLIProcessor.cpp:277
 #, kde-format
 msgid "Set the Y-axis label."
-msgstr ""
+msgstr "设置 Y 轴标签。"
 
 #: src/frontend/CLIProcessor.cpp:278
 #, kde-format
 msgid "Input project file or data file to open."
-msgstr ""
+msgstr "要打开的输入项目文件或数据文件。"
 
 #: src/frontend/CLIProcessor.cpp:299
 #, kde-format
 msgid "Input file"
-msgstr ""
+msgstr "输入文件"
 
 #: src/frontend/colormaps/ColorMapsDialog.cpp:39
 #, kde-format
@@ -13032,27 +13033,27 @@ msgstr "蓝色"
 #: src/frontend/colormaps/ColorMapsWidget.cpp:189
 #, kde-format
 msgid "Hue"
-msgstr ""
+msgstr "色相"
 
 #: src/frontend/colormaps/ColorMapsWidget.cpp:189
 #, kde-format
 msgid "Saturation"
-msgstr ""
+msgstr "饱和度"
 
 #: src/frontend/colormaps/ColorMapsWidget.cpp:218
 #, kde-format
 msgid "Icon View"
-msgstr ""
+msgstr "图标视图"
 
 #: src/frontend/colormaps/ColorMapsWidget.cpp:226
 #, kde-format
 msgid "List View"
-msgstr ""
+msgstr "列表视图"
 
 #: src/frontend/colormaps/ColorMapsWidget.cpp:234
 #, kde-format
 msgid "List View with Details"
-msgstr ""
+msgstr "带详情的列表视图"
 
 #: src/frontend/colormaps/ColorMapsWidget.cpp:308
 #: src/frontend/dockwidgets/CursorDock.cpp:148
@@ -13061,7 +13062,7 @@ msgstr ""
 #: src/frontend/dockwidgets/XYFitCurveDock.cpp:1477
 #, kde-format
 msgid "Copy Selection"
-msgstr ""
+msgstr "复制选中内容"
 
 #: src/frontend/colormaps/ColorMapsWidget.cpp:309
 #: src/frontend/dockwidgets/CursorDock.cpp:149
@@ -13149,7 +13150,7 @@ msgstr "放大镜"
 #: src/frontend/datapicker/DatapickerImageView.cpp:513
 #, kde-format
 msgid "%1, active curve \"%2\": %3=%4, %5=%6"
-msgstr "%1, 活动曲线 \"%2\": %3=%4, %5=%6"
+msgstr "%1，活动曲线“%2”：%3=%4，%5=%6"
 
 #: src/frontend/datapicker/DatapickerImageView.cpp:607
 #, kde-format
@@ -13165,12 +13166,12 @@ msgstr "当前所有参考点将被删除。您想要继续吗？"
 #: src/frontend/datapicker/DatapickerImageView.cpp:693
 #, kde-format
 msgid "%1: change position of selected points"
-msgstr ""
+msgstr "%1：更改所选点的位置"
 
 #: src/frontend/datapicker/DatapickerImageView.cpp:742
 #, kde-format
 msgid "%1: add new curve."
-msgstr ""
+msgstr "%1：添加新曲线。"
 
 #: src/frontend/datapicker/DatapickerImageView.cpp:743
 #, kde-format
@@ -13316,33 +13317,33 @@ msgstr "使用上一个值"
 #, kde-format
 msgctxt "@title:window"
 msgid "SQL Database Connections"
-msgstr ""
+msgstr "SQL 数据库连接"
 
 #: src/frontend/datasources/DatabaseManagerDialog.cpp:66
 #, kde-format
 msgctxt "@title:window"
 msgid "SQL Database Connections  [Changed]"
-msgstr ""
+msgstr "SQL 数据库连接 [已更改]"
 
 #: src/frontend/datasources/DatabaseManagerWidget.cpp:48
 #, kde-format
 msgid "Add new database connection"
-msgstr ""
+msgstr "添加新的数据库连接"
 
 #: src/frontend/datasources/DatabaseManagerWidget.cpp:49
 #, kde-format
 msgid "Delete selected database connection"
-msgstr ""
+msgstr "删除选定的数据库连接"
 
 #: src/frontend/datasources/DatabaseManagerWidget.cpp:50
 #, kde-format
 msgid "Open database file"
-msgstr ""
+msgstr "打开数据库文件"
 
 #: src/frontend/datasources/DatabaseManagerWidget.cpp:51
 #, kde-format
 msgid "Test selected database connection"
-msgstr ""
+msgstr "测试选定的数据库连接"
 
 #. i18n: ectx: property (text), widget (QLabel, lDatabase)
 #: src/frontend/datasources/DatabaseManagerWidget.cpp:158
@@ -13355,13 +13356,13 @@ msgstr "数据库："
 #: src/frontend/datasources/DatabaseManagerWidget.cpp:170
 #, kde-format
 msgid "Data Source Name:"
-msgstr ""
+msgstr "数据源名称："
 
 #: src/frontend/datasources/DatabaseManagerWidget.cpp:211
 #, kde-format
 msgctxt "@title:window"
 msgid "Select the Database File"
-msgstr ""
+msgstr "选择数据库文件"
 
 #: src/frontend/datasources/DatabaseManagerWidget.cpp:349
 #: src/frontend/datasources/MQTTConnectionManagerWidget.cpp:409
@@ -13387,7 +13388,7 @@ msgstr "连接失败"
 #: src/frontend/datasources/DatabaseManagerWidget.cpp:526
 #, kde-format
 msgid "Failed to connect to the database '%1'."
-msgstr ""
+msgstr "无法连接到数据库“%1”。"
 
 #: src/frontend/datasources/DatabaseManagerWidget.cpp:522
 #: src/frontend/datasources/MQTTConnectionManagerWidget.cpp:643
@@ -13398,29 +13399,29 @@ msgstr "连接成功"
 #: src/frontend/datasources/DatabaseManagerWidget.cpp:522
 #, kde-format
 msgid "Connection to the database '%1' was successful."
-msgstr ""
+msgstr "成功连接到数据库“%1”。"
 
 #: src/frontend/datasources/DatabaseManagerWidget.cpp:549
 #: src/frontend/datasources/MQTTConnectionManagerWidget.cpp:572
 #, kde-format
 msgid "New connection"
-msgstr "新连接"
+msgstr "新建连接"
 
 #: src/frontend/datasources/DatasetMetadataManagerDialog.cpp:34
 #, kde-format
 msgctxt "@title:window"
 msgid "Dataset metadata manager"
-msgstr ""
+msgstr "数据集元数据管理器"
 
 #: src/frontend/datasources/DatasetMetadataManagerWidget.cpp:513
 #, kde-format
 msgid "column_description_%1"
-msgstr ""
+msgstr "列描述_%1"
 
 #: src/frontend/datasources/DatasetMetadataManagerWidget.cpp:523
 #, kde-format
 msgid "Description for column %1"
-msgstr ""
+msgstr "列 %1 的描述"
 
 #: src/frontend/datasources/FITSOptionsWidget.cpp:22
 #: src/frontend/datasources/ROOTOptionsWidget.cpp:98
@@ -13449,24 +13450,24 @@ msgstr "此选项决定在导入时如何转换图像。"
 #, kde-format
 msgctxt "@title:window"
 msgid "Import from Dataset Collection"
-msgstr ""
+msgstr "从数据集集合导入"
 
 #: src/frontend/datasources/ImportDatasetDialog.cpp:92
 #: src/frontend/datasources/ImportKaggleDatasetDialog.cpp:85
 #: src/frontend/welcomescreen/WelcomeScreenHelper.cpp:115
 #, kde-format
 msgid "Dataset%1"
-msgstr ""
+msgstr "数据集%1"
 
 #: src/frontend/datasources/ImportDatasetDialog.cpp:102
 #, kde-format
 msgid "Failed to connect within %1 seconds"
-msgstr ""
+msgstr "在 %1 秒内连接失败"
 
 #: src/frontend/datasources/ImportDatasetDialog.cpp:127
 #, kde-format
 msgid "Dataset imported in %1 seconds."
-msgstr ""
+msgstr "数据集已在 %1 秒内导入。"
 
 #. i18n: ectx: property (specialValueText), widget (QSpinBox, sbKeepNValues)
 #: src/frontend/datasources/ImportDatasetWidget.cpp:166
@@ -13482,26 +13483,26 @@ msgstr "全部"
 #: src/tools/ColorMapsManager.cpp:177
 #, kde-format
 msgid "File not found"
-msgstr ""
+msgstr "未找到文件"
 
 #: src/frontend/datasources/ImportDatasetWidget.cpp:174
 #, kde-format
 msgid ""
 "Couldn't open the dataset collections file %1. Please check your "
 "installation."
-msgstr ""
+msgstr "无法打开数据集集合文件 %1。请检查您的安装。"
 
 #: src/frontend/datasources/ImportDatasetWidget.cpp:537
 #, kde-format
 msgid "Dataset"
-msgstr ""
+msgstr "数据集"
 
 #. i18n: ectx: property (text), widget (QLabel, lDescription)
 #: src/frontend/datasources/ImportDatasetWidget.cpp:540
 #: src/frontend/ui/datasources/datasetmetadatamanagerwidget.ui:210
 #, kde-format
 msgid "Description"
-msgstr ""
+msgstr "描述"
 
 #. i18n: ectx: property (title), widget (QGroupBox, gbImportTo)
 #: src/frontend/datasources/ImportDialog.cpp:63
@@ -13603,7 +13604,7 @@ msgstr "矩阵名称："
 #: src/frontend/datasources/ImportDialog.cpp:148
 #, kde-format
 msgid "Add a new Folder"
-msgstr ""
+msgstr "添加新文件夹"
 
 #: src/frontend/datasources/ImportDialog.cpp:149
 #: src/frontend/datasources/ImportProjectDialog.cpp:512
@@ -13614,7 +13615,7 @@ msgstr "文件夹名称："
 #: src/frontend/datasources/ImportDialog.cpp:181
 #, kde-format
 msgid "New Folder"
-msgstr ""
+msgstr "新建文件夹"
 
 #: src/frontend/datasources/ImportDialog.cpp:185
 #: src/frontend/datasources/ImportDialog.cpp:189
@@ -13644,7 +13645,7 @@ msgstr "关闭对话框并导入数据。"
 #, kde-format
 msgctxt "@title:window"
 msgid "Import Data to Spreadsheet or Matrix"
-msgstr ""
+msgstr "导入数据到电子表格或矩阵"
 
 #: src/frontend/datasources/ImportFileDialog.cpp:75
 #, kde-format
@@ -13675,49 +13676,49 @@ msgstr "显示选项"
 #: src/frontend/datasources/ImportFileDialog.cpp:149
 #, kde-format
 msgid "Live data source created in %1 seconds."
-msgstr ""
+msgstr "实时数据源已在 %1 秒内创建。"
 
 #: src/frontend/datasources/ImportFileDialog.cpp:175
 #, kde-format
 msgid "No target data container selected"
-msgstr ""
+msgstr "未选择目标数据容器"
 
 #: src/frontend/datasources/ImportFileDialog.cpp:199
 #, kde-format
 msgid "File %1 imported in %2 seconds."
-msgstr ""
+msgstr "文件 %1 已在 %2 秒内导入。"
 
 #: src/frontend/datasources/ImportFileDialog.cpp:203
 #, kde-format
 msgid "The directory %1 doesn't exist."
-msgstr ""
+msgstr "目录 %1 不存在。"
 
 #: src/frontend/datasources/ImportFileDialog.cpp:233
 #, kde-format
 msgid "%1 files imported in %2 seconds."
-msgstr ""
+msgstr "%1 个文件已在 %2 秒内导入。"
 
 #: src/frontend/datasources/ImportFileDialog.cpp:403
 #: src/frontend/datasources/ImportSQLDatabaseDialog.cpp:149
 #, kde-format
 msgid "Cannot import into a matrix since the data contains non-numerical data."
-msgstr ""
+msgstr "由于数据包含非数值数据，无法导入到矩阵中。"
 
 #: src/frontend/datasources/ImportFileDialog.cpp:415
 #: src/frontend/datasources/ImportSQLDatabaseDialog.cpp:133
 #, kde-format
 msgid "Select a data container where the data has to be imported into."
-msgstr ""
+msgstr "选择要导入数据的数据容器。"
 
 #: src/frontend/datasources/ImportFileDialog.cpp:428
 #, kde-format
 msgid "No file provided for import."
-msgstr ""
+msgstr "未提供要导入的文件。"
 
 #: src/frontend/datasources/ImportFileDialog.cpp:453
 #, kde-format
 msgid "The provided file doesn't exist."
-msgstr ""
+msgstr "提供的文件不存在。"
 
 #: src/frontend/datasources/ImportFileDialog.cpp:473
 #, kde-format
@@ -13739,7 +13740,7 @@ msgstr "无法连接到提供的 TCP 套接字。错误： %1。"
 #: src/frontend/datasources/ImportFileDialog.cpp:516
 #, kde-format
 msgid "Either the host name or the port number is missing."
-msgstr ""
+msgstr "缺少主机名或端口号。"
 
 #: src/frontend/datasources/ImportFileDialog.cpp:512
 #, kde-format
@@ -13749,14 +13750,14 @@ msgstr "无法连接到提供的 UDP 套接字。错误： %1。"
 #: src/frontend/datasources/ImportFileDialog.cpp:544
 #, kde-format
 msgid "Serial port number is missing."
-msgstr ""
+msgstr "缺少串口号。"
 
 #: src/frontend/datasources/ImportFileDialog.cpp:556
 #, kde-format
 msgid ""
 "Either there is no connection, or no subscriptions were made, or the file "
 "filter is not ASCII."
-msgstr ""
+msgstr "未建立连接，或未进行订阅，或文件过滤器不是 ASCII。"
 
 #: src/frontend/datasources/ImportFileWidget.cpp:113
 #, kde-format
@@ -13833,17 +13834,17 @@ msgstr "MCAP 数据"
 #: src/frontend/datasources/ImportFileWidget.cpp:149
 #, kde-format
 msgid "Apache Parquet"
-msgstr ""
+msgstr "Apache Parquet"
 
 #: src/frontend/datasources/ImportFileWidget.cpp:150
 #, kde-format
 msgid "Arrow IPC (Feather)"
-msgstr ""
+msgstr "Arrow IPC (Feather)"
 
 #: src/frontend/datasources/ImportFileWidget.cpp:152
 #, kde-format
 msgid "Apache ORC"
-msgstr ""
+msgstr "Apache ORC"
 
 #: src/frontend/datasources/ImportFileWidget.cpp:162
 #, kde-format
@@ -13963,19 +13964,19 @@ msgstr "管理 MQTT 连接"
 msgid ""
 "Specify the 'Last Will and Testament' message (LWT). At least one topic has "
 "to be subscribed."
-msgstr ""
+msgstr "指定“遗嘱消息”（LWT）。必须订阅至少一个主题。"
 
 #: src/frontend/datasources/ImportFileWidget.cpp:291
 #, kde-format
 msgid ""
 "The number of rows is calculated from the values of the data portion tab"
-msgstr "行数是从数据部分选项卡的值计算的"
+msgstr "行数根据“数据部分”选项卡中的值计算得出"
 
 #: src/frontend/datasources/ImportFileWidget.cpp:1080
 #, kde-format
 msgctxt "@title:window"
 msgid "Select the Directory Data Source"
-msgstr ""
+msgstr "选择目录数据源"
 
 #: src/frontend/datasources/ImportFileWidget.cpp:1082
 #, kde-format
@@ -13998,13 +13999,13 @@ msgstr "DBC 文件 (*.dbc)"
 #, kde-format
 msgid ""
 "Origin Project files need to be opened with \"Import -> Origin Project\"!"
-msgstr ""
+msgstr "Origin 项目文件需要通过“导入 -> Origin 项目”来打开！"
 
 #: src/frontend/datasources/ImportFileWidget.cpp:1202
 #, kde-format
 msgid ""
 "LabPlot Project files need to be opened with \"Import -> LabPlot Project\"!"
-msgstr ""
+msgstr "LabPlot 项目文件需要通过“导入 -> LabPlot 项目”来打开！"
 
 #. i18n: ectx: attribute (title), widget (QWidget, tabDataFormat)
 #: src/frontend/datasources/ImportFileWidget.cpp:1350
@@ -14045,7 +14046,7 @@ msgstr "自动"
 #: src/frontend/datasources/ImportFileWidget.cpp:1708
 #, kde-format
 msgid "file command not found"
-msgstr ""
+msgstr "未找到 file 命令"
 
 #: src/frontend/datasources/ImportFileWidget.cpp:1719
 #, kde-format
@@ -14146,7 +14147,7 @@ msgstr[0] "%1 字节"
 #: src/frontend/datasources/ImportFileWidget.cpp:1747
 #, kde-format
 msgid "SHA-256: %1"
-msgstr ""
+msgstr "SHA-256：%1"
 
 #: src/frontend/datasources/ImportFileWidget.cpp:1750
 #: src/frontend/datasources/ImportFileWidget.cpp:1842
@@ -15319,7 +15320,7 @@ msgstr "列:"
 #: src/frontend/dockwidgets/BoxPlotDock.cpp:639
 #, kde-format
 msgid "%1 box plots: template \"%2\" loaded"
-msgstr ""
+msgstr "%1 个箱线图：已加载模板“%2”"
 
 #: src/frontend/dockwidgets/CartesianPlotDock.cpp:146
 #: src/frontend/dockwidgets/CartesianPlotDock.cpp:574
@@ -15338,7 +15339,7 @@ msgstr ""
 #: src/frontend/widgets/LabelWidget.cpp:1019
 #, kde-format
 msgid "%v cm"
-msgstr ""
+msgstr "%v 厘米"
 
 #: src/frontend/dockwidgets/CartesianPlotDock.cpp:148
 #: src/frontend/dockwidgets/CartesianPlotDock.cpp:587
@@ -15357,7 +15358,7 @@ msgstr ""
 #: src/frontend/widgets/LabelWidget.cpp:1021
 #, kde-format
 msgid "%v in"
-msgstr ""
+msgstr "%v 英寸"
 
 #: src/frontend/dockwidgets/CartesianPlotDock.cpp:259
 #, kde-format
@@ -15443,12 +15444,12 @@ msgstr "简单"
 #: src/frontend/dockwidgets/CartesianPlotDock.cpp:930
 #, kde-format
 msgid "Sloped"
-msgstr ""
+msgstr "倾斜"
 
 #: src/frontend/dockwidgets/CartesianPlotDock.cpp:934
 #, kde-format
 msgid "Color Map"
-msgstr ""
+msgstr "颜色映射"
 
 #: src/frontend/dockwidgets/CartesianPlotDock.cpp:940
 #, kde-format
@@ -15595,7 +15596,7 @@ msgstr "与绘图相对位置"
 msgid ""
 "Use the main color of the plot (line, symbol, etc.) for the color of the "
 "name in the legend."
-msgstr ""
+msgstr "将绘图的主颜色（线条、符号等）用于图例中名称的颜色。"
 
 #: src/frontend/dockwidgets/CartesianPlotLegendDock.cpp:369
 #: src/frontend/dockwidgets/CartesianPlotLegendDock.cpp:624
@@ -15606,7 +15607,7 @@ msgstr ""
 #, kde-format
 msgctxt "@label:spinbox Suffix for the X position in %"
 msgid "%v%"
-msgstr ""
+msgstr "%v%"
 
 #: src/frontend/dockwidgets/CartesianPlotLegendDock.cpp:407
 #: src/frontend/dockwidgets/CartesianPlotLegendDock.cpp:630
@@ -15617,7 +15618,7 @@ msgstr ""
 #, kde-format
 msgctxt "@label:spinbox Suffix for the Y position in %"
 msgid "%v%"
-msgstr ""
+msgstr "%v%"
 
 #: src/frontend/dockwidgets/CartesianPlotLegendDock.cpp:812
 #, kde-format
@@ -15784,7 +15785,7 @@ msgstr "变量名称只能包含字母、 数字和 '_' ，并应以字母开头
 #: src/frontend/dockwidgets/ColumnDock.cpp:636
 #, kde-format
 msgid "Invalid variable name provided"
-msgstr ""
+msgstr "提供的变量名无效"
 
 #: src/frontend/dockwidgets/ColumnDock.cpp:642
 #, kde-format
@@ -15804,7 +15805,7 @@ msgstr "选择一个有效的列"
 #: src/frontend/dockwidgets/ColumnDock.cpp:675
 #, kde-format
 msgid "Apply Formula"
-msgstr ""
+msgstr "应用公式"
 
 #: src/frontend/dockwidgets/ColumnDock.cpp:812
 #: src/frontend/dockwidgets/XYFunctionCurveDock.cpp:214
@@ -15821,73 +15822,73 @@ msgstr[0] "%1：应用列公式。"
 #: src/frontend/dockwidgets/CursorDock.cpp:32
 #, kde-format
 msgid "Collapse all curves"
-msgstr ""
+msgstr "折叠所有曲线"
 
 #: src/frontend/dockwidgets/CursorDock.cpp:33
 #, kde-format
 msgid "Expand all curves"
-msgstr ""
+msgstr "展开所有曲线"
 
 #: src/frontend/dockwidgets/CustomPointDock.cpp:393
 #, kde-format
 msgid "%1 custom points: template \"%2\" loaded"
-msgstr ""
+msgstr "%1 个自定义点：已加载模板“%2”"
 
 #: src/frontend/dockwidgets/HistogramDock.cpp:245
 #, kde-format
 msgid "By Number"
-msgstr ""
+msgstr "按数量"
 
 #: src/frontend/dockwidgets/HistogramDock.cpp:246
 #, kde-format
 msgid "By Width"
-msgstr ""
+msgstr "按宽度"
 
 #: src/frontend/dockwidgets/HistogramDock.cpp:247
 #, kde-format
 msgid "Square-root"
-msgstr ""
+msgstr "平方根"
 
 #: src/frontend/dockwidgets/HistogramDock.cpp:248
 #, kde-format
 msgid "Rice"
-msgstr ""
+msgstr "Rice 法则"
 
 #: src/frontend/dockwidgets/HistogramDock.cpp:249
 #, kde-format
 msgid "Sturges"
-msgstr ""
+msgstr "Sturges 法则"
 
 #: src/frontend/dockwidgets/HistogramDock.cpp:250
 #, kde-format
 msgid "Doane"
-msgstr ""
+msgstr "Doane 公式"
 
 #: src/frontend/dockwidgets/HistogramDock.cpp:251
 #: src/frontend/dockwidgets/KDEPlotDock.cpp:169
 #, kde-format
 msgid "Scott"
-msgstr ""
+msgstr "Scott 法则"
 
 #: src/frontend/dockwidgets/HistogramDock.cpp:255
 #, kde-format
 msgid "Ordinary Histogram"
-msgstr ""
+msgstr "普通直方图"
 
 #: src/frontend/dockwidgets/HistogramDock.cpp:256
 #, kde-format
 msgid "Cumulative Histogram"
-msgstr ""
+msgstr "累积直方图"
 
 #: src/frontend/dockwidgets/HistogramDock.cpp:267
 #, kde-format
 msgid "Probability"
-msgstr ""
+msgstr "概率"
 
 #: src/frontend/dockwidgets/HistogramDock.cpp:268
 #, kde-format
 msgid "Count Density"
-msgstr ""
+msgstr "计数密度"
 
 #: src/frontend/dockwidgets/HistogramDock.cpp:269
 #, kde-format
@@ -15995,7 +15996,7 @@ msgstr "%1：曲线“%2”已移除"
 #: src/frontend/dockwidgets/KDEPlotDock.cpp:168
 #, kde-format
 msgid "Silverman"
-msgstr ""
+msgstr "Silverman 法则"
 
 #: src/frontend/dockwidgets/KDEPlotDock.cpp:176
 #, kde-format
@@ -16017,7 +16018,7 @@ msgstr ""
 #: src/frontend/dockwidgets/KDEPlotDock.cpp:192
 #, kde-format
 msgid "Custom value for the kernel bandwidth"
-msgstr ""
+msgstr "核带宽的自定义值"
 
 #: src/frontend/dockwidgets/KDEPlotDock.cpp:374
 #: src/frontend/dockwidgets/ParetoChartDock.cpp:206
@@ -16027,27 +16028,27 @@ msgstr ""
 #: src/frontend/dockwidgets/XYCurveDock.cpp:682
 #, kde-format
 msgid "%1 xy-curves: template \"%2\" loaded"
-msgstr ""
+msgstr "%1 条 xy-曲线：已加载模板“%2”"
 
 #: src/frontend/dockwidgets/LiveDataDock.cpp:82
 #, kde-format
 msgid "Manage MQTT connection's will settings"
-msgstr ""
+msgstr "管理 MQTT 连接的遗嘱设置"
 
 #: src/frontend/dockwidgets/LiveDataDock.cpp:666
 #, kde-format
 msgid "Couldn't subscribe"
-msgstr ""
+msgstr "无法订阅"
 
 #: src/frontend/dockwidgets/LiveDataDock.cpp:666
 #, kde-format
 msgid "Couldn't subscribe to all available topics. Something went wrong"
-msgstr ""
+msgstr "无法订阅所有可用的主题。发生未知错误"
 
 #: src/frontend/dockwidgets/LollipopPlotDock.cpp:335
 #, kde-format
 msgid "%1 lollipop plots: template \"%2\" loaded"
-msgstr ""
+msgstr "%1 个棒棒糖图：已加载模板“%2”"
 
 #: src/frontend/dockwidgets/MatrixDock.cpp:84
 #, kde-format
@@ -16085,12 +16086,12 @@ msgstr "矩阵 %1：加载模板“%2”"
 #: src/frontend/dockwidgets/NotebookDock.cpp:61
 #, kde-format
 msgid "File Browser"
-msgstr ""
+msgstr "文件浏览器"
 
 #: src/frontend/dockwidgets/NoteDock.cpp:27
 #, kde-format
 msgid "Plain Text"
-msgstr ""
+msgstr "纯文本"
 
 #: src/frontend/dockwidgets/NoteDock.cpp:28
 #: src/frontend/notebook/NotebookView.cpp:110
@@ -16102,18 +16103,18 @@ msgstr "Markdown"
 #: src/frontend/dockwidgets/ProcessBehaviorChartDock.cpp:227
 #, kde-format
 msgid "Statistical"
-msgstr ""
+msgstr "统计控制限"
 
 #: src/frontend/dockwidgets/ProcessBehaviorChartDock.cpp:228
 #, kde-format
 msgid "Specification"
-msgstr ""
+msgstr "规格限"
 
 #: src/frontend/dockwidgets/ProcessBehaviorChartDock.cpp:231
 #: src/frontend/dockwidgets/RunChartDock.cpp:146
 #, kde-format
 msgid "Average"
-msgstr ""
+msgstr "平均值"
 
 #: src/frontend/dockwidgets/ProcessBehaviorChartDock.cpp:235
 #: src/frontend/widgets/LabelWidget.cpp:510
@@ -16137,31 +16138,31 @@ msgstr "椭圆形"
 #: src/frontend/widgets/LabelWidget.cpp:513
 #, kde-format
 msgid "Round sided rectangle"
-msgstr ""
+msgstr "圆边矩形"
 
 #: src/frontend/dockwidgets/ProcessBehaviorChartDock.cpp:239
 #: src/frontend/widgets/LabelWidget.cpp:514
 #, kde-format
 msgid "Round corner rectangle"
-msgstr ""
+msgstr "圆角矩形"
 
 #: src/frontend/dockwidgets/ProcessBehaviorChartDock.cpp:240
 #: src/frontend/widgets/LabelWidget.cpp:515
 #, kde-format
 msgid "Inwards round corner rectangle"
-msgstr ""
+msgstr "内凹圆角矩形"
 
 #: src/frontend/dockwidgets/ProcessBehaviorChartDock.cpp:241
 #: src/frontend/widgets/LabelWidget.cpp:516
 #, kde-format
 msgid "Dented border rectangle"
-msgstr ""
+msgstr "凹边矩形"
 
 #: src/frontend/dockwidgets/ProcessBehaviorChartDock.cpp:242
 #: src/frontend/widgets/LabelWidget.cpp:517
 #, kde-format
 msgid "Cuboid"
-msgstr ""
+msgstr "长方体"
 
 #: src/frontend/dockwidgets/ProcessBehaviorChartDock.cpp:243
 #: src/frontend/widgets/LabelWidget.cpp:518
@@ -16474,7 +16475,7 @@ msgstr "待同步行数的数据表"
 #: src/frontend/dockwidgets/SpreadsheetDock.cpp:53
 #, kde-format
 msgid "Show Columns Statistics Spreadsheet"
-msgstr ""
+msgstr "显示列统计数据表"
 
 #: src/frontend/dockwidgets/SpreadsheetDock.cpp:233
 #, kde-format
@@ -16521,12 +16522,12 @@ msgstr "状态: %1"
 #: src/frontend/dockwidgets/XYAnalysisCurveDock.cpp:42
 #, kde-format
 msgid "calculation time: %1 s"
-msgstr ""
+msgstr "计算时间：%1 秒"
 
 #: src/frontend/dockwidgets/XYAnalysisCurveDock.cpp:44
 #, kde-format
 msgid "calculation time: %1 ms"
-msgstr ""
+msgstr "计算时间：%1 毫秒"
 
 #. i18n("Implicit"));
 #. tooltip texts
@@ -16678,7 +16679,7 @@ msgstr "如果选中，将按 X 严格递增的顺序连接数据点"
 #: src/frontend/dockwidgets/XYDifferentiationCurveDock.cpp:379
 #, kde-format
 msgid "Differentiation status: %1"
-msgstr ""
+msgstr "微分状态：%1"
 
 #: src/frontend/dockwidgets/XYEquationCurveDock.cpp:151
 #, kde-format
@@ -16727,27 +16728,27 @@ msgstr "t 最大值"
 #: src/frontend/dockwidgets/XYFitCurveDock.cpp:368
 #, kde-format
 msgid "No X and Y column specified!"
-msgstr ""
+msgstr "未指定 X 和 Y 列！"
 
 #: src/frontend/dockwidgets/XYFitCurveDock.cpp:370
 #, kde-format
 msgid "No X column specified!"
-msgstr ""
+msgstr "未指定 X 列！"
 
 #: src/frontend/dockwidgets/XYFitCurveDock.cpp:372
 #, kde-format
 msgid "No Y column specified!"
-msgstr ""
+msgstr "未指定 Y 列！"
 
 #: src/frontend/dockwidgets/XYFitCurveDock.cpp:376
 #, kde-format
 msgid "No Y data available!"
-msgstr ""
+msgstr "无可用 Y 数据！"
 
 #: src/frontend/dockwidgets/XYFitCurveDock.cpp:412
 #, kde-format
 msgid "t statistic"
-msgstr ""
+msgstr "t 统计量"
 
 #. i18n: ectx: property (text), widget (QLabel, lDataSourceCurve)
 #: src/frontend/dockwidgets/XYFitCurveDock.cpp:445
@@ -16769,58 +16770,58 @@ msgstr "曲线:"
 #: src/frontend/dockwidgets/XYFitCurveDock.cpp:466
 #, kde-format
 msgid "Histogram:"
-msgstr ""
+msgstr "直方图："
 
 #. i18n: ectx: property (text), widget (QLabel, lModel)
 #: src/frontend/dockwidgets/XYFitCurveDock.cpp:761
 #: src/frontend/ui/dockwidgets/xyfitcurvedockgeneraltab.ui:730
 #, kde-format
 msgid "Model:"
-msgstr "模式："
+msgstr "模型："
 
 #: src/frontend/dockwidgets/XYFitCurveDock.cpp:818
 #: src/frontend/GuiTools.cpp:742
 #, kde-format
 msgid "Description:"
-msgstr ""
+msgstr "描述："
 
 #: src/frontend/dockwidgets/XYFitCurveDock.cpp:819
 #, kde-format
 msgid "User defined model"
-msgstr ""
+msgstr "用户自定义模型"
 
 #. i18n: ectx: property (text), widget (QLabel, lDegree)
 #: src/frontend/dockwidgets/XYFitCurveDock.cpp:863
 #: src/frontend/ui/dockwidgets/xyfitcurvedockgeneraltab.ui:457
 #, kde-format
 msgid "Degree:"
-msgstr "度"
+msgstr "阶数："
 
 #: src/frontend/dockwidgets/XYFitCurveDock.cpp:923
 #, kde-format
 msgid "Number of peaks:"
-msgstr ""
+msgstr "峰数量："
 
 #: src/frontend/dockwidgets/XYFitCurveDock.cpp:1331
 #, kde-format
 msgctxt "Curve fitting"
 msgid "Fit status: %1"
-msgstr ""
+msgstr "拟合状态：%1"
 
 #: src/frontend/dockwidgets/XYFitCurveDock.cpp:1342
 #, kde-format
 msgid "No data source available!"
-msgstr ""
+msgstr "无可用数据源！"
 
 #: src/frontend/dockwidgets/XYFitCurveDock.cpp:1521
 #, kde-format
 msgid "%1 % lower confidence level"
-msgstr ""
+msgstr "%1%% 下置信限"
 
 #: src/frontend/dockwidgets/XYFitCurveDock.cpp:1522
 #, kde-format
 msgid "%1 % upper confidence level"
-msgstr ""
+msgstr "%1%% 上置信限"
 
 #. i18n: ectx: property (text), widget (QLabel, lCutoff)
 #: src/frontend/dockwidgets/XYFourierFilterCurveDock.cpp:277
@@ -16832,40 +16833,40 @@ msgstr "剪切："
 #: src/frontend/dockwidgets/XYFourierFilterCurveDock.cpp:285
 #, kde-format
 msgid "Lower cutoff:"
-msgstr ""
+msgstr "下截止频率："
 
 #: src/frontend/dockwidgets/XYFourierFilterCurveDock.cpp:286
 #, kde-format
 msgid "Upper cutoff:"
-msgstr ""
+msgstr "上截止频率："
 
 #: src/frontend/dockwidgets/XYFourierFilterCurveDock.cpp:355
 #, kde-format
 msgctxt "@label:spinbox Suffix for the frequency"
 msgid "%v Hz"
-msgstr ""
+msgstr "%v Hz"
 
 #: src/frontend/dockwidgets/XYFourierFilterCurveDock.cpp:421
 #, kde-format
 msgid ""
 "The band width is <= 0 since lower cutoff value is not smaller than upper "
 "cutoff value. Please fix this."
-msgstr ""
+msgstr "由于下截止频率值不小于上截止频率值，带宽 <= 0。请修正此问题。"
 
 #: src/frontend/dockwidgets/XYFourierFilterCurveDock.cpp:422
 #, kde-format
 msgid "band width <= 0"
-msgstr ""
+msgstr "带宽 <= 0"
 
 #: src/frontend/dockwidgets/XYFourierFilterCurveDock.cpp:430
 #, kde-format
 msgid "Fourier-Filter status: %1"
-msgstr ""
+msgstr "傅里叶滤波状态：%1"
 
 #: src/frontend/dockwidgets/XYFourierTransformCurveDock.cpp:227
 #, kde-format
 msgid "Fourier transformation status: %1"
-msgstr ""
+msgstr "傅里叶变换状态：%1"
 
 #: src/frontend/dockwidgets/XYFunctionCurveDock.cpp:125
 #, kde-format
@@ -16874,11 +16875,13 @@ msgid ""
 "is not available anymore. It will be automatically used once it is created "
 "again."
 msgstr ""
+"曲线“%1”\n"
+"不再可用。一旦它被重新创建，将被自动使用。"
 
 #: src/frontend/dockwidgets/XYHilbertTransformCurveDock.cpp:179
 #, kde-format
 msgid "Hilbert transformation status: %1"
-msgstr ""
+msgstr "希尔伯特变换状态：%1"
 
 #: src/frontend/dockwidgets/XYIntegrationCurveDock.cpp:315
 #, kde-format
@@ -16955,27 +16958,27 @@ msgstr "容差（距离）："
 #: src/frontend/dockwidgets/XYLineSimplificationCurveDock.cpp:215
 #, kde-format
 msgid "Maximum perpendicular distance from the connecting line segment"
-msgstr ""
+msgstr "距连接线段的最大垂直距离"
 
 #: src/frontend/dockwidgets/XYLineSimplificationCurveDock.cpp:219
 #, kde-format
 msgid "Maximum radial distance from the previous retained point"
-msgstr ""
+msgstr "距上一个保留点的最大径向距离"
 
 #: src/frontend/dockwidgets/XYLineSimplificationCurveDock.cpp:224
 #, kde-format
 msgid "Maximum perpendicular distance from the line segment"
-msgstr ""
+msgstr "距线段的最大垂直距离"
 
 #: src/frontend/dockwidgets/XYLineSimplificationCurveDock.cpp:227
 #, kde-format
 msgid "Number of points:"
-msgstr ""
+msgstr "点数："
 
 #: src/frontend/dockwidgets/XYLineSimplificationCurveDock.cpp:228
 #, kde-format
 msgid "Target number of points in the simplified line"
-msgstr ""
+msgstr "简化后线条的目标点数"
 
 #: src/frontend/dockwidgets/XYLineSimplificationCurveDock.cpp:231
 #, kde-format
@@ -16985,82 +16988,82 @@ msgstr "步长:"
 #: src/frontend/dockwidgets/XYLineSimplificationCurveDock.cpp:232
 #, kde-format
 msgid "Keep every n-th point (n is the step size)"
-msgstr ""
+msgstr "保留每第 n 个点（n 为步长）"
 
 #: src/frontend/dockwidgets/XYLineSimplificationCurveDock.cpp:236
 #, kde-format
 msgid "Repeats:"
-msgstr "重复"
+msgstr "重复次数："
 
 #: src/frontend/dockwidgets/XYLineSimplificationCurveDock.cpp:237
 #, kde-format
 msgid "Maximum perpendicular distance from the reference line"
-msgstr ""
+msgstr "距参考线的最大垂直距离"
 
 #: src/frontend/dockwidgets/XYLineSimplificationCurveDock.cpp:238
 #, kde-format
 msgid "Number of iterations to apply the simplification"
-msgstr ""
+msgstr "应用简化的迭代次数"
 
 #: src/frontend/dockwidgets/XYLineSimplificationCurveDock.cpp:241
 #, kde-format
 msgid "Tolerance (area):"
-msgstr ""
+msgstr "容差（面积）："
 
 #: src/frontend/dockwidgets/XYLineSimplificationCurveDock.cpp:242
 #, kde-format
 msgid "Minimum area contribution threshold for retaining points"
-msgstr ""
+msgstr "保留点的最小面积贡献阈值"
 
 #: src/frontend/dockwidgets/XYLineSimplificationCurveDock.cpp:245
 #, kde-format
 msgid "Minimum tolerance:"
-msgstr ""
+msgstr "最小容差："
 
 #: src/frontend/dockwidgets/XYLineSimplificationCurveDock.cpp:246
 #, kde-format
 msgid "Maximum tolerance:"
-msgstr ""
+msgstr "最大容差："
 
 #: src/frontend/dockwidgets/XYLineSimplificationCurveDock.cpp:247
 #, kde-format
 msgid "Minimum distance threshold from retained point"
-msgstr ""
+msgstr "距保留点的最小距离阈值"
 
 #: src/frontend/dockwidgets/XYLineSimplificationCurveDock.cpp:248
 #, kde-format
 msgid "Maximum distance threshold from retained point"
-msgstr ""
+msgstr "距保留点的最大距离阈值"
 
 #: src/frontend/dockwidgets/XYLineSimplificationCurveDock.cpp:252
 #, kde-format
 msgid "Search region:"
-msgstr ""
+msgstr "搜索区域："
 
 #: src/frontend/dockwidgets/XYLineSimplificationCurveDock.cpp:253
 #, kde-format
 msgid "Minimum point spacing distance"
-msgstr ""
+msgstr "最小点间距"
 
 #: src/frontend/dockwidgets/XYLineSimplificationCurveDock.cpp:254
 #, kde-format
 msgid "Search region size in units of points"
-msgstr ""
+msgstr "以点数为单位的搜索区域大小"
 
 #: src/frontend/dockwidgets/XYLineSimplificationCurveDock.cpp:591
 #, kde-format
 msgid "number of points: %1"
-msgstr ""
+msgstr "点数：%1"
 
 #: src/frontend/dockwidgets/XYLineSimplificationCurveDock.cpp:592
 #, kde-format
 msgid "positional squared error: %1"
-msgstr ""
+msgstr "位置平方误差：%1"
 
 #: src/frontend/dockwidgets/XYLineSimplificationCurveDock.cpp:593
 #, kde-format
 msgid "area error: %1"
-msgstr ""
+msgstr "面积误差：%1"
 
 #: src/frontend/dockwidgets/XYPiecewiseLinearFitCurveDock.cpp:388
 #, kde-format
@@ -17189,31 +17192,32 @@ msgid ""
 "If delta > 0, values of y-data within delta of each other will use "
 "interpolation instead of full regression."
 msgstr ""
+"如果 delta > 0，y 数据中相互距离在 delta 范围内的值将使用插值而不是完全回归。"
 
 #: src/frontend/dockwidgets/XYSmoothCurveDock.cpp:235
 #, kde-format
 msgid "The number of robustifying iterations"
-msgstr ""
+msgstr "稳健化迭代次数"
 
 #: src/frontend/dockwidgets/XYSmoothCurveDock.cpp:239
 #, kde-format
 msgid "Padding mode to handle the edges of the data set"
-msgstr ""
+msgstr "用于处理数据集边缘的填充模式"
 
 #: src/frontend/dockwidgets/XYSmoothCurveDock.cpp:243
 #, kde-format
 msgid "The value for constant padding at the left edge"
-msgstr ""
+msgstr "左边缘常数填充的值"
 
 #: src/frontend/dockwidgets/XYSmoothCurveDock.cpp:247
 #, kde-format
 msgid "The value for constant padding at the right edge"
-msgstr ""
+msgstr "右边缘常数填充的值"
 
 #: src/frontend/dockwidgets/XYSmoothCurveDock.cpp:523
 #, kde-format
 msgid "Smoothing status: %1"
-msgstr ""
+msgstr "平滑状态：%1"
 
 #: src/frontend/examples/ExamplesDialog.cpp:41
 #, kde-format
@@ -17303,7 +17307,7 @@ msgstr "属性：函数曲线"
 #, kde-format
 msgctxt "@title:window"
 msgid "Properties: Line Simplification"
-msgstr ""
+msgstr "属性：折线简化"
 
 #: src/frontend/GuiObserver.cpp:305
 #, kde-format
@@ -17339,7 +17343,7 @@ msgstr "属性：拟合"
 #, kde-format
 msgctxt "@title:window"
 msgid "Properties: Piecewise Linear Fit"
-msgstr ""
+msgstr "属性：分段线性拟合"
 
 #: src/frontend/GuiObserver.cpp:335
 #, kde-format
@@ -17369,7 +17373,7 @@ msgstr "属性：卷积/反卷积"
 #, kde-format
 msgctxt "@title:window"
 msgid "Properties: Baseline Correction"
-msgstr ""
+msgstr "属性：基线校正"
 
 #: src/frontend/GuiObserver.cpp:360
 #, kde-format
@@ -17906,7 +17910,7 @@ msgstr "(c) 2007-%1 LabPlot 团队"
 #: src/frontend/LabPlot.cpp:68
 #, kde-format
 msgid "Stefan Gerlach"
-msgstr ""
+msgstr "Stefan Gerlach"
 
 #: src/frontend/LabPlot.cpp:68 src/frontend/LabPlot.cpp:69
 #: src/frontend/LabPlot.cpp:70
@@ -17918,17 +17922,17 @@ msgstr "开发商"
 #: src/frontend/LabPlot.cpp:69
 #, kde-format
 msgid "Alexander Semke"
-msgstr ""
+msgstr "Alexander Semke"
 
 #: src/frontend/LabPlot.cpp:70
 #, kde-format
 msgid "Martin Marmsoler"
-msgstr ""
+msgstr "Martin Marmsoler"
 
 #: src/frontend/LabPlot.cpp:71
 #, kde-format
 msgid "Dariusz Laska"
-msgstr ""
+msgstr "Dariusz Laska"
 
 #: src/frontend/LabPlot.cpp:72
 #, kde-format
@@ -17939,7 +17943,7 @@ msgstr "概念设计、文档编写与示例项目"
 #: src/frontend/LabPlot.cpp:78
 #, kde-format
 msgid "Andreas Kainz"
-msgstr ""
+msgstr "Andreas Kainz"
 
 #: src/frontend/LabPlot.cpp:78
 #, kde-format
@@ -17963,7 +17967,7 @@ msgstr "解答关于 KDE 基础设施与翻译相关主题的诸多问题"
 #: src/frontend/LabPlot.cpp:83
 #, kde-format
 msgid "Fábián Kristóf-Szabolcs"
-msgstr ""
+msgstr "Fábián Kristóf-Szabolcs"
 
 #: src/frontend/LabPlot.cpp:83
 #, kde-format
@@ -17974,7 +17978,7 @@ msgstr "FITS 过滤器"
 #: src/frontend/LabPlot.cpp:84
 #, kde-format
 msgid "Garvit Khatri"
-msgstr ""
+msgstr "Garvit Khatri"
 
 #: src/frontend/LabPlot.cpp:85
 #, kde-format
@@ -17985,7 +17989,7 @@ msgstr "将 LabPlot 移植至 KF5 并集成 Cantor"
 #: src/frontend/LabPlot.cpp:88
 #, kde-format
 msgid "Christoph Roick"
-msgstr ""
+msgstr "Christoph Roick"
 
 #: src/frontend/LabPlot.cpp:89
 #, kde-format
@@ -20219,29 +20223,29 @@ msgstr "采样值"
 #: src/frontend/ui/spreadsheet/samplevalueswidget.ui:30
 #, kde-format
 msgid "Period:"
-msgstr ""
+msgstr "周期："
 
 #. i18n: ectx: property (text), widget (QLabel, lSampleSize)
 #: src/frontend/spreadsheet/SampleValuesDialog.cpp:105
 #: src/frontend/ui/dockwidgets/processbehaviorchartdock.ui:163
 #, kde-format
 msgid "Sample Size:"
-msgstr ""
+msgstr "样本大小："
 
 #: src/frontend/spreadsheet/SampleValuesDialog.cpp:205
 #, kde-format
 msgid "%1: sample values"
-msgstr ""
+msgstr "%1：采样值"
 
 #: src/frontend/spreadsheet/SampleValuesDialog.cpp:208
 #, kde-format
 msgid "Sample of %1"
-msgstr ""
+msgstr "%1 的样本"
 
 #: src/frontend/spreadsheet/SearchReplaceWidget.cpp:220
 #, kde-format
 msgid "Regular Expression"
-msgstr ""
+msgstr "正则表达式"
 
 #: src/frontend/spreadsheet/SearchReplaceWidget.cpp:1090
 #, kde-format
@@ -20258,162 +20262,162 @@ msgstr[0] "完成 %1 处替换"
 #: src/frontend/spreadsheet/SearchReplaceWidget.cpp:1461
 #, kde-format
 msgid "Add..."
-msgstr ""
+msgstr "添加..."
 
 #: src/frontend/spreadsheet/SearchReplaceWidget.cpp:1539
 #, kde-format
 msgid "Beginning of line"
-msgstr ""
+msgstr "行首"
 
 #: src/frontend/spreadsheet/SearchReplaceWidget.cpp:1540
 #, kde-format
 msgid "End of line"
-msgstr ""
+msgstr "行尾"
 
 #: src/frontend/spreadsheet/SearchReplaceWidget.cpp:1542
 #, kde-format
 msgid "Match any character excluding new line (by default)"
-msgstr ""
+msgstr "匹配任意字符（默认不含换行符）"
 
 #: src/frontend/spreadsheet/SearchReplaceWidget.cpp:1543
 #, kde-format
 msgid "One or more occurrences"
-msgstr ""
+msgstr "出现一次或多次"
 
 #: src/frontend/spreadsheet/SearchReplaceWidget.cpp:1544
 #, kde-format
 msgid "Zero or more occurrences"
-msgstr ""
+msgstr "出现零次或多次"
 
 #: src/frontend/spreadsheet/SearchReplaceWidget.cpp:1545
 #, kde-format
 msgid "Zero or one occurrences"
-msgstr ""
+msgstr "出现零次或一次"
 
 #: src/frontend/spreadsheet/SearchReplaceWidget.cpp:1546
 #, kde-format
 msgid "<a> through <b> occurrences"
-msgstr ""
+msgstr "出现 <a> 到 <b> 次"
 
 #: src/frontend/spreadsheet/SearchReplaceWidget.cpp:1548
 #, kde-format
 msgid "Group, capturing"
-msgstr ""
+msgstr "捕获组"
 
 #: src/frontend/spreadsheet/SearchReplaceWidget.cpp:1549
 #, kde-format
 msgid "Or"
-msgstr ""
+msgstr "或"
 
 #: src/frontend/spreadsheet/SearchReplaceWidget.cpp:1550
 #, kde-format
 msgid "Set of characters"
-msgstr ""
+msgstr "字符集"
 
 #: src/frontend/spreadsheet/SearchReplaceWidget.cpp:1551
 #, kde-format
 msgid "Negative set of characters"
-msgstr ""
+msgstr "否定字符集"
 
 #: src/frontend/spreadsheet/SearchReplaceWidget.cpp:1554
 #, kde-format
 msgid "Whole match reference"
-msgstr ""
+msgstr "整个匹配引用"
 
 #: src/frontend/spreadsheet/SearchReplaceWidget.cpp:1564
 #, kde-format
 msgid "Reference"
-msgstr ""
+msgstr "引用"
 
 #: src/frontend/spreadsheet/SearchReplaceWidget.cpp:1570
 #, kde-format
 msgid "Line break"
-msgstr ""
+msgstr "换行符"
 
 #: src/frontend/spreadsheet/SearchReplaceWidget.cpp:1571
 #, kde-format
 msgid "Tab"
-msgstr ""
+msgstr "制表符"
 
 #: src/frontend/spreadsheet/SearchReplaceWidget.cpp:1574
 #, kde-format
 msgid "Word boundary"
-msgstr ""
+msgstr "单词边界"
 
 #: src/frontend/spreadsheet/SearchReplaceWidget.cpp:1575
 #, kde-format
 msgid "Not word boundary"
-msgstr ""
+msgstr "非单词边界"
 
 #: src/frontend/spreadsheet/SearchReplaceWidget.cpp:1576
 #, kde-format
 msgid "Digit"
-msgstr ""
+msgstr "数字"
 
 #: src/frontend/spreadsheet/SearchReplaceWidget.cpp:1577
 #, kde-format
 msgid "Non-digit"
-msgstr ""
+msgstr "非数字"
 
 #: src/frontend/spreadsheet/SearchReplaceWidget.cpp:1578
 #, kde-format
 msgid "Whitespace (excluding line breaks)"
-msgstr ""
+msgstr "空白字符（不含换行符）"
 
 #: src/frontend/spreadsheet/SearchReplaceWidget.cpp:1579
 #, kde-format
 msgid "Non-whitespace"
-msgstr ""
+msgstr "非空白字符"
 
 #: src/frontend/spreadsheet/SearchReplaceWidget.cpp:1580
 #, kde-format
 msgid "Word character (alphanumerics plus '_')"
-msgstr ""
+msgstr "单词字符（字母、数字及 '_'）"
 
 #: src/frontend/spreadsheet/SearchReplaceWidget.cpp:1581
 #, kde-format
 msgid "Non-word character"
-msgstr ""
+msgstr "非单词字符"
 
 #: src/frontend/spreadsheet/SearchReplaceWidget.cpp:1584
 #, kde-format
 msgid "Octal character 000 to 377 (2^8-1)"
-msgstr ""
+msgstr "八进制字符 000 到 377 (2^8-1)"
 
 #: src/frontend/spreadsheet/SearchReplaceWidget.cpp:1585
 #, kde-format
 msgid "Hex character 0000 to FFFF (2^16-1)"
-msgstr ""
+msgstr "十六进制字符 0000 到 FFFF (2^16-1)"
 
 #: src/frontend/spreadsheet/SearchReplaceWidget.cpp:1586
 #, kde-format
 msgid "Backslash"
-msgstr ""
+msgstr "反斜杠"
 
 #: src/frontend/spreadsheet/SearchReplaceWidget.cpp:1590
 #, kde-format
 msgid "Group, non-capturing"
-msgstr ""
+msgstr "非捕获组"
 
 #: src/frontend/spreadsheet/SearchReplaceWidget.cpp:1591
 #, kde-format
 msgid "Positive Lookahead"
-msgstr ""
+msgstr "正向先行断言"
 
 #: src/frontend/spreadsheet/SearchReplaceWidget.cpp:1592
 #, kde-format
 msgid "Negative lookahead"
-msgstr ""
+msgstr "负向先行断言"
 
 #: src/frontend/spreadsheet/SearchReplaceWidget.cpp:1596
 #, kde-format
 msgid "Fixed-length positive lookbehind"
-msgstr ""
+msgstr "固定长度正向后发断言"
 
 #: src/frontend/spreadsheet/SearchReplaceWidget.cpp:1597
 #, kde-format
 msgid "Fixed-length negative lookbehind"
-msgstr ""
+msgstr "固定长度负向后发断言"
 
 #: src/frontend/spreadsheet/SortDialog.cpp:33
 #, kde-format
@@ -20436,7 +20440,7 @@ msgstr "排序"
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:134
 #, kde-format
 msgid "Zoom level"
-msgstr ""
+msgstr "缩放级别"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:358
 #, kde-format
@@ -20464,7 +20468,7 @@ msgstr "行号"
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:369
 #, kde-format
 msgid "Uniform Random Values"
-msgstr ""
+msgstr "均匀随机值"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:370
 #, kde-format
@@ -20479,7 +20483,7 @@ msgstr "等距值"
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:372
 #, kde-format
 msgid "Equidistant Date&Time Values"
-msgstr ""
+msgstr "等距日期&时间值"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:375
 #, kde-format
@@ -20513,12 +20517,12 @@ msgstr "清空数据表"
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:383
 #, kde-format
 msgid "Clear Masks"
-msgstr ""
+msgstr "清除掩码"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:384
 #, kde-format
 msgid "Transpose"
-msgstr ""
+msgstr "转置"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:386
 #, kde-format
@@ -20541,7 +20545,7 @@ msgstr "列统计..."
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:392
 #, kde-format
 msgid "Columns Statistics Spreadsheet"
-msgstr ""
+msgstr "列统计电子表格"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:398
 #, kde-format
@@ -20710,7 +20714,7 @@ msgstr "行统计(&C)"
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:2348
 #, kde-format
 msgid "Seasonal Decomposition"
-msgstr ""
+msgstr "季节性分解"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:604
 #, kde-format
@@ -20731,7 +20735,7 @@ msgstr "数据分析并绘图"
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:639
 #, kde-format
 msgid "Time Series Analysis"
-msgstr ""
+msgstr "时间序列分析"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:648
 #, kde-format
@@ -20768,17 +20772,17 @@ msgstr "解冻列"
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:1957
 #, kde-format
 msgid "Import Headers"
-msgstr ""
+msgstr "导入表头"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:1958
 #, kde-format
 msgid "Do you want to use the first row as column headers?"
-msgstr ""
+msgstr "要将第一行用作列标题吗？"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:2121
 #, kde-format
 msgid "Not enough memory to finalize this operation."
-msgstr ""
+msgstr "内存不足，无法完成此操作。"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:2135
 #, kde-format
@@ -20794,7 +20798,7 @@ msgstr "%1：取消屏蔽选中的单元格"
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:2367
 #, kde-format
 msgid "Seasonal Decomposition for %1"
-msgstr ""
+msgstr "%1 的季节性分解"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:2388
 #, kde-format
@@ -20829,13 +20833,13 @@ msgstr "使用常数填充选区"
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:2801
 #, kde-format
 msgid "Insert empty columns"
-msgstr ""
+msgstr "插入空列"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:2764
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:2802
 #, kde-format
 msgid "Enter the number of columns to insert"
-msgstr ""
+msgstr "输入要插入的列数"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:2835
 #, kde-format
@@ -20853,17 +20857,17 @@ msgstr[0] "%1：倒数列"
 msgid ""
 "The selected columns have different data types and cannot be flattened "
 "because of this. "
-msgstr ""
+msgstr "所选列具有不同的数据类型，因此无法展平。"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:3018
 #, kde-format
 msgid "The spreadsheet has %1 rows. Do you really want to transpose it?"
-msgstr ""
+msgstr "该电子表格有 %1 行。确定要转置吗？"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:3019
 #, kde-format
 msgid "Transpose Spreadsheet"
-msgstr ""
+msgstr "转置电子表格"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:3055
 #, kde-format
@@ -20873,70 +20877,70 @@ msgstr "%1：归一化列"
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:3075
 #, kde-format
 msgid "Sum = 0"
-msgstr ""
+msgstr "求和 = 0"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:3086
 #, kde-format
 msgid "Min = 0"
-msgstr ""
+msgstr "最小值 = 0"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:3097
 #, kde-format
 msgid "Max = 0"
-msgstr ""
+msgstr "最大值 = 0"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:3108
 #, kde-format
 msgid "Count = 0"
-msgstr ""
+msgstr "计数 = 0"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:3119
 #, kde-format
 msgid "Mean = 0"
-msgstr ""
+msgstr "平均值 = 0"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:3130
 #, kde-format
 msgid "Median = 0"
-msgstr ""
+msgstr "中位数 = 0"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:3142
 #, kde-format
 msgid "Mode = 0"
-msgstr ""
+msgstr "众数 = 0"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:3144
 #, kde-format
 msgid "'Mode not defined'"
-msgstr ""
+msgstr "“未定义众数”"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:3155
 #, kde-format
 msgid "Range = 0"
-msgstr ""
+msgstr "极差 = 0"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:3166
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:3200
 #, kde-format
 msgid "SD = 0"
-msgstr ""
+msgstr "标准差 = 0"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:3177
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:3212
 #, kde-format
 msgid "MAD = 0"
-msgstr ""
+msgstr "平均绝对偏差 = 0"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:3188
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:3224
 #, kde-format
 msgid "IQR = 0"
-msgstr ""
+msgstr "四分位距 = 0"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:3236
 #, kde-format
 msgid "Max - Min = 0"
-msgstr ""
+msgstr "最大值 - 最小值 = 0"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:3255
 #, kde-format
@@ -20956,49 +20960,49 @@ msgstr "%1：列统计"
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:3414
 #, kde-format
 msgid "Selection in %1"
-msgstr ""
+msgstr "%1 中的选区"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:3457
 #, kde-format
 msgid "%1: row statistics"
-msgstr ""
+msgstr "%1：行统计"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:3467
 #, kde-format
 msgid "Row %1"
-msgstr ""
+msgstr "第 %1 行"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:3492
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:3528
 #, kde-format
 msgid "Insert multiple rows"
-msgstr ""
+msgstr "插入多行"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:3493
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:3529
 #, kde-format
 msgid "Enter the number of rows to insert"
-msgstr ""
+msgstr "输入要插入的行数"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:3564
 #, kde-format
 msgid "%1: remove selected rows"
-msgstr ""
+msgstr "%1：删除所选行"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:3619
 #, kde-format
 msgid "%1: clear selected cells"
-msgstr ""
+msgstr "%1：清除所选单元格"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:3887
 #, kde-format
 msgid "Selected 1: %1 rows, %2 columns"
-msgstr ""
+msgstr "已选择 1：%1 行，%2 列"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:3896
 #, kde-format
 msgid "Selected: %1 cells"
-msgstr ""
+msgstr "已选择：%1 个单元格"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:3915
 #, kde-format
@@ -21015,53 +21019,53 @@ msgstr[0] "列"
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:3917
 #, kde-format
 msgid "cells"
-msgstr ""
+msgstr "单元格"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:3918
 #, kde-format
 msgid "masked value"
-msgstr ""
+msgstr "已屏蔽值"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:3918
 #, kde-format
 msgid "masked values"
-msgstr ""
+msgstr "已屏蔽值"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:3919
 #, kde-format
 msgid "missing value"
-msgstr ""
+msgstr "缺失值"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:3919
 #, kde-format
 msgid "missing values"
-msgstr ""
+msgstr "缺失值"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:3920
 #, kde-format
 msgid " , "
-msgstr ""
+msgstr "，"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:3920
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:3921
 #, kde-format
 msgid "%1"
-msgstr ""
+msgstr "%1"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:3921
 #, kde-format
 msgid ", "
-msgstr ""
+msgstr "，"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:3925
 #, kde-format
 msgid "Selected: %1 %2, %3 %4%5 %6 %7 %8"
-msgstr "已选定: %1 %2, %3 %4%5 %6 %7 %8"
+msgstr "已选择：%1 %2，%3 %4%5 %6 %7 %8"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:3935
 #, kde-format
 msgid "Selected: %1 %2%3 %4 %5 %6"
-msgstr ""
+msgstr "已选择：%1 %2%3 %4 %5 %6"
 
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:4014
 #, kde-format
@@ -21082,7 +21086,7 @@ msgstr "在 SQLite 数据库 %1 中创建表失败。"
 #: src/frontend/spreadsheet/SpreadsheetView.cpp:4739
 #, kde-format
 msgid "Failed to insert values into the table."
-msgstr ""
+msgstr "无法将值插入表格。"
 
 #. i18n: ectx: property (text), widget (QLabel, label)
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:63
@@ -21094,22 +21098,22 @@ msgstr "位置量度"
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:68
 #, kde-format
 msgid "Arithmetic Mean"
-msgstr ""
+msgstr "算术平均数"
 
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:69
 #, kde-format
 msgid "Geometric Mean"
-msgstr ""
+msgstr "几何平均数"
 
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:70
 #, kde-format
 msgid "Harmonic Mean"
-msgstr ""
+msgstr "调和平均数"
 
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:71
 #, kde-format
 msgid "Contraharmonic Mean"
-msgstr ""
+msgstr "反调和平均数"
 
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:73
 #, kde-format
@@ -21131,22 +21135,22 @@ msgstr "离散量度"
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:83
 #, kde-format
 msgid "Mean Absolute Deviation Around Mean"
-msgstr ""
+msgstr "围绕平均值的平均绝对偏差"
 
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:84
 #, kde-format
 msgid "Mean Absolute Deviation Around Median"
-msgstr ""
+msgstr "围绕中位数的平均绝对偏差"
 
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:85
 #, kde-format
 msgid "Median Absolute Deviation"
-msgstr ""
+msgstr "中位数绝对偏差"
 
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:87
 #, kde-format
 msgid "Average 2-Period Moving Range"
-msgstr ""
+msgstr "2 期平均移动极差"
 
 #. i18n: ectx: property (text), widget (QLabel, label_3)
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:90
@@ -21158,7 +21162,7 @@ msgstr "形状量度"
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:99
 #, kde-format
 msgid "Unique Values"
-msgstr ""
+msgstr "唯一值"
 
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:122
 #, kde-format
@@ -21173,17 +21177,17 @@ msgstr "正态 Q-Q 图"
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:157
 #, kde-format
 msgid "Pareto Plot"
-msgstr ""
+msgstr "帕累托图"
 
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:234
 #, kde-format
 msgid "Frequency Table"
-msgstr ""
+msgstr "频数表"
 
 #: src/frontend/spreadsheet/StatisticsColumnWidget.cpp:236
 #, kde-format
 msgid "Percent"
-msgstr ""
+msgstr "百分比"
 
 #. i18n: ectx: property (text), widget (QPushButton, pbLoadFunction)
 #: src/frontend/TemplateHandler.cpp:181
@@ -21291,27 +21295,27 @@ msgstr "新的默认模板已保存。"
 #: src/frontend/ThemeHandler.cpp:141
 #, kde-format
 msgid "Theme '%1'"
-msgstr ""
+msgstr "主题「%1」"
 
 #: src/frontend/ThemeHandler.cpp:142
 #, kde-format
 msgid "Theme '%1' is active. Click on the button to change the theme."
-msgstr ""
+msgstr "主题「%1」已激活。点击按钮更改主题。"
 
 #: src/frontend/ThemeHandler.cpp:145
 #, kde-format
 msgid "No theme is active. Click on the button to select a theme."
-msgstr ""
+msgstr "未激活任何主题。点击按钮选择一个主题。"
 
 #: src/frontend/ThemeHandler.cpp:156
 #, kde-format
 msgid "Theme \"%1\" was loaded."
-msgstr ""
+msgstr "已加载主题「%1」。"
 
 #: src/frontend/ThemeHandler.cpp:158
 #, kde-format
 msgid "Theming deactivated."
-msgstr ""
+msgstr "主题功能已停用。"
 
 #. i18n: ectx: property (text), widget (QLabel, lCategory)
 #. i18n: ectx: property (text), widget (QLabel, lCollections)
@@ -21359,7 +21363,7 @@ msgstr "在此输入搜索条件"
 #: src/frontend/ui/datapickercurvewidget.ui:39
 #, kde-format
 msgid "Y-error type:"
-msgstr ""
+msgstr "Y 误差类型："
 
 #. i18n: ectx: property (text), widget (QLabel, lName)
 #. i18n: ectx: property (text), widget (QLabel, label_7)
@@ -21423,13 +21427,13 @@ msgstr "名称："
 #: src/frontend/ui/datapickercurvewidget.ui:100
 #, kde-format
 msgid "Error Type"
-msgstr ""
+msgstr "误差类型"
 
 #. i18n: ectx: property (text), widget (QLabel, lXErrorType)
 #: src/frontend/ui/datapickercurvewidget.ui:113
 #, kde-format
 msgid "X-error type:"
-msgstr ""
+msgstr "X 误差类型："
 
 #. i18n: ectx: attribute (title), widget (QWidget, tabSymbol)
 #: src/frontend/ui/datapickercurvewidget.ui:186
@@ -21748,7 +21752,7 @@ msgstr " 选择图像文件"
 #: src/frontend/ui/datapickerimagewidget.ui:779
 #, kde-format
 msgid "Number of pixels between two neighbor data points"
-msgstr ""
+msgstr "两个相邻数据点之间的像素数"
 
 #. i18n: ectx: property (suffix), widget (QSpinBox, sbPointSeparation)
 #. i18n: ectx: property (suffix), widget (QSpinBox, sbMinSegmentLength)
@@ -21756,13 +21760,13 @@ msgstr ""
 #: src/frontend/ui/datapickerimagewidget.ui:238
 #, kde-format
 msgid " px"
-msgstr ""
+msgstr " 像素"
 
 #. i18n: ectx: property (text), widget (QLabel, lRefPoint)
 #: src/frontend/ui/datapickerimagewidget.ui:155
 #, kde-format
 msgid "References"
-msgstr ""
+msgstr "参考点"
 
 #. i18n: ectx: property (text), widget (QLabel, lRefPoint2)
 #: src/frontend/ui/datapickerimagewidget.ui:171
@@ -21774,7 +21778,7 @@ msgstr "2."
 #: src/frontend/ui/datapickerimagewidget.ui:181
 #, kde-format
 msgid "x+y+z="
-msgstr ""
+msgstr "x+y+z="
 
 #. i18n: ectx: property (text), widget (QLabel, lRotation)
 #. i18n: ectx: property (text), widget (QLabel, lLabelsRotation)
@@ -21813,13 +21817,13 @@ msgstr "°"
 #: src/frontend/ui/datapickerimagewidget.ui:245
 #, kde-format
 msgid "Minimum segment length detection"
-msgstr ""
+msgstr "最小线段长度检测"
 
 #. i18n: ectx: property (text), widget (QLabel, lMinSegmentLength)
 #: src/frontend/ui/datapickerimagewidget.ui:248
 #, kde-format
 msgid "Min. Length:"
-msgstr ""
+msgstr "最小长度："
 
 #. i18n: ectx: property (text), widget (QLabel, lRefPoint1)
 #: src/frontend/ui/datapickerimagewidget.ui:280
@@ -21835,7 +21839,7 @@ msgstr "1."
 #: src/frontend/ui/datapickerimagewidget.ui:449
 #, kde-format
 msgid "dd.MM.yyyy HH:mm"
-msgstr ""
+msgstr "yyyy-MM-dd HH:mm"
 
 #. i18n: ectx: property (text), widget (QLabel, lPositionX3)
 #. i18n: ectx: property (text), widget (QLabel, lPositionX1)
@@ -21883,13 +21887,13 @@ msgstr "图像："
 #: src/frontend/ui/datapickerimagewidget.ui:701
 #, kde-format
 msgid "Embed"
-msgstr ""
+msgstr "嵌入"
 
 #. i18n: ectx: property (text), widget (QCheckBox, cbFileRelativePath)
 #: src/frontend/ui/datapickerimagewidget.ui:708
 #, kde-format
 msgid "Relative Path"
-msgstr ""
+msgstr "相对路径"
 
 #. i18n: ectx: property (text), widget (QLabel, lDataType)
 #. i18n: ectx: property (text), widget (QLabel, lUpdateType)
@@ -21937,19 +21941,19 @@ msgstr "类型："
 #: src/frontend/ui/datapickerimagewidget.ui:782
 #, kde-format
 msgid "Separation:"
-msgstr ""
+msgstr "间距："
 
 #. i18n: ectx: property (text), widget (QLabel, label_2)
 #: src/frontend/ui/datapickerimagewidget.ui:812
 #, kde-format
 msgid "Datetime"
-msgstr ""
+msgstr "日期时间"
 
 #. i18n: ectx: attribute (title), widget (QWidget, tSymbol)
 #: src/frontend/ui/datapickerimagewidget.ui:820
 #, kde-format
 msgid "Ref. Points Symbol"
-msgstr ""
+msgstr "参考点符号"
 
 #. i18n: ectx: attribute (title), widget (QWidget, tEdit)
 #: src/frontend/ui/datapickerimagewidget.ui:847
@@ -21974,7 +21978,7 @@ msgstr "亮度："
 #: src/frontend/ui/labelwidget.ui:383 src/frontend/ui/labelwidget.ui:619
 #, kde-format
 msgid "Vertical position relative to label's parent"
-msgstr ""
+msgstr "相对于标签父级的垂直位置"
 
 #. i18n: ectx: property (text), widget (QLabel, lHue)
 #: src/frontend/ui/datapickerimagewidget.ui:917
@@ -22208,7 +22212,7 @@ msgstr "创建索引列"
 #: src/frontend/ui/worksheet/worksheetpreviewwidget.ui:14
 #, kde-format
 msgid "Form"
-msgstr ""
+msgstr "表单"
 
 #. i18n: ectx: property (text), widget (QLabel, label_2)
 #: src/frontend/ui/datasources/CANOptionsWidget.ui:25
@@ -22239,7 +22243,7 @@ msgstr "允许"
 #: src/frontend/ui/datasources/databasemanagerwidget.ui:46
 #, kde-format
 msgid "Connection String:"
-msgstr ""
+msgstr "连接字符串："
 
 #. i18n: ectx: property (text), widget (QLabel, lDriver)
 #: src/frontend/ui/datasources/databasemanagerwidget.ui:66
@@ -22289,31 +22293,31 @@ msgstr "密码："
 #: src/frontend/ui/datasources/datasetmetadatamanagerwidget.ui:34
 #, kde-format
 msgid "Column Descriptions"
-msgstr ""
+msgstr "列描述"
 
 #. i18n: ectx: property (text), widget (QPushButton, bDelete)
 #: src/frontend/ui/datasources/datasetmetadatamanagerwidget.ui:40
 #, kde-format
 msgid "Delete Description"
-msgstr ""
+msgstr "删除描述"
 
 #. i18n: ectx: property (text), widget (QPushButton, bNewColumn)
 #: src/frontend/ui/datasources/datasetmetadatamanagerwidget.ui:47
 #, kde-format
 msgid "Add new description"
-msgstr ""
+msgstr "添加新描述"
 
 #. i18n: ectx: property (title), widget (QGroupBox, gbFilter)
 #: src/frontend/ui/datasources/datasetmetadatamanagerwidget.ui:73
 #, kde-format
 msgid "Filter Options"
-msgstr ""
+msgstr "过滤选项"
 
 #. i18n: ectx: property (text), widget (QLabel, lComment)
 #: src/frontend/ui/datasources/datasetmetadatamanagerwidget.ui:79
 #, kde-format
 msgid "Comment character:"
-msgstr ""
+msgstr "注释字符："
 
 #. i18n: ectx: property (text), widget (QLabel, lSeparator)
 #. i18n: ectx: property (text), widget (QLabel, lSeparatingCharacter)
@@ -22327,7 +22331,7 @@ msgstr "分隔字符串："
 #: src/frontend/ui/datasources/datasetmetadatamanagerwidget.ui:93
 #, kde-format
 msgid "Number format:"
-msgstr ""
+msgstr "数字格式："
 
 #. i18n: ectx: property (text), widget (QLabel, lDateTimeFormat)
 #: src/frontend/ui/datasources/datasetmetadatamanagerwidget.ui:100
@@ -22336,19 +22340,19 @@ msgstr ""
 #: src/frontend/ui/datasources/mcapoptionswidget.ui:75
 #, kde-format
 msgid "DateTime format:"
-msgstr ""
+msgstr "日期时间格式："
 
 #. i18n: ectx: property (text), widget (QCheckBox, chbHeader)
 #: src/frontend/ui/datasources/datasetmetadatamanagerwidget.ui:107
 #, kde-format
 msgid "Use the first row to name the vectors"
-msgstr ""
+msgstr "使用第一行作为向量名称"
 
 #. i18n: ectx: property (text), widget (QCheckBox, chbSimplifyWhitespaces)
 #: src/frontend/ui/datasources/datasetmetadatamanagerwidget.ui:127
 #, kde-format
 msgid "Simplify whitespaces"
-msgstr ""
+msgstr "简化空白字符"
 
 #. i18n: ectx: property (text), widget (QCheckBox, chbSkipEmptyParts)
 #: src/frontend/ui/datasources/datasetmetadatamanagerwidget.ui:137
@@ -22360,37 +22364,37 @@ msgstr "跳过空部分"
 #: src/frontend/ui/datasources/datasetmetadatamanagerwidget.ui:144
 #, kde-format
 msgid "Remove quotes"
-msgstr ""
+msgstr "移除引号"
 
 #. i18n: ectx: property (text), widget (QLabel, lFileName)
 #: src/frontend/ui/datasources/datasetmetadatamanagerwidget.ui:193
 #, kde-format
 msgid "Short name"
-msgstr ""
+msgstr "简称"
 
 #. i18n: ectx: property (text), widget (QLabel, lDownloadUrl)
 #: src/frontend/ui/datasources/datasetmetadatamanagerwidget.ui:203
 #, kde-format
 msgid "Download URL"
-msgstr ""
+msgstr "下载 URL"
 
 #. i18n: ectx: property (text), widget (QLabel, lSubcategory)
 #: src/frontend/ui/datasources/datasetmetadatamanagerwidget.ui:217
 #, kde-format
 msgid "Subcategory"
-msgstr ""
+msgstr "子类别"
 
 #. i18n: ectx: property (text), widget (QLabel, lDatasetName)
 #: src/frontend/ui/datasources/datasetmetadatamanagerwidget.ui:231
 #, kde-format
 msgid "Full name"
-msgstr ""
+msgstr "全称"
 
 #. i18n: ectx: property (text), widget (QLabel, lCollection)
 #: src/frontend/ui/datasources/datasetmetadatamanagerwidget.ui:238
 #, kde-format
 msgid "Collection"
-msgstr ""
+msgstr "集合"
 
 #. i18n: ectx: property (text), widget (QLabel, label)
 #. i18n: ectx: property (text), widget (QLabel, lPreviewLines)
@@ -22429,7 +22433,7 @@ msgstr "刷新"
 #: src/frontend/ui/datasources/hdf5optionswidget.ui:71
 #, kde-format
 msgid "Shows the content of the selected HDF5 file"
-msgstr ""
+msgstr "显示所选 HDF5 文件的内容"
 
 #. i18n: ectx: property (text), widget (QLabel, lImportFormat)
 #: src/frontend/ui/datasources/imageoptionswidget.ui:30
@@ -22447,7 +22451,7 @@ msgstr "选择如何导入图像"
 #: src/frontend/ui/datasources/importdatasetwidget.ui:103
 #, kde-format
 msgid "Categories"
-msgstr ""
+msgstr "类别"
 
 #. i18n: ectx: property (title), widget (QGroupBox, gbDataSource)
 #: src/frontend/ui/datasources/importfilewidget.ui:44
@@ -22517,7 +22521,7 @@ msgstr "串口"
 #: src/frontend/ui/dockwidgets/livedatadock.ui:92
 #, kde-format
 msgid "LWT:"
-msgstr ""
+msgstr "LWT："
 
 #. i18n: ectx: property (text), widget (QLabel, lDBCDatabase)
 #: src/frontend/ui/datasources/importfilewidget.ui:161
@@ -22586,7 +22590,7 @@ msgstr "主题:"
 #: src/frontend/ui/datasources/importfilewidget.ui:347
 #, kde-format
 msgid "Topics:"
-msgstr ""
+msgstr "主题："
 
 #. i18n: ectx: property (text), widget (QLabel, lPrecision)
 #. i18n: ectx: property (text), widget (QLabel, lLabelsPrecision)
@@ -22737,13 +22741,13 @@ msgstr "链接到文件"
 #: src/frontend/ui/PlotTemplateDialog.ui:14
 #, kde-format
 msgid "Dialog"
-msgstr ""
+msgstr "对话框"
 
 #. i18n: ectx: property (text), widget (QLabel, lGraphLayer)
 #: src/frontend/ui/datasources/importoriginlayersdialog.ui:27
 #, kde-format
 msgid "Import As"
-msgstr ""
+msgstr "导入为"
 
 #. i18n: ectx: property (text), widget (QLabel, lFileName)
 #: src/frontend/ui/datasources/importprojectwidget.ui:23
@@ -22758,19 +22762,19 @@ msgstr "文件名："
 #: src/frontend/ui/datasources/importprojectwidget.ui:49
 #, kde-format
 msgid "Objects to Import"
-msgstr ""
+msgstr "要导入的对象"
 
 #. i18n: ectx: property (text), widget (QLabel, lGraphLayer)
 #: src/frontend/ui/datasources/importprojectwidget.ui:58
 #, kde-format
 msgid "Graph Layers:"
-msgstr ""
+msgstr "图形图层："
 
 #. i18n: ectx: property (text), widget (QLabel, lUnusedObjects)
 #: src/frontend/ui/datasources/importprojectwidget.ui:82
 #, kde-format
 msgid "Unused Objects:"
-msgstr ""
+msgstr "未使用的对象："
 
 #. i18n: ectx: property (text), widget (QLabel, lCustomFolder)
 #. i18n: ectx: property (text), widget (QLabel, lFolder)
@@ -22778,13 +22782,13 @@ msgstr ""
 #: src/frontend/ui/PlotTemplateDialog.ui:127
 #, kde-format
 msgid "Folder:"
-msgstr ""
+msgstr "文件夹："
 
 #. i18n: ectx: property (text), widget (QLabel, lImportFrom)
 #: src/frontend/ui/datasources/importsqldatabasewidget.ui:65
 #, kde-format
 msgid "Import from:"
-msgstr ""
+msgstr "导入自："
 
 #. i18n: ectx: property (text), widget (QLabel, lDecimalSeparator)
 #: src/frontend/ui/datasources/importsqldatabasewidget.ui:91
@@ -22804,19 +22808,19 @@ msgstr "查询"
 #: src/frontend/ui/datasources/importwarningsdialog.ui:14
 #, kde-format
 msgid "Import Warnings"
-msgstr ""
+msgstr "导入警告"
 
 #. i18n: ectx: property (text), widget (QPushButton, pbOk)
 #: src/frontend/ui/datasources/importwarningsdialog.ui:38
 #, kde-format
 msgid "OK"
-msgstr ""
+msgstr "确定"
 
 #. i18n: ectx: property (text), widget (QCheckBox, chbImportObjectNames)
 #: src/frontend/ui/datasources/jsonoptionswidget.ui:99
 #, kde-format
 msgid "Import object names"
-msgstr ""
+msgstr "导入对象名称"
 
 #. i18n: ectx: property (toolTip), widget (QTableWidget, twContent)
 #. i18n: ectx: property (toolTip), widget (QTreeWidget, twContent)
@@ -22824,7 +22828,7 @@ msgstr ""
 #: src/frontend/ui/datasources/netcdfoptionswidget.ui:23
 #, kde-format
 msgid "Shows the content of the selected NetCDF file"
-msgstr ""
+msgstr "显示所选 NetCDF 文件的内容"
 
 #. i18n: ectx: property (text), widget (QTableWidget, twContent)
 #: src/frontend/ui/datasources/matiooptionswidget.ui:27
@@ -22898,7 +22902,7 @@ msgstr "解释保留消息"
 #: src/frontend/ui/datasources/mqtterrorwidget.ui:14
 #, kde-format
 msgid "MQTT Error Widget"
-msgstr ""
+msgstr "MQTT 错误部件"
 
 #. i18n: ectx: property (text), widget (QLabel, lUserName)
 #: src/frontend/ui/datasources/mqtterrorwidget.ui:33
@@ -22910,43 +22914,43 @@ msgstr "用户名："
 #: src/frontend/ui/datasources/mqtterrorwidget.ui:53
 #, kde-format
 msgid "Make Changes"
-msgstr ""
+msgstr "应用更改"
 
 #. i18n: ectx: property (text), widget (QTreeWidget, twSubscriptions)
 #: src/frontend/ui/datasources/mqttsubscriptionwidget.ui:92
 #, kde-format
 msgid "Subscribed"
-msgstr ""
+msgstr "已订阅"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, cbQos)
 #: src/frontend/ui/datasources/mqttsubscriptionwidget.ui:155
 #, kde-format
 msgid "QoS 0"
-msgstr ""
+msgstr "QoS 0"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, cbQos)
 #: src/frontend/ui/datasources/mqttsubscriptionwidget.ui:160
 #, kde-format
 msgid "QoS 1"
-msgstr ""
+msgstr "QoS 1"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, cbQos)
 #: src/frontend/ui/datasources/mqttsubscriptionwidget.ui:165
 #, kde-format
 msgid "QoS 2"
-msgstr ""
+msgstr "QoS 2"
 
 #. i18n: ectx: property (toolTip), widget (QListWidget, lwColumns)
 #: src/frontend/ui/datasources/parquetoptionswidget.ui:93
 #, kde-format
 msgid "Select which columns to import"
-msgstr ""
+msgstr "选择要导入的列"
 
 #. i18n: ectx: property (text), widget (QPushButton, bDeselectAll)
 #: src/frontend/ui/datasources/parquetoptionswidget.ui:109
 #, kde-format
 msgid "Deselect All"
-msgstr ""
+msgstr "取消全选"
 
 #. i18n: ectx: property (toolTip), widget (QTreeWidget, twContent)
 #: src/frontend/ui/datasources/rootoptionswidget.ui:30
@@ -23168,7 +23172,7 @@ msgstr "标签列："
 #: src/frontend/ui/dockwidgets/axisdock.ui:1116
 #, kde-format
 msgid "Position Column:"
-msgstr ""
+msgstr "位置列："
 
 #. i18n: ectx: property (text), widget (QLabel, lPosition)
 #. i18n: ectx: property (text), widget (QLabel, lOrientation)
@@ -23532,14 +23536,14 @@ msgstr "填充"
 #: src/frontend/ui/dockwidgets/boxplotdock.ui:389
 #, kde-format
 msgid "Width"
-msgstr ""
+msgstr "宽度"
 
 #. i18n: ectx: property (suffix), widget (QSpinBox, sbWidthFactor)
 #: src/frontend/ui/dockwidgets/barplotdock.ui:342
 #: src/frontend/ui/dockwidgets/boxplotdock.ui:402
 #, no-c-format, kde-format
 msgid "%"
-msgstr ""
+msgstr "%"
 
 #. i18n: ectx: property (text), widget (QLabel, lNotches)
 #: src/frontend/ui/dockwidgets/boxplotdock.ui:30
@@ -23551,85 +23555,85 @@ msgstr ""
 #: src/frontend/ui/dockwidgets/boxplotdock.ui:37
 #, kde-format
 msgid "Ordering:"
-msgstr ""
+msgstr "排序："
 
 #. i18n: ectx: property (text), widget (QLabel, lWhiskersType)
 #: src/frontend/ui/dockwidgets/boxplotdock.ui:107
 #, kde-format
 msgid "Whiskers:"
-msgstr ""
+msgstr "须："
 
 #. i18n: ectx: property (text), widget (QLabel, lWhiskersRangeParameter)
 #: src/frontend/ui/dockwidgets/boxplotdock.ui:114
 #, kde-format
 msgid "k:"
-msgstr ""
+msgstr "k："
 
 #. i18n: ectx: property (text), widget (QLabel, lVariableWidth)
 #: src/frontend/ui/dockwidgets/boxplotdock.ui:220
 #, kde-format
 msgid "Variable Width:"
-msgstr ""
+msgstr "可变宽度："
 
 #. i18n: ectx: attribute (title), widget (QWidget, tabBox)
 #: src/frontend/ui/dockwidgets/boxplotdock.ui:249
 #, kde-format
 msgid "Box"
-msgstr ""
+msgstr "箱体"
 
 #. i18n: ectx: property (text), widget (QLabel, lMedianLine)
 #: src/frontend/ui/dockwidgets/boxplotdock.ui:340
 #, kde-format
 msgid "Median Line"
-msgstr ""
+msgstr "中位数线"
 
 #. i18n: ectx: attribute (title), widget (QWidget, tabSymbol)
 #: src/frontend/ui/dockwidgets/boxplotdock.ui:479
 #, kde-format
 msgid "Markers"
-msgstr ""
+msgstr "标记"
 
 #. i18n: ectx: property (text), widget (QRadioButton, rbOutlier)
 #: src/frontend/ui/dockwidgets/boxplotdock.ui:532
 #, kde-format
 msgid "Outlier"
-msgstr ""
+msgstr "离群值"
 
 #. i18n: ectx: property (text), widget (QRadioButton, rbFarOut)
 #: src/frontend/ui/dockwidgets/boxplotdock.ui:539
 #, kde-format
 msgid "Far Out"
-msgstr ""
+msgstr "极端离群值"
 
 #. i18n: ectx: property (text), widget (QRadioButton, rbData)
 #: src/frontend/ui/dockwidgets/boxplotdock.ui:546
 #, kde-format
 msgid "Data (excl. Outlier and Far Out)"
-msgstr ""
+msgstr "数据（不含离群值和极端离群值）"
 
 #. i18n: ectx: property (text), widget (QRadioButton, rbWhiskerEnd)
 #: src/frontend/ui/dockwidgets/boxplotdock.ui:553
 #, kde-format
 msgid "Whisker End"
-msgstr ""
+msgstr "须末端"
 
 #. i18n: ectx: property (text), widget (QCheckBox, chkJitteringEnabled)
 #: src/frontend/ui/dockwidgets/boxplotdock.ui:576
 #, kde-format
 msgid "Jitter"
-msgstr ""
+msgstr "抖动"
 
 #. i18n: ectx: attribute (title), widget (QWidget, tabWhiskers)
 #: src/frontend/ui/dockwidgets/boxplotdock.ui:619
 #, kde-format
 msgid "Whiskers"
-msgstr ""
+msgstr "须"
 
 #. i18n: ectx: property (text), widget (QLabel, lWhiskersCap)
 #: src/frontend/ui/dockwidgets/boxplotdock.ui:646
 #, kde-format
 msgid "Cap"
-msgstr ""
+msgstr "端帽"
 
 #. i18n: ectx: attribute (title), widget (QWidget, tabMargins)
 #. i18n: ectx: attribute (title), widget (QWidget, tabMarginalPlots)
@@ -23675,7 +23679,7 @@ msgstr "宽度："
 #: src/frontend/ui/dockwidgets/cartesianplotdock.ui:48
 #, kde-format
 msgid "Plot Colors:"
-msgstr ""
+msgstr "绘图颜色："
 
 #. i18n: ectx: property (toolTip), widget (QTableWidget, twPlotRanges)
 #: src/frontend/ui/dockwidgets/cartesianplotdock.ui:68
@@ -23744,7 +23748,7 @@ msgstr "..."
 #: src/frontend/ui/spreadsheet/formattingheatmapwidget.ui:171
 #, kde-format
 msgid "Color Map:"
-msgstr ""
+msgstr "颜色映射："
 
 #. i18n: ectx: property (toolTip), widget (QToolButton, tbAddPlotRange)
 #: src/frontend/ui/dockwidgets/cartesianplotdock.ui:292
@@ -23946,7 +23950,7 @@ msgstr "右："
 #: src/frontend/ui/dockwidgets/cartesianplotdock.ui:950
 #, kde-format
 msgid "Range Breaks"
-msgstr ""
+msgstr "范围断点"
 
 #. i18n: ectx: property (text), widget (QLabel, lTo)
 #. i18n: ectx: property (text), widget (QLabel, lToDateTime)
@@ -23966,7 +23970,7 @@ msgstr "至："
 #: src/frontend/ui/dockwidgets/cartesianplotdock.ui:1159
 #, kde-format
 msgid "Add new scale breaking"
-msgstr ""
+msgstr "添加新的刻度断点"
 
 #. i18n: ectx: property (toolTip), widget (QPushButton, bRemoveXBreak)
 #. i18n: ectx: property (toolTip), widget (QPushButton, bRemoveYBreak)
@@ -23974,7 +23978,7 @@ msgstr ""
 #: src/frontend/ui/dockwidgets/cartesianplotdock.ui:1169
 #, kde-format
 msgid "Remove scale breaking"
-msgstr ""
+msgstr "移除刻度断点"
 
 #. i18n: ectx: property (toolTip), widget (QComboBox, cbXBreak)
 #. i18n: ectx: property (toolTip), widget (QComboBox, cbYBreak)
@@ -23982,7 +23986,7 @@ msgstr ""
 #: src/frontend/ui/dockwidgets/cartesianplotdock.ui:1179
 #, kde-format
 msgid "Current scale breaking"
-msgstr ""
+msgstr "当前刻度断点"
 
 #. i18n: ectx: property (text), widget (QLabel, label_3)
 #: src/frontend/ui/dockwidgets/cartesianplotdock.ui:1108
@@ -24024,7 +24028,7 @@ msgstr "圆角半径："
 #: src/frontend/ui/dockwidgets/cartesianplotdock.ui:1506
 #, kde-format
 msgid "Stack"
-msgstr ""
+msgstr "堆叠"
 
 #. i18n: ectx: property (text), widget (QLabel, label_2)
 #: src/frontend/ui/dockwidgets/cartesianplotlegenddock.ui:87
@@ -24037,7 +24041,7 @@ msgstr "垂直对齐方式："
 #: src/frontend/ui/dockwidgets/custompointdock.ui:27
 #, kde-format
 msgid "Logical coordinates"
-msgstr ""
+msgstr "逻辑坐标"
 
 #. i18n: ectx: property (text), widget (QLabel, lLineSymbolWidth)
 #: src/frontend/ui/dockwidgets/cartesianplotlegenddock.ui:310
@@ -24078,13 +24082,13 @@ msgstr "水平对齐方式："
 #: src/frontend/ui/dockwidgets/cartesianplotlegenddock.ui:466
 #, kde-format
 msgid "Plot's Color:"
-msgstr ""
+msgstr "绘图颜色："
 
 #. i18n: ectx: property (text), widget (QLabel, lBorderCornerRadius)
 #: src/frontend/ui/dockwidgets/cartesianplotlegenddock.ui:555
 #, kde-format
 msgid "Corner radius:"
-msgstr ""
+msgstr "圆角半径："
 
 #. i18n: ectx: property (text), widget (QCheckBox, cbAutoRecalculate)
 #. i18n: ectx: property (text), widget (QLabel, lFormulaAutoUpdate)
@@ -24092,7 +24096,7 @@ msgstr ""
 #: src/frontend/ui/dockwidgets/xylinesimplificationcurvedockgeneraltab.ui:407
 #, kde-format
 msgid "Auto-Update"
-msgstr ""
+msgstr "自动更新"
 
 #. i18n: ectx: property (toolTip), widget (QToolButton, tbConstants)
 #. i18n: ectx: property (toolTip), widget (QToolButton, tbConstants1)
@@ -24116,7 +24120,7 @@ msgstr "常量"
 #: src/frontend/ui/spreadsheet/functionvalueswidget.ui:83
 #, kde-format
 msgid "Load a custom function"
-msgstr ""
+msgstr "加载自定义函数"
 
 #. i18n: ectx: property (toolTip), widget (QToolButton, tbFunctions)
 #. i18n: ectx: property (toolTip), widget (QToolButton, tbFunctions1)
@@ -24140,13 +24144,13 @@ msgstr "函数"
 #: src/frontend/ui/spreadsheet/functionvalueswidget.ui:96
 #, kde-format
 msgid "Save a custom function"
-msgstr ""
+msgstr "保存自定义函数"
 
 #. i18n: ectx: property (text), widget (QLabel, lFormulaAutoResize)
 #: src/frontend/ui/dockwidgets/columndock.ui:261
 #, kde-format
 msgid "Auto-Resize"
-msgstr ""
+msgstr "自动调整大小"
 
 #. i18n: ectx: property (text), widget (QLabel, lFunction)
 #: src/frontend/ui/dockwidgets/columndock.ui:273
@@ -24166,7 +24170,7 @@ msgstr "绘图设定："
 #: src/frontend/ui/dockwidgets/columndock.ui:370
 #, kde-format
 msgid "Formula"
-msgstr ""
+msgstr "公式"
 
 #. i18n: ectx: property (text), widget (QPushButton, bApply)
 #. i18n: ectx: property (text), widget (QPushButton, pbApply)
@@ -24182,13 +24186,13 @@ msgstr "应用"
 #: src/frontend/ui/dockwidgets/cursordock.ui:19
 #, kde-format
 msgid "Cursor 1"
-msgstr ""
+msgstr "游标 1"
 
 #. i18n: ectx: property (text), widget (QCheckBox, cbCursor1en)
 #: src/frontend/ui/dockwidgets/cursordock.ui:42
 #, kde-format
 msgid "Cursor 2"
-msgstr ""
+msgstr "游标 2"
 
 #. i18n: ectx: property (toolTip), widget (QLabel, lPositionX)
 #. i18n: ectx: property (toolTip), widget (KComboBox, cbPositionX)
@@ -24205,7 +24209,7 @@ msgstr ""
 #: src/frontend/ui/labelwidget.ui:82 src/frontend/ui/labelwidget.ui:165
 #, kde-format
 msgid "Horizontal position relative to label's parent"
-msgstr ""
+msgstr "相对于标签父元素水平位置"
 
 #. i18n: ectx: property (text), widget (QLabel, lXError)
 #: src/frontend/ui/dockwidgets/errorbarwidget.ui:82
@@ -24320,43 +24324,43 @@ msgstr "最大值："
 #: src/frontend/ui/dockwidgets/histogramdock.ui:220
 #, kde-format
 msgid "Bin Width:"
-msgstr ""
+msgstr "分箱宽度："
 
 #. i18n: ectx: property (text), widget (QLabel, lNormalization)
 #: src/frontend/ui/dockwidgets/histogramdock.ui:234
 #, kde-format
 msgid "Normalization:"
-msgstr ""
+msgstr "归一化："
 
 #. i18n: ectx: property (text), widget (QLabel, lBinRanges)
 #: src/frontend/ui/dockwidgets/histogramdock.ui:281
 #, kde-format
 msgid "Bin Ranges"
-msgstr ""
+msgstr "分箱范围"
 
 #. i18n: ectx: property (text), widget (QLabel, lBinCount)
 #: src/frontend/ui/dockwidgets/histogramdock.ui:346
 #, kde-format
 msgid "Bin Count:"
-msgstr ""
+msgstr "分箱数量："
 
 #. i18n: ectx: attribute (title), widget (QWidget, tabLine)
 #: src/frontend/ui/dockwidgets/histogramdock.ui:395
 #, kde-format
 msgid "Shape"
-msgstr ""
+msgstr "形状"
 
 #. i18n: ectx: property (text), widget (QLabel, lTestMean)
 #: src/frontend/ui/dockwidgets/hypothesistestdock.ui:20
 #, kde-format
 msgid "Test Mean μ₀:"
-msgstr ""
+msgstr "检验均值 μ₀："
 
 #. i18n: ectx: property (text), widget (QLabel, lSignificanceLevel)
 #: src/frontend/ui/dockwidgets/hypothesistestdock.ui:50
 #, kde-format
 msgid "Significance Level α:"
-msgstr ""
+msgstr "显著性水平 α："
 
 #. i18n: ectx: property (text), widget (QPushButton, pbRecalculate)
 #: src/frontend/ui/dockwidgets/hypothesistestdock.ui:95
@@ -24382,70 +24386,70 @@ msgstr "重新计算"
 #: src/frontend/ui/dockwidgets/hypothesistestdock.ui:111
 #, kde-format
 msgid "Null:"
-msgstr ""
+msgstr "零假设："
 
 #. i18n: ectx: property (text), widget (QLabel, lH1)
 #: src/frontend/ui/dockwidgets/hypothesistestdock.ui:121
 #, kde-format
 msgid "Alternative:"
-msgstr ""
+msgstr "备择假设："
 
 #. i18n: ectx: property (text), widget (QLabel, lHypothesis)
 #: src/frontend/ui/dockwidgets/hypothesistestdock.ui:276
 #, kde-format
 msgid "Hypotheses"
-msgstr ""
+msgstr "假设"
 
 #. i18n: ectx: property (text), widget (QLabel, lTest)
 #: src/frontend/ui/dockwidgets/hypothesistestdock.ui:296
 #, kde-format
 msgid "Test:"
-msgstr ""
+msgstr "检验："
 
 #. i18n: ectx: property (text), widget (QLabel, lPositionY)
 #: src/frontend/ui/dockwidgets/imagedock.ui:136
 #, kde-format
 msgid "Position Y:"
-msgstr ""
+msgstr "Y 坐标："
 
 #. i18n: ectx: property (text), widget (QLabel, lPositionYLogical)
 #: src/frontend/ui/dockwidgets/imagedock.ui:189
 #: src/frontend/ui/labelwidget.ui:675
 #, kde-format
 msgid "Y:"
-msgstr ""
+msgstr "Y"
 
 #. i18n: ectx: property (text), widget (QLabel, lPositionXLogical)
 #: src/frontend/ui/dockwidgets/imagedock.ui:215
 #: src/frontend/ui/labelwidget.ui:705
 #, kde-format
 msgid "X:"
-msgstr ""
+msgstr "X"
 
 #. i18n: ectx: property (text), widget (QCheckBox, chbBindLogicalPos)
 #: src/frontend/ui/dockwidgets/imagedock.ui:222
 #: src/frontend/ui/labelwidget.ui:698
 #, kde-format
 msgid "Logical Coordinates"
-msgstr ""
+msgstr "逻辑坐标"
 
 #. i18n: ectx: property (text), widget (QLabel, lPositionX)
 #: src/frontend/ui/dockwidgets/imagedock.ui:232
 #, kde-format
 msgid "Position X:"
-msgstr ""
+msgstr "X 坐标："
 
 #. i18n: ectx: property (text), widget (QLabel, lEmbedded)
 #: src/frontend/ui/dockwidgets/imagedock.ui:344
 #, kde-format
 msgid "Embedded:"
-msgstr ""
+msgstr "嵌入："
 
 #. i18n: ectx: property (text), widget (QLabel, lVerticalAlignment)
 #: src/frontend/ui/dockwidgets/imagedock.ui:364
 #, kde-format
 msgid "Vert. align.:"
-msgstr ""
+msgstr "垂直对齐："
 
 #. i18n: ectx: property (toolTip), widget (QLineEdit, leFileName)
 #: src/frontend/ui/dockwidgets/imagedock.ui:421
@@ -24457,25 +24461,25 @@ msgstr "指定图像文件的名称"
 #: src/frontend/ui/dockwidgets/imagedock.ui:449
 #, kde-format
 msgid "Keep Ratio:"
-msgstr ""
+msgstr "保持比例："
 
 #. i18n: ectx: property (text), widget (QLabel, lCurves)
 #: src/frontend/ui/dockwidgets/infoelementdock.ui:32
 #, kde-format
 msgid "Curves:"
-msgstr ""
+msgstr "曲线："
 
 #. i18n: ectx: property (text), widget (QLabel, lConnectToCurve)
 #: src/frontend/ui/dockwidgets/infoelementdock.ui:62
 #, kde-format
 msgid "Connect To:"
-msgstr ""
+msgstr "连接到："
 
 #. i18n: ectx: property (text), widget (QLabel, lConnectToAnchor)
 #: src/frontend/ui/dockwidgets/infoelementdock.ui:69
 #, kde-format
 msgid "Anchor:"
-msgstr ""
+msgstr "锚点："
 
 #. i18n: ectx: attribute (title), widget (QWidget, tabLines)
 #: src/frontend/ui/dockwidgets/infoelementdock.ui:232
@@ -24488,25 +24492,25 @@ msgstr "线"
 #: src/frontend/ui/dockwidgets/infoelementdock.ui:249
 #, kde-format
 msgid "Vertical Line"
-msgstr ""
+msgstr "垂直线"
 
 #. i18n: ectx: property (text), widget (QLabel, lConnectionLines)
 #: src/frontend/ui/dockwidgets/infoelementdock.ui:267
 #, kde-format
 msgid "Connection Line"
-msgstr ""
+msgstr "连接线"
 
 #. i18n: ectx: property (text), widget (QLabel, lKernelType)
 #: src/frontend/ui/dockwidgets/kdeplotdock.ui:90
 #, kde-format
 msgid "Kernel:"
-msgstr ""
+msgstr "核函数："
 
 #. i18n: ectx: property (text), widget (QLabel, lBandwidthType)
 #: src/frontend/ui/dockwidgets/kdeplotdock.ui:110
 #, kde-format
 msgid "Bandwidth:"
-msgstr ""
+msgstr "带宽："
 
 #. i18n: ectx: property (text), widget (QLabel, lPlotRange)
 #: src/frontend/ui/dockwidgets/kdeplotdock.ui:163
@@ -24517,13 +24521,13 @@ msgstr ""
 #: src/frontend/ui/dockwidgets/runchartdock.ui:93
 #, kde-format
 msgid "Plot range:"
-msgstr ""
+msgstr "绘图范围："
 
 #. i18n: ectx: attribute (title), widget (QWidget, tabKDE)
 #: src/frontend/ui/dockwidgets/kdeplotdock.ui:214
 #, kde-format
 msgid "Estimation Line"
-msgstr ""
+msgstr "估计线"
 
 #. i18n: ectx: property (text), widget (QLabel, lAutoSaveInterval)
 #. i18n: ectx: property (text), widget (QLabel, lUpdateInterval)
@@ -24537,25 +24541,25 @@ msgstr "间隔："
 #: src/frontend/ui/dockwidgets/livedatadock.ui:199
 #, kde-format
 msgid "Topics"
-msgstr ""
+msgstr "主题"
 
 #. i18n: ectx: property (text), widget (QPushButton, bWillUpdateNow)
 #: src/frontend/ui/dockwidgets/livedatadock.ui:344
 #, kde-format
 msgid "Update Message"
-msgstr ""
+msgstr "更新消息"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, cbReadingType)
 #: src/frontend/ui/dockwidgets/livedatadock.ui:371
 #, kde-format
 msgid "Till the End"
-msgstr ""
+msgstr "直到结束"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, cbReadingType)
 #: src/frontend/ui/dockwidgets/livedatadock.ui:376
 #, kde-format
 msgid "Read Whole File"
-msgstr ""
+msgstr "读取整个文件"
 
 #. i18n: ectx: property (text), widget (QLabel, lRowCount)
 #: src/frontend/ui/dockwidgets/matrixdock.ui:94
@@ -24605,7 +24609,7 @@ msgstr "表头："
 #: src/frontend/ui/dockwidgets/notebookdock.ui:103
 #, kde-format
 msgid "Evaluate"
-msgstr ""
+msgstr "求值"
 
 #. i18n: ectx: property (text), widget (QLabel, lBgColor)
 #: src/frontend/ui/dockwidgets/notedock.ui:82
@@ -24631,49 +24635,49 @@ msgstr "模式："
 #: src/frontend/ui/dockwidgets/processbehaviorchartdock.ui:46
 #, kde-format
 msgid "Min. Lower Limit:"
-msgstr ""
+msgstr "最小下限："
 
 #. i18n: ectx: property (text), widget (QLabel, lData2Column)
 #: src/frontend/ui/dockwidgets/processbehaviorchartdock.ui:112
 #, kde-format
 msgid "Sample Sizes:"
-msgstr ""
+msgstr "样本量："
 
 #. i18n: ectx: property (text), widget (QLabel, lLimitsMetric)
 #: src/frontend/ui/dockwidgets/processbehaviorchartdock.ui:122
 #, kde-format
 msgid "Limits based on:"
-msgstr ""
+msgstr "控制限基于："
 
 #. i18n: ectx: property (text), widget (QLabel, lMaxUpperLimit)
 #: src/frontend/ui/dockwidgets/processbehaviorchartdock.ui:136
 #, kde-format
 msgid "Max. Upper Limit:"
-msgstr ""
+msgstr "最大上限："
 
 #. i18n: ectx: property (text), widget (QLabel, lUpperLimitSpecification)
 #: src/frontend/ui/dockwidgets/processbehaviorchartdock.ui:186
 #, kde-format
 msgid "Upper Limit:"
-msgstr ""
+msgstr "上限："
 
 #. i18n: ectx: property (text), widget (QLabel, lLowerLimitSpecification)
 #: src/frontend/ui/dockwidgets/processbehaviorchartdock.ui:200
 #, kde-format
 msgid "Lower Limit:"
-msgstr ""
+msgstr "下限："
 
 #. i18n: ectx: property (text), widget (QLabel, lLimitsType)
 #: src/frontend/ui/dockwidgets/processbehaviorchartdock.ui:230
 #, kde-format
 msgid "Center/Limits:"
-msgstr ""
+msgstr "中心线/控制限："
 
 #. i18n: ectx: property (text), widget (QLabel, lExactLimits)
 #: src/frontend/ui/dockwidgets/processbehaviorchartdock.ui:269
 #, kde-format
 msgid "Exact Limits:"
-msgstr ""
+msgstr "精确控制限："
 
 #. i18n: ectx: property (text), widget (QLabel, lCenterMetric)
 #. i18n: ectx: property (text), widget (QLabel, lCenterSpecification)
@@ -24681,40 +24685,40 @@ msgstr ""
 #: src/frontend/ui/dockwidgets/runchartdock.ui:152
 #, kde-format
 msgid "Center:"
-msgstr ""
+msgstr "中心线："
 
 #. i18n: ectx: attribute (title), widget (QWidget, tabDataLine)
 #: src/frontend/ui/dockwidgets/processbehaviorchartdock.ui:287
 #: src/frontend/ui/dockwidgets/runchartdock.ui:163
 #, kde-format
 msgid "Data Line"
-msgstr ""
+msgstr "数据线"
 
 #. i18n: ectx: attribute (title), widget (QWidget, tabControlLimitLines)
 #: src/frontend/ui/dockwidgets/processbehaviorchartdock.ui:351
 #, kde-format
 msgid "Center/Limits Lines"
-msgstr ""
+msgstr "中心线/控制限线"
 
 #. i18n: ectx: property (text), widget (QLabel, lUpperLimit)
 #: src/frontend/ui/dockwidgets/processbehaviorchartdock.ui:406
 #: src/frontend/widgets/FitParametersWidget.cpp:195
 #, kde-format
 msgid "Upper Limit"
-msgstr ""
+msgstr "上限"
 
 #. i18n: ectx: property (text), widget (QLabel, lLowerLimit)
 #: src/frontend/ui/dockwidgets/processbehaviorchartdock.ui:450
 #: src/frontend/widgets/FitParametersWidget.cpp:195
 #, kde-format
 msgid "Lower Limit"
-msgstr ""
+msgstr "下限"
 
 #. i18n: ectx: attribute (title), widget (QWidget, tabControlLimitLabels)
 #: src/frontend/ui/dockwidgets/processbehaviorchartdock.ui:487
 #, kde-format
 msgid "Center/Limit Values"
-msgstr ""
+msgstr "中心线/控制限值"
 
 #. i18n: ectx: property (text), widget (QLabel, lBorderShape)
 #. i18n: ectx: property (text), widget (QLabel, lLabelsBorderShape)
@@ -24762,7 +24766,7 @@ msgstr "版本："
 #: src/frontend/ui/dockwidgets/projectdock.ui:214
 #, kde-format
 msgid "Compress File:"
-msgstr ""
+msgstr "压缩文件："
 
 #. i18n: ectx: property (text), widget (QLabel, label_2)
 #: src/frontend/ui/dockwidgets/projectdock.ui:237
@@ -24795,7 +24799,7 @@ msgstr "保存计算结果："
 #: src/frontend/ui/dockwidgets/projectdock.ui:305
 #, kde-format
 msgid "Save Data in File:"
-msgstr ""
+msgstr "在文件中保存数据："
 
 #. i18n: ectx: property (text), widget (QLabel, lDistribution)
 #: src/frontend/ui/dockwidgets/qqplotdock.ui:113
@@ -24808,13 +24812,13 @@ msgstr "分布:"
 #: src/frontend/ui/dockwidgets/qqplotdock.ui:127
 #, kde-format
 msgid "p(x) ="
-msgstr ""
+msgstr "p(x) ="
 
 #. i18n: ectx: attribute (title), widget (QWidget, tabPercentiles)
 #: src/frontend/ui/dockwidgets/qqplotdock.ui:200
 #, kde-format
 msgid "Percentiles"
-msgstr ""
+msgstr "百分位数"
 
 #. i18n: ectx: property (text), widget (QLabel, lPositionDateTimeEnd)
 #. i18n: ectx: property (text), widget (QLabel, lPositionEnd)
@@ -24822,7 +24826,7 @@ msgstr ""
 #: src/frontend/ui/dockwidgets/referencerangedock.ui:104
 #, kde-format
 msgid "End x:"
-msgstr ""
+msgstr "结束 X："
 
 #. i18n: ectx: property (text), widget (QLabel, lPositionDateTimeStart)
 #. i18n: ectx: property (text), widget (QLabel, lPositionStart)
@@ -24830,19 +24834,19 @@ msgstr ""
 #: src/frontend/ui/dockwidgets/referencerangedock.ui:313
 #, kde-format
 msgid "Start x:"
-msgstr ""
+msgstr "起始 X："
 
 #. i18n: ectx: attribute (title), widget (QWidget, tabCenterLine)
 #: src/frontend/ui/dockwidgets/runchartdock.ui:227
 #, kde-format
 msgid "Center Line"
-msgstr ""
+msgstr "中心线"
 
 #. i18n: ectx: property (text), widget (QLabel, lRuntime)
 #: src/frontend/ui/dockwidgets/scriptdock.ui:86
 #, kde-format
 msgid "Runtime:"
-msgstr ""
+msgstr "运行环境："
 
 #. i18n: ectx: property (text), widget (QLabel, lXColumn)
 #: src/frontend/ui/dockwidgets/seasonaldecompositiondock.ui:88
@@ -24902,13 +24906,13 @@ msgstr "选项"
 #: src/frontend/ui/dockwidgets/seasonaldecompositiondock.ui:163
 #, kde-format
 msgid "Periods:"
-msgstr ""
+msgstr "周期："
 
 #. i18n: ectx: property (text), widget (QLabel, lMSTLLambda)
 #: src/frontend/ui/dockwidgets/seasonaldecompositiondock.ui:173
 #, kde-format
 msgid "Lambda:"
-msgstr ""
+msgstr "Lambda："
 
 #. i18n: ectx: property (text), widget (QLabel, lBaselineParameter3)
 #. i18n: ectx: property (text), widget (QLabel, lARPLSIterations)
@@ -24920,67 +24924,67 @@ msgstr ""
 #: src/frontend/ui/spreadsheet/addsubtractvaluewidget.ui:257
 #, kde-format
 msgid "Iterations:"
-msgstr ""
+msgstr "迭代次数："
 
 #. i18n: ectx: property (text), widget (QLabel, lSTLRobust)
 #: src/frontend/ui/dockwidgets/seasonaldecompositiondock.ui:218
 #, kde-format
 msgid "Robust:"
-msgstr ""
+msgstr "稳健："
 
 #. i18n: ectx: property (text), widget (QLabel, lSTLSeasonalLength)
 #: src/frontend/ui/dockwidgets/seasonaldecompositiondock.ui:248
 #, kde-format
 msgid "Seasonal Length:"
-msgstr ""
+msgstr "季节长度："
 
 #. i18n: ectx: property (text), widget (QLabel, lSTLTrendLength)
 #: src/frontend/ui/dockwidgets/seasonaldecompositiondock.ui:265
 #, kde-format
 msgid "Trend Length:"
-msgstr ""
+msgstr "趋势长度："
 
 #. i18n: ectx: property (text), widget (QLabel, lSTLLowPassLength)
 #: src/frontend/ui/dockwidgets/seasonaldecompositiondock.ui:299
 #, kde-format
 msgid "Low-Pass Length:"
-msgstr ""
+msgstr "低通长度："
 
 #. i18n: ectx: property (text), widget (QLabel, lSTLSeasonalDegree)
 #: src/frontend/ui/dockwidgets/seasonaldecompositiondock.ui:349
 #, kde-format
 msgid "Seasonal Degree:"
-msgstr ""
+msgstr "季节阶数："
 
 #. i18n: ectx: property (text), widget (QLabel, lSTLTrendDegree)
 #: src/frontend/ui/dockwidgets/seasonaldecompositiondock.ui:359
 #, kde-format
 msgid "Trend Degree:"
-msgstr ""
+msgstr "趋势阶数："
 
 #. i18n: ectx: property (text), widget (QLabel, lSTLLowPassDegree)
 #: src/frontend/ui/dockwidgets/seasonaldecompositiondock.ui:369
 #, kde-format
 msgid "Low-Pass Degree:"
-msgstr ""
+msgstr "低通阶数："
 
 #. i18n: ectx: property (text), widget (QLabel, lSTLSeasonalJump)
 #: src/frontend/ui/dockwidgets/seasonaldecompositiondock.ui:395
 #, kde-format
 msgid "Seasonal Jump:"
-msgstr ""
+msgstr "季节跳跃："
 
 #. i18n: ectx: property (text), widget (QLabel, lSTLTrendJump)
 #: src/frontend/ui/dockwidgets/seasonaldecompositiondock.ui:429
 #, kde-format
 msgid "Trend Jump:"
-msgstr ""
+msgstr "趋势跳跃："
 
 #. i18n: ectx: property (text), widget (QLabel, lSTLLowPassJump)
 #: src/frontend/ui/dockwidgets/seasonaldecompositiondock.ui:463
 #, kde-format
 msgid "Low-Pass Jump:"
-msgstr ""
+msgstr "低通跳跃："
 
 #. i18n: ectx: property (text), widget (QLabel, lShowComments)
 #: src/frontend/ui/dockwidgets/spreadsheetdock.ui:113
@@ -24998,7 +25002,7 @@ msgstr "趋势线："
 #: src/frontend/ui/dockwidgets/spreadsheetdock.ui:187
 #, kde-format
 msgid "Sync Rows With:"
-msgstr ""
+msgstr "与以下内容同步行："
 
 #. i18n: ectx: property (text), widget (QLabel, lHeader)
 #. i18n: ectx: property (text), widget (QLabel, lAppearance)
@@ -25012,7 +25016,7 @@ msgstr "表头"
 #: src/frontend/ui/dockwidgets/spreadsheetdock.ui:239
 #, kde-format
 msgid "Statistics:"
-msgstr ""
+msgstr "统计："
 
 #. i18n: ectx: property (text), widget (QCheckBox, cbMeanDeviation)
 #: src/frontend/ui/dockwidgets/statisticsspreadsheetdock.ui:190
@@ -25076,7 +25080,7 @@ msgstr "X-范围："
 #: src/frontend/ui/dockwidgets/xybaselinecorrectioncurvedockgeneraltab.ui:287
 #, kde-format
 msgid "Subtraction"
-msgstr ""
+msgstr "减法"
 
 #. i18n: ectx: property (text), widget (QLabel, lBaselineParameter1)
 #. i18n: ectx: property (text), widget (QLabel, lARPLSSmoothness)
@@ -25084,7 +25088,7 @@ msgstr ""
 #: src/frontend/ui/spreadsheet/addsubtractvaluewidget.ui:136
 #, kde-format
 msgid "Smoothness (Power of 10):"
-msgstr ""
+msgstr "平滑度（10的幂）："
 
 #. i18n: ectx: property (text), widget (QLabel, lBaselineParameter2)
 #. i18n: ectx: property (text), widget (QLabel, lARPLSTerminationRatio)
@@ -25092,7 +25096,7 @@ msgstr ""
 #: src/frontend/ui/spreadsheet/addsubtractvaluewidget.ui:162
 #, kde-format
 msgid "Termination Ratio:"
-msgstr ""
+msgstr "终止比率："
 
 #. i18n: ectx: property (text), widget (QLabel, lResults)
 #. i18n: ectx: property (text), widget (QLabel, label)
@@ -25118,20 +25122,20 @@ msgstr "结果："
 #: src/frontend/ui/dockwidgets/xyconvolutioncurvedockgeneraltab.ui:187
 #, kde-format
 msgid "Y-Data Signal:"
-msgstr ""
+msgstr "Y 数据信号："
 
 #. i18n: ectx: property (text), widget (QLabel, lNormResponse)
 #: src/frontend/ui/dockwidgets/xyconvolutioncurvedockgeneraltab.ui:298
 #, kde-format
 msgid "Norm. Response:"
-msgstr ""
+msgstr "归一化响应："
 
 #. i18n: ectx: property (text), widget (QLabel, lSamplingInterval)
 #: src/frontend/ui/dockwidgets/xyconvolutioncurvedockgeneraltab.ui:334
 #: src/frontend/ui/dockwidgets/xycorrelationcurvedockgeneraltab.ui:303
 #, kde-format
 msgid "Sampling Interval:"
-msgstr ""
+msgstr "采样间隔："
 
 #. i18n: ectx: property (text), widget (QLabel, lConvolution)
 #: src/frontend/ui/dockwidgets/xyconvolutioncurvedockgeneraltab.ui:346
@@ -25143,31 +25147,31 @@ msgstr "卷积/反卷积"
 #: src/frontend/ui/dockwidgets/xyconvolutioncurvedockgeneraltab.ui:373
 #, kde-format
 msgid "Wrap Response:"
-msgstr ""
+msgstr "环绕响应："
 
 #. i18n: ectx: property (text), widget (QLabel, lY2Column)
 #: src/frontend/ui/dockwidgets/xyconvolutioncurvedockgeneraltab.ui:430
 #, kde-format
 msgid "Y-Data Response:"
-msgstr ""
+msgstr "Y 数据响应："
 
 #. i18n: ectx: property (text), widget (QLabel, lY2Column)
 #: src/frontend/ui/dockwidgets/xycorrelationcurvedockgeneraltab.ui:17
 #, kde-format
 msgid "Y-Data Signal 2:"
-msgstr ""
+msgstr "Y 数据信号 2："
 
 #. i18n: ectx: property (text), widget (QLabel, lNormalize)
 #: src/frontend/ui/dockwidgets/xycorrelationcurvedockgeneraltab.ui:296
 #, kde-format
 msgid "Normalize:"
-msgstr "标准化:"
+msgstr "归一化："
 
 #. i18n: ectx: property (text), widget (QLabel, lYColumn)
 #: src/frontend/ui/dockwidgets/xycorrelationcurvedockgeneraltab.ui:310
 #, kde-format
 msgid "Y-Data Signal 1:"
-msgstr ""
+msgstr "Y 数据信号 1："
 
 #. i18n: ectx: property (text), item, widget (QTableWidget, twLog)
 #. i18n: ectx: property (text), widget (QLabel, lConvolution)
@@ -25181,7 +25185,7 @@ msgstr "相关系数"
 #: src/frontend/ui/dockwidgets/xycurvedock.ui:78
 #, kde-format
 msgid "intermediate points to evaluate between each two points"
-msgstr ""
+msgstr "在每两个数据点之间计算出的中间点数"
 
 #. i18n: ectx: property (text), widget (QLabel, lDropLines)
 #: src/frontend/ui/dockwidgets/xycurvedock.ui:122
@@ -25193,7 +25197,7 @@ msgstr "垂直线"
 #: src/frontend/ui/dockwidgets/xycurvedock.ui:132
 #, kde-format
 msgid "Interm. points:"
-msgstr ""
+msgstr "中间点数："
 
 #. i18n: ectx: property (text), widget (QLabel, lLineSkipGaps)
 #: src/frontend/ui/dockwidgets/xycurvedock.ui:139
@@ -25217,13 +25221,13 @@ msgstr "X 单调递增"
 #: src/frontend/ui/dockwidgets/xydifferentiationcurvedockgeneraltab.ui:262
 #, kde-format
 msgid "Derivative:"
-msgstr ""
+msgstr "导数："
 
 #. i18n: ectx: property (text), widget (QLabel, lAccuracyOrder)
 #: src/frontend/ui/dockwidgets/xydifferentiationcurvedockgeneraltab.ui:272
 #, kde-format
 msgid "Accuracy Order:"
-msgstr ""
+msgstr "精度阶数："
 
 #. i18n: ectx: property (text), widget (QLabel, lEquation1)
 #: src/frontend/ui/dockwidgets/xyequationcurvedockgeneraltab.ui:125
@@ -25247,19 +25251,19 @@ msgstr "y = g(t)"
 #: src/frontend/ui/dockwidgets/xyequationcurvedockgeneraltab.ui:311
 #, kde-format
 msgid "Number of points to evaluate"
-msgstr ""
+msgstr "要计算的点数"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, cbAutoPoints)
 #: src/frontend/ui/dockwidgets/xyequationcurvedockgeneraltab.ui:327
 #, kde-format
 msgid "Automatically calculate the number of points based on plot pixel width"
-msgstr ""
+msgstr "根据绘图区的像素宽度自动计算点数"
 
 #. i18n: ectx: property (toolTip), widget (QLabel, lName)
 #: src/frontend/ui/dockwidgets/xyfitcurvedockgeneraltab.ui:36
 #, kde-format
 msgid "Name of the fit curve"
-msgstr ""
+msgstr "拟合曲线的名称"
 
 #. i18n: ectx: property (text), widget (QLabel, lYErrorCol)
 #. i18n: ectx: property (text), widget (QLabel, lXErrorCol)
@@ -25267,37 +25271,37 @@ msgstr ""
 #: src/frontend/ui/dockwidgets/xyfitcurvedockgeneraltab.ui:318
 #, kde-format
 msgid "col ="
-msgstr ""
+msgstr "列 ="
 
 #. i18n: ectx: property (toolTip), widget (QLabel, lYWeight)
 #: src/frontend/ui/dockwidgets/xyfitcurvedockgeneraltab.ui:98
 #, kde-format
 msgid "Weight for y data"
-msgstr ""
+msgstr "Y 数据的权重"
 
 #. i18n: ectx: property (text), widget (QLabel, lYWeight)
 #: src/frontend/ui/dockwidgets/xyfitcurvedockgeneraltab.ui:101
 #, kde-format
 msgid "Y-Weight:"
-msgstr ""
+msgstr "Y 权重："
 
 #. i18n: ectx: property (toolTip), widget (QLabel, lXWeight)
 #: src/frontend/ui/dockwidgets/xyfitcurvedockgeneraltab.ui:108
 #, kde-format
 msgid "Weight for x data"
-msgstr ""
+msgstr "X 数据的权重"
 
 #. i18n: ectx: property (text), widget (QLabel, lXWeight)
 #: src/frontend/ui/dockwidgets/xyfitcurvedockgeneraltab.ui:111
 #, kde-format
 msgid "X-Weight:"
-msgstr ""
+msgstr "X 权重："
 
 #. i18n: ectx: property (toolTip), widget (QLabel, lCategory)
 #: src/frontend/ui/dockwidgets/xyfitcurvedockgeneraltab.ui:141
 #, kde-format
 msgid "Fit model category"
-msgstr ""
+msgstr "拟合模型类别"
 
 #. i18n: ectx: property (text), widget (QLabel, lCategory)
 #: src/frontend/ui/dockwidgets/xyfitcurvedockgeneraltab.ui:144
@@ -25309,55 +25313,55 @@ msgstr "分类："
 #: src/frontend/ui/dockwidgets/xyfitcurvedockgeneraltab.ui:162
 #, kde-format
 msgid "Data to fit"
-msgstr ""
+msgstr "要拟合的数据"
 
 #. i18n: ectx: property (toolTip), widget (QLabel, lComment)
 #: src/frontend/ui/dockwidgets/xyfitcurvedockgeneraltab.ui:206
 #, kde-format
 msgid "Optional comment"
-msgstr ""
+msgstr "可选的注释"
 
 #. i18n: ectx: property (text), widget (QLabel, lAlgorithm)
 #: src/frontend/ui/dockwidgets/xyfitcurvedockgeneraltab.ui:235
 #, kde-format
 msgid "Algorithm:"
-msgstr ""
+msgstr "算法："
 
 #. i18n: ectx: property (toolTip), widget (QLabel, lDataSourceType)
 #: src/frontend/ui/dockwidgets/xyfitcurvedockgeneraltab.ui:242
 #, kde-format
 msgid "Type of data source"
-msgstr ""
+msgstr "数据源类型"
 
 #. i18n: ectx: property (toolTip), widget (QLabel, lDataSourceCurve)
 #: src/frontend/ui/dockwidgets/xyfitcurvedockgeneraltab.ui:284
 #, kde-format
 msgid "Source curve"
-msgstr ""
+msgstr "源曲线"
 
 #. i18n: ectx: property (toolTip), widget (QLabel, lYColumn)
 #: src/frontend/ui/dockwidgets/xyfitcurvedockgeneraltab.ui:294
 #, kde-format
 msgid "Source of y data"
-msgstr ""
+msgstr "Y 数据源"
 
 #. i18n: ectx: property (toolTip), widget (QToolButton, tbWeights)
 #: src/frontend/ui/dockwidgets/xyfitcurvedockgeneraltab.ui:341
 #, kde-format
 msgid "How to weight the data points"
-msgstr ""
+msgstr "如何为数据点设置权重"
 
 #. i18n: ectx: property (text), widget (QToolButton, tbWeights)
 #: src/frontend/ui/dockwidgets/xyfitcurvedockgeneraltab.ui:347
 #, kde-format
 msgid "Weights:"
-msgstr ""
+msgstr "权重："
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, chkVisible)
 #: src/frontend/ui/dockwidgets/xyfitcurvedockgeneraltab.ui:369
 #, kde-format
 msgid "Show fit curve"
-msgstr ""
+msgstr "显示拟合曲线"
 
 #. i18n: ectx: property (toolTip), widget (QToolButton, tbResults)
 #: src/frontend/ui/dockwidgets/xyfitcurvedockgeneraltab.ui:413
@@ -25369,79 +25373,79 @@ msgstr "拟合结果"
 #: src/frontend/ui/dockwidgets/xyfitcurvedockgeneraltab.ui:454
 #, kde-format
 msgid "Degree of fit model"
-msgstr ""
+msgstr "拟合模型的阶数"
 
 #. i18n: ectx: property (whatsThis), widget (QToolButton, tbFunctions)
 #: src/frontend/ui/dockwidgets/xyfitcurvedockgeneraltab.ui:532
 #, kde-format
 msgid "Select predefined function"
-msgstr ""
+msgstr "选择预定义函数"
 
 #. i18n: ectx: property (whatsThis), widget (QToolButton, tbConstants)
 #: src/frontend/ui/dockwidgets/xyfitcurvedockgeneraltab.ui:545
 #, kde-format
 msgid "Select predefined constants"
-msgstr ""
+msgstr "选择预定义常量"
 
 #. i18n: ectx: property (toolTip), widget (QToolButton, tbFit)
 #: src/frontend/ui/dockwidgets/xyfitcurvedockgeneraltab.ui:579
 #, kde-format
 msgid "Function to fit and options"
-msgstr ""
+msgstr "要拟合的函数及选项"
 
 #. i18n: ectx: property (text), widget (QToolButton, tbFit)
 #: src/frontend/ui/dockwidgets/xyfitcurvedockgeneraltab.ui:588
 #, kde-format
 msgid "Fit:"
-msgstr ""
+msgstr "拟合："
 
 #. i18n: ectx: property (toolTip), widget (QPushButton, pbRecalculate)
 #: src/frontend/ui/dockwidgets/xyfitcurvedockgeneraltab.ui:672
 #, kde-format
 msgid "Run fit"
-msgstr ""
+msgstr "运行拟合"
 
 #. i18n: ectx: property (text), widget (QPushButton, pbRecalculate)
 #: src/frontend/ui/dockwidgets/xyfitcurvedockgeneraltab.ui:675
 #, kde-format
 msgid "Run"
-msgstr ""
+msgstr "运行"
 
 #. i18n: ectx: property (toolTip), widget (QToolButton, tbParameters)
 #: src/frontend/ui/dockwidgets/xyfitcurvedockgeneraltab.ui:702
 #, kde-format
 msgid "Specify parameters and their properties"
-msgstr ""
+msgstr "指定参数及其属性"
 
 #. i18n: ectx: property (toolTip), widget (QLabel, lModel)
 #: src/frontend/ui/dockwidgets/xyfitcurvedockgeneraltab.ui:727
 #, kde-format
 msgid "Fit model type"
-msgstr ""
+msgstr "拟合模型类型"
 
 #. i18n: ectx: property (toolTip), widget (QLabel, lEquation)
 #: src/frontend/ui/dockwidgets/xyfitcurvedockgeneraltab.ui:786
 #, kde-format
 msgid "Function of fit model"
-msgstr ""
+msgstr "拟合模型的函数"
 
 #. i18n: ectx: property (text), widget (QLabel, lEquation)
 #: src/frontend/ui/dockwidgets/xyfitcurvedockgeneraltab.ui:789
 #, kde-format
 msgid "f(x) ="
-msgstr ""
+msgstr "f(x) ="
 
 #. i18n: ectx: property (toolTip), widget (QLabel, lXColumn)
 #: src/frontend/ui/dockwidgets/xyfitcurvedockgeneraltab.ui:806
 #, kde-format
 msgid "Source of x data"
-msgstr ""
+msgstr "X 数据源"
 
 #. i18n: ectx: property (toolTip), widget (QTabWidget, twResults)
 #: src/frontend/ui/dockwidgets/xyfitcurvedockgeneraltab.ui:816
 #, kde-format
 msgid "Resulting fit parameter and properties"
-msgstr ""
+msgstr "生成的拟合参数及其属性"
 
 #. i18n: ectx: attribute (title), widget (QWidget, tab_3)
 #. i18n: ectx: property (text), item, widget (QTableWidget, twLog)
@@ -25455,25 +25459,25 @@ msgstr "参数"
 #: src/frontend/ui/dockwidgets/xyfitcurvedockgeneraltab.ui:863
 #, kde-format
 msgid "Goodness of fit"
-msgstr ""
+msgstr "拟合优度"
 
 #. i18n: ectx: property (text), item, widget (QTableWidget, twGoodness)
 #: src/frontend/ui/dockwidgets/xyfitcurvedockgeneraltab.ui:917
 #, kde-format
 msgid "Residual mean square"
-msgstr ""
+msgstr "残差均方"
 
 #. i18n: ectx: property (text), item, widget (QTableWidget, twGoodness)
 #: src/frontend/ui/dockwidgets/xyfitcurvedockgeneraltab.ui:927
 #, kde-format
 msgid "Root mean square deviation (RMSD, SD)"
-msgstr ""
+msgstr "均方根偏差 (RMSD, SD)"
 
 #. i18n: ectx: property (text), item, widget (QTableWidget, twGoodness)
 #: src/frontend/ui/dockwidgets/xyfitcurvedockgeneraltab.ui:967
 #, kde-format
 msgid "F test"
-msgstr ""
+msgstr "F 检验"
 
 #. i18n: ectx: property (text), item, widget (QTableWidget, twGoodness)
 #: src/frontend/ui/dockwidgets/xyfitcurvedockgeneraltab.ui:977
@@ -25485,19 +25489,19 @@ msgstr "P > F"
 #: src/frontend/ui/dockwidgets/xyfitcurvedockgeneraltab.ui:987
 #, kde-format
 msgid "Mean absolute error (MAE)"
-msgstr ""
+msgstr "平均绝对误差 (MAE)"
 
 #. i18n: ectx: property (text), item, widget (QTableWidget, twGoodness)
 #: src/frontend/ui/dockwidgets/xyfitcurvedockgeneraltab.ui:997
 #, kde-format
 msgid "Akaike information criterion (AIC)"
-msgstr ""
+msgstr "赤池信息准则 (AIC)"
 
 #. i18n: ectx: property (text), item, widget (QTableWidget, twGoodness)
 #: src/frontend/ui/dockwidgets/xyfitcurvedockgeneraltab.ui:1007
 #, kde-format
 msgid "Bayesian information criterion (BIC)"
-msgstr ""
+msgstr "贝叶斯信息准则 (BIC)"
 
 #. i18n: ectx: attribute (title), widget (QWidget, tab)
 #: src/frontend/ui/dockwidgets/xyfitcurvedockgeneraltab.ui:1021
@@ -25528,7 +25532,7 @@ msgstr "公差"
 #: src/frontend/ui/dockwidgets/xyfitcurvedockgeneraltab.ui:1093
 #, kde-format
 msgid "Calculation time"
-msgstr ""
+msgstr "计算时间"
 
 #. i18n: ectx: property (text), item, widget (QTableWidget, twLog)
 #: src/frontend/ui/dockwidgets/xyfitcurvedockgeneraltab.ui:1123
@@ -25540,19 +25544,19 @@ msgstr "X 范围"
 #: src/frontend/ui/dockwidgets/xyfitcurvedockgeneraltab.ui:1245
 #, kde-format
 msgid "Advanced fit options"
-msgstr ""
+msgstr "高级拟合选项"
 
 #. i18n: ectx: property (whatsThis), widget (QPushButton, pbOptions)
 #: src/frontend/ui/dockwidgets/xyfitcurvedockgeneraltab.ui:1248
 #, kde-format
 msgid "Opens a dialog to change advanced fit options"
-msgstr ""
+msgstr "打开一个对话框以更改高级拟合选项"
 
 #. i18n: ectx: property (text), widget (QLabel, lCutoff2)
 #: src/frontend/ui/dockwidgets/xyfourierfiltercurvedockgeneraltab.ui:54
 #, kde-format
 msgid "Cutoff2:"
-msgstr ""
+msgstr "截止频率2："
 
 #. i18n: ectx: property (text), widget (QLabel, lFilter)
 #: src/frontend/ui/dockwidgets/xyfourierfiltercurvedockgeneraltab.ui:285
@@ -25583,19 +25587,19 @@ msgstr "输出："
 #: src/frontend/ui/dockwidgets/xyfouriertransformcurvedockgeneraltab.ui:228
 #, kde-format
 msgid "Two Sided"
-msgstr ""
+msgstr "双侧"
 
 #. i18n: ectx: property (text), widget (QCheckBox, cbShifted)
 #: src/frontend/ui/dockwidgets/xyfouriertransformcurvedockgeneraltab.ui:235
 #, kde-format
 msgid "Shifted"
-msgstr ""
+msgstr "移位"
 
 #. i18n: ectx: property (text), widget (QLabel, lXScale)
 #: src/frontend/ui/dockwidgets/xyfouriertransformcurvedockgeneraltab.ui:244
 #, kde-format
 msgid "X-Axis Scale:"
-msgstr ""
+msgstr "X 轴缩放："
 
 #. i18n: ectx: property (text), widget (QLabel, lFunc)
 #: src/frontend/ui/dockwidgets/xyfunctioncurvedockgeneraltab.ui:186
@@ -25608,7 +25612,7 @@ msgstr "函数："
 #: src/frontend/ui/dockwidgets/xyintegrationcurvedockgeneraltab.ui:146
 #, kde-format
 msgid "Absolute area"
-msgstr ""
+msgstr "绝对区域"
 
 #. i18n: ectx: property (text), widget (QLabel, lParameter)
 #: src/frontend/ui/dockwidgets/xyinterpolationcurvedockgeneraltab.ui:49
@@ -25626,13 +25630,13 @@ msgstr "求值:"
 #: src/frontend/ui/dockwidgets/xyinterpolationcurvedockgeneraltab.ui:301
 #, kde-format
 msgid "Tension:"
-msgstr ""
+msgstr "张力："
 
 #. i18n: ectx: property (text), widget (QLabel, lContinuity)
 #: src/frontend/ui/dockwidgets/xyinterpolationcurvedockgeneraltab.ui:330
 #, kde-format
 msgid "Continuity:"
-msgstr ""
+msgstr "连续性："
 
 #. i18n: ectx: property (text), widget (QLabel, lBias)
 #: src/frontend/ui/dockwidgets/xyinterpolationcurvedockgeneraltab.ui:359
@@ -25658,19 +25662,19 @@ msgstr "选项："
 #: src/frontend/ui/dockwidgets/xylinesimplificationcurvedockgeneraltab.ui:484
 #, kde-format
 msgid "Simplification"
-msgstr ""
+msgstr "简化"
 
 #. i18n: ectx: property (text), widget (QLabel, lPenalty)
 #: src/frontend/ui/dockwidgets/xypiecewiselinearfitcurvedockgeneraltab.ui:17
 #, kde-format
 msgid "Penalty:"
-msgstr ""
+msgstr "惩罚项："
 
 #. i18n: ectx: property (text), widget (QLabel, lMaxChangepoints)
 #: src/frontend/ui/dockwidgets/xypiecewiselinearfitcurvedockgeneraltab.ui:24
 #, kde-format
 msgid "Max Changepoints:"
-msgstr ""
+msgstr "最大变点数："
 
 #. i18n: ectx: property (text), widget (QLabel, lXRangeDateTime)
 #. i18n: ectx: property (text), widget (QLabel, lEvalRange)
@@ -25689,92 +25693,92 @@ msgstr ".."
 #: src/frontend/ui/dockwidgets/xypiecewiselinearfitcurvedockgeneraltab.ui:191
 #, kde-format
 msgid "Binary Segmentation"
-msgstr ""
+msgstr "二分分割"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, cbMethod)
 #: src/frontend/ui/dockwidgets/xypiecewiselinearfitcurvedockgeneraltab.ui:196
 #, kde-format
 msgid "PELT"
-msgstr ""
+msgstr "PELT"
 
 #. i18n: ectx: property (text), widget (QLabel, lMinSegmentSize)
 #: src/frontend/ui/dockwidgets/xypiecewiselinearfitcurvedockgeneraltab.ui:234
 #, kde-format
 msgid "Min Segment Size:"
-msgstr ""
+msgstr "最小段长："
 
 #. i18n: ectx: property (text), widget (QLabel, lFitRange)
 #: src/frontend/ui/dockwidgets/xypiecewiselinearfitcurvedockgeneraltab.ui:248
 #, kde-format
 msgid "Fit Range:"
-msgstr ""
+msgstr "拟合范围："
 
 #. i18n: ectx: property (text), widget (QCheckBox, chkChangepointLines)
 #: src/frontend/ui/dockwidgets/xypiecewiselinearfitcurvedockgeneraltab.ui:367
 #, kde-format
 msgid "Changepoint Lines"
-msgstr ""
+msgstr "变点线"
 
 #. i18n: ectx: property (toolTip), widget (NumberSpinBox, sbDelta)
 #: src/frontend/ui/dockwidgets/xysmoothcurvedockgeneraltab.ui:27
 #, kde-format
 msgid "Distance threshold for optimization (0 = compute all points)"
-msgstr ""
+msgstr "用于优化的距离阈值（0 = 计算所有点）"
 
 #. i18n: ectx: property (toolTip), widget (QLabel, lSpan)
 #: src/frontend/ui/dockwidgets/xysmoothcurvedockgeneraltab.ui:98
 #, kde-format
 msgid "Fraction of data points used for local regression (0.0 < span ≤ 1.0)"
-msgstr ""
+msgstr "用于局部回归的数据点比例（0.0 < span ≤ 1.0）"
 
 #. i18n: ectx: property (text), widget (QLabel, lSpan)
 #: src/frontend/ui/dockwidgets/xysmoothcurvedockgeneraltab.ui:101
 #, kde-format
 msgid "Span:"
-msgstr ""
+msgstr "跨度："
 
 #. i18n: ectx: property (toolTip), widget (QLabel, lIterations)
 #: src/frontend/ui/dockwidgets/xysmoothcurvedockgeneraltab.ui:115
 #, kde-format
 msgid ""
 "Number of robustifying iterations (0-4, higher = more outlier resistant)"
-msgstr ""
+msgstr "鲁棒化迭代次数（0-4，数值越大越能抵抗异常值）"
 
 #. i18n: ectx: property (text), widget (QLabel, lPercentile)
 #: src/frontend/ui/dockwidgets/xysmoothcurvedockgeneraltab.ui:135
 #, kde-format
 msgid "Percentile:"
-msgstr ""
+msgstr "百分位数："
 
 #. i18n: ectx: property (text), widget (QLabel, lLeftValue)
 #: src/frontend/ui/dockwidgets/xysmoothcurvedockgeneraltab.ui:186
 #, kde-format
 msgid "Left value:"
-msgstr ""
+msgstr "左侧值："
 
 #. i18n: ectx: property (text), widget (QLabel, lRightValue)
 #: src/frontend/ui/dockwidgets/xysmoothcurvedockgeneraltab.ui:206
 #, kde-format
 msgid "Right value:"
-msgstr ""
+msgstr "右侧值："
 
 #. i18n: ectx: property (toolTip), widget (NumberSpinBox, sbSpan)
 #: src/frontend/ui/dockwidgets/xysmoothcurvedockgeneraltab.ui:270
 #, kde-format
 msgid "Fraction of data points used for local regression"
-msgstr ""
+msgstr "用于局部回归的数据点比例"
 
 #. i18n: ectx: property (text), widget (QLabel, lMode)
 #: src/frontend/ui/dockwidgets/xysmoothcurvedockgeneraltab.ui:493
 #, kde-format
 msgid "Padding:"
-msgstr ""
+msgstr "填充："
 
 #. i18n: ectx: property (text), widget (QLabel, lOrder)
 #: src/frontend/ui/dockwidgets/xysmoothcurvedockgeneraltab.ui:507
 #, kde-format
 msgid " Order:"
-msgstr ""
+msgstr " 阶数："
 
 #. i18n: ectx: property (text), widget (QLabel, lWeight)
 #: src/frontend/ui/dockwidgets/xysmoothcurvedockgeneraltab.ui:556
@@ -25786,19 +25790,19 @@ msgstr "重量："
 #: src/frontend/ui/dockwidgets/xysmoothcurvedockgeneraltab.ui:620
 #, kde-format
 msgid "Distance threshold for interpolation optimization (0 = disabled)"
-msgstr ""
+msgstr "用于插值优化的距离阈值（0 = 禁用）"
 
 #. i18n: ectx: property (text), widget (QLabel, lDelta)
 #: src/frontend/ui/dockwidgets/xysmoothcurvedockgeneraltab.ui:623
 #, kde-format
 msgid "Delta:"
-msgstr ""
+msgstr "Delta："
 
 #. i18n: ectx: property (toolTip), widget (QSpinBox, sbIterations)
 #: src/frontend/ui/dockwidgets/xysmoothcurvedockgeneraltab.ui:704
 #, kde-format
 msgid "Number of robustifying iterations for outlier resistance"
-msgstr ""
+msgstr "用于抵抗异常值的鲁棒化迭代次数"
 
 #. i18n: ectx: property (text), widget (QLabel, lColormap)
 #: src/frontend/ui/exampleswidget.ui:73
@@ -25810,61 +25814,61 @@ msgstr "示例："
 #: src/frontend/ui/fitoptionswidget.ui:50
 #, kde-format
 msgid "Number of points to use when evaluating the final fit function"
-msgstr ""
+msgstr "评估最终拟合函数时使用的点数"
 
 #. i18n: ectx: property (text), widget (QLabel, lEvaluatedPoints)
 #: src/frontend/ui/fitoptionswidget.ui:53
 #, kde-format
 msgid "Evaluated points:"
-msgstr ""
+msgstr "评估点数："
 
 #. i18n: ectx: property (text), widget (QLabel, label)
 #: src/frontend/ui/fitoptionswidget.ui:60
 #, kde-format
 msgid "Confidence Interval"
-msgstr ""
+msgstr "置信区间"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, cbAutoEvalRange)
 #: src/frontend/ui/fitoptionswidget.ui:67
 #, kde-format
 msgid "Select the range to evaluate the resulting fit function"
-msgstr ""
+msgstr "选择评估结果拟合函数的范围"
 
 #. i18n: ectx: property (text), widget (QCheckBox, cbAutoEvalRange)
 #: src/frontend/ui/fitoptionswidget.ui:70
 #, kde-format
 msgid "Auto evaluation range"
-msgstr ""
+msgstr "自动评估范围"
 
 #. i18n: ectx: property (text), widget (QLabel, lRobust)
 #: src/frontend/ui/fitoptionswidget.ui:96
 #, kde-format
 msgid "Robust fit:"
-msgstr ""
+msgstr "鲁棒拟合："
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, cbPreview)
 #: src/frontend/ui/fitoptionswidget.ui:103
 #, kde-format
 msgid "show the fit function with the given start parameters"
-msgstr ""
+msgstr "使用给定的初始参数显示拟合函数"
 
 #. i18n: ectx: property (text), widget (QCheckBox, cbPreview)
 #: src/frontend/ui/fitoptionswidget.ui:106
 #, kde-format
 msgid "Preview fit function"
-msgstr ""
+msgstr "预览拟合函数"
 
 #. i18n: ectx: property (toolTip), widget (QLabel, lMaxIterations)
 #: src/frontend/ui/fitoptionswidget.ui:163
 #, kde-format
 msgid "Specify maximum number of iterations for the fit algorithm"
-msgstr ""
+msgstr "指定拟合算法的最大迭代次数"
 
 #. i18n: ectx: property (text), widget (QLabel, lMaxIterations)
 #: src/frontend/ui/fitoptionswidget.ui:166
 #, kde-format
 msgid "Max. iterations:"
-msgstr ""
+msgstr "最大迭代次数："
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, cbUseDataErrors)
 #: src/frontend/ui/fitoptionswidget.ui:173
@@ -25872,31 +25876,31 @@ msgstr ""
 msgid ""
 "This option can be used to turn on and off the usage of given data "
 "uncertainties when fitting."
-msgstr ""
+msgstr "此选项用于在拟合时开启或关闭对给定数据不确定度的使用。"
 
 #. i18n: ectx: property (text), widget (QCheckBox, cbUseDataErrors)
 #: src/frontend/ui/fitoptionswidget.ui:176
 #, kde-format
 msgid "Use given data uncertainties"
-msgstr ""
+msgstr "使用给定的数据不确定度"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, cbAutoRange)
 #: src/frontend/ui/fitoptionswidget.ui:186
 #, kde-format
 msgid "Select range of data to use for fitting"
-msgstr ""
+msgstr "选择用于拟合的数据范围"
 
 #. i18n: ectx: property (text), widget (QCheckBox, cbAutoRange)
 #: src/frontend/ui/fitoptionswidget.ui:189
 #, kde-format
 msgid "Auto fit range"
-msgstr ""
+msgstr "自动拟合范围"
 
 #. i18n: ectx: property (toolTip), widget (QLabel, lEps)
 #: src/frontend/ui/fitoptionswidget.ui:216
 #, kde-format
 msgid "Specify the tolerance for the fit algorithm convergence"
-msgstr ""
+msgstr "指定拟合算法收敛的容差"
 
 #. i18n: ectx: property (text), widget (QLabel, lEps)
 #: src/frontend/ui/fitoptionswidget.ui:219
@@ -25963,14 +25967,14 @@ msgstr "关闭文件"
 #: src/frontend/ui/labelwidget.ui:229
 #, kde-format
 msgid "Vert. Alignment:"
-msgstr ""
+msgstr "垂直对齐："
 
 #. i18n: ectx: property (toolTip), widget (QLabel, lOffsetX)
 #. i18n: ectx: property (toolTip), widget (QLabel, lOffsetY)
 #: src/frontend/ui/labelwidget.ui:236 src/frontend/ui/labelwidget.ui:712
 #, kde-format
 msgid "Distance to the axis tick labels"
-msgstr ""
+msgstr "到坐标轴刻度标签的距离"
 
 #. i18n: ectx: property (text), widget (QLabel, lOffsetX)
 #: src/frontend/ui/labelwidget.ui:239
@@ -26032,7 +26036,7 @@ msgstr "文本："
 #: src/frontend/ui/labelwidget.ui:682
 #, kde-format
 msgid "Hor. Alignment:"
-msgstr ""
+msgstr "水平对齐："
 
 #. i18n: ectx: property (text), widget (QLabel, lOffsetY)
 #: src/frontend/ui/labelwidget.ui:715
@@ -26062,25 +26066,25 @@ msgstr "f(x,y) = "
 #: src/frontend/ui/mqttwillsettingswidget.ui:23
 #, kde-format
 msgid "QoS"
-msgstr ""
+msgstr "QoS"
 
 #. i18n: ectx: property (text), item, widget (QListWidget, lwWillStatistics)
 #: src/frontend/ui/mqttwillsettingswidget.ui:130
 #, kde-format
 msgid "Mean deviation"
-msgstr ""
+msgstr "平均差"
 
 #. i18n: ectx: property (text), item, widget (QListWidget, lwWillStatistics)
 #: src/frontend/ui/mqttwillsettingswidget.ui:141
 #, kde-format
 msgid "Mean deviation around median"
-msgstr ""
+msgstr "围绕中位数的平均差"
 
 #. i18n: ectx: property (text), item, widget (QListWidget, lwWillStatistics)
 #: src/frontend/ui/mqttwillsettingswidget.ui:152
 #, kde-format
 msgid "Median deviation"
-msgstr ""
+msgstr "中位差"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, cbWillQoS)
 #: src/frontend/ui/mqttwillsettingswidget.ui:206
@@ -26098,19 +26102,19 @@ msgstr "2"
 #: src/frontend/ui/mqttwillsettingswidget.ui:224
 #, kde-format
 msgid "Own message:"
-msgstr ""
+msgstr "自定义消息："
 
 #. i18n: ectx: property (text), widget (QLabel, lWillMessageType)
 #: src/frontend/ui/mqttwillsettingswidget.ui:231
 #, kde-format
 msgid "Message type:"
-msgstr ""
+msgstr "消息类型："
 
 #. i18n: ectx: property (text), item, widget (QComboBox, cbWillUpdate)
 #: src/frontend/ui/mqttwillsettingswidget.ui:239
 #, kde-format
 msgid "Time Interval"
-msgstr ""
+msgstr "时间间隔"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, cbWillUpdate)
 #: src/frontend/ui/mqttwillsettingswidget.ui:244
@@ -26122,7 +26126,7 @@ msgstr "单击时"
 #: src/frontend/ui/mqttwillsettingswidget.ui:255
 #, kde-format
 msgid "Time interval:"
-msgstr ""
+msgstr "时间间隔："
 
 #. i18n: ectx: property (text), widget (QLineEdit, leWillUpdateInterval)
 #: src/frontend/ui/mqttwillsettingswidget.ui:262
@@ -26134,37 +26138,37 @@ msgstr "10000"
 #: src/frontend/ui/mqttwillsettingswidget.ui:276
 #, kde-format
 msgid "Own Message"
-msgstr ""
+msgstr "自定义消息"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, cbWillMessageType)
 #: src/frontend/ui/mqttwillsettingswidget.ui:281
 #, kde-format
 msgid "Statistics"
-msgstr "详情"
+msgstr "统计信息"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, cbWillMessageType)
 #: src/frontend/ui/mqttwillsettingswidget.ui:286
 #, kde-format
 msgid "Last Message Received"
-msgstr ""
+msgstr "最后接收的消息"
 
 #. i18n: ectx: property (text), widget (QLabel, lUseRetainMessage)
 #: src/frontend/ui/mqttwillsettingswidget.ui:301
 #, kde-format
 msgid "Retain:"
-msgstr ""
+msgstr "保留："
 
 #. i18n: ectx: property (text), widget (QLabel, lWillStatistics)
 #: src/frontend/ui/mqttwillsettingswidget.ui:308
 #, kde-format
 msgid "Will statistics:"
-msgstr ""
+msgstr "遗嘱统计信息："
 
 #. i18n: ectx: property (text), widget (QLabel, lWillUpdateType)
 #: src/frontend/ui/mqttwillsettingswidget.ui:315
 #, kde-format
 msgid "Update type:"
-msgstr ""
+msgstr "更新类型："
 
 #. i18n: ectx: property (text), widget (QCheckBox, chbDensityEnabled)
 #. i18n: ectx: property (text), widget (QCheckBox, chbLevelsEnabled)
@@ -26172,25 +26176,25 @@ msgstr ""
 #: src/frontend/ui/plotsurfacestylewidget.ui:304
 #, kde-format
 msgid "Activate"
-msgstr "启动"
+msgstr "启用"
 
 #. i18n: ectx: property (text), widget (QLabel, lColorMap)
 #: src/frontend/ui/plotsurfacestylewidget.ui:40
 #, kde-format
 msgid "Color map:"
-msgstr ""
+msgstr "颜色映射："
 
 #. i18n: ectx: property (toolTip), widget (QPushButton, bCreateColorMap)
 #: src/frontend/ui/plotsurfacestylewidget.ui:86
 #, kde-format
 msgid "Create new color map"
-msgstr ""
+msgstr "创建新的颜色映射"
 
 #. i18n: ectx: property (toolTip), widget (QPushButton, bOpenColorMap)
 #: src/frontend/ui/plotsurfacestylewidget.ui:149
 #, kde-format
 msgid "Open existing color map"
-msgstr ""
+msgstr "打开已有的颜色映射"
 
 #. i18n: ectx: property (text), widget (QLabel, lFillBrushStyle)
 #: src/frontend/ui/plotsurfacestylewidget.ui:211
@@ -26222,7 +26226,7 @@ msgstr "网格"
 #: src/frontend/ui/plotsurfacestylewidget.ui:248
 #, kde-format
 msgid "Relative scale"
-msgstr ""
+msgstr "相对缩放"
 
 #. i18n: ectx: property (text), widget (QLabel, lLevelsTop)
 #. i18n: ectx: property (text), widget (QLabel, lLevels)
@@ -26236,7 +26240,7 @@ msgstr "色阶"
 #: src/frontend/ui/plotsurfacestylewidget.ui:284
 #, kde-format
 msgid "Number of levels:"
-msgstr ""
+msgstr "色阶数量："
 
 #. i18n: ectx: property (text), widget (QLabel, lLevelsLineWidth)
 #: src/frontend/ui/plotsurfacestylewidget.ui:314
@@ -26254,13 +26258,13 @@ msgstr "线条颜色:"
 #: src/frontend/ui/plotsurfacestylewidget.ui:341
 #, kde-format
 msgid "Multicoloring"
-msgstr ""
+msgstr "多色渲染"
 
 #. i18n: ectx: property (text), widget (QLabel, lInstalledTemplates)
 #: src/frontend/ui/PlotTemplateDialog.ui:33
 #, kde-format
 msgid "Installed Templates:"
-msgstr ""
+msgstr "已安装的模板："
 
 #. i18n: ectx: property (text), widget (QLabel, lPreview)
 #. i18n: ectx: property (text), widget (QLabel, label_2)
@@ -26268,13 +26272,13 @@ msgstr ""
 #: src/frontend/ui/spreadsheet/addsubtractvaluewidget.ui:149
 #, kde-format
 msgid "Preview:"
-msgstr ""
+msgstr "预览："
 
 #. i18n: ectx: property (text), widget (QLabel, lLocation)
 #: src/frontend/ui/PlotTemplateDialog.ui:114
 #, kde-format
 msgid "Location:"
-msgstr ""
+msgstr "位置："
 
 #. i18n: ectx: property (text), widget (QLabel, lCache)
 #: src/frontend/ui/settingsdatasetspage.ui:26
@@ -26402,7 +26406,7 @@ msgstr "标题栏显示："
 #: src/frontend/ui/settingsgeneralpage.ui:204
 #, kde-format
 msgid "Use Hyphen '-' instead of Minus '–'"
-msgstr ""
+msgstr "使用连字符“-”代替负号“–”"
 
 #. i18n: ectx: property (text), widget (QLabel, lAutoSave)
 #: src/frontend/ui/settingsgeneralpage.ui:243
@@ -26437,7 +26441,7 @@ msgstr "日志输出："
 #: src/frontend/ui/settingsgeneralpage.ui:290
 #, kde-format
 msgid "Compression:"
-msgstr ""
+msgstr "压缩："
 
 #. i18n: ectx: property (text), widget (QLabel, lUnits)
 #: src/frontend/ui/settingsgeneralpage.ui:329
@@ -26449,13 +26453,13 @@ msgstr "单位："
 #: src/frontend/ui/settingsgeneralpage.ui:336
 #, kde-format
 msgid "Number Options:"
-msgstr ""
+msgstr "数字选项："
 
 #. i18n: ectx: property (text), widget (QCheckBox, chkInfoTrace)
 #: src/frontend/ui/settingsgeneralpage.ui:367
 #, kde-format
 msgid "Info"
-msgstr ""
+msgstr "信息"
 
 #. i18n: ectx: property (text), widget (QCheckBox, chkPerfTrace)
 #. i18n: ectx: property (text), widget (QLabel, lPerformance)
@@ -26475,13 +26479,13 @@ msgstr "调试"
 #: src/frontend/ui/settingsgeneralpage.ui:439
 #, kde-format
 msgid "Dock Widget Placement:"
-msgstr ""
+msgstr "停靠组件位置："
 
 #. i18n: ectx: property (text), widget (QLabel, lSaveData)
 #: src/frontend/ui/settingsgeneralpage.ui:453
 #, kde-format
 msgid "Save Data in Project file:"
-msgstr ""
+msgstr "在项目文件中保存数据："
 
 #. i18n: ectx: property (text), widget (QLabel, label)
 #. i18n: ectx: property (text), widget (QLabel, lPresenterMode_2)
@@ -26562,19 +26566,19 @@ msgstr "待办事项"
 #: src/frontend/ui/settingsscriptingpage.ui:56
 #, kde-format
 msgid "Environment:"
-msgstr ""
+msgstr "环境："
 
 #. i18n: ectx: property (text), widget (QLabel, lPythonPathTitle)
 #: src/frontend/ui/settingsscriptingpage.ui:63
 #, kde-format
 msgid "Path:"
-msgstr ""
+msgstr "路径："
 
 #. i18n: ectx: property (text), widget (QLabel, label)
 #: src/frontend/ui/settingsscriptingpage.ui:118
 #, kde-format
 msgid "Python Settings"
-msgstr ""
+msgstr "Python 设置"
 
 #. i18n: ectx: property (text), widget (QCheckBox, chkShowColumnType)
 #: src/frontend/ui/settingsspreadsheetpage.ui:30
@@ -26592,19 +26596,19 @@ msgstr "显示绘图设定"
 #: src/frontend/ui/settingswelcomepage.ui:17
 #, kde-format
 msgid "Reset Layout"
-msgstr ""
+msgstr "重置布局"
 
 #. i18n: ectx: property (text), widget (QLabel, lPreviewThumbnailSize)
 #: src/frontend/ui/settingsworksheetpage.ui:141
 #, kde-format
 msgid "Thumbnail Size:"
-msgstr ""
+msgstr "缩略图大小："
 
 #. i18n: ectx: property (text), widget (QCheckBox, chkDoubleBuffering)
 #: src/frontend/ui/settingsworksheetpage.ui:164
 #, kde-format
 msgid "Double buffering"
-msgstr ""
+msgstr "双缓冲"
 
 #. i18n: ectx: property (text), widget (QCheckBox, chkPresenterModeInteractive)
 #: src/frontend/ui/settingsworksheetpage.ui:178
@@ -26622,37 +26626,37 @@ msgstr "排版引擎："
 #: src/frontend/ui/spreadsheet/addsubtractvaluewidget.ui:42
 #, kde-format
 msgid "Add:"
-msgstr ""
+msgstr "添加："
 
 #. i18n: ectx: property (text), widget (QLabel, lTimeValueStart)
 #: src/frontend/ui/spreadsheet/addsubtractvaluewidget.ui:78
 #, kde-format
 msgid "Start Time:"
-msgstr ""
+msgstr "起始时间："
 
 #. i18n: ectx: property (text), widget (QLabel, lValueEnd)
 #: src/frontend/ui/spreadsheet/addsubtractvaluewidget.ui:91
 #, kde-format
 msgid "End Value:"
-msgstr ""
+msgstr "结束值："
 
 #. i18n: ectx: property (text), widget (QLabel, lValueStart)
 #: src/frontend/ui/spreadsheet/addsubtractvaluewidget.ui:175
 #, kde-format
 msgid "Start Value:"
-msgstr ""
+msgstr "起始值："
 
 #. i18n: ectx: property (text), widget (QLabel, lTimeValueEnd)
 #: src/frontend/ui/spreadsheet/addsubtractvaluewidget.ui:308
 #, kde-format
 msgid "End Time:"
-msgstr ""
+msgstr "结束时间："
 
 #. i18n: ectx: property (text), widget (QLabel, lNumeric)
 #: src/frontend/ui/spreadsheet/dropvalueswidget.ui:46
 #, kde-format
 msgid "Numeric Values"
-msgstr ""
+msgstr "数值"
 
 #. i18n: ectx: property (text), widget (QLabel, lMin)
 #. i18n: ectx: property (text), widget (QLabel, lMinDateTime)
@@ -26672,7 +26676,7 @@ msgstr " 分钟"
 #: src/frontend/ui/spreadsheet/dropvalueswidget.ui:231
 #, kde-format
 msgid "Condition:"
-msgstr ""
+msgstr "条件："
 
 #. i18n: ectx: property (text), widget (QLabel, lMax)
 #. i18n: ectx: property (text), widget (QLabel, lMaxDateTime)
@@ -26688,19 +26692,19 @@ msgstr "最大."
 #: src/frontend/ui/spreadsheet/dropvalueswidget.ui:142
 #, kde-format
 msgid "Text Values"
-msgstr ""
+msgstr "文本值"
 
 #. i18n: ectx: property (text), widget (QLabel, label)
 #: src/frontend/ui/spreadsheet/dropvalueswidget.ui:200
 #, kde-format
 msgid "DateTime Values"
-msgstr ""
+msgstr "日期时间值"
 
 #. i18n: ectx: property (text), widget (QCheckBox, chbDeleteRows)
 #: src/frontend/ui/spreadsheet/dropvalueswidget.ui:274
 #, kde-format
 msgid "Delete Rows"
-msgstr ""
+msgstr "删除行"
 
 #. i18n: ectx: property (text), widget (QLabel, label)
 #: src/frontend/ui/spreadsheet/equidistantvalueswidget.ui:97
@@ -26743,25 +26747,25 @@ msgstr "导出垂直表头："
 #: src/frontend/ui/spreadsheet/exportspreadsheetwidget.ui:192
 #, kde-format
 msgid "Compression"
-msgstr ""
+msgstr "压缩"
 
 #. i18n: ectx: property (text), widget (QRadioButton, rbLZ4)
 #: src/frontend/ui/spreadsheet/exportspreadsheetwidget.ui:205
 #, kde-format
 msgid "LZ4"
-msgstr ""
+msgstr "LZ4"
 
 #. i18n: ectx: property (text), widget (QRadioButton, rbZSTD)
 #: src/frontend/ui/spreadsheet/exportspreadsheetwidget.ui:212
 #, kde-format
 msgid "ZSTD"
-msgstr ""
+msgstr "ZSTD"
 
 #. i18n: ectx: property (text), widget (QLabel, label)
 #: src/frontend/ui/spreadsheet/exportspreadsheetwidget.ui:222
 #, kde-format
 msgid "Compression Level"
-msgstr ""
+msgstr "压缩级别"
 
 #. i18n: ectx: property (text), widget (QLabel, lExportToFITS)
 #: src/frontend/ui/spreadsheet/exportspreadsheetwidget.ui:232
@@ -26803,19 +26807,19 @@ msgstr "将注释作为列单位："
 #: src/frontend/ui/spreadsheet/flattencolumnswidget.ui:26
 #, kde-format
 msgid "Flatten selected columns relative to:"
-msgstr ""
+msgstr "扁平化所选列，参照："
 
 #. i18n: ectx: property (text), widget (QLabel, lHightlight)
 #: src/frontend/ui/spreadsheet/formattingheatmapwidget.ui:17
 #, kde-format
 msgid "Highlight:"
-msgstr ""
+msgstr "高亮："
 
 #. i18n: ectx: property (text), widget (QLabel, lColors)
 #: src/frontend/ui/spreadsheet/formattingheatmapwidget.ui:52
 #, kde-format
 msgid "Colors"
-msgstr ""
+msgstr "颜色"
 
 #. i18n: ectx: property (text), widget (QCheckBox, chkAutoUpdate)
 #: src/frontend/ui/spreadsheet/functionvalueswidget.ui:195
@@ -26863,13 +26867,13 @@ msgstr "为原始数据绘图"
 #: src/frontend/ui/spreadsheet/plotdatawidget.ui:229
 #, kde-format
 msgid "&New Plot Area in an Existing Worksheet"
-msgstr ""
+msgstr "在现有工作表中新建绘图区(&N)"
 
 #. i18n: ectx: property (text), widget (QRadioButton, rbPlotPlacementNewWorksheets)
 #: src/frontend/ui/spreadsheet/plotdatawidget.ui:236
 #, kde-format
 msgid "New Plot Areas in Multiple New Worksheets"
-msgstr ""
+msgstr "在多个新工作表中新建绘图区"
 
 #. i18n: ectx: property (text), widget (QLabel, lParameter2)
 #: src/frontend/ui/spreadsheet/randomvalueswidget.ui:41
@@ -26934,76 +26938,76 @@ msgstr "b："
 #: src/frontend/ui/spreadsheet/searchreplacewidget.ui:561
 #, kde-format
 msgid "Replace:"
-msgstr ""
+msgstr "替换为："
 
 #. i18n: ectx: property (text), widget (QLabel, lFind)
 #: src/frontend/ui/spreadsheet/searchreplacewidget.ui:97
 #, kde-format
 msgid "Find:"
-msgstr ""
+msgstr "查找："
 
 #. i18n: ectx: property (toolTip), widget (QComboBox, cbOrder)
 #: src/frontend/ui/spreadsheet/searchreplacewidget.ui:134
 #, kde-format
 msgid "Search order"
-msgstr ""
+msgstr "搜索顺序"
 
 #. i18n: ectx: property (toolTip), widget (QToolButton, tbMatchCase)
 #: src/frontend/ui/spreadsheet/searchreplacewidget.ui:147
 #: src/frontend/ui/spreadsheet/searchwidget.ui:119
 #, kde-format
 msgid "Match case sensitive"
-msgstr ""
+msgstr "区分大小写"
 
 #. i18n: ectx: property (toolTip), widget (QToolButton, tbSelectionOnly)
 #: src/frontend/ui/spreadsheet/searchreplacewidget.ui:164
 #, kde-format
 msgid "Search in the selection only"
-msgstr ""
+msgstr "仅在选定内容中搜索"
 
 #. i18n: ectx: property (toolTip), widget (QToolButton, tbFindNext)
 #: src/frontend/ui/spreadsheet/searchreplacewidget.ui:194
 #: src/frontend/ui/spreadsheet/searchwidget.ui:91
 #, kde-format
 msgid "Jump to next match"
-msgstr ""
+msgstr "跳至下一个匹配项"
 
 #. i18n: ectx: property (toolTip), widget (QToolButton, tbFindPrev)
 #: src/frontend/ui/spreadsheet/searchreplacewidget.ui:208
 #: src/frontend/ui/spreadsheet/searchwidget.ui:105
 #, kde-format
 msgid "Jump to previous match"
-msgstr ""
+msgstr "跳至上一个匹配项"
 
 #. i18n: ectx: property (toolTip), widget (QPushButton, bReplaceNext)
 #: src/frontend/ui/spreadsheet/searchreplacewidget.ui:222
 #, kde-format
 msgid "Replace next match"
-msgstr ""
+msgstr "替换下一个匹配项"
 
 #. i18n: ectx: property (toolTip), widget (QPushButton, bReplaceAll)
 #: src/frontend/ui/spreadsheet/searchreplacewidget.ui:232
 #, kde-format
 msgid "Replace all matches"
-msgstr ""
+msgstr "替换所有匹配项"
 
 #. i18n: ectx: property (text), widget (QPushButton, bReplaceAll)
 #: src/frontend/ui/spreadsheet/searchreplacewidget.ui:235
 #, kde-format
 msgid "Replace &All"
-msgstr ""
+msgstr "全部替换(&A)"
 
 #. i18n: ectx: property (text), widget (QPushButton, bFindAll)
 #: src/frontend/ui/spreadsheet/searchreplacewidget.ui:242
 #, kde-format
 msgid "&Find All"
-msgstr ""
+msgstr "查找全部(&F)"
 
 #. i18n: ectx: property (toolTip), widget (QToolButton, tbSwitchFindReplace)
 #: src/frontend/ui/spreadsheet/searchreplacewidget.ui:249
 #, kde-format
 msgid "Switch to incremental search bar"
-msgstr ""
+msgstr "切换到增量搜索栏"
 
 #. i18n: ectx: property (toolTip), widget (QComboBox, cbReplace)
 #. i18n: ectx: property (toolTip), widget (QComboBox, cbReplaceText)
@@ -27011,25 +27015,25 @@ msgstr ""
 #: src/frontend/ui/spreadsheet/searchreplacewidget.ui:574
 #, kde-format
 msgid "Text to replace with"
-msgstr ""
+msgstr "用于替换的文本"
 
 #. i18n: ectx: property (text), widget (QLabel, lFind)
 #: src/frontend/ui/spreadsheet/searchwidget.ui:50
 #, kde-format
 msgid "F&ind:"
-msgstr ""
+msgstr "查找(&I)："
 
 #. i18n: ectx: property (toolTip), widget (QComboBox, cbFind)
 #: src/frontend/ui/spreadsheet/searchwidget.ui:78
 #, kde-format
 msgid "Text to search for"
-msgstr ""
+msgstr "要搜索的文本"
 
 #. i18n: ectx: property (toolTip), widget (QToolButton, tbSwitchFindReplace)
 #: src/frontend/ui/spreadsheet/searchwidget.ui:158
 #, kde-format
 msgid "Switch to power search and replace bar"
-msgstr ""
+msgstr "切换到高级搜索与替换栏"
 
 #. i18n: ectx: property (text), widget (QLabel, lColumns)
 #: src/frontend/ui/spreadsheet/sortdialogwidget.ui:17
@@ -27084,13 +27088,13 @@ msgstr "分辨率："
 #: src/frontend/WhatsNewDialog.cpp:36
 #, kde-format
 msgid "What's New in LabPlot %1"
-msgstr ""
+msgstr "LabPlot %1 的新功能"
 
 #: src/frontend/WhatsNewDialog.cpp:54
 #, kde-format
 msgid ""
 "See the full changelog for LabPlot %1 on our <a href=\"%2\">website</a>."
-msgstr ""
+msgstr "请访问我们的<a href=\"%2\">网站</a>查看 LabPlot %1 的完整更新日志。"
 
 #: src/frontend/widgets/BackgroundWidget.cpp:125
 #: src/frontend/widgets/ValueWidget.cpp:136
@@ -27107,7 +27111,7 @@ msgstr "下"
 #: src/frontend/widgets/BackgroundWidget.cpp:127
 #, kde-format
 msgid "Zero Baseline"
-msgstr ""
+msgstr "零基线"
 
 #: src/frontend/widgets/BackgroundWidget.cpp:134
 #, kde-format
@@ -27184,7 +27188,7 @@ msgstr "无错误"
 #: src/frontend/widgets/DatapickerCurveWidget.cpp:100
 #, kde-format
 msgid "Symmetric"
-msgstr ""
+msgstr "对称"
 
 #: src/frontend/widgets/DatapickerCurveWidget.cpp:96
 #: src/frontend/widgets/DatapickerCurveWidget.cpp:101
@@ -27349,7 +27353,7 @@ msgstr "不指定不确定度"
 #: src/frontend/widgets/ErrorBarWidget.cpp:209
 #, kde-format
 msgid "Poisson variance, sqrt(N)"
-msgstr ""
+msgstr "泊松方差，sqrt(N)"
 
 #: src/frontend/widgets/ErrorBarWidget.cpp:188
 #: src/frontend/widgets/ErrorBarWidget.cpp:196
@@ -27401,12 +27405,12 @@ msgstr[0] "未定义变量: %2. 在变量列表中定义变量。"
 #: src/frontend/widgets/ExpressionTextEdit.cpp:159
 #, kde-format
 msgid "Invalid expression"
-msgstr ""
+msgstr "无效的表达式"
 
 #: src/frontend/widgets/FitParametersWidget.cpp:195
 #, kde-format
 msgid "Start Value"
-msgstr ""
+msgstr "起始值"
 
 #: src/frontend/widgets/FitParametersWidget.cpp:195
 #, kde-format
@@ -27417,12 +27421,12 @@ msgstr "固定"
 #, kde-format
 msgctxt "@title:window"
 msgid "Add New Unit"
-msgstr ""
+msgstr "添加新单位"
 
 #: src/frontend/widgets/FITSHeaderEditAddUnitDialog.cpp:36
 #, kde-format
 msgid "Enter unit name here"
-msgstr ""
+msgstr "在此输入单位名称"
 
 #: src/frontend/widgets/FITSHeaderEditDialog.cpp:39
 #, kde-format
@@ -27486,12 +27490,12 @@ msgstr "添加关键词"
 #: src/frontend/widgets/FITSHeaderEditWidget.cpp:49
 #, kde-format
 msgid "Remove selected keyword"
-msgstr ""
+msgstr "移除所选关键字"
 
 #: src/frontend/widgets/FITSHeaderEditWidget.cpp:53
 #, kde-format
 msgid "Add unit to keyword"
-msgstr ""
+msgstr "为关键字添加单位"
 
 #: src/frontend/widgets/FITSHeaderEditWidget.cpp:57
 #, kde-format
@@ -27502,17 +27506,17 @@ msgstr "关闭文件"
 #, kde-format
 msgctxt "@title:window"
 msgid "Open FITS File"
-msgstr ""
+msgstr "打开 FITS 文件"
 
 #: src/frontend/widgets/FITSHeaderEditWidget.cpp:206
 #, kde-format
 msgid "Cannot open file, file already opened."
-msgstr ""
+msgstr "无法打开文件，该文件已打开。"
 
 #: src/frontend/widgets/FITSHeaderEditWidget.cpp:206
 #, kde-format
 msgid "File already opened"
-msgstr ""
+msgstr "文件已打开"
 
 #: src/frontend/widgets/FITSHeaderEditWidget.cpp:264
 #, kde-format
@@ -27522,35 +27526,35 @@ msgstr "添加关键词"
 #: src/frontend/widgets/FITSHeaderEditWidget.cpp:265
 #, kde-format
 msgid "Remove Keyword"
-msgstr ""
+msgstr "移除关键字"
 
 #: src/frontend/widgets/FITSHeaderEditWidget.cpp:267
 #, kde-format
 msgid "Add Unit"
-msgstr ""
+msgstr "添加单位"
 
 #: src/frontend/widgets/FITSHeaderEditWidget.cpp:315
 #: src/frontend/widgets/FITSHeaderEditWidget.cpp:322
 #, kde-format
 msgid "Cannot add keyword, keyword already added"
-msgstr ""
+msgstr "无法添加关键字，该关键字已添加"
 
 #: src/frontend/widgets/FITSHeaderEditWidget.cpp:315
 #: src/frontend/widgets/FITSHeaderEditWidget.cpp:322
 #: src/frontend/widgets/FITSHeaderEditWidget.cpp:329
 #, kde-format
 msgid "Cannot Add Keyword"
-msgstr ""
+msgstr "无法添加关键字"
 
 #: src/frontend/widgets/FITSHeaderEditWidget.cpp:329
 #, kde-format
 msgid "Cannot add mandatory keyword, they are already present"
-msgstr ""
+msgstr "无法添加必需的关键字，它们已存在"
 
 #: src/frontend/widgets/FITSHeaderEditWidget.cpp:373
 #, kde-format
 msgid "Are you sure you want to delete the keyword '%1'?"
-msgstr ""
+msgstr "确定要删除关键字「%1」吗？"
 
 #: src/frontend/widgets/FITSHeaderEditWidget.cpp:374
 #, kde-format
@@ -27560,19 +27564,19 @@ msgstr "确认删除"
 #: src/frontend/widgets/FITSHeaderEditWidget.cpp:394
 #, kde-format
 msgid "Cannot remove mandatory keyword."
-msgstr ""
+msgstr "无法移除必需的关键字。"
 
 #: src/frontend/widgets/FITSHeaderEditWidget.cpp:394
 #, kde-format
 msgid "Removing Keyword"
-msgstr ""
+msgstr "正在移除关键字"
 
 #: src/frontend/widgets/LabelWidget.cpp:526
 #, kde-format
 msgid ""
 "Use logical instead of absolute coordinates to specify the position on the "
 "plot"
-msgstr ""
+msgstr "使用逻辑坐标而非绝对坐标来指定在图表上的位置"
 
 #: src/frontend/widgets/LabelWidget.cpp:531
 #, kde-format
@@ -27831,7 +27835,7 @@ msgstr "剪贴板"
 #: src/frontend/worksheet/ExportWorksheetDialog.cpp:81
 #, kde-format
 msgid "Bounding Box"
-msgstr ""
+msgstr "边界框"
 
 #: src/frontend/worksheet/ExportWorksheetDialog.cpp:86
 #, kde-format
@@ -27848,7 +27852,7 @@ msgstr ""
 #, kde-format
 msgctxt "%1 is the value of DPI of the current screen"
 msgid "%1 (desktop)"
-msgstr ""
+msgstr "%1（桌面）"
 
 #: src/frontend/worksheet/ExportWorksheetDialog.cpp:111
 #, kde-format
