@@ -10,6 +10,8 @@ New features:
 		* Allow to select plots on the plot area and to change their position in the project explorer via their items in the legend (!980)
 	* [scripting]
 		* Debugger for Python scripts with breakpoints, stepping (over, into, out) and inspection of the variables
+	* [import]
+		* Support Unix and Windows timestamps in HDF5 files
 
 Bug fixes:
 	* Fix decimal numbers incorrectly detected as DateTime when pasting in the spreadsheet (BUG: 530753)
