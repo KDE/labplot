@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: labplot\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-31 00:55+0000\n"
+"POT-Creation-Date: 2027-01-01 00:55+0000\n"
 "PO-Revision-Date: 2024-12-15 19:44+0530\n"
 "Last-Translator: Kali <EMAIL@ADDRESS>\n"
 "Language-Team: Hindi <fedora-trans-hi@redhat.com>\n"
@@ -175,7 +175,7 @@ msgstr "दिन"
 #: src/backend/nsl/nsl_smooth.c:27 src/frontend/dockwidgets/AxisDock.cpp:314
 #: src/frontend/dockwidgets/AxisDock.cpp:330
 #: src/frontend/dockwidgets/BoxPlotDock.cpp:215
-#: src/frontend/dockwidgets/XYCurveDock.cpp:458 src/frontend/GuiTools.cpp:271
+#: src/frontend/dockwidgets/XYCurveDock.cpp:458 src/frontend/GuiTools.cpp:277
 #: src/frontend/ui/spreadsheet/exportspreadsheetwidget.ui:198
 #: src/frontend/widgets/BackgroundWidget.cpp:124
 #: src/frontend/widgets/LineWidget.cpp:117
@@ -947,7 +947,7 @@ msgstr "%1: त्रुटि बार आउटलाइन शैली स�
 
 #: src/backend/datapicker/DatapickerCurve.cpp:392
 #: src/backend/datapicker/DatapickerImage.cpp:408
-#: src/backend/worksheet/InfoElement.cpp:868
+#: src/backend/worksheet/InfoElement.cpp:869
 #: src/backend/worksheet/plots/cartesian/KDEPlot.cpp:147
 #: src/backend/worksheet/plots/cartesian/ParetoChart.cpp:141
 #: src/backend/worksheet/plots/cartesian/ProcessBehaviorChart.cpp:275
@@ -962,7 +962,7 @@ msgstr "%1: दृश्यमान सेट करें"
 
 #: src/backend/datapicker/DatapickerCurve.cpp:392
 #: src/backend/datapicker/DatapickerImage.cpp:408
-#: src/backend/worksheet/InfoElement.cpp:868
+#: src/backend/worksheet/InfoElement.cpp:869
 #: src/backend/worksheet/plots/cartesian/KDEPlot.cpp:147
 #: src/backend/worksheet/plots/cartesian/ParetoChart.cpp:141
 #: src/backend/worksheet/plots/cartesian/ProcessBehaviorChart.cpp:275
@@ -1026,7 +1026,7 @@ msgid "Failed to read image data"
 msgstr "छवि डेटा पढ़ने में विफल"
 
 #: src/backend/datapicker/DatapickerPoint.cpp:218
-#: src/backend/worksheet/InfoElement.cpp:838
+#: src/backend/worksheet/InfoElement.cpp:839
 #: src/backend/worksheet/WorksheetElement.cpp:781
 #, kde-format
 msgid "%1: set position"
@@ -1295,16 +1295,16 @@ msgstr "डिवाइस/फ़ाइल खोलने में विफ�
 #: src/backend/datasources/filters/FITSFilter.cpp:358
 #: src/backend/datasources/filters/FITSFilter.cpp:368
 #: src/backend/datasources/filters/FITSFilter.cpp:563
-#: src/backend/datasources/filters/HDF5Filter.cpp:1658
-#: src/backend/datasources/filters/HDF5Filter.cpp:1775
-#: src/backend/datasources/filters/HDF5Filter.cpp:1825
-#: src/backend/datasources/filters/HDF5Filter.cpp:1985
-#: src/backend/datasources/filters/ImageFilter.cpp:167
+#: src/backend/datasources/filters/HDF5Filter.cpp:1673
+#: src/backend/datasources/filters/HDF5Filter.cpp:1790
+#: src/backend/datasources/filters/HDF5Filter.cpp:1840
+#: src/backend/datasources/filters/HDF5Filter.cpp:2007
+#: src/backend/datasources/filters/ImageFilter.cpp:183
 #: src/backend/datasources/filters/JsonFilter.cpp:522
 #: src/backend/datasources/filters/MatioFilter.cpp:895
-#: src/backend/datasources/filters/NetCDFFilter.cpp:760
-#: src/backend/datasources/filters/NetCDFFilter.cpp:871
-#: src/backend/datasources/filters/NetCDFFilter.cpp:1003
+#: src/backend/datasources/filters/NetCDFFilter.cpp:774
+#: src/backend/datasources/filters/NetCDFFilter.cpp:885
+#: src/backend/datasources/filters/NetCDFFilter.cpp:1017
 #: src/backend/datasources/filters/OdsFilter.cpp:402
 #: src/backend/datasources/filters/ParquetFilter.cpp:417
 #: src/backend/datasources/filters/ReadStatFilter.cpp:530
@@ -1398,315 +1398,315 @@ msgstr "इमेजिस"
 msgid "Tables"
 msgstr "टेबल"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:172
+#: src/backend/datasources/filters/HDF5Filter.cpp:174
 #, kde-format
 msgid "Not a HDF5 file"
 msgstr "HDF5 फ़ाइल नहीं"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:176
+#: src/backend/datasources/filters/HDF5Filter.cpp:178
 #, kde-format
 msgid "Failed checking file"
 msgstr "फ़ाइल जाँच विफल"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:184
+#: src/backend/datasources/filters/HDF5Filter.cpp:186
 #, kde-format
 msgid "Failed opening HDF5 file"
 msgstr "HDF5 फ़ाइल खोलने में विफल"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:190
+#: src/backend/datasources/filters/HDF5Filter.cpp:192
 #, kde-format
 msgid "File size: %1 bytes"
 msgstr "फ़ाइल का आकार: %1 बाइट्स"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:195
+#: src/backend/datasources/filters/HDF5Filter.cpp:197
 #, kde-format
 msgid "Free space: %1 bytes"
 msgstr "खाली स्थान: %1 बाइट्स"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:201
+#: src/backend/datasources/filters/HDF5Filter.cpp:203
 #: src/frontend/datasources/ImportFileWidget.cpp:1843
 #, kde-format
 msgid "Number of files: %1"
 msgstr "फ़ाइलों की संख्या: %1"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:204
+#: src/backend/datasources/filters/HDF5Filter.cpp:206
 #, kde-format
 msgid "Number of data sets: %1"
 msgstr "डेटा सेट की संख्या: %1"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:207
+#: src/backend/datasources/filters/HDF5Filter.cpp:209
 #, kde-format
 msgid "Number of groups: %1"
 msgstr "समूहों की संख्या: %1"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:210
+#: src/backend/datasources/filters/HDF5Filter.cpp:212
 #, kde-format
 msgid "Number of named datatypes: %1"
 msgstr "नामित डेटाटाइप की संख्या: %1"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:213
+#: src/backend/datasources/filters/HDF5Filter.cpp:215
 #, kde-format
 msgid "Number of attributes: %1"
 msgstr "विशेषताओं की संख्या: %1"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:216
+#: src/backend/datasources/filters/HDF5Filter.cpp:218
 #, kde-format
 msgid "Number of all objects: %1"
 msgstr "सभी ऑब्जेक्ट्स की संख्या: %1"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:224
+#: src/backend/datasources/filters/HDF5Filter.cpp:226
 #, kde-format
 msgid "Version of superblock: %1"
 msgstr "सुपरब्लॉक का संस्करण: %1"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:226
+#: src/backend/datasources/filters/HDF5Filter.cpp:228
 #, kde-format
 msgid "Size of superblock: %1 bytes"
 msgstr "सुपरब्लॉक का आकार: %1 बाइट्स"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:228
-#: src/backend/datasources/filters/HDF5Filter.cpp:249
+#: src/backend/datasources/filters/HDF5Filter.cpp:230
+#: src/backend/datasources/filters/HDF5Filter.cpp:251
 #, kde-format
 msgid "Size of superblock extension: %1 bytes"
 msgstr "सुपरब्लॉक एक्सटेंशन का आकार: %1 बाइट्स"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:230
+#: src/backend/datasources/filters/HDF5Filter.cpp:232
 #, kde-format
 msgid "Version of free-space manager: %1"
 msgstr "फ्री-स्पेस मैनेजर का संस्करण: %1"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:232
+#: src/backend/datasources/filters/HDF5Filter.cpp:234
 #, kde-format
 msgid "Size of free-space manager metadata: %1 bytes"
 msgstr "मुक्त-स्थान प्रबंधक मेटाडेटा का आकार: %1 बाइट्स"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:234
+#: src/backend/datasources/filters/HDF5Filter.cpp:236
 #, kde-format
 msgid "Total size of free space: %1 bytes"
 msgstr "खाली स्थान का कुल आकार: %1 बाइट्स"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:236
+#: src/backend/datasources/filters/HDF5Filter.cpp:238
 #, kde-format
 msgid "Version of shared object header: %1"
 msgstr "साझा ऑब्जेक्ट हेडर का संस्करण: %1"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:238
-#: src/backend/datasources/filters/HDF5Filter.cpp:251
+#: src/backend/datasources/filters/HDF5Filter.cpp:240
+#: src/backend/datasources/filters/HDF5Filter.cpp:253
 #, kde-format
 msgid "Size of shared object header: %1 bytes"
 msgstr "साझा ऑब्जेक्ट हेडर का आकार: %1 बाइट्स"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:240
-#: src/backend/datasources/filters/HDF5Filter.cpp:253
+#: src/backend/datasources/filters/HDF5Filter.cpp:242
+#: src/backend/datasources/filters/HDF5Filter.cpp:255
 #, kde-format
 msgid "Size of all shared object header indexes: %1 bytes"
 msgstr "सभी साझा ऑब्जेक्ट हेडर इंडेक्स का आकार: %1 बाइट्स"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:242
-#: src/backend/datasources/filters/HDF5Filter.cpp:255
+#: src/backend/datasources/filters/HDF5Filter.cpp:244
+#: src/backend/datasources/filters/HDF5Filter.cpp:257
 #, kde-format
 msgid "Size of the heap: %1 bytes"
 msgstr "हीप का आकार: %1 बाइट्स"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:267
+#: src/backend/datasources/filters/HDF5Filter.cpp:269
 #, kde-format
 msgid "Cache config version: %1"
 msgstr "कैश कॉन्फ़िगरेशन संस्करण: %1"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:269
-#: src/backend/datasources/filters/HDF5Filter.cpp:309
+#: src/backend/datasources/filters/HDF5Filter.cpp:271
 #: src/backend/datasources/filters/HDF5Filter.cpp:311
+#: src/backend/datasources/filters/HDF5Filter.cpp:313
 #: src/backend/datasources/filters/MatioFilter.cpp:577
 #: src/backend/datasources/filters/MatioFilter.cpp:581
 #, kde-format
 msgid "Yes"
 msgstr "हाँ"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:269
-#: src/backend/datasources/filters/HDF5Filter.cpp:309
+#: src/backend/datasources/filters/HDF5Filter.cpp:271
 #: src/backend/datasources/filters/HDF5Filter.cpp:311
+#: src/backend/datasources/filters/HDF5Filter.cpp:313
 #: src/backend/datasources/filters/MatioFilter.cpp:579
 #: src/backend/datasources/filters/MatioFilter.cpp:583
 #, kde-format
 msgid "No"
 msgstr "नहीं"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:269
+#: src/backend/datasources/filters/HDF5Filter.cpp:271
 #, kde-format
 msgid "Adaptive cache resize report function enabled: %1"
 msgstr "अनुकूली कैश आकार परिवर्तन रिपोर्ट फ़ंक्शन सक्षम: %1"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:271
+#: src/backend/datasources/filters/HDF5Filter.cpp:273
 #, kde-format
 msgid "Cache initial maximum size: %1 bytes"
 msgstr "कैश आरंभिक अधिकतम आकार: %1 बाइट्स"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:273
+#: src/backend/datasources/filters/HDF5Filter.cpp:275
 #, kde-format
 msgid "Adaptive cache maximum size: %1 bytes"
 msgstr "अनुकूली कैश अधिकतम आकार: %1 बाइट्स"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:275
+#: src/backend/datasources/filters/HDF5Filter.cpp:277
 #, kde-format
 msgid "Adaptive cache minimum size: %1 bytes"
 msgstr "अनुकूली कैश न्यूनतम आकार: %1 बाइट्स"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:281
+#: src/backend/datasources/filters/HDF5Filter.cpp:283
 #, kde-format
 msgid "Metadata cache hit rate: %1"
 msgstr "मेटाडेटा कैश हिट दर: %1"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:288
+#: src/backend/datasources/filters/HDF5Filter.cpp:290
 #, kde-format
 msgid "Current cache maximum size: %1 bytes"
 msgstr "वर्तमान कैश अधिकतम आकार: %1 बाइट्स"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:290
+#: src/backend/datasources/filters/HDF5Filter.cpp:292
 #, kde-format
 msgid "Current cache minimum clean size: %1 bytes"
 msgstr "वर्तमान कैश न्यूनतम साफ़ आकार: %1 बाइट्स"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:292
+#: src/backend/datasources/filters/HDF5Filter.cpp:294
 #, kde-format
 msgid "Current cache size: %1 bytes"
 msgstr "वर्तमान कैश आकार: %1 बाइट्स"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:294
+#: src/backend/datasources/filters/HDF5Filter.cpp:296
 #, kde-format
 msgid "Current number of entries in the cache: %1"
 msgstr "कैश में प्रविष्टियों की वर्तमान संख्या: %1"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:309
+#: src/backend/datasources/filters/HDF5Filter.cpp:311
 #, kde-format
 msgid "Logging enabled: %1"
 msgstr "लॉगिंग सक्षम: %1"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:311
+#: src/backend/datasources/filters/HDF5Filter.cpp:313
 #, kde-format
 msgid "Events are currently logged: %1"
 msgstr "वर्तमान में इवेंट लॉग किए गए हैं: %1"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:319
+#: src/backend/datasources/filters/HDF5Filter.cpp:321
 #, kde-format
 msgid "Metadata/raw data page buffer accesses: %1 %2"
 msgstr "मेटाडेटा/कच्चा डेटा पेज बफर एक्सेस: %1 %2"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:321
+#: src/backend/datasources/filters/HDF5Filter.cpp:323
 #, kde-format
 msgid "Metadata/raw data page buffer hits: %1 %2"
 msgstr "मेटाडेटा/कच्चा डेटा पेज बफर हिट: %1 %2"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:323
+#: src/backend/datasources/filters/HDF5Filter.cpp:325
 #, kde-format
 msgid "Metadata/raw data page buffer misses: %1 %2"
 msgstr "मेटाडेटा/कच्चा डेटा पेज बफर छूट गया: %1 %2"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:325
+#: src/backend/datasources/filters/HDF5Filter.cpp:327
 #, kde-format
 msgid "Metadata/raw data page buffer evictions: %1 %2"
 msgstr "मेटाडेटा/कच्चा डेटा पेज बफर निष्कासन: %1 %2"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:327
+#: src/backend/datasources/filters/HDF5Filter.cpp:329
 #, kde-format
 msgid "Metadata/raw data accesses bypassing page buffer: %1 %2"
 msgstr "पेज बफर को बायपास करके मेटाडेटा/कच्चा डेटा एक्सेस: %1 %2"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:330
+#: src/backend/datasources/filters/HDF5Filter.cpp:332
 #, kde-format
 msgid "Page buffer disabled"
 msgstr "पेज बफर अक्षम"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:352
+#: src/backend/datasources/filters/HDF5Filter.cpp:354
 #, kde-format
 msgid "h5dump not found."
 msgstr "h5dump नहीं मिला."
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:360
-#: src/backend/datasources/filters/NetCDFFilter.cpp:270
+#: src/backend/datasources/filters/HDF5Filter.cpp:362
+#: src/backend/datasources/filters/NetCDFFilter.cpp:284
 #: src/frontend/datasources/ImportFileWidget.cpp:1716
 #, kde-format
 msgid "Reading from file %1 failed."
 msgstr "फ़ाइल %1 से पढ़ना विफल."
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1323
+#: src/backend/datasources/filters/HDF5Filter.cpp:1338
 #, kde-format
 msgid "data type"
 msgstr "डेटा प्रकार"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1374
+#: src/backend/datasources/filters/HDF5Filter.cpp:1389
 #, kde-format
 msgid "rank %1 not supported yet"
 msgstr "रैंक %1 अभी समर्थित नहीं है"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1381
+#: src/backend/datasources/filters/HDF5Filter.cpp:1396
 #: src/frontend/datasources/HDF5OptionsWidget.cpp:75
 #, kde-format
 msgid "data set"
 msgstr "डेटा सेट"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1399
+#: src/backend/datasources/filters/HDF5Filter.cpp:1414
 #, kde-format
 msgid "symbolic link"
 msgstr "प्रतीकात्मक लिंक"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1399
+#: src/backend/datasources/filters/HDF5Filter.cpp:1414
 #, kde-format
 msgid "link to %1"
 msgstr "%1 से लिंक करें"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1412
+#: src/backend/datasources/filters/HDF5Filter.cpp:1427
 #, kde-format
 msgid "hard link"
 msgstr "हार्ड लिंक"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1476
+#: src/backend/datasources/filters/HDF5Filter.cpp:1491
 #, kde-format
 msgid "unknown"
 msgstr "अज्ञात"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1536
-#: src/backend/datasources/filters/HDF5Filter.cpp:2175
+#: src/backend/datasources/filters/HDF5Filter.cpp:1551
+#: src/backend/datasources/filters/HDF5Filter.cpp:2217
 #, kde-format
 msgid "No data set selected."
 msgstr "कोई डेटा सेट चयनित नहीं."
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1609
+#: src/backend/datasources/filters/HDF5Filter.cpp:1624
 #, kde-format
 msgid "rank 0 not implemented yet for type %1"
 msgstr "प्रकार %1 के लिए रैंक 0 अभी तक लागू नहीं किया गया है"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1748
-#: src/backend/datasources/filters/HDF5Filter.cpp:1897
+#: src/backend/datasources/filters/HDF5Filter.cpp:1763
+#: src/backend/datasources/filters/HDF5Filter.cpp:1912
 #, kde-format
 msgid "unsupported integer type for rank 1"
 msgstr "रैंक 1 के लिए असमर्थित पूर्णांक प्रकार"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1761
+#: src/backend/datasources/filters/HDF5Filter.cpp:1776
 #, kde-format
 msgid "unsupported float type for rank 1"
 msgstr "रैंक 1 के लिए असमर्थित फ़्लोट प्रकार"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1916
+#: src/backend/datasources/filters/HDF5Filter.cpp:1931
 #, kde-format
 msgid "rank 1 not implemented yet for type %1"
 msgstr "प्रकार %1 के लिए रैंक 1 अभी तक लागू नहीं किया गया है"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:2049
+#: src/backend/datasources/filters/HDF5Filter.cpp:2071
 #, kde-format
 msgid "unsupported integer type for rank 2"
 msgstr "रैंक 2 के लिए असमर्थित पूर्णांक प्रकार"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:2062
+#: src/backend/datasources/filters/HDF5Filter.cpp:2084
 #, kde-format
 msgid "unsupported float type for rank 2"
 msgstr "रैंक 2 के लिए असमर्थित फ़्लोट प्रकार"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:2129
+#: src/backend/datasources/filters/HDF5Filter.cpp:2171
 #, kde-format
 msgid "rank 2 not implemented yet for type %1"
 msgstr "रैंक 2 अभी तक प्रकार %1 के लिए लागू नहीं किया गया है"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:2138
+#: src/backend/datasources/filters/HDF5Filter.cpp:2180
 #, kde-format
 msgid "rank %1 not implemented yet for type %2"
 msgstr "रैंक %1 अभी तक प्रकार %2 के लिए लागू नहीं किया गया है"
@@ -1731,7 +1731,14 @@ msgstr "XYRGB"
 msgid "Empty file or invalid or non-supported format."
 msgstr "रिक्त फ़ाइल या अमान्य या गैर-समर्थित प्रारूप."
 
-#: src/backend/datasources/filters/ImageFilter.cpp:221
+#: src/backend/datasources/filters/ImageFilter.cpp:145
+#: src/backend/datasources/filters/ImageFilter.cpp:157
+#, fuzzy, kde-format
+#| msgid "Zero dimensions."
+msgid "Image dimensions too large."
+msgstr "शून्य आयाम."
+
+#: src/backend/datasources/filters/ImageFilter.cpp:237
 #, kde-format
 msgid "numerical data, %1 element"
 msgid_plural "numerical data, %1 elements"
@@ -1802,7 +1809,7 @@ msgid "Empty file or invalid JSON document."
 msgstr "रिक्त फ़ाइल या अमान्य JSON दस्तावेज़."
 
 #: src/backend/datasources/filters/MatioFilter.cpp:310
-#: src/backend/datasources/filters/NetCDFFilter.cpp:239
+#: src/backend/datasources/filters/NetCDFFilter.cpp:253
 #: src/backend/datasources/filters/ReadStatFilter.cpp:178
 #, kde-format
 msgid "Error getting file info"
@@ -2075,81 +2082,96 @@ msgstr "फ़ाइल पढ़ने में विफल. कारण: %1
 msgid "No JSON encoded topics found."
 msgstr "कोई JSON एनकोडेड विषय नहीं मिला."
 
-#: src/backend/datasources/filters/NetCDFFilter.cpp:215
+#: src/backend/datasources/filters/NetCDFFilter.cpp:88
+#: src/backend/datasources/filters/NetCDFFilter.cpp:1034
+#, kde-format
+msgid "Data dimensions too large"
+msgstr ""
+
+#: src/backend/datasources/filters/NetCDFFilter.cpp:93
+#: src/backend/datasources/filters/NetCDFFilter.cpp:99
+#: src/backend/datasources/filters/NetCDFFilter.cpp:1039
+#: src/backend/datasources/filters/NetCDFFilter.cpp:1045
+#, fuzzy, kde-format
+#| msgid "Factorization failed"
+msgid "Memory allocation failed"
+msgstr "गुणनखंडन विफल हुआ"
+
+#: src/backend/datasources/filters/NetCDFFilter.cpp:229
 #, kde-format
 msgid "Error opening file"
 msgstr "फ़ाइल खोलने में त्रुटि"
 
-#: src/backend/datasources/filters/NetCDFFilter.cpp:224
+#: src/backend/datasources/filters/NetCDFFilter.cpp:238
 #, kde-format
 msgid "Number of global attributes: %1"
 msgstr "वैश्विक विशेषताओं की संख्या: %1"
 
-#: src/backend/datasources/filters/NetCDFFilter.cpp:226
+#: src/backend/datasources/filters/NetCDFFilter.cpp:240
 #, kde-format
 msgid "Number of dimensions: %1"
 msgstr "आयामों की संख्या: %1"
 
-#: src/backend/datasources/filters/NetCDFFilter.cpp:228
+#: src/backend/datasources/filters/NetCDFFilter.cpp:242
 #: src/backend/datasources/filters/ReadStatFilter.cpp:133
 #, kde-format
 msgid "Number of variables: %1"
 msgstr "चरों की संख्या: %1"
 
-#: src/backend/datasources/filters/NetCDFFilter.cpp:234
+#: src/backend/datasources/filters/NetCDFFilter.cpp:248
 #: src/backend/datasources/filters/ReadStatFilter.cpp:139
 #, kde-format
 msgid "Format version: %1"
 msgstr "प्रारूप संस्करण: %1"
 
-#: src/backend/datasources/filters/NetCDFFilter.cpp:237
+#: src/backend/datasources/filters/NetCDFFilter.cpp:251
 #, kde-format
 msgid "Using library version %1"
 msgstr "लाइब्रेरी संस्करण %1 का उपयोग कर रहा हूँ"
 
-#: src/backend/datasources/filters/NetCDFFilter.cpp:262
+#: src/backend/datasources/filters/NetCDFFilter.cpp:276
 #, kde-format
 msgid "ncdump not found."
 msgstr "ncdump नहीं मिला."
 
-#: src/backend/datasources/filters/NetCDFFilter.cpp:456
+#: src/backend/datasources/filters/NetCDFFilter.cpp:470
 #, kde-format
 msgid "global attribute"
 msgstr "वैश्विक विशेषता"
 
-#: src/backend/datasources/filters/NetCDFFilter.cpp:460
+#: src/backend/datasources/filters/NetCDFFilter.cpp:474
 #, kde-format
 msgid "%1 attribute"
 msgstr "%1 विशेषता"
 
-#: src/backend/datasources/filters/NetCDFFilter.cpp:488
+#: src/backend/datasources/filters/NetCDFFilter.cpp:502
 #, kde-format
 msgid "length"
 msgstr "लंबाई"
 
-#: src/backend/datasources/filters/NetCDFFilter.cpp:491
+#: src/backend/datasources/filters/NetCDFFilter.cpp:505
 #, kde-format
 msgid "unlimited"
 msgstr "असीमित"
 
-#: src/backend/datasources/filters/NetCDFFilter.cpp:492
+#: src/backend/datasources/filters/NetCDFFilter.cpp:506
 #, kde-format
 msgid "dimension"
 msgstr "आयाम"
 
-#: src/backend/datasources/filters/NetCDFFilter.cpp:528
+#: src/backend/datasources/filters/NetCDFFilter.cpp:542
 #, kde-format
 msgid "variable"
 msgstr "चर"
 
-#: src/backend/datasources/filters/NetCDFFilter.cpp:621
+#: src/backend/datasources/filters/NetCDFFilter.cpp:635
 #: src/frontend/datasources/HDF5OptionsWidget.cpp:27
 #, kde-format
 msgid "Attributes"
 msgstr "गुण"
 
 #. i18n: ectx: property (text), widget (QLabel, lDimensions)
-#: src/backend/datasources/filters/NetCDFFilter.cpp:627
+#: src/backend/datasources/filters/NetCDFFilter.cpp:641
 #: src/frontend/ui/dockwidgets/matrixdock.ui:87
 #: src/frontend/ui/dockwidgets/spreadsheetdock.ui:48
 #, kde-format
@@ -2157,30 +2179,30 @@ msgid "Dimensions"
 msgstr "DIMENSIONS"
 
 #. i18n: ectx: attribute (title), widget (QWidget, tVariables)
-#: src/backend/datasources/filters/NetCDFFilter.cpp:633
+#: src/backend/datasources/filters/NetCDFFilter.cpp:647
 #: src/frontend/ui/dockwidgets/scriptdock.ui:120
 #, kde-format
 msgid "Variables"
 msgstr "चर"
 
-#: src/backend/datasources/filters/NetCDFFilter.cpp:691
-#: src/backend/datasources/filters/NetCDFFilter.cpp:1116
+#: src/backend/datasources/filters/NetCDFFilter.cpp:705
+#: src/backend/datasources/filters/NetCDFFilter.cpp:1144
 #, kde-format
 msgid "No variable selected."
 msgstr "कोई चर चयनित नहीं."
 
-#: src/backend/datasources/filters/NetCDFFilter.cpp:702
+#: src/backend/datasources/filters/NetCDFFilter.cpp:716
 #, kde-format
 msgid "Failed to open the file or it's empty."
 msgstr "फ़ाइल खोलने में विफल या यह रिक्त है."
 
-#: src/backend/datasources/filters/NetCDFFilter.cpp:940
-#: src/backend/datasources/filters/NetCDFFilter.cpp:1080
+#: src/backend/datasources/filters/NetCDFFilter.cpp:954
+#: src/backend/datasources/filters/NetCDFFilter.cpp:1108
 #, kde-format
 msgid "Data type not supported yet."
 msgstr "डेटा प्रकार अभी तक समर्थित नहीं है."
 
-#: src/backend/datasources/filters/NetCDFFilter.cpp:1085
+#: src/backend/datasources/filters/NetCDFFilter.cpp:1113
 #, kde-format
 msgid "%1 dimensional data of type %2 not supported yet"
 msgstr "%2 प्रकार का %1 आयामी डेटा अभी तक समर्थित नहीं है"
@@ -2350,7 +2372,7 @@ msgstr "चाबी"
 
 #. i18n: ectx: property (text), widget (QTableWidget, twLabels)
 #: src/backend/datasources/filters/QJsonModel.cpp:136
-#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1894
+#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1897
 #: src/frontend/colormaps/ColorMapsWidget.cpp:189
 #: src/frontend/dockwidgets/XYFitCurveDock.cpp:412
 #: src/frontend/matrix/MatrixView.cpp:653
@@ -2462,42 +2484,42 @@ msgstr "कोई कॉलम उपलब्ध नहीं है"
 msgid "Unsupported file type, neither histogram no tree."
 msgstr "असमर्थित फ़ाइल प्रकार, न हिस्टोग्राम न वृक्ष."
 
-#: src/backend/datasources/filters/ROOTFilter.cpp:1531
+#: src/backend/datasources/filters/ROOTFilter.cpp:1732
 #, kde-format
 msgid "Not a ROOT file"
 msgstr "रूट फ़ाइल नहीं"
 
-#: src/backend/datasources/filters/ROOTFilter.cpp:1536
+#: src/backend/datasources/filters/ROOTFilter.cpp:1737
 #, kde-format
 msgid "File format version: %1"
 msgstr "फ़ाइल प्रारूप संस्करण: %1"
 
-#: src/backend/datasources/filters/ROOTFilter.cpp:1544
+#: src/backend/datasources/filters/ROOTFilter.cpp:1745
 #, kde-format
 msgid "FREE data record size: %1 bytes"
 msgstr "मुफ़्त डेटा रिकॉर्ड आकार: %1 बाइट्स"
 
-#: src/backend/datasources/filters/ROOTFilter.cpp:1546
+#: src/backend/datasources/filters/ROOTFilter.cpp:1747
 #, kde-format
 msgid "Number of free data records: %1"
 msgstr "मुक्त डेटा रिकॉर्ड की संख्या: %1"
 
-#: src/backend/datasources/filters/ROOTFilter.cpp:1548
+#: src/backend/datasources/filters/ROOTFilter.cpp:1749
 #, kde-format
 msgid "TNamed size: %1 bytes"
 msgstr "TNamed आकार: %1 बाइट्स"
 
-#: src/backend/datasources/filters/ROOTFilter.cpp:1550
+#: src/backend/datasources/filters/ROOTFilter.cpp:1751
 #, kde-format
 msgid "Size of file pointers: %1 bytes"
 msgstr "फ़ाइल पॉइंटर्स का आकार: %1 बाइट्स"
 
-#: src/backend/datasources/filters/ROOTFilter.cpp:1555
+#: src/backend/datasources/filters/ROOTFilter.cpp:1756
 #, kde-format
 msgid "Compression level and algorithm: %1"
 msgstr "संपीड़न स्तर और एल्गोरिथ्म: %1"
 
-#: src/backend/datasources/filters/ROOTFilter.cpp:1560
+#: src/backend/datasources/filters/ROOTFilter.cpp:1761
 #, kde-format
 msgid "Size of TStreamerInfo record: %1 bytes"
 msgstr "TStreamerInfo रिकॉर्ड का आकार: %1 बाइट्स"
@@ -3302,7 +3324,7 @@ msgid "Energy 1 erg"
 msgstr "ऊर्जा 1 एर्ग"
 
 #: src/backend/gsl/errors.h:20
-#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:2149
+#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:2152
 #: src/frontend/dockwidgets/XYFitCurveDock.cpp:1330
 #, kde-format
 msgid "Success"
@@ -6658,8 +6680,8 @@ msgstr "'%1' को लिखने के लिए खोलने में �
 msgid "%1: set text"
 msgstr "%1: पाठ सेट करें"
 
-#: src/backend/note/Note.cpp:147 src/backend/worksheet/TextLabel.cpp:282
-#: src/backend/worksheet/TextLabel.cpp:334
+#: src/backend/note/Note.cpp:147 src/backend/worksheet/TextLabel.cpp:294
+#: src/backend/worksheet/TextLabel.cpp:346
 #, kde-format
 msgid "%1: set background color"
 msgstr "%1: पृष्ठभूमि रंग सेट करें"
@@ -7077,7 +7099,7 @@ msgstr "सांख्यिकी (वितरण)"
 
 #: src/backend/nsl/nsl_fit.c:24
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:756
-#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1880
+#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1883
 #: src/frontend/datasources/ImportFileWidget.cpp:1447
 #: src/frontend/dockwidgets/AxisDock.cpp:273
 #: src/frontend/dockwidgets/AxisDock.cpp:646
@@ -9398,8 +9420,8 @@ msgid "%1: change keep ratio"
 msgstr "%1: रखें अनुपात बदलें"
 
 #. i18n: ectx: property (text), widget (QTableWidget, twLabels)
-#: src/backend/worksheet/InfoElement.cpp:147
-#: src/backend/worksheet/InfoElement.cpp:1338
+#: src/backend/worksheet/InfoElement.cpp:148
+#: src/backend/worksheet/InfoElement.cpp:1341
 #: src/frontend/ui/dockwidgets/columndock.ui:547
 #, kde-format
 msgid "Label"
@@ -9407,7 +9429,7 @@ msgstr "लेबल"
 
 #. i18n: ectx: property (text), widget (QLabel, lGeneral)
 #. i18n: ectx: attribute (title), widget (QWidget, tabSymbol)
-#: src/backend/worksheet/InfoElement.cpp:309
+#: src/backend/worksheet/InfoElement.cpp:310
 #: src/frontend/ui/dockwidgets/custompointdock.ui:333
 #: src/frontend/ui/dockwidgets/histogramdock.ui:415
 #: src/frontend/ui/dockwidgets/lollipopplotdock.ui:312
@@ -9417,12 +9439,12 @@ msgstr "लेबल"
 msgid "Symbol"
 msgstr "प्रतीक"
 
-#: src/backend/worksheet/InfoElement.cpp:854
+#: src/backend/worksheet/InfoElement.cpp:855
 #, kde-format
 msgid "%1: set gluepoint index"
 msgstr "%1: ग्लूपॉइंट इंडेक्स सेट करें"
 
-#: src/backend/worksheet/InfoElement.cpp:861
+#: src/backend/worksheet/InfoElement.cpp:862
 #, kde-format
 msgid "%1: set connectionline curve name"
 msgstr "%1: कनेक्शनलाइन वक्र नाम सेट करें"
@@ -10788,7 +10810,7 @@ msgid "%1: use plot's color"
 msgstr "%1: प्लॉट का रंग उपयोग करें"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:223
-#: src/backend/worksheet/TextLabel.cpp:408
+#: src/backend/worksheet/TextLabel.cpp:420
 #, kde-format
 msgid "%1: set font color"
 msgstr "%1: फ़ॉन्ट रंग सेट करें"
@@ -11701,17 +11723,29 @@ msgstr "%1: विकल्प सेट करें और सहसंबं�
 msgid "Baseline correction requires at least 1 point, none provided."
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/XYConvolutionCurve.cpp:69
+#: src/backend/worksheet/plots/cartesian/XYConvolutionCurve.cpp:72
 #, kde-format
 msgid "%1: set options and perform the convolution"
 msgstr "%1: विकल्प सेट करें और कनवल्शन निष्पादित करें"
 
-#: src/backend/worksheet/plots/cartesian/XYConvolutionCurve.cpp:160
+#: src/backend/worksheet/plots/cartesian/XYConvolutionCurve.cpp:154
+#, fuzzy, kde-format
+#| msgid "Invalid tolerance specified"
+msgid "Invalid kernel size: %1"
+msgstr "अमान्य सहनशीलता निर्दिष्ट की गई"
+
+#: src/backend/worksheet/plots/cartesian/XYConvolutionCurve.cpp:172
 #, kde-format
 msgid ""
 "Convolution requires at least 1 point per input. Signal has %1 points, "
 "response has %2 points."
 msgstr ""
+
+#: src/backend/worksheet/plots/cartesian/XYConvolutionCurve.cpp:309
+#, fuzzy, kde-format
+#| msgid "Invalid value entered. Valid value: %1"
+msgid "Invalid kernelSize value: %1"
+msgstr "अमान्य मान दर्ज किया गया. मान्य मान: %1"
 
 #: src/backend/worksheet/plots/cartesian/XYCorrelationCurve.cpp:69
 #, kde-format
@@ -11785,118 +11819,118 @@ msgstr ""
 msgid "%1: set equation"
 msgstr "%1: समीकरण सेट करें"
 
-#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:917
+#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:920
 #, kde-format
 msgid "%1: data source histogram changed"
 msgstr "%1: डेटा स्रोत हिस्टोग्राम परिवर्तित"
 
-#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:929
+#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:932
 #, kde-format
 msgid "%1: assign x-error"
 msgstr "%1: x-त्रुटि असाइन करें"
 
-#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:944
+#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:947
 #, kde-format
 msgid "%1: assign y-error"
 msgstr "%1: y-त्रुटि असाइन करें"
 
-#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:960
+#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:963
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:113
 #, kde-format
 msgid "%1: set fit options and perform the fit"
 msgstr "%1: फिट विकल्प सेट करें और फिट निष्पादित करें"
 
-#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1830
+#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1833
 #, kde-format
 msgctxt "Curve fitting"
 msgid "Fit Results"
 msgstr "फिट परिणाम"
 
-#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1856
+#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1859
 #, kde-format
 msgid "Nonlinear Fit to X/Y data"
 msgstr "X/Y डेटा के लिए नॉनलाइनियर फ़िट"
 
-#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1862
+#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1865
 #, kde-format
 msgid "MODEL"
 msgstr "नमूना"
 
-#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1866
+#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1869
 #, kde-format
 msgid "Degree"
 msgstr "डिग्री"
 
-#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1871
+#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1874
 #, kde-format
 msgid "Peaks"
 msgstr "चोटियों"
 
-#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1890
+#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1893
 #, kde-format
 msgid "PARAMETERS"
 msgstr "पैरामीटर"
 
-#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1895
+#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1898
 #: src/frontend/dockwidgets/XYFitCurveDock.cpp:412
 #, kde-format
 msgid "Uncertainty"
 msgstr "अनिश्चितता"
 
-#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1896
+#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1899
 #: src/frontend/dockwidgets/XYFitCurveDock.cpp:412
 #, kde-format
 msgid "Uncertainty, %"
 msgstr "अनिश्चितता, %"
 
-#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1897
+#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1900
 #, kde-format
 msgid "t Statistic"
 msgstr "टी सांख्यिकी"
 
-#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1899
+#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1902
 #: src/frontend/dockwidgets/XYFitCurveDock.cpp:412
 #, kde-format
 msgid "Lower"
 msgstr "निचला"
 
-#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1900
+#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1903
 #: src/frontend/dockwidgets/XYFitCurveDock.cpp:412
 #, kde-format
 msgid "Upper"
 msgstr "अपर"
 
-#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1962
+#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1965
 #, kde-format
 msgid "GOODNESS OF FIT"
 msgstr "स्वस्थ भलाई"
 
 #. i18n: ectx: property (text), item, widget (QTableWidget, twGoodness)
-#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1964
+#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1967
 #: src/frontend/ui/dockwidgets/xyfitcurvedockgeneraltab.ui:907
 #, kde-format
 msgid "Sum of squared residuals"
 msgstr "वर्ग अवशिष्टों का योग"
 
-#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1965
+#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1968
 #, kde-format
 msgid "Residuals mean square"
 msgstr "अवशिष्ट माध्य वर्ग"
 
-#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1966
+#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1969
 #, kde-format
 msgid "Root mean square deviation"
 msgstr "मूल माध्य वर्ग विचलन"
 
 #. i18n: ectx: property (text), item, widget (QTableWidget, twGoodness)
-#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1967
+#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1970
 #: src/frontend/ui/dockwidgets/xyfitcurvedockgeneraltab.ui:937
 #, kde-format
 msgid "Coefficient of determination"
 msgstr "निर्धारण का गुणांक"
 
 #. i18n: ectx: property (text), item, widget (QTableWidget, twGoodness)
-#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1968
+#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1971
 #: src/frontend/ui/dockwidgets/xyfitcurvedockgeneraltab.ui:947
 #, kde-format
 msgid "Adj. coefficient of determination"
@@ -11904,7 +11938,7 @@ msgstr "समायोजन निर्धारण गुणांक"
 
 #. i18n: ectx: property (text), widget (QPushButton, bTest)
 #. i18n: ectx: property (text), widget (QPushButton, bTestConnection)
-#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1969
+#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1972
 #: src/frontend/dockwidgets/XYFitCurveDock.cpp:164
 #: src/frontend/ui/datasources/databasemanagerwidget.ui:263
 #: src/frontend/ui/datasources/mqttconnectionmanagerwidget.ui:208
@@ -11912,44 +11946,44 @@ msgstr "समायोजन निर्धारण गुणांक"
 msgid "Test"
 msgstr "परीक्षा"
 
-#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1970
+#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1973
 #, kde-format
 msgid "F-Test"
 msgstr "एफ टेस्ट"
 
-#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1972
+#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1975
 #, kde-format
 msgid "Mean absolute error"
 msgstr "माध्य निरपेक्ष त्रुटि"
 
-#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1973
+#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1976
 #, kde-format
 msgid "Akaike information criterion"
 msgstr "अकाइके सूचना मानदंड"
 
-#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1974
+#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1977
 #, kde-format
 msgid "Bayesian information criterion"
 msgstr "बायेसियन सूचना मानदंड"
 
-#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:2337
+#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:2340
 #, kde-format
 msgid "Model has no parameters!"
 msgstr "मॉडल में कोई पैरामीटर नहीं है!"
 
-#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:2347
+#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:2350
 #, kde-format
 msgid ""
 "Insufficient weight data points. X has %1 points, y-error has %2 points."
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:2426
+#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:2429
 #: src/frontend/dockwidgets/XYFitCurveDock.cpp:374
 #, kde-format
 msgid "No X data available!"
 msgstr "कोई एक्स डेटा उपलब्ध नहीं है!"
 
-#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:2435
+#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:2438
 #, fuzzy, kde-format
 #| msgid ""
 #| "The number of data points (%1) must be greater than or equal to the "
@@ -11960,12 +11994,24 @@ msgid ""
 msgstr ""
 "डेटा बिंदुओं की संख्या (%1) पैरामीटरों की संख्या (%2) से अधिक या उसके बराबर होनी चाहिए!"
 
-#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:2444
+#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:2447
 #, kde-format
 msgid "Fit model not specified!"
 msgstr "फिट मॉडल निर्दिष्ट नहीं!"
 
-#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:3205
+#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:2839
+#, fuzzy, kde-format
+#| msgid "Invalid number of data columns"
+msgid "Invalid number of evaluated points: %1"
+msgstr "डेटा कॉलम की संख्या अमान्य है"
+
+#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:3100
+#, fuzzy, kde-format
+#| msgid "Invalid value entered. Valid value: %1"
+msgid "Invalid evaluatedPoints value: %1"
+msgstr "अमान्य मान दर्ज किया गया. मान्य मान: %1"
+
+#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:3223
 #, kde-format
 msgctxt "Curve Fitting"
 msgid "Fit Results"
@@ -12048,22 +12094,22 @@ msgstr "%1: विकल्प सेट करें और एकीकरण 
 msgid "Integration requires at least 2 points, only %1 provided."
 msgstr ""
 
-#: src/backend/worksheet/plots/cartesian/XYInterpolationCurve.cpp:69
+#: src/backend/worksheet/plots/cartesian/XYInterpolationCurve.cpp:72
 #, kde-format
 msgid "%1: set options and perform the interpolation"
 msgstr "%1: विकल्प सेट करें और इंटरपोलेशन निष्पादित करें"
 
-#: src/backend/worksheet/plots/cartesian/XYInterpolationCurve.cpp:98
+#: src/backend/worksheet/plots/cartesian/XYInterpolationCurve.cpp:101
 #, kde-format
 msgid "Number of x and y data points must be equal."
 msgstr "x और y डेटा बिंदुओं की संख्या बराबर होनी चाहिए."
 
-#: src/backend/worksheet/plots/cartesian/XYInterpolationCurve.cpp:136
+#: src/backend/worksheet/plots/cartesian/XYInterpolationCurve.cpp:139
 #, kde-format
 msgid "Not enough data points available."
 msgstr "पर्याप्त डेटा बिंदु उपलब्ध नहीं हैं."
 
-#: src/backend/worksheet/plots/cartesian/XYInterpolationCurve.cpp:150
+#: src/backend/worksheet/plots/cartesian/XYInterpolationCurve.cpp:153
 #, fuzzy, kde-format
 #| msgid ""
 #| "interpolation failed since x data is not strictly monotonic increasing!"
@@ -12071,6 +12117,18 @@ msgid ""
 "interpolation failed since x data is not strictly monotonic increasing at x_"
 "%1 = %2 (previous x_%3 = %4)."
 msgstr "प्रक्षेप असफल रहा क्योंकि x डेटा सख्ती से एकरस वृद्धि नहीं है!"
+
+#: src/backend/worksheet/plots/cartesian/XYInterpolationCurve.cpp:183
+#, fuzzy, kde-format
+#| msgid "%1: set the number of interpolation points"
+msgid "Invalid number of interpolation points: %1"
+msgstr "%1: इंटरपोलेशन बिंदुओं की संख्या निर्धारित करें"
+
+#: src/backend/worksheet/plots/cartesian/XYInterpolationCurve.cpp:483
+#, fuzzy, kde-format
+#| msgid "Invalid pointer"
+msgid "Invalid npoints value: %1"
+msgstr "अमान्य पॉइंटर"
 
 #: src/backend/worksheet/plots/cartesian/XYLineSimplificationCurve.cpp:69
 #, fuzzy, kde-format
@@ -12179,12 +12237,12 @@ msgstr "सांख्यिकीय प्लॉट"
 msgid "Information Criteria:"
 msgstr "अकाइके सूचना मानदंड"
 
-#: src/backend/worksheet/plots/cartesian/XYSmoothCurve.cpp:74
+#: src/backend/worksheet/plots/cartesian/XYSmoothCurve.cpp:77
 #, kde-format
 msgid "%1: set options and perform the smooth"
 msgstr "%1: विकल्प सेट करें और सुचारू रूप से कार्य करें"
 
-#: src/backend/worksheet/plots/cartesian/XYSmoothCurve.cpp:115
+#: src/backend/worksheet/plots/cartesian/XYSmoothCurve.cpp:118
 #, fuzzy, kde-format
 #| msgid "Number of x and y data points must be equal."
 msgid ""
@@ -12192,31 +12250,43 @@ msgid ""
 "points."
 msgstr "x और y डेटा बिंदुओं की संख्या बराबर होनी चाहिए."
 
-#: src/backend/worksheet/plots/cartesian/XYSmoothCurve.cpp:142
+#: src/backend/worksheet/plots/cartesian/XYSmoothCurve.cpp:145
 #, kde-format
 msgid "Smoothing requires at least 2 points, only %1 provided."
 msgstr ""
 
-#: src/backend/worksheet/TextLabel.cpp:318
-#: src/backend/worksheet/TextLabel.cpp:333
-#: src/backend/worksheet/TextLabel.cpp:336
-#: src/backend/worksheet/TextLabel.cpp:342
-#: src/backend/worksheet/TextLabel.cpp:351
+#: src/backend/worksheet/plots/cartesian/XYSmoothCurve.cpp:165
+#, fuzzy, kde-format
+#| msgid "Invalid sheet index."
+msgid "Invalid smooth window size: %1"
+msgstr "अमान्य शीट अनुक्रमणिका."
+
+#: src/backend/worksheet/plots/cartesian/XYSmoothCurve.cpp:317
+#, fuzzy, kde-format
+#| msgid "Invalid pointer"
+msgid "Invalid points value: %1"
+msgstr "अमान्य पॉइंटर"
+
+#: src/backend/worksheet/TextLabel.cpp:330
+#: src/backend/worksheet/TextLabel.cpp:345
+#: src/backend/worksheet/TextLabel.cpp:348
+#: src/backend/worksheet/TextLabel.cpp:354
+#: src/backend/worksheet/TextLabel.cpp:363
 #, kde-format
 msgid "%1: set label text"
 msgstr "%1: लेबल पाठ सेट करें"
 
-#: src/backend/worksheet/TextLabel.cpp:394
+#: src/backend/worksheet/TextLabel.cpp:406
 #, kde-format
 msgid "%1: set label placeholdertext"
 msgstr "%1: लेबल प्लेसहोल्डरटेक्स्ट सेट करें"
 
-#: src/backend/worksheet/TextLabel.cpp:401
+#: src/backend/worksheet/TextLabel.cpp:413
 #, kde-format
 msgid "%1: set TeX main font"
 msgstr "%1: TeX मुख्य फ़ॉन्ट सेट करें"
 
-#: src/backend/worksheet/TextLabel.cpp:416
+#: src/backend/worksheet/TextLabel.cpp:428
 #, kde-format
 msgid "%1: set border shape"
 msgstr "%1: बॉर्डर आकार सेट करें"
@@ -13496,17 +13566,17 @@ msgstr "वह कीवर्ड दर्ज करें जिसे आप 
 msgid "Search..."
 msgstr "खोज..."
 
-#: src/frontend/colormaps/ColorMapsWidget.cpp:189 src/frontend/GuiTools.cpp:308
+#: src/frontend/colormaps/ColorMapsWidget.cpp:189 src/frontend/GuiTools.cpp:314
 #, kde-format
 msgid "Red"
 msgstr "लाल"
 
-#: src/frontend/colormaps/ColorMapsWidget.cpp:189 src/frontend/GuiTools.cpp:308
+#: src/frontend/colormaps/ColorMapsWidget.cpp:189 src/frontend/GuiTools.cpp:314
 #, kde-format
 msgid "Green"
 msgstr "हरा"
 
-#: src/frontend/colormaps/ColorMapsWidget.cpp:189 src/frontend/GuiTools.cpp:309
+#: src/frontend/colormaps/ColorMapsWidget.cpp:189 src/frontend/GuiTools.cpp:315
 #, kde-format
 msgid "Blue"
 msgstr "नीला"
@@ -17494,7 +17564,7 @@ msgid "Model:"
 msgstr "नमूना:"
 
 #: src/frontend/dockwidgets/XYFitCurveDock.cpp:818
-#: src/frontend/GuiTools.cpp:742
+#: src/frontend/GuiTools.cpp:741
 #, fuzzy, kde-format
 #| msgid "Description"
 msgid "Description:"
@@ -18269,263 +18339,263 @@ msgctxt "@title:window"
 msgid "Properties: Script"
 msgstr "गुण: फिट"
 
-#: src/frontend/GuiTools.cpp:82 src/frontend/GuiTools.cpp:126
-#: src/frontend/GuiTools.cpp:155 src/frontend/GuiTools.cpp:217
+#: src/frontend/GuiTools.cpp:98 src/frontend/GuiTools.cpp:143
+#: src/frontend/GuiTools.cpp:167 src/frontend/GuiTools.cpp:223
 #, kde-format
 msgid "No Line"
 msgstr "कोई पंक्ति नहीं"
 
-#: src/frontend/GuiTools.cpp:82 src/frontend/GuiTools.cpp:127
-#: src/frontend/GuiTools.cpp:156 src/frontend/GuiTools.cpp:217
+#: src/frontend/GuiTools.cpp:98 src/frontend/GuiTools.cpp:143
+#: src/frontend/GuiTools.cpp:167 src/frontend/GuiTools.cpp:223
 #, kde-format
 msgid "Solid Line"
 msgstr "ठोस पंक्ति"
 
-#: src/frontend/GuiTools.cpp:82 src/frontend/GuiTools.cpp:128
-#: src/frontend/GuiTools.cpp:157 src/frontend/GuiTools.cpp:217
+#: src/frontend/GuiTools.cpp:98 src/frontend/GuiTools.cpp:143
+#: src/frontend/GuiTools.cpp:167 src/frontend/GuiTools.cpp:223
 #, kde-format
 msgid "Dash Line"
 msgstr "डैश लाइन"
 
-#: src/frontend/GuiTools.cpp:82 src/frontend/GuiTools.cpp:129
-#: src/frontend/GuiTools.cpp:158 src/frontend/GuiTools.cpp:217
+#: src/frontend/GuiTools.cpp:98 src/frontend/GuiTools.cpp:143
+#: src/frontend/GuiTools.cpp:167 src/frontend/GuiTools.cpp:223
 #, kde-format
 msgid "Dot Line"
 msgstr "डॉट लाइन"
 
-#: src/frontend/GuiTools.cpp:82 src/frontend/GuiTools.cpp:130
-#: src/frontend/GuiTools.cpp:159 src/frontend/GuiTools.cpp:217
+#: src/frontend/GuiTools.cpp:98 src/frontend/GuiTools.cpp:143
+#: src/frontend/GuiTools.cpp:167 src/frontend/GuiTools.cpp:223
 #, kde-format
 msgid "Dash-dot Line"
 msgstr "डैश-डॉट लाइन"
 
-#: src/frontend/GuiTools.cpp:82 src/frontend/GuiTools.cpp:131
-#: src/frontend/GuiTools.cpp:160 src/frontend/GuiTools.cpp:217
+#: src/frontend/GuiTools.cpp:98 src/frontend/GuiTools.cpp:143
+#: src/frontend/GuiTools.cpp:167 src/frontend/GuiTools.cpp:223
 #, kde-format
 msgid "Dash-dot-dot Line"
 msgstr "डैश-डॉट-डॉट लाइन"
 
-#: src/frontend/GuiTools.cpp:132 src/frontend/GuiTools.cpp:161
+#: src/frontend/GuiTools.cpp:143 src/frontend/GuiTools.cpp:167
 #, fuzzy, kde-format
 #| msgid "Dot Line"
 msgid "Round Dot Line"
 msgstr "डॉट लाइन"
 
-#: src/frontend/GuiTools.cpp:272
+#: src/frontend/GuiTools.cpp:278
 #, kde-format
 msgid "Uniform"
 msgstr "वर्दी"
 
-#: src/frontend/GuiTools.cpp:273
+#: src/frontend/GuiTools.cpp:279
 #, kde-format
 msgid "Extremely Dense"
 msgstr "अत्यंत सघन"
 
-#: src/frontend/GuiTools.cpp:274
+#: src/frontend/GuiTools.cpp:280
 #, kde-format
 msgid "Very Dense"
 msgstr "बहुत घना"
 
-#: src/frontend/GuiTools.cpp:275
+#: src/frontend/GuiTools.cpp:281
 #, kde-format
 msgid "Somewhat Dense"
 msgstr "कुछ हद तक घना"
 
-#: src/frontend/GuiTools.cpp:276
+#: src/frontend/GuiTools.cpp:282
 #, kde-format
 msgid "Half Dense"
 msgstr "अर्ध घना"
 
-#: src/frontend/GuiTools.cpp:277
+#: src/frontend/GuiTools.cpp:283
 #, kde-format
 msgid "Somewhat Sparse"
 msgstr "कुछ हद तक विरल"
 
-#: src/frontend/GuiTools.cpp:278
+#: src/frontend/GuiTools.cpp:284
 #, kde-format
 msgid "Very Sparse"
 msgstr "बहुत विरल"
 
-#: src/frontend/GuiTools.cpp:279
+#: src/frontend/GuiTools.cpp:285
 #, kde-format
 msgid "Extremely Sparse"
 msgstr "अत्यंत विरल"
 
-#: src/frontend/GuiTools.cpp:280
+#: src/frontend/GuiTools.cpp:286
 #, kde-format
 msgid "Horiz. Lines"
 msgstr "पीले रंग में पंक्तियां"
 
-#: src/frontend/GuiTools.cpp:281
+#: src/frontend/GuiTools.cpp:287
 #, kde-format
 msgid "Vert. Lines"
 msgstr "ऊर्ध्वाधर रेखाएँ"
 
-#: src/frontend/GuiTools.cpp:282
+#: src/frontend/GuiTools.cpp:288
 #, kde-format
 msgid "Crossing Lines"
 msgstr "पार लाइनों"
 
-#: src/frontend/GuiTools.cpp:283
+#: src/frontend/GuiTools.cpp:289
 #, kde-format
 msgid "Backward Diag. Lines"
 msgstr "पिछड़ी डायग्न. रेखाएँ"
 
-#: src/frontend/GuiTools.cpp:284
+#: src/frontend/GuiTools.cpp:290
 #, kde-format
 msgid "Forward Diag. Lines"
 msgstr "आगे की डायग्नोसिस लाइनें"
 
-#: src/frontend/GuiTools.cpp:285
+#: src/frontend/GuiTools.cpp:291
 #, kde-format
 msgid "Crossing Diag. Lines"
 msgstr "विकर्ण रेखाएँ पार करना"
 
-#: src/frontend/GuiTools.cpp:308
+#: src/frontend/GuiTools.cpp:314
 #, kde-format
 msgid "White"
 msgstr "सफ़ेद"
 
-#: src/frontend/GuiTools.cpp:308
+#: src/frontend/GuiTools.cpp:314
 #, kde-format
 msgid "Black"
 msgstr "काला"
 
-#: src/frontend/GuiTools.cpp:308
+#: src/frontend/GuiTools.cpp:314
 #, kde-format
 msgid "Dark Red"
 msgstr "गहरा लाल"
 
-#: src/frontend/GuiTools.cpp:308
+#: src/frontend/GuiTools.cpp:314
 #, kde-format
 msgid "Light Red"
 msgstr "हलका लाल"
 
-#: src/frontend/GuiTools.cpp:308
+#: src/frontend/GuiTools.cpp:314
 #, kde-format
 msgid "Dark Green"
 msgstr "गहरा हरा"
 
-#: src/frontend/GuiTools.cpp:309
+#: src/frontend/GuiTools.cpp:315
 #, kde-format
 msgid "Light Green"
 msgstr "हल्का हरा"
 
-#: src/frontend/GuiTools.cpp:309
+#: src/frontend/GuiTools.cpp:315
 #, kde-format
 msgid "Dark Blue"
 msgstr "गहरा नीला"
 
-#: src/frontend/GuiTools.cpp:309
+#: src/frontend/GuiTools.cpp:315
 #, kde-format
 msgid "Light Blue"
 msgstr "हल्का नीला रंग"
 
-#: src/frontend/GuiTools.cpp:309
+#: src/frontend/GuiTools.cpp:315
 #, kde-format
 msgid "Dark Yellow"
 msgstr "गहरा पीला"
 
-#: src/frontend/GuiTools.cpp:309
+#: src/frontend/GuiTools.cpp:315
 #, kde-format
 msgid "Yellow"
 msgstr "पीला"
 
-#: src/frontend/GuiTools.cpp:309
+#: src/frontend/GuiTools.cpp:315
 #, kde-format
 msgid "Light Yellow"
 msgstr "पीली रोशनी"
 
-#: src/frontend/GuiTools.cpp:310
+#: src/frontend/GuiTools.cpp:316
 #, kde-format
 msgid "Dark Cyan"
 msgstr "गहरा सियान"
 
-#: src/frontend/GuiTools.cpp:310
+#: src/frontend/GuiTools.cpp:316
 #, kde-format
 msgid "Cyan"
 msgstr "सियान"
 
-#: src/frontend/GuiTools.cpp:310
+#: src/frontend/GuiTools.cpp:316
 #, kde-format
 msgid "Light Cyan"
 msgstr "हल्का सियान"
 
-#: src/frontend/GuiTools.cpp:310
+#: src/frontend/GuiTools.cpp:316
 #, kde-format
 msgid "Dark Magenta"
 msgstr "गहरा मैजेंटा"
 
-#: src/frontend/GuiTools.cpp:310
+#: src/frontend/GuiTools.cpp:316
 #, kde-format
 msgid "Magenta"
 msgstr "मैजेंटा"
 
-#: src/frontend/GuiTools.cpp:310
+#: src/frontend/GuiTools.cpp:316
 #, kde-format
 msgid "Light Magenta"
 msgstr "हल्का मैजंटा"
 
-#: src/frontend/GuiTools.cpp:310
+#: src/frontend/GuiTools.cpp:316
 #, kde-format
 msgid "Dark Orange"
 msgstr "गहरा नारंगी"
 
-#: src/frontend/GuiTools.cpp:311
+#: src/frontend/GuiTools.cpp:317
 #, kde-format
 msgid "Orange"
 msgstr "नारंगी"
 
-#: src/frontend/GuiTools.cpp:311
+#: src/frontend/GuiTools.cpp:317
 #, kde-format
 msgid "Light Orange"
 msgstr "हल्का नारंगी"
 
-#: src/frontend/GuiTools.cpp:311
+#: src/frontend/GuiTools.cpp:317
 #, kde-format
 msgid "Dark Grey"
 msgstr "गहरा भूरा"
 
-#: src/frontend/GuiTools.cpp:311
+#: src/frontend/GuiTools.cpp:317
 #, kde-format
 msgid "Grey"
 msgstr "स्लेटी"
 
-#: src/frontend/GuiTools.cpp:311
+#: src/frontend/GuiTools.cpp:317
 #, kde-format
 msgid "Light Grey"
 msgstr "हल्का भूरा रंग"
 
-#: src/frontend/GuiTools.cpp:431
+#: src/frontend/GuiTools.cpp:437
 #, kde-format
 msgctxt "@title:window"
 msgid "Open Image File"
 msgstr "छवि फ़ाइल खोलें"
 
-#: src/frontend/GuiTools.cpp:431
+#: src/frontend/GuiTools.cpp:437
 #, kde-format
 msgid "Images (%1)"
 msgstr "छवियाँ (%1)"
 
-#: src/frontend/GuiTools.cpp:624
+#: src/frontend/GuiTools.cpp:623
 #, fuzzy, kde-format
 #| msgid "Select predefined function"
 msgid "Select file to load function definition"
 msgstr "पूर्वनिर्धारित फ़ंक्शन का चयन करें"
 
-#: src/frontend/GuiTools.cpp:641 src/frontend/GuiTools.cpp:731
+#: src/frontend/GuiTools.cpp:640 src/frontend/GuiTools.cpp:730
 #, kde-format
 msgid "LabPlot Function Definition"
 msgstr ""
 
-#: src/frontend/GuiTools.cpp:715
+#: src/frontend/GuiTools.cpp:714
 #, kde-format
 msgid "Select file to save function definition"
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, lComment)
 #. i18n: ectx: property (text), widget (QLabel, label_9)
-#: src/frontend/GuiTools.cpp:743 src/frontend/ui/datapickercurvewidget.ui:49
+#: src/frontend/GuiTools.cpp:742 src/frontend/ui/datapickercurvewidget.ui:49
 #: src/frontend/ui/datapickerimagewidget.ui:689
 #: src/frontend/ui/dockwidgets/aspectdock.ui:40
 #: src/frontend/ui/dockwidgets/axisdock.ui:253
@@ -29273,52 +29343,52 @@ msgid ""
 "installation."
 msgstr "रंग मानचित्र संग्रह फ़ाइल %1 नहीं खोली जा सकी। कृपया अपनी स्थापना की जाँच करें।"
 
-#: src/tools/TeXRenderer.cpp:65
+#: src/tools/TeXRenderer.cpp:66
 #, kde-format
 msgid "Couldn't find preview.sty."
 msgstr "पूर्वावलोकन नहीं मिल सका."
 
-#: src/tools/TeXRenderer.cpp:82
+#: src/tools/TeXRenderer.cpp:83
 #, kde-format
 msgid "Couldn't open the file"
 msgstr "फ़ाइल नहीं खोली जा सकी"
 
-#: src/tools/TeXRenderer.cpp:165
+#: src/tools/TeXRenderer.cpp:166
 #, kde-format
 msgid "%1 not found"
 msgstr "%1नहींमिला"
 
-#: src/tools/TeXRenderer.cpp:201
+#: src/tools/TeXRenderer.cpp:202
 #, kde-format
 msgid "Timeout: Unable to generate latex file"
 msgstr "समय समाप्त: लेटेक्स फ़ाइल उत्पन्न करने में असमर्थ"
 
-#: src/tools/TeXRenderer.cpp:204
+#: src/tools/TeXRenderer.cpp:205
 #, kde-format
 msgid "process failed, exit code ="
 msgstr "प्रक्रिया विफल, निकास कोड ="
 
-#: src/tools/TeXRenderer.cpp:266
+#: src/tools/TeXRenderer.cpp:267
 #, kde-format
 msgid "dvips not found"
 msgstr "डीवीआईपी नहीं मिला"
 
-#: src/tools/TeXRenderer.cpp:273
+#: src/tools/TeXRenderer.cpp:274
 #, kde-format
 msgid "dvips process failed, exit code ="
 msgstr "dvips प्रक्रिया विफल, निकास कोड ="
 
-#: src/tools/TeXRenderer.cpp:295
+#: src/tools/TeXRenderer.cpp:296
 #, kde-format
 msgid "convert not found"
 msgstr "कन्वर्ट नहीं मिला"
 
-#: src/tools/TeXRenderer.cpp:303
+#: src/tools/TeXRenderer.cpp:304
 #, kde-format
 msgid "convert process failed, exit code ="
 msgstr "रूपांतरण प्रक्रिया विफल, निकास कोड ="
 
-#: src/tools/TeXRenderer.cpp:325
+#: src/tools/TeXRenderer.cpp:326
 #, kde-format
 msgid "Unable to open file:"
 msgstr "फाइल खोलने में असमर्थ:"
@@ -29661,9 +29731,6 @@ msgstr "फाइल खोलने में असमर्थ:"
 
 #~ msgid "Unable to determine the separator"
 #~ msgstr "विभाजक निर्धारित करने में असमर्थ"
-
-#~ msgid "Invalid number of data columns"
-#~ msgstr "डेटा कॉलम की संख्या अमान्य है"
 
 #~ msgid "Invalid number of column names"
 #~ msgstr "स्तंभ नामों की संख्या अमान्य है"

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-31 00:55+0000\n"
+"POT-Creation-Date: 2027-01-01 00:55+0000\n"
 "PO-Revision-Date: 2026-12-25 07:48+0200\n"
 "Last-Translator: Alexander Yavorsky <kekcuha@gmail.com>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
@@ -178,7 +178,7 @@ msgstr "Дни"
 #: src/backend/nsl/nsl_smooth.c:27 src/frontend/dockwidgets/AxisDock.cpp:314
 #: src/frontend/dockwidgets/AxisDock.cpp:330
 #: src/frontend/dockwidgets/BoxPlotDock.cpp:215
-#: src/frontend/dockwidgets/XYCurveDock.cpp:458 src/frontend/GuiTools.cpp:271
+#: src/frontend/dockwidgets/XYCurveDock.cpp:458 src/frontend/GuiTools.cpp:277
 #: src/frontend/ui/spreadsheet/exportspreadsheetwidget.ui:198
 #: src/frontend/widgets/BackgroundWidget.cpp:124
 #: src/frontend/widgets/LineWidget.cpp:117
@@ -957,7 +957,7 @@ msgstr "%1: задание стиля контура планки погрешн
 
 #: src/backend/datapicker/DatapickerCurve.cpp:392
 #: src/backend/datapicker/DatapickerImage.cpp:408
-#: src/backend/worksheet/InfoElement.cpp:868
+#: src/backend/worksheet/InfoElement.cpp:869
 #: src/backend/worksheet/plots/cartesian/KDEPlot.cpp:147
 #: src/backend/worksheet/plots/cartesian/ParetoChart.cpp:141
 #: src/backend/worksheet/plots/cartesian/ProcessBehaviorChart.cpp:275
@@ -972,7 +972,7 @@ msgstr "%1: включение видимости"
 
 #: src/backend/datapicker/DatapickerCurve.cpp:392
 #: src/backend/datapicker/DatapickerImage.cpp:408
-#: src/backend/worksheet/InfoElement.cpp:868
+#: src/backend/worksheet/InfoElement.cpp:869
 #: src/backend/worksheet/plots/cartesian/KDEPlot.cpp:147
 #: src/backend/worksheet/plots/cartesian/ParetoChart.cpp:141
 #: src/backend/worksheet/plots/cartesian/ProcessBehaviorChart.cpp:275
@@ -1036,7 +1036,7 @@ msgid "Failed to read image data"
 msgstr "Ошибка чтения данных изображения"
 
 #: src/backend/datapicker/DatapickerPoint.cpp:218
-#: src/backend/worksheet/InfoElement.cpp:838
+#: src/backend/worksheet/InfoElement.cpp:839
 #: src/backend/worksheet/WorksheetElement.cpp:781
 #, kde-format
 msgid "%1: set position"
@@ -1306,16 +1306,16 @@ msgstr "Не удалось открыть устройство или файл,
 #: src/backend/datasources/filters/FITSFilter.cpp:358
 #: src/backend/datasources/filters/FITSFilter.cpp:368
 #: src/backend/datasources/filters/FITSFilter.cpp:563
-#: src/backend/datasources/filters/HDF5Filter.cpp:1658
-#: src/backend/datasources/filters/HDF5Filter.cpp:1775
-#: src/backend/datasources/filters/HDF5Filter.cpp:1825
-#: src/backend/datasources/filters/HDF5Filter.cpp:1985
-#: src/backend/datasources/filters/ImageFilter.cpp:167
+#: src/backend/datasources/filters/HDF5Filter.cpp:1673
+#: src/backend/datasources/filters/HDF5Filter.cpp:1790
+#: src/backend/datasources/filters/HDF5Filter.cpp:1840
+#: src/backend/datasources/filters/HDF5Filter.cpp:2007
+#: src/backend/datasources/filters/ImageFilter.cpp:183
 #: src/backend/datasources/filters/JsonFilter.cpp:522
 #: src/backend/datasources/filters/MatioFilter.cpp:895
-#: src/backend/datasources/filters/NetCDFFilter.cpp:760
-#: src/backend/datasources/filters/NetCDFFilter.cpp:871
-#: src/backend/datasources/filters/NetCDFFilter.cpp:1003
+#: src/backend/datasources/filters/NetCDFFilter.cpp:774
+#: src/backend/datasources/filters/NetCDFFilter.cpp:885
+#: src/backend/datasources/filters/NetCDFFilter.cpp:1017
 #: src/backend/datasources/filters/OdsFilter.cpp:402
 #: src/backend/datasources/filters/ParquetFilter.cpp:417
 #: src/backend/datasources/filters/ReadStatFilter.cpp:530
@@ -1414,125 +1414,125 @@ msgstr "Изображения"
 msgid "Tables"
 msgstr "Таблицы"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:172
+#: src/backend/datasources/filters/HDF5Filter.cpp:174
 #, kde-format
 msgid "Not a HDF5 file"
 msgstr "Файл не соответствует формату HDF5"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:176
+#: src/backend/datasources/filters/HDF5Filter.cpp:178
 #, kde-format
 msgid "Failed checking file"
 msgstr "Не удалось выполнить проверку файла"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:184
+#: src/backend/datasources/filters/HDF5Filter.cpp:186
 #, kde-format
 msgid "Failed opening HDF5 file"
 msgstr "Не удалось открыть файл HDF5"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:190
+#: src/backend/datasources/filters/HDF5Filter.cpp:192
 #, kde-format
 msgid "File size: %1 bytes"
 msgstr "Размер файла: %1 байт"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:195
+#: src/backend/datasources/filters/HDF5Filter.cpp:197
 #, kde-format
 msgid "Free space: %1 bytes"
 msgstr "Свободное пространство: %1 байт"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:201
+#: src/backend/datasources/filters/HDF5Filter.cpp:203
 #: src/frontend/datasources/ImportFileWidget.cpp:1843
 #, kde-format
 msgid "Number of files: %1"
 msgstr "Число файлов: %1"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:204
+#: src/backend/datasources/filters/HDF5Filter.cpp:206
 #, kde-format
 msgid "Number of data sets: %1"
 msgstr "Число наборов данных: %1"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:207
+#: src/backend/datasources/filters/HDF5Filter.cpp:209
 #, kde-format
 msgid "Number of groups: %1"
 msgstr "Число групп: %1"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:210
+#: src/backend/datasources/filters/HDF5Filter.cpp:212
 #, kde-format
 msgid "Number of named datatypes: %1"
 msgstr "Число именованных наборов данных: %1"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:213
+#: src/backend/datasources/filters/HDF5Filter.cpp:215
 #, kde-format
 msgid "Number of attributes: %1"
 msgstr "Число атрибутов: %1"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:216
+#: src/backend/datasources/filters/HDF5Filter.cpp:218
 #, kde-format
 msgid "Number of all objects: %1"
 msgstr "Общее число объектов: %1"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:224
+#: src/backend/datasources/filters/HDF5Filter.cpp:226
 #, kde-format
 msgid "Version of superblock: %1"
 msgstr "Версия суперблока: %1"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:226
+#: src/backend/datasources/filters/HDF5Filter.cpp:228
 #, kde-format
 msgid "Size of superblock: %1 bytes"
 msgstr "Размер суперблока: %1 байт"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:228
-#: src/backend/datasources/filters/HDF5Filter.cpp:249
+#: src/backend/datasources/filters/HDF5Filter.cpp:230
+#: src/backend/datasources/filters/HDF5Filter.cpp:251
 #, kde-format
 msgid "Size of superblock extension: %1 bytes"
 msgstr "Размер расширения суперблока: %1 байт"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:230
+#: src/backend/datasources/filters/HDF5Filter.cpp:232
 #, kde-format
 msgid "Version of free-space manager: %1"
 msgstr "Версия средства регулирования свободного пространства: %1"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:232
+#: src/backend/datasources/filters/HDF5Filter.cpp:234
 #, kde-format
 msgid "Size of free-space manager metadata: %1 bytes"
 msgstr ""
 "Размер метаданных средства регулирования свободного пространства: %1 bytes"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:234
+#: src/backend/datasources/filters/HDF5Filter.cpp:236
 #, kde-format
 msgid "Total size of free space: %1 bytes"
 msgstr "Общий размер свободного пространства: %1 байт"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:236
+#: src/backend/datasources/filters/HDF5Filter.cpp:238
 #, kde-format
 msgid "Version of shared object header: %1"
 msgstr "Версия заголовка общего объекта: %1"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:238
-#: src/backend/datasources/filters/HDF5Filter.cpp:251
+#: src/backend/datasources/filters/HDF5Filter.cpp:240
+#: src/backend/datasources/filters/HDF5Filter.cpp:253
 #, kde-format
 msgid "Size of shared object header: %1 bytes"
 msgstr "Размер заголовка общего объекта: %1 байт"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:240
-#: src/backend/datasources/filters/HDF5Filter.cpp:253
+#: src/backend/datasources/filters/HDF5Filter.cpp:242
+#: src/backend/datasources/filters/HDF5Filter.cpp:255
 #, kde-format
 msgid "Size of all shared object header indexes: %1 bytes"
 msgstr "Размер всех индексов заголовка общего объекта: %1 байт"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:242
-#: src/backend/datasources/filters/HDF5Filter.cpp:255
+#: src/backend/datasources/filters/HDF5Filter.cpp:244
+#: src/backend/datasources/filters/HDF5Filter.cpp:257
 #, kde-format
 msgid "Size of the heap: %1 bytes"
 msgstr "Размер кучи: %1 байт"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:267
+#: src/backend/datasources/filters/HDF5Filter.cpp:269
 #, kde-format
 msgid "Cache config version: %1"
 msgstr "Версия конфигурации кэша: %1"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:269
-#: src/backend/datasources/filters/HDF5Filter.cpp:309
+#: src/backend/datasources/filters/HDF5Filter.cpp:271
 #: src/backend/datasources/filters/HDF5Filter.cpp:311
+#: src/backend/datasources/filters/HDF5Filter.cpp:313
 #: src/backend/datasources/filters/MatioFilter.cpp:577
 #: src/backend/datasources/filters/MatioFilter.cpp:581
 #, kde-format
@@ -1540,196 +1540,196 @@ msgid "Yes"
 msgstr "Да"
 
 # BUGME: please add colon (:) --aspotashev
-#: src/backend/datasources/filters/HDF5Filter.cpp:269
-#: src/backend/datasources/filters/HDF5Filter.cpp:309
+#: src/backend/datasources/filters/HDF5Filter.cpp:271
 #: src/backend/datasources/filters/HDF5Filter.cpp:311
+#: src/backend/datasources/filters/HDF5Filter.cpp:313
 #: src/backend/datasources/filters/MatioFilter.cpp:579
 #: src/backend/datasources/filters/MatioFilter.cpp:583
 #, kde-format
 msgid "No"
 msgstr "Нет"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:269
+#: src/backend/datasources/filters/HDF5Filter.cpp:271
 #, kde-format
 msgid "Adaptive cache resize report function enabled: %1"
 msgstr "Включена функция уведомления об изменении размера адаптивного кэша: %1"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:271
+#: src/backend/datasources/filters/HDF5Filter.cpp:273
 #, kde-format
 msgid "Cache initial maximum size: %1 bytes"
 msgstr "Исходный максимальный размер кэша: %1 байт"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:273
+#: src/backend/datasources/filters/HDF5Filter.cpp:275
 #, kde-format
 msgid "Adaptive cache maximum size: %1 bytes"
 msgstr "Максимальный размер адаптивного кэша: %1 байт"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:275
+#: src/backend/datasources/filters/HDF5Filter.cpp:277
 #, kde-format
 msgid "Adaptive cache minimum size: %1 bytes"
 msgstr "Минимальный размер адаптивного кэша: %1 байт"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:281
+#: src/backend/datasources/filters/HDF5Filter.cpp:283
 #, kde-format
 msgid "Metadata cache hit rate: %1"
 msgstr "Частота попаданий кэша метаданных: %1"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:288
+#: src/backend/datasources/filters/HDF5Filter.cpp:290
 #, kde-format
 msgid "Current cache maximum size: %1 bytes"
 msgstr "Максимальный размер текущего кэша: %1 байт"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:290
+#: src/backend/datasources/filters/HDF5Filter.cpp:292
 #, kde-format
 msgid "Current cache minimum clean size: %1 bytes"
 msgstr "Текущий минимальный точный размер кэша: %1 байт"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:292
+#: src/backend/datasources/filters/HDF5Filter.cpp:294
 #, kde-format
 msgid "Current cache size: %1 bytes"
 msgstr "Текущий размер кэша: %1 байт"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:294
+#: src/backend/datasources/filters/HDF5Filter.cpp:296
 #, kde-format
 msgid "Current number of entries in the cache: %1"
 msgstr "Текущее число записей в кэше: %1"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:309
+#: src/backend/datasources/filters/HDF5Filter.cpp:311
 #, kde-format
 msgid "Logging enabled: %1"
 msgstr "Журналирование включено: %1"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:311
+#: src/backend/datasources/filters/HDF5Filter.cpp:313
 #, kde-format
 msgid "Events are currently logged: %1"
 msgstr "В данный момент информация о событиях заносится в журнал: %1"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:319
+#: src/backend/datasources/filters/HDF5Filter.cpp:321
 #, kde-format
 msgid "Metadata/raw data page buffer accesses: %1 %2"
 msgstr ""
 "Число обращений к буферу страниц метаданных/необработанных данных: %1 %2"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:321
+#: src/backend/datasources/filters/HDF5Filter.cpp:323
 #, kde-format
 msgid "Metadata/raw data page buffer hits: %1 %2"
 msgstr "Число попаданий буфера страниц метаданных/необработанных данных: %1 %2"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:323
+#: src/backend/datasources/filters/HDF5Filter.cpp:325
 #, kde-format
 msgid "Metadata/raw data page buffer misses: %1 %2"
 msgstr "Число промахов буфера страниц метаданных/необработанных данных: %1 %2"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:325
+#: src/backend/datasources/filters/HDF5Filter.cpp:327
 #, kde-format
 msgid "Metadata/raw data page buffer evictions: %1 %2"
 msgstr ""
 "Число вытеснений из буфера страниц метаданных/необработанных данных: %1 %2"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:327
+#: src/backend/datasources/filters/HDF5Filter.cpp:329
 #, kde-format
 msgid "Metadata/raw data accesses bypassing page buffer: %1 %2"
 msgstr ""
 "Число обращений к метаданным/необработанным данным в обход буфера страниц: "
 "%1 %2"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:330
+#: src/backend/datasources/filters/HDF5Filter.cpp:332
 #, kde-format
 msgid "Page buffer disabled"
 msgstr "Буфер страниц отключён"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:352
+#: src/backend/datasources/filters/HDF5Filter.cpp:354
 #, kde-format
 msgid "h5dump not found."
 msgstr "Не удалось найти h5dump."
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:360
-#: src/backend/datasources/filters/NetCDFFilter.cpp:270
+#: src/backend/datasources/filters/HDF5Filter.cpp:362
+#: src/backend/datasources/filters/NetCDFFilter.cpp:284
 #: src/frontend/datasources/ImportFileWidget.cpp:1716
 #, kde-format
 msgid "Reading from file %1 failed."
 msgstr "Не удалось прочитать файл %1."
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1323
+#: src/backend/datasources/filters/HDF5Filter.cpp:1338
 #, kde-format
 msgid "data type"
 msgstr "тип данных"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1374
+#: src/backend/datasources/filters/HDF5Filter.cpp:1389
 #, kde-format
 msgid "rank %1 not supported yet"
 msgstr "ранг %1 пока не поддерживается"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1381
+#: src/backend/datasources/filters/HDF5Filter.cpp:1396
 #: src/frontend/datasources/HDF5OptionsWidget.cpp:75
 #, kde-format
 msgid "data set"
 msgstr "набор данных"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1399
+#: src/backend/datasources/filters/HDF5Filter.cpp:1414
 #, kde-format
 msgid "symbolic link"
 msgstr "символическая ссылка"
 
 # BUGME: please split --aspotashev
-#: src/backend/datasources/filters/HDF5Filter.cpp:1399
+#: src/backend/datasources/filters/HDF5Filter.cpp:1414
 #, kde-format
 msgid "link to %1"
 msgstr "ссылка на %1"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1412
+#: src/backend/datasources/filters/HDF5Filter.cpp:1427
 #, kde-format
 msgid "hard link"
 msgstr "жёсткая ссылка"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1476
+#: src/backend/datasources/filters/HDF5Filter.cpp:1491
 #, kde-format
 msgid "unknown"
 msgstr "неизвестно"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1536
-#: src/backend/datasources/filters/HDF5Filter.cpp:2175
+#: src/backend/datasources/filters/HDF5Filter.cpp:1551
+#: src/backend/datasources/filters/HDF5Filter.cpp:2217
 #, kde-format
 msgid "No data set selected."
 msgstr "Набор данных не выбран."
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1609
+#: src/backend/datasources/filters/HDF5Filter.cpp:1624
 #, kde-format
 msgid "rank 0 not implemented yet for type %1"
 msgstr "ранг 0 пока не реализован для типа %1"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1748
-#: src/backend/datasources/filters/HDF5Filter.cpp:1897
+#: src/backend/datasources/filters/HDF5Filter.cpp:1763
+#: src/backend/datasources/filters/HDF5Filter.cpp:1912
 #, kde-format
 msgid "unsupported integer type for rank 1"
 msgstr "неподдерживаемый целочисленный тип для ранга 1"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1761
+#: src/backend/datasources/filters/HDF5Filter.cpp:1776
 #, kde-format
 msgid "unsupported float type for rank 1"
 msgstr "неподдерживаемый тип числа с плавающей точкой для ранга 1"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1916
+#: src/backend/datasources/filters/HDF5Filter.cpp:1931
 #, kde-format
 msgid "rank 1 not implemented yet for type %1"
 msgstr "ранг 1 пока не реализован для типа %1"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:2049
+#: src/backend/datasources/filters/HDF5Filter.cpp:2071
 #, kde-format
 msgid "unsupported integer type for rank 2"
 msgstr "неподдерживаемый целочисленный тип для ранга 2"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:2062
+#: src/backend/datasources/filters/HDF5Filter.cpp:2084
 #, kde-format
 msgid "unsupported float type for rank 2"
 msgstr "неподдерживаемый тип числа с плавающей точкой для ранга 2"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:2129
+#: src/backend/datasources/filters/HDF5Filter.cpp:2171
 #, kde-format
 msgid "rank 2 not implemented yet for type %1"
 msgstr "ранг 2 пока не реализован для типа %1"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:2138
+#: src/backend/datasources/filters/HDF5Filter.cpp:2180
 #, kde-format
 msgid "rank %1 not implemented yet for type %2"
 msgstr "ранг %1 пока не реализован для типа %2"
@@ -1754,7 +1754,14 @@ msgstr "XYRGB"
 msgid "Empty file or invalid or non-supported format."
 msgstr "Пустой файл или неподдерживаемый формат."
 
-#: src/backend/datasources/filters/ImageFilter.cpp:221
+#: src/backend/datasources/filters/ImageFilter.cpp:145
+#: src/backend/datasources/filters/ImageFilter.cpp:157
+#, fuzzy, kde-format
+#| msgid "Zero dimensions."
+msgid "Image dimensions too large."
+msgstr "Нулевые размерности."
+
+#: src/backend/datasources/filters/ImageFilter.cpp:237
 #, kde-format
 msgid "numerical data, %1 element"
 msgid_plural "numerical data, %1 elements"
@@ -1829,7 +1836,7 @@ msgid "Empty file or invalid JSON document."
 msgstr "Пустой файл или недопустимый JSON-документ."
 
 #: src/backend/datasources/filters/MatioFilter.cpp:310
-#: src/backend/datasources/filters/NetCDFFilter.cpp:239
+#: src/backend/datasources/filters/NetCDFFilter.cpp:253
 #: src/backend/datasources/filters/ReadStatFilter.cpp:178
 #, kde-format
 msgid "Error getting file info"
@@ -2104,81 +2111,97 @@ msgstr "Не удалось прочитать файл. Причина: %1"
 msgid "No JSON encoded topics found."
 msgstr "JSON-кодированные топики не найдены."
 
-#: src/backend/datasources/filters/NetCDFFilter.cpp:215
+#: src/backend/datasources/filters/NetCDFFilter.cpp:88
+#: src/backend/datasources/filters/NetCDFFilter.cpp:1034
+#, kde-format
+msgid "Data dimensions too large"
+msgstr ""
+
+# BUGME: please add semantic ctxt --aspotashev
+#: src/backend/datasources/filters/NetCDFFilter.cpp:93
+#: src/backend/datasources/filters/NetCDFFilter.cpp:99
+#: src/backend/datasources/filters/NetCDFFilter.cpp:1039
+#: src/backend/datasources/filters/NetCDFFilter.cpp:1045
+#, fuzzy, kde-format
+#| msgid "Factorization failed"
+msgid "Memory allocation failed"
+msgstr "Сбой факторизации"
+
+#: src/backend/datasources/filters/NetCDFFilter.cpp:229
 #, kde-format
 msgid "Error opening file"
 msgstr "Не удалось открыть файл"
 
-#: src/backend/datasources/filters/NetCDFFilter.cpp:224
+#: src/backend/datasources/filters/NetCDFFilter.cpp:238
 #, kde-format
 msgid "Number of global attributes: %1"
 msgstr "Число глобальных атрибутов: %1"
 
-#: src/backend/datasources/filters/NetCDFFilter.cpp:226
+#: src/backend/datasources/filters/NetCDFFilter.cpp:240
 #, kde-format
 msgid "Number of dimensions: %1"
 msgstr "Число измерений: %1"
 
-#: src/backend/datasources/filters/NetCDFFilter.cpp:228
+#: src/backend/datasources/filters/NetCDFFilter.cpp:242
 #: src/backend/datasources/filters/ReadStatFilter.cpp:133
 #, kde-format
 msgid "Number of variables: %1"
 msgstr "Число переменных: %1"
 
-#: src/backend/datasources/filters/NetCDFFilter.cpp:234
+#: src/backend/datasources/filters/NetCDFFilter.cpp:248
 #: src/backend/datasources/filters/ReadStatFilter.cpp:139
 #, kde-format
 msgid "Format version: %1"
 msgstr "Версия формата: %1"
 
-#: src/backend/datasources/filters/NetCDFFilter.cpp:237
+#: src/backend/datasources/filters/NetCDFFilter.cpp:251
 #, kde-format
 msgid "Using library version %1"
 msgstr "Версия используемой библиотеки %1"
 
-#: src/backend/datasources/filters/NetCDFFilter.cpp:262
+#: src/backend/datasources/filters/NetCDFFilter.cpp:276
 #, kde-format
 msgid "ncdump not found."
 msgstr "Не удалось найти ncdump."
 
-#: src/backend/datasources/filters/NetCDFFilter.cpp:456
+#: src/backend/datasources/filters/NetCDFFilter.cpp:470
 #, kde-format
 msgid "global attribute"
 msgstr "глобальный атрибут"
 
-#: src/backend/datasources/filters/NetCDFFilter.cpp:460
+#: src/backend/datasources/filters/NetCDFFilter.cpp:474
 #, kde-format
 msgid "%1 attribute"
 msgstr "Атрибут %1"
 
-#: src/backend/datasources/filters/NetCDFFilter.cpp:488
+#: src/backend/datasources/filters/NetCDFFilter.cpp:502
 #, kde-format
 msgid "length"
 msgstr "длина"
 
-#: src/backend/datasources/filters/NetCDFFilter.cpp:491
+#: src/backend/datasources/filters/NetCDFFilter.cpp:505
 #, kde-format
 msgid "unlimited"
 msgstr "не ограничено"
 
-#: src/backend/datasources/filters/NetCDFFilter.cpp:492
+#: src/backend/datasources/filters/NetCDFFilter.cpp:506
 #, kde-format
 msgid "dimension"
 msgstr "измерение"
 
-#: src/backend/datasources/filters/NetCDFFilter.cpp:528
+#: src/backend/datasources/filters/NetCDFFilter.cpp:542
 #, kde-format
 msgid "variable"
 msgstr "переменная"
 
-#: src/backend/datasources/filters/NetCDFFilter.cpp:621
+#: src/backend/datasources/filters/NetCDFFilter.cpp:635
 #: src/frontend/datasources/HDF5OptionsWidget.cpp:27
 #, kde-format
 msgid "Attributes"
 msgstr "Атрибуты"
 
 #. i18n: ectx: property (text), widget (QLabel, lDimensions)
-#: src/backend/datasources/filters/NetCDFFilter.cpp:627
+#: src/backend/datasources/filters/NetCDFFilter.cpp:641
 #: src/frontend/ui/dockwidgets/matrixdock.ui:87
 #: src/frontend/ui/dockwidgets/spreadsheetdock.ui:48
 #, kde-format
@@ -2186,30 +2209,30 @@ msgid "Dimensions"
 msgstr "Измерения"
 
 #. i18n: ectx: attribute (title), widget (QWidget, tVariables)
-#: src/backend/datasources/filters/NetCDFFilter.cpp:633
+#: src/backend/datasources/filters/NetCDFFilter.cpp:647
 #: src/frontend/ui/dockwidgets/scriptdock.ui:120
 #, kde-format
 msgid "Variables"
 msgstr "Переменные"
 
-#: src/backend/datasources/filters/NetCDFFilter.cpp:691
-#: src/backend/datasources/filters/NetCDFFilter.cpp:1116
+#: src/backend/datasources/filters/NetCDFFilter.cpp:705
+#: src/backend/datasources/filters/NetCDFFilter.cpp:1144
 #, kde-format
 msgid "No variable selected."
 msgstr "Переменная не выбрана."
 
-#: src/backend/datasources/filters/NetCDFFilter.cpp:702
+#: src/backend/datasources/filters/NetCDFFilter.cpp:716
 #, kde-format
 msgid "Failed to open the file or it's empty."
 msgstr "Не удалось открыть файл или он пуст."
 
-#: src/backend/datasources/filters/NetCDFFilter.cpp:940
-#: src/backend/datasources/filters/NetCDFFilter.cpp:1080
+#: src/backend/datasources/filters/NetCDFFilter.cpp:954
+#: src/backend/datasources/filters/NetCDFFilter.cpp:1108
 #, kde-format
 msgid "Data type not supported yet."
 msgstr "Тип данных пока не поддерживается."
 
-#: src/backend/datasources/filters/NetCDFFilter.cpp:1085
+#: src/backend/datasources/filters/NetCDFFilter.cpp:1113
 #, kde-format
 msgid "%1 dimensional data of type %2 not supported yet"
 msgstr "%1 данные измерений типа %2 пока не поддерживаются"
@@ -2362,7 +2385,7 @@ msgstr "Ключ"
 
 #. i18n: ectx: property (text), widget (QTableWidget, twLabels)
 #: src/backend/datasources/filters/QJsonModel.cpp:136
-#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1894
+#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1897
 #: src/frontend/colormaps/ColorMapsWidget.cpp:189
 #: src/frontend/dockwidgets/XYFitCurveDock.cpp:412
 #: src/frontend/matrix/MatrixView.cpp:653
@@ -2475,42 +2498,42 @@ msgstr "Нет доступных столбцов"
 msgid "Unsupported file type, neither histogram no tree."
 msgstr "Неподдерживаемый тип файла: ни гистограмма, ни дерево."
 
-#: src/backend/datasources/filters/ROOTFilter.cpp:1531
+#: src/backend/datasources/filters/ROOTFilter.cpp:1732
 #, kde-format
 msgid "Not a ROOT file"
 msgstr "Файл не соответствует формату ROOT"
 
-#: src/backend/datasources/filters/ROOTFilter.cpp:1536
+#: src/backend/datasources/filters/ROOTFilter.cpp:1737
 #, kde-format
 msgid "File format version: %1"
 msgstr "Версия формата файла: %1"
 
-#: src/backend/datasources/filters/ROOTFilter.cpp:1544
+#: src/backend/datasources/filters/ROOTFilter.cpp:1745
 #, kde-format
 msgid "FREE data record size: %1 bytes"
 msgstr "Размер записи сегмента свободного пространства: %1 байт"
 
-#: src/backend/datasources/filters/ROOTFilter.cpp:1546
+#: src/backend/datasources/filters/ROOTFilter.cpp:1747
 #, kde-format
 msgid "Number of free data records: %1"
 msgstr "Число записей сегментов свободного пространства: %1"
 
-#: src/backend/datasources/filters/ROOTFilter.cpp:1548
+#: src/backend/datasources/filters/ROOTFilter.cpp:1749
 #, kde-format
 msgid "TNamed size: %1 bytes"
 msgstr "Размер TNamed: %1 байт"
 
-#: src/backend/datasources/filters/ROOTFilter.cpp:1550
+#: src/backend/datasources/filters/ROOTFilter.cpp:1751
 #, kde-format
 msgid "Size of file pointers: %1 bytes"
 msgstr "Размер указателей файла: %1 байт"
 
-#: src/backend/datasources/filters/ROOTFilter.cpp:1555
+#: src/backend/datasources/filters/ROOTFilter.cpp:1756
 #, kde-format
 msgid "Compression level and algorithm: %1"
 msgstr "Степень и алгоритм сжатия: %1"
 
-#: src/backend/datasources/filters/ROOTFilter.cpp:1560
+#: src/backend/datasources/filters/ROOTFilter.cpp:1761
 #, kde-format
 msgid "Size of TStreamerInfo record: %1 bytes"
 msgstr "Размер записи TStreamerInfo: %1 байт"
@@ -3324,7 +3347,7 @@ msgid "Energy 1 erg"
 msgstr "Энергия в 1 эрг"
 
 #: src/backend/gsl/errors.h:20
-#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:2149
+#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:2152
 #: src/frontend/dockwidgets/XYFitCurveDock.cpp:1330
 #, kde-format
 msgid "Success"
@@ -6773,8 +6796,8 @@ msgstr "Не удалось открыть «%1» для записи."
 msgid "%1: set text"
 msgstr "%1: задание текста"
 
-#: src/backend/note/Note.cpp:147 src/backend/worksheet/TextLabel.cpp:282
-#: src/backend/worksheet/TextLabel.cpp:334
+#: src/backend/note/Note.cpp:147 src/backend/worksheet/TextLabel.cpp:294
+#: src/backend/worksheet/TextLabel.cpp:346
 #, kde-format
 msgid "%1: set background color"
 msgstr "%1: выбор цвета фона"
@@ -7198,7 +7221,7 @@ msgstr "Статистика (распределение)"
 
 #: src/backend/nsl/nsl_fit.c:24
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:756
-#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1880
+#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1883
 #: src/frontend/datasources/ImportFileWidget.cpp:1447
 #: src/frontend/dockwidgets/AxisDock.cpp:273
 #: src/frontend/dockwidgets/AxisDock.cpp:646
@@ -9508,8 +9531,8 @@ msgid "%1: change keep ratio"
 msgstr "%1: изменение сохранения пропорций"
 
 #. i18n: ectx: property (text), widget (QTableWidget, twLabels)
-#: src/backend/worksheet/InfoElement.cpp:147
-#: src/backend/worksheet/InfoElement.cpp:1338
+#: src/backend/worksheet/InfoElement.cpp:148
+#: src/backend/worksheet/InfoElement.cpp:1341
 #: src/frontend/ui/dockwidgets/columndock.ui:547
 #, kde-format
 msgid "Label"
@@ -9517,7 +9540,7 @@ msgstr "Подпись"
 
 #. i18n: ectx: property (text), widget (QLabel, lGeneral)
 #. i18n: ectx: attribute (title), widget (QWidget, tabSymbol)
-#: src/backend/worksheet/InfoElement.cpp:309
+#: src/backend/worksheet/InfoElement.cpp:310
 #: src/frontend/ui/dockwidgets/custompointdock.ui:333
 #: src/frontend/ui/dockwidgets/histogramdock.ui:415
 #: src/frontend/ui/dockwidgets/lollipopplotdock.ui:312
@@ -9527,12 +9550,12 @@ msgstr "Подпись"
 msgid "Symbol"
 msgstr "Символ"
 
-#: src/backend/worksheet/InfoElement.cpp:854
+#: src/backend/worksheet/InfoElement.cpp:855
 #, kde-format
 msgid "%1: set gluepoint index"
 msgstr "%1: задание индекса точки соединения"
 
-#: src/backend/worksheet/InfoElement.cpp:861
+#: src/backend/worksheet/InfoElement.cpp:862
 #, kde-format
 msgid "%1: set connectionline curve name"
 msgstr "%1: задание имени кривой соединительной линии"
@@ -10878,7 +10901,7 @@ msgid "%1: use plot's color"
 msgstr "%1: использование цвета графика"
 
 #: src/backend/worksheet/plots/cartesian/CartesianPlotLegend.cpp:223
-#: src/backend/worksheet/TextLabel.cpp:408
+#: src/backend/worksheet/TextLabel.cpp:420
 #, kde-format
 msgid "%1: set font color"
 msgstr "%1: задание цвета шрифта"
@@ -11771,12 +11794,18 @@ msgstr ""
 "Для коррекции базовой линии требуется хотя бы одна точка, а не передано ни "
 "одной."
 
-#: src/backend/worksheet/plots/cartesian/XYConvolutionCurve.cpp:69
+#: src/backend/worksheet/plots/cartesian/XYConvolutionCurve.cpp:72
 #, kde-format
 msgid "%1: set options and perform the convolution"
 msgstr "%1: задание параметров и выполнение свёртки"
 
-#: src/backend/worksheet/plots/cartesian/XYConvolutionCurve.cpp:160
+#: src/backend/worksheet/plots/cartesian/XYConvolutionCurve.cpp:154
+#, fuzzy, kde-format
+#| msgid "Invalid tolerance specified"
+msgid "Invalid kernel size: %1"
+msgstr "Указано недопустимое отклонение"
+
+#: src/backend/worksheet/plots/cartesian/XYConvolutionCurve.cpp:172
 #, kde-format
 msgid ""
 "Convolution requires at least 1 point per input. Signal has %1 points, "
@@ -11784,6 +11813,12 @@ msgid ""
 msgstr ""
 "Для свёртки требуется хотя бы одна точка в каждом входном наборе. Точек в "
 "сигнале: %1, в отклике: %2."
+
+#: src/backend/worksheet/plots/cartesian/XYConvolutionCurve.cpp:309
+#, fuzzy, kde-format
+#| msgid "Invalid value entered. Valid value: %1"
+msgid "Invalid kernelSize value: %1"
+msgstr "Введено недопустимое значение. Допустимое значение: %1"
 
 #: src/backend/worksheet/plots/cartesian/XYCorrelationCurve.cpp:69
 #, kde-format
@@ -11859,119 +11894,119 @@ msgstr "Для дифференцирования требуется не мен
 msgid "%1: set equation"
 msgstr "%1: задание формулы"
 
-#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:917
+#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:920
 #, kde-format
 msgid "%1: data source histogram changed"
 msgstr "%1: изменение гистограммы источника данных"
 
-#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:929
+#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:932
 #, kde-format
 msgid "%1: assign x-error"
 msgstr "%1: назначение столбца пределов погрешностей по X"
 
-#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:944
+#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:947
 #, kde-format
 msgid "%1: assign y-error"
 msgstr "%1: назначение столбца пределов погрешностей по Y"
 
-#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:960
+#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:963
 #: src/backend/worksheet/plots/cartesian/XYPiecewiseLinearFitCurve.cpp:113
 #, kde-format
 msgid "%1: set fit options and perform the fit"
 msgstr "%1: задание параметров подбора и выполнение приближения"
 
-#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1830
+#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1833
 #, kde-format
 msgctxt "Curve fitting"
 msgid "Fit Results"
 msgstr "Результаты подбора"
 
-#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1856
+#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1859
 #, kde-format
 msgid "Nonlinear Fit to X/Y data"
 msgstr "Нелинейная подгонка по данным X/Y"
 
-#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1862
+#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1865
 #, kde-format
 msgid "MODEL"
 msgstr "МОДЕЛЬ"
 
-#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1866
+#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1869
 #, kde-format
 msgid "Degree"
 msgstr "Степень"
 
-#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1871
+#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1874
 #, kde-format
 msgid "Peaks"
 msgstr "Пики"
 
-#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1890
+#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1893
 #, kde-format
 msgid "PARAMETERS"
 msgstr "ПАРАМЕТРЫ"
 
-#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1895
+#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1898
 #: src/frontend/dockwidgets/XYFitCurveDock.cpp:412
 #, kde-format
 msgid "Uncertainty"
 msgstr "Недостоверность"
 
-#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1896
+#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1899
 #: src/frontend/dockwidgets/XYFitCurveDock.cpp:412
 #, kde-format
 msgid "Uncertainty, %"
 msgstr "Недостоверность, %"
 
-#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1897
+#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1900
 #, kde-format
 msgid "t Statistic"
 msgstr "t-статистика"
 
 # BUGME: please add context --aspotashev
-#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1899
+#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1902
 #: src/frontend/dockwidgets/XYFitCurveDock.cpp:412
 #, kde-format
 msgid "Lower"
 msgstr "Нижнее"
 
-#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1900
+#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1903
 #: src/frontend/dockwidgets/XYFitCurveDock.cpp:412
 #, kde-format
 msgid "Upper"
 msgstr "Верхнее"
 
-#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1962
+#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1965
 #, kde-format
 msgid "GOODNESS OF FIT"
 msgstr "КАЧЕСТВО ПОДГОНКИ"
 
 #. i18n: ectx: property (text), item, widget (QTableWidget, twGoodness)
-#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1964
+#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1967
 #: src/frontend/ui/dockwidgets/xyfitcurvedockgeneraltab.ui:907
 #, kde-format
 msgid "Sum of squared residuals"
 msgstr "Сумма квадратов остатка"
 
-#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1965
+#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1968
 #, kde-format
 msgid "Residuals mean square"
 msgstr "Средний квадрат остатков"
 
-#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1966
+#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1969
 #, kde-format
 msgid "Root mean square deviation"
 msgstr "Среднеквадратичное отклонение"
 
 #. i18n: ectx: property (text), item, widget (QTableWidget, twGoodness)
-#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1967
+#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1970
 #: src/frontend/ui/dockwidgets/xyfitcurvedockgeneraltab.ui:937
 #, kde-format
 msgid "Coefficient of determination"
 msgstr "Коэффициент детерминации"
 
 #. i18n: ectx: property (text), item, widget (QTableWidget, twGoodness)
-#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1968
+#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1971
 #: src/frontend/ui/dockwidgets/xyfitcurvedockgeneraltab.ui:947
 #, kde-format
 msgid "Adj. coefficient of determination"
@@ -11979,7 +12014,7 @@ msgstr "Скорректированный коэффициент детерми
 
 #. i18n: ectx: property (text), widget (QPushButton, bTest)
 #. i18n: ectx: property (text), widget (QPushButton, bTestConnection)
-#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1969
+#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1972
 #: src/frontend/dockwidgets/XYFitCurveDock.cpp:164
 #: src/frontend/ui/datasources/databasemanagerwidget.ui:263
 #: src/frontend/ui/datasources/mqttconnectionmanagerwidget.ui:208
@@ -11987,45 +12022,45 @@ msgstr "Скорректированный коэффициент детерми
 msgid "Test"
 msgstr "Тест"
 
-#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1970
+#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1973
 #, kde-format
 msgid "F-Test"
 msgstr "F-тест"
 
-#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1972
+#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1975
 #, kde-format
 msgid "Mean absolute error"
 msgstr "Средняя абсолютная ошибка"
 
-#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1973
+#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1976
 #, kde-format
 msgid "Akaike information criterion"
 msgstr "Информационный критерий Акаике (AIC)"
 
-#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1974
+#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1977
 #, kde-format
 msgid "Bayesian information criterion"
 msgstr "Информационный критерий Байеса (BIC)"
 
-#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:2337
+#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:2340
 #, kde-format
 msgid "Model has no parameters!"
 msgstr "У модели отсутствуют параметры."
 
-#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:2347
+#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:2350
 #, kde-format
 msgid ""
 "Insufficient weight data points. X has %1 points, y-error has %2 points."
 msgstr ""
 "Недостаточно точек данных для весов. Точек по X: %1, погрешностей по Y: %2."
 
-#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:2426
+#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:2429
 #: src/frontend/dockwidgets/XYFitCurveDock.cpp:374
 #, kde-format
 msgid "No X data available!"
 msgstr "Нет данных по оси X!"
 
-#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:2435
+#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:2438
 #, kde-format
 msgid ""
 "Number of data points (%1) must be greater than or equal to the number of "
@@ -12034,12 +12069,23 @@ msgstr ""
 "Количество точек данных (%1) должно быть больше или равно количеству "
 "параметров (%2)."
 
-#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:2444
+#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:2447
 #, kde-format
 msgid "Fit model not specified!"
 msgstr "Не указана модель подбора."
 
-#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:3205
+#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:2839
+#, fuzzy, kde-format
+msgid "Invalid number of evaluated points: %1"
+msgstr "Недопустимое числовое значение."
+
+#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:3100
+#, fuzzy, kde-format
+#| msgid "Invalid value entered. Valid value: %1"
+msgid "Invalid evaluatedPoints value: %1"
+msgstr "Введено недопустимое значение. Допустимое значение: %1"
+
+#: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:3223
 #, kde-format
 msgctxt "Curve Fitting"
 msgid "Fit Results"
@@ -12123,22 +12169,22 @@ msgstr "%1: задание параметров и выполнение инте
 msgid "Integration requires at least 2 points, only %1 provided."
 msgstr "Для интегрирования требуется не менее 2 точек, передано: %1."
 
-#: src/backend/worksheet/plots/cartesian/XYInterpolationCurve.cpp:69
+#: src/backend/worksheet/plots/cartesian/XYInterpolationCurve.cpp:72
 #, kde-format
 msgid "%1: set options and perform the interpolation"
 msgstr "%1: задание параметров и выполнение интерполирования"
 
-#: src/backend/worksheet/plots/cartesian/XYInterpolationCurve.cpp:98
+#: src/backend/worksheet/plots/cartesian/XYInterpolationCurve.cpp:101
 #, kde-format
 msgid "Number of x and y data points must be equal."
 msgstr "Количество точек данных по X и Y должно быть равно."
 
-#: src/backend/worksheet/plots/cartesian/XYInterpolationCurve.cpp:136
+#: src/backend/worksheet/plots/cartesian/XYInterpolationCurve.cpp:139
 #, kde-format
 msgid "Not enough data points available."
 msgstr "Недостаточно доступных точек данных."
 
-#: src/backend/worksheet/plots/cartesian/XYInterpolationCurve.cpp:150
+#: src/backend/worksheet/plots/cartesian/XYInterpolationCurve.cpp:153
 #, kde-format
 msgid ""
 "interpolation failed since x data is not strictly monotonic increasing at x_"
@@ -12146,6 +12192,18 @@ msgid ""
 msgstr ""
 "Сбой интерполяции: данные по X не возрастают строго монотонно в точке x_%1 = "
 "%2 (предыдущая x_%3 = %4)."
+
+#: src/backend/worksheet/plots/cartesian/XYInterpolationCurve.cpp:183
+#, fuzzy, kde-format
+#| msgid "%1: set the number of interpolation points"
+msgid "Invalid number of interpolation points: %1"
+msgstr "%1: задание количества точек интерполяции"
+
+#: src/backend/worksheet/plots/cartesian/XYInterpolationCurve.cpp:483
+#, fuzzy, kde-format
+#| msgid "Invalid pointer"
+msgid "Invalid npoints value: %1"
+msgstr "Недопустимый указатель"
 
 #: src/backend/worksheet/plots/cartesian/XYLineSimplificationCurve.cpp:69
 #, kde-format
@@ -12242,12 +12300,12 @@ msgstr "Статистические тесты:"
 msgid "Information Criteria:"
 msgstr "Информационные критерии:"
 
-#: src/backend/worksheet/plots/cartesian/XYSmoothCurve.cpp:74
+#: src/backend/worksheet/plots/cartesian/XYSmoothCurve.cpp:77
 #, kde-format
 msgid "%1: set options and perform the smooth"
 msgstr "%1: задание параметров и выполнение сглаживания"
 
-#: src/backend/worksheet/plots/cartesian/XYSmoothCurve.cpp:115
+#: src/backend/worksheet/plots/cartesian/XYSmoothCurve.cpp:118
 #, kde-format
 msgid ""
 "Number of x and y data points must be equal. x has %1 points, y has %2 "
@@ -12255,31 +12313,43 @@ msgid ""
 msgstr ""
 "Количество точек данных по X и Y должно быть равно. Точек по X: %1, по Y: %2."
 
-#: src/backend/worksheet/plots/cartesian/XYSmoothCurve.cpp:142
+#: src/backend/worksheet/plots/cartesian/XYSmoothCurve.cpp:145
 #, kde-format
 msgid "Smoothing requires at least 2 points, only %1 provided."
 msgstr "Для сглаживания требуется не менее 2 точек, передано: %1."
 
-#: src/backend/worksheet/TextLabel.cpp:318
-#: src/backend/worksheet/TextLabel.cpp:333
-#: src/backend/worksheet/TextLabel.cpp:336
-#: src/backend/worksheet/TextLabel.cpp:342
-#: src/backend/worksheet/TextLabel.cpp:351
+#: src/backend/worksheet/plots/cartesian/XYSmoothCurve.cpp:165
+#, fuzzy, kde-format
+#| msgid "Invalid sheet index."
+msgid "Invalid smooth window size: %1"
+msgstr "Недопустимый индекс листа."
+
+#: src/backend/worksheet/plots/cartesian/XYSmoothCurve.cpp:317
+#, fuzzy, kde-format
+#| msgid "Invalid pointer"
+msgid "Invalid points value: %1"
+msgstr "Недопустимый указатель"
+
+#: src/backend/worksheet/TextLabel.cpp:330
+#: src/backend/worksheet/TextLabel.cpp:345
+#: src/backend/worksheet/TextLabel.cpp:348
+#: src/backend/worksheet/TextLabel.cpp:354
+#: src/backend/worksheet/TextLabel.cpp:363
 #, kde-format
 msgid "%1: set label text"
 msgstr "%1: задание текста подписи"
 
-#: src/backend/worksheet/TextLabel.cpp:394
+#: src/backend/worksheet/TextLabel.cpp:406
 #, kde-format
 msgid "%1: set label placeholdertext"
 msgstr "%1: задание замещающего текста"
 
-#: src/backend/worksheet/TextLabel.cpp:401
+#: src/backend/worksheet/TextLabel.cpp:413
 #, kde-format
 msgid "%1: set TeX main font"
 msgstr "%1: задание основного шрифта TeX"
 
-#: src/backend/worksheet/TextLabel.cpp:416
+#: src/backend/worksheet/TextLabel.cpp:428
 #, kde-format
 msgid "%1: set border shape"
 msgstr "%1: задание формы границы"
@@ -13561,17 +13631,17 @@ msgstr "Введите ключевое слово для поиска"
 msgid "Search..."
 msgstr "Поиск…"
 
-#: src/frontend/colormaps/ColorMapsWidget.cpp:189 src/frontend/GuiTools.cpp:308
+#: src/frontend/colormaps/ColorMapsWidget.cpp:189 src/frontend/GuiTools.cpp:314
 #, kde-format
 msgid "Red"
 msgstr "Красный"
 
-#: src/frontend/colormaps/ColorMapsWidget.cpp:189 src/frontend/GuiTools.cpp:308
+#: src/frontend/colormaps/ColorMapsWidget.cpp:189 src/frontend/GuiTools.cpp:314
 #, kde-format
 msgid "Green"
 msgstr "Зелёный"
 
-#: src/frontend/colormaps/ColorMapsWidget.cpp:189 src/frontend/GuiTools.cpp:309
+#: src/frontend/colormaps/ColorMapsWidget.cpp:189 src/frontend/GuiTools.cpp:315
 #, kde-format
 msgid "Blue"
 msgstr "Синий"
@@ -17740,7 +17810,7 @@ msgstr "Модель:"
 
 # BUGME: please split --aspotashev
 #: src/frontend/dockwidgets/XYFitCurveDock.cpp:818
-#: src/frontend/GuiTools.cpp:742
+#: src/frontend/GuiTools.cpp:741
 #, kde-format
 msgid "Description:"
 msgstr "Описание:"
@@ -18552,266 +18622,266 @@ msgid "Properties: Script"
 msgstr "Свойства: Сценарий"
 
 # BUGME: please split --aspotashev
-#: src/frontend/GuiTools.cpp:82 src/frontend/GuiTools.cpp:126
-#: src/frontend/GuiTools.cpp:155 src/frontend/GuiTools.cpp:217
+#: src/frontend/GuiTools.cpp:98 src/frontend/GuiTools.cpp:143
+#: src/frontend/GuiTools.cpp:167 src/frontend/GuiTools.cpp:223
 #, kde-format
 msgid "No Line"
 msgstr "Без линий"
 
-#: src/frontend/GuiTools.cpp:82 src/frontend/GuiTools.cpp:127
-#: src/frontend/GuiTools.cpp:156 src/frontend/GuiTools.cpp:217
+#: src/frontend/GuiTools.cpp:98 src/frontend/GuiTools.cpp:143
+#: src/frontend/GuiTools.cpp:167 src/frontend/GuiTools.cpp:223
 #, kde-format
 msgid "Solid Line"
 msgstr "Сплошная линия"
 
-#: src/frontend/GuiTools.cpp:82 src/frontend/GuiTools.cpp:128
-#: src/frontend/GuiTools.cpp:157 src/frontend/GuiTools.cpp:217
+#: src/frontend/GuiTools.cpp:98 src/frontend/GuiTools.cpp:143
+#: src/frontend/GuiTools.cpp:167 src/frontend/GuiTools.cpp:223
 #, kde-format
 msgid "Dash Line"
 msgstr "Штриховая линия"
 
 # BUGME: please split --aspotashev
-#: src/frontend/GuiTools.cpp:82 src/frontend/GuiTools.cpp:129
-#: src/frontend/GuiTools.cpp:158 src/frontend/GuiTools.cpp:217
+#: src/frontend/GuiTools.cpp:98 src/frontend/GuiTools.cpp:143
+#: src/frontend/GuiTools.cpp:167 src/frontend/GuiTools.cpp:223
 #, kde-format
 msgid "Dot Line"
 msgstr "Точечная линия"
 
-#: src/frontend/GuiTools.cpp:82 src/frontend/GuiTools.cpp:130
-#: src/frontend/GuiTools.cpp:159 src/frontend/GuiTools.cpp:217
+#: src/frontend/GuiTools.cpp:98 src/frontend/GuiTools.cpp:143
+#: src/frontend/GuiTools.cpp:167 src/frontend/GuiTools.cpp:223
 #, kde-format
 msgid "Dash-dot Line"
 msgstr "Штрихпунктирная линия"
 
-#: src/frontend/GuiTools.cpp:82 src/frontend/GuiTools.cpp:131
-#: src/frontend/GuiTools.cpp:160 src/frontend/GuiTools.cpp:217
+#: src/frontend/GuiTools.cpp:98 src/frontend/GuiTools.cpp:143
+#: src/frontend/GuiTools.cpp:167 src/frontend/GuiTools.cpp:223
 #, kde-format
 msgid "Dash-dot-dot Line"
 msgstr "Штрихпунктирная линия с двумя точками"
 
 # BUGME: please split --aspotashev
-#: src/frontend/GuiTools.cpp:132 src/frontend/GuiTools.cpp:161
+#: src/frontend/GuiTools.cpp:143 src/frontend/GuiTools.cpp:167
 #, kde-format
 msgid "Round Dot Line"
 msgstr "Линия из круглых точек"
 
-#: src/frontend/GuiTools.cpp:272
+#: src/frontend/GuiTools.cpp:278
 #, kde-format
 msgid "Uniform"
 msgstr "Равномерный"
 
-#: src/frontend/GuiTools.cpp:273
+#: src/frontend/GuiTools.cpp:279
 #, kde-format
 msgid "Extremely Dense"
 msgstr "Чрезвычайно плотный"
 
-#: src/frontend/GuiTools.cpp:274
+#: src/frontend/GuiTools.cpp:280
 #, kde-format
 msgid "Very Dense"
 msgstr "Очень плотный"
 
-#: src/frontend/GuiTools.cpp:275
+#: src/frontend/GuiTools.cpp:281
 #, kde-format
 msgid "Somewhat Dense"
 msgstr "Плотный"
 
-#: src/frontend/GuiTools.cpp:276
+#: src/frontend/GuiTools.cpp:282
 #, kde-format
 msgid "Half Dense"
 msgstr "Наполовину плотный"
 
-#: src/frontend/GuiTools.cpp:277
+#: src/frontend/GuiTools.cpp:283
 #, kde-format
 msgid "Somewhat Sparse"
 msgstr "Разреженный"
 
-#: src/frontend/GuiTools.cpp:278
+#: src/frontend/GuiTools.cpp:284
 #, kde-format
 msgid "Very Sparse"
 msgstr "Очень разреженный"
 
-#: src/frontend/GuiTools.cpp:279
+#: src/frontend/GuiTools.cpp:285
 #, kde-format
 msgid "Extremely Sparse"
 msgstr "Чрезвычайно разреженный"
 
-#: src/frontend/GuiTools.cpp:280
+#: src/frontend/GuiTools.cpp:286
 #, kde-format
 msgid "Horiz. Lines"
 msgstr "Горизонтальные линии"
 
-#: src/frontend/GuiTools.cpp:281
+#: src/frontend/GuiTools.cpp:287
 #, kde-format
 msgid "Vert. Lines"
 msgstr "Вертикальные линии"
 
-#: src/frontend/GuiTools.cpp:282
+#: src/frontend/GuiTools.cpp:288
 #, kde-format
 msgid "Crossing Lines"
 msgstr "Пересекающиеся линии"
 
 # Про главную и побочную диагональ: см. "Квадратная матрица" в Википедии. --aspotashev
-#: src/frontend/GuiTools.cpp:283
+#: src/frontend/GuiTools.cpp:289
 #, kde-format
 msgid "Backward Diag. Lines"
 msgstr "Диагональные линии направо вверх"
 
 # Про главную и побочную диагональ: см. "Квадратная матрица" в Википедии. --aspotashev
-#: src/frontend/GuiTools.cpp:284
+#: src/frontend/GuiTools.cpp:290
 #, kde-format
 msgid "Forward Diag. Lines"
 msgstr "Диагональные линии направо вниз"
 
-#: src/frontend/GuiTools.cpp:285
+#: src/frontend/GuiTools.cpp:291
 #, kde-format
 msgid "Crossing Diag. Lines"
 msgstr "Пересечение диагональных линий"
 
-#: src/frontend/GuiTools.cpp:308
+#: src/frontend/GuiTools.cpp:314
 #, kde-format
 msgid "White"
 msgstr "Белый"
 
-#: src/frontend/GuiTools.cpp:308
+#: src/frontend/GuiTools.cpp:314
 #, kde-format
 msgid "Black"
 msgstr "Чёрный"
 
-#: src/frontend/GuiTools.cpp:308
+#: src/frontend/GuiTools.cpp:314
 #, kde-format
 msgid "Dark Red"
 msgstr "Тёмно-красный"
 
-#: src/frontend/GuiTools.cpp:308
+#: src/frontend/GuiTools.cpp:314
 #, kde-format
 msgid "Light Red"
 msgstr "Светло-красный"
 
-#: src/frontend/GuiTools.cpp:308
+#: src/frontend/GuiTools.cpp:314
 #, kde-format
 msgid "Dark Green"
 msgstr "Тёмно-зелёный"
 
-#: src/frontend/GuiTools.cpp:309
+#: src/frontend/GuiTools.cpp:315
 #, kde-format
 msgid "Light Green"
 msgstr "Светло-зелёный"
 
-#: src/frontend/GuiTools.cpp:309
+#: src/frontend/GuiTools.cpp:315
 #, kde-format
 msgid "Dark Blue"
 msgstr "Тёмно-синий"
 
-#: src/frontend/GuiTools.cpp:309
+#: src/frontend/GuiTools.cpp:315
 #, kde-format
 msgid "Light Blue"
 msgstr "Светло-синий"
 
-#: src/frontend/GuiTools.cpp:309
+#: src/frontend/GuiTools.cpp:315
 #, kde-format
 msgid "Dark Yellow"
 msgstr "Тёмно-жёлтый"
 
-#: src/frontend/GuiTools.cpp:309
+#: src/frontend/GuiTools.cpp:315
 #, kde-format
 msgid "Yellow"
 msgstr "Жёлтый"
 
-#: src/frontend/GuiTools.cpp:309
+#: src/frontend/GuiTools.cpp:315
 #, kde-format
 msgid "Light Yellow"
 msgstr "Светло-жёлтый"
 
-#: src/frontend/GuiTools.cpp:310
+#: src/frontend/GuiTools.cpp:316
 #, kde-format
 msgid "Dark Cyan"
 msgstr "Тёмно-бирюзовый"
 
-#: src/frontend/GuiTools.cpp:310
+#: src/frontend/GuiTools.cpp:316
 #, kde-format
 msgid "Cyan"
 msgstr "Бирюзовый"
 
-#: src/frontend/GuiTools.cpp:310
+#: src/frontend/GuiTools.cpp:316
 #, kde-format
 msgid "Light Cyan"
 msgstr "Светло-бирюзовый"
 
-#: src/frontend/GuiTools.cpp:310
+#: src/frontend/GuiTools.cpp:316
 #, kde-format
 msgid "Dark Magenta"
 msgstr "Тёмно-пурпурный"
 
-#: src/frontend/GuiTools.cpp:310
+#: src/frontend/GuiTools.cpp:316
 #, kde-format
 msgid "Magenta"
 msgstr "Пурпурный"
 
-#: src/frontend/GuiTools.cpp:310
+#: src/frontend/GuiTools.cpp:316
 #, kde-format
 msgid "Light Magenta"
 msgstr "Светло-пурпурный"
 
-#: src/frontend/GuiTools.cpp:310
+#: src/frontend/GuiTools.cpp:316
 #, kde-format
 msgid "Dark Orange"
 msgstr "Тёмно-оранжевый"
 
-#: src/frontend/GuiTools.cpp:311
+#: src/frontend/GuiTools.cpp:317
 #, kde-format
 msgid "Orange"
 msgstr "Оранжевый"
 
-#: src/frontend/GuiTools.cpp:311
+#: src/frontend/GuiTools.cpp:317
 #, kde-format
 msgid "Light Orange"
 msgstr "Светло-оранжевый"
 
-#: src/frontend/GuiTools.cpp:311
+#: src/frontend/GuiTools.cpp:317
 #, kde-format
 msgid "Dark Grey"
 msgstr "Тёмно-серый"
 
-#: src/frontend/GuiTools.cpp:311
+#: src/frontend/GuiTools.cpp:317
 #, kde-format
 msgid "Grey"
 msgstr "Серый"
 
-#: src/frontend/GuiTools.cpp:311
+#: src/frontend/GuiTools.cpp:317
 #, kde-format
 msgid "Light Grey"
 msgstr "Светло-серый"
 
-#: src/frontend/GuiTools.cpp:431
+#: src/frontend/GuiTools.cpp:437
 #, kde-format
 msgctxt "@title:window"
 msgid "Open Image File"
 msgstr "Открытие файла изображения"
 
-#: src/frontend/GuiTools.cpp:431
+#: src/frontend/GuiTools.cpp:437
 #, kde-format
 msgid "Images (%1)"
 msgstr "Изображения (%1)"
 
 # BUGME: please add context --aspotashev
-#: src/frontend/GuiTools.cpp:624
+#: src/frontend/GuiTools.cpp:623
 #, kde-format
 msgid "Select file to load function definition"
 msgstr "Выбрать файл для загрузки определения функции"
 
-#: src/frontend/GuiTools.cpp:641 src/frontend/GuiTools.cpp:731
+#: src/frontend/GuiTools.cpp:640 src/frontend/GuiTools.cpp:730
 #, kde-format
 msgid "LabPlot Function Definition"
 msgstr "Определение функции LabPlot"
 
-#: src/frontend/GuiTools.cpp:715
+#: src/frontend/GuiTools.cpp:714
 #, kde-format
 msgid "Select file to save function definition"
 msgstr "Выберите файл для сохранения определения функции"
 
 #. i18n: ectx: property (text), widget (QLabel, lComment)
 #. i18n: ectx: property (text), widget (QLabel, label_9)
-#: src/frontend/GuiTools.cpp:743 src/frontend/ui/datapickercurvewidget.ui:49
+#: src/frontend/GuiTools.cpp:742 src/frontend/ui/datapickercurvewidget.ui:49
 #: src/frontend/ui/datapickerimagewidget.ui:689
 #: src/frontend/ui/dockwidgets/aspectdock.ui:40
 #: src/frontend/ui/dockwidgets/axisdock.ui:253
@@ -29710,52 +29780,52 @@ msgstr ""
 "Не удалось открыть файл с коллекциями карт цветов %1. Проверьте правильность "
 "установки."
 
-#: src/tools/TeXRenderer.cpp:65
+#: src/tools/TeXRenderer.cpp:66
 #, kde-format
 msgid "Couldn't find preview.sty."
 msgstr "Не удалось найти preview.sty."
 
-#: src/tools/TeXRenderer.cpp:82
+#: src/tools/TeXRenderer.cpp:83
 #, kde-format
 msgid "Couldn't open the file"
 msgstr "Не удалось открыть файл"
 
-#: src/tools/TeXRenderer.cpp:165
+#: src/tools/TeXRenderer.cpp:166
 #, kde-format
 msgid "%1 not found"
 msgstr "Не удалось найти %1"
 
-#: src/tools/TeXRenderer.cpp:201
+#: src/tools/TeXRenderer.cpp:202
 #, kde-format
 msgid "Timeout: Unable to generate latex file"
 msgstr "Время ожидания истекло: Не удалось сгенерировать файл latex"
 
-#: src/tools/TeXRenderer.cpp:204
+#: src/tools/TeXRenderer.cpp:205
 #, kde-format
 msgid "process failed, exit code ="
 msgstr "сбой процесса, код выхода ="
 
-#: src/tools/TeXRenderer.cpp:266
+#: src/tools/TeXRenderer.cpp:267
 #, kde-format
 msgid "dvips not found"
 msgstr "не удалось найти dvips"
 
-#: src/tools/TeXRenderer.cpp:273
+#: src/tools/TeXRenderer.cpp:274
 #, kde-format
 msgid "dvips process failed, exit code ="
 msgstr "сбой процесса dvips, код выхода ="
 
-#: src/tools/TeXRenderer.cpp:295
+#: src/tools/TeXRenderer.cpp:296
 #, kde-format
 msgid "convert not found"
 msgstr "Не удалось найти convert"
 
-#: src/tools/TeXRenderer.cpp:303
+#: src/tools/TeXRenderer.cpp:304
 #, kde-format
 msgid "convert process failed, exit code ="
 msgstr "сбой процесса convert, код выхода ="
 
-#: src/tools/TeXRenderer.cpp:325
+#: src/tools/TeXRenderer.cpp:326
 #, kde-format
 msgid "Unable to open file:"
 msgstr "Не удалось открыть файл:"
@@ -30082,10 +30152,6 @@ msgstr "Не удалось открыть файл:"
 #, fuzzy
 #~ msgid "Unable to determine the separator"
 #~ msgstr "Не удалось прочитать файл"
-
-#, fuzzy
-#~ msgid "Invalid number of data columns"
-#~ msgstr "Недопустимое числовое значение."
 
 #, fuzzy
 #~ msgid "Invalid number of column names"

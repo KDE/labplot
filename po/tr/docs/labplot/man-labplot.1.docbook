@@ -1,0 +1,189 @@
+<?xml version="1.0" ?>
+<!DOCTYPE refentry PUBLIC "-//KDE//DTD DocBook XML V4.5-Based Variant V1.1//EN" "dtd/kdedbx45.dtd" [
+<!ENTITY % Turkish "INCLUDE">
+]>
+
+<!--  Please keep this man page content in sync with Command Line Options sections of Okular handbook -->
+<refentry lang="&language;">
+<refentryinfo>
+<title
+>LabPlot Kullanıcı Kılavuzu</title>
+<author
+><firstname
+>Helen</firstname
+><surname
+>Faulkner</surname
+> <contrib
+>LabPlot kılavuz sayfası.</contrib
+> <email
+>helen_ml_faulkner@yahoo.co.uk</email
+></author>
+<date
+>2018‒09‒28</date>
+<releaseinfo
+>LabPlot 2.6</releaseinfo>
+<productname
+>LabPlot</productname>
+</refentryinfo>
+
+<refmeta>
+<refentrytitle
+><command
+>labplot</command
+></refentrytitle>
+<manvolnum
+>1</manvolnum>
+</refmeta>
+
+<refnamediv>
+<refname
+>labplot</refname>
+<refpurpose
+>bilimsel verilerin etkileşimli olarak grafiğini çizmek ve çözümlemek için bir KDE uygulaması.</refpurpose>
+</refnamediv>
+<!-- body begins here -->
+<refsynopsisdiv id='synopsis'>
+<cmdsynopsis
+><command
+>labplot</command
+> <arg choice="opt"
+><replaceable
+>LabPlot seçenekleri</replaceable
+></arg
+> <arg choice="opt"
+><replaceable
+>dosya</replaceable
+></arg
+> </cmdsynopsis>
+</refsynopsisdiv>
+
+
+<refsect1 id="description"
+><title
+>Açıklama</title>
+<para
+>LabPlot, bir veri çizimi ve çözümleme aracıdır. </para>
+<para
+>Özellikleri arasında 2B ve 3B veri ve işlev çizimi, çizimleri kolayca düzenleme, veri ve işlev çözümleme, MDI kullanan farklı çalışma sayfaları ve LabPlot proje dosyaları desteği bulunur. </para>
+<para
+>LabPlot’un <command
+>labplot</command
+> komutuyla çağrıldığını unutmayın. </para>
+
+</refsect1>
+
+<refsect1 id="options"
+><title
+>LabPlot seçenekleri</title>
+<para
+>Genel seçeneklerin tam bir özeti için <userinput
+><command
+>labplot</command
+> <parameter
+>--help</parameter
+></userinput
+> komutunu çalıştırın. </para>
+
+<variablelist>
+<varlistentry>
+<term
+><option
+>--no-splash</option
+></term>
+<listitem>
+<para
+>Açılış ekranını gösterme.</para>
+</listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><option
+>--presenter</option
+></term>
+<listitem>
+<para
+>Sunucu kipinde başlat.</para>
+</listitem>
+</varlistentry>
+</variablelist>
+</refsect1>
+
+<refsect1 id="arguments"
+><title
+>Argümanlar</title>
+<variablelist>
+  <varlistentry>
+    <term
+><option
+>dosya</option
+></term>
+  <listitem>
+    <para
+>Açılacak projenin konumu; genellikle <literal role="extension"
+>.lml</literal
+> ile biter.</para>
+    <para
+>Proje dosyası sıkıştırılmış da olabilir; bu durumda dosya adı <literal role="extension"
+>.lml.gz</literal
+>, <literal role="extension"
+>.lml.bz2</literal
+> veya <literal role="extension"
+>.lml.xz</literal
+> ile biter.</para>
+  </listitem>
+  </varlistentry>
+</variablelist>
+</refsect1>
+
+<refsect1>
+<title
+>Ayrıca Bakınız</title>
+<simplelist>
+<member
+>Tam kullanıcı belgelendirmesi KDE Yardım Merkezi aracılığıyla kullanılabilir. Ayrıca <ulink url="help:/labplot"
+>help:/labplot</ulink
+> URL’sini de girebilirsiniz (bu <acronym
+>URL</acronym
+> adresini &dolphin; içine girin veya <userinput
+><command
+>khelpcenter</command
+> <parameter
+>help:/labplot</parameter
+></userinput
+> komutunu çalıştırın).</member>
+<member
+>kf5options(7)</member>
+<member
+>qt5options(7)</member>
+<member
+><ulink url="https://labplot.kde.org/"
+>https://labplot.kde.org/</ulink
+> adresinde ek bilgiler de bulabilirsiniz</member>
+</simplelist>
+</refsect1>
+
+<refsect1 id="authors"
+><title
+>Yazarlar</title>
+<para
+>LabPlot’u yazanlar: </para>
+<simplelist>
+    <member
+>Stefan Gerlach &lt;stefan.gerlach@uni.kn&gt;,</member>
+    <member
+>Alexander Semke &lt;alexander.semke@web.de&gt;,</member>
+    <member
+>F&aacute;bi&aacute;n Krist&oacute;f-Szabolcs &lt;f-kristof@hotmail.com&gt;</member>
+    <member
+>ve diğer birkaç yazar.</member>
+</simplelist>
+<para
+>Bu kılavuz sayfası, Helen Faulkner &lt;helen_ml_faulkner@yahoo.co.uk&gt; tarafından Debian GNU/Linux sistemi için hazırlanmıştır (ancak başkaları tarafından da kullanılabilir). </para>
+<para
+>Lisans: GNU Genel Kamu Lisansı Sürüm 2 &lt;<ulink url="http://www.gnu.org/licenses/gpl-2.0.html"
+>http://www.gnu.org/licenses/gpl-2.0.html</ulink
+>&gt; </para>
+</refsect1>
+</refentry>
+

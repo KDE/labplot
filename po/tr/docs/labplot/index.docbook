@@ -1,0 +1,7121 @@
+<?xml version="1.0" ?>
+<!DOCTYPE book PUBLIC "-//KDE//DTD DocBook XML V4.5-Based Variant V1.1//EN" "dtd/kdedbx45.dtd" [
+  <!ENTITY latex "L<superscript
+>A</superscript
+>T<subscript
+>E</subscript
+>X">
+  <!ENTITY tex "T<subscript
+>E</subscript
+>X">
+  <!ENTITY LabPlot "<application
+>LabPlot</application
+>">
+  <!ENTITY % addindex "IGNORE">
+  <!ENTITY % Turkish "INCLUDE">
+]>
+
+<book lang="&language;">
+<bookinfo>
+<title
+>&LabPlot; El Kitabı</title>
+
+<authorgroup>
+	<author
+><firstname
+>Stefan</firstname
+> <surname
+>Gerlach</surname
+> <affiliation
+> <address
+><email
+>stefan.gerlach@uni-konstanz.de</email
+></address>
+		</affiliation>
+	</author>
+	<author
+><firstname
+>Alexander</firstname
+> <surname
+>Semke</surname
+> <affiliation
+> <address
+><email
+>Alexander.Semke@web.de</email
+></address>
+		</affiliation>
+	</author>
+	<author
+><firstname
+>Yuri</firstname
+> <surname
+>Çornoivan</surname
+> <affiliation
+> <address
+><email
+>yurchor@ukr.net</email
+></address>
+		</affiliation>
+	</author>
+	<author
+><firstname
+>Garvit</firstname
+> <surname
+>Khatri</surname
+> <affiliation
+> <address
+><email
+>garvitdelhi@gmail.com</email
+></address>
+		</affiliation>
+	</author>
+<othercredit role="translator"
+><firstname
+>Emir</firstname
+><surname
+>SARI</surname
+><affiliation
+><address
+><email
+>emir_sari@icloud.com</email
+></address
+></affiliation
+><contrib
+>Çeviri</contrib
+></othercredit
+> 
+</authorgroup>
+
+<copyright>
+  <year
+>2007-2016</year>
+	<holder
+>Stefan Gerlach</holder>
+</copyright>
+<copyright>
+  <year
+>2008-2015</year>
+	<holder
+>Alexander Semke</holder>
+</copyright>
+<copyright>
+  <year
+>2014</year>
+	<holder
+>Yuri Çornoivan</holder>
+</copyright>
+
+<legalnotice
+>&FDLNotice;</legalnotice>
+<date
+>2016‒12‒24</date>
+<releaseinfo
+>3.3.1</releaseinfo>
+
+<abstract>
+	<para
+>&LabPlot;, iki boyutlu işlev çizimi ve veri çözümleme için bir programdır. </para>
+</abstract>
+
+<keywordset>
+	<keyword
+>KDE</keyword>
+	<keyword
+>LabPlot</keyword>
+	<keyword
+>çizim</keyword>
+</keywordset>
+
+</bookinfo>
+
+
+<chapter id="introduction">
+<title
+>Giriş</title>
+<para
+>&LabPlot;, bilimsel verilerin etkileşimli grafiğini çizmek ve çözümlemek için bir &kde; uygulamasıdır. &LabPlot;, çizimleri oluşturmanın, yönetmenin ve düzenlemenin kolay bir yolunu sağlar. </para>
+
+<para
+>Özellikler: <itemizedlist>
+<listitem
+><para
+>Verilerin proje tabanlı yönetimi</para
+></listitem>
+<listitem
+><para
+>Oluşturulan nesneleri farklı klasörlerde ve alt klasörlerde yönetmek ve düzenlemek için proje tarayıcısı</para
+></listitem>
+<listitem
+><para
+>Verileri elle girmek veya tekdüze olan ve olmayan rastgele sayılar üretmek için temel işlevleri olan hesap tablosu</para
+></listitem>
+<listitem
+><para
+>Daha çok düzenlemek ve görselleştirmek üzere dış ASCII verilerini projeye aktarma</para
+></listitem>
+<listitem
+><para
+>Hesap tablosunu bir ASCII dosyasına aktarma</para
+></listitem>
+<listitem
+><para
+>Çizimler, etiketler &etc; için ana üst nesne olan çalışma sayfası; farklı yerleşimleri ve yakınlaştırma işlevlerini destekler</para
+></listitem>
+<listitem
+><para
+>Çalışma sayfasını farklı biçimlerde (PDF, EPS, PNG ve SVG) dışa aktarma</para
+></listitem>
+<listitem
+><para
+>Çalışma sayfasının ve nesnelerinin özellikleri için çok çeşitli düzenleme yetenekleri</para
+></listitem>
+<listitem
+><para
+>İçe aktarılan veya elle oluşturulan veri kümelerinden ya da matematiksel denklemle oluşturulan kartezyen çizimler</para
+></listitem>
+<listitem
+><para
+>Matematiksel formüllerin tanımlanması; söz dizimi vurgulama ve tamamlamanın yanı sıra konularına göre gruplandırılmış matematiksel ve fiziksel sabitler ile işlevler listesiyle desteklenir</para
+></listitem>
+<listitem
+><para
+>Çizilen verilerin incelenmesi, birçok yakınlaştırma ve dolaşım özelliğiyle desteklenir</para
+></listitem>
+<listitem
+><para
+>Veri azaltma, türev alma, integral alma, aradeğerleme, yumuşatma, (doğrusal olmayan) eğri uydurma, Fourier süzgeci ve Fourier dönüşümü için çeşitli çözümleme işlevleri ve yöntemleri</para
+></listitem>
+<listitem
+><para
+>Verilere doğrusal ve doğrusal olmayan eğri uydurma; birkaç uydurma modeli ön tanımlıdır ve istenen sayıda parametresi olan özel modeller sağlanabilir</para
+></listitem>
+<listitem
+><para
+>Maxima, Python, KAlgebra, Sage gibi birçok CAS arka ucunu destekler</para
+></listitem>
+<listitem
+><para
+>İfadeleri değerlendirmek için hoş bir çalışma sayfası görünümü</para
+></listitem>
+<listitem
+><para
+>Farklı arka uçlar eklemek için eklenti tabanlı kolay yapı</para
+></listitem>
+<listitem
+><para
+>Yaygın görevler (bir işlevin integralini almak veya bir matris girmek gibi) için eklenti tabanlı yardımcı iletişim kutuları</para
+></listitem>
+<listitem
+><para
+>Çizimler ve eğriler içeren içe aktarılmış görsellerden elle veya (yarı) otomatik veri çıkarmak için veri seçicisi.</para
+></listitem>
+</itemizedlist>
+</para>
+
+<para
+>&LabPlot;, kde.org’daki ana sayfasında bulunabilir: <ulink url="https://labplot.kde.org/"
+>https://labplot.kde.org/</ulink
+>. </para>
+
+</chapter>
+
+
+<chapter id="using-LabPlot">
+<title
+>&LabPlot; Kullanımı</title>
+<sect1 id="interface-overview">
+  <title
+>Arayüze Genel Bakış</title>
+  <para
+>&LabPlot;, MDI (Çoklu Belge Arayüzü) anlayışını izler: Oluşturulan tüm uygulama nesneleri, uygulama penceresinin <link linkend="main-area"
+>Ana Alanı</link
+>’na alt pencereler olarak yerleştirilir. <link linkend="project-explorer"
+>Proje Tarayıcısı</link
+>, bu nesneleri ağaç benzeri bir yapıda oluşturma ve düzenleme aracıdır. <link linkend="properties-explorer"
+>Özellikler Tarayıcısı</link
+>, seçili nesnelerin özelliklerini değiştirmek için kullanılır. Birçok işleve ana menüden, nesneye özgü araç çubuklarından ve bağlam menülerinden erişilebilir. Ek bilgiler ve uygulama bildirimleri durum çubuğunda gösterilir. </para>
+
+  <screenshot>
+    <screeninfo
+>Varsayılan &LabPlot; penceresi</screeninfo>
+    <mediaobjectco>
+      <imageobjectco>
+	<areaspec units="other" otherunits="imagemap">
+	  <!--these ids are used only internally by DocBook so we keep them short-->
+	  <area id="im-win1a1" linkends="project-explorer" coords="28,69,234,724"/>
+	  <area id="im-win1a2" linkends="worksheet" coords="456,382,804,688"/>
+	  <area id="im-win1a3" linkends="spreadsheet" coords="249,78,553,390"/>
+	  <area id="im-win1a4" linkends="toolbar" coords="1,46,640,68"/>
+	  <area id="im-win1a5" linkends="commands" coords="1,19,432,45"/>
+<!-- 	  <area id="im-win1a6" linkends="statusbar" coords="38,742,1294,777"/> -->
+	  <area id="im-win1a7" linkends="properties-explorer" coords="834,69,1279,724"/>
+	</areaspec>
+	<imageobject>
+	  <imagedata fileref="labplot.png" format="PNG"/>
+	</imageobject>
+      </imageobjectco>
+    </mediaobjectco>
+  </screenshot>
+<!--  <para>
+    The default &LabPlot; window has the <link linkend="project-explorer"
+>Project Explorer</link
+> pane on the left, the <link linkend="properties-explorer"
+>Properties</link
+> pane on the right, <link linkend="spreadsheet"
+>spreadsheet</link
+>/<link linkend="worksheet"
+>worksheet</link
+> area in the center, the <link linkend="toolbar"
+>main toolbar</link
+> on the top and the status bar on the bottom.
+  </para
+>-->
+</sect1>
+
+<sect1 id="project-explorer">
+<title
+>Proje Tarayıcısı</title>
+<para
+>Proje Tarayıcısı, &LabPlot; uygulamasının nesnelerini yönetmeyi amaçlayan ana bölümüdür. Nesneler, farklı nesneler arasındaki üst-alt ilişkilerini temsil eden ağaç benzeri bir yapıda düzenlenir. Klasörler ve alt klasörler, farklı nesneler için ek gruplandırma sağlayabilir. </para>
+<para
+>Proje tarayıcısı yerleştirilebilir bir penceredir ve istenen bir yere konulabilir. Kullanıcı, bağlam menüsünde (ağaç görünümündeki veya başlığındaki boş bir yere &RMB; tıklaması) ilgilendiği sütunları seçerek veya seçimlerini kaldırarak hangi sütunların gösterileceğini belirleyebilir. Ayrıca <guilabel
+>Ara/Süz</guilabel
+> metin alanına bir süzgeç yazılarak gösterilen nesnelerin listesi azaltılabilir. </para>
+<screenshot
+><mediaobject
+><imageobject>
+      <imagedata fileref="project-explorer.png" format="PNG"/>
+</imageobject
+></mediaobject
+></screenshot>
+</sect1>
+
+<sect1 id="main-area">
+<title
+>Ana Alan</title>
+<para
+>Görünümü olan oluşturulmuş nesneler (çalışma sayfası, hesap tablosu &etc; gibi) uygulamanın ana alanına yerleştirilir. Kullanıcı arayüzünün geçerli ayarına bağlı olarak pencereler, bağımsız ve serbestçe taşınabilen alt pencereler (“Alt pencere görünümü” arayüzü) veya sekmeli bir görünümde sekmeler (“Sekmeli görünüm” arayüzü) olarak yerleştirilir. </para>
+<para>
+<screenshot
+><mediaobject
+><imageobject>
+      <imagedata fileref="sub_window_tabbed_view_interfaces.png" format="PNG"/>
+</imageobject
+></mediaobject
+></screenshot>
+</para>
+
+<para
+>Alt pencereler kullanıldığında yalnızca o anda seçili klasöre ait nesnelerin tüm pencereleri gösterilir. Alternatif olarak pencerelerin görünürlüğü, seçili klasöre ve alt klasörlerine veya projedeki tüm pencerelere genişletilebilir. Bu davranış, proje tarayıcısının bağlam menüsünden erişilebilen “Pencere görünürlük ilkesi” parametresiyle denetlenir. </para>
+</sect1>
+
+<sect1 id="properties-explorer">
+<title
+>Özellikler Tarayıcısı</title>
+<para
+>Özellikler tarayıcısı, kullanıcının proje tarayıcısında seçili nesneyi değiştirmesini sağlar. Çok çeşitli nesne özellikleri, geri alınabilecek/yinelenebilecek biçimde düzenlenebilir. Aynı anda birden çok nesneyi düzenlemek de olanaklıdır. </para>
+<para
+>Özellikler tarayıcısı yerleştirilebilir bir penceredir ve istenen bir yere konulabilir. </para>
+</sect1>
+
+<sect1 id="spreadsheet">
+<title
+>Hesap Tablosu</title>
+<para
+>Hesap tablosu, verilerle çalışırken &LabPlot; uygulamasının ana bölümüdür ve sütunlardan oluşur. Sütun, &LabPlot; içinde çizim ve veri çözümleme için kullanılan temel veri kümesidir. Hesap tablosunun her sütunu; adı ve türüyle (sayısal, metin, ay adları, gün adları ve tarih ve saat) belirtilir. Ayrıca her tür için, sayısal sütunlarda ondalık veya bilimsel biçim &etc; gibi farklı gösterim biçimleri atanabilir. </para>
+<para
+>Hesap tablosunda seçili veri noktalarını maskeleyebilirsiniz (hesap tablosu hücresinin bağlam menüsünden <menuchoice
+><guimenu
+>Seçim</guimenu
+><guimenuitem
+>Seçimi Maskele</guimenuitem
+></menuchoice
+>). Maskelenen veriler çizilmez ve eğri uydurma &etc; gibi veri çözümleme işlevlerinin de dışında tutulur. Alternatif olarak bir erim belirterek bir sütundaki değerleri maskeleyebilir veya çıkarabilirsiniz (sütun bağlam menüsünden <menuchoice
+><guimenu
+>Değerleri Maskele</guimenu
+></menuchoice
+> veya <menuchoice
+><guimenu
+>Değerleri Çıkar</guimenu
+></menuchoice
+>). Hangi değerlerin maskeleneceği veya çıkarılacağı belirtilirken birkaç işleç (“eşittir”, “büyüktür”, “küçüktür” &etc;) kullanılabilir. Bu işlemler, &eg; bu veri kümesine eğri uydurmadan önce veri kümesindeki bazı aykırı değerleri gizlemeye veya kaldırmaya yardımcı olabilir. </para>
+<para
+>Tüm hesap tablosu işlevlerine bağlam menüsünden (&RMB; tıklaması) erişilebilir. Hesap tabloları arasında kesme, kopyalama ve yapıştırma yapabilir; veri üretebilir, normalleştirebilir ve sıralayabilir ve son olarak verilerinizden çizimler oluşturabilirsiniz. </para>
+
+<screenshot
+><mediaobject
+><imageobject>
+      <imagedata fileref="spreadsheet.png" format="PNG"/>
+</imageobject
+></mediaobject
+></screenshot>
+
+<para
+>Yeni veriler, hesap tablosuna elle girilerek veya belirli bir kurala göre üretilerek oluşturulabilir. &LabPlot;, sütunun bağlam menüsünden erişilebilen beş farklı veri üretme yöntemi sağlar: <itemizedlist>
+<listitem>
+<para
+>Satır Numaraları – sütundaki değerler satır numarasına göre ayarlanır; bu, tezce bir dizin oluşturmanın kolay bir yolunu sağlar. </para>
+</listitem>
+
+<listitem>
+<para
+>Sabit Değerler — sütundaki değerler, kullanıcının verdiği sabit bir değere ayarlanır. </para>
+</listitem>
+
+<listitem>
+<para
+>Eş aralıklı değerler (yalnızca sayısal sütunlar için) — en küçük ve en büyük değerler verildiğinde eş aralıklı değerler, o erimdeki toplam değer sayısı veya artış (uzaklık) sabitlenerek üretilebilir. <screenshot
+><mediaobject
+><imageobject>
+      <imagedata fileref="spreadsheet_generate_equidistant_values.png" format="PNG"/>
+</imageobject
+></mediaobject
+></screenshot>
+</para>
+</listitem>
+
+<listitem>
+<para
+>Rastgele değerler (yalnızca sayısal sütunlar için) — değerler, seçilen dağılıma göre rastgele üretilir. Tekdüze dağılmış rastgele sayılar üretmek için “Düz” dağılımını seçin. </para>
+<screenshot
+><mediaobject
+><imageobject>
+      <imagedata fileref="spreadsheet_generate_random_values.png" format="PNG"/>
+</imageobject
+></mediaobject
+></screenshot>
+<para
+>En basit durumlarda tekdüze olmayan bir dağılım, uygun bir dönüşüm uygulanarak bir rastgele sayı üretecinin tekdüze dağılımından analitik olarak hesaplanır. Daha karmaşık dağılımlar, istenen dağılımı ona benzeyen ve analitik olarak bilinen bir dağılımla karşılaştıran kabul-ret yöntemiyle oluşturulur. </para>
+</listitem>
+
+<listitem>
+<para
+>İşlev değerleri (yalnızca sayısal sütunlar için) — değerler, kullanıcının verdiği matematiksel bir işleve göre üretilir; işlev argümanlarını içeren bir sütun (veri kümesi) sağlanmalıdır. Çok değişkenli bir işlev tanımlamak ve değişkenlerin her biri için bir veri kümesi (hesap tablosundaki bir sütun) sağlamak olanaklıdır. İlgili iletişim kutusu, istenen sayıda değişken oluşturulmasını destekler. <screenshot
+><mediaobject
+><imageobject>
+      <imagedata fileref="spreadsheet_generate_multivariant_function_values.png" format="PNG"/>
+</imageobject
+></mediaobject
+></screenshot>
+</para>
+</listitem>
+
+</itemizedlist>
+
+</para>
+
+
+<para
+>Hâlihazırda var olan veriler, <link linkend="importdialog"
+>“Veri İçe Aktar” iletişim kutusu</link
+> aracılığıyla dış dosyalardan bir hesap tablosuna aktarılabilir. İçe aktarılan veriler proje dosyasında depolanır. İçe aktarmadan sonra verilerde, ister hesap tablosunda ister dış dosyada yapılan değişiklikler artık eşzamanlanmaz. </para>
+
+<para
+>Hesap tablosundaki veriler bir dış dosyaya aktarılabilir (bkz. <link linkend="exportdialog"
+>Dışa Aktarma İletişim Kutusu</link
+>). </para>
+</sect1>
+
+<sect1 id="matrix">
+<title
+>Matris</title>
+<para
+>Matris, matris benzeri veriler için başka bir kapsayıcıdır. Bu kapsayıcı bir tablo gibi veya alternatif olarak iki boyutlu, gri tonlamalı bir görsel olarak sunulur. Böyle bir tablonun/matrisin ögeleri Z değerleri, Z=Z(X,Y), olarak düşünülebilir; X ve Y değerleri sırasıyla satır ve sütun numaralarıdır. Satır ve sütun numaralarından mantıksal koordinatlara geçiş, kullanıcının her iki gösterim için açıkça tanımladığı bir eşleme aracılığıyla yapılır. <screenshot
+><mediaobject
+><imageobject>
+      <imagedata fileref="matrix.png" format="PNG"/>
+</imageobject
+></mediaobject
+></screenshot>
+</para>
+
+<para
+>Matris verileri elle veya bir dış dosyadan içe aktarılarak girilebilir. Hesap tablosundaki bir sütun için veri üretmeye benzer biçimde, matris de sabit değerlerle veya bir formülle doldurulabilir. Aşağıdaki ekran görüntüsü, bir matrisin görsel görünümünü, matris ögelerini üretmek için kullanılan formülle birlikte gösterir: <screenshot
+><mediaobject
+><imageobject>
+      <imagedata fileref="matrix_function_values.png" format="PNG"/>
+</imageobject
+></mediaobject
+></screenshot>
+</para>
+
+</sect1>
+
+
+<sect1 id="workbook">
+<title
+>Çalışma Kitabı</title>
+<para
+>Çalışma kitabı, kullanıcının farklı veri kapsayıcılarını (hesap tablosu ve matris) daha iyi düzenlemesine ve gruplandırmasına yardımcı olur. Bu nesne, birden çok hesap tablosu ve/veya matris nesnesi için üst kapsayıcı görevi görür ve onları birden çok sekmesi olan bir görünümde bir araya getirir: <screenshot
+><mediaobject
+><imageobject>
+      <imagedata fileref="workbook.png" format="PNG"/>
+</imageobject
+></mediaobject
+></screenshot>
+</para>
+<para
+>Klasörler sayesinde <link linkend="project-explorer"
+>Proje Tarayıcısı</link
+>’na bir yapı kazandırmak ve birbiriyle ilgili birkaç nesneyi (kökeni benzer metin dosyalarından gelen veriler içeren hesap tabloları, üç farklı matrise aktarılmış bir görselin kırmızı, yeşil ve mavi değerleri &etc;) gruplandırmak zaten olanaklıdır. Çalışma kitabı, kullanıcıya bir ek gruplandırma olanağı daha verir. </para>
+
+</sect1>
+
+
+<sect1 id="worksheet">
+<title
+>Çalışma Sayfası</title>
+<para
+>Çalışma sayfası, <link linkend="spreadsheet"
+>Hesap Tablosu</link
+> ve <link linkend="matrix"
+>Matris</link
+> veri kapsayıcılarının yanında uygulamanın bir diğer merkezî bölümüdür ve farklı türde çalışma sayfası nesnelerini (çizimler, etiketler &etc;) göstermek ve gruplandırmak için bir alan sağlar </para>
+<para
+>Çalışma sayfaları sabit bir boyutta (kullanıcı tanımlı bir boyut veya A4, Letter &etc; gibi ön tanımlı boyutlardan biri) olabilir veya çalışma sayfası penceresi için kullanılabilir alanın tümünü doldurabilir. Çalışma sayfasında birden çok çizim dikey, yatay veya ızgara yerleşimiyle düzenlenebilir. </para>
+<para
+>Çalışma sayfasının boyut, arka plan rengi ve yerleşim ayarları gibi birçok özelliği “Çalışma sayfası özellikleri” bölmesinde değiştirilebilir. </para>
+
+<para>
+<screenshot
+><mediaobject
+><imageobject>
+      <imagedata fileref="worksheet.png" format="PNG"/>
+</imageobject
+></mediaobject
+></screenshot>
+</para>
+
+<para
+>Yeni nesneler oluşturma, geçerli fare kipini değiştirme veya yakınlaştırmayla ilgili farklı çalışma sayfası eylemlerine araç çubuğundan, ana menüden veya <link linkend="project-explorer"
+>proje tarayıcısındaki</link
+> çalışma sayfasının bağlam menüsünden erişilebilir. </para>
+
+<para
+>Çalışma sayfasında gösterilen sonuçlar, <link linkend="exportdialog"
+>dışa aktarma iletişim kutusu</link
+> aracılığıyla farklı biçimlerde dışa aktarılabilir. </para>
+</sect1>
+
+<sect1 id="CASworksheet">
+<title
+>CAS Çalışma Sayfası</title>
+<para
+>CAS çalışma sayfası, <link linkend="worksheet"
+>çalışma sayfasının</link
+> yanında uygulamanın üçüncü merkezî bölümüdür ve sevdiğiniz matematik uygulamalarını şık bir çalışma sayfası arayüzü içinden kullanmanız için bir alan sağlar. </para>
+<para
+>&LabPlot;, onunla kullanmak isteyebileceğiniz arka uçlar için size birkaç seçenek sunar. Yapılacak seçim, neyi başarmak istediğinize bağlıdır. </para>
+<para>
+<screenshot
+><mediaobject
+><imageobject>
+      <imagedata fileref="worksheet.png" format="PNG"/>
+</imageobject
+></mediaobject
+></screenshot>
+</para>
+<para
+>Şu anda aşağıdaki arka uçlar kullanılabilir: <variablelist>
+    <varlistentry>
+      <term
+>Sage:</term>
+      <listitem>
+	<para
+>Sage, GPL ile lisanslanmış özgür ve açık kaynaklı bir matematik yazılımı sistemidir. Var olan birçok açık kaynaklı paketin gücünü, Python tabanlı ortak bir arayüzde birleştirir. Daha çok bilgi için <ulink url="http://sagemath.org"
+>http://sagemath.org</ulink
+> adresine bakın. </para>
+	</listitem>
+    </varlistentry>
+    <varlistentry>
+      <term
+>Maxima:</term>
+      <listitem>
+	<para
+>Maxima; türev alma, integral alma, Taylor serileri, Laplace dönüşümleri, adi diferansiyel denklemler, doğrusal denklem sistemleri, polinomlar, kümeler, listeler, vektörler, matrisler ve tensörler dâhil, sembolik ve sayısal ifadeleri işlemek için bir sistemdir. Maxima; tam kesirler, istenen kesinlikte tam sayılar ve değişken kesinlikli kayan noktalı sayılar kullanarak yüksek kesinlikli sayısal sonuçlar verir. Maxima, iki ve üç boyutta işlev ve veri çizebilir. Daha çok bilgi için <ulink url="http://maxima.sourceforge.net"
+>http://maxima.sourceforge.net</ulink
+> adresine bakın. </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term
+>R:</term>
+      <listitem>
+	<para
+>R, S dili ve ortamına benzer biçimde, istatistiksel hesaplama ve grafikler için bir dil ve ortamdır. Çok çeşitli istatistik (doğrusal ve doğrusal olmayan modelleme, klasik istatistiksel testler, zaman serisi çözümlemesi, sınıflandırma, kümeleme, …) ve grafik teknikleri sağlar ve büyük ölçüde genişletilebilir. S dili, istatistiksel yöntem araştırmalarında çoğu zaman yeğlenen araçtır ve R buna açık kaynaklı bir yol sağlar. Daha çok bilgi için <ulink url="http://www.r-project.org"
+>http://www.r-project.org</ulink
+> adresine bakın. </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term
+>&kalgebra;:</term>
+      <listitem>
+	<para
+>&kalgebra;, &kde; Eğitim projesiyle birlikte gelen MathML tabanlı bir grafik hesap makinesidir. Daha çok bilgi için <ulink url="http://edu.kde.org/kalgebra/"
+>http://edu.kde.org/kalgebra/</ulink
+> adresine bakın. </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term
+>Qalculate!:</term>
+      <listitem>
+  <para
+>Qalculate!, bulunabilecek en ucuz hesap makinesinin olağan bir yazılım kopyası değildir. Qalculate!, modern bilgisayarların üstün arayüzünden, gücünden ve esnekliğinden tam olarak yararlanmayı amaçlar. Qalculate! içinde ilgi odağı ifade girişidir. Matematiksel bir ifadedeki her sayıyı ayrı ayrı girmek yerine tüm ifadeyi doğrudan yazabilir ve sonradan değiştirebilirsiniz. İfadelerin yorumlanması esnektir ve hatalara karşı dayanıklıdır; yine de yanlış bir şey yaparsanız Qalculate! bunu size söyler. Ancak tam olarak çözülemeyen ifadeler hata değildir. Qalculate! yapabildiği kadar sadeleştirir ve bir ifadeyle yanıt verir. Bir ifade, sayıların ve aritmetik işleçlerin yanı sıra değişkenlerin, birimlerin ve işlevlerin herhangi bir birleşimini içerebilir. Daha çok bilgi için <ulink url="http://qalculate.sourceforge.net/"
+>http://qalculate.sourceforge.net/</ulink
+> adresine bakın. </para>
+  </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term
+>Python2:</term>
+      <listitem>
+  <para
+>Python, çok çeşitli uygulama alanlarında kullanılan son derece güçlü, dinamik bir programlama dilidir. Bilimsel programlama için birkaç Python paketi vardır. </para>
+  <para
+>Python, Python Software Foundation lisansıyla (GPL uyumlu) dağıtılır. Daha çok bilgi için <ulink url="http://www.python.org/"
+>resmî web sitesine</ulink
+> bakın. </para>
+  <note>
+    <para
+>Bu arka uç, &cantor; ana menüsüne ek bir <guimenu
+>Paket</guimenu
+> ögesi ekler. Bu menünün tek ögesi <menuchoice
+><guimenu
+>Paket</guimenu
+><guimenuitem
+>Paketi İçe Aktar</guimenuitem
+></menuchoice
+> ögesidir. Bu öge, Python paketlerini çalışma sayfasına aktarmak için kullanılabilir. </para>
+  </note>
+  <warning>
+    <para
+>Bu arka uç yalnızca Python 2’yi destekler. </para>
+  </warning>
+  </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term
+>Scilab:</term>
+      <listitem>
+  <para
+>Scilab, özgür, platformlar arası bir sayısal hesaplama paketi ve sayısal hesaplamaya yönelik üst düzey bir programlama dilidir. </para>
+  <para
+>Scilab, CeCILL lisansıyla (GPL uyumlu) dağıtılır. Daha çok bilgi için <ulink url="http://www.scilab.org/"
+>http://www.scilab.org/</ulink
+> adresine bakın. </para>
+  <warning>
+    <para
+>Bu arka ucu kullanabilmek için sisteminizde Scilab 5.5 veya üzeri bir sürümün kurulu olması gerekir. </para>
+  </warning>
+  </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term
+>Octave:</term>
+      <listitem>
+  <para
+>&GNU; Octave, öncelikle sayısal hesaplamalar için tasarlanmış üst düzey bir dildir. Doğrusal ve doğrusal olmayan problemleri sayısal olarak çözmek ve <ulink url="http://www.mathworks.com/products/matlab/"
+>MATLAB</ulink
+> ile büyük ölçüde uyumlu bir dil kullanarak başka sayısal deneyler yapmak için kullanışlı bir komut satırı arayüzü sağlar. Daha çok bilgi için <ulink url="http://www.gnu.org/software/octave/"
+>http://www.gnu.org/software/octave/</ulink
+> adresine bakın. </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term
+>Lua:</term>
+      <listitem>
+  <para
+>Lua, basit bir yordamsal söz dizimi olan hızlı ve hafif bir betik dilidir. Lua için matematik ve bilime yönelik birkaç kitaplık vardır. </para>
+  <para
+>Daha çok bilgi için <ulink url="http://www.lua.org/"
+>http://www.lua.org/</ulink
+> adresine bakın. </para>
+  <para
+>Bu arka uç <ulink url="http://luajit.org/"
+>luajit 2</ulink
+>’yi destekler. </para>
+      </listitem>
+    </varlistentry>
+  </variablelist>
+</para>
+</sect1>
+
+
+<sect1 id="file_data_source">
+<title
+>Dosya Veri Kaynağı</title>
+<para
+>Dosya veri kaynağı, özünde bir dış dosyadan içe aktarılmış verileri olan bir hesap tablosuna çok benzer. Farkı, içe aktarılan verilerin içe aktarmadan sonra artık &LabPlot; içinde gösterilememesi ve düzenlenememesidir. Bu, &eg; yalnızca bir dış programdaki hesaplamadan gelen (ve sonra bir ASCII dosyasına aktarılan) verileri çizmek istiyorsanız yeterli olabilir. </para>
+<para
+>İçe aktarılan verilerle doldurulacak bir hesap tablosu olmadığından bir dosya veri kaynağına aktarmak, hesap tablosuna aktarmaktan daha hızlıdır; bu, büyük dosyalarla çalışırken avantaj sağlayabilir. </para>
+<para
+>Proje dosyasında dış dosyanın içeriğini değil, yalnızca bağlantısını depolamak olanaklıdır. Proje dosyası &LabPlot; içinde her açıldığında içerik dış dosyadan yeniden okunur. Ayrıca &LabPlot; uygulamasının dosyayı değişikliklere karşı izlemesini sağlamak da olanaklıdır; dış dosya değiştiyse dosya veri kaynağının içeriği güncellenir. </para>
+<para>
+<screenshot
+><mediaobject
+><imageobject>
+      <imagedata fileref="file_data_source.png" format="PNG"/>
+</imageobject
+></mediaobject
+></screenshot>
+</para>
+<para
+>Verilerin içe aktarılmasını belirleyen ek seçenekler, <link linkend="importdialog"
+>İçe Aktarma İletişim Kutusu</link
+>’nda sunulanlarla eş değerdir. </para>
+</sect1>
+
+
+<sect1 id="datapicker">
+<title
+>Veri Seçicisi</title>
+<para
+>Veri seçicisi, görsel dosyalarından kolayca veri çıkarmanızı sağlayan bir araçtır. Çıkarma süreci başlıca şu adımlardan oluşur: <itemizedlist>
+<listitem
+><para
+>Veri noktalarını okumak istediğiniz çizimleri ve eğrileri içeren bir görseli içe aktarın.</para
+></listitem>
+<listitem
+><para
+>Çizim türünü seçin (kartezyen, kutupsal &etc;).</para
+></listitem>
+<listitem
+><para
+>Üç başvuru noktası seçin ve onlar için değerler verin. Bu noktaların yardımıyla mantıksal koordinat sistemi belirlenir.</para
+></listitem>
+<listitem
+><para
+>Yeni bir veri seçicisi eğrisi oluşturun ve hata çubuklarının türünü ayarlayın.</para
+></listitem>
+<listitem
+><para
+>“Eğri Noktalarını Ayarla” fare kipine geçin ve içe aktarılan görselde nokta seçmeye başlayın; seçilen noktaların koordinatları belirlenir ve “Veri” hesap tablosuna eklenir.</para
+></listitem>
+</itemizedlist>
+</para>
+
+<para
+>Birden çok veri seçicisi eğrisi eklemek olanaklıdır. Bu, içe aktarılan görselde sayısallaştırılması gereken birkaç eğri varsa yararlıdır. <link linkend="project-explorer"
+>Proje Tarayıcısı </link
+>’nda seçili olan veri seçicisi eğrisi “etkin” olandır; veri seçicisi görselinde tıklanan noktalar hesaplanır ve onun veri hesap tablosuna eklenir. <screenshot
+><mediaobject
+><imageobject>
+      <imagedata fileref="datapicker_active_curve_data_spreadsheet.png" format="PNG"/>
+</imageobject
+></mediaobject
+></screenshot>
+</para>
+
+<para
+>Hesaplanan değerler, veri seçicisindeki veri hesap tablolarında farklı sütunlarda depolanır. Bu sütunlar tıpkı olağan hesap tablolarındaki diğer sütunlar gibi davranır ve kendi çizimlerinizdeki eğriler için doğrudan kaynak sütun olarak kullanılabilir. </para>
+
+<para
+>Veri seçicisi, veri çıkarma sürecini birkaç yardımcıyla destekler. Noktaları daha kesin yerleştirmek için farklı büyütme düzeyleri olan bir büyüteç kullanılabilir. Ayrıca son seçilen nokta, dolaşım düğmelerinin yardımıyla kaydırılabilir. Bunun yanında, hata çubukları olan veri noktaları okunurken veri seçicisi, hata çubuklarının uç noktalarını gösteren çubukları kendiliğinden oluşturur. Bu çubuklar, gereken uzunluğa (veri noktasına olan uzaklığa) ulaşılana kadar fareyle çekilebilir. </para>
+
+
+<para
+>İçe aktarılmış bir çizimden veri çıkarmak için yukarıda açıklanan yordam, sınırlı sayıda noktayla çalışırken uygulanabilir. İçe aktarılan görseldeki eğriler kesintisiz çizgilerden oluşuyorsa &LabPlot; içindeki veri seçicisi aracı onları (yarı) otomatik olarak okuyabilir. Bunun için yukarıda açıklandığı gibi yeni bir veri seçicisi eğrisi eklendikten sonra “Eğri Bölütlerini Seç” fare kipine geçin. Çizimdeki eğriler tanınır ve vurgulanır. Vurgulanan bir eğriye (veya bölütlerinden birine) tıklandığında o eğri boyunca noktalar oluşturulur. Bölüt uzunluğu ve oluşturulan noktaların yoğunluğu (iki nokta arasındaki ayrım) ayarlanabilir parametrelerdir. Aşağıdaki ekran görüntülerinde, bölüt kipine geçildikten sonra tüm siyah çizgiler (yeşil renkle) vurgulanmıştır. Bu özel durumda eğri tek bir bölüt olarak tanınmıştır ve bu eğriyi sayısallaştırıp eğri boyunca noktaları kendiliğinden yerleştirmek için bu bölüte tek bir fare tıklaması yeterlidir. <screenshot
+><mediaobject
+><imageobject>
+      <imagedata fileref="datapicker_segments.png" format="PNG"/>
+</imageobject
+></mediaobject
+></screenshot>
+</para>
+
+<para
+>Çoğu durumda çizim yukarıdaki kadar basit değildir (beyaz arka planda tek siyah eğri); ızgara çizgileri, farklı renk ve incelikte birçok eğri ve beyaz olmayan bir arka plan içerir. Böyle bir durumda otomatik algılama başarısız olur (pek çok nesne vurgulanır veya hiç nesne vurgulanmaz). Veri seçicisinin eğrileri doğru belirlemesine yardımcı olmak için kullanıcının HSV (veya HSI) renk uzaylarında izin verilen erimleri sınırlaması gerekir. Beyaz olmayan arka planı çıkarmak için ön plan renginin erimini sınırlamak da olanaklıdır. İçeride görselin her pikseli siyah beyaza dönüştürülür; yalnızca ton, doygunluk, değer, yoğunluk ve ön plan için kullanıcı tanımlı erimlere uyan noktalar siyah yapılır. </para>
+
+<para
+>Aşağıdaki ekran görüntülerinde, renk uzayında izin verilen erimler uygun biçimde daraltılarak özgün görseldeki mavi eğriler yansıtılmıştır (ton histogramındaki mavi tepesine dikkat edin). Dönüştürülmüş siyah beyaz görsel yalnızca kullanıcının ilgilendiği eğrileri içerir; artık veri seçicisi için eğrileri belirlemek ve üzerlerine noktalar yerleştirmek kolay bir görevdir. <screenshot
+><mediaobject
+><imageobject>
+      <imagedata fileref="datapicker_original_transformed_segments.png" format="PNG"/>
+</imageobject
+></mediaobject
+></screenshot>
+</para>
+
+<para
+><link linkend="worksheet"
+>Çalışma Sayfası</link
+>’na benzer biçimde, veri seçicisinde o anda görünen alan dışa aktarılabilir. Desteklenen görsel biçimleri <link linkend="exportdialog"
+>Dışa Aktarma İletişim Kutusu</link
+> bölümünde açıklanmıştır. </para>
+</sect1>
+
+<sect1 id="importdialog">
+<title
+>İçe Aktarma İletişim Kutusu</title>
+<para
+>İçe aktarma iletişim kutusunda verileri &LabPlot; içindeki kullanılabilir hesap tablolarından veya matrislerden birine aktarabilirsiniz. Desteklenen veri biçimleri şunlardır: <itemizedlist
+> <listitem
+><para
+>ASCII</para
+></listitem
+> <listitem
+><para
+>İkili</para
+></listitem
+> <listitem
+><para
+>Görsel</para
+></listitem
+> <listitem
+><para
+>NetCDF</para
+></listitem
+> <listitem
+><para
+>HDF5</para
+></listitem
+> <listitem
+><para
+>FITS</para
+></listitem
+> </itemizedlist
+> İçe aktarma iletişim kutusunda desteklenen tüm dosya türleri için ön izleme bulunur. İç yapısı karmaşık veri biçimlerinde (NetCDF, HDF5 ve FITS gibi) dosyanın içeriği, dosyada rahatça dolaşmayı sağlayan bir ağaç görünümünde sunulur. Bir FITS dosyasının başlıklarını (anahtar sözcüklerini) düzenlemek için çok yönlü bir iletişim kutusu da sağlanmıştır. </para>
+
+<para
+>Gzip, bzip2 veya xz ile sıkıştırılmış ASCII ve ikili veriler, sıkıştırma açma işlemi kullanıcı için saydam biçimde gerçekleştiğinden doğrudan içe aktarılabilir. </para>
+
+
+<para
+>İçe aktarılacak verileri içeren dosyanın adı verilmelidir. <guibutton
+>Dosya Bilgisi</guibutton
+> düğmesi, seçili dosyayla ilgili bazı bilgilerin gösterildiği bir iletişim kutusu açar. Verilerin türü belirtilebilir; şu anda yalnızca sütunlar olarak depolanmış birkaç veri kümesi (vektör) içeren ASCII dosyaları desteklenir. Süzgeç (otomatik veya özel), dosyanın nasıl ayrıştırılacağını belirler. “Özel” süzgeci seçildiğinde ayırıcı karakter &etc; gibi birkaç parametre elle verilebilir. </para>
+<para
+>Okunacak başlangıç ve bitiş satırı <guilabel
+>Okunacak Veri Bölümü</guilabel
+> sekmesi kullanılarak özelleştirilebilir. Tüm verileri okumak için bitiş satırı veya sütunu olarak <userinput
+>-1</userinput
+> belirtin. </para>
+<screenshot>
+  <screeninfo
+>Verileri &LabPlot; içine aktarma</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="import-dialog.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>Verileri &LabPlot; içine aktarma</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+</sect1>
+
+
+<sect1 id="exportdialog">
+<title
+>Dışa Aktarma İletişim Kutusu</title>
+<para
+>Bir çalışma sayfası, çeşitli grafik biçimlerinde (vektör ve tarama) dışa aktarılabilir. Dışa aktarma, ana araç çubuğundaki <guibutton
+>Dışa Aktar</guibutton
+> veya ana menüdeki <menuchoice
+><guimenu
+>Dosya</guimenu
+><guimenuitem
+>Dışa Aktar</guimenuitem
+></menuchoice
+> ögesiyle erişilebilen dışa aktarma iletişim kutusuyla yapılır. </para>
+<para
+>Kullanıcı, grafik biçiminin yanı sıra çalışma sayfasının hangi bölümünün dışa aktarılacağını ve arka planın dışa aktarılıp aktarılmayacağını belirtebilir. Ayrıca tarama grafikleri için görsel çözünürlüğü verilebilir. </para>
+<para>
+<screenshot
+><mediaobject
+><imageobject>
+      <imagedata fileref="export_worksheet_dialog.png" format="PNG"/>
+</imageobject
+></mediaobject
+></screenshot>
+</para>
+<para
+>Bir hesap tablosunun içeriği, bir dış metin veya FITS dosyasına aktarılabilir. Hesap tablolarının dışa aktarma iletişim kutusunda kullanıcı, farklı sütunların değerlerini ayıran karakteri belirtebilir. İsteğe bağlı olarak hesap tablosunun başlığı (hesap tablosundaki sütunların adları) da dışa aktarılabilir. </para>
+<para>
+<screenshot
+><mediaobject
+><imageobject>
+      <imagedata fileref="export_spreadsheet_dialog.png" format="PNG"/>
+</imageobject
+></mediaobject
+></screenshot>
+</para>
+</sect1>
+
+</chapter>
+
+<chapter id="commands">
+<title
+>Komut Başvurusu</title>
+
+<sect1 id="file-menu">
+<title
+>Dosya Menüsü</title>
+
+<para>
+<variablelist>
+
+<varlistentry>
+<term
+><menuchoice
+><shortcut
+> <keycombo
+>&Ctrl;<keycap
+>N</keycap
+></keycombo
+></shortcut
+> <guimenu
+>Dosya</guimenu
+><guimenuitem
+>Yeni</guimenuitem
+> </menuchoice
+></term>
+<listitem
+><para
+><action
+>Yeni bir &LabPlot; proje dosyası oluşturur.</action
+></para>
+<para
+>Bir proje dosyasında tüm ayarlar ve tüm çizimler ASCII biçiminde depolanır.</para
+></listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><menuchoice
+><shortcut
+> <keycombo
+>&Ctrl;<keycap
+>O</keycap
+></keycombo
+></shortcut
+> <guimenu
+>Dosya</guimenu
+><guimenuitem
+>Aç</guimenuitem
+> </menuchoice
+></term>
+<listitem
+><para
+><action
+>Bir &LabPlot; proje dosyası açar.</action
+></para>
+</listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><menuchoice
+><guimenu
+>Dosya</guimenu
+><guisubmenu
+>Son Kullanılanı Aç</guisubmenu
+> </menuchoice
+></term>
+<listitem
+><para
+><action
+>Son kullanılan bir &LabPlot; proje dosyasını açar.</action
+></para>
+<para
+>Burada son kullanılan 10 proje dosyası listelenir.</para
+></listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><menuchoice
+><shortcut
+> <keycombo
+>&Ctrl;<keycap
+>S</keycap
+></keycombo
+></shortcut
+> <guimenu
+><accel
+>D</accel
+>osya</guimenu
+><guimenuitem
+><accel
+>K</accel
+>aydet</guimenuitem
+> </menuchoice
+></term>
+<listitem
+><para
+><action
+>Geçerli projeyi kaydeder.</action
+></para>
+<para
+>Projeyi daha önce kaydetmediyseniz proje, geçici bir proje dosyası adıyla kaydedilir.</para>
+</listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><menuchoice
+><guimenu
+>Dosya</guimenu
+><guimenuitem
+>Farklı Kaydet</guimenuitem
+> </menuchoice
+></term>
+<listitem
+><para
+><action
+>Geçerli projeyi farklı bir adla kaydeder. </action
+></para
+></listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><menuchoice
+><shortcut
+> <keycombo
+>&Ctrl;<keycap
+>P</keycap
+></keycombo
+></shortcut
+> <guimenu
+>Dosya</guimenu
+><guimenuitem
+>Yazdır</guimenuitem
+> </menuchoice
+></term>
+<listitem
+><para
+><action
+>Etkin çizimi yazdırır.</action
+></para>
+<para
+>Burada yazıcıyı, farklı kâğıt boyutlarını &etc; seçebileceğiniz bir yazdırma iletişim kutusu açılır. </para>
+</listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><menuchoice
+><guimenu
+>Dosya</guimenu
+><guimenuitem
+>Baskı Ön İzleme</guimenuitem
+> </menuchoice
+></term>
+<listitem
+><para
+><action
+>Bir yazdırma ön izleme penceresi açar.</action
+> &LabPlot;, bu pencerenin araç çubuğunu kullanarak yazdırma ayarlarını seçmenizi ve sonucu hemen görüntülemenizi sağlar.</para>
+</listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><menuchoice
+><shortcut
+> <keycombo
+>&Ctrl;<keycap
+>=</keycap
+></keycombo
+></shortcut
+> <guimenu
+>Dosya</guimenu
+><guisubmenu
+>Yeni</guisubmenu
+><guimenuitem
+>Hesap Tablosu</guimenuitem
+> </menuchoice
+></term>
+<listitem
+><para
+><action
+>&LabPlot; projesinin geçerli klasöründe yeni bir hesap tablosu oluşturur.</action
+></para>
+</listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><menuchoice
+><shortcut
+> <keycombo
+>&Alt;<keycap
+>X</keycap
+></keycombo
+></shortcut
+> <guimenu
+>Dosya</guimenu
+><guisubmenu
+>Yeni</guisubmenu
+><guimenuitem
+>Çalışma Sayfası</guimenuitem
+> </menuchoice
+></term>
+<listitem
+><para
+><action
+>&LabPlot; projesinin geçerli klasöründe yeni bir çalışma sayfası oluşturur.</action
+></para>
+</listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><menuchoice
+><guimenu
+>Dosya</guimenu
+><guisubmenu
+>Yeni</guisubmenu
+><guimenuitem
+>Klasör</guimenuitem
+> </menuchoice
+></term>
+<listitem
+><para
+><action
+>&LabPlot; projesinin geçerli klasöründe yeni bir hesap tablosu oluşturur.</action
+></para>
+</listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><menuchoice
+><guimenu
+>Dosya</guimenu
+><guisubmenu
+>Yeni</guisubmenu
+><guimenuitem
+>Dosya Veri Kaynağı</guimenuitem
+> </menuchoice
+></term>
+<listitem
+><para
+><action
+><guilabel
+>Veriyi hesap tablosuna/matrise aktar</guilabel
+> penceresini açar.</action
+></para>
+</listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><menuchoice
+><shortcut
+> <keycombo
+>&Ctrl;&Shift;<keycap
+>L</keycap
+></keycombo
+></shortcut
+> <guimenu
+>Dosya</guimenu
+><guimenuitem
+>İçe Aktar</guimenuitem
+> </menuchoice
+></term>
+<listitem>
+<para
+><action
+>Etkin hesap tablosuna veri aktarır</action
+></para>
+<para
+>Bu öge, &LabPlot; içine veri aktarmak için kullanılabilir. Lütfen <link linkend="importdialog"
+>içe aktarma iletişim kutusu</link
+> bölümünde daha çok bilgi okuyun. </para>
+</listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><menuchoice
+><guimenu
+>Dosya</guimenu
+><guimenuitem
+>Dışa Aktar</guimenuitem
+> </menuchoice
+></term>
+<listitem
+><para
+><action
+>Etkin çizimi özel bir biçimde kaydeder.</action
+></para>
+<para
+>Şu anda Encapsulated Postscript (EPS), Portable Document Format (PDF), Scalable Vector Graphics (SVG) ve Portable Network Graphics (PNG) desteklenir.</para
+></listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><menuchoice
+><shortcut
+> <keycombo
+>&Ctrl;<keycap
+>W</keycap
+></keycombo
+></shortcut
+> <guimenu
+>Dosya</guimenu
+><guimenuitem
+>Kapat</guimenuitem
+> </menuchoice
+></term>
+<listitem
+><para
+><action
+>O anda açık olan &LabPlot; proje dosyasını kapatır.</action
+></para>
+</listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><menuchoice
+><shortcut
+> <keycombo
+>&Ctrl;<keycap
+>Q</keycap
+></keycombo
+></shortcut
+> <guimenu
+>Dosya</guimenu
+><guimenuitem
+>Çık</guimenuitem
+> </menuchoice
+></term>
+<listitem
+><para
+><action
+>&LabPlot; uygulamasından çıkar.</action
+></para>
+</listitem>
+</varlistentry>
+
+</variablelist
+></para>
+</sect1>
+
+<sect1 id="edit-menu">
+<title
+>Düzen Menüsü</title>
+
+<para
+><variablelist>
+
+<varlistentry>
+<term
+><menuchoice
+><guimenu
+>Düzen</guimenu
+><guimenuitem
+>Geri Al/Yinele Geçmişi</guimenuitem
+> </menuchoice
+></term>
+<listitem
+><para
+><action
+>&LabPlot; eylem geçmişi penceresini açar.</action
+> İlgili adıma gitmek için listede bir öge seçin. </para
+></listitem>
+</varlistentry>
+
+</variablelist
+></para>
+</sect1>
+
+<sect1 id="worksheet-menu">
+<title
+>Çalışma Sayfası Menüsü</title>
+<para
+>Bu menü, bir çalışma sayfasının bağlam menüsünde (sağ fare) de bulunabilen tüm ögeleri içerir. Menü yalnızca <guilabel
+>Proje Tarayıcısı</guilabel
+> panelinde bir çalışma sayfası nesnesi seçildiğinde kullanılabilir. </para>
+</sect1>
+
+<sect1 id="spreadsheet-menu">
+<title
+>Hesap Tablosu Menüsü</title>
+<para
+>Bu menü, bir hesap tablosunun bağlam menüsünde (sağ fare) de bulunabilen tüm ögeleri içerir. Menü yalnızca <guilabel
+>Proje Tarayıcısı</guilabel
+> panelinde bir hesap tablosu nesnesi seçildiğinde kullanılabilir. </para>
+</sect1>
+
+<sect1 id="CASworksheet-menu">
+<title
+>CAS Çalışma Sayfası Menüsü</title>
+<para
+>Bu menü, bir CAS çalışma sayfasının bağlam menüsünde (sağ fare) de bulunabilen tüm ögeleri içerir. Menü yalnızca <guilabel
+>Proje Tarayıcısı</guilabel
+> panelinde bir çalışma sayfası nesnesi seçildiğinde kullanılabilir. </para>
+</sect1>
+<sect1 id="datapicker-menu">
+<title
+>Veri Seçicisi Menüsü</title>
+<para
+>Bu menü, bir veri seçicisinin bağlam menüsünde (sağ fare) de bulunabilen tüm ögeleri içerir. Menü yalnızca <guilabel
+>Proje Tarayıcısı</guilabel
+> panelinde bir veri seçicisi nesnesi seçildiğinde kullanılabilir. </para>
+</sect1>
+
+<sect1 id="settings-menu">
+<title
+>Ayarlar Menüsü</title>
+
+<para
+>Bu menü, kullanıcı ayarlarını değiştirme olanağı verir.</para>
+
+<para
+>&kde; Temelleri belgesinin <ulink url="help:/fundamentals/menus.html#menus-settings"
+>Ayarlar Menüsü</ulink
+> bölümünde açıklanan ortak &kde; Ayarlar menüsü girdilerinin dışında &LabPlot; şu uygulamaya özgü menü girdisini içerir: </para>
+
+<variablelist>
+<varlistentry
+><term
+><menuchoice
+><shortcut
+> <keycombo
+>&Ctrl;&Shift;<keycap
+>F</keycap
+></keycombo
+></shortcut
+> <guimenu
+>Ayarlar</guimenu
+><guimenuitem
+>Tam Ekran Kipi</guimenuitem
+> </menuchoice
+></term>
+<listitem
+><para
+><action
+>Çalışma alanını tam ekran kipinde gösterir.</action
+></para>
+</listitem>
+</varlistentry>
+</variablelist>
+</sect1>
+
+
+<sect1 id="help-menu">
+<title
+>Yardım Menüsü</title>
+
+<para
+>Ek olarak &LabPlot;, ortak &kde; Yardım menüsü ögelerini içerir. Daha çok bilgi için &kde; Temelleri belgesinin <ulink url="help:/fundamentals/menus.html#menus-help"
+>Yardım Menüsü</ulink
+> bölümünü okuyun. </para>
+
+</sect1>
+
+<sect1 id="toolbar">
+<title
+>Araç Çubuğu</title>
+
+<para
+>Ana araç çubuğu, farklı menülerde bulabileceğiniz ana ögeleri içerir. Bununla ilgili daha çok ayrıntı <ulink url="help:/fundamentals/config.html#toolbars"
+>&kde; Temelleri kılavuzunda</ulink
+> bulunabilir.</para>
+</sect1>
+
+</chapter>
+
+<chapter id="plotting">
+<title
+>Çizim</title>
+
+<sect1 id="plots">
+  <title
+>Çizimler</title>
+  <para
+>Çizimler, bir çalışma sayfasının içinde bağlam menüsündeki “Yeni Ekle” ile veya uygulama menüsünde “Çalışma Sayfası” aracılığıyla “xy çizimi” ve istediğiniz çizim türü seçilerek oluşturulabilir. </para>
+  <para
+>Bu xy çiziminin içine, (yine bağlam menüsü veya uygulama menüsü aracılığıyla) gösterilecek verileri içeren bir xy eğrisi ekleyebilirsiniz. </para>
+  <para
+>Bir çizimin ayarları, ilgili yerleştirilebilir araç takımında değiştirilebilir. Geometri gibi genel ayarların yanı sıra x ve y ekseninin erimi (ölçekleme dâhil) de vardır. Çizim başlığı, araç takımının “Başlık” sekmesinde ayarlanabilir. Arka plan ve kenarlık biçemleri “Çizim Alanı” sekmesinde değiştirilebilir. </para>
+</sect1>
+  
+<sect1 id="curves">
+  <title
+>Eğriler</title>
+  <para
+>Eğriler, bir çizimde gösterilebilen veri noktaları içerir. Eğri oluşturmak için üç farklı yöntem vardır: standart xy eğrisi, matematiksel bir ifadeden xy eğrisi ve bir veri çözümleme işlevinden xy eğrisi. </para>
+    <para
+>Standart xy eğrisi, xy eğrisi araç takımında x verisi ve y verisi hesap tablosunun sütunları olarak seçilip bir hesap tablosunun değerleriyle doldurulabilir. Eğriyi doldurmanın başka bir yöntemi matematiksel bir ifade kullanmaktır. Burada, eğriyi oluşturmak için herhangi bir matematiksel işlevi ve erimi seçebilirsiniz. Eğri oluşturmanın üçüncü yöntemi, bir veri çözümleme işlevi kullanmaktır. Veriler ve çözümleme işlevi, çözümleme işlevinin araç takımında seçilebilir. </para>
+  <para
+>Tüm eğri türleri için çizgi ve sembol biçemleri araç takımında değiştirilebilir. Açıklama eklenmiş değerler ve hata çubuğu ayarları da burada değiştirilebilir. </para>
+</sect1>
+
+<sect1 id="legends">
+  <title
+>Lejantlar</title>
+  <para
+>Bağlam veya uygulama menüsü kullanılarak bir çizime kolayca lejant eklenebilir. Lejant, çizimdeki tüm eğriler hakkında bilgi içerir. </para>
+  <para
+>Lejantın ayarları (biçim ve geometri), lejant araç takımında değiştirilebilir. Lejant başlığının ayarları, lejantın arka planı ve yerleşimi de lejant araç takımının ilgili sekmesinde değiştirilebilir. </para>
+</sect1>
+  
+</chapter>
+
+<chapter id="analysis">
+  <title
+>Çözümleme İşlevleri</title>
+  <sect1 id="analysis_overview">
+    <title
+>Genel Görünüm</title>
+  <para
+>&LabPlot; çok çeşitli veri çözümleme işlevlerini destekler: </para>
+      <itemizedlist>
+	<listitem
+><para
+>Veri azaltma</para
+></listitem>
+	<listitem
+><para
+>Türev alma</para
+></listitem>
+	<listitem
+><para
+>İntegral alma</para
+></listitem>
+	<listitem
+><para
+>Aradeğerleme</para
+></listitem>
+	<listitem
+><para
+>Yumuşatma</para
+></listitem>
+	<listitem
+><para
+>Doğrusal olmayan eğri uydurma</para
+></listitem>
+	<listitem
+><para
+>Fourier süzgeci</para
+></listitem>
+	<listitem
+><para
+>Fourier dönüşümü</para
+></listitem>
+      </itemizedlist>
+    <para
+>Bunların tümü, x ve y sütunlarından oluşan herhangi bir veriye uygulanabilir. Çözümleme işlevlerine Çözümleme menüsünden veya bir çalışma sayfasının bağlam menüsünden erişilebilir. Yeni oluşturulan eğriler, diğer tüm x-y eğrileri gibi özelleştirilebilir (çizgi biçemi, sembol biçemi &etc;). </para>
+    </sect1>
+
+  <sect1 id="data_reduction">
+    <title
+>Veri azaltma</title>
+    <para
+>Bir veri kümesinin özelliklerini yitirmeden veri noktalarının sayısını azaltmak için birkaç çizgi sadeleştirme algoritmasından birini uygulayabilirsiniz: </para>
+      <itemizedlist>
+	<listitem
+><para
+>Douglas–Peucker</para
+></listitem>
+	<listitem
+><para
+>Visvalingam–Whyatt</para
+></listitem>
+	<listitem
+><para
+>Reumann–Witkam</para
+></listitem>
+	<listitem
+><para
+>Dikey uzaklık sadeleştirmesi</para
+></listitem>
+	<listitem
+><para
+>n. nokta sadeleştirmesi</para
+></listitem>
+	<listitem
+><para
+>Radyal uzaklık sadeleştirmesi</para
+></listitem>
+	<listitem
+><para
+>Aradeğerleme (en yakın komşu)</para
+></listitem>
+	<listitem
+><para
+>Opheim</para
+></listitem>
+	<listitem
+><para
+>Lang</para
+></listitem>
+      </itemizedlist>
+    <para
+>İstenen tolerans, verilerden kendiliğinden hesaplanır; ancak araç takımında değiştirilebilir. </para>
+  </sect1>
+
+  <sect1 id="differentiation">
+    <title
+>Türev alma</title>
+    <para
+>Verilerin sayısal türevi şunlar belirtilerek alınabilir: </para>
+      <itemizedlist>
+	<listitem
+><para
+>türev derecesi (birinci ile altıncı arası)</para
+></listitem>
+	<listitem
+><para
+>doğruluk derecesi (türev derecesine bağlı olarak 4. dereceye kadar)</para
+></listitem>
+      </itemizedlist>
+  </sect1>
+  
+  <sect1 id="integration">
+    <title
+>İntegral alma</title>
+    <para
+>Verilerin sayısal integrali şu yöntemlerden biri belirtilerek alınabilir: </para>
+      <itemizedlist>
+	<listitem
+><para
+>dikdörtgen (1 nokta) kuralı</para
+></listitem>
+	<listitem
+><para
+>yamuk (2 nokta) kuralı</para
+></listitem>
+	<listitem
+><para
+>Simpson 1/3 (3 nokta) kuralı</para
+></listitem>
+	<listitem
+><para
+>Simpson 3/8 (4 nokta) kuralı</para
+></listitem>
+      </itemizedlist>
+   <para
+>Varsayılan yöntem (yamuk) çoğu durum için uygun olmalıdır. Bu yöntemlerin özellikleri nedeniyle her iki Simpson kuralında da elde edilen veri noktalarının sayısı azalır. </para>
+  </sect1
+> 
+
+  <sect1 id="interpolation">
+    <title
+>Aradeğerleme</title>
+    <para
+>Verilerin aradeğerlemesi birkaç algoritmayla yapılabilir: </para>
+      <itemizedlist>
+	<listitem
+><para
+>Doğrusal</para
+></listitem>
+	<listitem
+><para
+>polinom (veri noktası sayısı &lt; 100 ise)</para
+></listitem>
+	<listitem
+><para
+>kübik yiv</para
+></listitem>
+	<listitem
+><para
+>Kübik Yiv (Periyodik)</para
+></listitem>
+	<listitem
+><para
+>Akima yivi</para
+></listitem>
+	<listitem
+><para
+>Akima yivi (periyodik)</para
+></listitem>
+	<listitem
+><para
+>Steffen yivi (GSL &ge; 2.0 gerektirir)</para
+></listitem>
+	<listitem
+><para
+>Kosinüs</para
+></listitem>
+	<listitem
+><para
+>Üstel</para
+></listitem>
+	<listitem
+><para
+>parçalı kübik Hermite (sonlu farklar, Catmull–Rom, kardinal, Kochanek–Bartels)</para
+></listitem>
+	<listitem
+><para
+>Rasyonel İşlevler</para
+></listitem>
+      </itemizedlist>
+    <para
+>Aradeğerleme işlevi, verilen n veri noktası sayısıyla hesaplanır ve şu biçimde değerlendirilir: </para>
+      <itemizedlist>
+	<listitem
+><para
+>İşlev</para
+></listitem>
+	<listitem
+><para
+>Türev</para
+></listitem>
+	<listitem
+><para
+>İkinci Türev</para
+></listitem>
+	<listitem
+><para
+>integral (sıfırdan başlayan)</para
+></listitem>
+      </itemizedlist>
+  </sect1>
+
+    <sect1 id="smoothing">
+    <title
+>Yumuşatma</title>
+    <para
+>Bir dizi farklı yumuşatma yöntemi desteklenir: </para>
+      <itemizedlist>
+	<listitem
+><para
+>Hareketli Ortalama (Merkezi)</para
+></listitem>
+	<listitem
+><para
+>Hareketli Ortalama (Gecikmeli)</para
+></listitem>
+	<listitem
+><para
+>Persantil süzgeci</para
+></listitem>
+	<listitem
+><para
+>Savitzky–Golay</para
+></listitem>
+      </itemizedlist>
+    <para
+>Tüm yumuşatma yöntemleri, veri kümesinin başı ve sonu için birkaç dolgu kipini (sabit, periyodik, ayna, en yakın vb.) destekler. Hareketli ortalamalar, seçilen veri noktalarını uzaklıklarına göre ağırlıklandırmak için seçilebilen birkaç ağırlık işlevini (tekdüze, üçgen, iki terimli, parabolik, üçlü kübik vb.) destekler. </para>
+  </sect1>
+  
+  <sect1 id="fitting">
+    <title
+>Eğri Uydurma</title>
+    <para
+>İsteğe bağlı bir ağırlık sütunuyla birlikte x ve y sütunlarından oluşan verilere, birkaç ön tanımlı uydurma modeliyle (örneğin polinom, üstel, Gauss veya özel) doğrusal ve doğrusal olmayan eğri uydurulabilir. Özel bir modelle, sınırsız sayıda parametresi olan herhangi bir işlev eğri uydurma için kullanılabilir. İstatistiksel özellikler dâhil sonuçlar, sonuç metninde görüntülenir. </para>
+    <para
+>Parametrelerin başlangıç değerleri parametre iletişim kutusunda ayarlanabilir. Burada herhangi bir parametreyi sabitlemek ve değerlere alt ve üst sınırlar koymak da olanaklıdır. Parametreleri sabitleyerek veya sınırlar belirterek parametre uzayını daraltmanın yakınsamayı yavaşlatabileceğini veya iyi bir sonuç bulunmasını önleyebileceğini unutmayın. İyi başlangıç değerleri bulunduğunda parametre sınırlamalarını kaldırmak her zaman iyi bir fikirdir. </para>
+    <para
+>Uydurmayı eniyilemek için seçenekler iletişim kutusunda şu seçenekler ayarlanabilir: </para>
+      <itemizedlist>
+	<listitem
+><para
+>En çok yineleme: en çok yineleme sayısı</para
+></listitem>
+	<listitem
+><para
+>Tolerans: sonuç için istenen tolerans</para
+></listitem>
+	<listitem
+><para
+>Değerlendirilen noktalar: Uydurma işlevinin değerlendirileceği nokta sayısı</para
+></listitem>
+	<listitem
+><para
+>Tüm erimi değerlendir: Uydurma işlevini yalnızca verilen x eriminde değil, verilerin tüm eriminde değerlendir</para
+></listitem>
+	<listitem
+><para
+>Sonuçları yeni başlangıç değerleri olarak kullan: sonuçlar, parametrelerin yeni başlangıç değerleri olur</para
+></listitem>
+	</itemizedlist>
+
+    </sect1>
+  
+  <sect1 id="filter">
+    <title
+>Fourier süzgeci</title>
+    <para
+>Bu işlev, x ve y sütunlarından oluşan herhangi bir veriye Fourier süzgeci uygulamak için kullanılabilir. Desteklenen süzgeç türleri şunlardır: </para>
+      <itemizedlist>
+	<listitem
+><para
+>Düşük Geçiş</para
+></listitem>
+	<listitem
+><para
+>Yüksek Geçiş</para
+></listitem>
+	<listitem
+><para
+>Bant Geçişi</para
+></listitem>
+	<listitem
+><para
+>Bant durdurma (bant engelleme)</para
+></listitem>
+	</itemizedlist>
+    <para
+>bunların herhangi biri şu biçimlerde olabilir </para>
+      <itemizedlist>
+	<listitem
+><para
+>İdeal</para
+></listitem>
+	<listitem
+><para
+>Butterworth (derece 1 ile 10 arası)</para
+></listitem>
+	<listitem
+><para
+>Çebışev tür I veya II (derece 1 ile 10 arası)</para
+></listitem>
+	<listitem
+><para
+>Optimum “L”egendre (derece 1 ile 10 arası)</para
+></listitem>
+	<listitem
+><para
+>Bessel–Thomson (herhangi bir derece)</para
+></listitem>
+      </itemizedlist>
+    <para
+>Kesim değerleri; frekans (hertz), kesir (0.0 ile 1.0 arası) veya veri noktalarının indisi birimlerinde belirtilebilir. </para>
+  </sect1>
+
+  <sect1 id="dft">
+    <title
+>Fourier dönüşümü</title>
+    <para
+>Bir sinyali zaman bölgesinden frekans bölgesine dönüştürmek veya konum ve momentum (k uzayı) gibi başka eşlenik değişkenler arasında geçiş yapmak için ayrık Fourier dönüşümü uygulanabilir. Gereksinimlere göre şu seçenekler kullanılabilir: </para>
+      <itemizedlist>
+	<listitem
+><para
+>Sızıntı etkilerinden kaçınmak için pencere işlevi (Welch, Hann, Hamming vb.)</para
+></listitem>
+	<listitem
+><para
+>Çıktı (büyüklük, genlik, faz, dB vb.)</para
+></listitem>
+	<listitem
+><para
+>Kaydırmalı veya kaydırmasız tek veya çift taraflı tayf</para
+></listitem>
+	<listitem
+><para
+>X ekseninin frekansa, indise veya periyoda göre ölçeklenmesi</para
+></listitem>
+      </itemizedlist>
+  </sect1>
+</chapter>
+
+<chapter id="digitization">
+<title
+>Eğri İzleme</title>
+
+<sect1 id="uploadimage">
+  <title
+>Görsel Yükleme</title>
+  <para
+>Bir projenin içinde, projenin/klasörün bağlam menüsündeki veya ana araç çubuğundaki <guimenuitem
+>Yeni Ekle</guimenuitem
+> ögesiyle veri seçicisi oluşturulabilir. Bundan sonra yeni bir görsel eklenebilir ve ilgili araç takımındaki <guilabel
+>Çizim</guilabel
+> aracılığıyla değiştirilebilir. </para>
+  <para
+>Görsel yüklendikten sonra görselin genişliğini ve yüksekliğini değiştirmek için bağlam menüsünden/veri seçicisi araç çubuğundan farklı yakınlaştırma seçenekleri kullanılabilir. Görsel, araç takımının “düzenle” bölümündeki <guilabel
+>Döndürme</guilabel
+> kullanılarak bir açıyla da döndürülebilir. Bundan sonra kullanıcının <link linkend="axispoint"
+>eksen noktalarını ayarlaması</link
+> gerekir. </para>
+</sect1>
+  
+<sect1 id="symbols">
+  <title
+>Semboller</title>
+  <para
+>Semboller, veri seçicisi görselinin üzerine çizilebilen noktalardır. Semboller, görsele fareyle sağ tıklanarak doğrudan oluşturulabilir. Ait oldukları <link linkend="datapickercurve"
+>eğrinin</link
+> türüne bağlı olarak başlıca iki tür sembol vardır: hata çubuğu olan ve olmayan. </para>
+  <para
+>Veri seçicisinin her eğrisinin, araç takımının <guilabel
+>Semboller</guilabel
+> bölümünde değiştirilebilen kendi sembol biçemi olabilir. “SeçVeTaşı” fare kipi, birden çok noktayı/sembolü seçmek için kullanılabilir; bunlar dolaşım düğmeleriyle taşınabilir. </para>
+</sect1>
+
+<sect1 id="axispoint">
+  <title
+>Eksen Noktaları</title>
+  <para
+>Eksen noktaları, veri seçicisi görselinin üzerindeki üç başvuru <link linkend="symbols"
+>noktasından</link
+> oluşan kümedir. Bu noktalar, veri seçicisinin bağlam menüsündeki <guimenuitem
+>Eksen Noktalarını Ayarla</guimenuitem
+> ögesiyle ayarlanabilir. Kullanıcı, görselin üzerindeki noktaları seçtikten sonra araç takımında <guilabel
+>Grafik türü</guilabel
+> ile koordinat sistemi türünü, <guilabel
+>Başv. Noktaları</guilabel
+> ile de mantıksal konumları güncellemelidir. </para>
+</sect1>
+
+<sect1 id="datapickercurve">
+  <title
+>Veri Seçicisi Eğrisi</title>
+  <para
+>Veri seçicisi eğrisi, veri seçicisinin bağlam menüsündeki <guimenuitem
+>Yeni Eğri</guimenuitem
+> ögesiyle veri seçicisinin içinde oluşturulabilir. Bir eğrinin farklı türde X ve Y hataları olabilir (hatasız, bakışımlı, bakışımsız). Bu, oluşturma anında veri seçicisinin araç takımındaki hata türüne bağlıdır. </para>
+  <para
+>Her eğri nesnesi, (gizli olan) tüm eğri <link linkend="symbols"
+>noktalarını</link
+> ve tüm eğri noktalarının mantıksal konumlarını içeren bir hesap tablosu içerir; bağlam menüsü aracılığıyla hesap tablosunu güncelleme ve eğri noktalarının görünürlüğünü açıp kapatma seçenekleri sağlar. Eğri noktaları oluşturmak için veri seçicisinin bağlam menüsündeki <guimenuitem
+>Eğri Noktalarını Ayarla</guimenuitem
+> kipi seçilmelidir. </para>
+  <para
+>Aynı veri seçicisi için birden çok eğri oluşturulabilir. Oluşturulan eğri noktaları her zaman veri seçicisinin etkin eğrisine karşılık gelir; etkin eğri, veri seçicisinin bağlam menüsündeki ve araç takımındaki <guimenuitem
+>Etkin Eğri</guimenuitem
+> seçeneğiyle değiştirilebilir. Veri seçicisinin her eğrisinin, araç takımının <guilabel
+>Semboller</guilabel
+> bölümünde değiştirilebilen kendi sembol biçemi olabilir. </para>
+</sect1>
+
+<sect1 id="curvesegments">
+  <title
+>Eğri Bölütleri</title>
+  <para
+>Veri seçicisinin bağlam menüsünde <guimenuitem
+>Eğri Bölütlerini Seç</guimenuitem
+> kipine geçilerek görselin üzerinde veri seçicisi için eğri bölütü oluşturulabilir. Bölüt, görselin üzerinde bulunan ve üzerine fareyle sağ tıklanarak seçilebilen bir nesnedir. </para>
+  <para
+>Bölütler, eğrileri kendiliğinden izlemek üzere görselin renk özniteliklerinin erimine göre işlenmesiyle oluşturulur. Sonuçları iyileştirmek için bu erimler ve renk özniteliklerinin türleri araç takımının “düzenle” bölümünde değiştirilebilir. Araç takımı, işlenmiş görsel ile özgün görsel arasında geçiş yapma ve bölütlerin olabilecek en küçük uzunluğunu ayarlama seçenekleri de sağlar. </para>
+  <para
+>Bir bölüt seçildiğinde üzerinde, aralarında belirtilen en küçük uzaklık olan eğri noktaları oluşturulur. Noktalar arasındaki en küçük uzaklık, veri seçicisinin araç takımında değiştirilebilir. Kullanıcının değişiklikleri görmek için bölütleri yeniden seçmesi gerekebilir. </para>
+</sect1>
+
+</chapter>
+
+<!-- TODO:
+
+Describe import of ascii-data. Import can be done either by importing the 
+data to an already available spreadsheet or by adding a "File data source". 
+The latter is more useful for bigger data sets where you don't need a view on 
+it. A file data source can be updated on file changes and all the xy-curves 
+consuming the data from this data source will also be updated.
+-->
+
+<chapter id="advanced_topics">
+<title
+>Gelişmiş Konular</title>
+<para
+>Burada gelişmiş konularla ilgili bazı açıklamalar bulacaksınız. </para>
+
+<sect1 id="topics">
+<title
+>Konular</title>
+<sect2 id="errorbar">
+<title
+>Hata Çubukları</title>
+<para
+>Verileri hata çubuklarıyla çizmek istiyorsanız <link linkend="importdialog"
+>içe aktarma iletişim kutusunu</link
+> kullanarak verilerinizi projenize aktarın. Ardından <guilabel
+>Hata Türü</guilabel
+> seçmek için <link linkend="properties-explorer"
+>eğri özelliklerinin</link
+> <guilabel
+>Hata Çubukları</guilabel
+> sekmesini kullanın ve <guilabel
+>Veri, +−</guilabel
+> listesinden hata sütununu seçin. Hata çubuklarının biçimi <guilabel
+>Biçim</guilabel
+> bölmesi kullanılarak tanımlanabilir.</para>
+</sect2>
+
+<sect2 id="texlabel">
+<title
+>TeX Etiketi</title>
+<para
+>TeX etiketi kullanmak için <guilabel
+>Başlık</guilabel
+> sekmesindeki <guiicon
+>TeX</guiicon
+> düğmesini etkinleştirmeniz yeterlidir. Bununla metin kutusuna girdiğiniz her metin TeX ile oluşturulur ve buna göre çizilir. Bu dönüştürme biraz zaman aldığından çizim yenilenirken belirli bir gecikme görebilirsiniz.</para>
+</sect2>
+
+</sect1>
+</chapter>
+
+
+<!-- TODO:
+
+A short tutorial for the basic workflow (create new project, import data, 
+create worksheet, create plots and layout them, add curves, select columns as 
+data sources for the curves, add legends, export everything to pdf) would also help to become familiar with the software more quickly.
+-->
+
+<chapter id="tutorials">
+<title
+>Kısa Öğreticiler</title>
+<sect1 id="sineplot">
+  <title
+>&LabPlot; ile Sinüs Grafiği Oluşturma</title>
+  <para
+>Bu bölümde, matematiksel bir denklemden kartezyen koordinatlarda bir eğri için basit bir çizimin nasıl oluşturulacağıyla ilgili açıklamalar bulacaksınız. </para>
+  <screenshot>
+    <screeninfo
+>İlk başlatmadan sonra &LabPlot; penceresi</screeninfo>
+    <mediaobject>
+      <imageobject>
+	<imagedata fileref="tutorial-xy-function1.png" format="PNG"/>
+      </imageobject>
+      <textobject>
+	<phrase
+>İlk başlatmadan sonra &LabPlot; penceresi</phrase>
+      </textobject>
+    </mediaobject>
+  </screenshot>
+  <procedure>
+    <step>
+      <para
+><guibutton
+>Yeni</guibutton
+> düğmesine tıklayın veya klavyede <keycombo
+>&Ctrl;<keycap
+>N</keycap
+></keycombo
+> düğmelerine basın. </para>
+      <screenshot>
+      <screeninfo
+>Yeni &LabPlot; projesi</screeninfo>
+      <mediaobject>
+	<imageobject>
+	  <imagedata fileref="tutorial-xy-function2.png" format="PNG"/>
+	</imageobject>
+	<textobject>
+	  <phrase
+>Yeni &LabPlot; projesi</phrase>
+	</textobject>
+      </mediaobject>
+      </screenshot>
+    </step>
+    <step>
+      <para
+><guilabel
+>Proje Tarayıcısı</guilabel
+> panelindeki <guilabel
+>Proje</guilabel
+> ögesine &RMB; ile tıklayın ve <menuchoice
+><guimenu
+>Yeni Ekle</guimenu
+><guimenuitem
+>Çalışma Sayfası</guimenuitem
+></menuchoice
+> ögesini seçin veya klavyede <keycombo
+>&Alt;<keycap
+>X</keycap
+></keycombo
+> düğmelerine basın. </para>
+      <screenshot>
+      <screeninfo
+>Yeni &LabPlot; çalışma sayfası ekleme</screeninfo>
+      <mediaobject>
+	<imageobject>
+	  <imagedata fileref="tutorial-xy-function3.png" format="PNG"/>
+	</imageobject>
+	<textobject>
+	  <phrase
+>Yeni &LabPlot; çalışma sayfası ekleme</phrase>
+	</textobject>
+      </mediaobject>
+      </screenshot>
+    </step>
+    <step>
+      <para
+><guilabel
+>Proje Tarayıcısı</guilabel
+> panelindeki <guilabel
+>Çalışma Sayfası</guilabel
+> ögesine &RMB; ile tıklayın ve <menuchoice
+><guimenu
+>Yeni Ekle</guimenu
+><guisubmenu
+>xy çizimi</guisubmenu
+><guimenuitem
+>İki Eksen, Merkezde</guimenuitem
+></menuchoice
+> ögesini seçin. </para>
+      <screenshot>
+      <screeninfo
+>Çizime eksenler ekleme</screeninfo>
+      <mediaobject>
+	<imageobject>
+	  <imagedata fileref="tutorial-xy-function4.png" format="PNG"/>
+	</imageobject>
+	<textobject>
+	  <phrase
+>Çizime eksenler ekleme</phrase>
+	</textobject>
+      </mediaobject>
+      </screenshot>
+    </step>
+    <step>
+      <para
+><guilabel
+>Proje Tarayıcısı</guilabel
+> panelindeki <guilabel
+>xy çizimi</guilabel
+> ögesine &RMB; ile tıklayın ve <menuchoice
+><guimenu
+>Yeni Ekle</guimenu
+><guimenuitem
+>matematiksel bir denklemden xy eğrisi</guimenuitem
+></menuchoice
+> ögesini seçin. </para>
+      <screenshot>
+      <screeninfo
+>Yeni eğri ekleme</screeninfo>
+      <mediaobject>
+	<imageobject>
+	  <imagedata fileref="tutorial-xy-function5.png" format="PNG"/>
+	</imageobject>
+	<textobject>
+	  <phrase
+>Yeni eğri ekleme</phrase>
+	</textobject>
+      </mediaobject>
+      </screenshot>
+    </step>
+    <step>
+      <para
+>Sağdaki <guilabel
+>xy denklem eğrisi özellikleri</guilabel
+> bölmesini kullanarak <guilabel
+>y=f(x)</guilabel
+> alanına <userinput
+>sin(x)</userinput
+> (kullanılabilir işlevlerin listesi için lütfen <xref linkend="parser"/> bölümüne bakın), <guilabel
+>x, en küçük</guilabel
+> alanına <userinput
+>-6</userinput
+>, <guilabel
+>x, en büyük</guilabel
+> alanına <userinput
+>6</userinput
+> girin ve sonucu görmek için <guibutton
+>Yeniden Hesapla</guibutton
+> düğmesine tıklayın. </para>
+      <screenshot>
+      <screeninfo
+>Varsayılan eğri çizimi</screeninfo>
+      <mediaobject>
+	<imageobject>
+	  <imagedata fileref="tutorial-xy-function6.png" format="PNG"/>
+	</imageobject>
+	<textobject>
+	  <phrase
+>Varsayılan eğri çizimi</phrase>
+	</textobject>
+      </mediaobject>
+      </screenshot>
+      <note>
+	<para
+>&LabPlot;, <guilabel
+>y=f(x)</guilabel
+> alanındaki bilinmeyen söz dizimini vurgular. Bu, girdinin doğruluğunu denetlemek için yararlıdır. </para>
+      </note>
+      <important>
+	<para
+>Bilinen işlevlerin listesi <link linkend="parser"
+>bu kılavuzun ilgili bölümünde</link
+> bulunabilir. </para>
+      </important>
+    </step>
+    <step>
+      <para
+><guilabel
+>xy denklem eğrisi özellikleri</guilabel
+> bölmesinde <guilabel
+>Çizgi</guilabel
+> sekmesine geçin ve <guilabel
+>Tür</guilabel
+> açılır listesinden <guimenuitem
+>Kübik Yiv (Doğal)</guimenuitem
+> ögesini seçin. </para>
+      <screenshot>
+      <screeninfo
+>Çizgi türünü seçme</screeninfo>
+      <mediaobject>
+	<imageobject>
+	  <imagedata fileref="tutorial-xy-function7.png" format="PNG"/>
+	</imageobject>
+	<textobject>
+	  <phrase
+>Çizgi türünü ekleme</phrase>
+	</textobject>
+      </mediaobject>
+      </screenshot>
+    </step>
+    <step>
+      <para
+><guilabel
+>xy denklem eğrisi özellikleri</guilabel
+> bölmesinde <guilabel
+>Sembol</guilabel
+> sekmesine geçin ve <guilabel
+>Stil</guilabel
+> açılır listesinden <guimenuitem
+>Yok</guimenuitem
+> ögesini seçin. </para>
+      <screenshot>
+      <screeninfo
+>Çizimden sembolleri kaldırma</screeninfo>
+      <mediaobject>
+	<imageobject>
+	  <imagedata fileref="tutorial-xy-function8.png" format="PNG"/>
+	</imageobject>
+	<textobject>
+	  <phrase
+>Çizimden sembolleri kaldırma</phrase>
+	</textobject>
+      </mediaobject>
+      </screenshot>
+    </step>
+    <step>
+      <para
+><guilabel
+>Proje Tarayıcısı</guilabel
+> panelindeki <guilabel
+>xy çizimi</guilabel
+> ögesine &RMB; ile tıklayın ve <menuchoice
+><guimenu
+>Yeni Ekle</guimenu
+><guimenuitem
+>lejant</guimenuitem
+></menuchoice
+> ögesini seçin. <guilabel
+>Kartezyen çizim lejantı özellikleri</guilabel
+> bölmesinde <guilabel
+>Başlık</guilabel
+> sekmesine geçin ve <guilabel
+>Metin</guilabel
+> alanına <userinput
+>Sinüs grafiği</userinput
+> girin. </para>
+      <screenshot>
+      <screeninfo
+>Lejant başlığını değiştirme</screeninfo>
+      <mediaobject>
+	<imageobject>
+	  <imagedata fileref="tutorial-xy-function9.png" format="PNG"/>
+	</imageobject>
+	<textobject>
+	  <phrase
+>Lejant başlığını değiştirme</phrase>
+	</textobject>
+      </mediaobject>
+      </screenshot>
+    </step>
+    <step>
+      <para
+>Ana menüden <menuchoice
+><guimenu
+>Dosya</guimenu
+><guimenuitem
+>Dışa Aktar</guimenuitem
+></menuchoice
+> ögesini seçin. Çizimin kaydedileceği yeri ve biçimi seçin. </para>
+      <screenshot>
+      <screeninfo
+>Çizimi dışa aktarma</screeninfo>
+      <mediaobject>
+	<imageobject>
+	  <imagedata fileref="tutorial-xy-function10.png" format="PNG"/>
+	</imageobject>
+	<textobject>
+	  <phrase
+>Çizimi dışa aktarma</phrase>
+	</textobject>
+      </mediaobject>
+      </screenshot>
+    </step>
+  </procedure>
+</sect1>
+
+<sect1 id="spreadsheetplot">
+  <title
+>&LabPlot; ile Hesap Tablosu Verilerinden Grafik Oluşturma</title>
+  <para
+>Bu bölümde, hesap tablosu verilerinden basit bir çizimin nasıl oluşturulacağıyla ilgili açıklamalar bulacaksınız. </para>
+  <screenshot>
+    <screeninfo
+>İlk başlatmadan sonra &LabPlot; penceresi</screeninfo>
+    <mediaobject>
+      <imageobject>
+	<imagedata fileref="tutorial-xy-function1.png" format="PNG"/>
+      </imageobject>
+      <textobject>
+	<phrase
+>İlk başlatmadan sonra &LabPlot; penceresi</phrase>
+      </textobject>
+    </mediaobject>
+  </screenshot>
+  <procedure>
+    <step>
+      <para
+><guibutton
+>Yeni</guibutton
+> düğmesine tıklayın veya klavyede <keycombo
+>&Ctrl;<keycap
+>N</keycap
+></keycombo
+> düğmelerine basın. </para>
+      <screenshot>
+      <screeninfo
+>Yeni &LabPlot; projesi</screeninfo>
+      <mediaobject>
+	<imageobject>
+	  <imagedata fileref="tutorial-xy-function2.png" format="PNG"/>
+	</imageobject>
+	<textobject>
+	  <phrase
+>Yeni &LabPlot; projesi</phrase>
+	</textobject>
+      </mediaobject>
+      </screenshot>
+    </step>
+    <step>
+      <para
+><guilabel
+>Proje Tarayıcısı</guilabel
+> panelindeki <guilabel
+>Proje</guilabel
+> ögesine &RMB; ile tıklayın ve <menuchoice
+><guimenu
+>Yeni Ekle</guimenu
+><guimenuitem
+>Hesap Tablosu</guimenuitem
+></menuchoice
+> ögesini seçin veya klavyede <keycombo
+>&Ctrl;<keycap
+>=</keycap
+></keycombo
+> düğmelerine basın. </para>
+      <screenshot>
+      <screeninfo
+>Yeni &LabPlot; hesap tablosu ekleme</screeninfo>
+      <mediaobject>
+	<imageobject>
+	  <imagedata fileref="tutorial-spreadsheet1.png" format="PNG"/>
+	</imageobject>
+	<textobject>
+	  <phrase
+>Yeni &LabPlot; hesap tablosu ekleme</phrase>
+	</textobject>
+      </mediaobject>
+      </screenshot>
+    </step>
+    <step>
+      <para
+>Hesap tablosunun birinci sütununun başlığına &LMB; ile tıklayın; ardından herhangi bir hücresine &RMB; ile tıklayın ve <menuchoice
+><guimenu
+>Seçim</guimenu
+><guisubmenu
+>Seçimi Şununla Doldur</guisubmenu
+><guimenuitem
+>Satır Numaraları</guimenuitem
+></menuchoice
+> ögesini seçin. </para>
+      <screenshot>
+      <screeninfo
+>Hesap tablosunun birinci sütununu doldurma</screeninfo>
+      <mediaobject>
+	<imageobject>
+	  <imagedata fileref="tutorial-spreadsheet2.png" format="PNG"/>
+	</imageobject>
+	<textobject>
+	  <phrase
+>Hesap tablosunun birinci sütununu doldurma</phrase>
+	</textobject>
+      </mediaobject>
+      </screenshot>
+      <para
+>Birinci sütunun veri sunumunu iyileştirmek için sağdaki <guilabel
+>Sütun Özellikleri</guilabel
+> bölmesinde <guilabel
+>Biçim</guilabel
+> açılır listesinden <guimenuitem
+>Otomatik (g)</guimenuitem
+> ögesini seçin. </para>
+    </step>
+    <step>
+      <para
+>Hesap tablosunun ikinci sütununun başlığına &RMB; ile tıklayın ve <menuchoice
+><guimenu
+>Veri Üret</guimenu
+><guimenuitem
+>Rastgele Değerler</guimenuitem
+></menuchoice
+> ögesini seçin. </para>
+      <screenshot>
+      <screeninfo
+>Hesap tablosunun ikinci sütununu doldurma</screeninfo>
+      <mediaobject>
+	<imageobject>
+	  <imagedata fileref="tutorial-spreadsheet3.png" format="PNG"/>
+	</imageobject>
+	<textobject>
+	  <phrase
+>Hesap tablosunun ikinci sütununu doldurma</phrase>
+	</textobject>
+      </mediaobject>
+      </screenshot>
+    </step>
+    <step>
+      <para
+><guilabel
+>Proje Tarayıcısı</guilabel
+> panelindeki <guilabel
+>Proje</guilabel
+> ögesine &RMB; ile tıklayın ve <menuchoice
+><guimenu
+>Yeni Ekle</guimenu
+><guimenuitem
+>Çalışma Sayfası</guimenuitem
+></menuchoice
+> ögesini seçin veya klavyede <keycombo
+>&Alt;<keycap
+>X</keycap
+></keycombo
+> düğmelerine basın. </para>
+      <screenshot>
+      <screeninfo
+>Yeni &LabPlot; çalışma sayfası ekleme</screeninfo>
+      <mediaobject>
+	<imageobject>
+	  <imagedata fileref="tutorial-spreadsheet4.png" format="PNG"/>
+	</imageobject>
+	<textobject>
+	  <phrase
+>Yeni &LabPlot; çalışma sayfası ekleme</phrase>
+	</textobject>
+      </mediaobject>
+      </screenshot>
+    </step>
+    <step>
+      <para
+><guilabel
+>Proje Tarayıcısı</guilabel
+> panelindeki <guilabel
+>Çalışma Sayfası</guilabel
+> ögesine &RMB; ile tıklayın ve <menuchoice
+><guimenu
+>Yeni Ekle</guimenu
+><guisubmenu
+>xy çizimi</guisubmenu
+><guimenuitem
+>kutu çizimi, dört eksen</guimenuitem
+></menuchoice
+> ögesini seçin. </para>
+      <screenshot>
+      <screeninfo
+>Çizime eksenler ekleme</screeninfo>
+      <mediaobject>
+	<imageobject>
+	  <imagedata fileref="tutorial-spreadsheet5.png" format="PNG"/>
+	</imageobject>
+	<textobject>
+	  <phrase
+>Çizime eksenler ekleme</phrase>
+	</textobject>
+      </mediaobject>
+      </screenshot>
+    </step>
+    <step>
+      <para
+><guilabel
+>Proje Tarayıcısı</guilabel
+> panelindeki <guilabel
+>xy çizimi</guilabel
+> ögesine &RMB; ile tıklayın ve <menuchoice
+><guimenu
+>Yeni Ekle</guimenu
+><guimenuitem
+>XY Eğrisi</guimenuitem
+></menuchoice
+> ögesini seçin. </para>
+      <screenshot>
+      <screeninfo
+>Yeni eğri ekleme</screeninfo>
+      <mediaobject>
+	<imageobject>
+	  <imagedata fileref="tutorial-spreadsheet6.png" format="PNG"/>
+	</imageobject>
+	<textobject>
+	  <phrase
+>Yeni eğri ekleme</phrase>
+	</textobject>
+      </mediaobject>
+      </screenshot>
+    </step>
+    <step>
+      <para
+>Sağdaki <guilabel
+>xy eğrisi özellikleri</guilabel
+> bölmesini kullanarak <guilabel
+>X verisi</guilabel
+> alanında <menuchoice
+><guimenu
+>Proje</guimenu
+><guisubmenu
+>Hesap Tablosu</guisubmenu
+><guimenuitem
+>1</guimenuitem
+></menuchoice
+> ögesini seçin (ögeye tıklayıp &Enter; düğmesine basmanız yeterlidir). <guilabel
+>Y verisi</guilabel
+> alanı için <guimenuitem
+>2</guimenuitem
+> ögesini seçmek üzere aynı yordamı kullanın. Sonuçlar çalışma sayfasında hemen gösterilir. </para>
+      <screenshot>
+      <screeninfo
+>Sıralanmamış verilerin çizimi</screeninfo>
+      <mediaobject>
+	<imageobject>
+	  <imagedata fileref="tutorial-spreadsheet7.png" format="PNG"/>
+	</imageobject>
+	<textobject>
+	  <phrase
+>Sıralanmamış verilerin çizimi</phrase>
+	</textobject>
+      </mediaobject>
+      </screenshot>
+    </step>
+    <step>
+      <para
+><guilabel
+>Proje Tarayıcısı</guilabel
+> panelindeki <guilabel
+>Hesap Tablosu</guilabel
+> ögesine &LMB; ile tıklayın; ardından ikinci sütun başlığına &RMB; ile tıklayın ve <menuchoice
+><guimenu
+>Sırala</guimenu
+><guimenuitem
+>Artan</guimenuitem
+></menuchoice
+> ögesini seçin. </para>
+      <screenshot>
+      <screeninfo
+>Hesap tablosunun ikinci sütununu sıralama</screeninfo>
+      <mediaobject>
+	<imageobject>
+	  <imagedata fileref="tutorial-spreadsheet8.png" format="PNG"/>
+	</imageobject>
+	<textobject>
+	  <phrase
+>Hesap tablosunun ikinci sütununu sıralama</phrase>
+	</textobject>
+      </mediaobject>
+      </screenshot>
+    </step>
+    <step>
+      <para
+>Sonuçları görmek için <guilabel
+>Proje Tarayıcısı</guilabel
+> panelindeki <guilabel
+>Çalışma Sayfası</guilabel
+> ögesine &LMB; ile tıklayın. </para>
+      <screenshot>
+      <screeninfo
+>Sıralanmış verilerin çizimi</screeninfo>
+      <mediaobject>
+	<imageobject>
+	  <imagedata fileref="tutorial-spreadsheet9.png" format="PNG"/>
+	</imageobject>
+	<textobject>
+	  <phrase
+>Sıralanmış verilerin çizimi</phrase>
+	</textobject>
+      </mediaobject>
+      </screenshot>
+    </step>
+  </procedure>
+</sect1>
+</chapter>
+
+<chapter id="examples">
+<title
+>Örnekler</title>
+<sect1 id="example-2d-plotting">
+    <title
+>2B Çizim</title>
+    <para
+>Çok yakında… </para>
+    </sect1>
+<sect1 id="example-signal">
+    <title
+>Sinyal İşleme</title>
+     
+    <variablelist>
+    <varlistentry>
+    <term
+>Fourier süzgeci</term>
+    <listitem>
+        <para
+>Mors kodu içeren bir zaman sinyali, ana bileşenini görmek için Fourier dönüşümüyle frekans uzayına dönüştürülür. Dar bir bant geçiren süzgeç uygulanarak Mors sinyali çıkarılır ve güzel bir “SOS” görülebilir: </para>
+        
+        <screenshot>
+        <mediaobject
+><imageobject
+><imagedata fileref="example-fourier_filter-1024x532.png"/>
+        </imageobject
+></mediaobject
+>            
+        </screenshot>
+        
+        </listitem>
+    </varlistentry>
+    </variablelist>
+    </sect1>
+<sect1 id="example-computing">
+    <title
+>Hesaplama</title>
+     
+    <variablelist>
+    <varlistentry>
+    <term
+>Maxima</term>
+    <listitem>
+        <para
+>Duffing osilatörünün kaotik dinamiklerini gösteren Maxima oturumu. Zorlamalı osilatörün diferansiyel denklemleri Maxima ile çözülmüştür. Yörünge, faz uzayı ve ilgili Poincaré dönüşümü LabPlot ile çizilmiştir: </para>
+        
+        <screenshot>
+        <mediaobject
+><imageobject
+><imagedata fileref="example-maxima_2-1024x532.png"/>
+        </imageobject
+></mediaobject
+>            
+        </screenshot>
+        
+        </listitem>
+    </varlistentry>
+    <varlistentry>
+    <term
+>Python</term>
+    <listitem>
+        <para
+>Blackman pencerelemesinin Fourier dönüşümü üzerindeki etkisini gösteren Python oturumu: </para>
+        
+        <screenshot>
+        <mediaobject
+><imageobject
+><imagedata fileref="example-FFT_python-1024x532.png"/>
+        </imageobject
+></mediaobject
+>            
+        </screenshot>
+        
+        </listitem>
+    </varlistentry>
+    </variablelist>
+    </sect1>
+<sect1 id="example-import-export">
+    <title
+>İçe/Dışa Aktarma</title>
+    <para
+>Çok yakında… </para>
+    </sect1>
+<sect1 id="example-tools">
+    <title
+>Araçlar</title>
+    <para
+>Çok yakında… </para>
+    </sect1>
+    
+</chapter>
+
+
+<chapter id="parser">
+<title
+>Ayrıştırıcı İşlevleri</title>
+<para
+>&LabPlot; ayrıştırıcısı aşağıdaki işlevleri kullanmanızı sağlar: </para>
+
+<sect1 id="parser-standard">
+<title
+>Standart İşlevler</title>
+
+<informaltable pgwide="1"
+><tgroup cols="2">
+
+<thead
+><row
+><entry
+>İşlev</entry
+><entry
+>Açıklama</entry
+></row
+></thead>
+
+<tbody>
+
+<row
+><entry
+>cbrt(x)</entry
+><entry
+><action
+>Küpkök</action
+></entry
+></row>
+<row
+><entry
+>ceil(x)</entry
+><entry
+><action
+>Yukarıdaki tam sayıya yuvarla</action
+></entry
+></row>
+<row
+><entry
+>fabs(x)</entry
+><entry
+><action
+>Mutlak değer</action
+></entry
+></row>
+<row
+><entry
+>gamma(x)</entry
+><entry
+><action
+>Gama işlevi</action
+></entry
+></row>
+<row
+><entry
+>ldexp(x,y)</entry
+><entry
+><action
+>x * 2<superscript
+>y</superscript
+></action
+></entry
+></row>
+<row
+><entry
+>ln(x)</entry
+><entry
+><action
+>Logaritma, taban e</action
+></entry
+></row>
+<row
+><entry
+>log(x)</entry
+><entry
+><action
+>Logaritma, taban e</action
+></entry
+></row>
+<row
+><entry
+>log1p(x)</entry
+><entry
+><action
+>log(1+x)</action
+></entry
+></row>
+<row
+><entry
+>log10(x)</entry
+><entry
+><action
+>Logaritma, taban 10</action
+></entry
+></row>
+<row
+><entry
+>logb(x)</entry
+><entry
+><action
+>Tabandan bağımsız üs</action
+></entry
+></row>
+<row
+><entry
+>pow(x,n)</entry
+><entry
+><action
+>Kuvvet işlevi x<superscript
+>n</superscript
+></action
+></entry
+></row>
+<row
+><entry
+>powint(x,n)</entry
+><entry
+><action
+>tam sayılı kuvvet işlevi x<superscript
+>n</superscript
+></action
+></entry
+></row>
+<row
+><entry
+>pow2(x)</entry
+><entry
+><action
+>Kuvvet işlevi x<superscript
+>2</superscript
+></action
+></entry
+></row>
+<row
+><entry
+>pow3(x)</entry
+><entry
+><action
+>Kuvvet işlevi x<superscript
+>3</superscript
+></action
+></entry
+></row>
+<row
+><entry
+>pow4(x)</entry
+><entry
+><action
+>Kuvvet işlevi x<superscript
+>4</superscript
+></action
+></entry
+></row>
+<row
+><entry
+>pow5(x)</entry
+><entry
+><action
+>Kuvvet işlevi x<superscript
+>5</superscript
+></action
+></entry
+></row>
+<row
+><entry
+>pow6(x)</entry
+><entry
+><action
+>Kuvvet işlevi x<superscript
+>6</superscript
+></action
+></entry
+></row>
+<row
+><entry
+>pow7(x)</entry
+><entry
+><action
+>Kuvvet işlevi x<superscript
+>7</superscript
+></action
+></entry
+></row>
+<row
+><entry
+>pow8(x)</entry
+><entry
+><action
+>Kuvvet işlevi x<superscript
+>8</superscript
+></action
+></entry
+></row>
+<row
+><entry
+>pow9(x)</entry
+><entry
+><action
+>Kuvvet işlevi x<superscript
+>9</superscript
+></action
+></entry
+></row>
+<row
+><entry
+>rint(x)</entry
+><entry
+><action
+>en yakın tam sayıya yuvarla</action
+></entry
+></row>
+<row
+><entry
+>round(x)</entry
+><entry
+><action
+>en yakın tam sayıya yuvarla</action
+></entry
+></row>
+<row
+><entry
+>sqrt(x)</entry
+><entry
+><action
+>Karekök</action
+></entry
+></row>
+<row
+><entry
+>tgamma(x)</entry
+><entry
+><action
+>Gama işlevi</action
+></entry
+></row>
+<row
+><entry
+>trunc(x)</entry
+><entry
+><action
+>x’e eşit veya x’ten küçük en büyük tam sayıyı döndürür</action
+></entry
+></row>
+
+</tbody
+></tgroup
+></informaltable>
+</sect1>
+
+<sect1 id="parser-trig">
+<title
+>Trigonometrik İşlevler</title>
+
+<informaltable pgwide="1"
+><tgroup cols="2">
+
+<thead
+><row
+><entry
+>İşlev</entry
+><entry
+>Açıklama</entry
+></row
+></thead>
+
+<tbody>
+
+    <row
+><entry
+>sin(x)</entry
+><entry
+><action
+>Sinüs</action
+></entry
+></row>
+    <row
+><entry
+>cos(x)</entry
+><entry
+><action
+>Kosinüs</action
+></entry
+></row>
+    <row
+><entry
+>tan(x)</entry
+><entry
+><action
+>Tanjant</action
+></entry
+></row>
+    <row
+><entry
+>asin(x)</entry
+><entry
+><action
+>Ters sinüs</action
+></entry
+></row>
+    <row
+><entry
+>acos(x)</entry
+><entry
+><action
+>Ters kosinüs</action
+></entry
+></row>
+    <row
+><entry
+>atan(x)</entry
+><entry
+><action
+>Ters tanjant</action
+></entry
+></row>
+    <row
+><entry
+>atan2(y,x)</entry
+><entry
+><action
+>İki değişkenli ters tanjant işlevi</action
+></entry
+></row>
+    <row
+><entry
+>sinh(x)</entry
+><entry
+><action
+>Hiperbolik sinüs</action
+></entry
+></row>
+    <row
+><entry
+>cosh(x)</entry
+><entry
+><action
+>Hiperbolik kosinüs</action
+></entry
+></row>
+    <row
+><entry
+>tanh(x)</entry
+><entry
+><action
+>Hiperbolik tanjant</action
+></entry
+></row>
+    <row
+><entry
+>asinh(x)</entry
+><entry
+><action
+>Ark hiperbolik sinüs</action
+></entry
+></row>
+    <row
+><entry
+>acosh(x)</entry
+><entry
+><action
+>Ark hiperbolik kosinüs</action
+></entry
+></row>
+    <row
+><entry
+>atanh(x)</entry
+><entry
+><action
+>Ark hiperbolik tanjant</action
+></entry
+></row>
+    <row
+><entry
+>sec(x)</entry
+><entry
+><action
+>Sekant</action
+></entry
+></row>
+    <row
+><entry
+>csc(x)</entry
+><entry
+><action
+>Kosekant</action
+></entry
+></row>
+    <row
+><entry
+>cot(x)</entry
+><entry
+><action
+>Kotanjant</action
+></entry
+></row>
+    <row
+><entry
+>asec(x)</entry
+><entry
+><action
+>Ark sekant</action
+></entry
+></row>
+    <row
+><entry
+>acsc(x)</entry
+><entry
+><action
+>Ark kosekant</action
+></entry
+></row>
+    <row
+><entry
+>acot(x)</entry
+><entry
+><action
+>Ark kotanjant</action
+></entry
+></row>
+    <row
+><entry
+>sech(x)</entry
+><entry
+><action
+>Hiperbolik sekant</action
+></entry
+></row>
+    <row
+><entry
+>csch(x)</entry
+><entry
+><action
+>Hiperbolik kosekant</action
+></entry
+></row>
+    <row
+><entry
+>coth(x)</entry
+><entry
+><action
+>Hiperbolik kotanjant</action
+></entry
+></row>
+    <row
+><entry
+>asech(x)</entry
+><entry
+><action
+>Ark hiperbolik sekant</action
+></entry
+></row>
+    <row
+><entry
+>acsch(x)</entry
+><entry
+><action
+>Ark hiperbolik kosekant</action
+></entry
+></row>
+    <row
+><entry
+>acoth(x)</entry
+><entry
+><action
+>Ark hiperbolik kotanjant</action
+></entry
+></row>
+    <row
+><entry
+>sinc(x)</entry
+><entry
+><action
+>Sinc işlevi sin(&pi; x) / (&pi; x)</action
+></entry
+></row>
+    <row
+><entry
+>logsinh(x)</entry
+><entry
+><action
+>log(sinh(x)) (x &gt; 0 için)</action
+></entry
+></row>
+    <row
+><entry
+>logcosh(x)</entry
+><entry
+><action
+>log(cosh(x))</action
+></entry
+></row>
+    <row
+><entry
+>hypot(x,y)</entry
+><entry
+><action
+>Hipotenüs işlevi &radic;{x<superscript
+>2</superscript
+> + y<superscript
+>2</superscript
+>}</action
+></entry
+></row>
+    <row
+><entry
+>hypot3(x,y,z)</entry
+><entry
+><action
+>&radic;{x<superscript
+>2</superscript
+> + y<superscript
+>2</superscript
+> + z<superscript
+>2</superscript
+>}</action
+></entry
+></row>
+    <row
+><entry
+>anglesymm(&alpha;)</entry
+><entry
+><action
+>&alpha; açısını (-&pi;,&pi;] eriminde olmaya zorla</action
+></entry
+></row>
+    <row
+><entry
+>anglepos(&alpha;)</entry
+><entry
+><action
+>&alpha; açısını (0,2&pi;] eriminde olmaya zorla</action
+></entry
+></row>
+
+</tbody
+></tgroup
+></informaltable>
+</sect1>
+
+
+<sect1 id="parser-gsl">
+<title
+>Özel İşlevler</title>
+<para
+>İşlevler hakkında daha çok bilgi için GSL belgelerine bakın. </para>
+<informaltable pgwide="1"
+><tgroup cols="2">
+
+<thead
+><row
+><entry
+>İşlev</entry
+><entry
+>Açıklama</entry
+></row
+></thead>
+
+<tbody>
+
+<row
+><entry
+>Ai(x)</entry
+><entry
+><action
+>Ai(x) Airy işlevi</action
+></entry
+></row>
+<row
+><entry
+>Bi(x)</entry
+><entry
+><action
+>Bi(x) Airy işlevi</action
+></entry
+></row>
+<row
+><entry
+>Ais(x)</entry
+><entry
+><action
+>S<subscript
+>Ai</subscript
+>(x) Airy işlevinin ölçeklenmiş sürümü</action
+></entry
+></row>
+<row
+><entry
+>Bis(x)</entry
+><entry
+><action
+>S<subscript
+>Bi</subscript
+>(x) Airy işlevinin ölçeklenmiş sürümü</action
+></entry
+></row>
+<row
+><entry
+>Aid(x)</entry
+><entry
+><action
+>Airy işlevinin türevi Ai'(x)</action
+></entry
+></row>
+<row
+><entry
+>Bid(x)</entry
+><entry
+><action
+>Airy işlevinin türevi Bi'(x)</action
+></entry
+></row>
+<row
+><entry
+>Aids(x)</entry
+><entry
+><action
+>Ölçeklenmiş S<subscript
+>Ai</subscript
+>(x) Airy işlevinin türevi</action
+></entry
+></row>
+<row
+><entry
+>Bids(x)</entry
+><entry
+><action
+>Ölçeklenmiş S<subscript
+>Bi</subscript
+>(x) Airy işlevinin türevi</action
+></entry
+></row>
+<row
+><entry
+>Ai0(s)</entry
+><entry
+><action
+>Ai(x) Airy işlevinin s. sıfırı</action
+></entry
+></row>
+<row
+><entry
+>Bi0(s)</entry
+><entry
+><action
+>Bi(x) Airy işlevinin s. sıfırı</action
+></entry
+></row>
+<row
+><entry
+>Aid0(s)</entry
+><entry
+><action
+>Ai'(x) Airy işlevinin türevinin s. sıfırı</action
+></entry
+></row>
+<row
+><entry
+>Bid0(s)</entry
+><entry
+><action
+>Bi'(x) Airy işlevinin türevinin s. sıfırı</action
+></entry
+></row>
+<row
+><entry
+>J0(x)</entry
+><entry
+><action
+>Sıfırıncı dereceden düzenli silindirik Bessel işlevi, J<subscript
+>0</subscript
+>(x)</action
+></entry
+></row>
+<row
+><entry
+>J1(x)</entry
+><entry
+><action
+>Birinci dereceden düzenli silindirik Bessel işlevi, J<subscript
+>1</subscript
+>(x)</action
+></entry
+></row>
+<row
+><entry
+>Jn(n,x)</entry
+><entry
+><action
+>N. dereceden düzenli silindirik Bessel işlevi, J<subscript
+>n</subscript
+>(x)</action
+></entry
+></row>
+<row
+><entry
+>Y0(x)</entry
+><entry
+><action
+>Sıfırıncı dereceden düzensiz silindirik Bessel işlevi, Y<subscript
+>0</subscript
+>(x)</action
+></entry
+></row>
+<row
+><entry
+>Y1(x)</entry
+><entry
+><action
+>Birinci dereceden düzensiz silindirik Bessel işlevi, Y<subscript
+>1</subscript
+>(x)</action
+></entry
+></row>
+<row
+><entry
+>Yn(n,x)</entry
+><entry
+><action
+>N. dereceden düzensiz silindirik Bessel işlevi, Y<subscript
+>n</subscript
+>(x)</action
+></entry
+></row>
+<row
+><entry
+>I0(x)</entry
+><entry
+><action
+>Sıfırıncı dereceden düzenli modifiye silindirik Bessel işlevi, I<subscript
+>0</subscript
+>(x)</action
+></entry
+></row>
+<row
+><entry
+>I1(x)</entry
+><entry
+><action
+>Birinci dereceden düzenli modifiye silindirik Bessel işlevi, I<subscript
+>1</subscript
+>(x)</action
+></entry
+></row>
+<row
+><entry
+>In(n,x)</entry
+><entry
+><action
+>N. dereceden düzenli modifiye silindirik Bessel işlevi, I<subscript
+>n</subscript
+>(x)</action
+></entry
+></row>
+<row
+><entry
+>I0s(x)</entry
+><entry
+><action
+>Sıfırıncı dereceden ölçeklenmiş düzenli modifiye silindirik Bessel işlevi, exp (−|x|) I<subscript
+>0</subscript
+>(x)</action
+></entry
+></row>
+<row
+><entry
+>I1s(x)</entry
+><entry
+><action
+>Birinci dereceden ölçeklenmiş düzenli modifiye silindirik Bessel işlevi, exp(−|x|) I<subscript
+>1</subscript
+>(x)</action
+></entry
+></row>
+<row
+><entry
+>Ins(n,x)</entry
+><entry
+><action
+>N. dereceden ölçeklenmiş düzenli modifiye silindirik Bessel işlevi, exp(−|x|) I<subscript
+>n</subscript
+>(x)</action
+></entry
+></row>
+<row
+><entry
+>K0(x)</entry
+><entry
+><action
+>Sıfırıncı dereceden düzensiz modifiye silindirik Bessel işlevi, K<subscript
+>0</subscript
+>(x)</action
+></entry
+></row>
+<row
+><entry
+>K1(x)</entry
+><entry
+><action
+>Birinci dereceden düzensiz modifiye silindirik Bessel işlevi, K<subscript
+>1</subscript
+>(x)</action
+></entry
+></row>
+<row
+><entry
+>Kn(n,x)</entry
+><entry
+><action
+>N. dereceden düzensiz modifiye silindirik Bessel işlevi, K<subscript
+>n</subscript
+>(x)</action
+></entry
+></row>
+<row
+><entry
+>K0s(x)</entry
+><entry
+><action
+>Sıfırıncı dereceden ölçeklenmiş düzensiz modifiye silindirik Bessel işlevi, exp(x) K<subscript
+>0</subscript
+>(x)</action
+></entry
+></row>
+<row
+><entry
+>K1s(x)</entry
+><entry
+><action
+>Birinci dereceden ölçeklenmiş düzensiz modifiye silindirik Bessel işlevi, exp(x) K<subscript
+>1</subscript
+>(x)</action
+></entry
+></row>
+<row
+><entry
+>Kns(n,x)</entry
+><entry
+><action
+>N. dereceden ölçeklenmiş düzensiz modifiye silindirik Bessel işlevi, exp(x) K<subscript
+>n</subscript
+>(x)</action
+></entry
+></row>
+<row
+><entry
+>j0(x)</entry
+><entry
+><action
+>Sıfırıncı dereceden düzenli küresel Bessel işlevi, j<subscript
+>0</subscript
+>(x)</action
+></entry
+></row>
+<row
+><entry
+>j1(x)</entry
+><entry
+><action
+>Birinci dereceden düzenli küresel Bessel işlevi, j<subscript
+>1</subscript
+>(x)</action
+></entry
+></row>
+<row
+><entry
+>j2(x)</entry
+><entry
+><action
+>İkinci dereceden düzenli küresel Bessel işlevi, j<subscript
+>2</subscript
+>(x)</action
+></entry
+></row>
+<row
+><entry
+>jl(l,x)</entry
+><entry
+><action
+>L. dereceden düzenli küresel Bessel işlevi, j<subscript
+>l</subscript
+>(x)</action
+></entry
+></row>
+<row
+><entry
+>y0(x)</entry
+><entry
+><action
+>Sıfırıncı dereceden düzensiz küresel Bessel işlevi, y<subscript
+>0</subscript
+>(x)</action
+></entry
+></row>
+<row
+><entry
+>y1(x)</entry
+><entry
+><action
+>Birinci dereceden düzensiz küresel Bessel işlevi, y<subscript
+>1</subscript
+>(x)</action
+></entry
+></row>
+<row
+><entry
+>y2(x)</entry
+><entry
+><action
+>İkinci dereceden düzensiz küresel Bessel işlevi, y<subscript
+>2</subscript
+>(x)</action
+></entry
+></row>
+<row
+><entry
+>yl(l,x)</entry
+><entry
+><action
+>L. dereceden düzensiz küresel Bessel işlevi, y<subscript
+>l</subscript
+>(x)</action
+></entry
+></row>
+<row
+><entry
+>i0s(x)</entry
+><entry
+><action
+>Sıfırıncı dereceden ölçeklenmiş düzenli modifiye küresel Bessel işlevi, exp(−|x|) i<subscript
+>0</subscript
+>(x)</action
+></entry
+></row>
+<row
+><entry
+>i1s(x)</entry
+><entry
+><action
+>Birinci dereceden ölçeklenmiş düzenli modifiye küresel Bessel işlevi, exp(−|x|) i<subscript
+>1</subscript
+>(x)</action
+></entry
+></row>
+<row
+><entry
+>i2s(x)</entry
+><entry
+><action
+>İkinci dereceden ölçeklenmiş düzenli modifiye küresel Bessel işlevi, exp(−|x|) i<subscript
+>2</subscript
+>(x)</action
+></entry
+></row>
+<row
+><entry
+>ils(l,x)</entry
+><entry
+><action
+>L. dereceden ölçeklenmiş düzenli modifiye küresel Bessel işlevi, exp(−|x|) i<subscript
+>l</subscript
+>(x)</action
+></entry
+></row>
+<row
+><entry
+>k0s(x)</entry
+><entry
+><action
+>Sıfırıncı dereceden ölçeklenmiş düzensiz modifiye küresel Bessel işlevi, exp(x) k<subscript
+>0</subscript
+>(x)</action
+></entry
+></row>
+<row
+><entry
+>k1s(x)</entry
+><entry
+><action
+>Birinci dereceden ölçeklenmiş düzensiz modifiye küresel Bessel işlevi, exp(x) k<subscript
+>1</subscript
+>(x)</action
+></entry
+></row>
+<row
+><entry
+>k2s(x)</entry
+><entry
+><action
+>İkinci dereceden ölçeklenmiş düzensiz modifiye küresel Bessel işlevi, exp(x) k<subscript
+>2</subscript
+>(x)</action
+></entry
+></row>
+<row
+><entry
+>kls(l,x)</entry
+><entry
+><action
+>L. dereceden ölçeklenmiş düzensiz modifiye küresel Bessel işlevi, exp(x) k<subscript
+>l</subscript
+>(x)</action
+></entry
+></row>
+<row
+><entry
+>Jnu(&nu;,x)</entry
+><entry
+><action
+>&nu; kesirli derecesinden düzenli silindirik Bessel işlevi, J<subscript
+>&nu;</subscript
+>(x)</action
+></entry
+></row>
+<row
+><entry
+>Ynu(&nu;,x)</entry
+><entry
+><action
+>&nu; kesirli derecesinden düzensiz silindirik Bessel işlevi, Y<subscript
+>&nu;</subscript
+>(x)</action
+></entry
+></row>
+<row
+><entry
+>Inu(&nu;,x)</entry
+><entry
+><action
+>&nu; kesirli derecesinden düzenli modifiye Bessel işlevi, I<subscript
+>&nu;</subscript
+>(x)</action
+></entry
+></row>
+<row
+><entry
+>Inus(&nu;,x)</entry
+><entry
+><action
+>&nu; kesirli derecesinden ölçeklenmiş düzenli modifiye Bessel işlevi, exp(−|x|) I<subscript
+>&nu;</subscript
+>(x)</action
+></entry
+></row>
+<row
+><entry
+>Knu(&nu;,x)</entry
+><entry
+><action
+>&nu; kesirli derecesinden düzensiz modifiye Bessel işlevi, K<subscript
+>&nu;</subscript
+>(x)</action
+></entry
+></row>
+<row
+><entry
+>lnKnu(&nu;,x)</entry
+><entry
+><action
+>&nu; kesirli derecesinden düzensiz modifiye Bessel işlevinin logaritması, ln(K<subscript
+>&nu;</subscript
+>(x))</action
+></entry
+></row>
+<row
+><entry
+>Knus(&nu;,x)</entry
+><entry
+><action
+>&nu; kesirli derecesinden ölçeklenmiş düzensiz modifiye Bessel işlevi, exp(|x|) K<subscript
+>&nu;</subscript
+>(x)</action
+></entry
+></row>
+<row
+><entry
+>J0_0(s)</entry
+><entry
+><action
+>J<subscript
+>0</subscript
+>(x) Bessel işlevinin s. pozitif sıfırı</action
+></entry
+></row>
+<row
+><entry
+>J1_0(s)</entry
+><entry
+><action
+>J<subscript
+>1</subscript
+>(x) Bessel işlevinin s. pozitif sıfırı</action
+></entry
+></row>
+<row
+><entry
+>Jnu_0(nu,s)</entry
+><entry
+><action
+>J<subscript
+>&nu;</subscript
+>(x) Bessel işlevinin s. pozitif sıfırı</action
+></entry
+></row>
+<row
+><entry
+>clausen(x)</entry
+><entry
+><action
+>Clausen integrali Cl<subscript
+>2</subscript
+>(x)</action
+></entry
+></row>
+<row
+><entry
+>hydrogenicR_1(Z,R)</entry
+><entry
+><action
+>En düşük dereceden normalleştirilmiş hidrojen benzeri bağlı durum radyal dalga işlevi R<subscript
+>1</subscript
+> := 2Z &radic;Z exp(-Z r)</action
+></entry
+></row>
+<row
+><entry
+>hydrogenicR(n,l,Z,R)</entry
+><entry
+><action
+>n. normalleştirilmiş hidrojen bağlı durum radyal dalga işlevi</action
+></entry
+></row>
+<row
+><entry
+>dawson(x)</entry
+><entry
+><action
+>Dawson integrali</action
+></entry
+></row>
+<row
+><entry
+>D1(x)</entry
+><entry
+><action
+>Birinci dereceden Debye işlevi D<subscript
+>1</subscript
+>(x) = (1/x) &int;<subscript
+>0</subscript
+><superscript
+>x</superscript
+>(t/(e<superscript
+>t</superscript
+> − 1)) dt</action
+></entry
+></row>
+<row
+><entry
+>D2(x)</entry
+><entry
+><action
+>İkinci dereceden Debye işlevi D<subscript
+>2</subscript
+>(x) = (2/x<superscript
+>2</superscript
+>) &int;<subscript
+>0</subscript
+><superscript
+>x</superscript
+> (t<superscript
+>2</superscript
+>/(e<superscript
+>t</superscript
+> − 1)) dt</action
+></entry
+></row>
+<row
+><entry
+>D3(x)</entry
+><entry
+><action
+>Üçüncü dereceden Debye işlevi D<subscript
+>3</subscript
+>(x) = (3/x<superscript
+>3</superscript
+>) &int;<subscript
+>0</subscript
+><superscript
+>x</superscript
+> (t<superscript
+>3</superscript
+>/(e<superscript
+>t</superscript
+> − 1)) dt</action
+></entry
+></row>
+<row
+><entry
+>D4(x)</entry
+><entry
+><action
+>Dördüncü dereceden Debye işlevi D<subscript
+>4</subscript
+>(x) = (4/x<superscript
+>4</superscript
+>) &int;<subscript
+>0</subscript
+><superscript
+>x</superscript
+> (t<superscript
+>4</superscript
+>/(e<superscript
+>t</superscript
+> − 1)) dt</action
+></entry
+></row>
+<row
+><entry
+>D5(x)</entry
+><entry
+><action
+>Beşinci dereceden Debye işlevi D<subscript
+>5</subscript
+>(x) = (5/x<superscript
+>5</superscript
+>) &int;<subscript
+>0</subscript
+><superscript
+>x</superscript
+> (t<superscript
+>5</superscript
+>/(e<superscript
+>t</superscript
+> − 1)) dt</action
+></entry
+></row>
+<row
+><entry
+>D6(x)</entry
+><entry
+><action
+>Altıncı dereceden Debye işlevi D<subscript
+>6</subscript
+>(x) = (6/x<superscript
+>6</superscript
+>) &int;<subscript
+>0</subscript
+><superscript
+>x</superscript
+> (t<superscript
+>6</superscript
+>/(e<superscript
+>t</superscript
+> − 1)) dt</action
+></entry
+></row>
+<row
+><entry
+>Li2(x)</entry
+><entry
+><action
+>Dilogaritma</action
+></entry
+></row>
+<row
+><entry
+>Kc(k)</entry
+><entry
+><action
+>Tam eliptik integral K(k)</action
+></entry
+></row>
+<row
+><entry
+>Ec(k)</entry
+><entry
+><action
+>Tam eliptik integral E(k)</action
+></entry
+></row>
+<row
+><entry
+>F(phi,k)</entry
+><entry
+><action
+>Tamamlanmamış eliptik integral F(phi,k)</action
+></entry
+></row>
+<row
+><entry
+>E(phi,k)</entry
+><entry
+><action
+>Tamamlanmamış eliptik integral E(phi,k)</action
+></entry
+></row>
+<row
+><entry
+>P(phi,k,n)</entry
+><entry
+><action
+>Tamamlanmamış eliptik integral P(phi,k,n)</action
+></entry
+></row>
+<row
+><entry
+>D(phi,k,n)</entry
+><entry
+><action
+>Tamamlanmamış eliptik integral D(phi,k,n)</action
+></entry
+></row>
+<row
+><entry
+>RC(x,y)</entry
+><entry
+><action
+>Tamamlanmamış eliptik integral RC(x,y)</action
+></entry
+></row>
+<row
+><entry
+>RD(x,y,z)</entry
+><entry
+><action
+>Tamamlanmamış eliptik integral RD(x,y,z)</action
+></entry
+></row>
+<row
+><entry
+>RF(x,y,z)</entry
+><entry
+><action
+>Tamamlanmamış eliptik integral RF(x,y,z)</action
+></entry
+></row>
+<row
+><entry
+>RJ(x,y,z)</entry
+><entry
+><action
+>Tamamlanmamış eliptik integral RJ(x,y,z,p)</action
+></entry
+></row>
+<row
+><entry
+>erf(x)</entry
+><entry
+><action
+>Hata işlevi erf(x) = 2/&radic;&pi; &int;<subscript
+>0</subscript
+><superscript
+>x</superscript
+> exp(-t<superscript
+>2</superscript
+>) dt</action
+></entry
+></row>
+<row
+><entry
+>erfc(x)</entry
+><entry
+><action
+>Tümleyici hata işlevi erfc(x) = 1 − erf(x) = 2/&radic;&pi; &int;<subscript
+>x</subscript
+><superscript
+>&infin;</superscript
+> exp(−t<superscript
+>2</superscript
+>) dt</action
+></entry
+></row>
+<row
+><entry
+>log_erfc(x)</entry
+><entry
+><action
+>Tümleyici hata işlevinin logaritması log(erfc(x))</action
+></entry
+></row>
+<row
+><entry
+>erf_Z(x)</entry
+><entry
+><action
+>Gauss olasılık işlevi Z(x) = (1/(2&pi;)) exp(-x<superscript
+>2</superscript
+>/2)</action
+></entry
+></row>
+<row
+><entry
+>erf_Q(x)</entry
+><entry
+><action
+>Gauss olasılık işlevinin üst kuyruğu Q(x) = (1/(2&pi;)) &int;<subscript
+>x</subscript
+><superscript
+>&infin;</superscript
+> exp(-t<superscript
+>2</superscript
+>/2) dt</action
+></entry
+></row>
+<row
+><entry
+>hazard(x)</entry
+><entry
+><action
+>Normal dağılımın tehlike işlevi</action
+></entry
+></row>
+<row
+><entry
+>exp(x)</entry
+><entry
+><action
+>Üstel, taban e</action
+></entry
+></row>
+<row
+><entry
+>expm1(x)</entry
+><entry
+><action
+>exp(x)-1</action
+></entry
+></row>
+<row
+><entry
+>exp_mult(x,y)</entry
+><entry
+><action
+>x’in üstelini alır ve y exp(x) çarpımını döndürmek için y çarpanıyla çarpar</action
+></entry
+></row>
+<row
+><entry
+>exprel(x)</entry
+><entry
+><action
+>(exp(x)-1)/x, küçük x için doğru sonuç veren bir algoritma kullanır</action
+></entry
+></row>
+<row
+><entry
+>exprel2(x)</entry
+><entry
+><action
+>2(exp(x)-1-x)/x<superscript
+>2</superscript
+>, küçük x için doğru sonuç veren bir algoritma kullanır</action
+></entry
+></row>
+<row
+><entry
+>expreln(n,x)</entry
+><entry
+><action
+>n-göreli üstel; “exprel” işlevlerinin n. genellemesidir</action
+></entry
+></row>
+<row
+><entry
+>E1(x)</entry
+><entry
+><action
+>Üstel integral E<subscript
+>1</subscript
+>(x), E<subscript
+>1</subscript
+>(x) := Re &int;<subscript
+>1</subscript
+><superscript
+>&infin;</superscript
+> exp(-xt)/t dt</action
+></entry
+></row>
+<row
+><entry
+>E2(x)</entry
+><entry
+><action
+>İkinci dereceden üstel integral E<subscript
+>2</subscript
+>(x), E<subscript
+>2</subscript
+>(x) := Re &int;<subscript
+>1</subscript
+><superscript
+>&infin;</superscript
+> exp(-xt)/t<superscript
+>2</superscript
+> dt</action
+></entry
+></row>
+<row
+><entry
+>En(x)</entry
+><entry
+><action
+>n. dereceden üstel integral E_n(x), E<subscript
+>n</subscript
+>(x) := Re &int;<subscript
+>1</subscript
+><superscript
+>&infin;</superscript
+> exp(-xt)/t<superscript
+>n</superscript
+> dt)</action
+></entry
+></row>
+<row
+><entry
+>Ei(x)</entry
+><entry
+><action
+>Üstel integral E_i(x), Ei(x) := PV(&int;<subscript
+>-x</subscript
+><superscript
+>&infin;</superscript
+> exp(-t)/t dt)</action
+></entry
+></row>
+<row
+><entry
+>shi(x)</entry
+><entry
+><action
+>Shi(x) = &int;<subscript
+>0</subscript
+><superscript
+>x</superscript
+> sinh(t)/t dt</action
+></entry
+></row>
+<row
+><entry
+>chi(x)</entry
+><entry
+><action
+>İntegral Chi(x) := Re[ &gamma;<subscript
+>E</subscript
+> + log(x) + &int;<subscript
+>0</subscript
+><superscript
+>x</superscript
+> (cosh[t]-1)/t dt ]</action
+></entry
+></row>
+<row
+><entry
+>Ei3(x)</entry
+><entry
+><action
+>Üstel integral Ei<subscript
+>3</subscript
+>(x) = &int;<subscript
+>0</subscript
+><superscript
+>x</superscript
+> exp(-t<superscript
+>3</superscript
+>) dt (x &gt;= 0 için)</action
+></entry
+></row>
+<row
+><entry
+>si(x)</entry
+><entry
+><action
+>Sinüs integrali Si(x) = &int;<subscript
+>0</subscript
+><superscript
+>x</superscript
+> sin(t)/t dt</action
+></entry
+></row>
+<row
+><entry
+>ci(x)</entry
+><entry
+><action
+>Kosinüs integrali Ci(x) = -&int;<subscript
+>x</subscript
+><superscript
+>&infin;</superscript
+> cos(t)/t dt (x &gt; 0 için)</action
+></entry
+></row>
+<row
+><entry
+>atanint(x)</entry
+><entry
+><action
+>Ark tanjant integrali AtanInt(x) = &int;<subscript
+>0</subscript
+><superscript
+>x</superscript
+> arctan(t)/t dt</action
+></entry
+></row>
+<row
+><entry
+>Fm1(x)</entry
+><entry
+><action
+>İndisi −1 olan tam Fermi–Dirac integrali, F<subscript
+>-1</subscript
+>(x) = e<superscript
+>x</superscript
+> / (1 + e<superscript
+>x</superscript
+>)</action
+></entry
+></row>
+<row
+><entry
+>F0(x)</entry
+><entry
+><action
+>İndisi 0 olan tam Fermi–Dirac integrali, F<subscript
+>0</subscript
+>(x) = ln(1 + e<superscript
+>x</superscript
+>)</action
+></entry
+></row>
+<row
+><entry
+>F1(x)</entry
+><entry
+><action
+>İndisi 1 olan tam Fermi–Dirac integrali, F<subscript
+>1</subscript
+>(x) = &int;<subscript
+>0</subscript
+><superscript
+>&infin;</superscript
+> (t /(exp(t-x)+1)) dt</action
+></entry
+></row>
+<row
+><entry
+>F2(x)</entry
+><entry
+><action
+>İndisi 2 olan tam Fermi–Dirac integrali, F<subscript
+>2</subscript
+>(x) = (1/2) &int;<subscript
+>0</subscript
+><superscript
+>&infin;</superscript
+> (t<superscript
+>2</superscript
+> /(exp(t-x)+1)) dt</action
+></entry
+></row>
+<row
+><entry
+>Fj(j,x)</entry
+><entry
+><action
+>İndisi j olan tam Fermi–Dirac integrali, F<subscript
+>j</subscript
+>(x) = (1/&Gamma;(j+1)) &int;<subscript
+>0</subscript
+><superscript
+>&infin;</superscript
+> (t<superscript
+>j</superscript
+> /(exp(t-x)+1)) dt</action
+></entry
+></row>
+<row
+><entry
+>Fmhalf(x)</entry
+><entry
+><action
+>Tam Fermi–Dirac integrali F<subscript
+>-1/2</subscript
+>(x)</action
+></entry
+></row>
+<row
+><entry
+>Fhalf(x)</entry
+><entry
+><action
+>Tam Fermi–Dirac integrali F<subscript
+>1/2</subscript
+>(x)</action
+></entry
+></row>
+<row
+><entry
+>F3half(x)</entry
+><entry
+><action
+>Tam Fermi–Dirac integrali F<subscript
+>3/2</subscript
+>(x)</action
+></entry
+></row>
+<row
+><entry
+>Finc0(x,b)</entry
+><entry
+><action
+>İndisi sıfır olan tamamlanmamış Fermi–Dirac integrali, F<subscript
+>0</subscript
+>(x,b) = ln(1 + e<superscript
+>b−x</superscript
+>) − (b−x)</action
+></entry
+></row>
+<row
+><entry
+>lngamma(x)</entry
+><entry
+><action
+>Gama işlevinin logaritması</action
+></entry
+></row>
+<row
+><entry
+>gammastar(x)</entry
+><entry
+><action
+>Düzenlenmiş gama işlevi &Gamma;<superscript
+>*</superscript
+>(x) (x &gt; 0 için)</action
+></entry
+></row>
+<row
+><entry
+>gammainv(x)</entry
+><entry
+><action
+>Gama işlevinin çarpmaya göre tersi, 1/&Gamma;(x); gerçel Lanczos yöntemini kullanır.</action
+></entry
+></row>
+<row
+><entry
+>fact(n)</entry
+><entry
+><action
+>n! faktöriyel</action
+></entry
+></row>
+<row
+><entry
+>doublefact(n)</entry
+><entry
+><action
+>Çift faktöriyel n!! = n(n-2)(n-4)...</action
+></entry
+></row>
+<row
+><entry
+>lnfact(n)</entry
+><entry
+><action
+>n faktöriyelinin logaritması, log(n!)</action
+></entry
+></row>
+<row
+><entry
+>lndoublefact(n)</entry
+><entry
+><action
+>Çift faktöriyelin logaritması log(n!!)</action
+></entry
+></row>
+<row
+><entry
+>choose(n,m)</entry
+><entry
+><action
+>Birleşim çarpanı “n’nin m’li birleşimi” = n!/(m!(n-m)!)</action
+></entry
+></row>
+<row
+><entry
+>lnchoose(n,m)</entry
+><entry
+><action
+>“n’nin m’li birleşimi” değerinin logaritması</action
+></entry
+></row>
+<row
+><entry
+>taylor(n,x)</entry
+><entry
+><action
+>Taylor katsayısı x<superscript
+>n</superscript
+> / n! (x 
+>= 0, n 
+>= 0 için)</action
+></entry
+></row>
+<row
+><entry
+>poch(a,x)</entry
+><entry
+><action
+>Pochhammer sembolü (a)<subscript
+>x</subscript
+> := &Gamma;(a + x)/&Gamma;(x)</action
+></entry
+></row>
+<row
+><entry
+>lnpoch(a,x)</entry
+><entry
+><action
+>Pochhammer sembolünün logaritması (a)<subscript
+>x</subscript
+> := &Gamma;(a + x)/&Gamma;(x)</action
+></entry
+></row>
+<row
+><entry
+>pochrel(a,x)</entry
+><entry
+><action
+>Göreli Pochhammer sembolü ((a,x) − 1)/x burada (a,x) = (a)<subscript
+>x</subscript
+> := &Gamma;(a + x)/&Gamma;(a)</action
+></entry
+></row>
+<row
+><entry
+>gammainc(a,x)</entry
+><entry
+><action
+>Tamamlanmamış gama işlevi &Gamma;(a,x) = &int;<subscript
+>x</subscript
+><superscript
+>&infin;</superscript
+> t<superscript
+>a-1</superscript
+> exp(-t) dt (a &gt; 0, x &gt;= 0 için)</action
+></entry
+></row>
+<row
+><entry
+>gammaincQ(a,x)</entry
+><entry
+><action
+>Normalleştirilmiş tamamlanmamış gama işlevi P(a,x) = 1/&Gamma;(a) &int;<subscript
+>x</subscript
+><superscript
+>&infin;</superscript
+> t<superscript
+>a-1</superscript
+> exp(-t) dt (a &gt; 0, x &gt;= 0 için)</action
+></entry
+></row>
+<row
+><entry
+>gammaincP(a,x)</entry
+><entry
+><action
+>Tümleyici normalleştirilmiş tamamlanmamış gama işlevi P(a,x) = 1/&Gamma;(a) &int;<subscript
+>0</subscript
+><superscript
+>x</superscript
+> t<superscript
+>a-1</superscript
+> exp(-t) dt (a &gt; 0, x &gt;= 0 için)</action
+></entry
+></row>
+<row
+><entry
+>beta(a,b)</entry
+><entry
+><action
+>Beta işlevi, B(a,b) = &Gamma;(a) &Gamma;(b)/&Gamma;(a+b) (a &gt; 0, b &gt; 0 için)</action
+></entry
+></row>
+<row
+><entry
+>lnbeta(a,b)</entry
+><entry
+><action
+>Beta işlevinin logaritması, log(B(a,b)) (a &gt; 0, b &gt; 0 için)</action
+></entry
+></row>
+<row
+><entry
+>betainc(a,b,x)</entry
+><entry
+><action
+>Normalleştirilmiş tamamlanmamış beta işlevi B_x(a,b)/B(a,b) (a &gt; 0, b &gt; 0 için) </action
+></entry
+></row>
+<row
+><entry
+>C1(&lambda;,x)</entry
+><entry
+><action
+>Gegenbauer polinomu C<superscript
+>&lambda;</superscript
+><subscript
+>1</subscript
+>(x)</action
+></entry
+></row>
+<row
+><entry
+>C2(&lambda;,x)</entry
+><entry
+><action
+>Gegenbauer polinomu C<superscript
+>&lambda;</superscript
+><subscript
+>2</subscript
+>(x)</action
+></entry
+></row>
+<row
+><entry
+>C3(&lambda;,x)</entry
+><entry
+><action
+>Gegenbauer polinomu C<superscript
+>&lambda;</superscript
+><subscript
+>3</subscript
+>(x)</action
+></entry
+></row>
+<row
+><entry
+>Cn(n,&lambda;,x)</entry
+><entry
+><action
+>Gegenbauer polinomu C<superscript
+>&lambda;</superscript
+><subscript
+>n</subscript
+>(x)</action
+></entry
+></row>
+<row
+><entry
+>hyperg_0F1(c,x)</entry
+><entry
+><action
+>Hipergeometrik işlev <subscript
+>0</subscript
+>F<subscript
+>1</subscript
+>(c,x)</action
+></entry
+></row>
+<row
+><entry
+>hyperg_1F1i(m,n,x)</entry
+><entry
+><action
+>Birleşik hipergeometrik işlev <subscript
+>1</subscript
+>F<subscript
+>1</subscript
+>(m,n,x) = M(m,n,x) (m, n tam sayı parametreleri için)</action
+></entry
+></row>
+<row
+><entry
+>hyperg_1F1(a,b,x)</entry
+><entry
+><action
+>Birleşik hipergeometrik işlev <subscript
+>1</subscript
+>F<subscript
+>1</subscript
+>(a,b,x) = M(a,b,x) (genel a,b parametreleri için)</action
+></entry
+></row>
+<row
+><entry
+>hyperg_Ui(m,n,x)</entry
+><entry
+><action
+>Birleşik hipergeometrik işlev U(m,n,x) (m,n tam sayı parametreleri için)</action
+></entry
+></row>
+<row
+><entry
+>hyperg_U(a,b,x)</entry
+><entry
+><action
+>Birleşik hipergeometrik işlev U(a,b,x)</action
+></entry
+></row>
+<row
+><entry
+>hyperg_2F1(a,b,c,x)</entry
+><entry
+><action
+>Gauss hipergeometrik işlevi <subscript
+>2</subscript
+>F<subscript
+>1</subscript
+>(a,b,c,x)</action
+></entry
+></row>
+<row
+><entry
+>hyperg_2F1c(a<subscript
+>R</subscript
+>,a<subscript
+>I</subscript
+>,c,x)</entry
+><entry
+><action
+>Karmaşık parametreli Gauss hipergeometrik işlevi <subscript
+>2</subscript
+>F<subscript
+>1</subscript
+>(a<subscript
+>R</subscript
+> + i a<subscript
+>I</subscript
+>, a<subscript
+>R</subscript
+> − i a<subscript
+>I</subscript
+>, c, x)</action
+></entry
+></row>
+<row
+><entry
+>hyperg_2F1r(a<subscript
+>R</subscript
+>,a<subscript
+>I</subscript
+>,c,x)</entry
+><entry
+><action
+>Yeniden normalleştirilmiş Gauss hipergeometrik işlevi <subscript
+>2</subscript
+>F<subscript
+>1</subscript
+>(a,b,c,x) / &Gamma;(c)</action
+></entry
+></row>
+<row
+><entry
+>hyperg_2F1cr(a<subscript
+>R</subscript
+>,a<subscript
+>I</subscript
+>,c,x)</entry
+><entry
+><action
+>Yeniden normalleştirilmiş Gauss hipergeometrik işlevi <subscript
+>2</subscript
+>F<subscript
+>1</subscript
+>(a<subscript
+>R</subscript
+> + i a<subscript
+>I</subscript
+>, a<subscript
+>R</subscript
+> − i a<subscript
+>I</subscript
+>, c, x) / &Gamma;(c)</action
+></entry
+></row>
+<row
+><entry
+>hyperg_2F0(a,b,x)</entry
+><entry
+><action
+>Hipergeometrik işlev <subscript
+>2</subscript
+>F<subscript
+>0</subscript
+>(a,b,x)</action
+></entry
+></row>
+<row
+><entry
+>L1(a,x)</entry
+><entry
+><action
+>Genelleştirilmiş Laguerre polinomları L<superscript
+>a</superscript
+><subscript
+>1</subscript
+>(x)</action
+></entry
+></row>
+<row
+><entry
+>L2(a,x)</entry
+><entry
+><action
+>Genelleştirilmiş Laguerre polinomları L<superscript
+>a</superscript
+><subscript
+>2</subscript
+>(x)</action
+></entry
+></row>
+<row
+><entry
+>L3(a,x)</entry
+><entry
+><action
+>Genelleştirilmiş Laguerre polinomları L<superscript
+>a</superscript
+><subscript
+>3</subscript
+>(x)</action
+></entry
+></row>
+<row
+><entry
+>W0(x)</entry
+><entry
+><action
+>Lambert W işlevinin asıl kolu, W<subscript
+>0</subscript
+>(x)</action
+></entry
+></row>
+<row
+><entry
+>Wm1(x)</entry
+><entry
+><action
+>Lambert W işlevinin gerçel değerli ikincil kolu, W<subscript
+>-1</subscript
+>(x)</action
+></entry
+></row>
+<row
+><entry
+>P1(x)</entry
+><entry
+><action
+>Legendre polinomları P<subscript
+>1</subscript
+>(x)</action
+></entry
+></row>
+<row
+><entry
+>P2(x)</entry
+><entry
+><action
+>Legendre polinomları P<subscript
+>2</subscript
+>(x)</action
+></entry
+></row>
+<row
+><entry
+>P3(x)</entry
+><entry
+><action
+>Legendre polinomları P<subscript
+>3</subscript
+>(x)</action
+></entry
+></row>
+<row
+><entry
+>Pl(l,x)</entry
+><entry
+><action
+>Legendre polinomları P<subscript
+>l</subscript
+>(x)</action
+></entry
+></row>
+<row
+><entry
+>Q0(x)</entry
+><entry
+><action
+>Legendre polinomları Q<subscript
+>0</subscript
+>(x)</action
+></entry
+></row>
+<row
+><entry
+>Q1(x)</entry
+><entry
+><action
+>Legendre polinomları Q<subscript
+>1</subscript
+>(x)</action
+></entry
+></row>
+<row
+><entry
+>Ql(l,x)</entry
+><entry
+><action
+>Legendre polinomları Q<subscript
+>l</subscript
+>(x)</action
+></entry
+></row>
+<row
+><entry
+>Plm(l,m,x)</entry
+><entry
+><action
+>İlişkili Legendre polinomu P<subscript
+>l</subscript
+><superscript
+>m</superscript
+>(x)</action
+></entry
+></row>
+<row
+><entry
+>Pslm(l,m,x)</entry
+><entry
+><action
+>Küresel harmoniklerde kullanıma uygun normalleştirilmiş ilişkili Legendre polinomu &radic;{(2l+1)/(4&pi;)} &radic;{(l-m)!/(l+m)!} P<subscript
+>l</subscript
+><superscript
+>m</superscript
+>(x)</action
+></entry
+></row>
+<row
+><entry
+>Phalf(&lambda;,x)</entry
+><entry
+><action
+>Düzensiz küresel konik işlev P<superscript
+>1/2</superscript
+><subscript
+>-1/2 + i &lambda;</subscript
+>(x) (x &gt; -1 için)</action
+></entry
+></row>
+<row
+><entry
+>Pmhalf(&lambda;,x)</entry
+><entry
+><action
+>Düzenli küresel konik işlev P<superscript
+>-1/2</superscript
+><subscript
+>-1/2 + i &lambda;</subscript
+>(x) (x &gt; -1 için)</action
+></entry
+></row>
+<row
+><entry
+>Pc0(&lambda;,x)</entry
+><entry
+><action
+>Konik işlev P<superscript
+>0</superscript
+><subscript
+>-1/2 + i &lambda;</subscript
+>(x) (x &gt; -1 için)</action
+></entry
+></row>
+<row
+><entry
+>Pc1(&lambda;,x)</entry
+><entry
+><action
+>Konik işlev P<superscript
+>1</superscript
+><subscript
+>-1/2 + i &lambda;</subscript
+>(x) (x &gt; -1 için)</action
+></entry
+></row>
+<row
+><entry
+>Psr(l,&lambda;,x)</entry
+><entry
+><action
+>Düzenli küresel konik işlev P<superscript
+>-1/2-l</superscript
+><subscript
+>-1/2 + i &lambda;</subscript
+>(x) (x &gt; -1, l &gt;= -1 için)</action
+></entry
+></row>
+<row
+><entry
+>Pcr(l,&lambda;,x)</entry
+><entry
+><action
+>Düzenli silindirik konik işlev P<superscript
+>-m</superscript
+><subscript
+>-1/2 + i &lambda;</subscript
+>(x) (x &gt; -1, m &gt;= -1 için)</action
+></entry
+></row>
+<row
+><entry
+>H3d0(&lambda;,&eta;)</entry
+><entry
+><action
+>3 boyutlu hiperbolik uzayda Laplasyenin sıfırıncı radyal özişlevi, L<superscript
+>H3d</superscript
+><subscript
+>0</subscript
+>(&lambda;,,&eta;) := sin(&lambda; &eta;)/(&lambda; sinh(&eta;)) (&eta; &gt;= 0 için)</action
+></entry
+></row>
+<row
+><entry
+>H3d1(&lambda;,&eta;)</entry
+><entry
+><action
+>3 boyutlu hiperbolik uzayda Laplasyenin sıfırıncı radyal özişlevi, L<superscript
+>H3d</superscript
+><subscript
+>1</subscript
+>(&lambda;,&eta;) := 1/&radic;{&lambda;<superscript
+>2</superscript
+> + 1} sin(&lambda; &eta;)/(&lambda; sinh(&eta;)) (coth(&eta;) − &lambda; cot(&lambda; &eta;)) (&eta; &gt;= 0 için)</action
+></entry
+></row>
+<row
+><entry
+>H3d(l,&lambda;,&eta;)</entry
+><entry
+><action
+>3 boyutlu hiperbolik uzayda Laplasyenin L. radyal özişlevi (eta &gt;= 0, l &gt;= 0 için)</action
+></entry
+></row>
+<row
+><entry
+>logabs(x)</entry
+><entry
+><action
+>X büyüklüğünün logaritması, log(|x|)</action
+></entry
+></row>
+<row
+><entry
+>logp(x)</entry
+><entry
+><action
+>log(1 + x) (x &gt; -1 için), küçük x için doğru sonuç veren bir algoritma kullanır</action
+></entry
+></row>
+<row
+><entry
+>logm(x)</entry
+><entry
+><action
+>log(1 + x) − x (x &gt; −1 için), küçük x için doğru sonuç veren bir algoritma kullanır</action
+></entry
+></row>
+<row
+><entry
+>psiint(n)</entry
+><entry
+><action
+>Digama işlevi &psi;(n) (pozitif tam sayı n için)</action
+></entry
+></row>
+<row
+><entry
+>psi(x)</entry
+><entry
+><action
+>Digama işlevi &psi;(n) (genel x için)</action
+></entry
+></row>
+<row
+><entry
+>psi1piy(y)</entry
+><entry
+><action
+>1+i y doğrusu üzerinde digama işlevinin gerçel bölümü, Re[&psi;(1 + i y)]</action
+></entry
+></row>
+<row
+><entry
+>psi1int(n)</entry
+><entry
+><action
+>Trigama işlevi &psi;'(n) (pozitif tam sayı n için)</action
+></entry
+></row>
+<row
+><entry
+>psi1(n)</entry
+><entry
+><action
+>Trigama işlevi &psi;'(x) (genel x için)</action
+></entry
+></row>
+<row
+><entry
+>psin(m,x)</entry
+><entry
+><action
+>Poligama işlevi &psi;<superscript
+>(m)</superscript
+>(x) (m &gt;= 0, x &gt; 0 için)</action
+></entry
+></row>
+<row
+><entry
+>synchrotron1(x)</entry
+><entry
+><action
+>Birinci sinkrotron işlevi x &int;<subscript
+>x</subscript
+><superscript
+>&infin;</superscript
+> K<subscript
+>5/3</subscript
+>(t) dt (x &gt;= 0 için)</action
+></entry
+></row>
+<row
+><entry
+>synchrotron2(x)</entry
+><entry
+><action
+>İkinci sinkrotron işlevi x K<subscript
+>2/3</subscript
+>(x) (x &gt;= 0 için)</action
+></entry
+></row>
+<row
+><entry
+>J2(x)</entry
+><entry
+><action
+>Taşınım işlevi J(2,x)</action
+></entry
+></row>
+<row
+><entry
+>J3(x)</entry
+><entry
+><action
+>Taşınım işlevi J(3,x)</action
+></entry
+></row>
+<row
+><entry
+>J4(x)</entry
+><entry
+><action
+>Taşınım işlevi J(4,x)</action
+></entry
+></row>
+<row
+><entry
+>J5(x)</entry
+><entry
+><action
+>Taşınım işlevi J(5,x)</action
+></entry
+></row>
+<row
+><entry
+>zetaint(n)</entry
+><entry
+><action
+>Riemann zeta işlevi &zeta;(n) (tam sayı n için)</action
+></entry
+></row>
+<row
+><entry
+>zeta(s)</entry
+><entry
+><action
+>Riemann zeta işlevi &zeta;(s) (herhangi bir s için)</action
+></entry
+></row>
+<row
+><entry
+>zetam1int(n)</entry
+><entry
+><action
+>Riemann &zeta; işlevi eksi 1 (tam sayı n için)</action
+></entry
+></row>
+<row
+><entry
+>zetam1(s)</entry
+><entry
+><action
+>Riemann &zeta; işlevi eksi 1</action
+></entry
+></row>
+<row
+><entry
+>zetaintm1(s)</entry
+><entry
+><action
+>Riemann &zeta; işlevi eksi 1 (tam sayı n için)</action
+></entry
+></row>
+<row
+><entry
+>hzeta(s,q)</entry
+><entry
+><action
+>Hurwitz zeta işlevi &zeta;(s,q) (s &gt; 1, q &gt; 0 için)</action
+></entry
+></row>
+<row
+><entry
+>etaint(n)</entry
+><entry
+><action
+>Eta işlevi &eta;(n) (tam sayı n için)</action
+></entry
+></row>
+<row
+><entry
+>eta(s)</entry
+><entry
+><action
+>Eta işlevi &eta;(s) (herhangi bir s için)</action
+></entry
+></row>
+</tbody>
+</tgroup>
+</informaltable>
+</sect1>
+
+<sect1 id="parser-ran-gsl">
+<title
+>Rastgele Sayı Dağılımları</title>
+<para
+>İşlevler hakkında daha çok bilgi için GSL belgelerine bakın. </para>
+<informaltable pgwide="1"
+><tgroup cols="2">
+
+<thead
+><row
+><entry
+>İşlev</entry
+><entry
+>Açıklama</entry
+></row
+></thead>
+
+<tbody>
+
+<row
+><entry
+>gaussian(x,&sigma;)</entry
+><entry
+><action
+>Standart sapması &sigma; olan Gauss dağılımı için olasılık yoğunluğu p(x)</action
+></entry
+></row>
+<row
+><entry
+>ugaussian(x)</entry
+><entry
+><action
+>Birim Gauss dağılımı. Bunlar, standart sapması &sigma; = 1 olan yukarıdaki işlevlerle eş değerdir</action
+></entry
+></row>
+<row
+><entry
+>gaussianP(x,&sigma;)</entry
+><entry
+><action
+>Standart sapması &sigma; olan Gauss dağılımı için kümülatif dağılım işlevi P(x)</action
+></entry
+></row>
+<row
+><entry
+>gaussianQ(x,&sigma;)</entry
+><entry
+><action
+>Standart sapması &sigma; olan Gauss dağılımı için kümülatif dağılım işlevi Q(x)</action
+></entry
+></row>
+<row
+><entry
+>gaussianPinv(P,&sigma;)</entry
+><entry
+><action
+>Standart sapması &sigma; olan Gauss dağılımı için ters kümülatif dağılım işlevi P(x)</action
+></entry
+></row>
+<row
+><entry
+>gaussianQinv(Q,&sigma;)</entry
+><entry
+><action
+>Standart sapması &sigma; olan Gauss dağılımı için ters kümülatif dağılım işlevi Q(x)</action
+></entry
+></row>
+<row
+><entry
+>ugaussianP(x)</entry
+><entry
+><action
+>Birim Gauss dağılımı için kümülatif dağılım işlevi P(x)</action
+></entry
+></row>
+<row
+><entry
+>ugaussianQ(x)</entry
+><entry
+><action
+>Birim Gauss dağılımı için kümülatif dağılım işlevi Q(x)</action
+></entry
+></row>
+<row
+><entry
+>ugaussianPinv(P)</entry
+><entry
+><action
+>Birim Gauss dağılımı için ters kümülatif dağılım işlevi P(x)</action
+></entry
+></row>
+<row
+><entry
+>ugaussianQinv(Q)</entry
+><entry
+><action
+>Birim Gauss dağılımı için ters kümülatif dağılım işlevi Q(x)</action
+></entry
+></row>
+<row
+><entry
+>gaussiantail(x,a,&sigma;)</entry
+><entry
+><action
+>Standart sapması &sigma; ve alt sınırı a olan Gauss kuyruk dağılımı için olasılık yoğunluğu p(x)</action
+></entry
+></row>
+<row
+><entry
+>ugaussiantail(x,a)</entry
+><entry
+><action
+>Birim Gauss dağılımının kuyruğu. Bunlar, standart sapması &sigma; = 1 olan yukarıdaki işlevlerle eş değerdir</action
+></entry
+></row>
+<row
+><entry
+>gaussianbi(x,y,&sigma;<subscript
+>x</subscript
+>,&sigma;<subscript
+>y</subscript
+>,&rho;)</entry
+><entry
+><action
+>Standart sapmaları &sigma;<subscript
+>x</subscript
+>, &sigma;<subscript
+>y</subscript
+> ve bağıntı katsayısı &rho; olan iki değişkenli Gauss dağılımı için olasılık yoğunluğu p(x,y)</action
+></entry
+></row>
+<row
+><entry
+>exponential(x,&mu;)</entry
+><entry
+><action
+>Ortalaması &mu; olan üstel dağılım için olasılık yoğunluğu p(x)</action
+></entry
+></row>
+<row
+><entry
+>exponentialP(x,&mu;)</entry
+><entry
+><action
+>Ortalaması &mu; olan üstel dağılım için kümülatif dağılım işlevi P(x)</action
+></entry
+></row>
+<row
+><entry
+>exponentialQ(x,&mu;)</entry
+><entry
+><action
+>Ortalaması &mu; olan üstel dağılım için kümülatif dağılım işlevi Q(x)</action
+></entry
+></row>
+<row
+><entry
+>exponentialPinv(P,&mu;)</entry
+><entry
+><action
+>Ortalaması &mu; olan üstel dağılım için ters kümülatif dağılım işlevi P(x)</action
+></entry
+></row>
+<row
+><entry
+>exponentialQinv(Q,&mu;)</entry
+><entry
+><action
+>Ortalaması &mu; olan üstel dağılım için ters kümülatif dağılım işlevi Q(x)</action
+></entry
+></row>
+<row
+><entry
+>laplace(x,a)</entry
+><entry
+><action
+>Genişliği a olan Laplace dağılımı için olasılık yoğunluğu p(x)</action
+></entry
+></row>
+<row
+><entry
+>laplaceP(x,a)</entry
+><entry
+><action
+>Genişliği a olan Laplace dağılımı için kümülatif dağılım işlevi P(x)</action
+></entry
+></row>
+<row
+><entry
+>laplaceQ(x,a)</entry
+><entry
+><action
+>Genişliği a olan Laplace dağılımı için kümülatif dağılım işlevi Q(x)</action
+></entry
+></row>
+<row
+><entry
+>laplacePinv(P,a)</entry
+><entry
+><action
+>Genişliği a olan Laplace dağılımı için ters kümülatif dağılım işlevi P(x)</action
+></entry
+></row>
+<row
+><entry
+>laplaceQinv(Q,a)</entry
+><entry
+><action
+>Genişliği a olan Laplace dağılımı için ters kümülatif dağılım işlevi Q(x)</action
+></entry
+></row>
+<row
+><entry
+>exppow(x,a,b)</entry
+><entry
+><action
+>Ölçek parametresi a ve üssü b olan üstel kuvvet dağılımı için olasılık yoğunluğu p(x)</action
+></entry
+></row>
+<row
+><entry
+>exppowP(x,a,b)</entry
+><entry
+><action
+>Ölçek parametresi a ve üssü b olan üstel kuvvet dağılımı için kümülatif olasılık yoğunluğu P(x)</action
+></entry
+></row>
+<row
+><entry
+>exppowQ(x,a,b)</entry
+><entry
+><action
+>Ölçek parametresi a ve üssü b olan üstel kuvvet dağılımı için kümülatif olasılık yoğunluğu Q(x)</action
+></entry
+></row>
+<row
+><entry
+>cauchy(x,a)</entry
+><entry
+><action
+>Ölçek parametresi a olan Cauchy (Lorentz) dağılımı için olasılık yoğunluğu p(x)</action
+></entry
+></row>
+<row
+><entry
+>cauchyP(x,a)</entry
+><entry
+><action
+>Ölçek parametresi a olan Cauchy dağılımı için kümülatif dağılım işlevi P(x)</action
+></entry
+></row>
+<row
+><entry
+>cauchyQ(x,a)</entry
+><entry
+><action
+>Ölçek parametresi a olan Cauchy dağılımı için kümülatif dağılım işlevi Q(x)</action
+></entry
+></row>
+<row
+><entry
+>cauchyPinv(P,a)</entry
+><entry
+><action
+>Ölçek parametresi a olan Cauchy dağılımı için ters kümülatif dağılım işlevi P(x)</action
+></entry
+></row>
+<row
+><entry
+>cauchyQinv(Q,a)</entry
+><entry
+><action
+>Ölçek parametresi a olan Cauchy dağılımı için ters kümülatif dağılım işlevi Q(x)</action
+></entry
+></row>
+<row
+><entry
+>rayleigh(x,&sigma;)</entry
+><entry
+><action
+>Ölçek parametresi &sigma; olan Rayleigh dağılımı için olasılık yoğunluğu p(x)</action
+></entry
+></row>
+<row
+><entry
+>rayleighP(x,&sigma;)</entry
+><entry
+><action
+>Ölçek parametresi &sigma; olan Rayleigh dağılımı için kümülatif dağılım işlevi P(x)</action
+></entry
+></row>
+<row
+><entry
+>rayleighQ(x,&sigma;)</entry
+><entry
+><action
+>Ölçek parametresi &sigma; olan Rayleigh dağılımı için kümülatif dağılım işlevi Q(x)</action
+></entry
+></row>
+<row
+><entry
+>rayleighPinv(P,&sigma;)</entry
+><entry
+><action
+>Ölçek parametresi &sigma; olan Rayleigh dağılımı için ters kümülatif dağılım işlevi P(x)</action
+></entry
+></row>
+<row
+><entry
+>rayleighQinv(Q,&sigma;)</entry
+><entry
+><action
+>Ölçek parametresi &sigma; olan Rayleigh dağılımı için ters kümülatif dağılım işlevi Q(x)</action
+></entry
+></row>
+<row
+><entry
+>rayleigh_tail(x,a,&sigma;)</entry
+><entry
+><action
+>Ölçek parametresi &sigma; ve alt sınırı a olan Rayleigh kuyruk dağılımı için olasılık yoğunluğu p(x)</action
+></entry
+></row>
+<row
+><entry
+>landau(x)</entry
+><entry
+><action
+>Landau dağılımı için olasılık yoğunluğu p(x)</action
+></entry
+></row>
+<row
+><entry
+>gammapdf(x,a,b)</entry
+><entry
+><action
+>Parametreleri a ve b olan gama dağılımı için olasılık yoğunluğu p(x)</action
+></entry
+></row>
+<row
+><entry
+>gammaP(x,a,b)</entry
+><entry
+><action
+>Parametreleri a ve b olan gama dağılımı için kümülatif dağılım işlevi P(x)</action
+></entry
+></row>
+<row
+><entry
+>gammaQ(x,a,b)</entry
+><entry
+><action
+>Parametreleri a ve b olan gama dağılımı için kümülatif dağılım işlevi Q(x)</action
+></entry
+></row>
+<row
+><entry
+>gammaPinv(P,a,b)</entry
+><entry
+><action
+>Parametreleri a ve b olan gama dağılımı için ters kümülatif dağılım işlevi P(x)</action
+></entry
+></row>
+<row
+><entry
+>gammaQinv(Q,a,b)</entry
+><entry
+><action
+>Parametreleri a ve b olan gama dağılımı için ters kümülatif dağılım işlevi Q(x)</action
+></entry
+></row>
+<row
+><entry
+>flat(x,a,b)</entry
+><entry
+><action
+>a ile b arasındaki tekdüze dağılım için olasılık yoğunluğu p(x)</action
+></entry
+></row>
+<row
+><entry
+>flatP(x,a,b)</entry
+><entry
+><action
+>a ile b arasındaki tekdüze dağılım için kümülatif dağılım işlevi P(x)</action
+></entry
+></row>
+<row
+><entry
+>flatQ(x,a,b)</entry
+><entry
+><action
+>a ile b arasındaki tekdüze dağılım için kümülatif dağılım işlevi Q(x)</action
+></entry
+></row>
+<row
+><entry
+>flatPinv(P,a,b)</entry
+><entry
+><action
+>a ile b arasındaki tekdüze dağılım için ters kümülatif dağılım işlevi P(x)</action
+></entry
+></row>
+<row
+><entry
+>flatQinv(Q,a,b)</entry
+><entry
+><action
+>a ile b arasındaki tekdüze dağılım için ters kümülatif dağılım işlevi Q(x)</action
+></entry
+></row>
+<row
+><entry
+>lognormal(x,&zeta;,&sigma;)</entry
+><entry
+><action
+>Parametreleri &zeta; ve &sigma; olan lognormal dağılım için olasılık yoğunluğu p(x)</action
+></entry
+></row>
+<row
+><entry
+>lognormalP(x,&zeta;,&sigma;)</entry
+><entry
+><action
+>Parametreleri &zeta; ve &sigma; olan lognormal dağılım için kümülatif dağılım işlevi P(x)</action
+></entry
+></row>
+<row
+><entry
+>lognormalQ(x,&zeta;,&sigma;)</entry
+><entry
+><action
+>Parametreleri &zeta; ve &sigma; olan lognormal dağılım için kümülatif dağılım işlevi Q(x)</action
+></entry
+></row>
+<row
+><entry
+>lognormalPinv(P,&zeta;,&sigma;)</entry
+><entry
+><action
+>Parametreleri &zeta; ve &sigma; olan lognormal dağılım için ters kümülatif dağılım işlevi P(x)</action
+></entry
+></row>
+<row
+><entry
+>lognormalQinv(Q,&zeta;,&sigma;)</entry
+><entry
+><action
+>Parametreleri &zeta; ve &sigma; olan lognormal dağılım için ters kümülatif dağılım işlevi Q(x)</action
+></entry
+></row>
+<row
+><entry
+>chisq(x,&nu;)</entry
+><entry
+><action
+>&nu; serbestlik dereceli &chi;<superscript
+>2</superscript
+> dağılımı için olasılık yoğunluğu p(x)</action
+></entry
+></row>
+<row
+><entry
+>chisqP(x,&nu;)</entry
+><entry
+><action
+>&nu; serbestlik dereceli &chi;<superscript
+>2</superscript
+> dağılımı için kümülatif dağılım işlevi P(x)</action
+></entry
+></row>
+<row
+><entry
+>chisqQ(x,&nu;)</entry
+><entry
+><action
+>&nu; serbestlik dereceli &chi;<superscript
+>2</superscript
+> dağılımı için kümülatif dağılım işlevi Q(x)</action
+></entry
+></row>
+<row
+><entry
+>chisqPinv(P,&nu;)</entry
+><entry
+><action
+>&nu; serbestlik dereceli &chi;<superscript
+>2</superscript
+> dağılımı için ters kümülatif dağılım işlevi P(x)</action
+></entry
+></row>
+<row
+><entry
+>chisqQinv(Q,&nu;)</entry
+><entry
+><action
+>&nu; serbestlik dereceli &chi;<superscript
+>2</superscript
+> dağılımı için ters kümülatif dağılım işlevi Q(x)</action
+></entry
+></row>
+<row
+><entry
+>fdist(x,&nu;<subscript
+>1</subscript
+>,&nu;<subscript
+>2</subscript
+>)</entry
+><entry
+><action
+>&nu;<subscript
+>1</subscript
+> ve &nu;<subscript
+>2</subscript
+> serbestlik dereceli F dağılımı için olasılık yoğunluğu p(x)</action
+></entry
+></row>
+<row
+><entry
+>fdistP(x,&nu;<subscript
+>1</subscript
+>,&nu;<subscript
+>2</subscript
+>)</entry
+><entry
+><action
+>&nu;<subscript
+>1</subscript
+> ve &nu;<subscript
+>2</subscript
+> serbestlik dereceli F dağılımı için kümülatif dağılım işlevi P(x)</action
+></entry
+></row>
+<row
+><entry
+>fdistQ(x,&nu;<subscript
+>1</subscript
+>,&nu;<subscript
+>2</subscript
+>)</entry
+><entry
+><action
+>&nu;<subscript
+>1</subscript
+> ve &nu;<subscript
+>2</subscript
+> serbestlik dereceli F dağılımı için kümülatif dağılım işlevi Q(x)</action
+></entry
+></row>
+<row
+><entry
+>fdistPinv(P,&nu;<subscript
+>1</subscript
+>,&nu;<subscript
+>2</subscript
+>)</entry
+><entry
+><action
+>&nu;<subscript
+>1</subscript
+> ve &nu;<subscript
+>2</subscript
+> serbestlik dereceli F dağılımı için ters kümülatif dağılım işlevi P(x)</action
+></entry
+></row>
+<row
+><entry
+>fdistQinv(Q,&nu;<subscript
+>1</subscript
+>,&nu;<subscript
+>2</subscript
+>)</entry
+><entry
+><action
+>&nu;<subscript
+>1</subscript
+> ve &nu;<subscript
+>2</subscript
+> serbestlik dereceli F dağılımı için ters kümülatif dağılım işlevi Q(x)</action
+></entry
+></row>
+<row
+><entry
+>tdist(x,&nu;)</entry
+><entry
+><action
+>&nu; serbestlik dereceli t dağılımı için olasılık yoğunluğu p(x)</action
+></entry
+></row>
+<row
+><entry
+>tdistP(x,&nu;)</entry
+><entry
+><action
+>&nu; serbestlik dereceli t dağılımı için kümülatif dağılım işlevi P(x)</action
+></entry
+></row>
+<row
+><entry
+>tdistQ(x,&nu;)</entry
+><entry
+><action
+>&nu; serbestlik dereceli t dağılımı için kümülatif dağılım işlevi Q(x)</action
+></entry
+></row>
+<row
+><entry
+>tdistPinv(P,&nu;)</entry
+><entry
+><action
+>&nu; serbestlik dereceli t dağılımı için ters kümülatif dağılım işlevi P(x)</action
+></entry
+></row>
+<row
+><entry
+>tdistQinv(Q,&nu;)</entry
+><entry
+><action
+>&nu; serbestlik dereceli t dağılımı için ters kümülatif dağılım işlevi Q(x)</action
+></entry
+></row>
+<row
+><entry
+>betapdf(x,a,b)</entry
+><entry
+><action
+>Parametreleri a ve b olan beta dağılımı için olasılık yoğunluğu p(x)</action
+></entry
+></row>
+<row
+><entry
+>betaP(x,a,b)</entry
+><entry
+><action
+>Parametreleri a ve b olan beta dağılımı için kümülatif dağılım işlevi P(x)</action
+></entry
+></row>
+<row
+><entry
+>betaQ(x,a,b)</entry
+><entry
+><action
+>Parametreleri a ve b olan beta dağılımı için kümülatif dağılım işlevi Q(x)</action
+></entry
+></row>
+<row
+><entry
+>betaPinv(P,a,b)</entry
+><entry
+><action
+>Parametreleri a ve b olan beta dağılımı için ters kümülatif dağılım işlevi P(x)</action
+></entry
+></row>
+<row
+><entry
+>betaQinv(Q,a,b)</entry
+><entry
+><action
+>Parametreleri a ve b olan beta dağılımı için ters kümülatif dağılım işlevi Q(x)</action
+></entry
+></row>
+<row
+><entry
+>logistic(x,a)</entry
+><entry
+><action
+>Ölçek parametresi a olan lojistik dağılım için olasılık yoğunluğu p(x)</action
+></entry
+></row>
+<row
+><entry
+>logisticP(x,a)</entry
+><entry
+><action
+>Ölçek parametresi a olan lojistik dağılım için kümülatif dağılım işlevi P(x)</action
+></entry
+></row>
+<row
+><entry
+>logisticQ(x,a)</entry
+><entry
+><action
+>Ölçek parametresi a olan lojistik dağılım için kümülatif dağılım işlevi Q(x)</action
+></entry
+></row>
+<row
+><entry
+>logisticPinv(P,a)</entry
+><entry
+><action
+>Ölçek parametresi a olan lojistik dağılım için ters kümülatif dağılım işlevi P(x)</action
+></entry
+></row>
+<row
+><entry
+>logisticQinv(Q,a)</entry
+><entry
+><action
+>Ölçek parametresi a olan lojistik dağılım için ters kümülatif dağılım işlevi Q(x)</action
+></entry
+></row>
+<row
+><entry
+>pareto(x,a,b)</entry
+><entry
+><action
+>Üssü a ve ölçeği b olan Pareto dağılımı için olasılık yoğunluğu p(x)</action
+></entry
+></row>
+<row
+><entry
+>paretoP(x,a,b)</entry
+><entry
+><action
+>Üssü a ve ölçeği b olan Pareto dağılımı için kümülatif dağılım işlevi P(x)</action
+></entry
+></row>
+<row
+><entry
+>paretoQ(x,a,b)</entry
+><entry
+><action
+>Üssü a ve ölçeği b olan Pareto dağılımı için kümülatif dağılım işlevi Q(x)</action
+></entry
+></row>
+<row
+><entry
+>paretoPinv(P,a,b)</entry
+><entry
+><action
+>Üssü a ve ölçeği b olan Pareto dağılımı için ters kümülatif dağılım işlevi P(x)</action
+></entry
+></row>
+<row
+><entry
+>paretoQinv(Q,a,b)</entry
+><entry
+><action
+>Üssü a ve ölçeği b olan Pareto dağılımı için ters kümülatif dağılım işlevi Q(x)</action
+></entry
+></row>
+<row
+><entry
+>weibull(x,a,b)</entry
+><entry
+><action
+>Ölçeği a ve üssü b olan Weibull dağılımı için olasılık yoğunluğu p(x)</action
+></entry
+></row>
+<row
+><entry
+>weibullP(x,a,b)</entry
+><entry
+><action
+>Ölçeği a ve üssü b olan Weibull dağılımı için kümülatif dağılım işlevi P(x)</action
+></entry
+></row>
+<row
+><entry
+>weibullQ(x,a,b)</entry
+><entry
+><action
+>Ölçeği a ve üssü b olan Weibull dağılımı için kümülatif dağılım işlevi Q(x)</action
+></entry
+></row>
+<row
+><entry
+>weibullPinv(P,a,b)</entry
+><entry
+><action
+>Ölçeği a ve üssü b olan Weibull dağılımı için ters kümülatif dağılım işlevi P(x)</action
+></entry
+></row>
+<row
+><entry
+>weibullQinv(Q,a,b)</entry
+><entry
+><action
+>Ölçeği a ve üssü b olan Weibull dağılımı için ters kümülatif dağılım işlevi Q(x)</action
+></entry
+></row>
+<row
+><entry
+>gumbel1(x,a,b)</entry
+><entry
+><action
+>Parametreleri a ve b olan 1. tür Gumbel dağılımı için olasılık yoğunluğu p(x)</action
+></entry
+></row>
+<row
+><entry
+>gumbel1P(x,a,b)</entry
+><entry
+><action
+>Parametreleri a ve b olan 1. tür Gumbel dağılımı için kümülatif dağılım işlevi P(x)</action
+></entry
+></row>
+<row
+><entry
+>gumbel1Q(x,a,b)</entry
+><entry
+><action
+>Parametreleri a ve b olan 1. tür Gumbel dağılımı için kümülatif dağılım işlevi Q(x)</action
+></entry
+></row>
+<row
+><entry
+>gumbel1Pinv(P,a,b)</entry
+><entry
+><action
+>Parametreleri a ve b olan 1. tür Gumbel dağılımı için ters kümülatif dağılım işlevi P(x)</action
+></entry
+></row>
+<row
+><entry
+>gumbel1Qinv(Q,a,b)</entry
+><entry
+><action
+>Parametreleri a ve b olan 1. tür Gumbel dağılımı için ters kümülatif dağılım işlevi Q(x)</action
+></entry
+></row>
+<row
+><entry
+>gumbel2(x,a,b)</entry
+><entry
+><action
+>Parametreleri a ve b olan 2. tür Gumbel dağılımı için olasılık yoğunluğu p(x)</action
+></entry
+></row>
+<row
+><entry
+>gumbel2P(x,a,b)</entry
+><entry
+><action
+>Parametreleri a ve b olan 2. tür Gumbel dağılımı için kümülatif dağılım işlevi P(x)</action
+></entry
+></row>
+<row
+><entry
+>gumbel2Q(x,a,b)</entry
+><entry
+><action
+>Parametreleri a ve b olan 2. tür Gumbel dağılımı için kümülatif dağılım işlevi Q(x)</action
+></entry
+></row>
+<row
+><entry
+>gumbel2Pinv(P,a,b)</entry
+><entry
+><action
+>Parametreleri a ve b olan 2. tür Gumbel dağılımı için ters kümülatif dağılım işlevi P(x)</action
+></entry
+></row>
+<row
+><entry
+>gumbel2Qinv(Q,a,b)</entry
+><entry
+><action
+>Parametreleri a ve b olan 2. tür Gumbel dağılımı için ters kümülatif dağılım işlevi Q(x)</action
+></entry
+></row>
+<row
+><entry
+>poisson(k,&mu;)</entry
+><entry
+><action
+>Ortalaması &mu; olan Poisson dağılımından k elde etme olasılığı p(k)</action
+></entry
+></row>
+<row
+><entry
+>poissonP(k,&mu;)</entry
+><entry
+><action
+>Ortalaması &mu; olan Poisson dağılımı için kümülatif dağılım işlevi P(k)</action
+></entry
+></row>
+<row
+><entry
+>poissonQ(k,&mu;)</entry
+><entry
+><action
+>Ortalaması &mu; olan Poisson dağılımı için kümülatif dağılım işlevi Q(k)</action
+></entry
+></row>
+<row
+><entry
+>bernoulli(k,p)</entry
+><entry
+><action
+>Olasılık parametresi p olan Bernoulli dağılımından k elde etme olasılığı p(k)</action
+></entry
+></row>
+<row
+><entry
+>binomial(k,p,n)</entry
+><entry
+><action
+>Parametreleri p ve n olan iki terimli dağılımdan p elde etme olasılığı p(k)</action
+></entry
+></row>
+<row
+><entry
+>binomialP(k,p,n)</entry
+><entry
+><action
+>Parametreleri p ve n olan iki terimli dağılım için kümülatif dağılım işlevi P(k)</action
+></entry
+></row>
+<row
+><entry
+>binomialQ(k,p,n)</entry
+><entry
+><action
+>Parametreleri p ve n olan iki terimli dağılım için kümülatif dağılım işlevi Q(k)</action
+></entry
+></row>
+<row
+><entry
+>nbinomial(k,p,n)</entry
+><entry
+><action
+>Parametreleri p ve n olan negatif iki terimli dağılımdan k elde etme olasılığı p(k)</action
+></entry
+></row>
+<row
+><entry
+>nbinomialP(k,p,n)</entry
+><entry
+><action
+>Parametreleri p ve n olan negatif iki terimli dağılım için kümülatif dağılım işlevi P(k)</action
+></entry
+></row>
+<row
+><entry
+>nbinomialQ(k,p,n)</entry
+><entry
+><action
+>Parametreleri p ve n olan negatif iki terimli dağılım için kümülatif dağılım işlevi Q(k)</action
+></entry
+></row>
+<row
+><entry
+>pascal(k,p,n)</entry
+><entry
+><action
+>Parametreleri p ve n olan Pascal dağılımından k elde etme olasılığı p(k)</action
+></entry
+></row>
+<row
+><entry
+>pascalP(k,p,n)</entry
+><entry
+><action
+>Parametreleri p ve n olan Pascal dağılımı için kümülatif dağılım işlevi P(k)</action
+></entry
+></row>
+<row
+><entry
+>pascalQ(k,p,n)</entry
+><entry
+><action
+>Parametreleri p ve n olan Pascal dağılımı için kümülatif dağılım işlevi Q(k)</action
+></entry
+></row>
+<row
+><entry
+>geometric(k,p)</entry
+><entry
+><action
+>Olasılık parametresi p olan geometrik dağılımdan k elde etme olasılığı p(k)</action
+></entry
+></row>
+<row
+><entry
+>geometricP(k,p)</entry
+><entry
+><action
+>Parametresi p olan geometrik dağılım için kümülatif dağılım işlevi P(k)</action
+></entry
+></row>
+<row
+><entry
+>geometricQ(k,p)</entry
+><entry
+><action
+>Parametresi p olan geometrik dağılım için kümülatif dağılım işlevi Q(k)</action
+></entry
+></row>
+<row
+><entry
+>hypergeometric(k,n<subscript
+>1</subscript
+>,n<subscript
+>2</subscript
+>,t)</entry
+><entry
+><action
+>Parametreleri n<subscript
+>1</subscript
+>, n<subscript
+>2</subscript
+>, t olan hipergeometrik dağılımdan k elde etme olasılığı p(k)</action
+></entry
+></row>
+<row
+><entry
+>hypergeometricP(k,n<subscript
+>1</subscript
+>,n<subscript
+>2</subscript
+>,t)</entry
+><entry
+><action
+>Parametreleri n<subscript
+>1</subscript
+>, n<subscript
+>2</subscript
+>, t olan hipergeometrik dağılım için kümülatif dağılım işlevi P(k)</action
+></entry
+></row>
+<row
+><entry
+>hypergeometricQ(k,n<subscript
+>1</subscript
+>,n<subscript
+>2</subscript
+>,t)</entry
+><entry
+><action
+>Parametreleri n<subscript
+>1</subscript
+>, n<subscript
+>2</subscript
+>, t olan hipergeometrik dağılım için kümülatif dağılım işlevi Q(k)</action
+></entry
+></row>
+<row
+><entry
+>logarithmic(k,p)</entry
+><entry
+><action
+>Olasılık parametresi p olan logaritmik dağılımdan k elde etme olasılığı p(k)</action
+></entry
+></row>
+</tbody>
+</tgroup>
+</informaltable>
+</sect1>
+
+<sect1 id="parser-const">
+<title
+>Sabitler</title>
+
+<informaltable pgwide="1"
+><tgroup cols="2">
+
+<thead
+><row
+><entry
+>Constant</entry
+><entry
+>Açıklama</entry
+></row
+></thead>
+
+<tbody>
+
+<row
+><entry
+>e</entry
+><entry
+><action
+>Doğal logaritmanın tabanı</action
+></entry
+></row>
+<row
+><entry
+>pi</entry
+><entry
+><action
+>&pi;</action
+></entry
+></row>
+
+</tbody
+></tgroup
+></informaltable>
+</sect1>
+
+<sect1 id="parser-const-gsl">
+<title
+>GSL Sabitleri</title>
+<para
+>Bu sabitler hakkında daha çok bilgi için GSL belgelerine bakın. </para>
+<informaltable pgwide="1"
+><tgroup cols="2">
+
+<thead
+><row
+><entry
+>Constant</entry
+><entry
+>Açıklama</entry
+></row
+></thead>
+
+<tbody>
+
+<row
+><entry
+>c</entry
+><entry
+><action
+>Işığın boşluktaki hızı</action
+></entry
+></row>
+<row
+><entry
+>mu0</entry
+><entry
+><action
+>Boşluğun manyetik geçirgenliği</action
+></entry
+></row>
+<row
+><entry
+>e0</entry
+><entry
+><action
+>Boşluğun elektriksel geçirgenliği</action
+></entry
+></row>
+<row
+><entry
+>h</entry
+><entry
+><action
+>Planck sabiti h</action
+></entry
+></row>
+<row
+><entry
+>hbar</entry
+><entry
+><action
+>İndirgenmiş Planck sabiti &planck;</action
+></entry
+></row>
+<row
+><entry
+>na</entry
+><entry
+><action
+>Avogadro sayısı</action
+></entry
+></row>
+<row
+><entry
+>f</entry
+><entry
+><action
+>1 faradayın molar yükü</action
+></entry
+></row>
+<row
+><entry
+>k</entry
+><entry
+><action
+>Boltzmann sabiti</action
+></entry
+></row>
+<row
+><entry
+>r0</entry
+><entry
+><action
+>Molar gaz sabiti</action
+></entry
+></row>
+<row
+><entry
+>v0</entry
+><entry
+><action
+>Standart gaz hacmi</action
+></entry
+></row>
+<row
+><entry
+>sigma</entry
+><entry
+><action
+>Stefan–Boltzmann sabiti</action
+></entry
+></row>
+<row
+><entry
+>gauss</entry
+><entry
+><action
+>1 gauss değerindeki manyetik alan</action
+></entry
+></row>
+<row
+><entry
+>au</entry
+><entry
+><action
+>1 astronomik birimin uzunluğu (ortalama Dünya–Güneş uzaklığı)</action
+></entry
+></row>
+<row
+><entry
+>G</entry
+><entry
+><action
+>Kütle çekim sabiti</action
+></entry
+></row>
+<row
+><entry
+>ly</entry
+><entry
+><action
+>1 ışık yılının uzaklığı</action
+></entry
+></row>
+<row
+><entry
+>pc</entry
+><entry
+><action
+>1 parsek uzaklığı</action
+></entry
+></row>
+<row
+><entry
+>gg</entry
+><entry
+><action
+>Dünya’daki standart yer çekimi ivmesi</action
+></entry
+></row>
+<row
+><entry
+>ms</entry
+><entry
+><action
+>Güneş’in kütlesi</action
+></entry
+></row>
+<row
+><entry
+>ee</entry
+><entry
+><action
+>Elektronun yükü</action
+></entry
+></row>
+<row
+><entry
+>eV</entry
+><entry
+><action
+>1 elektronvoltun enerjisi</action
+></entry
+></row>
+<row
+><entry
+>amu</entry
+><entry
+><action
+>Birleşik atomik kütle</action
+></entry
+></row>
+<row
+><entry
+>me</entry
+><entry
+><action
+>Elektronun kütlesi</action
+></entry
+></row>
+<row
+><entry
+>mmu</entry
+><entry
+><action
+>Müonun kütlesi</action
+></entry
+></row>
+<row
+><entry
+>mp</entry
+><entry
+><action
+>Protonun kütlesi</action
+></entry
+></row>
+<row
+><entry
+>mn</entry
+><entry
+><action
+>Nötronun kütlesi</action
+></entry
+></row>
+<row
+><entry
+>alpha</entry
+><entry
+><action
+>Elektromanyetik ince yapı sabiti</action
+></entry
+></row>
+<row
+><entry
+>ry</entry
+><entry
+><action
+>Rydberg sabiti</action
+></entry
+></row>
+<row
+><entry
+>a0</entry
+><entry
+><action
+>Bohr yarıçapı</action
+></entry
+></row>
+<row
+><entry
+>a</entry
+><entry
+><action
+>1 angströmün uzunluğu</action
+></entry
+></row>
+<row
+><entry
+>barn</entry
+><entry
+><action
+>1 barnın alanı</action
+></entry
+></row>
+<row
+><entry
+>muB</entry
+><entry
+><action
+>Bohr manyetonu</action
+></entry
+></row>
+<row
+><entry
+>mun</entry
+><entry
+><action
+>Nükleer manyeton</action
+></entry
+></row>
+<row
+><entry
+>mue</entry
+><entry
+><action
+>Elektronun manyetik momenti</action
+></entry
+></row>
+<row
+><entry
+>mup</entry
+><entry
+><action
+>Protonun manyetik momenti</action
+></entry
+></row>
+<row
+><entry
+>sigmaT</entry
+><entry
+><action
+>Bir elektron için Thomson etki kesiti</action
+></entry
+></row>
+<row
+><entry
+>pD</entry
+><entry
+><action
+>Debye birimi</action
+></entry
+></row>
+<row
+><entry
+>min</entry
+><entry
+><action
+>1 dakikadaki saniye sayısı</action
+></entry
+></row>
+<row
+><entry
+>h</entry
+><entry
+><action
+>1 saatteki saniye sayısı</action
+></entry
+></row>
+<row
+><entry
+>d</entry
+><entry
+><action
+>1 gündeki saniye sayısı</action
+></entry
+></row>
+<row
+><entry
+>week</entry
+><entry
+><action
+>1 haftadaki saniye sayısı</action
+></entry
+></row>
+<row
+><entry
+>in</entry
+><entry
+><action
+>1 inçin uzunluğu</action
+></entry
+></row>
+<row
+><entry
+>ft</entry
+><entry
+><action
+>1 fitin uzunluğu</action
+></entry
+></row>
+<row
+><entry
+>yard</entry
+><entry
+><action
+>1 yardanın uzunluğu</action
+></entry
+></row>
+<row
+><entry
+>mil</entry
+><entry
+><action
+>1 milin uzunluğu (inçin 1/1000’i)</action
+></entry
+></row>
+<row
+><entry
+>v_km_per_h</entry
+><entry
+><action
+>Saatte 1 kilometre hız</action
+></entry
+></row>
+<row
+><entry
+>v_mile_per_h</entry
+><entry
+><action
+>Saatte 1 mil hız</action
+></entry
+></row>
+<row
+><entry
+>nmile</entry
+><entry
+><action
+>1 deniz milinin uzunluğu</action
+></entry
+></row>
+<row
+><entry
+>fathom</entry
+><entry
+><action
+>1 kulacın uzunluğu</action
+></entry
+></row>
+<row
+><entry
+>knot</entry
+><entry
+><action
+>1 knot hız</action
+></entry
+></row>
+<row
+><entry
+>pt</entry
+><entry
+><action
+>1 matbaa puntosunun uzunluğu (1/72 inç)</action
+></entry
+></row>
+<row
+><entry
+>texpt</entry
+><entry
+><action
+>1 TeX puntosunun uzunluğu (1/72,27 inç)</action
+></entry
+></row>
+<row
+><entry
+>micron</entry
+><entry
+><action
+>1 mikrometrenin uzunluğu</action
+></entry
+></row>
+<row
+><entry
+>hectare</entry
+><entry
+><action
+>1 hektarın alanı</action
+></entry
+></row>
+<row
+><entry
+>acre</entry
+><entry
+><action
+>1 akrenin alanı</action
+></entry
+></row>
+<row
+><entry
+>liter</entry
+><entry
+><action
+>1 litrenin hacmi</action
+></entry
+></row>
+<row
+><entry
+>us_gallon</entry
+><entry
+><action
+>1 ABD galonunun hacmi</action
+></entry
+></row>
+<row
+><entry
+>can_gallon</entry
+><entry
+><action
+>1 Kanada galonunun hacmi</action
+></entry
+></row>
+<row
+><entry
+>uk_gallon</entry
+><entry
+><action
+>1 Birleşik Krallık galonunun hacmi</action
+></entry
+></row>
+<row
+><entry
+>quart</entry
+><entry
+><action
+>1 kuartın hacmi</action
+></entry
+></row>
+<row
+><entry
+>pint</entry
+><entry
+><action
+>1 pintin hacmi</action
+></entry
+></row>
+<row
+><entry
+>pound</entry
+><entry
+><action
+>1 poundun kütlesi</action
+></entry
+></row>
+<row
+><entry
+>ounce</entry
+><entry
+><action
+>1 onsun kütlesi</action
+></entry
+></row>
+<row
+><entry
+>ton</entry
+><entry
+><action
+>1 tonun kütlesi</action
+></entry
+></row>
+<row
+><entry
+>mton</entry
+><entry
+><action
+>1 metrik tonun kütlesi (1000 kg)</action
+></entry
+></row>
+<row
+><entry
+>uk_ton</entry
+><entry
+><action
+>1 Birleşik Krallık tonunun kütlesi</action
+></entry
+></row>
+<row
+><entry
+>troy_ounce</entry
+><entry
+><action
+>1 troy onsunun kütlesi</action
+></entry
+></row>
+<row
+><entry
+>carat</entry
+><entry
+><action
+>1 karatın kütlesi</action
+></entry
+></row>
+<row
+><entry
+>gram_force</entry
+><entry
+><action
+>1 gram ağırlığın kuvveti</action
+></entry
+></row>
+<row
+><entry
+>pound_force</entry
+><entry
+><action
+>1 pound ağırlığın kuvveti</action
+></entry
+></row>
+<row
+><entry
+>kilepound_force</entry
+><entry
+><action
+>1 kilopound ağırlığın kuvveti</action
+></entry
+></row>
+<row
+><entry
+>poundal</entry
+><entry
+><action
+>1 poundalın kuvveti</action
+></entry
+></row>
+<row
+><entry
+>cal</entry
+><entry
+><action
+>1 kalorinin enerjisi</action
+></entry
+></row>
+<row
+><entry
+>btu</entry
+><entry
+><action
+>1 İngiliz ısı biriminin (BTU) enerjisi</action
+></entry
+></row>
+<row
+><entry
+>therm</entry
+><entry
+><action
+>1 termin enerjisi</action
+></entry
+></row>
+<row
+><entry
+>hp</entry
+><entry
+><action
+>1 beygir gücünün gücü</action
+></entry
+></row>
+<row
+><entry
+>bar</entry
+><entry
+><action
+>1 barın basıncı</action
+></entry
+></row>
+<row
+><entry
+>atm</entry
+><entry
+><action
+>1 standart atmosferin basıncı</action
+></entry
+></row>
+<row
+><entry
+>torr</entry
+><entry
+><action
+>1 torrun basıncı</action
+></entry
+></row>
+<row
+><entry
+>mhg</entry
+><entry
+><action
+>1 metre cıvanın basıncı</action
+></entry
+></row>
+<row
+><entry
+>inhg</entry
+><entry
+><action
+>1 inç cıvanın basıncı</action
+></entry
+></row>
+<row
+><entry
+>inh2o</entry
+><entry
+><action
+>1 inç suyun basıncı</action
+></entry
+></row>
+<row
+><entry
+>psi</entry
+><entry
+><action
+>İnç kareye 1 pound basınç</action
+></entry
+></row>
+<row
+><entry
+>poise</entry
+><entry
+><action
+>1 poise dinamik viskozite</action
+></entry
+></row>
+<row
+><entry
+>stokes</entry
+><entry
+><action
+>1 stokes kinematik viskozite</action
+></entry
+></row>
+<row
+><entry
+>stilb</entry
+><entry
+><action
+>1 stilb parıltı</action
+></entry
+></row>
+<row
+><entry
+>lumen</entry
+><entry
+><action
+>1 lümen ışık akısı</action
+></entry
+></row>
+<row
+><entry
+>lux</entry
+><entry
+><action
+>1 lüks aydınlık düzeyi</action
+></entry
+></row>
+<row
+><entry
+>phot</entry
+><entry
+><action
+>1 phot aydınlık düzeyi</action
+></entry
+></row>
+<row
+><entry
+>ftcandle</entry
+><entry
+><action
+>1 ayak mumu aydınlık düzeyi</action
+></entry
+></row>
+<row
+><entry
+>lambert</entry
+><entry
+><action
+>1 lambert parıltı</action
+></entry
+></row>
+<row
+><entry
+>ftlambert</entry
+><entry
+><action
+>1 ayak lambert parıltı</action
+></entry
+></row>
+<row
+><entry
+>curie</entry
+><entry
+><action
+>1 curie etkinlik</action
+></entry
+></row>
+<row
+><entry
+>roentgen</entry
+><entry
+><action
+>1 röntgen ışınlama</action
+></entry
+></row>
+<row
+><entry
+>rad</entry
+><entry
+><action
+>1 rad soğurulan doz</action
+></entry
+></row>
+<row
+><entry
+>N</entry
+><entry
+><action
+>1 newton kuvvet</action
+></entry
+></row>
+<row
+><entry
+>dyne</entry
+><entry
+><action
+>1 dyne kuvvet</action
+></entry
+></row>
+<row
+><entry
+>J</entry
+><entry
+><action
+>1 joule enerji</action
+></entry
+></row>
+<row
+><entry
+>erg</entry
+><entry
+><action
+>1 erg enerji</action
+></entry
+></row>
+
+</tbody
+></tgroup
+></informaltable>
+
+</sect1>
+
+</chapter>
+
+<chapter id="faq">
+<title
+>Sorular ve Yanıtlar</title>
+
+<qandaset id="faqlist">
+
+<qandaentry>
+<question>
+<para
+>&LabPlot; hangi platformlarda kullanılabilir?</para>
+</question>
+<answer>
+<para
+>&LabPlot;, Unix platformları için geliştirilir ve &Qt; araç takımını ve &kde-frameworks;’ü kullanır. Normalde &LabPlot; uygulamasının, &kde-frameworks; tarafından desteklenen her platformda derlenip çalışmasını bekleyebilirsiniz. Desteklenen platformların güncel bir listesi ve &LabPlot; uygulamasını derleyip çalıştırmayla ilgili ipuçları <ulink url="http://labplot.wiki.sourceforge.net/Download"
+> http://labplot.wiki.sourceforge.net/Download</ulink
+> adresinde bulunabilir. </para>
+</answer>
+</qandaentry>
+
+<qandaentry
+><question>
+<para
+>Etkin çalışma sayfasını görsel olarak nasıl dışa aktarırım?</para>
+</question>
+<answer
+><para
+>Standart yol <menuchoice
+><guimenu
+>Dosya</guimenu
+><guimenuitem
+>Dışa Aktar</guimenuitem
+></menuchoice
+> ögesini kullanmaktır. &Qt; tarafından desteklenen tüm görsel biçimleri kullanılabilir. İstediğiniz biçimi seçmeniz yeterlidir; etkin çalışma sayfası dışa aktarılır. </para
+></answer>
+</qandaentry>
+
+<qandaentry>
+<question>
+<para
+>Başlık, eksen etiketi &etc; için Yunan harflerini nasıl kullanırım?</para>
+</question>
+<answer>
+<para
+>Karakter seçici penceresini açmak için <guiicon
+>&pi;</guiicon
+> düğmesini, &latex; kullanarak Yunan harfleri ve diğer simgeleri üretmek için <guiicon
+>&tex;</guiicon
+> düğmesini kullanın. </para>
+</answer>
+</qandaentry>
+
+<qandaentry>
+<question>
+<para
+>Önemli bir özelliğin eksikliğini duyuyorum. Ne yapabilirim?</para>
+</question>
+<answer>
+<para
+>Lütfen &LabPlot; belgelerindeki TODO dosyasına bakın. Burada, gelecekteki &LabPlot; sürümlerinde gerçekleştireceğim tüm planlanan özellikler az çok sıralı olarak listelenmiştir. Ek özellikler istiyorsanız veya listelenen bir özelliğin yakında gelmesini istiyorsanız isteklerinizi bana e-postayla gönderin ve olanaklıysa örnek verileri veya ne yapmak istediğinizin kısa bir açıklamasını ekleyin. Özelliğinizin sonraki kararlı &LabPlot; sürümünde yer alması hiç de uzak bir olasılık değildir :-) </para>
+</answer>
+</qandaentry>
+
+<qandaentry
+><question>
+<para
+>Birçok çözümleme işlevi devre dışı. Ne yapabilirim?</para>
+</question>
+<answer
+><para
+>Görünüşe göre &LabPlot; paketiniz GSL (&GNU; Bilimsel Kitaplığı) desteği olmadan derlenmiş. &LabPlot;, standart kitaplıkların çoğunun eksik olduğu sistemlerde bile çalışacak biçimde tasarlanmıştır. Birçok dağıtım, bu ek işlevleri içermeyen &LabPlot; paketleri sunar. Bu durumda bazı işlevler kullanılamaz. Neyse ki bazı programlar (<application
+>pstoedit</application
+> veya <application
+>texvc</application
+> gibi) &LabPlot; yeniden derlenmeden eklenebilir. Sistem ortamınızı her zaman &LabPlot; yardım menüsünden denetleyebilirsiniz. </para>
+<para
+>Resmî indirme sayfasında sağlanan paketler her zaman standart kitaplıklarla (GSL &etc;) derlenir. Tüm özelliklere sahip olmak için onları kullanmalısınız. </para>
+</answer>
+</qandaentry>
+
+<qandaentry
+><question>
+<para
+>Yardım etmek istiyorum. &LabPlot; için nasıl katkıda bulunabilirim?</para>
+</question>
+<answer
+><para
+>Evet, elbette. Yapılacak çok şey var. Programlama hakkında hiçbir şey bilmeseniz bile hataları bulacak, sınama yapacak ve önerilerde bulunacak kişilere her zaman gereksinimimiz var. Ayrıca çeviri ve belgelendirme her zaman çok iş gerektirir. </para
+></answer>
+</qandaentry>
+
+
+</qandaset>
+</chapter>
+
+<chapter id="license">
+
+<title
+>Lisans</title>
+
+<para
+>&LabPlot;</para>
+<para
+>Program telif hakkı &copy; 2007–2016 Stefan Gerlach <email
+>stefan.gerlach@uni-konstanz.de</email
+> Program telif hakkı &copy; 2008–2016 Alexander Semke <email
+>Alexander.Semke@web.de</email
+> </para>
+
+<important>
+<para
+>&LabPlot; hâlâ geliştirilmektedir. &LabPlot; uygulamasının sonraki sürümlerinde gerçekleştirilecek uzun bir eksik özellik listesi vardır. </para>
+</important>
+
+<para
+>Yapılacak çok şey olduğundan geliştiricilerin verebileceğiniz her yardıma gereksinimi vardır. İstekler, düzeltmeler, yamalar, hata raporları veya ekran görüntüleri gibi her katkı memnuniyetle karşılanır. </para>
+
+<para
+>Belgelendirme telif hakkı &copy; 2007–2016 Stefan Gerlach <email
+>stefan.gerlach@uni-konstanz.de</email
+> Belgelendirme telif hakkı &copy; 2008–2015 Alexander Semke <email
+>Alexander.Semke@web.de</email
+> Belgelendirme telif hakkı &copy; 2014 Yuri Chornoivan <email
+>yurchor@ukr.net</email
+> </para>
+
+<para
+>Çeviri: Emir SARI <email
+>emir_sari@icloud.com</email
+></para
+> &underFDL; &underGPL; </chapter>
+
+
+
+
+&documentation.index;
+</book>
