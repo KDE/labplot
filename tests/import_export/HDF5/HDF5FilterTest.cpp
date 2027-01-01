@@ -369,12 +369,7 @@ void HDF5FilterTest::testImportWindowsTimestamp2D() {
 	const auto windowsTicks = [](qint64 unixSeconds) {
 		return (unixSeconds + 11644473600LL) * 10000000LL;
 	};
-	const qint64 timestamps[] = {
-		windowsTicks(0),
-		windowsTicks(1609459200),
-		windowsTicks(1640995200),
-		windowsTicks(1672531200)
-	};
+	const qint64 timestamps[] = {windowsTicks(0), windowsTicks(1609459200), windowsTicks(1640995200), windowsTicks(1672531200)};
 	const int rows = 2;
 	const int cols = 2;
 
