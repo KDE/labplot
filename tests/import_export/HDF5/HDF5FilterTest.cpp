@@ -323,9 +323,9 @@ void HDF5FilterTest::testImportWindowsTimestamp() {
 
 	// Windows timestamps: 100-nanosecond intervals since January 1, 1601
 	// Conversion: unixTimestamp = (windowsTimestamp / 10000000) - 11644473600
-	// For Unix epoch (1970-01-01 00:00:00): windowsTimestamp = 116444736000000000
-	// For 2021-01-01 00:00:00: windowsTimestamp = 132537216000000000
-	qint64 timestamps[] = {116444736000000000LL, 132537216000000000LL};
+	// For Unix epoch (1970-01-01 00:00:00): windowsTimestamp = (0 + 11644473600) * 10000000 = 116444736000000000
+	// For 2021-01-01 00:00:00 (unix=1609459200): windowsTimestamp = (1609459200 + 11644473600) * 10000000 = 132539328000000000
+	qint64 timestamps[] = {116444736000000000LL, 132539328000000000LL};
 	const int count = 2;
 
 	// Create HDF5 file
@@ -369,9 +369,12 @@ void HDF5FilterTest::testImportUnixTimestamp2D() {
 
 	// 3 rows x 2 columns of timestamps
 	qint64 timestamps[] = {
-		0, 1609459200, // row 1
-		1735689600, 1767225600, // row 2
-		1798761600, 1830297600 // row 3
+		0,
+		1609459200, // row 1
+		1735689600,
+		1767225600, // row 2
+		1798761600,
+		1830297600 // row 3
 	};
 	const int rows = 3;
 	const int cols = 2;

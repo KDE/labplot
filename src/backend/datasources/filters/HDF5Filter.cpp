@@ -1676,9 +1676,8 @@ HDF5FilterPrivate::readCurrentDataSet(const QString& fileName, AbstractDataSourc
 		columnModes.resize(actualCols);
 		// set other modes
 		// Include H5T_NATIVE_LONG/ULONG since on 64-bit systems these are 64-bit types
-		bool isInt64 = H5Tequal(dtype, H5T_STD_I64LE) || H5Tequal(dtype, H5T_STD_I64BE) || H5Tequal(dtype, H5T_NATIVE_LLONG)
-			|| H5Tequal(dtype, H5T_STD_U64LE) || H5Tequal(dtype, H5T_STD_U64BE) || H5Tequal(dtype, H5T_NATIVE_ULLONG)
-			|| H5Tequal(dtype, H5T_NATIVE_LONG) || H5Tequal(dtype, H5T_NATIVE_ULONG);
+		bool isInt64 = H5Tequal(dtype, H5T_STD_I64LE) || H5Tequal(dtype, H5T_STD_I64BE) || H5Tequal(dtype, H5T_NATIVE_LLONG) || H5Tequal(dtype, H5T_STD_U64LE)
+			|| H5Tequal(dtype, H5T_STD_U64BE) || H5Tequal(dtype, H5T_NATIVE_ULLONG) || H5Tequal(dtype, H5T_NATIVE_LONG) || H5Tequal(dtype, H5T_NATIVE_ULONG);
 		if (dclass == H5T_STRING)
 			for (auto& m : columnModes)
 				m = AbstractColumn::ColumnMode::Text;
@@ -1782,9 +1781,9 @@ HDF5FilterPrivate::readCurrentDataSet(const QString& fileName, AbstractDataSourc
 				dataString = readHDF5Data1D<int>(dataset, dtype, rows, lines, dataContainer[0]);
 			else if (H5Tequal(dtype, H5T_STD_U32LE) || H5Tequal(dtype, H5T_STD_U32BE) || H5Tequal(dtype, H5T_NATIVE_UINT))
 				dataString = readHDF5Data1D<unsigned int>(dataset, dtype, rows, lines, dataContainer[0]);
-			else if (H5Tequal(dtype, H5T_NATIVE_LONG) || H5Tequal(dtype, H5T_NATIVE_ULONG) || H5Tequal(dtype, H5T_STD_I64LE)
-					 || H5Tequal(dtype, H5T_STD_I64BE) || H5Tequal(dtype, H5T_NATIVE_LLONG) || H5Tequal(dtype, H5T_STD_U64LE)
-					 || H5Tequal(dtype, H5T_STD_U64BE) || H5Tequal(dtype, H5T_NATIVE_ULLONG)) {
+			else if (H5Tequal(dtype, H5T_NATIVE_LONG) || H5Tequal(dtype, H5T_NATIVE_ULONG) || H5Tequal(dtype, H5T_STD_I64LE) || H5Tequal(dtype, H5T_STD_I64BE)
+					 || H5Tequal(dtype, H5T_NATIVE_LLONG) || H5Tequal(dtype, H5T_STD_U64LE) || H5Tequal(dtype, H5T_STD_U64BE)
+					 || H5Tequal(dtype, H5T_NATIVE_ULLONG)) {
 				// All 64-bit integer types (including long on 64-bit systems)
 				if (dateTimeMode != HDF5Filter::DateTimeMode::Auto) {
 					// Read as int64, convert to DateTime
@@ -2033,8 +2032,8 @@ HDF5FilterPrivate::readCurrentDataSet(const QString& fileName, AbstractDataSourc
 		// set other modes
 		// Include H5T_NATIVE_LONG/ULONG since on 64-bit systems these are 64-bit types
 		bool isInt64_2D = H5Tequal(dtype, H5T_STD_I64LE) || H5Tequal(dtype, H5T_STD_I64BE) || H5Tequal(dtype, H5T_NATIVE_LLONG)
-			|| H5Tequal(dtype, H5T_STD_U64LE) || H5Tequal(dtype, H5T_STD_U64BE) || H5Tequal(dtype, H5T_NATIVE_ULLONG)
-			|| H5Tequal(dtype, H5T_NATIVE_LONG) || H5Tequal(dtype, H5T_NATIVE_ULONG);
+			|| H5Tequal(dtype, H5T_STD_U64LE) || H5Tequal(dtype, H5T_STD_U64BE) || H5Tequal(dtype, H5T_NATIVE_ULLONG) || H5Tequal(dtype, H5T_NATIVE_LONG)
+			|| H5Tequal(dtype, H5T_NATIVE_ULONG);
 		if (dclass == H5T_STRING)
 			for (auto& m : columnModes)
 				m = AbstractColumn::ColumnMode::Text;
@@ -2115,9 +2114,9 @@ HDF5FilterPrivate::readCurrentDataSet(const QString& fileName, AbstractDataSourc
 				dataStrings << readHDF5Data2D<int>(dataset, H5T_NATIVE_INT, rows, cols, lines, dataContainer);
 			else if (H5Tequal(dtype, H5T_STD_U32LE) || H5Tequal(dtype, H5T_STD_U32BE) || H5Tequal(dtype, H5T_NATIVE_UINT))
 				dataStrings << readHDF5Data2D<unsigned int>(dataset, H5T_NATIVE_UINT, rows, cols, lines, dataContainer);
-			else if (H5Tequal(dtype, H5T_NATIVE_LONG) || H5Tequal(dtype, H5T_NATIVE_ULONG) || H5Tequal(dtype, H5T_STD_I64LE)
-					 || H5Tequal(dtype, H5T_STD_I64BE) || H5Tequal(dtype, H5T_NATIVE_LLONG) || H5Tequal(dtype, H5T_STD_U64LE)
-					 || H5Tequal(dtype, H5T_STD_U64BE) || H5Tequal(dtype, H5T_NATIVE_ULLONG)) {
+			else if (H5Tequal(dtype, H5T_NATIVE_LONG) || H5Tequal(dtype, H5T_NATIVE_ULONG) || H5Tequal(dtype, H5T_STD_I64LE) || H5Tequal(dtype, H5T_STD_I64BE)
+					 || H5Tequal(dtype, H5T_NATIVE_LLONG) || H5Tequal(dtype, H5T_STD_U64LE) || H5Tequal(dtype, H5T_STD_U64BE)
+					 || H5Tequal(dtype, H5T_NATIVE_ULLONG)) {
 				// All 64-bit integer types (including long on 64-bit systems)
 				if (dateTimeMode != HDF5Filter::DateTimeMode::Auto) {
 					// Read as int64, convert to DateTime
