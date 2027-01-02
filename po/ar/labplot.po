@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: labplot\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2027-01-01 00:55+0000\n"
+"POT-Creation-Date: 2027-01-02 00:55+0000\n"
 "PO-Revision-Date: 2026-12-31 10:28+0400\n"
 "Last-Translator: Zayed Al-Saidi <zayed.alsaidi@gmail.com>\n"
 "Language-Team: ar\n"
@@ -251,6 +251,7 @@ msgid "Double"
 msgstr "عدد مضاعف"
 
 #: src/backend/core/AbstractColumn.cpp:226
+#: src/frontend/datasources/HDF5OptionsWidget.cpp:40
 #, kde-format
 msgid "Integer"
 msgstr "عدد صحيح"
@@ -561,7 +562,7 @@ msgid "Path: %1"
 msgstr "المسار: %1"
 
 #: src/backend/core/column/Column.cpp:1109
-#: src/frontend/datasources/ImportFileWidget.cpp:1741
+#: src/frontend/datasources/ImportFileWidget.cpp:1742
 #, kde-format
 msgid "Size: %1"
 msgstr "الحجم: %1"
@@ -1290,10 +1291,10 @@ msgstr "فشل فتح الجهاز/الملف أو أنه فارغ."
 #: src/backend/datasources/filters/FITSFilter.cpp:358
 #: src/backend/datasources/filters/FITSFilter.cpp:368
 #: src/backend/datasources/filters/FITSFilter.cpp:563
-#: src/backend/datasources/filters/HDF5Filter.cpp:1673
-#: src/backend/datasources/filters/HDF5Filter.cpp:1790
-#: src/backend/datasources/filters/HDF5Filter.cpp:1840
-#: src/backend/datasources/filters/HDF5Filter.cpp:2007
+#: src/backend/datasources/filters/HDF5Filter.cpp:1699
+#: src/backend/datasources/filters/HDF5Filter.cpp:1835
+#: src/backend/datasources/filters/HDF5Filter.cpp:1885
+#: src/backend/datasources/filters/HDF5Filter.cpp:2055
 #: src/backend/datasources/filters/ImageFilter.cpp:183
 #: src/backend/datasources/filters/JsonFilter.cpp:522
 #: src/backend/datasources/filters/MatioFilter.cpp:895
@@ -1395,316 +1396,316 @@ msgstr "الصور"
 msgid "Tables"
 msgstr "الجداول"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:174
+#: src/backend/datasources/filters/HDF5Filter.cpp:200
 #, kde-format
 msgid "Not a HDF5 file"
 msgstr "ليس ملف HDF5"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:178
+#: src/backend/datasources/filters/HDF5Filter.cpp:204
 #, kde-format
 msgid "Failed checking file"
 msgstr "فشل التحقق من الملف"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:186
+#: src/backend/datasources/filters/HDF5Filter.cpp:212
 #, kde-format
 msgid "Failed opening HDF5 file"
 msgstr "فشل فتح ملف HDF5"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:192
+#: src/backend/datasources/filters/HDF5Filter.cpp:218
 #, kde-format
 msgid "File size: %1 bytes"
 msgstr "حجم الملفّ: %1 بايت"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:197
+#: src/backend/datasources/filters/HDF5Filter.cpp:223
 #, kde-format
 msgid "Free space: %1 bytes"
 msgstr "المساحة المتبقية: %1 بايت"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:203
-#: src/frontend/datasources/ImportFileWidget.cpp:1843
+#: src/backend/datasources/filters/HDF5Filter.cpp:229
+#: src/frontend/datasources/ImportFileWidget.cpp:1844
 #, kde-format
 msgid "Number of files: %1"
 msgstr "عدد الملفات: %1"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:206
+#: src/backend/datasources/filters/HDF5Filter.cpp:232
 #, kde-format
 msgid "Number of data sets: %1"
 msgstr "عدد مجموعات البيانات: %1"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:209
+#: src/backend/datasources/filters/HDF5Filter.cpp:235
 #, kde-format
 msgid "Number of groups: %1"
 msgstr "عدد المجموعات: %1"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:212
+#: src/backend/datasources/filters/HDF5Filter.cpp:238
 #, kde-format
 msgid "Number of named datatypes: %1"
 msgstr "عدد أنواع البيانات المسماة: %1"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:215
+#: src/backend/datasources/filters/HDF5Filter.cpp:241
 #, kde-format
 msgid "Number of attributes: %1"
 msgstr "عدد السمات: %1"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:218
+#: src/backend/datasources/filters/HDF5Filter.cpp:244
 #, kde-format
 msgid "Number of all objects: %1"
 msgstr "عدد كل الكائنات: %1"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:226
+#: src/backend/datasources/filters/HDF5Filter.cpp:252
 #, kde-format
 msgid "Version of superblock: %1"
 msgstr "إصدار الكتلة الفائقة: %1"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:228
+#: src/backend/datasources/filters/HDF5Filter.cpp:254
 #, kde-format
 msgid "Size of superblock: %1 bytes"
 msgstr "حجم الكتلة الفائقة: %1 بايت"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:230
-#: src/backend/datasources/filters/HDF5Filter.cpp:251
+#: src/backend/datasources/filters/HDF5Filter.cpp:256
+#: src/backend/datasources/filters/HDF5Filter.cpp:277
 #, kde-format
 msgid "Size of superblock extension: %1 bytes"
 msgstr "حجم تمديد الكتلة الفائقة: %1 بايت"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:232
+#: src/backend/datasources/filters/HDF5Filter.cpp:258
 #, kde-format
 msgid "Version of free-space manager: %1"
 msgstr "إصدار مدير المساحة الحرة: %1"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:234
+#: src/backend/datasources/filters/HDF5Filter.cpp:260
 #, kde-format
 msgid "Size of free-space manager metadata: %1 bytes"
 msgstr "حجم البيانات الوصفية لمدير المساحة الحرة: %1 بايت"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:236
+#: src/backend/datasources/filters/HDF5Filter.cpp:262
 #, kde-format
 msgid "Total size of free space: %1 bytes"
 msgstr "إجمالي حجم المساحة الحرة: %1 بايت"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:238
+#: src/backend/datasources/filters/HDF5Filter.cpp:264
 #, kde-format
 msgid "Version of shared object header: %1"
 msgstr "إصدار ترويسة الكائن المشترك: %1"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:240
-#: src/backend/datasources/filters/HDF5Filter.cpp:253
+#: src/backend/datasources/filters/HDF5Filter.cpp:266
+#: src/backend/datasources/filters/HDF5Filter.cpp:279
 #, kde-format
 msgid "Size of shared object header: %1 bytes"
 msgstr "حجم ترويسة الكائن المشترك: %1 بايت"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:242
-#: src/backend/datasources/filters/HDF5Filter.cpp:255
+#: src/backend/datasources/filters/HDF5Filter.cpp:268
+#: src/backend/datasources/filters/HDF5Filter.cpp:281
 #, kde-format
 msgid "Size of all shared object header indexes: %1 bytes"
 msgstr "حجم جميع فهارس ترويسة الكائن المشترك: %1 بايت"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:244
-#: src/backend/datasources/filters/HDF5Filter.cpp:257
+#: src/backend/datasources/filters/HDF5Filter.cpp:270
+#: src/backend/datasources/filters/HDF5Filter.cpp:283
 #, kde-format
 msgid "Size of the heap: %1 bytes"
 msgstr "حجم الكومة: %1 بايت"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:269
+#: src/backend/datasources/filters/HDF5Filter.cpp:295
 #, kde-format
 msgid "Cache config version: %1"
 msgstr "إصدار تشكيلة خبيئة: %1"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:271
-#: src/backend/datasources/filters/HDF5Filter.cpp:311
-#: src/backend/datasources/filters/HDF5Filter.cpp:313
+#: src/backend/datasources/filters/HDF5Filter.cpp:297
+#: src/backend/datasources/filters/HDF5Filter.cpp:337
+#: src/backend/datasources/filters/HDF5Filter.cpp:339
 #: src/backend/datasources/filters/MatioFilter.cpp:577
 #: src/backend/datasources/filters/MatioFilter.cpp:581
 #, kde-format
 msgid "Yes"
 msgstr "نعم"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:271
-#: src/backend/datasources/filters/HDF5Filter.cpp:311
-#: src/backend/datasources/filters/HDF5Filter.cpp:313
+#: src/backend/datasources/filters/HDF5Filter.cpp:297
+#: src/backend/datasources/filters/HDF5Filter.cpp:337
+#: src/backend/datasources/filters/HDF5Filter.cpp:339
 #: src/backend/datasources/filters/MatioFilter.cpp:579
 #: src/backend/datasources/filters/MatioFilter.cpp:583
 #, kde-format
 msgid "No"
 msgstr "لا"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:271
+#: src/backend/datasources/filters/HDF5Filter.cpp:297
 #, kde-format
 msgid "Adaptive cache resize report function enabled: %1"
 msgstr "وظيفة تقرير تغيير حجم الخبيئة التكيفية ممكّنة: %1"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:273
+#: src/backend/datasources/filters/HDF5Filter.cpp:299
 #, kde-format
 msgid "Cache initial maximum size: %1 bytes"
 msgstr "الحد الأقصى الأولي لحجم الخبيئة: %1 بايت"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:275
+#: src/backend/datasources/filters/HDF5Filter.cpp:301
 #, kde-format
 msgid "Adaptive cache maximum size: %1 bytes"
 msgstr "الحد الأقصى لحجم الخبيئة التكيفية: %1 بايت"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:277
+#: src/backend/datasources/filters/HDF5Filter.cpp:303
 #, kde-format
 msgid "Adaptive cache minimum size: %1 bytes"
 msgstr "الحد الأدنى لحجم الخبيئة التكيفية: %1 بايت"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:283
+#: src/backend/datasources/filters/HDF5Filter.cpp:309
 #, kde-format
 msgid "Metadata cache hit rate: %1"
 msgstr "معدل إصابة خبيئة البيانات الوصفية: %1"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:290
+#: src/backend/datasources/filters/HDF5Filter.cpp:316
 #, kde-format
 msgid "Current cache maximum size: %1 bytes"
 msgstr "الحد الأقصى الحالي لحجم الخبيئة: %1 بايت"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:292
+#: src/backend/datasources/filters/HDF5Filter.cpp:318
 #, kde-format
 msgid "Current cache minimum clean size: %1 bytes"
 msgstr "الحد الأدنى الحالي لحجم تنظيف الخبيئة: %1 بايت"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:294
+#: src/backend/datasources/filters/HDF5Filter.cpp:320
 #, kde-format
 msgid "Current cache size: %1 bytes"
 msgstr "الحجم الحالي للخبيئة: %1 بايت"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:296
+#: src/backend/datasources/filters/HDF5Filter.cpp:322
 #, kde-format
 msgid "Current number of entries in the cache: %1"
 msgstr "العدد الحالي للمدخلات في الخبيئة: %1"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:311
+#: src/backend/datasources/filters/HDF5Filter.cpp:337
 #, kde-format
 msgid "Logging enabled: %1"
 msgstr "التسجيل ممكن: %1"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:313
+#: src/backend/datasources/filters/HDF5Filter.cpp:339
 #, kde-format
 msgid "Events are currently logged: %1"
 msgstr "الأحداث تسجل حاليا: %1"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:321
+#: src/backend/datasources/filters/HDF5Filter.cpp:347
 #, kde-format
 msgid "Metadata/raw data page buffer accesses: %1 %2"
 msgstr "وصول مخزن صفحة البيانات الوصفية/البيانات الأولية المؤقت: %1 %2"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:323
+#: src/backend/datasources/filters/HDF5Filter.cpp:349
 #, kde-format
 msgid "Metadata/raw data page buffer hits: %1 %2"
 msgstr "إصابات مخزن صفحة البيانات الوصفية/البيانات الأولية المؤقت: %1 %2"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:325
+#: src/backend/datasources/filters/HDF5Filter.cpp:351
 #, kde-format
 msgid "Metadata/raw data page buffer misses: %1 %2"
 msgstr "إخفاقات مخزن صفحة البيانات الوصفية/البيانات الأولية المؤقت: %1 %2"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:327
+#: src/backend/datasources/filters/HDF5Filter.cpp:353
 #, kde-format
 msgid "Metadata/raw data page buffer evictions: %1 %2"
 msgstr "إزاحات مخزن صفحة البيانات الوصفية/البيانات الأولية المؤقت: %1 %2"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:329
+#: src/backend/datasources/filters/HDF5Filter.cpp:355
 #, kde-format
 msgid "Metadata/raw data accesses bypassing page buffer: %1 %2"
 msgstr ""
 "وصول البيانات الوصفية/البيانات الأولية يتجاوز مخزن الصفحة المؤقت: %1 %2"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:332
+#: src/backend/datasources/filters/HDF5Filter.cpp:358
 #, kde-format
 msgid "Page buffer disabled"
 msgstr "مخزن الصفحة المؤقت معطل"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:354
+#: src/backend/datasources/filters/HDF5Filter.cpp:380
 #, kde-format
 msgid "h5dump not found."
 msgstr "h5dump لَم يعثر عليه."
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:362
+#: src/backend/datasources/filters/HDF5Filter.cpp:388
 #: src/backend/datasources/filters/NetCDFFilter.cpp:284
-#: src/frontend/datasources/ImportFileWidget.cpp:1716
+#: src/frontend/datasources/ImportFileWidget.cpp:1717
 #, kde-format
 msgid "Reading from file %1 failed."
 msgstr "فشلت القراءة من الملف %1."
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1338
+#: src/backend/datasources/filters/HDF5Filter.cpp:1361
 #, kde-format
 msgid "data type"
 msgstr "نوع البيانات"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1389
+#: src/backend/datasources/filters/HDF5Filter.cpp:1412
 #, kde-format
 msgid "rank %1 not supported yet"
 msgstr "الرتبة %1 لَم تدعم بعد"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1396
-#: src/frontend/datasources/HDF5OptionsWidget.cpp:75
+#: src/backend/datasources/filters/HDF5Filter.cpp:1419
+#: src/frontend/datasources/HDF5OptionsWidget.cpp:81
 #, kde-format
 msgid "data set"
 msgstr "مجموعة بيانات"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1414
+#: src/backend/datasources/filters/HDF5Filter.cpp:1437
 #, kde-format
 msgid "symbolic link"
 msgstr "وصلة رمزية"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1414
+#: src/backend/datasources/filters/HDF5Filter.cpp:1437
 #, kde-format
 msgid "link to %1"
 msgstr "اربط إلى %1"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1427
+#: src/backend/datasources/filters/HDF5Filter.cpp:1450
 #, kde-format
 msgid "hard link"
 msgstr "وصلة صلبة"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1491
+#: src/backend/datasources/filters/HDF5Filter.cpp:1514
 #, kde-format
 msgid "unknown"
 msgstr "مجهول"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1551
-#: src/backend/datasources/filters/HDF5Filter.cpp:2217
+#: src/backend/datasources/filters/HDF5Filter.cpp:1574
+#: src/backend/datasources/filters/HDF5Filter.cpp:2293
 #, kde-format
 msgid "No data set selected."
 msgstr "لَم تختر مجموعة بيانات."
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1624
+#: src/backend/datasources/filters/HDF5Filter.cpp:1647
 #, kde-format
 msgid "rank 0 not implemented yet for type %1"
 msgstr "الرتبة 0 لَم تنفذ بعد للنوع %1"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1763
-#: src/backend/datasources/filters/HDF5Filter.cpp:1912
+#: src/backend/datasources/filters/HDF5Filter.cpp:1808
+#: src/backend/datasources/filters/HDF5Filter.cpp:1957
 #, kde-format
 msgid "unsupported integer type for rank 1"
 msgstr "نوع عدد صحيح غير مدعوم للرتبة 1"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1776
+#: src/backend/datasources/filters/HDF5Filter.cpp:1821
 #, kde-format
 msgid "unsupported float type for rank 1"
 msgstr "نوع فاصلة عائمة غير مدعوم للرتبة 1"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:1931
+#: src/backend/datasources/filters/HDF5Filter.cpp:1976
 #, kde-format
 msgid "rank 1 not implemented yet for type %1"
 msgstr "الرتبة 1 لَم تنفذ بعد للنوع %1"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:2071
+#: src/backend/datasources/filters/HDF5Filter.cpp:2145
 #, kde-format
 msgid "unsupported integer type for rank 2"
 msgstr "نوع عدد صحيح غير مدعوم للرتبة 2"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:2084
+#: src/backend/datasources/filters/HDF5Filter.cpp:2158
 #, kde-format
 msgid "unsupported float type for rank 2"
 msgstr "نوع فاصلة عائمة غير مدعوم للرتبة 2"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:2171
+#: src/backend/datasources/filters/HDF5Filter.cpp:2245
 #, kde-format
 msgid "rank 2 not implemented yet for type %1"
 msgstr "الرتبة 2 لَم تنفذ بعد للنوع %1"
 
-#: src/backend/datasources/filters/HDF5Filter.cpp:2180
+#: src/backend/datasources/filters/HDF5Filter.cpp:2254
 #, kde-format
 msgid "rank %1 not implemented yet for type %2"
 msgstr "الرتبة %1 لَم تنفذ بعد للنوع %2"
@@ -7118,7 +7119,7 @@ msgstr "الإحصائيات (التوزيعات)"
 #: src/backend/nsl/nsl_fit.c:24
 #: src/backend/worksheet/plots/cartesian/CartesianPlot.cpp:756
 #: src/backend/worksheet/plots/cartesian/XYFitCurve.cpp:1883
-#: src/frontend/datasources/ImportFileWidget.cpp:1447
+#: src/frontend/datasources/ImportFileWidget.cpp:1448
 #: src/frontend/dockwidgets/AxisDock.cpp:273
 #: src/frontend/dockwidgets/AxisDock.cpp:646
 #: src/frontend/dockwidgets/KDEPlotDock.cpp:170
@@ -13854,6 +13855,18 @@ msgstr "الرابط"
 msgid "Properties"
 msgstr "الخصائص"
 
+#: src/frontend/datasources/HDF5OptionsWidget.cpp:41
+#, fuzzy, kde-format
+#| msgid "Timestamp"
+msgid "Unix Timestamp"
+msgstr "الختم الزمني"
+
+#: src/frontend/datasources/HDF5OptionsWidget.cpp:42
+#, fuzzy, kde-format
+#| msgid "Timestamp"
+msgid "Windows Timestamp"
+msgstr "الختم الزمني"
+
 #: src/frontend/datasources/ImageOptionsWidget.cpp:28
 #, kde-format
 msgid "This option determines how the image is converted when importing."
@@ -14392,36 +14405,36 @@ msgid ""
 "The number of rows is calculated from the values of the data portion tab"
 msgstr "يُحسَب عدد الصفوف من قيم لسان جزء البيانات"
 
-#: src/frontend/datasources/ImportFileWidget.cpp:1080
+#: src/frontend/datasources/ImportFileWidget.cpp:1081
 #, kde-format
 msgctxt "@title:window"
 msgid "Select the Directory Data Source"
 msgstr "اختر مصدر بيانات الدليل"
 
-#: src/frontend/datasources/ImportFileWidget.cpp:1082
+#: src/frontend/datasources/ImportFileWidget.cpp:1083
 #, kde-format
 msgctxt "@title:window"
 msgid "Select the File Data Source"
 msgstr "اختر مصدر بيانات الملف"
 
-#: src/frontend/datasources/ImportFileWidget.cpp:1112
+#: src/frontend/datasources/ImportFileWidget.cpp:1113
 #, kde-format
 msgctxt "@title:window"
 msgid "Select the DBC file"
 msgstr "اختر ملف DBC"
 
-#: src/frontend/datasources/ImportFileWidget.cpp:1112
+#: src/frontend/datasources/ImportFileWidget.cpp:1113
 #, kde-format
 msgid "DBC file (*.dbc)"
 msgstr "ملف DBC (*.dbc)"
 
-#: src/frontend/datasources/ImportFileWidget.cpp:1199
+#: src/frontend/datasources/ImportFileWidget.cpp:1200
 #, kde-format
 msgid ""
 "Origin Project files need to be opened with \"Import -> Origin Project\"!"
 msgstr "يجب فتح ملفات مشروع Origin باستخدام \"استيراد -> مشروع Origin\"!"
 
-#: src/frontend/datasources/ImportFileWidget.cpp:1202
+#: src/frontend/datasources/ImportFileWidget.cpp:1203
 #, kde-format
 msgid ""
 "LabPlot Project files need to be opened with \"Import -> LabPlot Project\"!"
@@ -14429,7 +14442,7 @@ msgstr ""
 "يجب فتح ملفات مشروع معمل الرسم باستخدام \"استيراد -> مشروع معمل الرسم\"!"
 
 #. i18n: ectx: attribute (title), widget (QWidget, tabDataFormat)
-#: src/frontend/datasources/ImportFileWidget.cpp:1350
+#: src/frontend/datasources/ImportFileWidget.cpp:1351
 #: src/frontend/ui/datasources/importfilewidget.ui:416
 #, kde-format
 msgid "Data Format"
@@ -14437,7 +14450,7 @@ msgstr "نسق البيانات"
 
 #. i18n: ectx: property (text), widget (QLabel, lPreview)
 #. i18n: ectx: attribute (title), widget (QWidget, tabDataPreview)
-#: src/frontend/datasources/ImportFileWidget.cpp:1351
+#: src/frontend/datasources/ImportFileWidget.cpp:1352
 #: src/frontend/note/NoteView.cpp:103
 #: src/frontend/ui/datasources/importfilewidget.ui:470
 #: src/frontend/ui/datasources/importsqldatabasewidget.ui:158
@@ -14447,121 +14460,121 @@ msgid "Preview"
 msgstr "معاينة"
 
 #. i18n: ectx: attribute (title), widget (QWidget, tabDataPortion)
-#: src/frontend/datasources/ImportFileWidget.cpp:1353
+#: src/frontend/datasources/ImportFileWidget.cpp:1354
 #: src/frontend/ui/datasources/importfilewidget.ui:582
 #: src/frontend/ui/datasources/importsqldatabasewidget.ui:239
 #, kde-format
 msgid "Data Portion to Read"
 msgstr "جزء البيانات للقراءة"
 
-#: src/frontend/datasources/ImportFileWidget.cpp:1399
+#: src/frontend/datasources/ImportFileWidget.cpp:1400
 #, kde-format
 msgid "Data format && preview"
 msgstr "شكل البيانات ومعاينتها"
 
 #. i18n: ectx: property (text), widget (QLabel, label_3)
-#: src/frontend/datasources/ImportFileWidget.cpp:1446
+#: src/frontend/datasources/ImportFileWidget.cpp:1447
 #: src/frontend/ui/dockwidgets/heatmapdock.ui:41
 #, kde-format
 msgid "Automatic"
 msgstr "آليّ"
 
-#: src/frontend/datasources/ImportFileWidget.cpp:1708
+#: src/frontend/datasources/ImportFileWidget.cpp:1709
 #, kde-format
 msgid "file command not found"
 msgstr "لم يُعثَر على أمر الملف"
 
-#: src/frontend/datasources/ImportFileWidget.cpp:1719
+#: src/frontend/datasources/ImportFileWidget.cpp:1720
 #, kde-format
 msgid "cannot open"
 msgstr "تعذّر فتح الملفّ"
 
-#: src/frontend/datasources/ImportFileWidget.cpp:1724
+#: src/frontend/datasources/ImportFileWidget.cpp:1725
 #, kde-format
 msgid "<b>File type:</b> %1"
 msgstr "<b>نوع الملفّات:</b> %1"
 
-#: src/frontend/datasources/ImportFileWidget.cpp:1729
-#: src/frontend/datasources/ImportFileWidget.cpp:1828
+#: src/frontend/datasources/ImportFileWidget.cpp:1730
+#: src/frontend/datasources/ImportFileWidget.cpp:1829
 #, kde-format
 msgid "General:"
 msgstr "عام:"
 
-#: src/frontend/datasources/ImportFileWidget.cpp:1731
 #: src/frontend/datasources/ImportFileWidget.cpp:1732
 #: src/frontend/datasources/ImportFileWidget.cpp:1733
-#: src/frontend/datasources/ImportFileWidget.cpp:1830
+#: src/frontend/datasources/ImportFileWidget.cpp:1734
 #: src/frontend/datasources/ImportFileWidget.cpp:1831
 #: src/frontend/datasources/ImportFileWidget.cpp:1832
+#: src/frontend/datasources/ImportFileWidget.cpp:1833
 #, kde-format
 msgid "yes"
 msgstr "نعم"
 
-#: src/frontend/datasources/ImportFileWidget.cpp:1731
 #: src/frontend/datasources/ImportFileWidget.cpp:1732
 #: src/frontend/datasources/ImportFileWidget.cpp:1733
-#: src/frontend/datasources/ImportFileWidget.cpp:1830
+#: src/frontend/datasources/ImportFileWidget.cpp:1734
 #: src/frontend/datasources/ImportFileWidget.cpp:1831
 #: src/frontend/datasources/ImportFileWidget.cpp:1832
+#: src/frontend/datasources/ImportFileWidget.cpp:1833
 #, kde-format
 msgid "no"
 msgstr "لا"
 
-#: src/frontend/datasources/ImportFileWidget.cpp:1731
-#: src/frontend/datasources/ImportFileWidget.cpp:1830
+#: src/frontend/datasources/ImportFileWidget.cpp:1732
+#: src/frontend/datasources/ImportFileWidget.cpp:1831
 #, kde-format
 msgid "Readable: %1"
 msgstr "قابل للقراءة: %1"
 
-#: src/frontend/datasources/ImportFileWidget.cpp:1732
-#: src/frontend/datasources/ImportFileWidget.cpp:1831
+#: src/frontend/datasources/ImportFileWidget.cpp:1733
+#: src/frontend/datasources/ImportFileWidget.cpp:1832
 #, kde-format
 msgid "Writable: %1"
 msgstr "قابل للكتابة: %1"
 
-#: src/frontend/datasources/ImportFileWidget.cpp:1733
-#: src/frontend/datasources/ImportFileWidget.cpp:1832
+#: src/frontend/datasources/ImportFileWidget.cpp:1734
+#: src/frontend/datasources/ImportFileWidget.cpp:1833
 #, kde-format
 msgid "Executable: %1"
 msgstr "تنفيذيّ: %1"
 
-#: src/frontend/datasources/ImportFileWidget.cpp:1735
-#: src/frontend/datasources/ImportFileWidget.cpp:1834
+#: src/frontend/datasources/ImportFileWidget.cpp:1736
+#: src/frontend/datasources/ImportFileWidget.cpp:1835
 #, kde-format
 msgid "Birth time: %1"
 msgstr "وقت الإنشاء: %1"
 
-#: src/frontend/datasources/ImportFileWidget.cpp:1736
-#: src/frontend/datasources/ImportFileWidget.cpp:1835
+#: src/frontend/datasources/ImportFileWidget.cpp:1737
+#: src/frontend/datasources/ImportFileWidget.cpp:1836
 #, kde-format
 msgid "Last metadata changed: %1"
 msgstr "آخر تغيير في البيانات الوصفية: %1"
 
-#: src/frontend/datasources/ImportFileWidget.cpp:1737
-#: src/frontend/datasources/ImportFileWidget.cpp:1836
+#: src/frontend/datasources/ImportFileWidget.cpp:1738
+#: src/frontend/datasources/ImportFileWidget.cpp:1837
 #, kde-format
 msgid "Last modified: %1"
 msgstr "آخر تعديل: %1"
 
-#: src/frontend/datasources/ImportFileWidget.cpp:1738
-#: src/frontend/datasources/ImportFileWidget.cpp:1837
+#: src/frontend/datasources/ImportFileWidget.cpp:1739
+#: src/frontend/datasources/ImportFileWidget.cpp:1838
 #, kde-format
 msgid "Last read: %1"
 msgstr "آخر قراءة: %1"
 
-#: src/frontend/datasources/ImportFileWidget.cpp:1739
-#: src/frontend/datasources/ImportFileWidget.cpp:1838
+#: src/frontend/datasources/ImportFileWidget.cpp:1740
+#: src/frontend/datasources/ImportFileWidget.cpp:1839
 #, kde-format
 msgid "Owner: %1"
 msgstr "المالك: %1"
 
-#: src/frontend/datasources/ImportFileWidget.cpp:1740
-#: src/frontend/datasources/ImportFileWidget.cpp:1839
+#: src/frontend/datasources/ImportFileWidget.cpp:1741
+#: src/frontend/datasources/ImportFileWidget.cpp:1840
 #, kde-format
 msgid "Group: %1"
 msgstr "المجموعة: %1"
 
-#: src/frontend/datasources/ImportFileWidget.cpp:1741
+#: src/frontend/datasources/ImportFileWidget.cpp:1742
 #, kde-format
 msgid "%1 cByte"
 msgid_plural "%1 cBytes"
@@ -14572,39 +14585,39 @@ msgstr[3] "%1 بايت"
 msgstr[4] "%1 بايت"
 msgstr[5] "%1 بايت"
 
-#: src/frontend/datasources/ImportFileWidget.cpp:1747
+#: src/frontend/datasources/ImportFileWidget.cpp:1748
 #, kde-format
 msgid "SHA-256: %1"
 msgstr "SHA-256: %1"
 
-#: src/frontend/datasources/ImportFileWidget.cpp:1750
-#: src/frontend/datasources/ImportFileWidget.cpp:1842
+#: src/frontend/datasources/ImportFileWidget.cpp:1751
+#: src/frontend/datasources/ImportFileWidget.cpp:1843
 #, kde-format
 msgid "Summary:"
 msgstr "الملخّص:"
 
-#: src/frontend/datasources/ImportFileWidget.cpp:1773
-#: src/frontend/datasources/ImportFileWidget.cpp:1778
+#: src/frontend/datasources/ImportFileWidget.cpp:1774
+#: src/frontend/datasources/ImportFileWidget.cpp:1779
 #, kde-format
 msgid "Content:"
 msgstr "المحتوى:"
 
-#: src/frontend/datasources/ImportFileWidget.cpp:1814
+#: src/frontend/datasources/ImportFileWidget.cpp:1815
 #, kde-format
 msgid "Could not open file %1 for reading."
 msgstr "ذّر فتح الملف %1 للقراءة."
 
-#: src/frontend/datasources/ImportFileWidget.cpp:1844
+#: src/frontend/datasources/ImportFileWidget.cpp:1845
 #, kde-format
 msgid "Number of sub-directories: %1"
 msgstr "عدد الأدلة الفرعية: %1"
 
-#: src/frontend/datasources/ImportFileWidget.cpp:1847
+#: src/frontend/datasources/ImportFileWidget.cpp:1848
 #, kde-format
 msgid "Couldn't read the directory %1."
 msgstr "لا يُمكِن قراءة الدليل %1."
 
-#: src/frontend/datasources/ImportFileWidget.cpp:1936
+#: src/frontend/datasources/ImportFileWidget.cpp:1937
 #, kde-format
 msgid ""
 "Invalid number rows. Please check 'End Row' and 'Start Row'. 'End Row' must "
@@ -14613,119 +14626,119 @@ msgstr ""
 "عدد الصفوف غير صالح. يرجى التّحقّق من 'صف النّهاية' و 'صف البداية'. يجب أن يكون "
 "'صف النّهاية' أكبر من 'صف البداية' أو -1"
 
-#: src/frontend/datasources/ImportFileWidget.cpp:1947
+#: src/frontend/datasources/ImportFileWidget.cpp:1948
 #, kde-format
 msgid "Initialization failed: %1"
 msgstr "فشل التهيئة: %1"
 
-#: src/frontend/datasources/ImportFileWidget.cpp:1972
+#: src/frontend/datasources/ImportFileWidget.cpp:1973
 #, kde-format
 msgid "Failed to connect to the local socket: %1"
 msgstr "فشل الاتصال بالمقبس المحلي: %1"
 
-#: src/frontend/datasources/ImportFileWidget.cpp:1989
+#: src/frontend/datasources/ImportFileWidget.cpp:1990
 #, kde-format
 msgid "Failed to connect to the TCP socket. %1"
 msgstr "فشل الاتصال بمقبس TCP. %1"
 
-#: src/frontend/datasources/ImportFileWidget.cpp:1995
-#: src/frontend/datasources/ImportFileWidget.cpp:2024
+#: src/frontend/datasources/ImportFileWidget.cpp:1996
+#: src/frontend/datasources/ImportFileWidget.cpp:2025
 #, kde-format
 msgid "Socket operation timed out."
 msgstr "انتهت مهلة عملية المقبس."
 
-#: src/frontend/datasources/ImportFileWidget.cpp:2009
+#: src/frontend/datasources/ImportFileWidget.cpp:2010
 #, kde-format
 msgid "Not ready for read after 2s:"
 msgstr "ليس جاهزًا للقراءة بعد 2 ثانية:"
 
-#: src/frontend/datasources/ImportFileWidget.cpp:2028
+#: src/frontend/datasources/ImportFileWidget.cpp:2029
 #, kde-format
 msgid "Unable to bind: "
 msgstr "غير قادر على الربط: "
 
-#: src/frontend/datasources/ImportFileWidget.cpp:2045
+#: src/frontend/datasources/ImportFileWidget.cpp:2046
 #, kde-format
 msgid "Parse Error: %1"
 msgstr "خطأ في التّحليل: %1"
 
-#: src/frontend/datasources/ImportFileWidget.cpp:2047
+#: src/frontend/datasources/ImportFileWidget.cpp:2048
 #, kde-format
 msgid "Not ready for read after 2 sec"
 msgstr "ليس جاهزًا للقراءة بعد 2 ثانية"
 
-#: src/frontend/datasources/ImportFileWidget.cpp:2051
+#: src/frontend/datasources/ImportFileWidget.cpp:2052
 #, kde-format
 msgid "Failed to open serial port. error: %1"
 msgstr "فشل فتح المنفذ التسلسلي. خطأ: %1"
 
-#: src/frontend/datasources/ImportFileWidget.cpp:2070
+#: src/frontend/datasources/ImportFileWidget.cpp:2071
 #, kde-format
 msgid "No data arrived yet for the selected topic"
 msgstr "لم تصل بيانات بعد للموضوع المختار"
 
-#: src/frontend/datasources/ImportFileWidget.cpp:2356
+#: src/frontend/datasources/ImportFileWidget.cpp:2357
 #, kde-format
 msgid "Not a HDF5 file: %1"
 msgstr "ليس ملف HDF5: %1"
 
-#: src/frontend/datasources/ImportFileWidget.cpp:2414
+#: src/frontend/datasources/ImportFileWidget.cpp:2415
 #, kde-format
 msgid "Parsing ODS file %1 failed."
 msgstr "فشل تحليل ملف ODS %1."
 
-#: src/frontend/datasources/ImportFileWidget.cpp:2826
+#: src/frontend/datasources/ImportFileWidget.cpp:2827
 #, kde-format
 msgid "Couldn't subscribe to all available topics."
 msgstr "لا يُمكِن الاشتراك في كلّ المواضيع المتاحة."
 
-#: src/frontend/datasources/ImportFileWidget.cpp:2834
+#: src/frontend/datasources/ImportFileWidget.cpp:2835
 #, kde-format
 msgid "Failed to connect to '%1'. Error %2."
 msgstr "فشل الاتصال بـ '%1'. خطأ %2."
 
-#: src/frontend/datasources/ImportFileWidget.cpp:2856
+#: src/frontend/datasources/ImportFileWidget.cpp:2857
 #, kde-format
 msgid "Disconnected from '%1'."
 msgstr "فُصِل الاتصال عن '%1'."
 
-#: src/frontend/datasources/ImportFileWidget.cpp:2922
+#: src/frontend/datasources/ImportFileWidget.cpp:2923
 #, kde-format
 msgid "Available (%1)"
 msgstr "متوفّرة (%1)"
 
-#: src/frontend/datasources/ImportFileWidget.cpp:3026
+#: src/frontend/datasources/ImportFileWidget.cpp:3027
 #, kde-format
 msgid "Wrong username or password"
 msgstr "اسم المستخدم أو كلمة السر خاطئة"
 
-#: src/frontend/datasources/ImportFileWidget.cpp:3029
+#: src/frontend/datasources/ImportFileWidget.cpp:3030
 #, kde-format
 msgid "The client ID wasn't accepted"
 msgstr "رقم تعريف العميل لم يُقبَل"
 
-#: src/frontend/datasources/ImportFileWidget.cpp:3033
+#: src/frontend/datasources/ImportFileWidget.cpp:3034
 #, kde-format
 msgid "The broker %1 couldn't be reached."
 msgstr "لا يُمكِن الوُصول إلى الوسيط %1."
 
-#: src/frontend/datasources/ImportFileWidget.cpp:3036
+#: src/frontend/datasources/ImportFileWidget.cpp:3037
 #, kde-format
 msgid "The client is not authorized to connect."
 msgstr "العميل غير مُخوَّل بالاتصال."
 
-#: src/frontend/datasources/ImportFileWidget.cpp:3039
+#: src/frontend/datasources/ImportFileWidget.cpp:3040
 #, kde-format
 msgid "An unknown error occurred."
 msgstr "حدث خطأ مجهول"
 
-#: src/frontend/datasources/ImportFileWidget.cpp:3045
-#: src/frontend/datasources/ImportFileWidget.cpp:3048
+#: src/frontend/datasources/ImportFileWidget.cpp:3046
+#: src/frontend/datasources/ImportFileWidget.cpp:3049
 #, kde-format
 msgid "An error occurred."
 msgstr "حدث خطأ."
 
-#: src/frontend/datasources/ImportFileWidget.cpp:3062
+#: src/frontend/datasources/ImportFileWidget.cpp:3063
 #, kde-format
 msgid "Connecting to '%1:%2' timed out."
 msgstr "انتهت مهلة الاتصال بـ '%1:%2'."
@@ -23410,7 +23423,7 @@ msgstr "التّجميعة"
 #. i18n: ectx: property (text), widget (QLabel, labelPreview)
 #. i18n: ectx: property (text), widget (QLabel, lPreviewRows)
 #: src/frontend/ui/datasources/fitsoptionswidget.ui:19
-#: src/frontend/ui/datasources/hdf5optionswidget.ui:41
+#: src/frontend/ui/datasources/hdf5optionswidget.ui:68
 #: src/frontend/ui/datasources/importfilewidget.ui:502
 #: src/frontend/ui/datasources/importsqldatabasewidget.ui:179
 #: src/frontend/ui/datasources/matiooptionswidget.ui:80
@@ -23425,7 +23438,7 @@ msgstr "عدد الصفوف للمعاينة:"
 
 #. i18n: ectx: property (text), widget (QPushButton, bRefreshPreview)
 #: src/frontend/ui/datasources/fitsoptionswidget.ui:49
-#: src/frontend/ui/datasources/hdf5optionswidget.ui:21
+#: src/frontend/ui/datasources/hdf5optionswidget.ui:61
 #: src/frontend/ui/datasources/importfilewidget.ui:522
 #: src/frontend/ui/datasources/importsqldatabasewidget.ui:199
 #: src/frontend/ui/datasources/matiooptionswidget.ui:115
@@ -23438,8 +23451,21 @@ msgstr "عدد الصفوف للمعاينة:"
 msgid "Refresh"
 msgstr "حدّث"
 
+#. i18n: ectx: property (text), widget (QLabel, lDateTimeMode)
+#: src/frontend/ui/datasources/hdf5optionswidget.ui:34
+#, fuzzy, kde-format
+#| msgid "Int64"
+msgid "Int64 as:"
+msgstr "صحيح64"
+
+#. i18n: ectx: property (toolTip), widget (QComboBox, cbDateTimeMode)
+#: src/frontend/ui/datasources/hdf5optionswidget.ui:41
+#, kde-format
+msgid "Interpret 64-bit integers as timestamps"
+msgstr ""
+
 #. i18n: ectx: property (toolTip), widget (QTreeWidget, twContent)
-#: src/frontend/ui/datasources/hdf5optionswidget.ui:71
+#: src/frontend/ui/datasources/hdf5optionswidget.ui:101
 #, kde-format
 msgid "Shows the content of the selected HDF5 file"
 msgstr "اِعرِض محتوى ملف HDF5 المختار"
